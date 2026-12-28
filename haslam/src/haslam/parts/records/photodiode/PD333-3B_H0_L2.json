@@ -1,0 +1,289 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PD333-3B/H0/L2",
+ "manufacturer": "Everlight",
+ "class": "photodiode",
+ "status": "research record",
+ "summary": "PD333-3B/H0/L2: photodiode, silicon PIN, 5 mm round, black, near infrared, Radial, 5 mm round, 2.54 mm pitch.",
+ "family": "Everlight PD333-3B",
+ "variants": [
+  {
+   "mpn": "PD333-3B/H0/L2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.everlight.com.cn/wp-content/plugins/ItemRelationship/product_files/pdf/PD333-3B-H0-L2.pdf",
+   "revision": "DPD-0000063 Rev.4",
+   "retrieved": "2026-12-25",
+   "sha256": "77aaecf33722ea65d985f4819f248eddb4d7c6dde960ed575b546c45a5bbcbcd"
+  }
+ ],
+ "package": {
+  "name": "Radial, 5 mm round, 2.54 mm pitch",
+  "body_mm": [
+   6.2,
+   6.2,
+   8.9
+  ],
+  "pins": {
+   "1": "A",
+   "2": "K"
+  },
+  "src": "ds",
+  "loc": "p. 6 dimensions; width over the rim and height without leads, maximum"
+ },
+ "params": {
+  "dark_current_nA": {
+   "typ": 5.0,
+   "max": 30.0,
+   "cond": "VR = 10 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vr_max_V": {
+   "max": 32.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "wavelength_peak_nm": {
+   "typ": 940.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "half_angle_deg": {
+   "typ": 40.0,
+   "cond": "from the axis to half the sensitivity: half of the full angle that the sheet prints",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 45.0,
+   "cond": "VR = 10 V, 100 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.15,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "temperature_min_C": {
+   "min": -25.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "photocurrent_uA": {
+   "min": 25.0,
+   "typ": 35.0,
+   "cond": "VR = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "photocurrent_at_mW_cm2": {
+   "typ": 1.0,
+   "cond": "of photocurrent_uA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "photocurrent_at_nm": {
+   "typ": 940.0,
+   "cond": "of photocurrent_uA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 45.0,
+   "cond": "VR = 10 V, 100 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "sensitivity_vs_wavelength": {
+   "x": "wavelength_nm",
+   "y": "sensitivity_ratio",
+   "points": [
+    [
+     730.8,
+     0.0
+    ],
+    [
+     764.8,
+     0.1646
+    ],
+    [
+     792.1,
+     0.3088
+    ],
+    [
+     804.9,
+     0.3826
+    ],
+    [
+     815.7,
+     0.4486
+    ],
+    [
+     849.9,
+     0.6737
+    ],
+    [
+     859.7,
+     0.735
+    ],
+    [
+     869.9,
+     0.7938
+    ],
+    [
+     883.3,
+     0.8607
+    ],
+    [
+     890.8,
+     0.8926
+    ],
+    [
+     898.4,
+     0.9211
+    ],
+    [
+     911.4,
+     0.959
+    ],
+    [
+     925.6,
+     0.9852
+    ],
+    [
+     934.4,
+     0.9934
+    ],
+    [
+     941.8,
+     0.9956
+    ],
+    [
+     952.3,
+     0.9923
+    ],
+    [
+     961.9,
+     0.9832
+    ],
+    [
+     974.2,
+     0.9647
+    ],
+    [
+     987.8,
+     0.9361
+    ],
+    [
+     1000.0,
+     0.9033
+    ],
+    [
+     1014.0,
+     0.8614
+    ],
+    [
+     1029.0,
+     0.8096
+    ],
+    [
+     1046.0,
+     0.7431
+    ],
+    [
+     1069.0,
+     0.6365
+    ],
+    [
+     1091.0,
+     0.5238
+    ],
+    [
+     1105.0,
+     0.4464
+    ],
+    [
+     1114.0,
+     0.3922
+    ],
+    [
+     1143.0,
+     0.1986
+    ],
+    [
+     1153.0,
+     0.1384
+    ],
+    [
+     1163.0,
+     0.07839
+    ],
+    [
+     1179.0,
+     0.001829
+    ]
+   ],
+   "cond": "relative to the peak",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Spectral Sensitivity",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "notes": [
+  "The anode is the longer lead."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range, no junction temperature."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet prints no thermal resistance."
+  },
+  {
+   "key": "dark_current_vs_temperature",
+   "reason": "The figure reader does not follow the axis of the figure: it was not read."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The figure reader does not follow the axis of the figure: it was not read."
+  },
+  {
+   "key": "cj_pF",
+   "reason": "The sheet gives no value without bias: 18 pF typically at 5 V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet draws leads at 2.54 mm pitch, no pads."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

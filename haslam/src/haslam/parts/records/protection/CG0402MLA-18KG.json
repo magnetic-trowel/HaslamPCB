@@ -1,0 +1,197 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CG0402MLA-18KG",
+ "manufacturer": "Bourns",
+ "class": "protection",
+ "status": "research record",
+ "summary": "CG0402MLA-18KG: 18 V d.c. multilayer varistor for ESD in 0402; stand-off 18 V, clamps at 45 V max at 1 A (8/20 us pulse), 85 pF.",
+ "family": "Bourns ChipGuard MLA, multilayer varistors",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/Product-Datasheets/MLA.pdf",
+   "revision": "ChipGuard MLA Series Varistor ESD Clamp Protectors, REV. P 07/20",
+   "retrieved": "2026-12-25",
+   "sha256": "357c4086fbc3acc310c49d47d95881d58784abecd672a3da2b83e8938a418700"
+  }
+ ],
+ "package": {
+  "name": "0402 (Bourns CG0402MLA)",
+  "body_mm": [
+   1.0,
+   0.5,
+   0.5
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.595,
+    0,
+    0.51,
+    0.61
+   ],
+   [
+    2,
+    0.595,
+    0,
+    0.51,
+    0.61
+   ]
+  ],
+  "loc": "p. 3 \"Recommended Pad Layout\": pads 0.51 x 0.61 mm, 1.70 mm over both; body nominal",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 18.0,
+   "cond": "maximum continuous d.c. voltage",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vrms_V": {
+   "max": 14.0,
+   "cond": "maximum continuous r.m.s. voltage",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 23.0,
+   "max": 33.0,
+   "cond": "varistor voltage at 1 mA d.c.",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 50.0,
+   "cond": "at the continuous d.c. voltage",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 85.0,
+   "cond": "1 MHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 20.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "energy_J": {
+   "max": 0.05,
+   "cond": "10/1000 us",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "operating temperature; the sheet gives no junction temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_V": {
+   "max": 45.0,
+   "cond": "8/20 us pulse, maximum",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     41.3
+    ],
+    [
+     2.0,
+     45.5
+    ],
+    [
+     5.0,
+     54.2
+    ],
+    [
+     10.0,
+     67.5
+    ],
+    [
+     20.0,
+     88.2
+    ]
+   ],
+   "cond": "8/20 us surge pulse, the sheet does not say whether typical or maximum",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure",
+   "uncertainty": "read by eye from the rendered page, current levels interpolated along the drawn line, about 0.2 V"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "ppk_W",
+   "reason": "The sheet rates energy and peak current, not pulse power."
+  },
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no figure of capacitance against voltage."
+  },
+  {
+   "key": "esd_contact_kV",
+   "reason": "Only the claim of IEC 61000-4-2, level 4."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "A varistor has no junction: the model of this class draws its clamping curve, but the capacitance of a varistor does not fall with voltage as that of a diode does."
+ ]
+}

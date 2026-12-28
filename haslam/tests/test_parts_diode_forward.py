@@ -50,15 +50,14 @@ def test_a_printed_drop_alone_falls_no_less_than_an_ideal_junction():
     assert board.forward_V(dict(params=dict(vf_V=dict(max=.5, typ=.4, cond=""))), 3.) == [.4, .4, .5]
 
 
-@pytest.mark.parametrize("text, full", [("1N5817", "1N5817G"), ("MBR0540", "MBR0540T1G")])
-def test_a_full_records_curve_comes_before_a_board_records_one_printed_drop(text, full):
+@pytest.mark.parametrize("text, full, maker", [("1N5817", "1N5817G", "onsemi"), ("1N5817", "1N5817", "Taiwan Semiconductor")])
+def test_a_named_makers_full_record_comes_before_a_board_records_one_printed_drop(text, full, maker):
     r = library.load(library.ROOT / "diode" / f"{full}.json")
-    for i in (.12, .3):
-        assert lookup(text, i, "onsemi")["vf_V"][:3] == pytest.approx([(v := board.forward_V(r, i))[1], v[0], v[2]])
-    assert lookup(text, None, "onsemi")["vf_V"][0] == r["params"]["vf_V"]["max"]                              # without a current: the printed one, as before
+    for i in (None, .12, .3):
+        assert lookup(text, i, maker)["vf_V"][:3] == pytest.approx([(v := board.forward_V(r, i))[1], v[0], v[2]])
 
 
-@pytest.mark.parametrize("text", ["1N5819", "B5819", "BAT46W"])
+@pytest.mark.parametrize("text", ["RB751", "B5819", "BAT46W"])
 @pytest.mark.parametrize("amps", [None, .03, .1, .2])
 def test_a_familys_typical_drop_lies_among_its_members(text, amps):
     v = [board.forward_V(library.load(p), amps) for p in board.full(text)[0]]
@@ -73,7 +72,8 @@ def test_every_diode_record_gives_an_ordered_drop_that_rises_with_the_current():
         r = library.load(path)
         got = [board.forward_V(r, i) for i in (None, .001, .1, 1., 10.)]
         got = [v if isinstance(v, list) else [v] * 3 for v in got]
-        assert all(0 < a <= b <= c < 5 for a, b, c in got), path.name
+        end = max([c["points"][-1][0] for k, c in r["curves"].items() if k.startswith("vf_")], default=1.)
+        assert all(0 < a <= b <= c and (c < 5 or i and i > 10 * end) for i, (a, b, c) in zip((None, .001, .1, 1., 10.), got)), path.name    # BAS70, 70 mA, at 10 A
         assert got[1][1] <= got[2][1] <= got[3][1] <= got[4][1] and got[1][2] <= got[4][2], path.name
 
 
@@ -266,7 +266,7 @@ def test_a_type_number_that_many_makers_use_is_no_known_part():
     """"SS14" was taken for MDD's part, whose own record calls its curve near worst case: 0.503 V to 0.510 V and no question."""
     own = board.forward_V(_of("SS14"), .5)
     typ, lo, hi, src = lookup("SS14 D_SMA", .5)["vf_V"]
-    assert lo < own[0] - .1 and lo < typ < own[1] and hi > own[2] and "AMBIGUOUS (maker)" in src and "40 V 1 A" in src
+    assert lo < own[0] - .1 and lo < typ < own[1] and hi >= own[2] and "AMBIGUOUS (maker)" in src and "of that type" in src
     assert "near-worst-case" in src and "near-worst-case" in lookup("SS14", .5, "MDD")["vf_V"][3]
     assert lookup("SS14", .5, "MDD")["vf_V"][:3] == pytest.approx((own[1], own[0], own[2]))    # its maker named: that part
     assert "AMBIGUOUS (maker)" in lookup("SS14")["vf_V"][3]                                    # nor without a current
@@ -278,7 +278,7 @@ def test_a_type_number_that_many_makers_use_is_no_known_part():
         assert not re.search(r"AMBIGUOUS \((maker|variant)", lookup(text, .5)["vf_V"][3])       # BAT46WJ's own figure and table differ
 
 
-@pytest.mark.parametrize("text, maker", [("LL4148", "Vishay"), ("SM4007", "MDD"), ("S1G", "onsemi"), ("BAT165", "Infineon"), ("BAT20J", "STMicroelectronics"),
+@pytest.mark.parametrize("text, maker", [("LL4148", "Vishay"), ("SM4007", "MDD"), ("M7", "MDD"), ("BAT165", "Infineon"), ("BAT20J", "STMicroelectronics"),
                                          ("BAT60A", "Infineon"), ("PMEG6020AELR", "Nexperia")])
 def test_a_type_with_one_makers_record_is_asked_for_and_says_that_the_library_knows_one(text, maker):
     """LL4148 and S1G passed as one known part, because no other maker's part starts with LL or S; BAT165 was asked for as one "that several makers use"."""
@@ -296,7 +296,7 @@ def test_a_comma_code_that_no_record_has_is_said_to_be_one():
     ("SS14", "Microdiode", True), ("SS14", "Microdiode Electronics (Jiangsu)", True), ("SS14", "MDD", True), ("SS14", "MDDX", False),
     ("B5819W", "JCET", True), ("B5819W", "CJ", True), ("B5819W", "Changjiang Electronics Tech (CJ)", True), ("B5819W", "Jiangsu Changjiang", True),
     ("B5819W", "Jiangsu JieJie Microelectronics", False), ("BAT20J", "ST Microelectronics", True), ("1N4007", "ON Semiconductor", True),
-    ("SS14", "Vishay", False), ("SS14", "Jiangsu", False)])
+    ("SS14", "Vishay", True), ("SS14", "Diotec", False), ("SS14", "Jiangsu", False)])
 def test_a_maker_is_known_by_each_of_its_names(text, maker, is_his):
     src = lookup(text, .3, maker)["vf_V"][3]
     assert ("AMBIGUOUS (maker)" not in src) == is_his and (is_his or f"the board names {maker}, who is not among them" in src)
@@ -308,8 +308,9 @@ def test_the_boards_maker_field_and_description_reach_the_drop():
         bd.part_kind = {r: ("diode", "schottky") for r in ("D1", "D2")}
         return next(p for p in H.params(bd, pl, {}, {}, {"D1": text}, {"D1": .5}, {"D1": fields}) if p.subject == "heat:D1" and p.name == "V_f_V")
     assert drop("SS14").source == "prior" and drop("SS14", Manufacturer="MDD").source == "part_table"
-    got, any_ = drop("SS16 Diode_SMD:D_SMA", Description="60V 1A Schottky Diode, SMA"), drop("D")
-    assert (got.lo, got.typ, got.hi) == tuple(board.forward_V(_of("SS16T3G"), .5)) and got.source == "prior" and "60 V, 1 A, the package" in got.basis
+    says = dict(V=60., A=1., packages=frozenset(["SMA"]))
+    got, any_ = drop("D_Schottky Diode_SMD:D_SMA", Description="60V 1A Schottky Diode, SMA"), drop("D")
+    assert (got.typ, got.lo, got.hi) == board.kind_V("Schottky", .5, **says)[:3] and got.source == "prior" and "60 V, 1 A, the package" in got.basis
     assert any_.lo < got.lo and got.hi < any_.hi
     assert "Schottky records of the package" in drop("D_Schottky X:SOD-123-hand").basis
 

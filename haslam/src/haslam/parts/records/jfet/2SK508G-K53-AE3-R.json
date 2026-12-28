@@ -1,0 +1,212 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "2SK508G-K53-AE3-R",
+ "manufacturer": "UTC (Unisonic)",
+ "class": "jfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "2SK508G-K53-AE3-R: N-channel RF JFET, 15 V, SOT-23-3 (TO-236, UTC).",
+ "family": "UTC 2SK508, N-channel RF JFET",
+ "variants": [
+  {
+   "mpn": "2SK508G-K51-AE3-R",
+   "note": "own record"
+  },
+  {
+   "mpn": "2SK508G-K53-AE3-R",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/91ee514e30437cf7d2d1ea89f7749412.pdf?productCode=C171542",
+   "revision": "QW-R206-101.C",
+   "retrieved": "2026-12-25",
+   "sha256": "f730d6a9833e481a058626de97280b83a58a3808b6e3be8902a527ea4a0e2a17",
+   "note": "copy of the maker's sheet kept by LCSC under C171542"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-3 (TO-236, UTC)",
+  "pins": {
+   "1": "S",
+   "2": "D",
+   "3": "G"
+  },
+  "src": "ds",
+  "loc": "p. 1 ordering information"
+ },
+ "params": {
+  "vgd_max_V": {
+   "max": 15.0,
+   "cond": "absolute maximum, gate to drain and source, reverse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ig_max_mA": {
+   "max": 5.0,
+   "cond": "absolute maximum, forward gate current",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vgs_off_V": {
+   "min": 0.6,
+   "typ": 1.4,
+   "max": 3.5,
+   "cond": "VDS 5 V, ID 10 µA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_mA": {
+   "min": 25.0,
+   "max": 50.0,
+   "cond": "VDS 5 V, group K53",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 1.0,
+   "cond": "VGS 10 V reverse, VDS 0",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "gfs_S": {
+   "min": 0.014,
+   "typ": 0.026,
+   "cond": "VDS 5 V, VGS 0, 1 kHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 4.8,
+   "cond": "VDS 5 V, ID 10 mA, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 1.6,
+   "cond": "VDS 5 V, ID 10 mA, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.2,
+   "cond": "ambient 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "id_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "id_vs_vds": {
+   "x": "vds_V",
+   "y": "id_mA",
+   "points": [
+    [
+     1.875,
+     25.0
+    ],
+    [
+     2.017,
+     26.41
+    ],
+    [
+     2.197,
+     27.57
+    ],
+    [
+     2.417,
+     28.52
+    ],
+    [
+     2.675,
+     29.3
+    ],
+    [
+     2.97,
+     29.93
+    ],
+    [
+     3.303,
+     30.46
+    ],
+    [
+     4.72,
+     31.91
+    ],
+    [
+     6.926,
+     33.55
+    ],
+    [
+     8.472,
+     34.46
+    ],
+    [
+     9.926,
+     35.15
+    ],
+    [
+     11.73,
+     35.71
+    ],
+    [
+     15.0,
+     36.25
+    ]
+   ],
+   "cond": "VGS 0; the drawn curve starts at 1.9 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Drain Current vs. Drain-Source Voltage",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "gaps": [
+  {
+   "key": "rds_on_ohm",
+   "reason": "The sheet gives no on resistance."
+  },
+  {
+   "key": "noise_nV_rtHz",
+   "reason": "The sheet gives no noise voltage density."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives no thermal resistance to ambient."
+  },
+  {
+   "key": "id_vs_vgs",
+   "reason": "The sheet has no such figure."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet names the case and draws no outline."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ]
+}

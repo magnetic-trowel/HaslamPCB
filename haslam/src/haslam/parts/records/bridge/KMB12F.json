@@ -1,0 +1,175 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "KMB12F",
+ "manufacturer": "Fuxin Semiconductor",
+ "class": "bridge",
+ "status": "research record",
+ "summary": "KMB12F: Schottky bridge rectifier, 1 A, 20 V, MBF.",
+ "family": "Fuxin KMB12F to KMB110F, Schottky bridge",
+ "variants": [
+  {
+   "mpn": "KMB12F",
+   "note": "this record"
+  },
+  {
+   "mpn": "KMB14F",
+   "note": "own record"
+  },
+  {
+   "mpn": "KMB16F",
+   "note": "own record"
+  },
+  {
+   "mpn": "KMB110F",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e72e2e5f3749444edb574593f092205f.pdf?productCode=C880909",
+   "revision": "Ver2.1",
+   "retrieved": "2026-12-24",
+   "sha256": "1eb2e95af109d901347fae4b0c3f8818051d869159f1d784fa98628f6a0f8d86",
+   "note": "copy of the maker's sheet kept by LCSC under C880909"
+  }
+ ],
+ "package": {
+  "name": "MBF",
+  "body_mm": [
+   5,
+   4,
+   1.6
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -3.255,
+    -1.18,
+    0.76,
+    0.58
+   ],
+   [
+    "2",
+    -3.255,
+    1.18,
+    0.76,
+    0.58
+   ],
+   [
+    "3",
+    3.255,
+    1.18,
+    0.76,
+    0.58
+   ],
+   [
+    "4",
+    3.255,
+    -1.18,
+    0.76,
+    0.58
+   ]
+  ],
+  "pins": {
+   "1": "PLUS",
+   "2": "MINUS",
+   "3": "AC1",
+   "4": "AC2"
+  },
+  "src": "ds",
+  "loc": "p. 3 mounting pad layout"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "io_avg_A": {
+   "max": 1.0,
+   "cond": "output of the bridge, Fig. 1 for the temperature",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ifsm_A": {
+   "max": 30.0,
+   "cond": "one half sine wave of 8.3 ms",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 0.55,
+   "cond": "1.0 A, 25 C, per diode",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 100.0,
+   "cond": "rated VRRM, 25 C, per diode",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 28.0,
+   "cond": "4 V, 1 MHz, per diode",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "theta_K_W": {
+   "typ": 75.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "ir_100C_uA": {
+   "max": 10000.0,
+   "cond": "rated VRRM, 100 C, per diode",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "notes": [
+  "The sheet marks the leads with signs only; numbered here anticlockwise from plus, seen from above."
+ ],
+ "gaps": [
+  {
+   "key": "i2t_A2s",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "vf_vs_if",
+   "reason": "The figures on p. 2 could not be read from the page."
+  },
+  {
+   "key": "ir_vs_vr",
+   "reason": "The figures on p. 2 could not be read from the page."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The figures on p. 2 could not be read from the page."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

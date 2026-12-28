@@ -1,0 +1,232 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SML-D12U8W",
+ "manufacturer": "Rohm",
+ "class": "led",
+ "chips": {
+  "red": [
+   "2",
+   "1"
+  ]
+ },
+ "status": "research record",
+ "summary": "SML-D12U8W: LED, red, AlGaInP, 0603 (1608 metric).",
+ "family": "Rohm SML-D12, chip LED",
+ "variants": [
+  {
+   "mpn": "SML-D12V8W",
+   "note": "own record"
+  },
+  {
+   "mpn": "SML-D12U8W",
+   "note": "this record"
+  },
+  {
+   "mpn": "SML-D12D8W",
+   "note": "own record"
+  },
+  {
+   "mpn": "SML-D12Y8W",
+   "note": "own record"
+  },
+  {
+   "mpn": "SML-D12M8W",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2de074607c8cfab091e598b9d4dc1fa7.pdf?productCode=C510025",
+   "revision": "Rev.010",
+   "retrieved": "2026-12-25",
+   "sha256": "ff70eedb8afca486f0121a53af82471858027ebb5e39981b9289c70a4e073411",
+   "note": "copy of the maker's sheet kept by LCSC under C510025"
+  }
+ ],
+ "package": {
+  "name": "0603 (1608 metric)",
+  "body_mm": [
+   1.6,
+   0.8,
+   0.65
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.825,
+    0,
+    0.8,
+    0.8
+   ],
+   [
+    2,
+    0.825,
+    0,
+    0.8,
+    0.8
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "K",
+   "2": "A"
+  },
+  "src": "ds",
+  "loc": "p. 1 recommended pads, length, width and gap 0.8 0.8 0.85 mm; nominal body, maximum height"
+ },
+ "params": {
+  "vf_V": {
+   "typ": 2.2,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "typ": 20.0,
+   "cond": "of the values of vf_V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "if_max_mA": {
+   "max": 20.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "ifp_max_mA": {
+   "max": 100.0,
+   "cond": "1/10 duty, 1 kHz",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vr_max_V": {
+   "max": 5.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "ir_uA": {
+   "max": 10.0,
+   "cond": "VR = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.054,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "wavelength_nm": {
+   "min": 615.0,
+   "typ": 620.0,
+   "max": 625.0,
+   "cond": "dominant, 20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "intensity_mcd": {
+   "min": 25.0,
+   "typ": 63.0,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0009924,
+     1.799
+    ],
+    [
+     0.001709,
+     1.84
+    ],
+    [
+     0.003592,
+     1.913
+    ],
+    [
+     0.005773,
+     1.976
+    ],
+    [
+     0.008292,
+     2.036
+    ],
+    [
+     0.01334,
+     2.128
+    ],
+    [
+     0.01668,
+     2.175
+    ],
+    [
+     0.02028,
+     2.214
+    ]
+   ],
+   "cond": "25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig. 1",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.5% of the frame width; reading error about 0.5 % of full scale"
+  }
+ },
+ "notes": [
+  "The pads carry no numbers in the sheet: 1 is the cathode, at the mark."
+ ],
+ "gaps": [
+  {
+   "key": "cj_pF",
+   "reason": "The sheet prints no capacitance."
+  },
+  {
+   "key": "vf_tempco_mV_K",
+   "reason": "The sheet prints no temperature coefficient."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range, no junction temperature."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet prints no thermal resistance."
+  },
+  {
+   "key": "if_max_vs_temperature",
+   "reason": "The figure reader does not tell the line from the grid of this figure: it was not read."
+  },
+  {
+   "key": "viewing_angle_deg",
+   "reason": "The sheet draws the pattern and states no angle."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

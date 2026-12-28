@@ -1,0 +1,268 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SL50P06D",
+ "manufacturer": "Slkor",
+ "class": "mosfet",
+ "polarity": "P",
+ "status": "research record",
+ "summary": "60 V P-channel MOSFET in TO-252; 16.5 / 20 mohm typ/max at VGS 10 V, Qg 114 nC at 10 V, VGS max 20 V, 50 A continuous.",
+ "family": "Slkor SL series trench MOSFET",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3044777b28d1165cc523045b1f2ceb3d.pdf?productCode=C5330390",
+   "revision": "undated (the sheet prints no revision)",
+   "retrieved": "2026-12-25",
+   "sha256": "855b4e7e97b40ce4d7684c90cf4a5cc58b4650b86fb6fc12839026ba9d543cdf"
+  }
+ ],
+ "package": {
+  "name": "TO-252 (DPAK, Slkor)",
+  "body_mm": [
+   6.5,
+   6.05,
+   2.4
+  ],
+  "pins": {
+   "1": "G",
+   "2": "D",
+   "3": "S",
+   "4": "D (tab)"
+  },
+  "loc": "p. 6 outline TO-252: middles of A 6.40-6.60, B 5.90-6.20, height E is the 2.40 maximum; pins from the view on p. 1, the tab is the drain",
+  "src": "ds"
+ },
+ "params": {
+  "theta_jc_K_W": {
+   "max": 0.46,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "vds_max_V": {
+   "max": 60.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vgs_max_V": {
+   "max": 20.0,
+   "min": -20.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_A": {
+   "max": 50.0,
+   "cond": "continuous, TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_tc100_A": {
+   "max": 40.0,
+   "cond": "continuous, TC 100 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "idm_A": {
+   "max": 280.0,
+   "cond": "pulsed",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "pd_tc25_W": {
+   "max": 270.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "eas_J": {
+   "max": 0.7,
+   "cond": "single pulse",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "bvdss_V": {
+   "min": 60.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 1.1,
+   "typ": 1.6,
+   "max": 2.2,
+   "cond": "VDS = VGS, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VGS 20 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS 60 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 16.5,
+   "max": 20.0,
+   "cond": "VGS 10 V, ID 20 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_4V5_mohm": {
+   "typ": 18.5,
+   "max": 22.0,
+   "cond": "VGS 4.5 V, ID 20 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "max": 1.2,
+   "cond": "IS 20 A, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 4399.0,
+   "cond": "VDS 20 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 258.0,
+   "cond": "VDS 20 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 211.0,
+   "cond": "VDS 20 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 114.0,
+   "cond": "VDS 30 V, ID 20 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 27.3,
+   "cond": "VDS 30 V, ID 20 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 49.0,
+   "cond": "VDS 30 V, ID 20 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 23.0,
+   "cond": "VDS 30 V, VGS 10 V, ID 20 A, RG 1 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 17.0,
+   "cond": "VDS 30 V, VGS 10 V, ID 20 A, RG 1 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 55.0,
+   "cond": "VDS 30 V, VGS 10 V, ID 20 A, RG 1 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 29.0,
+   "cond": "VDS 30 V, VGS 10 V, ID 20 A, RG 1 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "trr_ns": {
+   "typ": 117.0,
+   "cond": "IF 20 A, di/dt 100 A/us",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qrr_nC": {
+   "typ": 420.0,
+   "cond": "IF 20 A, di/dt 100 A/us",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "No Coss curve to integrate."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives no land pattern."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "transfer_25C",
+   "reason": "The transfer figure on p. 3 is a picture, not a drawing; not read."
+  },
+  {
+   "key": "output",
+   "reason": "The output figure on p. 3 is a picture, not a drawing; not read."
+  }
+ ],
+ "notes": [
+  "Read from a distributor's copy of the sheet (undated (the sheet prints no revision)); the maker may have issued a later one.",
+  "P-channel: every VDS, VGS, ID, threshold and charge here is a magnitude; polarity carries the sign."
+ ]
+}

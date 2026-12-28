@@ -1,0 +1,404 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "S1M-E3/61T",
+ "manufacturer": "Vishay",
+ "class": "diode",
+ "status": "research record",
+ "summary": "S1M-E3/61T: 1000 V 1 A standard rectifier in SMA; VF 1.1 V max (IF 1.0 A), IR 5 uA max at 25 C, CJ 12 pF, no SPICE model.",
+ "family": "Vishay S1A to S1M, surface mount glass passivated rectifier",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d961d3c8c77d4c739c663c24676bf3c1.pdf?productCode=C96405",
+   "revision": "88711, 16-Feb-16",
+   "retrieved": "2026-12-25",
+   "sha256": "ef2c3b81caa484d96b956082d135d753612946fa05d1509db82f9251055fefd5"
+  }
+ ],
+ "package": {
+  "name": "SMA (DO-214AC), Vishay outline",
+  "body_mm": [
+   4.5,
+   2.79,
+   2.29
+  ],
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.79,
+    0,
+    1.7,
+    1.68
+   ],
+   [
+    2,
+    1.79,
+    0,
+    1.7,
+    1.68
+   ]
+  ],
+  "loc": "p. 3 mounting pad layout: pad width 1.52 mm min, height 1.68 mm min, gap 1.88 mm max, 5.28 mm over both; body maxima",
+  "note": "Gap and extent give a pad width of 1.70 mm. Pin numbers assigned here (cathode = 1).",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 1000.0,
+   "cond": "recurrent peak",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 1.0,
+   "cond": "average forward rectified current; derated with the lead temperature in Fig. 1",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 30.0,
+   "cond": "8.3 ms half sine on rated load",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "eas_J": {
+   "max": 0.005,
+   "cond": "non-repetitive avalanche, 25 C, IAS 1 A, L 10 mH",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vf_V": {
+   "max": 1.1,
+   "cond": "IF 1.0 A, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 5.0,
+   "cond": "rated VR, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_125C_uA": {
+   "max": 50.0,
+   "cond": "rated VR, 125 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "trr_ns": {
+   "typ": 1800.0,
+   "cond": "IF 0.5 A, IR 1.0 A, recovered to 0.25 A",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 12.0,
+   "cond": "VR 4.0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "theta_K_W": {
+   "typ": 30.0,
+   "cond": "junction to lead, 5.0 x 5.0 mm copper pads",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 85.0,
+   "cond": "junction to ambient, 5.0 x 5.0 mm copper pads",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "qc_nC": {
+   "typ": 0.822,
+   "cond": "junction charge, integral of the typical capacitance curve from 0 to 98.7 V",
+   "src": "ds",
+   "loc": "p. 3 Fig. 5 - Typical Junction Capacitance",
+   "method": "computed"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.8051,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 25.4 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.1-1 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.1802,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 25.4 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.1-1 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.01018,
+     0.6792
+    ],
+    [
+     0.02275,
+     0.7198
+    ],
+    [
+     0.04235,
+     0.7511
+    ],
+    [
+     0.07851,
+     0.7849
+    ],
+    [
+     0.1211,
+     0.8103
+    ],
+    [
+     0.2983,
+     0.8686
+    ],
+    [
+     0.4768,
+     0.906
+    ],
+    [
+     1.208,
+     0.9998
+    ],
+    [
+     2.518,
+     1.105
+    ],
+    [
+     3.424,
+     1.161
+    ],
+    [
+     6.148,
+     1.298
+    ],
+    [
+     10.84,
+     1.467
+    ],
+    [
+     12.9,
+     1.531
+    ],
+    [
+     15.36,
+     1.594
+    ],
+    [
+     24.0,
+     1.778
+    ],
+    [
+     30.95,
+     1.893
+    ],
+    [
+     39.35,
+     2.0
+    ]
+   ],
+   "cond": "TJ 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 3 - Typical Instantaneous Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     202.6,
+     0.003616
+    ],
+    [
+     260.3,
+     0.004895
+    ],
+    [
+     350.6,
+     0.0076
+    ],
+    [
+     526.8,
+     0.01517
+    ],
+    [
+     999.9,
+     0.04402
+    ]
+   ],
+   "cond": "TJ 25 C, typical; x converted from percent of rated VRRM, 1000 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 4 - Typical Reverse Leakage Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_75C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     202.6,
+     0.1059
+    ],
+    [
+     337.2,
+     0.1562
+    ],
+    [
+     999.9,
+     0.4661
+    ]
+   ],
+   "cond": "TJ 75 C, typical; x converted from percent of rated VRRM, 1000 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 4 - Typical Reverse Leakage Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     202.6,
+     0.6561
+    ],
+    [
+     561.0,
+     0.9984
+    ],
+    [
+     764.1,
+     1.357
+    ],
+    [
+     999.9,
+     2.124
+    ]
+   ],
+   "cond": "TJ 125 C, typical; x converted from percent of rated VRRM, 1000 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 4 - Typical Reverse Leakage Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.009924,
+     42.24
+    ],
+    [
+     0.02065,
+     35.48
+    ],
+    [
+     0.03448,
+     31.41
+    ],
+    [
+     0.07192,
+     26.5
+    ],
+    [
+     0.1296,
+     23.16
+    ],
+    [
+     0.2009,
+     21.02
+    ],
+    [
+     0.415,
+     17.95
+    ],
+    [
+     0.714,
+     16.02
+    ],
+    [
+     1.141,
+     14.57
+    ],
+    [
+     1.697,
+     13.44
+    ],
+    [
+     3.03,
+     12.07
+    ],
+    [
+     5.033,
+     10.98
+    ],
+    [
+     7.712,
+     10.22
+    ],
+    [
+     15.19,
+     9.142
+    ],
+    [
+     27.28,
+     8.396
+    ],
+    [
+     42.35,
+     7.896
+    ],
+    [
+     98.73,
+     7.12
+    ]
+   ],
+   "cond": "TJ 25 C, typical, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 5 - Typical Junction Capacitance",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; the maker's model pages were not searched for it."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "Only a recovery time is published, no charge."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": []
+}

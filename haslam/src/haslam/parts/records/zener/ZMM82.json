@@ -1,0 +1,162 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ZMM82",
+ "manufacturer": "Semtech Electronics",
+ "class": "zener",
+ "status": "research record",
+ "summary": "ZMM82: 82 V, 77 to 87 V, 500 mW Zener diode, MiniMELF, at most 300 ohm at 2.5 mA.",
+ "family": "Semtech Electronics ZMM series, silicon planar Zener diode, 500 mW",
+ "variants": [
+  {
+   "mpn": "ZMM82",
+   "note": "this record; the series is one record per type"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/4d10fe2523a34de09a715ba930687293.pdf?productCode=C8062",
+   "revision": "ZMM 1...ZMM200, dated 20/09/2005",
+   "retrieved": "2026-12-25",
+   "sha256": "698455662a37a0f1e78bec4b47f448873583bb0caa154b6a2dee76dbcaaede10",
+   "note": "copy of the maker's sheet kept by LCSC under C8062"
+  }
+ ],
+ "params": {
+  "vz_V": {
+   "min": 77.0,
+   "typ": 82.0,
+   "max": 87.0,
+   "cond": "2.5 mA, pulse of 20 ms, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vz_at_mA": {
+   "typ": 2.5,
+   "cond": "test current of vz_V and zz_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zz_ohm": {
+   "max": 300.0,
+   "cond": "2.5 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zzk_ohm": {
+   "max": 1500.0,
+   "cond": "0.25 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zzk_at_mA": {
+   "typ": 0.25,
+   "cond": "test current of zzk_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "VR 62 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_at_V": {
+   "typ": 62.0,
+   "cond": "test voltage of ir_uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tempco_mV_K": {
+   "min": 41.0,
+   "max": 98.4,
+   "cond": "at 2.5 mA; the table prints percent per kelvin, converted here with the nominal voltage",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 1.0,
+   "cond": "100 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "max": 100.0,
+   "cond": "test current of vf_V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.5,
+   "cond": "electrodes kept at 25 C ambient",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 300.0,
+   "cond": "electrodes kept at ambient temperature; printed 0.3 K/mW",
+   "src": "ds",
+   "loc": "p. 1 characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 175.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "ir_125C_uA": {
+   "max": 10.0,
+   "cond": "VR 62 V, 125 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "package": {
+  "name": "MiniMELF (LL-34)",
+  "body_mm": [
+   3.5,
+   1.45,
+   1.5
+  ],
+  "pins": {
+   "1": "cathode",
+   "2": "anode"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing: 3.5 +/- 0.1 mm long, 1.45 +/- 0.05 mm in diameter, the last figure the maximum; the band marks the cathode, pin numbers assigned here (cathode = 1). No land pattern is given"
+ },
+ "notes": [
+  "The table is headed \"smaller than\" for the resistances and leakage currents; they are stored as maxima."
+ ],
+ "gaps": [
+  {
+   "key": "cj_pF",
+   "reason": "p. 5 draws the capacitance over the nominal voltage at VR 1 V and 2 V; it is not digitized here"
+  },
+  {
+   "key": "zz_vs_iz",
+   "reason": "p. 5 and 6 draw typical curves for some types; they are not digitized here"
+  },
+  {
+   "key": "vz_vs_iz",
+   "reason": "p. 3 and 4 draw typical breakdown curves for some types; they are not digitized here"
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "the sheet draws the capacitance at VR 1 V and 2 V only"
+  },
+  {
+   "key": "spice_model",
+   "reason": "the sheet names no SPICE model; none was looked for elsewhere"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives only the absolute maximum, tj_abs_max_C."
+  }
+ ]
+}

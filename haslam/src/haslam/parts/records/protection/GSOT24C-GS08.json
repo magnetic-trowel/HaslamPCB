@@ -1,0 +1,250 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "GSOT24C-GS08",
+ "manufacturer": "Vishay",
+ "class": "protection",
+ "status": "research record",
+ "summary": "GSOT24C-GS08: two-line 24 V, 65 pF ESD protection diode in SOT-23; stand-off 24 V, clamps at 41 V typical at 5 A (8/20 us pulse), 65 pF.",
+ "family": "Vishay GSOTxxC, two-line ESD protection diodes with common anode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1dfb406826564f76aa04988d782eecde.pdf?productCode=C16102",
+   "revision": "GSOT03C to GSOT36C, Document Number 85824, Rev. 1.7, 21-Apr-08",
+   "retrieved": "2026-12-25",
+   "sha256": "29380532505d16014d974e0421f830413110ad9eb86d2a44d86b2d660aea105a"
+  }
+ ],
+ "package": {
+  "name": "SOT23 (Vishay, GSOTxxC)",
+  "body_mm": [
+   2.95,
+   1.315,
+   1.25
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.0,
+    -0.95,
+    0.9,
+    0.7
+   ],
+   [
+    2,
+    -1.0,
+    0.95,
+    0.9,
+    0.7
+   ],
+   [
+    3,
+    1.0,
+    0,
+    0.9,
+    0.7
+   ]
+  ],
+  "loc": "p. 11 \"foot print recommendation\": pads 0.9 x 0.7 mm, 0.95 mm to the centre line, rows 2 mm apart; body middles, height maximum with the 0.1 mm stand-off",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "I/O 2",
+   "3": "GND"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "3"
+   ],
+   [
+    "avalanche",
+    "2",
+    "3"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2"
+  ],
+  "reference": "3"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 24.0,
+   "cond": "line to GND, at 1 uA",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 27.0,
+   "typ": 30.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "24 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "vf_V": {
+   "typ": 1.0,
+   "max": 1.2,
+   "cond": "1 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 65.0,
+   "max": 80.0,
+   "cond": "line to GND, 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 5.0,
+   "cond": "8/20 us, line to GND, single shot",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 235.0,
+   "cond": "8/20 us, line to GND, single shot",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "max": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge, 10 pulses, printed as rating",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "max": 30.0,
+   "cond": "IEC 61000-4-2 air discharge, 10 pulses, printed as rating",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "vclamp_1A_V": {
+   "typ": 34.0,
+   "cond": "1 A, 8/20 us pulse, line to GND",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics",
+   "max": 41.0
+  },
+  "vclamp_V": {
+   "typ": 41.0,
+   "cond": "8/20 us pulse, line to GND",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics",
+   "max": 47.0
+  },
+  "vclamp_at_A": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     34.0
+    ],
+    [
+     5.0,
+     41.0
+    ]
+   ],
+   "cond": "8/20 us pulse, line to GND, typical",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "vclamp_negative_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     1.2
+    ],
+    [
+     5.0,
+     1.4
+    ]
+   ],
+   "cond": "8/20 us pulse, GND to line, maxima, magnitudes",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     65.0
+    ],
+    [
+     12.0,
+     20.0
+    ]
+   ],
+   "cond": "line to GND, 1 MHz, typical",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "At 1 A the table allows 41 V at most. Pins 1 to 2 with pin 3 open make one symmetrical line; the sheet has a table for that."
+ ]
+}

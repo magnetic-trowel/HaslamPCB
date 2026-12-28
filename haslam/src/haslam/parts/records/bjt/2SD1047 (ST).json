@@ -1,0 +1,226 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "2SD1047 (ST)",
+ "manufacturer": "STMicroelectronics",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "2SD1047 (ST): 140 V 12 A NPN audio power transistor in TO-3P; hFE 60-200 (IC 1 A), VCE(sat) 0.5 V max (IC 5 A, IB 500 mA), no SPICE model.",
+ "family": "STMicroelectronics 2SD1047 (ST)",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e2a08f053a1d1bfceca49db513e14eab.pdf?productCode=C2688707",
+   "revision": "Doc ID 018729 Rev 1, April 2011",
+   "retrieved": "2026-12-25",
+   "sha256": "9d54f51d9f53d361fb1ee05477ea1dbce5e7ed1eae7a333a8df7c2ca46cd2297"
+  }
+ ],
+ "package": {
+  "name": "TO-3P (ST)",
+  "body_mm": [
+   19.9,
+   15.6,
+   5
+  ],
+  "pins": {
+   "1": "B",
+   "2": "C",
+   "3": "E"
+  },
+  "loc": "p. 1 package view and internal schematic with pin numbers; p. 6 table and p. 7 outline (middles of E 15.40-15.80 and A 4.6-5, D typical); the height is the largest value of the outline",
+  "note": "Through-hole; pitch 5.45.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 140.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 200.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 6.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 12.0,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "icm_A": {
+   "max": 20.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "pd_case_W": {
+   "max": 100.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "theta_jc_K_W": {
+   "max": 1.25,
+   "cond": "junction to case; face not stated",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "hfe_ratio": {
+   "min": 60.0,
+   "max": 200.0,
+   "cond": "IC 1 A, VCE 5 V, pulsed",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 1.0,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "method": "text"
+  },
+  "hfe_5A_ratio": {
+   "min": 50.0,
+   "cond": "IC 5 A, VCE 4 V, pulsed",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "vce_sat_V": {
+   "max": 0.5,
+   "cond": "IC 5 A, IB 500 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 5.0,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 10.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "method": "computed"
+  },
+  "vce_sat_7A_V": {
+   "max": 0.7,
+   "cond": "IC 7 A, IB 700 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "vbe_on_V": {
+   "max": 1.3,
+   "cond": "IC 5 A, VCE 5 V, pulsed",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "cob_pF": {
+   "typ": 150.0,
+   "cond": "VCB 10 V, IE 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "typ": 20.0,
+   "cond": "IC 0.5 A, VCE 12 V; the sheet states no frequency",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "t_on_ns": {
+   "typ": 220.0,
+   "cond": "VCC 60 V, IC 5 A, IB1 = IB2 = 0.5 A",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "storage_time_ns": {
+   "typ": 4300.0,
+   "cond": "VCC 60 V, IC 5 A, IB1 = IB2 = 0.5 A",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 500.0,
+   "cond": "VCC 60 V, IC 5 A, IB1 = IB2 = 0.5 A",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "icbo_uA": {
+   "max": 0.1,
+   "cond": "VCB 200 V, Tcase 25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "iebo_uA": {
+   "max": 0.1,
+   "cond": "VEB 6 V, Tcase 25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives the resistance to the case only."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "Not in the table."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The sheet draws no capacitance."
+  },
+  {
+   "key": "hfe_vs_ic",
+   "reason": "Drawn on p. 4 as single shapes that hold the curves, the grid and the lettering together; not read."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "Drawn on p. 4 as single shapes that hold the curves, the grid and the lettering together; not read."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "Drawn on p. 4 as single shapes that hold the curves, the grid and the lettering together; not read."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "Through-hole part: the data sheet gives no hole pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "pd_W",
+   "reason": "The sheet rates the power at the case only (pd_case_W), not at an ambient temperature."
+  }
+ ],
+ "notes": []
+}

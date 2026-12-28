@@ -1,0 +1,190 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LESD11LL3.3CT5G",
+ "manufacturer": "LRC (Leshan Radio)",
+ "class": "protection",
+ "status": "research record",
+ "summary": "LESD11LL3.3CT5G: one-line 3.3 V, 0.25 pF bidirectional ESD protection diode in 0.6 x 0.3 mm; stand-off 3.3 V, clamps at 18 V max at 4 A (8/20 us pulse), 0.25 pF.",
+ "family": "LRC LESD11LL3.3CT5G",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6f0bf5330b66850122028534e4347995.pdf?productCode=C2912047",
+   "revision": "LESD11LL3.3CT5G, Rev.B, Jul. 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "96b404941430102dc8dc1857dcbcea40b84b765dbbac0b813617723ecc49ac3f"
+  }
+ ],
+ "package": {
+  "name": "DFN0603-DL (LRC)",
+  "body_mm": [
+   0.61,
+   0.31,
+   0.31
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.19,
+    0,
+    0.23,
+    0.3
+   ],
+   [
+    2,
+    0.19,
+    0,
+    0.23,
+    0.3
+   ]
+  ],
+  "loc": "p. 3 \"Soldering footprint\": pads 0.23 x 0.30 mm, 0.61 mm over both; body typical, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 3.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 4.7,
+   "cond": "1.0 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.5,
+   "cond": "3.3 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.25,
+   "max": 0.35,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 4.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 72.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 16.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 16.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction and storage temperature, maximum ratings",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_1A_V": {
+   "max": 12.0,
+   "cond": "1 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 18.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 4.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     12.0
+    ],
+    [
+     4.0,
+     18.0
+    ]
+   ],
+   "cond": "8/20 us pulse, maxima",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no figure of capacitance against voltage."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "notes": []
+}

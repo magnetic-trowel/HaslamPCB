@@ -1,0 +1,658 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MPSA45 (UTC)",
+ "manufacturer": "Unisonic Technologies",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "MPSA45 (UTC): 350 V 300 mA NPN high-voltage transistor in TO-92; hFE 82-240 (IC 10 mA), VCE(sat) 0.5 V max (IC 10 mA, IB 1 mA), no SPICE model.",
+ "family": "Unisonic Technologies MPSA45 (UTC)",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d8289f75c4b3452daa6a6730805c5e86.pdf?productCode=C127011",
+   "revision": "QW-R208-006.K, 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "44fad77319cb925e96eda793e8f2ee936089dd1867797a1816db8d653d6f8161"
+  }
+ ],
+ "package": {
+  "name": "TO-92 (UTC)",
+  "pins": {
+   "1": "E",
+   "2": "B",
+   "3": "C"
+  },
+  "loc": "p. 1 pin assignment",
+  "note": "The sheet has no dimensioned outline.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 350.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 400.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 6.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 0.3,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.625,
+   "cond": "TA 25 C, the sheet states no board",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 125.0,
+   "cond": "junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "hfe_1mA_ratio": {
+   "min": 40.0,
+   "max": 240.0,
+   "cond": "IC 1 mA, VCE 10 V, pulsed",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "hfe_ratio": {
+   "min": 82.0,
+   "max": 240.0,
+   "cond": "IC 10 mA, VCE 10 V, pulsed",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.01,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "method": "text"
+  },
+  "hfe_50mA_ratio": {
+   "min": 45.0,
+   "max": 240.0,
+   "cond": "IC 50 mA, VCE 10 V, pulsed",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "hfe_100mA_ratio": {
+   "min": 40.0,
+   "max": 240.0,
+   "cond": "IC 100 mA, VCE 10 V, pulsed",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "vce_sat_1mA_V": {
+   "max": 0.4,
+   "cond": "IC 1 mA, IB 0.1 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "vce_sat_V": {
+   "max": 0.5,
+   "cond": "IC 10 mA, IB 1 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.01,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 10.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "method": "computed"
+  },
+  "vce_sat_50mA_V": {
+   "max": 0.75,
+   "cond": "IC 50 mA, IB 5 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "vbe_sat_V": {
+   "max": 0.75,
+   "cond": "IC 10 mA, IB 1 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "min": 50.0,
+   "cond": "IC 10 mA, VCE 20 V, f 100 MHz",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "cob_pF": {
+   "max": 7.0,
+   "cond": "VCB 20 V, IE 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "icbo_nA": {
+   "max": 100.0,
+   "cond": "VCB 320 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "iceo_nA": {
+   "max": 500.0,
+   "cond": "VCE 320 V, base open, 25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "iebo_nA": {
+   "max": 100.0,
+   "cond": "VEB 4 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  }
+ },
+ "curves": {
+  "hfe_vs_ic": {
+   "x": "ic_A",
+   "y": "hfe_ratio",
+   "points": [
+    [
+     0.001035,
+     79.24
+    ],
+    [
+     0.001726,
+     83.01
+    ],
+    [
+     0.002677,
+     86.23
+    ],
+    [
+     0.005561,
+     91.61
+    ],
+    [
+     0.00998,
+     95.92
+    ],
+    [
+     0.01605,
+     99.41
+    ],
+    [
+     0.02489,
+     102.6
+    ],
+    [
+     0.02982,
+     103.6
+    ],
+    [
+     0.03574,
+     103.8
+    ],
+    [
+     0.05058,
+     102.2
+    ],
+    [
+     0.06826,
+     98.07
+    ],
+    [
+     0.07711,
+     95.15
+    ],
+    [
+     0.08504,
+     91.72
+    ],
+    [
+     0.1042,
+     80.67
+    ],
+    [
+     0.1209,
+     72.81
+    ],
+    [
+     0.1427,
+     64.2
+    ],
+    [
+     0.154,
+     60.29
+    ],
+    [
+     0.1664,
+     56.39
+    ],
+    [
+     0.2208,
+     42.39
+    ],
+    [
+     0.2905,
+     29.24
+    ]
+   ],
+   "cond": "VCE 10 V, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 DC Current Gain",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "same_as": "MPSA44 (UTC)"
+  },
+  "vbe_sat_vs_ic": {
+   "x": "ic_A",
+   "y": "vbe_V",
+   "points": [
+    [
+     0.0001,
+     0.5
+    ],
+    [
+     0.0002132,
+     0.5159
+    ],
+    [
+     0.0004416,
+     0.5339
+    ],
+    [
+     0.0008555,
+     0.5521
+    ],
+    [
+     0.001025,
+     0.5583
+    ],
+    [
+     0.002926,
+     0.5954
+    ],
+    [
+     0.005868,
+     0.6239
+    ],
+    [
+     0.006794,
+     0.6299
+    ],
+    [
+     0.01121,
+     0.6541
+    ],
+    [
+     0.02855,
+     0.7024
+    ],
+    [
+     0.0491,
+     0.7327
+    ],
+    [
+     0.05681,
+     0.742
+    ],
+    [
+     0.09461,
+     0.7745
+    ],
+    [
+     0.1578,
+     0.809
+    ],
+    [
+     0.2277,
+     0.8355
+    ],
+    [
+     0.3166,
+     0.8594
+    ]
+   ],
+   "cond": "IC/IB 10, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 ON Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "same_as": "MPSA44 (UTC)"
+  },
+  "vbe_on_vs_ic": {
+   "x": "ic_A",
+   "y": "vbe_V",
+   "points": [
+    [
+     0.0001,
+     0.5
+    ],
+    [
+     0.0002073,
+     0.5154
+    ],
+    [
+     0.0003982,
+     0.5308
+    ],
+    [
+     0.0008191,
+     0.5496
+    ],
+    [
+     0.0009115,
+     0.5529
+    ],
+    [
+     0.002662,
+     0.5869
+    ],
+    [
+     0.005511,
+     0.6132
+    ],
+    [
+     0.006374,
+     0.6184
+    ],
+    [
+     0.01053,
+     0.6392
+    ],
+    [
+     0.02695,
+     0.6805
+    ],
+    [
+     0.04661,
+     0.7062
+    ],
+    [
+     0.05379,
+     0.7137
+    ],
+    [
+     0.09546,
+     0.7438
+    ],
+    [
+     0.1584,
+     0.7719
+    ],
+    [
+     0.3166,
+     0.8124
+    ]
+   ],
+   "cond": "VCE 10 V, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 ON Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "same_as": "MPSA44 (UTC)"
+  },
+  "vce_sat_vs_ic": {
+   "x": "ic_A",
+   "y": "vce_V",
+   "points": [
+    [
+     0.0001,
+     0.1485
+    ],
+    [
+     0.004648,
+     0.1419
+    ],
+    [
+     0.01582,
+     0.1428
+    ],
+    [
+     0.02446,
+     0.1535
+    ],
+    [
+     0.03671,
+     0.1721
+    ],
+    [
+     0.05303,
+     0.198
+    ],
+    [
+     0.07311,
+     0.2303
+    ],
+    [
+     0.0954,
+     0.2685
+    ],
+    [
+     0.1168,
+     0.3117
+    ],
+    [
+     0.1332,
+     0.3594
+    ],
+    [
+     0.1589,
+     0.5165
+    ],
+    [
+     0.1856,
+     0.6765
+    ],
+    [
+     0.212,
+     0.8368
+    ],
+    [
+     0.2247,
+     0.917
+    ],
+    [
+     0.2367,
+     0.9974
+    ]
+   ],
+   "cond": "IC/IB 10, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 ON Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "same_as": "MPSA44 (UTC)"
+  },
+  "cib_vs_veb": {
+   "x": "veb_V",
+   "y": "c_pF",
+   "points": [
+    [
+     0.1,
+     103.6
+    ],
+    [
+     0.266,
+     98.16
+    ],
+    [
+     0.6926,
+     84.88
+    ],
+    [
+     0.9569,
+     78.86
+    ],
+    [
+     1.746,
+     67.13
+    ],
+    [
+     2.003,
+     64.1
+    ],
+    [
+     4.213,
+     48.66
+    ]
+   ],
+   "cond": "25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Capacitance",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "same_as": "MPSA44 (UTC)"
+  },
+  "cob_vs_vcb": {
+   "x": "vcb_V",
+   "y": "c_pF",
+   "points": [
+    [
+     0.1,
+     16.54
+    ],
+    [
+     0.3961,
+     15.53
+    ],
+    [
+     1.085,
+     13.28
+    ],
+    [
+     1.511,
+     12.44
+    ],
+    [
+     2.165,
+     11.32
+    ],
+    [
+     4.873,
+     8.835
+    ],
+    [
+     5.411,
+     8.536
+    ],
+    [
+     8.012,
+     7.289
+    ],
+    [
+     12.34,
+     6.021
+    ],
+    [
+     17.75,
+     5.054
+    ],
+    [
+     21.74,
+     4.445
+    ],
+    [
+     28.84,
+     3.797
+    ],
+    [
+     33.33,
+     3.524
+    ],
+    [
+     47.01,
+     3.056
+    ],
+    [
+     67.36,
+     2.72
+    ],
+    [
+     69.69,
+     2.698
+    ],
+    [
+     97.83,
+     2.487
+    ],
+    [
+     143.6,
+     2.337
+    ],
+    [
+     316.2,
+     2.248
+    ]
+   ],
+   "cond": "25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Capacitance",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "same_as": "MPSA44 (UTC)"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives a power rating only."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "Not in the table; the typical curve is in cib_vs_veb."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "The table limits VBE(sat) only (vbe_sat_V); the typical curve is in vbe_on_vs_ic."
+  },
+  {
+   "key": "storage_time_ns",
+   "reason": "Not in the table; drawn on p. 4 for loads of 1 to 100 mA."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "Not in the table; drawn on p. 4 for loads of 1 to 100 mA."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "Through-hole part: the data sheet gives no hole pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "notes": [
+  "The order codes with T92-A have the leads E, C, B; the pins here are those of T92.",
+  "The same sheet covers other cases with other power ratings."
+ ]
+}

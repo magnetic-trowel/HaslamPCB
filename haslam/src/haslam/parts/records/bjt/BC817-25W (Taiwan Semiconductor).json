@@ -1,0 +1,489 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BC817-25W (Taiwan Semiconductor)",
+ "manufacturer": "Taiwan Semiconductor",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "BC817-25W (Taiwan Semiconductor): 45 V 500 mA NPN transistor in SOT-323; hFE 160-400 (IC 100 mA), VCE(sat) 0.7 V max (IC 500 mA, IB 50 mA), no SPICE model.",
+ "family": "Taiwan Semiconductor BC817-25W (Taiwan Semiconductor)",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://services.taiwansemi.com/storage/resources/datasheet/BC817-16W%20SERIES_F2606.pdf",
+   "revision": "F2606",
+   "retrieved": "2026-12-25",
+   "sha256": "1d061e264987d02df778d514ac778cb2f31293f4c00d73abbefd6ddc9cc50b17"
+  }
+ ],
+ "package": {
+  "name": "SOT-323 (Taiwan Semiconductor)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.1
+  ],
+  "pins": {
+   "1": "B",
+   "2": "E",
+   "3": "C"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.65,
+    0.95,
+    0.7,
+    0.9
+   ],
+   [
+    2,
+    0.65,
+    0.95,
+    0.7,
+    0.9
+   ],
+   [
+    3,
+    0,
+    -0.95,
+    0.7,
+    0.9
+   ]
+  ],
+  "loc": "p. 5 suggested pad layout: pads 0.70 x 0.90, 0.65 from the middle, rows 1.90; same page: outline (body middles, height maximum); p. 1 pin configuration",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 45.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 50.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 5.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 0.5,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.2,
+   "cond": "TA 25 C, the sheet states no board",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction and storage",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 625.0,
+   "cond": "junction to ambient, the sheet states no board",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "hfe_ratio": {
+   "min": 160.0,
+   "max": 400.0,
+   "cond": "IC 100 mA, VCE 1 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.1,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "hfe_500mA_ratio": {
+   "min": 40.0,
+   "cond": "IC 500 mA, VCE 1 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_V": {
+   "max": 0.7,
+   "cond": "IC 500 mA, IB 50 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.5,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 10.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "computed"
+  },
+  "ft_MHz": {
+   "min": 100.0,
+   "cond": "IC 10 mA, VCE 5 V, f 100 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "icbo_nA": {
+   "max": 100.0,
+   "cond": "VCB 20 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "iebo_nA": {
+   "max": 100.0,
+   "cond": "VEB 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  }
+ },
+ "curves": {
+  "ft_vs_ic": {
+   "x": "ic_A",
+   "y": "ft_MHz",
+   "points": [
+    [
+     0.0009994,
+     39.99
+    ],
+    [
+     0.001584,
+     56.17
+    ],
+    [
+     0.001999,
+     64.97
+    ],
+    [
+     0.00223,
+     68.76
+    ],
+    [
+     0.003633,
+     85.17
+    ],
+    [
+     0.005496,
+     99.96
+    ],
+    [
+     0.007759,
+     119.8
+    ],
+    [
+     0.009995,
+     134.9
+    ],
+    [
+     0.01087,
+     139.5
+    ],
+    [
+     0.01568,
+     158.0
+    ],
+    [
+     0.02131,
+     173.0
+    ],
+    [
+     0.02252,
+     175.4
+    ],
+    [
+     0.03122,
+     186.2
+    ],
+    [
+     0.03632,
+     190.7
+    ],
+    [
+     0.05502,
+     198.4
+    ],
+    [
+     0.05739,
+     198.2
+    ],
+    [
+     0.09508,
+     184.0
+    ],
+    [
+     0.1196,
+     161.5
+    ],
+    [
+     0.16,
+     128.0
+    ],
+    [
+     0.1771,
+     112.2
+    ],
+    [
+     0.2,
+     89.96
+    ]
+   ],
+   "cond": "VCE 5 V, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Fig.6",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.6% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "same_as": "BC817-16W (Taiwan Semiconductor)"
+  },
+  "vbe_sat_vs_ic_150C": {
+   "x": "ic_A",
+   "y": "vbe_V",
+   "points": [
+    [
+     0.0001,
+     0.2599
+    ],
+    [
+     0.0004501,
+     0.3008
+    ],
+    [
+     0.001,
+     0.3299
+    ],
+    [
+     0.00128,
+     0.3406
+    ],
+    [
+     0.004063,
+     0.3944
+    ],
+    [
+     0.009046,
+     0.4343
+    ],
+    [
+     0.01744,
+     0.4691
+    ],
+    [
+     0.03749,
+     0.5147
+    ],
+    [
+     0.06733,
+     0.5672
+    ],
+    [
+     0.1139,
+     0.6218
+    ],
+    [
+     0.179,
+     0.6659
+    ],
+    [
+     0.2529,
+     0.7119
+    ],
+    [
+     0.395,
+     0.7763
+    ],
+    [
+     0.7995,
+     0.8799
+    ]
+   ],
+   "cond": "IC/IB 10, 150 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Fig.7",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.6% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "same_as": "BC817-16W (Taiwan Semiconductor)"
+  },
+  "vbe_sat_vs_ic": {
+   "x": "ic_A",
+   "y": "vbe_V",
+   "points": [
+    [
+     0.0001,
+     0.5499
+    ],
+    [
+     0.000487,
+     0.5843
+    ],
+    [
+     0.001334,
+     0.6058
+    ],
+    [
+     0.006264,
+     0.6366
+    ],
+    [
+     0.007499,
+     0.6412
+    ],
+    [
+     0.03645,
+     0.6981
+    ],
+    [
+     0.07943,
+     0.7358
+    ],
+    [
+     0.1881,
+     0.809
+    ],
+    [
+     0.2432,
+     0.8451
+    ],
+    [
+     0.4933,
+     0.9505
+    ],
+    [
+     0.7995,
+     1.03
+    ]
+   ],
+   "cond": "IC/IB 10, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Fig.7",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.6% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "same_as": "BC817-16W (Taiwan Semiconductor)"
+  },
+  "vbe_sat_vs_ic_m50C": {
+   "x": "ic_A",
+   "y": "vbe_V",
+   "points": [
+    [
+     0.0001,
+     0.7499
+    ],
+    [
+     0.001999,
+     0.7685
+    ],
+    [
+     0.007752,
+     0.7769
+    ],
+    [
+     0.01821,
+     0.7906
+    ],
+    [
+     0.05,
+     0.8199
+    ],
+    [
+     0.1105,
+     0.8794
+    ],
+    [
+     0.1328,
+     0.8975
+    ],
+    [
+     0.2433,
+     0.9605
+    ],
+    [
+     0.4751,
+     1.035
+    ],
+    [
+     0.7995,
+     1.1
+    ]
+   ],
+   "cond": "IC/IB 10, -50 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Fig.7",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.6% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "same_as": "BC817-16W (Taiwan Semiconductor)"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "hfe_vs_ic",
+   "reason": "Drawn once for all gain groups of the sheet, without saying for which; not taken over."
+  },
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The labels of the figure give the lowest voltage to the highest temperature, against the maker's other sheets of this type; not taken over."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "The sheet gives the base voltage in saturation only, as a figure (vbe_sat_vs_ic)."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The sheet gives the base voltage in saturation only, as a figure (vbe_sat_vs_ic)."
+  },
+  {
+   "key": "cob_pF",
+   "reason": "The sheet gives no capacitances."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "The sheet gives no capacitances."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The sheet gives no capacitances."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the junction limit as a rating only, not as an operating limit (tj_abs_max_C)."
+  }
+ ],
+ "notes": []
+}

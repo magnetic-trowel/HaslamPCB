@@ -1,0 +1,189 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LTVS16H5.0T5G",
+ "manufacturer": "LRC (Leshan Radio)",
+ "class": "protection",
+ "status": "research record",
+ "summary": "LTVS16H5.0T5G: one-line 5 V, 800 pF, 100 A unidirectional surge protection diode in 1.6 x 1.0 mm; stand-off 5 V, clamps at 15 V max at 80 A (8/20 us pulse), 800 pF.",
+ "family": "LRC LTVS16H5.0T5G",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cbade4f67581415e82eec999e8002243.pdf?productCode=C172440",
+   "revision": "LTVS16H5.0T5G, May,2015 Rev.O",
+   "retrieved": "2026-12-25",
+   "sha256": "b42a647c950275b74edc67e49611a2087b8cb573b0075a3b67942592cf518de5"
+  }
+ ],
+ "package": {
+  "name": "DFN1610-2 (LRC)",
+  "body_mm": [
+   1.6,
+   1.0,
+   0.55
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.61,
+    0,
+    0.62,
+    1.0
+   ],
+   [
+    2,
+    0.61,
+    0,
+    0.62,
+    1.0
+   ]
+  ],
+  "loc": "p. 3 \"Suggested Land Pattern\": pads 0.62 x 1.00 mm, centres 1.22 mm apart, 1.85 mm over both; body nominal, height maximum",
+  "note": "Pin 1 is the cathode band; bidirectional types have no band.",
+  "pins": {
+   "1": "K (cathode)",
+   "2": "A (anode)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.0,
+   "max": 7.8,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 2.0,
+   "cond": "5 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cj_pF": {
+   "max": 800.0,
+   "cond": "0 V, 1 MHz; the table marks it as the maximum, the figure starts there",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 100.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 1250.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, symbol TJ",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_10A_V": {
+   "max": 8.5,
+   "cond": "10 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 15.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 80.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     10.0,
+     8.5
+    ],
+    [
+     80.0,
+     15.0
+    ]
+   ],
+   "cond": "8/20 us pulse, maxima",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The labels of the capacitance axis are not evenly spaced (600, 750, 800 at equal steps); the figure was not taken."
+  },
+  {
+   "key": "vf_V",
+   "reason": "The sheet gives no forward voltage."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

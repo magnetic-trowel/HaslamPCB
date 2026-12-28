@@ -1,0 +1,236 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESDSB3V3LB-TP",
+ "manufacturer": "MCC (Micro Commercial Components)",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESDSB3V3LB-TP: one-line 3.3 V, 95 pF bidirectional ESD protector in DFN1006; stand-off 3.3 V, clamps at 7 V typical at 60 A (8/20 us pulse), 95 pF.",
+ "family": "MCC (Micro Commercial Components) ESDSB3V3LB",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.mccsemi.com/pdf/Products/ESDSB3V3LB(DFN1006-2).pdf",
+   "revision": "ESDSB3V3LB, Rev.3-2-12012020",
+   "retrieved": "2026-12-25",
+   "sha256": "a024702c202950bc2d9a0c54d85a340863cb508a9a6594c0769bf0e3edaf5454"
+  }
+ ],
+ "package": {
+  "name": "DFN1006-2 (MCC)",
+  "body_mm": [
+   1.0,
+   0.6,
+   0.55
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.4,
+    0,
+    0.5,
+    0.6
+   ],
+   [
+    2,
+    0.4,
+    0,
+    0.5,
+    0.6
+   ]
+  ],
+  "loc": "\"Suggested Solder Pad Layout\": pads 0.5 x 0.6 mm, 0.3 mm apart, centres 0.8 mm, 1.3 mm over both; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 3.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 3.8,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "3.3 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 95.0,
+   "max": 110.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 60.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 600.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "printed as operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "rdyn_ohm": {
+   "typ": 0.02,
+   "cond": "TLP, 100 ns, 4 to 16 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_1A_V": {
+   "max": 6.0,
+   "cond": "1 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "typ": 4.7
+  },
+  "vclamp_20A_V": {
+   "max": 7.5,
+   "cond": "20 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "typ": 5.5
+  },
+  "vclamp_V": {
+   "max": 10.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "typ": 7.0
+  },
+  "vclamp_at_A": {
+   "typ": 60.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     6.0
+    ],
+    [
+     20.0,
+     7.5
+    ],
+    [
+     60.0,
+     10.0
+    ]
+   ],
+   "cond": "8/20 us pulse, maxima",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     94.0
+    ],
+    [
+     0.5664,
+     86.63
+    ],
+    [
+     1.084,
+     80.37
+    ],
+    [
+     1.601,
+     75.78
+    ],
+    [
+     2.449,
+     71.43
+    ],
+    [
+     3.733,
+     67.61
+    ],
+    [
+     4.798,
+     66.2
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "read by eye from the rendered page, about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,269 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SML-E12U8W",
+ "manufacturer": "Rohm",
+ "class": "led",
+ "chips": {
+  "red": [
+   "2",
+   "1"
+  ]
+ },
+ "status": "research record",
+ "summary": "SML-E12U8W: LED, red, AlGaInP, 0603 (1608 metric).",
+ "family": "Rohm SML-E12, 0603 chip LED",
+ "variants": [
+  {
+   "mpn": "SML-E12V8W",
+   "note": "own record"
+  },
+  {
+   "mpn": "SML-E12U8W",
+   "note": "this record"
+  },
+  {
+   "mpn": "SML-E12D8W",
+   "note": "own record"
+  },
+  {
+   "mpn": "SML-E12Y8W",
+   "note": "own record"
+  },
+  {
+   "mpn": "SML-E12M8W",
+   "note": "own record"
+  },
+  {
+   "mpn": "SML-E12P8W",
+   "note": "own record"
+  },
+  {
+   "mpn": "SML-E12UW",
+   "note": "own record"
+  },
+  {
+   "mpn": "SML-E12DW",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d53de4562c1db5bd146010d3d5ad81c8.pdf?productCode=C510294",
+   "revision": "Rev.015",
+   "retrieved": "2026-12-25",
+   "sha256": "60183ddd4ff59c8109c7213fd1cf79adb1cce12915f9416d01004e0648fa6860",
+   "note": "copy of the maker's sheet kept by LCSC under C510294"
+  }
+ ],
+ "package": {
+  "name": "0603 (1608 metric)",
+  "body_mm": [
+   1.6,
+   0.8,
+   0.4
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.825,
+    0,
+    0.8,
+    0.8
+   ],
+   [
+    2,
+    0.825,
+    0,
+    0.8,
+    0.8
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "K",
+   "2": "A"
+  },
+  "src": "ds",
+  "loc": "p. 1 recommended pads, length, width and gap 0.8 0.8 0.85 mm; body 1.6 x 0.8, height 0.36 +0.04"
+ },
+ "params": {
+  "vf_V": {
+   "typ": 2.2,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "typ": 20.0,
+   "cond": "of the values of vf_V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "if_max_mA": {
+   "max": 20.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "ifp_max_mA": {
+   "max": 100.0,
+   "cond": "1/10 duty, 1 kHz",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vr_max_V": {
+   "max": 5.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "ir_uA": {
+   "max": 10.0,
+   "cond": "VR = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.054,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "wavelength_nm": {
+   "min": 615.0,
+   "typ": 620.0,
+   "max": 625.0,
+   "cond": "dominant, 20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "intensity_mcd": {
+   "min": 25.0,
+   "typ": 63.0,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0009997,
+     1.8
+    ],
+    [
+     0.001759,
+     1.857
+    ],
+    [
+     0.002732,
+     1.9
+    ],
+    [
+     0.00451,
+     1.954
+    ],
+    [
+     0.007354,
+     2.022
+    ],
+    [
+     0.01065,
+     2.083
+    ],
+    [
+     0.01325,
+     2.123
+    ],
+    [
+     0.016,
+     2.159
+    ],
+    [
+     0.01999,
+     2.2
+    ]
+   ],
+   "cond": "25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig. 1",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.4% of the frame width; reading error about 0.5 % of full scale",
+   "same_as": "SML-E12D8W"
+  },
+  "if_max_vs_temperature": {
+   "x": "T_C",
+   "y": "if_max_mA",
+   "points": [
+    [
+     -40.0,
+     20.0
+    ],
+    [
+     40.04,
+     20.0
+    ],
+    [
+     85.0,
+     7.704
+    ]
+   ],
+   "cond": "continuous current against the ambient temperature",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig. 4",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale",
+   "same_as": "SML-E12D8W"
+  }
+ },
+ "notes": [
+  "The pads carry no numbers in the sheet: 1 is the cathode, at the mark."
+ ],
+ "gaps": [
+  {
+   "key": "cj_pF",
+   "reason": "The sheet prints no capacitance."
+  },
+  {
+   "key": "vf_tempco_mV_K",
+   "reason": "The sheet prints no temperature coefficient."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range, no junction temperature."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet prints no thermal resistance."
+  },
+  {
+   "key": "viewing_angle_deg",
+   "reason": "The sheet draws the pattern and states no angle."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

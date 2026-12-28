@@ -1,0 +1,191 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RCLAMP0521PATCT",
+ "manufacturer": "Semtech",
+ "class": "protection",
+ "status": "research record",
+ "summary": "RCLAMP0521PATCT: one-line 5 V, 0.3 pF bidirectional ESD protection diode in SLP1006P2; stand-off 5 V, clamps at 25 V max at 4 A (8/20 us pulse), 0.3 pF.",
+ "family": "Semtech RClamp0521PA",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0a9963b7024e4176b36f9a934366ce13.pdf?productCode=C117554",
+   "revision": "RClamp0521PA, Revision 03/18/2010",
+   "retrieved": "2026-12-25",
+   "sha256": "13d78249c88f957e226dfe8ab9bb4bcc0bd736655d868327df11079679844074"
+  }
+ ],
+ "package": {
+  "name": "SLP1006P2 (Semtech RClamp0521PA)",
+  "body_mm": [
+   1.0,
+   0.6,
+   0.5
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.425,
+    0,
+    0.55,
+    0.6
+   ],
+   [
+    2,
+    0.425,
+    0,
+    0.55,
+    0.6
+   ]
+  ],
+  "loc": "p. 5 \"Land Pattern - SLP1006P2\": pads 0.55 x 0.60 mm, gap 0.30 mm, centres 0.85 mm apart, 1.40 mm over both; p. 1 body, maxima",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.0,
+   "typ": 9.3,
+   "max": 11.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.025,
+   "max": 1.0,
+   "cond": "5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.3,
+   "max": 0.5,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 4.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 100.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 8.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "operating temperature, symbol TJ",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vclamp_1A_V": {
+   "max": 15.0,
+   "cond": "1 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 25.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 4.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     15.0
+    ],
+    [
+     4.0,
+     25.0
+    ]
+   ],
+   "cond": "8/20 us pulse, maxima",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The normalised figure stays within 3 % of the value at 0 V; it was not taken."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "The typical figure on p. 3 lies below the table: 13.8 V at 1 A and 20.2 V at 3.7 A."
+ ]
+}

@@ -1,0 +1,299 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PJS6414",
+ "manufacturer": "Panjit",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "20 V N-channel MOSFET in SOT-23-6; 29 / 36 mohm typ/max at VGS 4.5 V, Qg 4.1 nC at 4.5 V, VGS max 12 V, 6.6 A continuous.",
+ "family": "Panjit PJS series advanced trench process MOSFET (SOT-23 6L)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.panjit.com.tw/upload/datasheet/PJS6414.pdf",
+   "revision": "PJS6414-REV.04, January 20,2022",
+   "retrieved": "2026-12-25",
+   "sha256": "5deb8e4dda165d959aeec047d58256462e3a98b66130f0ab06ecaa1f139f265f"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6 (SOT-23 6L, Panjit)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "D",
+   "2": "D",
+   "3": "G",
+   "4": "S",
+   "5": "D",
+   "6": "D"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.95,
+    1.125,
+    0.6,
+    0.95
+   ],
+   [
+    2,
+    0.0,
+    1.125,
+    0.6,
+    0.95
+   ],
+   [
+    3,
+    0.95,
+    1.125,
+    0.6,
+    0.95
+   ],
+   [
+    4,
+    0.95,
+    -1.125,
+    0.6,
+    0.95
+   ],
+   [
+    5,
+    0.0,
+    -1.125,
+    0.6,
+    0.95
+   ],
+   [
+    6,
+    -0.95,
+    -1.125,
+    0.6,
+    0.95
+   ]
+  ],
+  "loc": "p. 5 \"Mounting Pad Layout\": pads 0.60 x 0.95 mm, pitch 0.95, rows 2.25 apart, 3.20 over all. Body (p. 1): middles of 2.80-3.00 x 1.50-1.70, height is the 1.45 maximum; origin at the pattern centre, y down",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 20.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vgs_max_V": {
+   "max": 12.0,
+   "min": -12.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_A": {
+   "max": 6.6,
+   "cond": "continuous, TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "idm_A": {
+   "max": 26.4,
+   "cond": "pulsed",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "pd_W": {
+   "max": 2.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 62.5,
+   "cond": "junction to ambient, given as typical, on a 1 in2 copper pad",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "bvdss_V": {
+   "min": 20.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 0.5,
+   "typ": 0.74,
+   "max": 1.2,
+   "cond": "VDS = VGS, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "typ": 10.0,
+   "max": 100.0,
+   "cond": "VGS 12 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_uA": {
+   "typ": 0.01,
+   "max": 1.0,
+   "cond": "VDS 20 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 29.0,
+   "max": 36.0,
+   "cond": "VGS 4.5 V, ID 6.6 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_2V5_mohm": {
+   "typ": 40.0,
+   "max": 52.0,
+   "cond": "VGS 2.5 V, ID 4.1 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_1V8_mohm": {
+   "typ": 66.0,
+   "max": 92.0,
+   "cond": "VGS 1.8 V, ID 1.9 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "typ": 0.73,
+   "max": 1.2,
+   "cond": "IS 1 A, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 400.0,
+   "cond": "VDS 10 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 54.0,
+   "cond": "VDS 10 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 40.0,
+   "cond": "VDS 10 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 4.1,
+   "cond": "VDS 10 V, ID 6.6 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 1.1,
+   "cond": "VDS 10 V, ID 6.6 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 0.7,
+   "cond": "VDS 10 V, ID 6.6 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 14.0,
+   "cond": "VDS 10 V, VGS 4.5 V, ID 6.6 A, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 10.0,
+   "cond": "VDS 10 V, VGS 4.5 V, ID 6.6 A, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 30.0,
+   "cond": "VDS 10 V, VGS 4.5 V, ID 6.6 A, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 7.0,
+   "cond": "VDS 10 V, VGS 4.5 V, ID 6.6 A, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "is_A": {
+   "max": 2.0,
+   "cond": "continuous body diode current",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The figures of this sheet are bitmaps; not digitized."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "The figures of this sheet are bitmaps; not digitized."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "The figures of this sheet are bitmaps; not digitized."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "The figures of this sheet are bitmaps; not digitized."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "The figures of this sheet are bitmaps; not digitized."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "No Coss curve to integrate."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "The sheet gives no reverse-recovery charge."
+  },
+  {
+   "key": "theta_jc_K_W",
+   "reason": "No junction-to-case value; only junction to ambient."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": []
+}

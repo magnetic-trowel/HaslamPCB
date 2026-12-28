@@ -1,0 +1,201 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "2SD669A (JSCJ)",
+ "manufacturer": "JSCJ",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "2SD669A (JSCJ): 160 V 1.5 A NPN transistor in TO-126C; hFE 60-200 (IC 150 mA), VCE(sat) 1 V max (IC 500 mA, IB 50 mA), no SPICE model.",
+ "family": "JSCJ 2SD669A (JSCJ)",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6a17b60cab444837b99a308c74f42a9e.pdf?productCode=C9658",
+   "revision": "C, Nov 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "2400074381efdaa0206b744b1357aaf540e1c9f59aa2b7512fc0e9633c3e4c99"
+  }
+ ],
+ "package": {
+  "name": "TO-126C (JSCJ)",
+  "body_mm": [
+   11.0,
+   8.0,
+   3.4
+  ],
+  "pins": {
+   "1": "E",
+   "2": "C",
+   "3": "B"
+  },
+  "loc": "p. 1 pin list; p. 2 outline (middles of D, E and A); the height is the largest value of the outline",
+  "note": "Through-hole; pitch 2.28.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 160.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 180.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 5.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 1.5,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 1.0,
+   "cond": "TA 25 C, the sheet states no board",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction and storage",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "hfe_ratio": {
+   "min": 60.0,
+   "max": 200.0,
+   "cond": "IC 150 mA, VCE 5 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.15,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "method": "text"
+  },
+  "hfe_500mA_ratio": {
+   "min": 30.0,
+   "cond": "IC 500 mA, VCE 5 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vce_sat_V": {
+   "max": 1.0,
+   "cond": "IC 500 mA, IB 50 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.5,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 10.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "method": "computed"
+  },
+  "vbe_on_V": {
+   "max": 1.5,
+   "cond": "IC 150 mA, VCE 5 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "typ": 140.0,
+   "cond": "IC 150 mA, VCE 5 V; the sheet states no frequency",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "cob_pF": {
+   "typ": 14.0,
+   "cond": "VCB 10 V, IE 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "icbo_uA": {
+   "max": 10.0,
+   "cond": "VCB 160 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "iebo_uA": {
+   "max": 10.0,
+   "cond": "VEB 4 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "hfe_vs_ic",
+   "reason": "The sheet draws no curves."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The sheet draws no curves."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The sheet draws no curves."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The sheet draws no curves."
+  },
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives a power rating only."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "Through-hole part: the data sheet gives no hole pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the junction limit as a rating only, not as an operating limit (tj_abs_max_C)."
+  }
+ ],
+ "notes": [
+  "Sold in gain groups B (60 to 120) and C (100 to 200) at 150 mA."
+ ]
+}

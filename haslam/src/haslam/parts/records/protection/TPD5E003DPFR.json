@@ -1,0 +1,369 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPD5E003DPFR",
+ "manufacturer": "TI",
+ "class": "protection",
+ "status": "research record",
+ "summary": "TPD5E003DPFR: five-line 10 pF ESD protector in 1 x 1 mm; stand-off 5 V, clamps at 16.3 V typical at 10 A (100 ns transmission line pulse), 10 pF.",
+ "family": "TI TPD5E003, five-line ESD protection array",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpd5e003.pdf",
+   "revision": "SLVSBQ6B, December 2012, revised September 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "8932954a498974b09f73c43dafdde7d1fe2f470f6a85ec4671b465599bb60df6"
+  }
+ ],
+ "package": {
+  "name": "X2SON-6 (DPF0006A)",
+  "body_mm": [
+   1.0,
+   1.0,
+   0.4
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.525,
+    -0.35,
+    0.35,
+    0.17
+   ],
+   [
+    2,
+    -0.525,
+    0.0,
+    0.35,
+    0.17
+   ],
+   [
+    3,
+    -0.525,
+    0.35,
+    0.35,
+    0.17
+   ],
+   [
+    4,
+    0.525,
+    0.35,
+    0.35,
+    0.17
+   ],
+   [
+    5,
+    0.525,
+    0.0,
+    0.35,
+    0.17
+   ],
+   [
+    6,
+    0.525,
+    -0.35,
+    0.35,
+    0.17
+   ]
+  ],
+  "loc": "example board layout DPF0006A: pads 0.35 x 0.17 mm, pitch 0.35, rows 1.05 mm apart; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "GND",
+   "3": "I/O 2",
+   "4": "I/O 3",
+   "5": "I/O 4",
+   "6": "I/O 5"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ],
+   [
+    "avalanche",
+    "3",
+    "2"
+   ],
+   [
+    "avalanche",
+    "4",
+    "2"
+   ],
+   [
+    "avalanche",
+    "5",
+    "2"
+   ],
+   [
+    "avalanche",
+    "6",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "0.1 uA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.0,
+   "typ": 7.0,
+   "max": 8.5,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.01,
+   "max": 0.1,
+   "cond": "5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.8,
+   "max": 1.0,
+   "cond": "I/O to GND, TLP between 6 and 10 A",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rdyn_negative_ohm": {
+   "typ": 0.3,
+   "max": 0.4,
+   "cond": "GND to I/O, TLP between 6 and 10 A",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "cj_pF": {
+   "min": 8.0,
+   "typ": 10.0,
+   "max": 12.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "cj_2p5V_pF": {
+   "min": 5.6,
+   "typ": 7.0,
+   "max": 8.4,
+   "cond": "2.5 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 246.7,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 3.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 40.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_6A_V": {
+   "typ": 13.0,
+   "cond": "6 A, 100 ns transmission line pulse, I/O to GND",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics",
+   "max": 15.6
+  },
+  "vclamp_V": {
+   "typ": 16.3,
+   "cond": "100 ns transmission line pulse, I/O to GND",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics",
+   "max": 19.5
+  },
+  "vclamp_at_A": {
+   "typ": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     8.128
+    ],
+    [
+     1,
+     8.978
+    ],
+    [
+     2,
+     9.758
+    ],
+    [
+     3,
+     10.52
+    ],
+    [
+     4,
+     11.3
+    ],
+    [
+     5,
+     12.14
+    ],
+    [
+     6,
+     13.02
+    ],
+    [
+     8,
+     14.65
+    ],
+    [
+     10,
+     16.31
+    ],
+    [
+     12,
+     17.99
+    ],
+    [
+     14,
+     19.63
+    ],
+    [
+     16,
+     21.24
+    ],
+    [
+     18,
+     22.91
+    ],
+    [
+     20,
+     24.62
+    ],
+    [
+     24,
+     27.81
+    ],
+    [
+     28,
+     31.12
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, I/O to GND, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     10.01
+    ],
+    [
+     0.374,
+     9.054
+    ],
+    [
+     0.6241,
+     8.57
+    ],
+    [
+     1.062,
+     8.023
+    ],
+    [
+     1.562,
+     7.567
+    ],
+    [
+     2.187,
+     7.143
+    ],
+    [
+     3.0,
+     6.733
+    ],
+    [
+     3.938,
+     6.374
+    ],
+    [
+     5.001,
+     6.056
+    ]
+   ],
+   "cond": "I/O to GND, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient temperature range is given (-40 to 125 C)."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No model was looked up: TI offers IBIS or S-parameter files for some of these parts on the product pages."
+  }
+ ],
+ "notes": []
+}

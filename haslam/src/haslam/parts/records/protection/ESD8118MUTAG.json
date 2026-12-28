@@ -1,0 +1,468 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESD8118MUTAG",
+ "manufacturer": "onsemi",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESD8118MUTAG: eight-line 0.3 pF 3.3 V ESD protector for HDMI 2.0; stand-off 3.3 V, clamps at 11.4 V typical at 16 A (100 ns transmission line pulse), 0.3 pF.",
+ "family": "onsemi ESD8118, eight-line low capacitance ESD protection array",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/esd8118-d.pdf",
+   "revision": "ESD8118/D, November 2017, Rev. 1",
+   "retrieved": "2026-12-25",
+   "sha256": "dd84c4fb837a5d134d137b1ea8be94b140e587307d66311371983ae91ffb92e5"
+  }
+ ],
+ "package": {
+  "name": "UDFN-10 3.2 x 1.2 (onsemi CASE 517CY)",
+  "body_mm": [
+   3.2,
+   1.2,
+   0.55
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.5,
+    -1.3925,
+    0.4,
+    0.28
+   ],
+   [
+    2,
+    -0.375,
+    -0.905,
+    0.65,
+    0.28
+   ],
+   [
+    3,
+    -0.5,
+    -0.4175,
+    0.4,
+    0.28
+   ],
+   [
+    4,
+    -0.5,
+    0.4175,
+    0.4,
+    0.28
+   ],
+   [
+    5,
+    -0.375,
+    0.905,
+    0.65,
+    0.28
+   ],
+   [
+    6,
+    -0.5,
+    1.3925,
+    0.4,
+    0.28
+   ],
+   [
+    7,
+    0.5,
+    1.3925,
+    0.4,
+    0.28
+   ],
+   [
+    8,
+    0.5,
+    0.4175,
+    0.4,
+    0.28
+   ],
+   [
+    9,
+    0.5,
+    -0.4175,
+    0.4,
+    0.28
+   ],
+   [
+    10,
+    0.5,
+    -1.3925,
+    0.4,
+    0.28
+   ]
+  ],
+  "loc": "case outline 517CY \"Recommended soldering footprint\": pads 0.40 x 0.28 mm (pins 2 and 5 0.65 mm), inner pads 0.835 mm apart, the others at pitch 0.4875, 1.40 mm over both rows; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "GND",
+   "3": "I/O 2",
+   "4": "I/O 3",
+   "5": "GND",
+   "6": "I/O 4",
+   "7": "I/O 5",
+   "8": "I/O 6",
+   "9": "I/O 7",
+   "10": "I/O 8"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ],
+   [
+    "avalanche",
+    "3",
+    "2"
+   ],
+   [
+    "avalanche",
+    "4",
+    "2"
+   ],
+   [
+    "avalanche",
+    "6",
+    "2"
+   ],
+   [
+    "avalanche",
+    "7",
+    "2"
+   ],
+   [
+    "avalanche",
+    "8",
+    "2"
+   ],
+   [
+    "avalanche",
+    "9",
+    "2"
+   ],
+   [
+    "avalanche",
+    "10",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1",
+   "3",
+   "4",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 3.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 4.0,
+   "typ": 5.0,
+   "cond": "1 mA, I/O to GND",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "3.3 V, I/O to GND",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.35,
+   "cond": "I/O to GND, TLP",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rdyn_negative_ohm": {
+   "typ": 0.44,
+   "cond": "GND to I/O, TLP",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.3,
+   "max": 0.35,
+   "cond": "I/O to GND, 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cj_line_line_pF": {
+   "typ": 0.15,
+   "max": 0.2,
+   "cond": "I/O to I/O, 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_8A_V": {
+   "typ": 8.5,
+   "cond": "8 A, 100 ns transmission line pulse, I/O to GND",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 11.4,
+   "cond": "100 ns transmission line pulse, I/O to GND",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 16.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     5.627
+    ],
+    [
+     1,
+     5.835
+    ],
+    [
+     2,
+     6.319
+    ],
+    [
+     3,
+     6.745
+    ],
+    [
+     4,
+     7.143
+    ],
+    [
+     5,
+     7.534
+    ],
+    [
+     6,
+     7.907
+    ],
+    [
+     8,
+     8.683
+    ],
+    [
+     10,
+     9.389
+    ],
+    [
+     12,
+     10.03
+    ],
+    [
+     14,
+     10.74
+    ],
+    [
+     16,
+     11.39
+    ],
+    [
+     18,
+     12.1
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, I/O to GND, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "vclamp_negative_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     1.357
+    ],
+    [
+     1,
+     1.703
+    ],
+    [
+     2,
+     2.17
+    ],
+    [
+     3,
+     2.622
+    ],
+    [
+     4,
+     3.036
+    ],
+    [
+     5,
+     3.406
+    ],
+    [
+     6,
+     3.832
+    ],
+    [
+     8,
+     4.664
+    ],
+    [
+     10,
+     5.417
+    ],
+    [
+     12,
+     6.42
+    ],
+    [
+     14,
+     7.329
+    ],
+    [
+     16,
+     8.227
+    ],
+    [
+     18,
+     9.292
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, GND to I/O, typical, magnitudes",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     0.2792
+    ],
+    [
+     0.06335,
+     0.2665
+    ],
+    [
+     0.2568,
+     0.2421
+    ],
+    [
+     0.9506,
+     0.243
+    ],
+    [
+     1.145,
+     0.2648
+    ],
+    [
+     1.201,
+     0.2662
+    ],
+    [
+     1.55,
+     0.3075
+    ],
+    [
+     2.25,
+     0.3516
+    ],
+    [
+     2.45,
+     0.3551
+    ],
+    [
+     2.857,
+     0.377
+    ],
+    [
+     3.051,
+     0.3795
+    ],
+    [
+     3.505,
+     0.4101
+    ]
+   ],
+   "cond": "I/O to GND, typical, Figure 11",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale",
+   "note": "As drawn: the line is flat up to about 0.95 V, turns up there and goes on in small steps."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "ipp_A",
+   "reason": "No surge rating."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returned no file under this part's name."
+  }
+ ],
+ "notes": []
+}

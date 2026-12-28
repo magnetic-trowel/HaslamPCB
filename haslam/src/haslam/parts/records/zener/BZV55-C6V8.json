@@ -1,0 +1,267 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BZV55-C6V8",
+ "manufacturer": "Nexperia",
+ "class": "zener",
+ "status": "research record",
+ "summary": "BZV55-C6V8: 6.8 V, 6.4 to 7.2 V, 400 mW Zener diode, MiniMELF, at most 15 ohm at 5 mA.",
+ "family": "Nexperia BZV55 series, voltage regulator diode, hermetically sealed glass, 400 mW",
+ "variants": [
+  {
+   "mpn": "BZV55-C6V8",
+   "note": "this record; the sheet covers the whole series, of which the library holds a few voltages"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/83fd0426b0c64cc2f449df88b04de99a.pdf?productCode=C503440",
+   "revision": "BZV55_SER Rev. 5, 26 January 2011",
+   "retrieved": "2026-12-25",
+   "sha256": "1615551d4d7a75da21bec868368dc2b067d5dbaf13ef2b12e3628ef1e78ed613",
+   "note": "data sheet of the series. It is a copy kept by LCSC."
+  }
+ ],
+ "params": {
+  "vz_V": {
+   "min": 6.4,
+   "typ": 6.8,
+   "max": 7.2,
+   "cond": "5 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics",
+   "note": "the table prints the minimum and maximum only; the typical value is the voltage of the type designation"
+  },
+  "vz_at_mA": {
+   "typ": 5.0,
+   "cond": "test current of vz_V and zz_ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "zz_ohm": {
+   "typ": 6.0,
+   "max": 15.0,
+   "cond": "5 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "zzk_ohm": {
+   "typ": 30.0,
+   "max": 80.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "zzk_at_mA": {
+   "typ": 1.0,
+   "cond": "test current of zzk_ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 2.0,
+   "cond": "VR 4 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 Table 7"
+  },
+  "ir_at_V": {
+   "typ": 4.0,
+   "cond": "test voltage of ir_uA",
+   "src": "ds",
+   "loc": "p. 3 Table 7"
+  },
+  "tempco_mV_K": {
+   "min": 1.2,
+   "typ": 3.0,
+   "max": 4.5,
+   "cond": "at 5 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 0.9,
+   "cond": "10 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "max": 10.0,
+   "cond": "test current of vf_V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cj_pF": {
+   "max": 200.0,
+   "cond": "VR 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.4,
+   "cond": "Tamb up to 50 C (note 2 of the table names the board)",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 380.0,
+   "cond": "in free air (note 1 of the table names the board)",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 200.0,
+   "cond": "junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "izsm_A": {
+   "max": 6.0,
+   "cond": "non-repetitive, tp 100 us square wave, Tj 25 C before the surge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 40.0,
+   "cond": "non-repetitive, tp 100 us square wave, Tj 25 C before the surge (PZSM)",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_jsp_K_W": {
+   "max": 300.0,
+   "cond": "junction to solder point",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  }
+ },
+ "curves": {
+  "zz_vs_iz": {
+   "x": "iz_mA",
+   "y": "zz_ohm",
+   "points": [
+    [
+     1.0,
+     30.0
+    ],
+    [
+     5.0,
+     6.0
+    ]
+   ],
+   "cond": "25 C, typical, the two test currents of the table",
+   "src": "ds",
+   "method": "table",
+   "loc": "p. 4 Table 8"
+  },
+  "vz_vs_iz": {
+   "x": "iz_mA",
+   "y": "vz_V",
+   "points": [
+    [
+     1.0,
+     6.7517
+    ],
+    [
+     2.0,
+     6.7725
+    ],
+    [
+     5.0,
+     6.8
+    ]
+   ],
+   "src": "ds",
+   "method": "computed",
+   "loc": "p. 4 Table 8",
+   "cond": "25 C at the junction, typical: nominal voltage at 5 mA plus the integral of zz_vs_iz, a power law between the two currents"
+  },
+  "vf_vs_if": {
+   "x": "if_mA",
+   "y": "vf_V",
+   "points": [
+    [
+     10,
+     0.7871
+    ],
+    [
+     20,
+     0.8202
+    ],
+    [
+     30,
+     0.8402
+    ],
+    [
+     50,
+     0.8686
+    ],
+    [
+     70,
+     0.89
+    ],
+    [
+     100,
+     0.9162
+    ],
+    [
+     200,
+     0.9787
+    ]
+   ],
+   "cond": "25 C, typical, one curve for the series",
+   "loc": "p. 7 Fig 3",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "10 mV: half the width of the drawn line and of the labels' fit",
+   "same_as": "BZV55-C12"
+  }
+ },
+ "package": {
+  "name": "MiniMELF (Nexperia SOD80C)",
+  "body_mm": [
+   3.7,
+   1.6,
+   1.6
+  ],
+  "pins": {
+   "1": "cathode",
+   "2": "anode"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.65,
+    0,
+    1.0,
+    1.7
+   ],
+   [
+    2,
+    1.65,
+    0,
+    1.0,
+    1.7
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 8 Fig. 6 outline, maxima, marking band; pin 1 cathode from p. 2 pinning table. p. 9 Fig. 7 reflow footprint: solder lands 1.70 mm wide, 2.30 mm between them and 4.30 mm over both, so 1.00 mm long with centres 3.30 mm apart; the 0.90 x 1.60 mm of the same drawing is the paste"
+ },
+ "gaps": [
+  {
+   "key": "cj_vs_vr",
+   "reason": "the sheet gives capacitance at VR 0 V only"
+  },
+  {
+   "key": "spice_model",
+   "reason": "the maker's product pages and its folder of SPICE models refuse automated requests (403)"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ]
+}

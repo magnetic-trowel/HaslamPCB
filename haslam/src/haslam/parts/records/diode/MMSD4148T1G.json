@@ -1,0 +1,537 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MMSD4148T1G",
+ "manufacturer": "onsemi",
+ "class": "diode",
+ "status": "research record",
+ "summary": "MMSD4148T1G: 100 V 200 mA switching diode in SOD-123; VF 1 V max (IF 10 mA), IR 5 uA max at 25 C, CJ 4 pF, no SPICE model.",
+ "family": "onsemi MMSD4148, switching diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mmsd4148t1-d.pdf",
+   "revision": "Rev. 14, November 2025",
+   "retrieved": "2026-12-24",
+   "sha256": "b71ba04f82fd353fc409bdd905e87e6b78000a728457c92026bee3c86c47b1bd"
+  }
+ ],
+ "package": {
+  "name": "SOD-123 (onsemi CASE 425)",
+  "body_mm": [
+   2.84,
+   1.8,
+   1.35
+  ],
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.635,
+    0,
+    0.91,
+    1.22
+   ],
+   [
+    2,
+    1.635,
+    0,
+    0.91,
+    1.22
+   ]
+  ],
+  "loc": "case outline 425 \"Recommended mounting footprint\": pads 0.91 x 1.22 mm, centres 3.27 mm apart; body maxima",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 100.0,
+   "cond": "continuous reverse voltage",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 0.2,
+   "cond": "forward current; no half-wave average rating is given",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifrm_A": {
+   "max": 0.5,
+   "cond": "repetitive peak, 1 s pulse wave, duty 66 %",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 1.0,
+   "cond": "t < 1 s; the footnote calls the surge row typical values",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_1us_A": {
+   "max": 2.0,
+   "cond": "t = 1 us; the footnote calls the surge row typical values",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.425,
+   "cond": "25 C ambient, FR-5, 1 oz copper, 1 inch pad",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating and storage junction temperature",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "v_br_V": {
+   "min": 100.0,
+   "cond": "IR 100 uA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vf_V": {
+   "max": 1.0,
+   "cond": "IF 10 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "MMBD914LT1G"
+  },
+  "ir_uA": {
+   "max": 5.0,
+   "cond": "VR 75 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "MMBD914LT1G"
+  },
+  "ir_20V_uA": {
+   "max": 0.025,
+   "cond": "VR 20 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "MMBD914LT1G"
+  },
+  "cj_pF": {
+   "max": 4.0,
+   "cond": "VR 0 V, 1.0 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "trr_ns": {
+   "max": 4.0,
+   "cond": "IF = IR = 10 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "theta_K_W": {
+   "max": 290.0,
+   "cond": "junction to ambient, FR-5, 1 oz copper, 1 inch pad; no junction-to-lead value",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 290.0,
+   "cond": "junction to ambient, FR-5, 1 oz copper, 1 inch pad",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "qc_nC": {
+   "typ": 0.00439,
+   "cond": "junction charge, integral of the typical capacitance curve from 0 to 7.97 V",
+   "src": "ds",
+   "loc": "p. 3 Figure 4. Capacitance",
+   "method": "computed"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.6888,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TA 25 C typical, max residual 23.1 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.005-0.05 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 3.294,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TA 25 C typical, max residual 23.1 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.005-0.05 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_85C_V": {
+   "typ": 0.5758,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TA 85 C typical, max residual 28.1 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_85C over 0.005-0.05 A",
+   "method": "fit"
+  },
+  "rd_fit_85C_ohm": {
+   "typ": 3.817,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TA 85 C typical, max residual 28.1 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_85C over 0.005-0.05 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if_85C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0001047,
+     0.3639
+    ],
+    [
+     0.0002265,
+     0.4014
+    ],
+    [
+     0.0003613,
+     0.4252
+    ],
+    [
+     0.0008609,
+     0.4705
+    ],
+    [
+     0.001585,
+     0.5033
+    ],
+    [
+     0.003162,
+     0.5431
+    ],
+    [
+     0.006607,
+     0.5876
+    ],
+    [
+     0.01491,
+     0.6429
+    ],
+    [
+     0.02723,
+     0.693
+    ],
+    [
+     0.04121,
+     0.7328
+    ],
+    [
+     0.09661,
+     0.8417
+    ]
+   ],
+   "cond": "TA 85 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 2. Forward Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0001047,
+     0.4869
+    ],
+    [
+     0.0001799,
+     0.5127
+    ],
+    [
+     0.0003262,
+     0.5406
+    ],
+    [
+     0.0007328,
+     0.5806
+    ],
+    [
+     0.001396,
+     0.6122
+    ],
+    [
+     0.00296,
+     0.6531
+    ],
+    [
+     0.004898,
+     0.6813
+    ],
+    [
+     0.007328,
+     0.7035
+    ],
+    [
+     0.01499,
+     0.7482
+    ],
+    [
+     0.03589,
+     0.8136
+    ],
+    [
+     0.09661,
+     0.9283
+    ]
+   ],
+   "cond": "TA 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 2. Forward Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "BAS16HT1G"
+  },
+  "vf_vs_if_m40C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0001035,
+     0.6274
+    ],
+    [
+     0.0002018,
+     0.6555
+    ],
+    [
+     0.0003428,
+     0.6778
+    ],
+    [
+     0.0007674,
+     0.7129
+    ],
+    [
+     0.001531,
+     0.7433
+    ],
+    [
+     0.002291,
+     0.7621
+    ],
+    [
+     0.003891,
+     0.7867
+    ],
+    [
+     0.006165,
+     0.8089
+    ],
+    [
+     0.01318,
+     0.8487
+    ],
+    [
+     0.02541,
+     0.8897
+    ],
+    [
+     0.04315,
+     0.9295
+    ],
+    [
+     0.09549,
+     1.008
+    ]
+   ],
+   "cond": "TA -40 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 2. Forward Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "BAS16HT1G"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     5.257,
+     0.002974
+    ],
+    [
+     22.02,
+     0.003261
+    ],
+    [
+     49.88,
+     0.004169
+    ]
+   ],
+   "cond": "TA 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 3. Leakage Current",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_55C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     5.257,
+     0.03414
+    ],
+    [
+     49.82,
+     0.04234
+    ]
+   ],
+   "cond": "TA 55 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 3. Leakage Current",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "BAS16HT1G"
+  },
+  "ir_vs_vr_85C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     5.257,
+     0.2399
+    ],
+    [
+     49.77,
+     0.2884
+    ]
+   ],
+   "cond": "TA 85 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 3. Leakage Current",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "BAS16HT1G"
+  },
+  "ir_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     5.257,
+     1.995
+    ],
+    [
+     49.82,
+     2.713
+    ]
+   ],
+   "cond": "TA 125 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 3. Leakage Current",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "BAS16HT1G"
+  },
+  "ir_vs_vr_150C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     5.257,
+     7.944
+    ],
+    [
+     49.82,
+     9.551
+    ]
+   ],
+   "cond": "TA 150 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 3. Leakage Current",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "BAS16HT1G"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.01871,
+     0.6197
+    ],
+    [
+     0.06541,
+     0.6117
+    ],
+    [
+     0.1028,
+     0.6069
+    ],
+    [
+     0.1899,
+     0.5986
+    ],
+    [
+     0.3457,
+     0.5901
+    ],
+    [
+     0.4673,
+     0.5851
+    ],
+    [
+     0.6822,
+     0.5795
+    ],
+    [
+     1.187,
+     0.5696
+    ],
+    [
+     1.757,
+     0.5619
+    ],
+    [
+     2.393,
+     0.5565
+    ],
+    [
+     3.832,
+     0.5475
+    ],
+    [
+     6.692,
+     0.5312
+    ],
+    [
+     7.972,
+     0.5253
+    ]
+   ],
+   "cond": "TA 25 C, typical, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 4. Capacitance",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %",
+   "same_as": "BAS16HT1G"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; onsemi's library was not searched for it."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "Only a recovery time in a small-signal test is published, no charge."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": []
+}

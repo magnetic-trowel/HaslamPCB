@@ -1,0 +1,221 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MJD45H11 (SPTECH)",
+ "manufacturer": "SPTECH",
+ "class": "bjt",
+ "polarity": "P",
+ "status": "research record",
+ "summary": "MJD45H11 (SPTECH): 80 V 8 A PNP power transistor in DPAK; hFE 60 or more (IC 2 A), VCE(sat) 1 V max (IC 8 A, IB 400 mA), no SPICE model.",
+ "family": "SPTECH MJD45H11 (SPTECH)",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a327747828538c9293fb91aba9ceea64.pdf?productCode=C18547825",
+   "revision": "undated; copy of LCSC part page C18547825",
+   "retrieved": "2026-12-25",
+   "sha256": "cb9504e7a8019fad8db42b39946501dbcfa6429dafd86f42ff5e6c433f34a2d3"
+  }
+ ],
+ "package": {
+  "name": "TO-252 (SPTECH)",
+  "body_mm": [
+   6.5,
+   5.9,
+   2.4
+  ],
+  "pins": {
+   "1": "B",
+   "2": "C (tab)",
+   "3": "E"
+  },
+  "loc": "p. 1 symbol and pin list; p. 3 outline, read from the picture (middles of A 6.40-6.60, D 5.70-6.10 and J 2.10-2.40); the height is the largest value of the outline",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 80.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 5.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 8.0,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "icm_A": {
+   "max": 16.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 1.75,
+   "cond": "TA 25 C, the sheet states no board",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_case_W": {
+   "max": 20.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "theta_jc_K_W": {
+   "max": 6.25,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 71.4,
+   "cond": "junction to ambient, the sheet states no board",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction and storage",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "hfe_ratio": {
+   "min": 60.0,
+   "cond": "IC 2 A, VCE 1 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 2.0,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "hfe_4A_ratio": {
+   "min": 40.0,
+   "cond": "IC 4 A, VCE 1 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_V": {
+   "max": 1.0,
+   "cond": "IC 8 A, IB 400 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 8.0,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 20.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "computed"
+  },
+  "vbe_sat_V": {
+   "max": 1.5,
+   "cond": "IC 8 A, IB 800 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "typ": 40.0,
+   "cond": "IC 500 mA, VCE 10 V, f 20 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cob_pF": {
+   "typ": 130.0,
+   "cond": "VCB 10 V, IE 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "t_on_ns": {
+   "typ": 135.0,
+   "cond": "delay and rise, IC 5 A, IB1 = IB2 = 0.5 A, resistive load",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "storage_time_ns": {
+   "typ": 500.0,
+   "cond": "IC 5 A, IB1 = IB2 = 0.5 A, resistive load",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 100.0,
+   "cond": "IC 5 A, IB1 = IB2 = 0.5 A, resistive load",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "iebo_uA": {
+   "max": 1.0,
+   "cond": "VEB 5 V, TC 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "hfe_vs_ic",
+   "reason": "The sheet draws no curves."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The sheet draws no curves."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The sheet draws no curves."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The sheet draws no curves."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "The sheet gives the outline only, no footprint."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "The table limits VBE(sat) only (vbe_sat_V)."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the junction limit as a rating only, not as an operating limit (tj_abs_max_C)."
+  }
+ ],
+ "notes": [
+  "The same sheet covers the part in TO-251."
+ ]
+}

@@ -1,0 +1,354 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PJQ4401P",
+ "manufacturer": "Panjit",
+ "class": "mosfet",
+ "polarity": "P",
+ "status": "research record",
+ "summary": "30 V P-channel MOSFET in DFN3333-8; 10 / 14 mohm typ/max at VGS 4.5 V, Qg 27 nC at 4.5 V, VGS max 20 V, 50 A continuous.",
+ "family": "Panjit PJQ series MOSFET (DFN3333-8L); the sheet names no cell technology",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.panjit.com.tw/upload/datasheet/PJQ4401P.pdf",
+   "revision": "PJQ4401P-REV.05, February 18,2023",
+   "retrieved": "2026-12-25",
+   "sha256": "7d89ff0d9c89438ba5d0242d8f78528d290bb4da6972c75756924a9d71dbc185"
+  }
+ ],
+ "package": {
+  "name": "DFN3333-8 (DFN3333-8L, Panjit)",
+  "body_mm": [
+   3.1,
+   3.1,
+   0.8
+  ],
+  "pins": {
+   "1": "S",
+   "2": "S",
+   "3": "S",
+   "4": "G",
+   "5": "D",
+   "6": "D",
+   "7": "D",
+   "8": "D",
+   "9": "D (pad)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.975,
+    1.475,
+    0.4,
+    0.6
+   ],
+   [
+    2,
+    -0.325,
+    1.475,
+    0.4,
+    0.6
+   ],
+   [
+    3,
+    0.325,
+    1.475,
+    0.4,
+    0.6
+   ],
+   [
+    4,
+    0.975,
+    1.475,
+    0.4,
+    0.6
+   ],
+   [
+    5,
+    0.975,
+    -1.65,
+    0.4,
+    0.25
+   ],
+   [
+    6,
+    0.325,
+    -1.65,
+    0.4,
+    0.25
+   ],
+   [
+    7,
+    -0.325,
+    -1.65,
+    0.4,
+    0.25
+   ],
+   [
+    8,
+    -0.975,
+    -1.65,
+    0.4,
+    0.25
+   ],
+   [
+    9,
+    0,
+    -0.35,
+    2.8,
+    2.35
+   ]
+  ],
+  "loc": "p. 6 \"DFN3333-8L Pad Layout\", turned to the top view of p. 1: leads 0.40 x 0.60 mm at 0.65 pitch, drain pad 2.80 x 2.35 mm with four fingers 0.40 x 0.25 mm, 3.55 over all. Body: middles of 3.00-3.20 x 3.00-3.20 x 0.70-0.80, leads out to 3.30; origin at the pattern centre, y down. The height in body_mm, 0.8 mm, is the maximum",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 30.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vgs_max_V": {
+   "max": 20.0,
+   "min": -20.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_A": {
+   "max": 50.0,
+   "cond": "continuous, TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_tc100_A": {
+   "max": 32.0,
+   "cond": "continuous, TC 100 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "idm_A": {
+   "max": 200.0,
+   "cond": "pulsed",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "pd_tc25_W": {
+   "max": 60.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_tc100_W": {
+   "max": 24.0,
+   "cond": "TC 100 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "idsm_A": {
+   "max": 10.0,
+   "cond": "continuous, TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "idsm_70C_A": {
+   "max": 8.0,
+   "cond": "continuous, TA 70 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pdsm_W": {
+   "max": 2.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pdsm_70C_W": {
+   "max": 1.3,
+   "cond": "TA 70 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.1,
+   "cond": "junction to case, given as typical",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 62.5,
+   "cond": "junction to ambient, given as typical, on a 1 in2 copper pad",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "bvdss_V": {
+   "min": 30.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 1.0,
+   "typ": 1.5,
+   "max": 2.5,
+   "cond": "VDS = VGS, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VGS 20 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS 30 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_10V_mohm": {
+   "typ": 7.1,
+   "max": 8.5,
+   "cond": "VGS 10 V, ID 10 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 10.0,
+   "max": 14.0,
+   "cond": "VGS 4.5 V, ID 8 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "typ": 0.7,
+   "max": 1.0,
+   "cond": "IS 1 A, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 3228.0,
+   "cond": "VDS 15 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 396.0,
+   "cond": "VDS 15 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 254.0,
+   "cond": "VDS 15 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 27.0,
+   "cond": "VDS 15 V, ID 10 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 8.4,
+   "cond": "VDS 15 V, ID 10 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 8.7,
+   "cond": "VDS 15 V, ID 10 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 10.0,
+   "cond": "VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 13.0,
+   "cond": "VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 111.0,
+   "cond": "VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 51.0,
+   "cond": "VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "is_A": {
+   "max": 50.0,
+   "cond": "continuous body diode current",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The figures of this sheet are bitmaps; not digitized."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "The figures of this sheet are bitmaps; not digitized."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "The figures of this sheet are bitmaps; not digitized."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "The figures of this sheet are bitmaps; not digitized."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "The figures of this sheet are bitmaps; not digitized."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "No Coss curve to integrate."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "The sheet gives no reverse-recovery charge."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "P-channel: every VDS, VGS, ID, threshold and charge here is a magnitude; polarity carries the sign."
+ ]
+}

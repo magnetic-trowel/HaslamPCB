@@ -1,0 +1,185 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PRSB6.8C",
+ "manufacturer": "ProTek Devices",
+ "class": "protection",
+ "status": "research record",
+ "summary": "PRSB6.8C: one-line 4.7 V, 15 pF bidirectional ESD protector in 0402; stand-off 4.7 V, clamps at 17.5 V max at 3 A (8/20 us pulse), 15 pF.",
+ "family": "ProTek PRSB6.8C, bidirectional ESD protection diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://protekdevices.com/wp-content/uploads/datasheets/prsb68c.pdf",
+   "revision": "05224.R18 7/18",
+   "retrieved": "2026-12-25",
+   "sha256": "2c015a473564f159d9561470401d638f19af8740861e9f11f5f47d9fbfc27271"
+  }
+ ],
+ "package": {
+  "name": "DFN-2-0402 (ProTek)",
+  "body_mm": [
+   1.015,
+   0.61,
+   0.48
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.457,
+    0,
+    0.559,
+    0.762
+   ],
+   [
+    2,
+    0.457,
+    0,
+    0.559,
+    0.762
+   ]
+  ],
+  "loc": "p. 5 \"Option 1 pad layout dimensions\": pads 0.53 to 0.58 mm x 0.74 to 0.79 mm, 1.42 to 1.52 mm over both; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 4.7,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 5.7,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.5,
+   "cond": "4.7 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 15.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 50.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction temperature, maximum ratings; the sheet says neither operating nor absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "pd_W": {
+   "max": 0.15,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "ipp_A": {
+   "max": 3.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_1A_V": {
+   "max": 13.0,
+   "cond": "1 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 17.5,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 3.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     13.0
+    ],
+    [
+     3.0,
+     17.5
+    ]
+   ],
+   "cond": "8/20 us pulse, maxima",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "esd_contact_kV",
+   "reason": "The features say compatible with the IEC 61000-4-2 levels; the ratings table has no ESD rating."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no capacitance figure."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "The leakage current is measured at 3.5 V, not at the stand-off voltage."
+ ]
+}

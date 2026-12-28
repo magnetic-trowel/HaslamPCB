@@ -1,0 +1,657 @@
+# defaults
+trim: yes
+maker: Infineon
+
+# BSC030N08NS5
+file: lcsc/C501507
+polarity: N
+package: INF_TDSON8_A
+pkg_page: 10
+revision: Rev. 2.3
+family: Infineon BSC series MOSFET; the sheet names no cell technology
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+gap_transfer: The axes of the transfer figure on p. 7 could not be fitted to their labels; not read.
+gap_output: The output figure on p. 7 is not read: its frame or curves were not found among the lines of the drawing.
+id_A|3|//22|1|continuous, TA 25 C, VGS 10 V, RthJA 50 K/W
+id_tc25_A|3|//100|1|continuous, TC 25 C, VGS 10 V
+id_tc100_A|3|//100|1|continuous, TC 100 C, VGS 10 V
+pd_W|3|//2.5|1|TA 25 C, RthJA 50 K/W
+theta_jc_K_W|3|/0.5/0.9|1|junction to case, bottom
+theta_jc_top_K_W|3|//20|1|junction to case, top
+theta_ja_K_W|3|//50|1|junction to ambient, 6 cm2 cooling area
+bvdss_V|4|80//|1|VGS 0 V, ID 1 mA
+vgs_th_V|4|2.2/3/3.8|1|VDS = VGS, ID 95 uA
+vgs_max_V|3|-20//20|1|TJ 25 C
+vds_max_V|1|//80|1|TJ 25 C
+gfs_S|4|55/110/|1|ID 50 A
+ciss_pF|4|/4300/5600|1|VDS 40 V, VGS 0 V, f 1 MHz
+coss_pF|4|/700/910|1|VDS 40 V, VGS 0 V, f 1 MHz
+crss_pF|4|/32/56|1|VDS 40 V, VGS 0 V, f 1 MHz
+qg_nC|4|/61/76|1|VDS 40 V, ID 50 A, VGS 10 V
+qgs_nC|4|/20/|1|VDS 40 V, ID 50 A, VGS 10 V
+qgd_nC|4|/13/19.5|1|VDS 40 V, ID 50 A, VGS 10 V
+td_on_ns|4|/20/|1|VDS 40 V, VGS 10 V, ID 50 A, RG 3 ohm
+tr_ns|4|/12/|1|VDS 40 V, VGS 10 V, ID 50 A, RG 3 ohm
+td_off_ns|4|/43/|1|VDS 40 V, VGS 10 V, ID 50 A, RG 3 ohm
+tf_ns|4|/13/|1|VDS 40 V, VGS 10 V, ID 50 A, RG 3 ohm
+is_A|5|//100|1|continuous body diode current, TC 25 C
+body_diode_vf_V|5|/0.9/1.1|1|IS 50 A, VGS 0 V, TJ 25 C
+trr_ns|5|/54/108|1|VR 40 V, IF 50 A, di/dt 100 A/us
+qrr_nC|5|/94/188|1|VR 40 V, IF 50 A, di/dt 100 A/us
+idm_A|3|//400|1|pulsed
+eas_J|3|//250|0.001|single pulse
+pd_tc25_W|3|//139|1|TC 25 C
+tj_max_C|3|-55//150|1|operating junction and storage temperature
+igss_nA|4|/10/100|1|VGS 20 V, VDS 0 V
+idss_uA|4|/0.1/1|1|VDS 80 V, VGS 0 V
+idss_125C_uA|4|/10/100|1|VDS 80 V, VGS 0 V, TJ 125 C
+rds_on_mohm|4|/2.6/3.0|1|VGS 10 V, ID 50 A, TJ 25 C
+rds_on_6V_mohm|4|/3.4/4.5|1|VGS 6 V, ID 25 A, TJ 25 C
+rg_ohm|4|/1.6/2.4|1|internal gate resistance
+qoss_nC|4|/73/97.0|1|VDS 40 V, VGS 0 V
+vgs_plateau_V|4|/4.6/|1|VDS 40 V, ID 50 A
+
+# IRF3710PBF
+file: lcsc/C2562
+polarity: N
+package: IR_TO220
+pkg_page: 8
+revision: PD - 94954D
+family: Infineon HEXFET (International Rectifier) power MOSFET
+curves: {'strokes': 0.9, 'temp': '10/57', 'diode_t': (175, 25), 'figures': {'output': (3, 0, 'Fig 1. Typical Output Characteristics'), 'transfer': (3, 2, 'Fig 3. Typical Transfer Characteristics'), 'rds_t': (3, 3, 'Fig 4. Normalized On-Resistance'), 'cap': (4, 0, 'Fig 5. Typical Capacitance Vs. Drain-to-Source Voltage'), 'diode': (4, 2, 'Fig 7. Typical Source-Drain Diode')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.'}}
+channel: {'transfer': (3, 2, 'Fig 3. Typical Transfer Characteristics', 'VDS 50 V', (25, 175)), 'way': {'tol': 0.006, 'crossing': True}}
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+is_A|2|//57|1|continuous body diode current
+vds_max_V|1|//100|1|TJ 25 C, product summary
+idm_A|1|//180|1|pulsed
+vgs_max_V|1|//±20|1|TA 25 C
+theta_jc_K_W|1|//0.75|1|junction to case
+theta_ja_K_W|1|//62|1|junction to ambient
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+vgs_th_V|2|2.0//4.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V
+idss_uA|2|//25|1|VDS 100 V, VGS 0 V
+idss_150C_uA|2|//250|1|VDS 80 V, VGS 0 V, TJ 150 C
+rds_on_mohm|2|//23|1|VGS 10 V, ID 28 A, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 28 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/3130/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/410/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/72/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|//130|1|VDS 80 V, ID 28 A, VGS 10 V
+qgs_nC|2|//26|1|VDS 80 V, ID 28 A, VGS 10 V
+qgd_nC|2|//43|1|VDS 80 V, ID 28 A, VGS 10 V
+td_on_ns|2|/12/|1|VDS 50 V, VGS 10 V, ID 28 A, RG 2.5 ohm
+tr_ns|2|/58/|1|VDS 50 V, VGS 10 V, ID 28 A, RG 2.5 ohm
+td_off_ns|2|/45/|1|VDS 50 V, VGS 10 V, ID 28 A, RG 2.5 ohm
+tf_ns|2|/47/|1|VDS 50 V, VGS 10 V, ID 28 A, RG 2.5 ohm
+trr_ns|2|/140/220|1|IF 28 A, di/dt 100 A/us
+qrr_nC|2|/670/1010|1|IF 28 A, di/dt 100 A/us
+pd_tc25_W|1|//200|1|TC 25 C
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+gfs_S|2|32//|1|VDS 25 V, ID 28 A
+id_A|1|//57|1|continuous, TC 25 C, VGS 10 V
+id_tc100_A|1|//40|1|continuous, TC 100 C, VGS 10 V
+
+# IRF5210STRLPBF
+file: lcsc/C2622
+polarity: P
+package: IR_D2PAK
+pkg_page: 8
+revision: PD - 97049B
+family: Infineon HEXFET (International Rectifier) power MOSFET
+curves: {'gate_at': 'VDS 50 V, ID 23 A (the middle one of three curves)', 'diode_t': (150, 25), 'figures': {'output': (3, 0, 'Fig 1. Typical Output Characteristics'), 'transfer': (3, 2, 'Fig 3. Typical Transfer Characteristics'), 'cap': (4, 0, 'Fig 5. Typical Capacitance vs.'), 'gate': (4, 1, 'Fig 6. Typical Gate Charge vs.'), 'diode': (4, 2, 'Fig 7. Typical Source-Drain Diode')}, 'skip': {'rds_t': 'No RDS(on) against temperature figure of the sheet could be read.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+channel: {'transfer': (3, 2, 'Fig 3. Typical Transfer Characteristics', 'VDS 50 V', (25, 150)), 'way': {'tol': 0.006, 'crossing': True}}
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+is_A|2|//38|1|continuous body diode current
+vds_max_V|1|//100|1|TJ 25 C, product summary
+idm_A|1|//140|1|pulsed
+vgs_max_V|1|//±20|1|TA 25 C
+eas_J|1|//120|0.001|single pulse
+theta_jc_K_W|1|//0.75|1|junction to case
+theta_ja_K_W|1|//40|1|junction to ambient, steady state
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+vgs_th_V|2|2.0//4.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V
+idss_uA|2|//50|1|VDS 100 V, VGS 0 V
+idss_125C_uA|2|//250|1|VDS 80 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|//60|1|VGS 10 V, ID 38 A, TJ 25 C
+body_diode_vf_V|2|//1.6|1|IS 23 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/2780/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/800/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/430/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/150/230|1|VDS 80 V, ID 23 A, VGS 10 V
+qgs_nC|2|/22/33|1|VDS 80 V, ID 23 A, VGS 10 V
+qgd_nC|2|/81/120|1|VDS 80 V, ID 23 A, VGS 10 V
+td_on_ns|2|/14/|1|VDS 50 V, VGS 10 V, ID 23 A, RG 2.4 ohm
+tr_ns|2|/63/|1|VDS 50 V, VGS 10 V, ID 23 A, RG 2.4 ohm
+td_off_ns|2|/72/|1|VDS 50 V, VGS 10 V, ID 23 A, RG 2.4 ohm
+tf_ns|2|/55/|1|VDS 50 V, VGS 10 V, ID 23 A, RG 2.4 ohm
+trr_ns|2|/170/260|1|IF 23 A, di/dt 100 A/us
+qrr_nC|2|/1180/1770|1|IF 23 A, di/dt 100 A/us
+pd_W|1|//3.1|1|TA 25 C
+pd_tc25_W|1|//170|1|TC 25 C
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+gfs_S|2|9.5//|1|VDS 50 V, ID 23 A
+id_A|1|//38|1|continuous, TC 25 C, VGS 10 V
+id_tc100_A|1|//24|1|continuous, TC 100 C, VGS 10 V
+
+# IRF530NPBF
+file: lcsc/C2565
+polarity: N
+package: IR_TO220
+pkg_page: 8
+revision: PD - 94962
+family: Infineon HEXFET (International Rectifier) power MOSFET
+curves: {'temp': '10/15', 'diode_t': (175, 25), 'figures': {'output': (3, 0, 'Fig 1. Typical Output Characteristics'), 'rds_t': (3, 3, 'Fig 4. Normalized On-Resistance'), 'cap': (4, 0, 'Fig 5. Typical Capacitance Vs. Drain-to-Source Voltage'), 'gate': (4, 1, 'Fig 6. Typical Gate Charge Vs. Gate-to-Source Voltage'), 'diode': (4, 2, 'Fig 7. Typical Source-Drain Diode')}, 'skip': {'gate': 'The gate-charge figure has a curve for each drain voltage; the curves were not told apart.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+gap_transfer: The axes of the transfer figure on p. 3 could not be fitted to their labels; not read.
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+vds_max_V|1|//100|1|TJ 25 C, product summary
+idm_A|1|//60|1|pulsed
+vgs_max_V|1|//±20|1|TA 25 C
+theta_jc_K_W|1|//2.15|1|junction to case
+theta_ja_K_W|1|//62|1|junction to ambient
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+vgs_th_V|2|2.0//4.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V
+idss_uA|2|//25|1|VDS 100 V, VGS 0 V
+idss_150C_uA|2|//250|1|VDS 80 V, VGS 0 V, TJ 150 C
+rds_on_mohm|2|//90|1|VGS 10 V, ID 9 A, TJ 25 C
+body_diode_vf_V|2|//1.3|1|IS 9 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/920/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/130/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/19/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|//37|1|VDS 80 V, ID 9 A, VGS 10 V
+qgs_nC|2|//7.2|1|VDS 80 V, ID 9 A, VGS 10 V
+qgd_nC|2|//11|1|VDS 80 V, ID 9 A, VGS 10 V
+td_on_ns|2|/9.2/|1|VDS 50 V, VGS 10 V, ID 9 A, RG 12 ohm
+tr_ns|2|/22/|1|VDS 50 V, VGS 10 V, ID 9 A, RG 12 ohm
+td_off_ns|2|/35/|1|VDS 50 V, VGS 10 V, ID 9 A, RG 12 ohm
+tf_ns|2|/25/|1|VDS 50 V, VGS 10 V, ID 9 A, RG 12 ohm
+trr_ns|2|/93/140|1|IF 9 A, di/dt 100 A/us
+qrr_nC|2|/320/480|1|IF 9 A, di/dt 100 A/us
+is_A|2|//17|1|continuous body diode current
+pd_tc25_W|1|//70|1|TC 25 C
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+gfs_S|2|12//|1|VDS 50 V, ID 9.0 A
+id_A|1|//17|1|continuous, TC 25 C, VGS 10 V
+id_tc100_A|1|//12|1|continuous, TC 100 C, VGS 10 V
+
+# IRF640NPBF
+file: lcsc/C2568
+polarity: N
+package: IR_TO220
+pkg_page: 8
+revision: PD - 95046A
+family: Infineon HEXFET (International Rectifier) power MOSFET
+curves: {'temp': '10/18', 'diode_t': (175, 25), 'figures': {'output': (3, 0, 'Fig 1. Typical Output Characteristics'), 'transfer': (3, 2, 'Fig 3. Typical Transfer Characteristics'), 'rds_t': (3, 3, 'Fig 4. Normalized On-Resistance'), 'cap': (4, 0, 'Fig 5. Typical Capacitance Vs. Drain-to-Source Voltage'), 'gate': (4, 1, 'Fig 6. Typical Gate Charge Vs. Gate-to-Source Voltage'), 'diode': (4, 2, 'Fig 7. Typical Source-Drain Diode')}, 'skip': {'gate': 'The gate-charge figure has a curve for each drain voltage; the curves were not told apart.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+channel: {'transfer': (3, 2, 'Fig 3. Typical Transfer Characteristics', 'VDS 50 V', (25, 175)), 'way': {'tol': 0.006, 'crossing': True}}
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+vds_max_V|1|//200|1|TJ 25 C, product summary
+tj_max_C|1|//175|1|junction temperature
+idm_A|1|//72|1|pulsed
+vgs_max_V|1|//±20|1|TA 25 C
+eas_J|1|//247|0.001|single pulse
+theta_jc_K_W|2|//1.0|1|junction to case
+theta_ja_K_W|2|//62|1|junction to ambient
+vgs_th_V|2|2.0//4.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V
+idss_uA|2|//25|1|VDS 200 V, VGS 0 V
+idss_150C_uA|2|//250|1|VDS 160 V, VGS 0 V, TJ 150 C
+rds_on_mohm|2|//0.15|1000|VGS 10 V, ID 11 A, TJ 25 C
+body_diode_vf_V|2|//1.3|1|IS 11 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1160/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/185/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/53/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|//67|1|VDS 160 V, ID 11 A, VGS 10 V
+qgs_nC|2|//11|1|VDS 160 V, ID 11 A, VGS 10 V
+qgd_nC|2|//33|1|VDS 160 V, ID 11 A, VGS 10 V
+td_on_ns|2|/10/|1|VDS 100 V, ID 11 A, RL 9 ohm, RG 2.5 ohm
+tr_ns|2|/19/|1|VDS 100 V, ID 11 A, RL 9 ohm, RG 2.5 ohm
+td_off_ns|2|/23/|1|VDS 100 V, ID 11 A, RL 9 ohm, RG 2.5 ohm
+tf_ns|2|/5.5/|1|VDS 100 V, ID 11 A, RL 9 ohm, RG 2.5 ohm
+trr_ns|2|/167/251|1|IF 11 A, di/dt 100 A/us
+qrr_nC|2|/929/1394|1|IF 11 A, di/dt 100 A/us
+is_A|2|//18|1|continuous body diode current
+pd_tc25_W|1|//150|1|TC 25 C
+bvdss_V|2|200//|1|VGS 0 V, ID 250 uA
+gfs_S|2|6.8//|1|VDS 50 V, ID 11 A
+id_A|1|//18|1|continuous, TC 25 C, VGS 10 V
+id_tc100_A|1|//13|1|continuous, TC 100 C, VGS 10 V
+
+# IRF7103TRPBF
+file: lcsc/C27080
+polarity: N
+package: IR_SO8_DUAL
+pkg_page: 8
+revision: PD -95037B
+family: Infineon HEXFET (International Rectifier) power MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+gap_transfer: The transfer figure on p. 3 is a picture, not a drawing; not read.
+gap_output: The output figure on p. 3 is a picture, not a drawing; not read.
+ciss_pF|2|/290/|1|VDS 25 V, VGS 0 V, f 1 MHz
+vds_max_V|1|//50|1|TJ 25 C, product summary
+idm_A|1|//10|1|pulsed
+vgs_max_V|1|//±20|1|TA 25 C
+theta_ja_K_W|1|//62.5|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|50//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0//3.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V
+idss_uA|2|//2.0|1|VDS 40 V, VGS 0 V
+idss_55C_uA|2|//25|1|VDS 40 V, VGS 0 V, TJ 55 C
+rds_on_mohm|2|/0.11/0.13|1000|VGS 10 V, ID 3 A, TJ 25 C
+rds_on_4V5_mohm|2|/0.16/0.20|1000|VGS 4.5 V, ID 1.5 A, TJ 25 C
+gfs_S|2|/3.8/|1|VDS 15 V, ID 3 A
+body_diode_vf_V|2|//1.2|1|IS 1.5 A, VGS 0 V, TJ 25 C
+coss_pF|2|/140/|1|VDS 25 V, VGS 0 V
+crss_pF|2|/37/|1|VDS 25 V, VGS 0 V
+qg_nC|2|/12/30|1|VDS 25 V, ID 2 A, VGS 10 V
+qgs_nC|2|/1.2/|1|VDS 25 V, ID 2 A, VGS 10 V
+qgd_nC|2|/3.5/|1|VDS 25 V, ID 2 A, VGS 10 V
+td_on_ns|2|/9.0/20|1|VDS 25 V, ID 1 A, RL 25 ohm, RG 6 ohm
+tr_ns|2|/8.0/20|1|VDS 25 V, ID 1 A, RL 25 ohm, RG 6 ohm
+td_off_ns|2|/45/70|1|VDS 25 V, ID 1 A, RL 25 ohm, RG 6 ohm
+tf_ns|2|/25/50|1|VDS 25 V, ID 1 A, RL 25 ohm, RG 6 ohm
+trr_ns|2|/70/100|1|IF 1.5 A, di/dt 100 A/us
+qrr_nC|2|/110/170|1|IF 1.5 A, di/dt 100 A/us
+is_A|2|//2.0|1|continuous body diode current
+pd_W|1|//2.0|1|TA 25 C
+id_A|1|//3.0|1|continuous, TA 25 C, VGS 10 V
+id_70C_A|1|//2.3|1|continuous, TA 70 C, VGS 10 V
+
+# IRF7306TRPBF
+file: lcsc/C537809
+polarity: P
+package: IR_SO8_DUAL
+pkg_page: 8
+revision: PD - 95178
+family: Infineon HEXFET (International Rectifier) power MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'raster': 'The figures are pictures or have axes that could not be fitted to their labels; not read.'}
+gap_transfer: The curves of the transfer figure on p. 3 are drawn in pieces that could not be put together; not read.
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+ciss_pF|2|/440/|1|VDS 25 V, VGS 0 V, f 1 MHz
+idm_A|1|//14|1|pulsed
+id_A|1|//3.6|1|continuous, TA 25 C, VGS 10 V
+id_10s_A|1|//4.0|1|10 s pulse, TA 25 C, VGS 10 V
+vds_max_V|1|//30|1|TJ 25 C, product summary
+vgs_max_V|1|//±20|1|TA 25 C
+theta_ja_K_W|1|//62.5|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0//|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V
+idss_uA|2|//1.0|1|VDS 24 V, VGS 0 V
+idss_125C_uA|2|//25|1|VDS 24 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|//0.10|1000|VGS 10 V, ID 1.8 A, TJ 25 C
+rds_on_4V5_mohm|2|//0.16|1000|VGS 4.5 V, ID 1.5 A, TJ 25 C
+gfs_S|2|2.5//|1|VDS 24 V, ID 1.8 A
+body_diode_vf_V|2|//1.0|1|IS 1.8 A, VGS 0 V, TJ 25 C
+coss_pF|2|/200/|1|VDS 25 V, VGS 0 V
+crss_pF|2|/93/|1|VDS 25 V, VGS 0 V
+qg_nC|2|//25|1|VDS 24 V, ID 1.8 A, VGS 10 V
+qgs_nC|2|//2.9|1|VDS 24 V, ID 1.8 A, VGS 10 V
+qgd_nC|2|//9.0|1|VDS 24 V, ID 1.8 A, VGS 10 V
+td_on_ns|2|/11/|1|VDS 15 V, ID 1.8 A, RL 8.2 ohm, RG 6 ohm
+tr_ns|2|/17/|1|VDS 15 V, ID 1.8 A, RL 8.2 ohm, RG 6 ohm
+td_off_ns|2|/25/|1|VDS 15 V, ID 1.8 A, RL 8.2 ohm, RG 6 ohm
+tf_ns|2|/18/|1|VDS 15 V, ID 1.8 A, RL 8.2 ohm, RG 6 ohm
+trr_ns|2|/53/80|1|IF 1.8 A, di/dt 100 A/us
+qrr_nC|2|/66/99|1|IF 1.8 A, di/dt 100 A/us
+is_A|2|//2.5|1|continuous body diode current
+pd_W|1|//2.0|1|TA 25 C
+id_70C_A|1|//2.9|1|continuous, TA 70 C, VGS 10 V
+
+# IRF7313TRPBF
+file: lcsc/C117622
+polarity: N
+package: IR_SO8_DUAL
+pkg_page: 6
+revision: PD - 95039
+family: Infineon HEXFET (International Rectifier) power MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'ends': {(4, 435.5, 249.7): (('linear', 0.0, 40.0), ('linear', 0.02, 0.04)), (4, 213.7, 527.6): (('linear', 0.0, 15.0), ('linear', 0.0, 0.12)), (4, 432.2, 527.0): (('linear', 25.0, 150.0), ('linear', 0.0, 200.0))}, 'temp': '10/5.8', 'vgs_current': 'ID 5.8 A', 'gate_at': 'VDS 15 V, ID 5.8 A', 'figures': {'output': (3, 0, 'Fig 1. Typical Output Characteristics'), 'rds_t': (4, 0, 'Fig 5. Normalized On-Resistance'), 'rds_v': (4, 2, 'Fig 7. Typical On-Resistance Vs. Gate Voltage'), 'gate': (5, 1, 'Fig 10. Typical Gate Charge Vs. Gate-to-Source Voltage')}, 'skip': {'cap': 'No capacitance figure of the sheet could be read.'}}
+gap_transfer: The curves of the transfer figure on p. 3 are drawn in pieces that could not be put together; not read.
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+id_A|1|//6.5|1|continuous, TA 25 C
+id_70C_A|1|//5.2|1|continuous, TA 70 C
+pd_W|1|//2.0|1|TA 25 C
+pd_70C_W|1|//1.3|1|TA 70 C
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+idm_A|1|//30|1|pulsed
+eas_J|1|//82|0.001|single pulse
+theta_ja_K_W|1|//62.5|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0//|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V
+idss_uA|2|//1.0|1|VDS 24 V, VGS 0 V
+idss_55C_uA|2|//25|1|VDS 24 V, VGS 0 V, TJ 55 C
+rds_on_mohm|2|/0.023/0.029|1000|VGS 10 V, ID 5.8 A, TJ 25 C
+rds_on_4V5_mohm|2|/0.032/0.046|1000|VGS 4.5 V, ID 4.7 A, TJ 25 C
+gfs_S|2|/14/|1|VDS 15 V, ID 5.8 A
+body_diode_vf_V|2|/0.78/1.0|1|IS 1.7 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/650/|1|VDS 25 V, VGS 0 V
+coss_pF|2|/320/|1|VDS 25 V, VGS 0 V
+crss_pF|2|/130/|1|VDS 25 V, VGS 0 V
+qg_nC|2|/22/33|1|VDS 15 V, ID 5.8 A, VGS 10 V
+qgs_nC|2|/2.6/3.9|1|VDS 15 V, ID 5.8 A, VGS 10 V
+qgd_nC|2|/6.4/9.6|1|VDS 15 V, ID 5.8 A, VGS 10 V
+td_on_ns|2|/8.1/12|1|VDS 15 V, ID 1 A, RL 15 ohm, RG 6 ohm
+tr_ns|2|/8.9/13|1|VDS 15 V, ID 1 A, RL 15 ohm, RG 6 ohm
+td_off_ns|2|/26/39|1|VDS 15 V, ID 1 A, RL 15 ohm, RG 6 ohm
+tf_ns|2|/17/26|1|VDS 15 V, ID 1 A, RL 15 ohm, RG 6 ohm
+trr_ns|2|/45/68|1|IF 1.7 A, di/dt 100 A/us
+qrr_nC|2|/58/87|1|IF 1.7 A, di/dt 100 A/us
+is_A|2|//2.5|1|continuous body diode current
+
+# IRF7316TRPBF
+file: lcsc/C55887
+polarity: P
+package: IR_SO8_DUAL
+pkg_page: 6
+revision: PD - 95182
+family: Infineon HEXFET (International Rectifier) power MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'ends': {(4, 437.6, 249.7): (('linear', 0.0, 30.0), ('linear', 0.0, 0.6)), (4, 210.1, 527.4): (('linear', 0.0, 15.0), ('linear', 0.0, 0.16))}, 'temp': '10/4.9', 'vgs_current': 'ID 4.9 A', 'gate_at': 'VDS 15 V, ID 4.9 A', 'figures': {'output': (3, 0, 'Fig 1. Typical Output Characteristics'), 'rds_t': (4, 0, 'Fig 5. Normalized On-Resistance'), 'rds_v': (4, 2, 'Fig 7. Typical On-Resistance Vs. Gate Voltage'), 'gate': (5, 1, 'Fig 10. Typical Gate Charge Vs. Gate-to-Source Voltage')}, 'skip': {'cap': 'No capacitance figure of the sheet could be read.'}}
+gap_transfer: The curves of the transfer figure on p. 3 are drawn in pieces that could not be put together; not read.
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+id_A|1|//4.9|1|continuous, TA 25 C
+id_70C_A|1|//3.9|1|continuous, TA 70 C
+pd_W|1|//2.0|1|TA 25 C
+pd_70C_W|1|//1.3|1|TA 70 C
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+idm_A|1|//30|1|pulsed
+eas_J|1|//140|0.001|single pulse
+theta_ja_K_W|1|//62.5|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0//|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V
+idss_uA|2|//1.0|1|VDS 24 V, VGS 0 V
+idss_55C_uA|2|//25|1|VDS 24 V, VGS 0 V, TJ 55 C
+rds_on_mohm|2|/0.042/0.058|1000|VGS 10 V, ID 4.9 A, TJ 25 C
+rds_on_4V5_mohm|2|/0.076/0.098|1000|VGS 4.5 V, ID 3.6 A, TJ 25 C
+gfs_S|2|/7.7/|1|VDS 15 V, ID 4.9 A
+body_diode_vf_V|2|/0.78/1.0|1|IS 1.7 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/710/|1|VDS 25 V, VGS 0 V
+coss_pF|2|/380/|1|VDS 25 V, VGS 0 V
+crss_pF|2|/180/|1|VDS 25 V, VGS 0 V
+qg_nC|2|/23/34|1|VDS 15 V, ID 4.9 A, VGS 10 V
+qgs_nC|2|/3.8/5.7|1|VDS 15 V, ID 4.9 A, VGS 10 V
+qgd_nC|2|/5.9/8.9|1|VDS 15 V, ID 4.9 A, VGS 10 V
+td_on_ns|2|/13/19|1|VDS 15 V, ID 1 A, RL 15 ohm, RG 6 ohm
+tr_ns|2|/13/20|1|VDS 15 V, ID 1 A, RL 15 ohm, RG 6 ohm
+td_off_ns|2|/34/51|1|VDS 15 V, ID 1 A, RL 15 ohm, RG 6 ohm
+tf_ns|2|/32/48|1|VDS 15 V, ID 1 A, RL 15 ohm, RG 6 ohm
+trr_ns|2|/44/66|1|IF 1.7 A, di/dt 100 A/us
+qrr_nC|2|/42/63|1|IF 1.7 A, di/dt 100 A/us
+is_A|2|//2.5|1|continuous body diode current
+
+# IRF7324TRPBF
+file: lcsc/C169765
+polarity: P
+package: IR_SO8_DUAL
+pkg_page: 7
+revision: PD - 95460
+family: Infineon HEXFET (International Rectifier) power MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'temp': '4.5/9', 'gate_at': 'VDS 16 V, ID 9 A', 'diode_t': (150, 25), 'vgs_current': 'ID 9 A', 'figures': {'output': (3, 0, 'Fig 1. Typical Output Characteristics'), 'transfer': (3, 2, 'Fig 3. Typical Transfer Characteristics'), 'rds_t': (3, 3, 'Fig 4. Normalized On-Resistance'), 'cap': (4, 0, 'Fig 5. Typical Capacitance Vs. Drain-to-Source Voltage'), 'gate': (4, 1, 'Fig 6. Typical Gate Charge Vs. Gate-to-Source Voltage'), 'diode': (4, 2, 'Fig 7. Typical Source-Drain Diode'), 'rds_v': (6, 0, 'Fig 12. Typical On-Resistance Vs. Gate Voltage')}, 'vgs_t': (25,), 'labels': {'rds_v': 'not printed'}}
+channel: {'transfer': (3, 2, 'Fig 3. Typical Transfer Characteristics', 'VDS 15 V', (25, 150)), 'way': {'tol': 0.006, 'crossing': True}}
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+vds_max_V|1|//20|1|TA 25 C
+idm_A|1|//71|1|pulsed
+vgs_max_V|1|//±12|1|TA 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|1|//62.5|1|junction to ambient
+vgs_th_V|2|0.45//1.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 12 V
+idss_uA|2|//1.0|1|VDS 16 V, VGS 0 V
+idss_125C_uA|2|//25|1|VDS 16 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|//0.018|1000|VGS 4.5 V, ID 9 A, TJ 25 C
+rds_on_2V5_mohm|2|//0.026|1000|VGS 2.5 V, ID 7.7 A, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 2 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/2940/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/630/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/420/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/42/63|1|VDS 16 V, ID 9 A, VGS 5 V
+qgs_nC|2|/7.1/11|1|VDS 16 V, ID 9 A, VGS 5 V
+qgd_nC|2|/12/18|1|VDS 16 V, ID 9 A, VGS 5 V
+td_on_ns|2|/17/|1|VDS 10 V, ID 1 A, RL 10 ohm, RG 6 ohm
+tr_ns|2|/36/|1|VDS 10 V, ID 1 A, RL 10 ohm, RG 6 ohm
+td_off_ns|2|/170/|1|VDS 10 V, ID 1 A, RL 10 ohm, RG 6 ohm
+tf_ns|2|/190/|1|VDS 10 V, ID 1 A, RL 10 ohm, RG 6 ohm
+trr_ns|2|/180/270|1|IF 2 A, di/dt 100 A/us
+qrr_nC|2|/300/450|1|IF 2 A, di/dt 100 A/us
+is_A|2|//2.0|1|continuous body diode current
+pd_W|1|//2.0|1|TA 25 C
+pd_70C_W|1|//1.3|1|TA 70 C
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+gfs_S|2|19//|1|VDS 10 V, ID 9.0 A
+id_A|1|//9.0|1|continuous, TA 25 C, VGS 4.5 V
+id_70C_A|1|//7.1|1|continuous, TA 70 C, VGS 4.5 V
+
+# IRF7342TRPBF
+file: lcsc/C41811
+polarity: P
+package: IR_SO8_DUAL
+pkg_page: 6
+revision: undated (the sheet prints no revision)
+family: Infineon HEXFET (International Rectifier) power MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'ends': {(4, 220.2, 522.8): (('linear', 2.0, 14.0), ('linear', 0.05, 0.45))}, 'diode_t': (150, 25), 'temp': '10/3.4', 'vgs_current': 'ID 3.4 A', 'figures': {'output': (3, 0, 'Fig 1. Typical Output Characteristics'), 'transfer': (3, 2, 'Fig 3. Typical Transfer Characteristics'), 'diode': (3, 3, 'Fig 4. Typical Source-Drain Diode'), 'rds_t': (4, 0, 'Fig 5. Normalized On-Resistance'), 'rds_v': (4, 2, 'Fig 7. Typical On-Resistance Vs. Gate Voltage'), 'cap': (5, 0, 'Fig 9. Typical Capacitance Vs. Drain-to-Source Voltage'), 'gate': (5, 1, 'Fig 10. Typical Gate Charge Vs. Gate-to-Source Voltage')}, 'skip': {'gate': 'The gate-charge figure has a curve for each drain voltage; the curves were not told apart.'}}
+channel: {'transfer': (3, 2, 'Fig 3. Typical Transfer Characteristics', 'VDS 25 V', (25, 150)), 'way': {'tol': 0.006, 'crossing': True}}
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+vds_max_V|1|//55|1|TA 25 C
+idm_A|1|//27|1|pulsed
+vgs_max_V|1|//±20|1|TA 25 C
+eas_J|1|//114|0.001|single pulse
+theta_ja_K_W|1|//62.5|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+vgs_th_V|2|1.0//|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V
+idss_uA|2|//2.0|1|VDS 55 V, VGS 0 V
+idss_55C_uA|2|//25|1|VDS 55 V, VGS 0 V, TJ 55 C
+rds_on_mohm|2|/0.095/0.105|1000|VGS 10 V, ID 3.4 A, TJ 25 C
+rds_on_4V5_mohm|2|/0.150/0.170|1000|VGS 4.5 V, ID 2.7 A, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 2 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/690/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/210/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/86/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/26/38|1|VDS 44 V, ID 3.1 A, VGS 10 V
+qgs_nC|2|/3.0/4.5|1|VDS 44 V, ID 3.1 A, VGS 10 V
+qgd_nC|2|/8.4/13|1|VDS 44 V, ID 3.1 A, VGS 10 V
+td_on_ns|2|/14/22|1|VDS 28 V, ID 1 A, RL 16 ohm, RG 6 ohm
+tr_ns|2|/10/15|1|VDS 28 V, ID 1 A, RL 16 ohm, RG 6 ohm
+td_off_ns|2|/43/64|1|VDS 28 V, ID 1 A, RL 16 ohm, RG 6 ohm
+tf_ns|2|/22/32|1|VDS 28 V, ID 1 A, RL 16 ohm, RG 6 ohm
+trr_ns|2|/54/80|1|IF 2 A, di/dt 100 A/us
+qrr_nC|2|/85/130|1|IF 2 A, di/dt 100 A/us
+is_A|2|//2.0|1|continuous body diode current
+pd_tc25_W|1|//2.0|1|TC 25 C
+pd_tc70_W|1|//1.3|1|TC 70 C
+bvdss_V|2|55//|1|VGS 0 V, ID 250 uA
+gfs_S|2|3.3//|1|VDS 10 V, ID 3.1 A
+id_A|1|//3.4|1|continuous, TC 25 C, VGS 10 V
+id_tc70_A|1|//2.7|1|continuous, TC 70 C, VGS 10 V
+
+# IRF7351TRPBF
+file: lcsc/C68403
+polarity: N
+package: IR_SO8_DUAL
+pkg_page: 9
+revision: PD - 97436
+family: Infineon HEXFET (International Rectifier) power MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'tol': 0.02, 'temp': '10/8', 'gate_at': 'VDS 30 V, ID 6.4 A (the middle one of three curves)', 'diode_t': (150, 25), 'figures': {'output': (3, 0, 'Fig 1. Typical Output Characteristics'), 'transfer': (3, 2, 'Fig 3. Typical Transfer Characteristics'), 'rds_t': (3, 3, 'Fig 4. Normalized On-Resistance vs. Temperature'), 'cap': (4, 0, 'Fig 5. Typical Capacitance vs.'), 'gate': (4, 1, 'Fig 6. Typical Gate Charge vs.'), 'diode': (4, 2, 'Fig 7. Typical Source-Drain Diode')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+channel: {'transfer': (3, 2, 'Fig 3. Typical Transfer Characteristics', 'VDS 25 V', (25, 150)), 'way': {'tol': 0.02, 'crossing': True}}
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+idm_A|1|//64|1|pulsed
+theta_jl_K_W|1|//20|1|junction to lead, foot or solder point
+theta_ja_K_W|1|//62.5|1|junction to ambient
+eas_J|2|//325|0.001|single pulse
+ias_A|2|//6.4|1|single pulse
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+vgs_th_V|2|2.0//4.0|1|VDS = VGS, ID 50 uA
+igss_nA|2|//100|1|VGS 20 V
+idss_uA|2|//20|1|VDS 60 V, VGS 0 V
+idss_125C_uA|2|//250|1|VDS 60 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/13.7/17.8|1|VGS 10 V, ID 8 A, TJ 25 C
+body_diode_vf_V|2|//1.3|1|IS 6.4 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1330/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/190/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/92/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_nC|2|/24/36|1|VDS 30 V, ID 6.4 A, VGS 10 V
+qgs_nC|2|/3.8/|1|before the threshold; VDS 30 V, ID 6.4 A, VGS 10 V
+qgd_nC|2|/7.2/|1|VDS 30 V, ID 6.4 A, VGS 10 V
+td_on_ns|2|/5.1/|1|VDS 30 V, VGS 10 V, ID 6.4 A, RG 1.8 ohm
+tr_ns|2|/5.9/|1|VDS 30 V, VGS 10 V, ID 6.4 A, RG 1.8 ohm
+td_off_ns|2|/17/|1|VDS 30 V, VGS 10 V, ID 6.4 A, RG 1.8 ohm
+tf_ns|2|/6.7/|1|VDS 30 V, VGS 10 V, ID 6.4 A, RG 1.8 ohm
+trr_ns|2|/20/30|1|IF 6.4 A, di/dt 300 A/us
+qrr_nC|2|/61/92|1|IF 6.4 A, di/dt 300 A/us
+qoss_nC|2|/7.5/|1|VDS 16 V, VGS 0 V
+is_A|2|//1.8|1|continuous body diode current
+pd_W|1|//2.0|1|TA 25 C
+pd_70C_W|1|//1.28|1|TA 70 C
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+gfs_S|2|18//|1|VDS 25 V, ID 6.4 A
+qgs2_nC|2|/1.2/|1|after the threshold; VDS 30 V, ID 6.4 A, VGS 10 V
+id_A|1|//8.0|1|continuous, TA 25 C, VGS 10 V
+id_70C_A|1|//6.4|1|continuous, TA 70 C, VGS 10 V
+
+# IRFB4110PBF
+file: lcsc/C2650
+polarity: N
+package: IR_TO220
+pkg_page: 8
+revision: April 28, 2014
+family: Infineon HEXFET (International Rectifier) power MOSFET
+curves: {'diode_t': (175, 25), 'figures': {'output': (3, 0, 'Fig 1. Typical Output Characteristics'), 'transfer': (3, 2, 'Fig 3. Typical Transfer Characteristics'), 'cap': (3, 4, 'Fig 5. Typical Capacitance vs. Drain-to-Source Voltage'), 'gate': (3, 5, 'Fig 6. Typical Gate Charge vs. Gate-to-Source Voltage'), 'diode': (4, 0, 'Fig 7. Typical Source-Drain Diode Forward Voltage')}, 'skip': {'gate': 'The gate-charge figure has a curve for each drain voltage; the curves were not told apart.', 'rds_t': 'No RDS(on) against temperature figure of the sheet could be read.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+channel: {'transfer': (3, 2, 'Fig 3. Typical Transfer Characteristics', 'VDS 25 V', (25, 175)), 'way': {'tol': 0.006, 'crossing': True}}
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+irrm_A|2|/3.5/|1|IF 75 A, di/dt 100 A/us, VR 85 V, TJ 25 C
+crss_pF|2|/250/|1|VDS 50 V, VGS 0 V, f 1 MHz
+id_A|1|//180|1|continuous, TC 25 C, VGS 10 V, limit of the silicon
+id_tc100_A|1|//130|1|continuous, TC 100 C, VGS 10 V, limit of the silicon
+is_A|2|//170|1|continuous body diode current
+idm_A|1|//670|1|pulsed
+vgs_max_V|1|//±20|1|TA 25 C
+eas_J|1|//190|0.001|single pulse
+vds_max_V|2|//100|1|TA 25 C
+theta_jc_K_W|1|//0.402|1|junction to case
+theta_ja_K_W|1|//62|1|junction to ambient
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+vgs_th_V|2|2.0//4.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V
+idss_uA|2|//20|1|VDS 100 V, VGS 0 V
+idss_125C_uA|2|//250|1|VDS 100 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/3.7/4.5|1|VGS 10 V, ID 75 A, TJ 25 C
+body_diode_vf_V|2|//1.3|1|IS 75 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/9620/|1|VDS 50 V, VGS 0 V, f 1 MHz
+coss_pF|2|/670/|1|VDS 50 V, VGS 0 V, f 1 MHz
+qg_nC|2|/150/210|1|VDS 50 V, ID 75 A, VGS 10 V
+qgs_nC|2|/35/|1|VDS 50 V, ID 75 A, VGS 10 V
+qgd_nC|2|/43/|1|VDS 50 V, ID 75 A, VGS 10 V
+td_on_ns|2|/25/|1|VDS 65 V, VGS 10 V, ID 75 A, RG 2.6 ohm
+tr_ns|2|/67/|1|VDS 65 V, VGS 10 V, ID 75 A, RG 2.6 ohm
+td_off_ns|2|/78/|1|VDS 65 V, VGS 10 V, ID 75 A, RG 2.6 ohm
+tf_ns|2|/88/|1|VDS 65 V, VGS 10 V, ID 75 A, RG 2.6 ohm
+trr_ns|2|/50/75|1|IF 75 A, di/dt 100 A/us, VR 85 V
+qrr_nC|2|/94/140|1|IF 75 A, di/dt 100 A/us, VR 85 V
+rg_ohm|2|/1.3/|1|internal gate resistance
+pd_tc25_W|1|//370|1|TC 25 C
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+gfs_S|2|160//|1|VDS 50 V, ID 75 A
+id_package_A|1|//120|1|continuous, TC 25 C, VGS 10 V, limit of the package
+
+# IRFR5305TRPBF
+file: lcsc/C2624
+polarity: P
+package: IR_DPAK
+pkg_page: 8
+revision: PD-95025A
+family: Infineon HEXFET (International Rectifier) power MOSFET
+curves: {'raster': 'The figures are pictures or have axes that could not be fitted to their labels; not read.'}
+gap_transfer: The curves of the transfer figure on p. 3 are drawn in pieces that could not be put together; not read.
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+is_A|2|//31|1|continuous body diode current
+theta_ja_K_W|1|//50|1|junction to ambient, 1 square inch pad
+vds_max_V|1|//55|1|TJ 25 C, product summary
+idm_A|1|//110|1|pulsed
+vgs_max_V|1|//±20|1|TA 25 C
+eas_J|1|//280|0.001|single pulse
+theta_jc_K_W|1|//1.4|1|junction to case
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+vgs_th_V|2|2.0//4.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V
+idss_uA|2|//25|1|VDS 55 V, VGS 0 V
+idss_150C_uA|2|//250|1|VDS 44 V, VGS 0 V, TJ 150 C
+rds_on_mohm|2|//0.065|1000|VGS 10 V, ID 16 A, TJ 25 C
+body_diode_vf_V|2|//1.3|1|IS 16 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1200/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/520/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/250/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|//63|1|VDS 44 V, ID 16 A, VGS 10 V
+qgs_nC|2|//13|1|VDS 44 V, ID 16 A, VGS 10 V
+qgd_nC|2|//29|1|VDS 44 V, ID 16 A, VGS 10 V
+td_on_ns|2|/14/|1|VDS 28 V, ID 16 A, RL 1.6 ohm, RG 6.8 ohm
+tr_ns|2|/66/|1|VDS 28 V, ID 16 A, RL 1.6 ohm, RG 6.8 ohm
+td_off_ns|2|/39/|1|VDS 28 V, ID 16 A, RL 1.6 ohm, RG 6.8 ohm
+tf_ns|2|/63/|1|VDS 28 V, ID 16 A, RL 1.6 ohm, RG 6.8 ohm
+trr_ns|2|/71/110|1|IF 16 A, di/dt 100 A/us
+qrr_nC|2|/170/250|1|IF 16 A, di/dt 100 A/us
+pd_tc25_W|1|//110|1|TC 25 C
+bvdss_V|2|55//|1|VGS 0 V, ID 250 uA
+gfs_S|2|8.0//|1|VDS 25 V, ID 16 A
+id_A|1|//31|1|continuous, TC 25 C, VGS 10 V
+id_tc100_A|1|//22|1|continuous, TC 100 C, VGS 10 V
+
+# IRLML0060TRPBF
+file: lcsc/C67274
+polarity: N
+package: IR_SOT23
+pkg_page: 8
+revision: PD - 97439A
+family: Infineon HEXFET (International Rectifier) power MOSFET
+curves: {'rules': True, 'temp': '10/2.7', 'gate_at': 'VDS 30 V, ID 2.7 A (the middle one of three curves)', 'diode_t': (150, 25), 'vgs_current': 'ID 2.7 A', 'vgs_t': (25, 125), 'figures': {'output': (3, 0, 'Fig 1. Typical Output Characteristics'), 'transfer': (3, 2, 'Fig 3. Typical Transfer Characteristics'), 'rds_t': (3, 3, 'Fig 4. Normalized On-Resistance vs. Temperature'), 'cap': (4, 0, 'Fig 5. Typical Capacitance vs. Drain-to-Source Voltage'), 'gate': (4, 1, 'Fig 6. Typical Gate Charge vs. Gate-to-Source Voltage'), 'diode': (4, 2, 'Fig 7. Typical Source-Drain Diode'), 'rds_v': (6, 0, 'Fig 12. Typical On-Resistance vs. Gate Voltage')}}
+channel: {'transfer': (3, 2, 'Fig 3. Typical Transfer Characteristics', 'VDS 25 V', (25, 150))}
+ambiguity: document|igss_nA vgs_max_V|the gate leakage is specified at VGS 20 V, above the absolute maximum of 16 V|both as printed
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+rg_ohm|2|/1.6/|1|internal gate resistance
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±16|1|TA 25 C
+idm_A|1|//11|1|pulsed
+theta_ja_K_W|1|//100|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+vgs_th_V|2|1.0//2.5|1|VDS = VGS, ID 25 uA
+igss_nA|2|//100|1|VGS 20 V
+idss_uA|2|//20|1|VDS 60 V, VGS 0 V
+idss_125C_uA|2|//250|1|VDS 60 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/98/116|1|VGS 4.5 V, ID 2.2 A, TJ 25 C
+rds_on_10V_mohm|2|/78/92|1|VGS 10 V, ID 2.7 A, TJ 25 C
+body_diode_vf_V|2|//1.3|1|IS 2.7 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/290/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/37/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/21/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/2.5/|1|VDS 30 V, ID 2.7 A, VGS 4.5 V
+qgs_nC|2|/0.7/|1|VDS 30 V, ID 2.7 A, VGS 4.5 V
+qgd_nC|2|/1.3/|1|VDS 30 V, ID 2.7 A, VGS 4.5 V
+td_on_ns|2|/5.4/|1|VDS 30 V, VGS 4.5 V, ID 1 A, RG 6.8 ohm
+tr_ns|2|/6.3/|1|VDS 30 V, VGS 4.5 V, ID 1 A, RG 6.8 ohm
+td_off_ns|2|/6.8/|1|VDS 30 V, VGS 4.5 V, ID 1 A, RG 6.8 ohm
+tf_ns|2|/4.2/|1|VDS 30 V, VGS 4.5 V, ID 1 A, RG 6.8 ohm
+trr_ns|2|/14/21|1|IF 1.6 A, di/dt 100 A/us, VR 30 V
+qrr_nC|2|/13/20|1|IF 1.6 A, di/dt 100 A/us, VR 30 V
+is_A|2|//1.6|1|continuous body diode current
+pd_W|1|//1.25|1|TA 25 C
+pd_70C_W|1|//0.80|1|TA 70 C
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+gfs_S|2|7.6//|1|VDS 25 V, ID 2.7 A
+id_A|1|//2.7|1|continuous, TA 25 C, VGS 10 V
+id_70C_A|1|//2.1|1|continuous, TA 70 C, VGS 10 V

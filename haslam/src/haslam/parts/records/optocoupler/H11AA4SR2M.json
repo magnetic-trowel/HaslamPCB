@@ -1,0 +1,492 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "H11AA4SR2M",
+ "manufacturer": "onsemi",
+ "class": "optocoupler",
+ "status": "research record",
+ "summary": "H11AA4SR2M: optocoupler with an input for both polarities and phototransistor with base pin, 4.17 kV, 30 V, current transfer ratio above 100 %, DIP-6 gull wing (CASE 646BY).",
+ "family": "onsemi H11AA1M / H11AA4M, phototransistor optocoupler with an input for both polarities",
+ "variants": [
+  {
+   "mpn": "H11AA1M",
+   "note": "own record"
+  },
+  {
+   "mpn": "H11AA1SR2M",
+   "note": "own record"
+  },
+  {
+   "mpn": "H11AA4M",
+   "note": "own record"
+  },
+  {
+   "mpn": "H11AA4SR2M",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/h11aa4m-d.pdf",
+   "revision": "September, 2026 - Rev. 2",
+   "retrieved": "2026-12-25",
+   "sha256": "c26b8c4977c38199acd33a83100436c2af5fe3f09b37fa213c0cdc20cd1ca9ee"
+  }
+ ],
+ "package": {
+  "name": "DIP-6 gull wing (CASE 646BY)",
+  "body_mm": [
+   8.51,
+   6.35,
+   4.8
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -4.51,
+    -2.54,
+    1.52,
+    1.78
+   ],
+   [
+    "2",
+    -4.51,
+    0.0,
+    1.52,
+    1.78
+   ],
+   [
+    "3",
+    -4.51,
+    2.54,
+    1.52,
+    1.78
+   ],
+   [
+    "4",
+    4.51,
+    2.54,
+    1.52,
+    1.78
+   ],
+   [
+    "5",
+    4.51,
+    0.0,
+    1.52,
+    1.78
+   ],
+   [
+    "6",
+    4.51,
+    -2.54,
+    1.52,
+    1.78
+   ]
+  ],
+  "pins": {
+   "1": "AC1",
+   "2": "AC2",
+   "3": "NC",
+   "4": "EMITTER",
+   "5": "COLLECTOR",
+   "6": "BASE"
+  },
+  "src": "ds",
+  "loc": "p. 9 CASE 646BY mounting footprint"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one channel",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "input_vf_V": {
+   "typ": 1.17,
+   "max": 1.5,
+   "cond": "IF 10 mA, either polarity",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_abs_max_mA": {
+   "max": 60.0,
+   "cond": "absolute maximum, continuous",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "isolation_kV": {
+   "min": 4.17,
+   "cond": "rms, one minute",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "isolation_capacitance_pF": {
+   "typ": 0.7,
+   "cond": "1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "creepage_mm": {
+   "min": 7.0,
+   "cond": "external creepage",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 100.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "isolation_working_V": {
+   "typ": 850.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "collector_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "input_capacitance_pF": {
+   "typ": 80.0,
+   "cond": "1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vceo_V": {
+   "max": 30.0,
+   "cond": "smallest breakdown voltage at 1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ctr_at_mA": {
+   "typ": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ctr_symmetry_ratio": {
+   "min": 0.33,
+   "max": 3.0,
+   "cond": "ratio of the two polarities, IF 10 mA, VCE 10 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vce_sat_V": {
+   "max": 0.4,
+   "cond": "IF 10 mA, IC 0.5 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "dark_current_nA": {
+   "typ": 1.0,
+   "max": 50.0,
+   "cond": "VCE 10 V, no input current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ctr_pct": {
+   "min": 100.0,
+   "cond": "IF 10 mA of either polarity, VCE 10 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "ctr_vs_current": {
+   "x": "input_mA",
+   "y": "ctr_ratio",
+   "points": [
+    [
+     0.09886,
+     0.07531
+    ],
+    [
+     0.1045,
+     0.0818
+    ],
+    [
+     0.1163,
+     0.08947
+    ],
+    [
+     0.128,
+     0.09945
+    ],
+    [
+     0.1341,
+     0.1065
+    ],
+    [
+     0.1458,
+     0.1136
+    ],
+    [
+     0.1515,
+     0.12
+    ],
+    [
+     0.1576,
+     0.123
+    ],
+    [
+     0.1693,
+     0.1359
+    ],
+    [
+     0.1754,
+     0.1395
+    ],
+    [
+     0.1811,
+     0.1454
+    ],
+    [
+     0.1989,
+     0.1548
+    ],
+    [
+     0.2046,
+     0.1636
+    ],
+    [
+     0.2224,
+     0.1724
+    ],
+    [
+     0.2281,
+     0.1813
+    ],
+    [
+     0.2576,
+     0.2013
+    ],
+    [
+     0.2868,
+     0.226
+    ],
+    [
+     0.3338,
+     0.2566
+    ],
+    [
+     0.3455,
+     0.2607
+    ],
+    [
+     0.3869,
+     0.2931
+    ],
+    [
+     0.4221,
+     0.309
+    ],
+    [
+     0.4987,
+     0.3567
+    ],
+    [
+     0.5926,
+     0.3944
+    ],
+    [
+     0.7101,
+     0.442
+    ],
+    [
+     0.8393,
+     0.4933
+    ],
+    [
+     0.9746,
+     0.5539
+    ],
+    [
+     1.287,
+     0.6451
+    ],
+    [
+     1.51,
+     0.6952
+    ],
+    [
+     1.927,
+     0.764
+    ],
+    [
+     2.245,
+     0.7999
+    ],
+    [
+     3.668,
+     0.9147
+    ],
+    [
+     5.355,
+     0.9877
+    ],
+    [
+     7.712,
+     1.016
+    ],
+    [
+     9.381,
+     1.008
+    ],
+    [
+     10.62,
+     0.9865
+    ],
+    [
+     12.64,
+     0.9247
+    ],
+    [
+     15.8,
+     0.8182
+    ],
+    [
+     20.0,
+     0.7128
+    ]
+   ],
+   "cond": "VCE 5 V, 25 C, relative to IF 10 mA",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Figure 2",
+   "uncertainty": "read from the vector drawing through its grid, straight lines between the points, x linear or logarithmic, stay within 1.0% of the value; reading error about 0.5 % of full scale"
+  },
+  "ctr_vs_temperature": {
+   "x": "temperature_C",
+   "y": "ctr_ratio",
+   "points": [
+    [
+     -55.02,
+     0.8845
+    ],
+    [
+     -20.75,
+     1.017
+    ],
+    [
+     -6.724,
+     1.034
+    ],
+    [
+     11.26,
+     1.025
+    ],
+    [
+     27.36,
+     0.9939
+    ],
+    [
+     54.94,
+     0.9046
+    ],
+    [
+     100.0,
+     0.7114
+    ]
+   ],
+   "cond": "IF 10 mA, VCE 5 V, relative to 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Figure 3",
+   "uncertainty": "read from the vector drawing through its grid, straight lines between the points, x linear or logarithmic, stay within 1.0% of the value; reading error about 0.5 % of full scale"
+  },
+  "input_vf_vs_current": {
+   "x": "input_mA",
+   "y": "input_vf_V",
+   "points": [
+    [
+     1.243,
+     1.079
+    ],
+    [
+     1.915,
+     1.099
+    ],
+    [
+     3.514,
+     1.125
+    ],
+    [
+     6.706,
+     1.154
+    ],
+    [
+     10.66,
+     1.179
+    ],
+    [
+     21.34,
+     1.221
+    ],
+    [
+     33.78,
+     1.259
+    ],
+    [
+     53.79,
+     1.303
+    ],
+    [
+     99.96,
+     1.38
+    ]
+   ],
+   "cond": "25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Figure 1, positive half",
+   "uncertainty": "read from the vector drawing through its grid, straight lines between the points, x linear or logarithmic, stay within 0.4% of the value; reading error about 0.5 % of full scale"
+  }
+ },
+ "notes": [
+  "Two diodes in inverse parallel join pins 1 and 2; the part has no reverse voltage rating of the input."
+ ],
+ "gaps": [
+  {
+   "key": "rise_time_us",
+   "reason": "Only figure 7 (p. 5) gives the switching speed."
+  },
+  {
+   "key": "fall_time_us",
+   "reason": "Only figure 7 (p. 5) gives the switching speed."
+  },
+  {
+   "key": "switching_load_ohm",
+   "reason": "Only figure 7 (p. 5) gives the switching speed."
+  },
+  {
+   "key": "bandwidth_kHz",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives the absolute maximum only: tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

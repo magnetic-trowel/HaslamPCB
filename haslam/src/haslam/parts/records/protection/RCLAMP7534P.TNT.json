@@ -1,0 +1,245 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RCLAMP7534P.TNT",
+ "manufacturer": "Semtech",
+ "class": "protection",
+ "status": "research record",
+ "summary": "RCLAMP7534P.TNT: four-line 5 V, 0.19 pF ESD protection array for USB 3.1 and HDMI 2.0 in 2.0 x 1.0 mm; stand-off 5 V, clamps at 25 V max at 4 A (8/20 us pulse), 0.19 pF.",
+ "family": "Semtech RClamp7534P",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/49e2db490d9a5423ba277c6bfac2d02c.pdf?productCode=C841237",
+   "revision": "RClamp7534P, Final Datasheet Rev 4.1, 6/13/2018",
+   "retrieved": "2026-12-25",
+   "sha256": "d56a0d24830badfb1e35812e9adaac98179c5a8458956c15c14ab49c1fe12e02"
+  }
+ ],
+ "package": {
+  "name": "SGP2010N5 (Semtech)",
+  "body_mm": [
+   2.0,
+   1.0,
+   0.55
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.8,
+    0.425,
+    0.2,
+    0.6
+   ],
+   [
+    2,
+    0,
+    0.425,
+    0.2,
+    0.6
+   ],
+   [
+    3,
+    0.8,
+    0.425,
+    0.2,
+    0.6
+   ],
+   [
+    4,
+    0.4,
+    -0.425,
+    0.2,
+    0.6
+   ],
+   [
+    5,
+    -0.4,
+    -0.425,
+    0.2,
+    0.6
+   ]
+  ],
+  "loc": "p. 6 \"Land Pattern - SGP2010N5\": pads 0.20 x 0.60 mm, pitch 0.80 mm in the row of three and the row of two, offset 0.40 mm, rows 0.85 mm apart, 1.45 mm over both; it carries no numbers, which are those of the outline: pin 1 at the mark lower left in the top view, 2 beside it, 5 (N) next to pin 1 in the other row; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "GND",
+   "3": "I/O 2",
+   "4": "I/O 3",
+   "5": "I/O 4"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ],
+   [
+    "bidirectional",
+    "3",
+    "2"
+   ],
+   [
+    "bidirectional",
+    "4",
+    "2"
+   ],
+   [
+    "bidirectional",
+    "5",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1",
+   "3",
+   "4",
+   "5"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "any I/O to GND",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.5,
+   "typ": 9.7,
+   "max": 11.5,
+   "cond": "1 mA, any I/O to GND",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.005,
+   "max": 0.1,
+   "cond": "5 V, any I/O to GND",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.19,
+   "max": 0.22,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 1.0,
+   "cond": "TLP, 0.2/100 ns, from 4 A to 16 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_tlp_4A_V": {
+   "typ": 14.0,
+   "cond": "4 A, 0.2/100 ns pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_tlp_16A_V": {
+   "typ": 24.0,
+   "cond": "16 A, 0.2/100 ns pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 4.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 20.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 25.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "printed as operating temperature, symbol TJ",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vclamp_1A_V": {
+   "max": 15.0,
+   "cond": "1 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 25.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 4.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     15.0
+    ],
+    [
+     4.0,
+     25.0
+    ]
+   ],
+   "cond": "8/20 us pulse, maxima",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "cj_vs_vr",
+   "reason": "The figure is flat within its reading error and was not taken."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "The sheet gives no pulse power."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "The schematic has steering diodes from every pin, pin 2 (GND) included, to an internal clamp; both directions therefore clamp alike (TLP figures: 14 V at 3 A positive, 13.9 V at 2.9 A negative), and the part is taken as two-way lines."
+ ]
+}

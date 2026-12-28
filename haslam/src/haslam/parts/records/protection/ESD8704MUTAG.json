@@ -1,0 +1,457 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESD8704MUTAG",
+ "manufacturer": "onsemi",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESD8704MUTAG: four-line 0.3 pF 3.3 V snapback ESD protector for USB 3.1; stand-off 3.3 V, clamps at 6.6 V typical at 16 A (100 ns transmission line pulse), 0.3 pF.",
+ "family": "onsemi ESD8704, four-line snapback ESD protection array",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/esd8704-d.pdf",
+   "revision": "ESD8704/D, February 2024, Rev. 6",
+   "retrieved": "2026-12-24",
+   "sha256": "81addc978fafd21f6c682011e02e91fd77a2f0832cf54f29c2017e616106256b"
+  }
+ ],
+ "package": {
+  "name": "UDFN-10 2.5 x 1.0 (onsemi CASE 517BB)",
+  "body_mm": [
+   2.5,
+   1.0,
+   0.55
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.4,
+    -1.0,
+    0.5,
+    0.25
+   ],
+   [
+    2,
+    -0.4,
+    -0.5,
+    0.5,
+    0.25
+   ],
+   [
+    3,
+    -0.4,
+    0.0,
+    0.5,
+    0.45
+   ],
+   [
+    4,
+    -0.4,
+    0.5,
+    0.5,
+    0.25
+   ],
+   [
+    5,
+    -0.4,
+    1.0,
+    0.5,
+    0.25
+   ],
+   [
+    6,
+    0.4,
+    1.0,
+    0.5,
+    0.25
+   ],
+   [
+    7,
+    0.4,
+    0.5,
+    0.5,
+    0.25
+   ],
+   [
+    8,
+    0.4,
+    0.0,
+    0.5,
+    0.45
+   ],
+   [
+    9,
+    0.4,
+    -0.5,
+    0.5,
+    0.25
+   ],
+   [
+    10,
+    0.4,
+    -1.0,
+    0.5,
+    0.25
+   ]
+  ],
+  "loc": "case outline 517BB \"Recommended soldering footprint\": pads 0.50 x 0.25 mm (3 and 8: 0.45 mm), pitch 0.50, 1.30 mm over both rows; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "I/O 2",
+   "3": "GND",
+   "4": "I/O 3",
+   "5": "I/O 4",
+   "6": "not connected",
+   "7": "not connected",
+   "8": "GND",
+   "9": "not connected",
+   "10": "not connected"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "3"
+   ],
+   [
+    "avalanche",
+    "2",
+    "3"
+   ],
+   [
+    "avalanche",
+    "4",
+    "3"
+   ],
+   [
+    "avalanche",
+    "5",
+    "3"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2",
+   "4",
+   "5"
+  ],
+  "reference": "3"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 3.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 5.0,
+   "typ": 6.0,
+   "cond": "1 mA, before the snapback",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vhold_V": {
+   "typ": 1.9,
+   "cond": "after the snapback",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ihold_A": {
+   "typ": 0.02,
+   "cond": "holding current",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "3.3 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.3,
+   "cond": "I/O to GND, TLP",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rdyn_negative_ohm": {
+   "typ": 0.38,
+   "cond": "GND to I/O, TLP",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.3,
+   "max": 0.5,
+   "cond": "I/O to GND, 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_line_line_pF": {
+   "typ": 0.15,
+   "max": 0.25,
+   "cond": "I/O to I/O, 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_8A_V": {
+   "typ": 4.7,
+   "cond": "8 A, 100 ns transmission line pulse, I/O to GND",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 6.6,
+   "cond": "100 ns transmission line pulse, I/O to GND",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 16.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     2.374
+    ],
+    [
+     1,
+     2.631
+    ],
+    [
+     2,
+     3.042
+    ],
+    [
+     3,
+     3.415
+    ],
+    [
+     4,
+     3.756
+    ],
+    [
+     5,
+     4.098
+    ],
+    [
+     6,
+     4.414
+    ],
+    [
+     8,
+     5.053
+    ],
+    [
+     10,
+     5.657
+    ],
+    [
+     12,
+     6.281
+    ],
+    [
+     14,
+     6.885
+    ],
+    [
+     16,
+     7.508
+    ],
+    [
+     18,
+     8.171
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, I/O to GND, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "vclamp_negative_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     2,
+     2.04
+    ],
+    [
+     3,
+     2.482
+    ],
+    [
+     4,
+     2.893
+    ],
+    [
+     5,
+     3.295
+    ],
+    [
+     6,
+     3.684
+    ],
+    [
+     8,
+     4.458
+    ],
+    [
+     10,
+     5.209
+    ],
+    [
+     12,
+     5.96
+    ],
+    [
+     14,
+     6.714
+    ],
+    [
+     16,
+     7.502
+    ],
+    [
+     18,
+     8.317
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, GND to I/O, typical, magnitudes",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     0.3762
+    ],
+    [
+     0.09774,
+     0.3734
+    ],
+    [
+     0.1974,
+     0.377
+    ],
+    [
+     0.298,
+     0.3711
+    ],
+    [
+     0.4981,
+     0.3667
+    ],
+    [
+     0.5987,
+     0.3691
+    ],
+    [
+     0.7989,
+     0.386
+    ],
+    [
+     1.099,
+     0.4194
+    ],
+    [
+     1.498,
+     0.458
+    ],
+    [
+     2.3,
+     0.5024
+    ],
+    [
+     2.7,
+     0.5193
+    ],
+    [
+     3.0,
+     0.5272
+    ],
+    [
+     3.5,
+     0.5496
+    ]
+   ],
+   "cond": "I/O to GND, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "ipp_A",
+   "reason": "No surge rating."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returned no file under this part's name."
+  }
+ ],
+ "notes": [
+  "The part snaps back from VBR to 1.9 V (holding voltage, 20 mA) once it triggers: a line whose driver can hold more than that current above 1.9 V stays shorted.",
+  "vclamp_vs_ipp: the figure reads 7.51 V at 16 A, the table 6.6 V. Both are kept.",
+  "vclamp_negative_vs_ipp: the figure reads 4.46 V at 8 A, the table 4 V. Both are kept.",
+  "vclamp_negative_vs_ipp: the figure reads 7.5 V at 16 A, the table 6.7 V. Both are kept.",
+  "cj_pF: the figure reads 0.376 pF at 0 V, the table 0.3 pF typical. Both are kept."
+ ]
+}

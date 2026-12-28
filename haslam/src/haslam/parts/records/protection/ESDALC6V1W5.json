@@ -1,0 +1,288 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESDALC6V1W5",
+ "manufacturer": "ST",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESDALC6V1W5: four-line 3 V, 7.5 pF unidirectional ESD protection array in SOT323-5L; stand-off 3 V, clamps at 9.592 V typical at 3.011 A (2.5 us rectangular pulse), 7.5 pF.",
+ "family": "ST ESDALC6V1W5",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/24ca7f5996a9e97e5401abb1ddc7adf6.pdf?productCode=C703691",
+   "revision": "ESDALC6V1W5, Rev 5, January 2006",
+   "retrieved": "2026-12-25",
+   "sha256": "49f809d6d79afb7d6df83111553127f420b09643a175c0acc65ad31d837873f1"
+  }
+ ],
+ "package": {
+  "name": "SOT323-5L (ST)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.95,
+    -0.65,
+    1.0,
+    0.35
+   ],
+   [
+    2,
+    -0.95,
+    0.0,
+    1.0,
+    0.35
+   ],
+   [
+    3,
+    -0.95,
+    0.65,
+    1.0,
+    0.35
+   ],
+   [
+    4,
+    0.95,
+    0.65,
+    1.0,
+    0.35
+   ],
+   [
+    5,
+    0.95,
+    -0.65,
+    1.0,
+    0.35
+   ]
+  ],
+  "loc": "p. 5 \"Footprint dimensions\": pads 1.0 x 0.35 mm, pitch 0.65 mm (0.3 mm gaps), 2.9 mm over both rows; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "GND",
+   "3": "I/O 2",
+   "4": "I/O 3",
+   "5": "I/O 4"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ],
+   [
+    "avalanche",
+    "3",
+    "2"
+   ],
+   [
+    "avalanche",
+    "4",
+    "2"
+   ],
+   [
+    "avalanche",
+    "5",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1",
+   "3",
+   "4",
+   "5"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 3.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.1,
+   "max": 7.2,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "3 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 1.1,
+   "cond": "15 A, 2.5 us square pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 7.5,
+   "cond": "3 V bias",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_at_V": {
+   "typ": 3.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 25.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 8.0,
+   "cond": "IEC 61000-4-2 contact discharge, level 4",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 air discharge, level 4",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vclamp_V": {
+   "typ": 9.592,
+   "cond": "2.5 us rectangular pulse, 25 C, typical",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "method": "digitized",
+   "note": "Read from the figure; the table has no value."
+  },
+  "vclamp_at_A": {
+   "typ": 3.011,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 figure"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.1,
+     6.735
+    ],
+    [
+     0.9025,
+     7.514
+    ],
+    [
+     3.011,
+     9.592
+    ],
+    [
+     7.024,
+     13.66
+    ],
+    [
+     15.1,
+     21.63
+    ]
+   ],
+   "cond": "2.5 us rectangular pulse, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "read by eye from the rendered page, current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     11.98
+    ],
+    [
+     0.5009,
+     10.5
+    ],
+    [
+     0.8773,
+     9.508
+    ],
+    [
+     1.254,
+     8.852
+    ],
+    [
+     1.748,
+     8.354
+    ],
+    [
+     2.5,
+     7.793
+    ],
+    [
+     3.998,
+     7.101
+    ]
+   ],
+   "cond": "1 MHz, 30 mV rms, 25 C, typical, Figure 4",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "vector path read from the PDF"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "vf_V",
+   "reason": "Not in the table; the sheet has a forward figure."
+  },
+  {
+   "key": "ipp_A",
+   "reason": "The sheet gives a pulse power and no pulse current."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "notes": [
+  "The sheet prints no clamping voltage in the table; the curve is Figure 3 (2.5 us).",
+  "The functional diagram marks pin 1 with a dot and does not number the pins; the numbers are those of the five-pin case counted from the dot."
+ ]
+}

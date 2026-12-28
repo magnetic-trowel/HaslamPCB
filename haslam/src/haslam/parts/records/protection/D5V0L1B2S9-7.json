@@ -1,0 +1,258 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "D5V0L1B2S9-7",
+ "manufacturer": "Diodes Incorporated",
+ "class": "protection",
+ "status": "research record",
+ "summary": "D5V0L1B2S9-7: one-line 5 V, 15 pF, 6 A bidirectional ESD and surge protection diode in SOD923; stand-off 5 V, clamps at 11.5 V typical at 6 A (8/20 us pulse), 15 pF.",
+ "family": "Diodes Incorporated D5V0L1B2S9",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1f1e70c47a5029233fa2e0951b4dbb03.pdf?productCode=C508181",
+   "revision": "DS36458 Rev. 7 - 2, September 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "1eb9f783a9a0055e6bf67d7599629977a5476ff3a9625d8fc973bc022fa6739b"
+  }
+ ],
+ "package": {
+  "name": "SOD923 (Diodes Incorporated)",
+  "body_mm": [
+   0.8,
+   0.6,
+   0.4
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.45,
+    0,
+    0.4,
+    0.6
+   ],
+   [
+    2,
+    0.45,
+    0,
+    0.4,
+    0.6
+   ]
+  ],
+  "loc": "p. 4 \"Suggested Pad Layout\": pads 0.40 x 0.60 mm, centres 0.90 mm apart; body typical, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.0,
+   "typ": 7.0,
+   "max": 8.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.01,
+   "max": 0.1,
+   "cond": "5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 15.0,
+   "max": 20.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 6.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 84.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 500.0,
+   "cond": "FR-4 board, suggested pad layout",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -65.0,
+   "max": 150.0,
+   "cond": "operating and storage",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "rdyn_ohm": {
+   "typ": 0.2,
+   "cond": "1 A, 8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_1A_V": {
+   "typ": 7.0,
+   "cond": "1 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "max": 9.0
+  },
+  "vclamp_3A_V": {
+   "typ": 8.7,
+   "cond": "3 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "max": 10.7
+  },
+  "vclamp_5A_V": {
+   "typ": 10.5,
+   "cond": "5 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "max": 12.0
+  },
+  "vclamp_V": {
+   "typ": 11.5,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "max": 14.0
+  },
+  "vclamp_at_A": {
+   "typ": 6.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     7.0
+    ],
+    [
+     3.0,
+     8.7
+    ],
+    [
+     5.0,
+     10.5
+    ],
+    [
+     6.0,
+     11.5
+    ]
+   ],
+   "cond": "8/20 us pulse, typical",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     15.8
+    ],
+    [
+     0.5,
+     14.6
+    ],
+    [
+     1.0,
+     13.8
+    ],
+    [
+     2.0,
+     12.65
+    ],
+    [
+     3.0,
+     11.95
+    ],
+    [
+     4.0,
+     11.4
+    ],
+    [
+     5.0,
+     11.0
+    ]
+   ],
+   "cond": "1 MHz, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure",
+   "uncertainty": "read by eye from the rendered page, about 2 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "The table prints 0.2 Ohm as the differential resistance at 1 A; the clamping voltages of the same table rise by about 0.9 Ohm."
+ ]
+}

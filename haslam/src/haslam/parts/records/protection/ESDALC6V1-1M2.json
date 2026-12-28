@@ -1,0 +1,222 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESDALC6V1-1M2",
+ "manufacturer": "ST",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESDALC6V1-1M2: one-line 3 V, 22 pF unidirectional ESD protection diode in SOD882; stand-off 3 V, clamps at 9.16 V typical at 6 A (8/20 us pulse), 22 pF.",
+ "family": "ST ESDALC6V1-1M2",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/57e2685b3c0019c400319e3199a72c8f.pdf?productCode=C2649894",
+   "revision": "ESDALC6V1-1M2, Doc ID 12385 Rev 7, June 2012",
+   "retrieved": "2026-12-25",
+   "sha256": "4d44a96971c4c386e718be7fcac8517c8008b8e941da1d2115235a09cbb9f069"
+  }
+ ],
+ "package": {
+  "name": "SOD882 (ST)",
+  "body_mm": [
+   1.0,
+   0.6,
+   0.5
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.475,
+    0,
+    0.55,
+    0.5
+   ],
+   [
+    2,
+    0.475,
+    0,
+    0.55,
+    0.5
+   ]
+  ],
+  "loc": "p. 7 Figure 14 footprint: pads 0.55 x 0.50 mm, 0.40 mm between them; body typical, height maximum",
+  "note": "The bar indicates pin 1, the cathode.",
+  "pins": {
+   "1": "K (cathode)",
+   "2": "A (anode)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 3.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.1,
+   "max": 7.2,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "3 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 22.0,
+   "cond": "0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_V": {
+   "typ": 1.0,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 0.01,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 6.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 50.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vclamp_V": {
+   "typ": 9.16,
+   "cond": "8/20 us pulse, 25 C, typical",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "method": "digitized",
+   "note": "Read from the figure; the table has no value."
+  },
+  "vclamp_at_A": {
+   "typ": 6.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 figure"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     6.67
+    ],
+    [
+     2.0,
+     7.17
+    ],
+    [
+     3.9,
+     8.1
+    ],
+    [
+     6.0,
+     9.16
+    ]
+   ],
+   "cond": "8/20 us pulse, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "read by eye from the rendered page, current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     22.0
+    ],
+    [
+     1.0,
+     16.3
+    ],
+    [
+     2.0,
+     14.2
+    ],
+    [
+     3.0,
+     12.9
+    ]
+   ],
+   "cond": "1 MHz, 30 mV rms, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "read by eye from the rendered page, about 2 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "The sheet prints no clamping voltage in the table; the curve is Figure 5."
+ ]
+}

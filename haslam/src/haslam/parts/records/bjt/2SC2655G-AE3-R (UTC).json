@@ -1,0 +1,219 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "2SC2655G-AE3-R (UTC)",
+ "manufacturer": "Unisonic Technologies",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "2SC2655G-AE3-R (UTC): 50 V 2 A NPN low-saturation transistor in SOT-23; hFE 70-240 (IC 500 mA), VCE(sat) 0.5 V max (IC 1 A, IB 50 mA), no SPICE model.",
+ "family": "Unisonic Technologies 2SC2655G-AE3-R (UTC)",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2167d8a908b2470d818518ed56222f27.pdf?productCode=C171548",
+   "revision": "QW-R211-013.I, 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "0243e724f7db8eeec2c3bf60b93fdeeb5fd873fa5b583d269c652ea6d3c83760"
+  }
+ ],
+ "package": {
+  "name": "SOT-23 (UTC)",
+  "pins": {
+   "1": "E",
+   "2": "B",
+   "3": "C"
+  },
+  "loc": "p. 1 pin assignment",
+  "note": "The sheet has no outline.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 50.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 50.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 5.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 2.0,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ib_max_A": {
+   "max": 0.5,
+   "cond": "base current",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "icm_A": {
+   "max": 3.0,
+   "cond": "pulse of 16 ms or less, duty cycle 50 % or less",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.35,
+   "cond": "TA 25 C, the sheet states no board",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "icbo_nA": {
+   "max": 1000.0,
+   "cond": "VCB 50 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "iebo_nA": {
+   "max": 1000.0,
+   "cond": "VEB 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_ratio": {
+   "min": 70.0,
+   "max": 240.0,
+   "cond": "IC 500 mA, VCE 2 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.5,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "hfe_1A5_ratio": {
+   "min": 40.0,
+   "cond": "IC 1.5 A, VCE 2 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_V": {
+   "max": 0.5,
+   "cond": "IC 1 A, IB 50 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 1.0,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 20.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "computed"
+  },
+  "vbe_sat_V": {
+   "max": 1.2,
+   "cond": "IC 1 A, IB 50 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "typ": 100.0,
+   "cond": "IC 500 mA, VCE 2 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cob_pF": {
+   "typ": 30.0,
+   "cond": "VCB 10 V, IE 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "storage_time_ns": {
+   "typ": 1000.0,
+   "cond": "from the list of features, conditions not stated there",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "t_on_ns": {
+   "typ": 100.0,
+   "cond": "VCC 30 V, 10 ohm load, IB1 = -IB2 = 50 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives power ratings only."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "Not in the table."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The table gives the turn-on time only (t_on_ns)."
+  },
+  {
+   "key": "hfe_vs_ic",
+   "reason": "The lines of the figure run into its labels; not taken over."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The scales of the saturation figure are not drawn evenly and the base voltage is drawn on a linear current axis; not taken over. The sheet draws no capacitance."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The scales of the saturation figure are not drawn evenly and the base voltage is drawn on a linear current axis; not taken over. The sheet draws no capacitance."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The scales of the saturation figure are not drawn evenly and the base voltage is drawn on a linear current axis; not taken over. The sheet draws no capacitance."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "The table limits VBE(sat) only (vbe_sat_V)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "The data sheet gives no pad layout."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the junction limit as a rating only, not as an operating limit (tj_abs_max_C)."
+  }
+ ],
+ "notes": [
+  "Sold in gain groups O (70 to 140) and Y (120 to 240), whose letter stands in the order code after the G or L; the limits here span both."
+ ]
+}

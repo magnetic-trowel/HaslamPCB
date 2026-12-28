@@ -1,0 +1,221 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BCX56 (Kexin)",
+ "manufacturer": "Kexin",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "BCX56 (Kexin): 80 V 1 A NPN transistor in SOT-89; hFE 63-250 (IC 150 mA), VCE(sat) 0.5 V max (IC 500 mA, IB 50 mA), no SPICE model.",
+ "family": "Kexin BCX56 (Kexin)",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/17d75b0bd9ed8da4bcc2724844de1759.pdf?productCode=C489332",
+   "revision": "undated; copy of LCSC part page C489332",
+   "retrieved": "2026-12-25",
+   "sha256": "250c0f4021cf3a2d0570dddefb292963b22897709fccab1bcd6505edcbf36788"
+  }
+ ],
+ "package": {
+  "name": "SOT-89 (Kexin)",
+  "body_mm": [
+   4.5,
+   2.5,
+   1.6
+  ],
+  "pins": {
+   "1": "B",
+   "2": "C",
+   "3": "E"
+  },
+  "loc": "p. 1 outline and pin list; the height is the nominal value plus its tolerance",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 80.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 100.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 5.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 1.0,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "icm_A": {
+   "max": 1.5,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ibm_A": {
+   "max": 0.2,
+   "cond": "peak base current",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "pd_W": {
+   "max": 1.3,
+   "cond": "TA 25 C, the sheet states no board",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 94.0,
+   "cond": "junction to ambient, the sheet states no board",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "theta_js_K_W": {
+   "max": 14.0,
+   "cond": "junction to solder point",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "hfe_5mA_ratio": {
+   "min": 63.0,
+   "cond": "IC 5 mA, VCE 2 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_ratio": {
+   "min": 63.0,
+   "max": 250.0,
+   "cond": "IC 150 mA, VCE 2 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.15,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "hfe_500mA_ratio": {
+   "min": 40.0,
+   "cond": "IC 500 mA, VCE 2 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_V": {
+   "max": 0.5,
+   "cond": "IC 500 mA, IB 50 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.5,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 10.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "computed"
+  },
+  "vbe_on_V": {
+   "max": 1.0,
+   "cond": "IC 500 mA, VCE 2 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "typ": 130.0,
+   "cond": "IC 10 mA, VCE 5 V, f 100 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "icbo_nA": {
+   "max": 100.0,
+   "cond": "VCB 30 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "iebo_nA": {
+   "max": 100.0,
+   "cond": "VEB 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "hfe_vs_ic",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The sheet draws the gain only."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The sheet draws the gain only."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The sheet draws the gain only."
+  },
+  {
+   "key": "cob_pF",
+   "reason": "Not in the table."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "Not in the table."
+  },
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "The sheet gives the outline only, no footprint."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the junction limit as a rating only, not as an operating limit (tj_abs_max_C)."
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,240 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SML-P12DT",
+ "manufacturer": "Rohm",
+ "class": "led",
+ "chips": {
+  "orange": [
+   "2",
+   "1"
+  ]
+ },
+ "status": "research record",
+ "summary": "SML-P12DT: LED, orange, AlGaInP, 0402 (1006 metric).",
+ "family": "Rohm SML-P12, chip LED",
+ "variants": [
+  {
+   "mpn": "SML-P12VT8",
+   "note": "own record"
+  },
+  {
+   "mpn": "SML-P12UT",
+   "note": "own record"
+  },
+  {
+   "mpn": "SML-P12DT",
+   "note": "this record"
+  },
+  {
+   "mpn": "SML-P12YT",
+   "note": "own record"
+  },
+  {
+   "mpn": "SML-P12WT",
+   "note": "own record"
+  },
+  {
+   "mpn": "SML-P12MT",
+   "note": "own record"
+  },
+  {
+   "mpn": "SML-P13PT",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9e3383ffdf6a4359bb42baec9ac86e79.pdf?productCode=C123072",
+   "revision": "Rev.005",
+   "retrieved": "2026-12-25",
+   "sha256": "904e6b7da077ad361a9a2b1de047f6b2c0d60d3ec591f600b5aef9b1fe1429b9",
+   "note": "copy of the maker's sheet kept by LCSC under C123072"
+  }
+ ],
+ "package": {
+  "name": "0402 (1006 metric)",
+  "body_mm": [
+   1.0,
+   0.6,
+   0.25
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.45,
+    0,
+    0.5,
+    0.6
+   ],
+   [
+    2,
+    0.45,
+    0,
+    0.5,
+    0.6
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "K",
+   "2": "A"
+  },
+  "src": "ds",
+  "loc": "p. 1 recommended pads, length, width and gap 0.5 0.6 0.4 mm; nominal body, maximum height"
+ },
+ "params": {
+  "vf_V": {
+   "typ": 2.1,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "typ": 20.0,
+   "cond": "of the values of vf_V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "if_max_mA": {
+   "max": 20.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "ifp_max_mA": {
+   "max": 100.0,
+   "cond": "1/10 duty, 1 kHz",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vr_max_V": {
+   "max": 5.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "ir_uA": {
+   "max": 10.0,
+   "cond": "VR = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.052,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "wavelength_nm": {
+   "min": 602.0,
+   "typ": 605.0,
+   "max": 608.0,
+   "cond": "dominant, 20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "intensity_mcd": {
+   "min": 63.0,
+   "typ": 100.0,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.001016,
+     1.854
+    ],
+    [
+     0.001776,
+     1.883
+    ],
+    [
+     0.003512,
+     1.927
+    ],
+    [
+     0.005175,
+     1.956
+    ],
+    [
+     0.008057,
+     1.997
+    ],
+    [
+     0.01006,
+     2.02
+    ],
+    [
+     0.01522,
+     2.065
+    ],
+    [
+     0.02034,
+     2.095
+    ]
+   ],
+   "cond": "25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig. 1",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.3% of the frame width; reading error about 0.5 % of full scale"
+  }
+ },
+ "notes": [
+  "The pads carry no numbers in the sheet: 1 is the cathode, at the mark."
+ ],
+ "gaps": [
+  {
+   "key": "cj_pF",
+   "reason": "The sheet prints no capacitance."
+  },
+  {
+   "key": "vf_tempco_mV_K",
+   "reason": "The sheet prints no temperature coefficient."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range, no junction temperature."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet prints no thermal resistance."
+  },
+  {
+   "key": "if_max_vs_temperature",
+   "reason": "The figure of the sheet is a picture, not a drawing: it was not read."
+  },
+  {
+   "key": "viewing_angle_deg",
+   "reason": "The sheet draws the pattern and states no angle."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

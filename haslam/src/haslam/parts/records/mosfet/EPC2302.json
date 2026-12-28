@@ -1,0 +1,691 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "EPC2302",
+ "manufacturer": "Efficient Power Conversion",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "EPC2302: 100 V N-channel enhancement-mode GaN transistor, 1.4 / 1.8 mohm typ/max at VGS 5 V, Qg 23 nC, Qoss 85 nC, no recovery charge, gate limit 6 V, 3.0 x 5.0 mm QFN.",
+ "family": "EPC eGaN FETs, 100 V, enhancement-mode GaN on silicon",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://epc-co.com/epc/documents/datasheets/EPC2302_datasheet.pdf",
+   "revision": "Revised April 29, 2026",
+   "retrieved": "2026-12-24",
+   "sha256": "c77d265a098910385c9a4d334223316eea85d4b9d6ad93da5858a3b790495f0b"
+  }
+ ],
+ "package": {
+  "name": "QFN 3x5 mm, 7 pads, exposed top",
+  "body_mm": [
+   5.0,
+   3.0,
+   0.7
+  ],
+  "pins": {
+   "1": "G",
+   "2": "S",
+   "3": "D",
+   "4": "S",
+   "5": "D",
+   "6": "S",
+   "7": "D"
+  },
+  "src": "ds",
+  "loc": "p. 10 package outline: E and D nominal, height A maximum; pad functions p. 11. The exposed top is connected to the source"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 100.0,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 1 Maximum Ratings"
+  },
+  "vds_max_transient_V": {
+   "max": 120.0,
+   "cond": "Repetitive Transient, 1 % duty cycle at most (note 1)",
+   "src": "ds",
+   "loc": "p. 1 Maximum Ratings"
+  },
+  "id_A": {
+   "max": 133.0,
+   "cond": "continuous, TJ < 125 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum Ratings"
+  },
+  "idm_A": {
+   "max": 408.0,
+   "cond": "pulsed, 25 C, pulse 300 us",
+   "src": "ds",
+   "loc": "p. 1 Maximum Ratings"
+  },
+  "vgs_max_V": {
+   "cond": "gate to source, static",
+   "src": "ds",
+   "loc": "p. 1 Maximum Ratings",
+   "max": 6.0,
+   "min": -4.0
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 Maximum Ratings"
+  },
+  "theta_jc_K_W": {
+   "typ": 0.2,
+   "cond": "Thermal Resistance, Junction-to-Case (Case TOP)",
+   "src": "ds",
+   "loc": "p. 2 Thermal Characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 1.5,
+   "cond": "Thermal Resistance, Junction-to-Board (Case BOTTOM)",
+   "src": "ds",
+   "loc": "p. 2 Thermal Characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 45.0,
+   "cond": "JEDEC 51-2 PCB",
+   "src": "ds",
+   "loc": "p. 2 Thermal Characteristics"
+  },
+  "theta_ja_2_K_W": {
+   "typ": 21.0,
+   "cond": "EPC90142 EVB",
+   "src": "ds",
+   "loc": "p. 2 Thermal Characteristics"
+  },
+  "bvdss_V": {
+   "min": 100.0,
+   "cond": "VGS 0 V, ID 0.15 mA",
+   "src": "ds",
+   "loc": "p. 2 Static Characteristics"
+  },
+  "idss_uA": {
+   "typ": 1.0,
+   "max": 100.0,
+   "cond": "VDS 80 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 Static Characteristics"
+  },
+  "igss_uA": {
+   "typ": 10.0,
+   "max": 4000.0,
+   "cond": "VGS 5 V",
+   "src": "ds",
+   "loc": "p. 2 Static Characteristics"
+  },
+  "igss_125C_uA": {
+   "typ": 400.0,
+   "max": 9000.0,
+   "cond": "VGS 5 V, TJ 125 C",
+   "src": "ds",
+   "loc": "p. 2 Static Characteristics"
+  },
+  "igss_reverse_uA": {
+   "typ": 10.0,
+   "max": 200.0,
+   "cond": "VGS -4 V",
+   "src": "ds",
+   "loc": "p. 2 Static Characteristics"
+  },
+  "vgs_th_V": {
+   "min": 0.8,
+   "typ": 1.3,
+   "max": 2.5,
+   "cond": "VDS VGS, ID 0.014 A",
+   "src": "ds",
+   "loc": "p. 2 Static Characteristics"
+  },
+  "body_diode_vf_V": {
+   "typ": 1.5,
+   "cond": "IS 0.5 A, VGS 0 V; reverse conduction of the channel, there is no body diode",
+   "src": "ds",
+   "loc": "p. 2 Static Characteristics"
+  },
+  "ciss_pF": {
+   "typ": 3200.0,
+   "max": 4800.0,
+   "cond": "VDS 50 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 Dynamic Characteristics"
+  },
+  "crss_pF": {
+   "typ": 7.0,
+   "cond": "VDS 50 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 Dynamic Characteristics"
+  },
+  "coss_pF": {
+   "typ": 1000.0,
+   "max": 1200.0,
+   "cond": "VDS 50 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 Dynamic Characteristics"
+  },
+  "co_er_pF": {
+   "typ": 1300.0,
+   "cond": "VDS 0 to 50 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 Dynamic Characteristics"
+  },
+  "co_tr_pF": {
+   "typ": 1700.0,
+   "cond": "VDS 0 to 50 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 Dynamic Characteristics"
+  },
+  "rg_ohm": {
+   "typ": 0.5,
+   "cond": "Gate Resistance",
+   "src": "ds",
+   "loc": "p. 2 Dynamic Characteristics"
+  },
+  "qg_nC": {
+   "typ": 23.0,
+   "max": 29.0,
+   "cond": "VDS 50 V, VGS 5 V, ID 50 A",
+   "src": "ds",
+   "loc": "p. 2 Dynamic Characteristics"
+  },
+  "qgs_nC": {
+   "typ": 8.9,
+   "cond": "VDS 50 V, ID 50 A",
+   "src": "ds",
+   "loc": "p. 2 Dynamic Characteristics"
+  },
+  "qgd_nC": {
+   "typ": 2.3,
+   "cond": "VDS 50 V, ID 50 A",
+   "src": "ds",
+   "loc": "p. 2 Dynamic Characteristics"
+  },
+  "qg_th_nC": {
+   "typ": 6.3,
+   "cond": "VDS 50 V, ID 50 A",
+   "src": "ds",
+   "loc": "p. 2 Dynamic Characteristics"
+  },
+  "qoss_nC": {
+   "typ": 85.0,
+   "max": 94.0,
+   "cond": "VDS 50 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 Dynamic Characteristics"
+  },
+  "qrr_nC": {
+   "typ": 0.0,
+   "cond": "the sheet gives zero: the channel conducts in reverse and stores no minority carriers; the output charge qoss_nC still has to be moved",
+   "src": "ds",
+   "loc": "p. 2 Dynamic Characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 1.4,
+   "max": 1.8,
+   "cond": "VGS 5 V, ID 50 A",
+   "src": "ds",
+   "loc": "p. 2 Static Characteristics"
+  },
+  "qoss_from_coss_nC": {
+   "typ": 85.2,
+   "cond": "VDS 50 V, VGS 0 V",
+   "method": "computed",
+   "src": "ds",
+   "loc": "integral of the Coss curve (p. 3) from 0 to 50 V"
+  },
+  "eoss_nJ": {
+   "typ": 1580.0,
+   "cond": "VDS 50 V, VGS 0 V",
+   "method": "computed",
+   "src": "ds",
+   "loc": "integral of Coss*V over the same curve"
+  },
+  "vgs_plateau_V": {
+   "typ": 2.37,
+   "cond": "VDS 50 V, ID 50 A; VGS at Qgs + Qgd/2 on the gate-charge curve",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"Figure 7: Typical Gate Charge\""
+  }
+ },
+ "curves": {
+  "ciss_vs_vds": {
+   "x": "vds_V",
+   "y": "ciss_pF",
+   "points": [
+    [
+     8.678e-05,
+     3408.0
+    ],
+    [
+     15.1,
+     3252.0
+    ],
+    [
+     100.0,
+     3236.0
+    ]
+   ],
+   "cond": "VGS 0 V, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"Figure 5a: Typical Capacitance (Linear Scale)\"",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.6% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 50 V reads 3.24e+03 against 3200 typ in the table"
+  },
+  "capacitance_vs_vds": {
+   "x": "vds_V",
+   "y": "coss_pF",
+   "points": [
+    [
+     8.678e-05,
+     3490.0
+    ],
+    [
+     5.0,
+     3432.0
+    ],
+    [
+     6.499,
+     3368.0
+    ],
+    [
+     7.7,
+     3254.0
+    ],
+    [
+     8.6,
+     3090.0
+    ],
+    [
+     9.199,
+     2925.0
+    ],
+    [
+     11.1,
+     2211.0
+    ],
+    [
+     11.8,
+     1991.0
+    ],
+    [
+     12.7,
+     1801.0
+    ],
+    [
+     13.9,
+     1671.0
+    ],
+    [
+     15.5,
+     1597.0
+    ],
+    [
+     30.4,
+     1182.0
+    ],
+    [
+     37.7,
+     1054.0
+    ],
+    [
+     46.1,
+     1003.0
+    ],
+    [
+     100.0,
+     984.4
+    ]
+   ],
+   "cond": "VGS 0 V, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"Figure 5a: Typical Capacitance (Linear Scale)\"",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.6% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 50 V reads 995 against 1000 typ in the table"
+  },
+  "crss_vs_vds": {
+   "x": "vds_V",
+   "y": "crss_pF",
+   "points": [
+    [
+     0.0003039,
+     176.8
+    ],
+    [
+     3.201,
+     161.5
+    ],
+    [
+     5.301,
+     137.6
+    ],
+    [
+     5.8,
+     129.8
+    ],
+    [
+     7.8,
+     93.59
+    ],
+    [
+     10.2,
+     53.91
+    ],
+    [
+     12.1,
+     34.62
+    ],
+    [
+     13.47,
+     26.69
+    ],
+    [
+     13.8,
+     25.26
+    ],
+    [
+     14.8,
+     21.97
+    ],
+    [
+     16.4,
+     18.72
+    ],
+    [
+     17.35,
+     17.5
+    ],
+    [
+     20.2,
+     15.3
+    ],
+    [
+     20.5,
+     15.15
+    ],
+    [
+     36.44,
+     9.985
+    ],
+    [
+     41.6,
+     8.861
+    ],
+    [
+     48.4,
+     7.722
+    ],
+    [
+     58.1,
+     6.648
+    ],
+    [
+     70.15,
+     5.928
+    ],
+    [
+     77.1,
+     5.692
+    ],
+    [
+     100.0,
+     5.371
+    ]
+   ],
+   "cond": "VGS 0 V, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"Figure 5b: Typical Capacitance (Log Scale)\"",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.6% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 50 V reads 7.51 against 7 typ in the table"
+  },
+  "gate_charge": {
+   "x": "gate_charge_nC",
+   "y": "vgs_V",
+   "points": [
+    [
+     7.058e-05,
+     0.0
+    ],
+    [
+     5.469,
+     1.59
+    ],
+    [
+     8.62,
+     2.36
+    ],
+    [
+     10.86,
+     2.38
+    ],
+    [
+     11.83,
+     2.46
+    ],
+    [
+     23.67,
+     5.0
+    ]
+   ],
+   "cond": "VDS 50 V, ID 50 A, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"Figure 7: Typical Gate Charge\"",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.6% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "the curve ends at 5 V, 23.7 nC"
+  },
+  "rds_on_vs_vgs_25C": {
+   "x": "vgs_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     3.0,
+     3.722
+    ],
+    [
+     3.087,
+     3.348
+    ],
+    [
+     3.184,
+     3.027
+    ],
+    [
+     3.29,
+     2.754
+    ],
+    [
+     3.403,
+     2.523
+    ],
+    [
+     3.643,
+     2.168
+    ],
+    [
+     3.89,
+     1.922
+    ],
+    [
+     4.165,
+     1.726
+    ],
+    [
+     5.0,
+     1.381
+    ]
+   ],
+   "cond": "ID 50 A, TJ 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"Figure 4: Typical R vs. V for Various Temperatures DS(on) GS\"",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.6% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 5 V reads 1.38 against 1.4 typ in the table"
+  },
+  "rds_on_vs_vgs_125C": {
+   "x": "vgs_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     3.12,
+     6.0
+    ],
+    [
+     3.221,
+     5.352
+    ],
+    [
+     3.346,
+     4.753
+    ],
+    [
+     3.532,
+     4.136
+    ],
+    [
+     3.738,
+     3.659
+    ],
+    [
+     3.961,
+     3.29
+    ],
+    [
+     4.22,
+     2.985
+    ],
+    [
+     4.608,
+     2.665
+    ],
+    [
+     5.0,
+     2.441
+    ]
+   ],
+   "cond": "ID 50 A, TJ 125 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"Figure 4: Typical R vs. V for Various Temperatures DS(on) GS\"",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.6% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "rds_on_vs_temperature": {
+   "x": "tj_C",
+   "y": "rds_on_ratio",
+   "points": [
+    [
+     0.002078,
+     0.8475
+    ],
+    [
+     46.0,
+     1.136
+    ],
+    [
+     91.0,
+     1.464
+    ],
+    [
+     118.0,
+     1.699
+    ],
+    [
+     150.0,
+     2.049
+    ]
+   ],
+   "cond": "VGS 5 V, ID 50 A, relative to 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"Figure 9: Typical Normalized On-State Resistance vs. Temp.\"",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.6% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "body_diode_25C": {
+   "x": "vsd_V",
+   "y": "source_current_A",
+   "points": [
+    [
+     2.043,
+     4.889
+    ],
+    [
+     2.247,
+     23.48
+    ],
+    [
+     2.567,
+     76.55
+    ],
+    [
+     3.338,
+     217.8
+    ],
+    [
+     4.327,
+     408.0
+    ]
+   ],
+   "cond": "VGS 0 V, TJ 25 C, typical; reverse conduction of the channel, there is no body diode; currents above 4.9 A only",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"Figure 8: Typical Reverse Drain-Source Characteristics\"",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.6% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "The current axis is linear to 408 A: it does not resolve currents below 4.9 A, the width of the drawn line. For the drop at 0.5 A take body_diode_vf_V."
+  },
+  "body_diode_125C": {
+   "x": "vsd_V",
+   "y": "source_current_A",
+   "points": [
+    [
+     2.028,
+     4.889
+    ],
+    [
+     2.287,
+     22.89
+    ],
+    [
+     2.78,
+     71.37
+    ],
+    [
+     5.0,
+     305.2
+    ]
+   ],
+   "cond": "VGS 0 V, TJ 125 C, typical; reverse conduction of the channel, there is no body diode; currents above 4.9 A only",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"Figure 8: Typical Reverse Drain-Source Characteristics\"",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.6% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "The current axis is linear to 408 A: it does not resolve currents below 4.9 A, the width of the drawn line. For the drop at 0.5 A take body_diode_vf_V."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "package.lands_mm",
+   "reason": "The land pattern is drawn on p. 10 or the next page and was not taken over; it is defined by the solder mask."
+  },
+  {
+   "key": "spice_model",
+   "reason": "EPC offers device models on its web site; none was fetched."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "GaN transistor, not a silicon MOSFET: the gate stands only -4 to 6 V, and the sheet's on-resistance is at 5 V. A 10 V or 12 V gate drive destroys it.",
+  "There is no body diode. In reverse the channel conducts at body_diode_vf_V with the gate at 0 V, and a negative gate voltage adds to that drop. No recovery charge is stored, but the output charge is moved at every edge."
+ ]
+}

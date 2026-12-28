@@ -1,0 +1,251 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "APT2012F3C",
+ "manufacturer": "Kingbright",
+ "class": "led",
+ "chips": {
+  "infrared": [
+   "2",
+   "1"
+  ]
+ },
+ "status": "research record",
+ "summary": "APT2012F3C: LED, infrared emitter, 940 nm, GaAs, 0805 (2012 metric).",
+ "family": "Kingbright APT2012, 0805 chip LED",
+ "variants": [
+  {
+   "mpn": "APT2012F3C",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.kingbrightusa.com/images/catalog/SPEC/APT2012F3C.pdf",
+   "revision": "Rev No: V.15A Date: 11/16/2024",
+   "retrieved": "2026-12-25",
+   "sha256": "aeb8fc96aad9f98a9be27e95a494b6e389d8393726a7a91ba7c7278bd80c13dc"
+  }
+ ],
+ "package": {
+  "name": "0805 (2012 metric)",
+  "body_mm": [
+   2.0,
+   1.25,
+   0.85
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.175,
+    0,
+    1.25,
+    1.1
+   ],
+   [
+    2,
+    1.175,
+    0,
+    1.25,
+    1.1
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "K",
+   "2": "A"
+  },
+  "src": "ds",
+  "loc": "p. 1 recommended pads, length, width and gap 1.25 1.1 1.1 mm; nominal body, maximum height"
+ },
+ "params": {
+  "vf_V": {
+   "typ": 1.2,
+   "max": 1.6,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "typ": 20.0,
+   "cond": "of the values of vf_V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "if_max_mA": {
+   "max": 50.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "ifp_max_mA": {
+   "max": 1200.0,
+   "cond": "1/100 duty, 10 us pulses",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vr_max_V": {
+   "max": 5.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "ir_uA": {
+   "max": 10.0,
+   "cond": "VR = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_tempco_mV_K": {
+   "typ": -1.2,
+   "cond": "IF = 20 mA, -10 to 85 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.09,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 370.0,
+   "cond": "FR4 board, pads of 16 mm2 or more each",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "viewing_angle_deg": {
+   "typ": 160.0,
+   "cond": "full angle between the directions of half intensity",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "wavelength_peak_nm": {
+   "typ": 940.0,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 115.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_js_K_W": {
+   "max": 210.0,
+   "cond": "junction to solder point, FR4 board, pads of 16 mm2 or more each",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "radiant_intensity_mW_sr": {
+   "min": 0.8,
+   "typ": 2.0,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0003153,
+     1.024
+    ],
+    [
+     0.0003542,
+     1.047
+    ],
+    [
+     0.0008173,
+     1.079
+    ],
+    [
+     0.001891,
+     1.104
+    ],
+    [
+     0.005108,
+     1.134
+    ],
+    [
+     0.00883,
+     1.154
+    ],
+    [
+     0.01738,
+     1.188
+    ],
+    [
+     0.02995,
+     1.228
+    ],
+    [
+     0.04996,
+     1.278
+    ]
+   ],
+   "cond": "typical, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Forward Current vs. Forward Voltage",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.5% of the frame width; reading error about 0.5 % of full scale"
+  },
+  "if_max_vs_temperature": {
+   "x": "T_C",
+   "y": "if_max_mA",
+   "points": [
+    [
+     25.16,
+     50.16
+    ],
+    [
+     85.0,
+     10.11
+    ]
+   ],
+   "cond": "continuous current against the ambient temperature",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Forward Current Derating Curve",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "notes": [
+  "The sheet prints two rows of intensity; the starred one, traceable to CIE 127-2007, is taken."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet rates only the absolute maximum: tj_abs_max_C."
+  },
+  {
+   "key": "cj_pF",
+   "reason": "The sheet prints no capacitance."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

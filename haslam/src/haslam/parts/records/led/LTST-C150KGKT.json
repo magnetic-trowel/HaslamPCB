@@ -1,0 +1,209 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LTST-C150KGKT",
+ "manufacturer": "Lite-On",
+ "class": "led",
+ "chips": {
+  "green": [
+   "2",
+   "1"
+  ]
+ },
+ "status": "research record",
+ "summary": "LTST-C150KGKT: LED, green, AlInGaP, 1206 (3216 metric).",
+ "family": "Lite-On LTST-C150, chip LED",
+ "variants": [
+  {
+   "mpn": "LTST-C150KGKT",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/74c2404dc65e451b8ad29acc41bcdd3a.pdf?productCode=C125085",
+   "revision": "Revision: E",
+   "retrieved": "2026-12-25",
+   "sha256": "9fd42dea89e65137ea402c3bfea7ca96c6adb590b9d8a7251c1f88aacfc954df",
+   "note": "copy of the maker's sheet kept by LCSC under C125085"
+  }
+ ],
+ "package": {
+  "name": "1206 (3216 metric)",
+  "body_mm": [
+   3.2,
+   1.6,
+   1.2
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.75,
+    0,
+    1.5,
+    1.5
+   ],
+   [
+    2,
+    1.75,
+    0,
+    1.5,
+    1.5
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "K",
+   "2": "A"
+  },
+  "src": "ds",
+  "loc": "p. 8 recommended pads, length, width and gap 1.5 1.5 2.0 mm; pads of a drawing, 5.0 over all; body p. 2, nominal, maximum height"
+ },
+ "params": {
+  "vf_V": {
+   "typ": 2.0,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "typ": 20.0,
+   "cond": "of the values of vf_V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "if_max_mA": {
+   "max": 30.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "ifp_max_mA": {
+   "max": 80.0,
+   "cond": "1/10 duty, 0.1 ms pulses",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "vr_max_V": {
+   "max": 5.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "ir_uA": {
+   "max": 10.0,
+   "cond": "VR = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 40.0,
+   "cond": "VF = 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.075,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "viewing_angle_deg": {
+   "typ": 130.0,
+   "cond": "full angle between the directions of half intensity",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "wavelength_nm": {
+   "typ": 571.0,
+   "cond": "dominant, 20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "wavelength_peak_nm": {
+   "typ": 574.0,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "intensity_mcd": {
+   "min": 18.0,
+   "max": 71.0,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "curves": {
+  "if_max_vs_temperature": {
+   "x": "T_C",
+   "y": "if_max_mA",
+   "points": [
+    [
+     25.0,
+     30.0
+    ],
+    [
+     85.0,
+     6.0
+    ]
+   ],
+   "method": "computed",
+   "cond": "continuous current against the ambient temperature, from the slope in the table of ratings: 0.4 mA/C from 25 C as the figure draws it, where the table says from 50 C",
+   "loc": "p. 3 ratings, Derating Linear From 50 C; p. 7 Fig. 3 for the start",
+   "src": "ds"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vf_tempco_mV_K",
+   "reason": "The sheet prints no temperature coefficient."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range, no junction temperature."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet prints no thermal resistance."
+  },
+  {
+   "key": "vf_vs_if",
+   "reason": "The figure letters its axes in drawn strokes, which the figure reader does not know: it was not read."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "if_max_vs_temperature"
+   ],
+   "says": "The table of ratings (p. 3) lowers the current by 0.4 mA/C from 50 C, to 16 mA at 85 C; Fig. 3 (p. 7) draws it falling from 25 C, with which the same slope ends at 6 mA.",
+   "used": "the lower line: the slope of the table from the start of the figure"
+  }
+ ],
+ "notes": [
+  "The pads carry no numbers in the sheet: 1 is the cathode, at the mark."
+ ]
+}

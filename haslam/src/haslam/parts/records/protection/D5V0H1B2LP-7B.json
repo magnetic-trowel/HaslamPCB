@@ -1,0 +1,205 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "D5V0H1B2LP-7B",
+ "manufacturer": "Diodes Incorporated",
+ "class": "protection",
+ "status": "research record",
+ "summary": "D5V0H1B2LP-7B: one-line 5.5 V, 85 pF, 30 A bidirectional surge protector in DFN1006-2; stand-off 5.5 V, clamps at 12.5 V max at 30 A (8/20 us pulse), 85 pF.",
+ "family": "Diodes Incorporated D5V0H1B2LP",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7891ec5b0903b7648aff3b2e536c3b77.pdf?productCode=C443643",
+   "revision": "DS38722 Rev. 2-2, November 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "09df08ad15e0ae2ba96522ba1d7f55e9ece8c11b3ab420ef23a38763c4389e95"
+  }
+ ],
+ "package": {
+  "name": "X1-DFN1006-2 (Diodes Incorporated)",
+  "body_mm": [
+   1.0,
+   0.6,
+   0.53
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.35,
+    0,
+    0.4,
+    0.7
+   ],
+   [
+    2,
+    0.35,
+    0,
+    0.4,
+    0.7
+   ]
+  ],
+  "loc": "p. 4 \"Suggested Pad Layout\": pads 0.40 x 0.70 mm, centres 0.70 mm apart, 1.10 mm over both; body typical, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.0,
+   "max": 9.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.2,
+   "cond": "5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.2,
+   "cond": "TLP, 10 A, 100 ns",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 85.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 30.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 375.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 500.0,
+   "cond": "FR-4 board, suggested pad layout",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -65.0,
+   "max": 150.0,
+   "cond": "operating and storage",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vclamp_1A_V": {
+   "max": 9.0,
+   "cond": "1 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 12.5,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 30.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.85,
+     6.616
+    ],
+    [
+     10.43,
+     7.984
+    ],
+    [
+     20.83,
+     9.648
+    ],
+    [
+     32.0,
+     11.34
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, typical, pin 1 to pin 2",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "read by eye from the rendered page, current levels interpolated along the drawn line, about 0.2 V"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no figure of capacitance against voltage."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "The TLP figure draws both directions, up to 1 V apart; the curve here is from pin 1 to pin 2."
+ ]
+}

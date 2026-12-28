@@ -1,0 +1,239 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PLC03-6LC",
+ "manufacturer": "ProTek Devices",
+ "class": "protection",
+ "status": "research record",
+ "summary": "PLC03-6LC: two-line 6.0 V, 1800 W lightning surge protector for T1/E1 and Ethernet lines in SO-8, 8.5 pF; stand-off 6 V, clamps at 20 V max at 90 A (8/20 us pulse), 8.5 pF.",
+ "family": "ProTek PLC03-3.3LC and PLC03-6LC, two-line high power surge protection arrays",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://protekdevices.com/wp-content/uploads/datasheets/plc03_lc.pdf",
+   "revision": "05411.R6 3/23",
+   "retrieved": "2026-12-25",
+   "sha256": "dac9c5762aee85641d26c9488a110bb400d905def5e89079a3608688d37ec603"
+  }
+ ],
+ "package": {
+  "name": "SO-8 (ProTek)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.6,
+    -1.905,
+    1.145,
+    0.765
+   ],
+   [
+    2,
+    -2.6,
+    -0.635,
+    1.145,
+    0.765
+   ],
+   [
+    3,
+    -2.6,
+    0.635,
+    1.145,
+    0.765
+   ],
+   [
+    4,
+    -2.6,
+    1.905,
+    1.145,
+    0.765
+   ],
+   [
+    5,
+    2.6,
+    1.905,
+    1.145,
+    0.765
+   ],
+   [
+    6,
+    2.6,
+    0.635,
+    1.145,
+    0.765
+   ],
+   [
+    7,
+    2.6,
+    -0.635,
+    1.145,
+    0.765
+   ],
+   [
+    8,
+    2.6,
+    -1.905,
+    1.145,
+    0.765
+   ]
+  ],
+  "loc": "SO-8 outline, \"Pad layout dimensions\": pads 1.02 to 1.27 mm x 0.64 to 0.89 mm, pitch 1.14 to 1.40, 3.94 to 4.17 mm between the rows; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "line 1 (joined to 8)",
+   "2": "GND",
+   "3": "GND",
+   "4": "line 2 (joined to 5)",
+   "5": "line 2 (joined to 4)",
+   "6": "GND",
+   "7": "GND",
+   "8": "line 1 (joined to 1)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ],
+   [
+    "avalanche",
+    "4",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1",
+   "4"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 6.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.8,
+   "cond": "50 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 50.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 2.5,
+   "cond": "6.0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 8.5,
+   "cond": "I/O to GND, 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 1800.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "printed as operating temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "cj_line_line_pF": {
+   "typ": 4.5,
+   "cond": "I/O to I/O, 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 90.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_50A_V": {
+   "max": 15.0,
+   "cond": "50 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 20.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 90.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     50.0,
+     15.0
+    ],
+    [
+     90.0,
+     20.0
+    ]
+   ],
+   "cond": "8/20 us pulse, maxima",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "esd_contact_kV",
+   "reason": "The features say compatible with the IEC 61000-4-2 levels; the ratings table has no ESD rating."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no capacitance figure."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "The breakdown voltage is the printed \"minimum snapback voltage\" at 50 mA."
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CMPZ5258B",
+ "manufacturer": "Central Semiconductor",
+ "class": "zener",
+ "status": "research record",
+ "summary": "CMPZ5258B: 36 V, 34.2 to 37.8 V, 350 mW Zener diode, SOT-23, at most 70 ohm at 3.4 mA.",
+ "family": "Central Semiconductor CMPZ52xxB series, silicon Zener diode, 350 mW",
+ "variants": [
+  {
+   "mpn": "CMPZ5258B",
+   "note": "this record; the sheet covers the whole series, of which the library holds a few voltages"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://central.aeminc.com/datasheets/CMPZ5221B-61B.PDF",
+   "revision": "R10, 3-February 2010",
+   "retrieved": "2026-12-25",
+   "sha256": "8539b162a192d6fe1de5bad53faf245f71b4ff83128f0cc29fd8ab8201ed7df5",
+   "note": "data sheet of the series."
+  }
+ ],
+ "params": {
+  "vz_V": {
+   "min": 34.2,
+   "typ": 36.0,
+   "max": 37.8,
+   "cond": "3.4 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "CMHZ5258B"
+  },
+  "vz_at_mA": {
+   "typ": 3.4,
+   "cond": "test current of vz_V and zz_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "CMHZ5258B"
+  },
+  "zz_ohm": {
+   "max": 70.0,
+   "cond": "3.4 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "CMHZ5258B"
+  },
+  "zzk_ohm": {
+   "max": 700.0,
+   "cond": "0.25 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "CMHZ5258B"
+  },
+  "zzk_at_mA": {
+   "typ": 0.25,
+   "cond": "test current of zzk_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "CMHZ5258B"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "VR 27 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "CMHZ5258B"
+  },
+  "ir_at_V": {
+   "typ": 27.0,
+   "cond": "test voltage of ir_uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "CMHZ5258B"
+  },
+  "tempco_mV_K": {
+   "max": 33.48,
+   "cond": "at 3.4 mA; the maximum of the table, +0.093 %/C, times the nominal voltage",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 0.9,
+   "cond": "10 mA, 25 C, all types",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "max": 10.0,
+   "cond": "test current of vf_V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.35,
+   "cond": "25 C ambient",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "tj_max_C": {
+   "min": -65.0,
+   "max": 150.0,
+   "cond": "operating and storage junction temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  }
+ },
+ "package": {
+  "name": "SOT-23 (Central Semiconductor)",
+  "body_mm": [
+   3.05,
+   1.4,
+   1.09
+  ],
+  "pins": {
+   "1": "anode",
+   "2": "no connection",
+   "3": "cathode"
+  },
+  "src": "ds",
+  "loc": "p. 2 mechanical outline SOT-23, maxima, and its lead code; the sheet has no pad layout"
+ },
+ "gaps": [
+  {
+   "key": "cj_pF",
+   "reason": "the sheet has tables only, no figures, and no typical impedance or capacitance"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "the sheet gives no thermal resistance, only the power rating at 25 C ambient"
+  },
+  {
+   "key": "zz_vs_iz",
+   "reason": "the sheet has tables only, no figures, and no typical impedance or capacitance"
+  },
+  {
+   "key": "vz_vs_iz",
+   "reason": "the sheet has tables only, no figures, and no typical impedance or capacitance"
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "the sheet has tables only, no figures, and no typical impedance or capacitance"
+  },
+  {
+   "key": "spice_model",
+   "reason": "the sheet names no SPICE model; the maker's model page was not searched"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

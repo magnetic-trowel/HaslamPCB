@@ -1,0 +1,210 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESDBVD5V0D5",
+ "manufacturer": "JCET",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESDBVD5V0D5: one-line 5 V, 3 pF bidirectional ESD protection diode in SOD-523; stand-off 5 V, clamps at 13 V max at 4 A (8/20 us pulse), 3 pF.",
+ "family": "JCET ESDBVD5V0D5",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/bb7ecb403976a0fb877b4df784e65f10.pdf?productCode=C2961211",
+   "revision": "ESDBVD5V0D5, Rev. - 2.0",
+   "retrieved": "2026-12-25",
+   "sha256": "bfe5e51c4f59f900d817e8f3e629a56ca5284f4252d5b3721f98547b73246a13"
+  }
+ ],
+ "package": {
+  "name": "SOD-523 (JCET)",
+  "body_mm": [
+   1.2,
+   0.8,
+   0.77
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.71,
+    0,
+    0.6,
+    0.7
+   ],
+   [
+    2,
+    0.71,
+    0,
+    0.6,
+    0.7
+   ]
+  ],
+  "loc": "p. 5 \"SOD-523 Suggested Pad Layout\": pads 0.6 x 0.7 mm, centres 1.42 mm apart; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 5.6,
+   "max": 10.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 3.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 4.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 52.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 contact model",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 air model",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vclamp_V": {
+   "max": 13.0,
+   "cond": "8/20 us pulse, maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 4.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     7.8
+    ],
+    [
+     4.0,
+     13.0
+    ]
+   ],
+   "cond": "8/20 us pulse, maximum; the first point is the middle of the breakdown voltage limits at its test current, not a pulse",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     3.0
+    ],
+    [
+     0.9272,
+     2.801
+    ],
+    [
+     2.18,
+     2.473
+    ],
+    [
+     3.132,
+     2.274
+    ],
+    [
+     4.073,
+     2.106
+    ],
+    [
+     5.0,
+     1.999
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

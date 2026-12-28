@@ -1,0 +1,365 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "GBU6G",
+ "manufacturer": "onsemi",
+ "class": "bridge",
+ "status": "research record",
+ "summary": "GBU6G: bridge rectifier, 6 A with a heat sink, 400 V, GBU 4L (case 127EL).",
+ "family": "onsemi GBU6A to GBU6M, glass passivated silicon bridge",
+ "variants": [
+  {
+   "mpn": "GBU6A",
+   "note": "own record"
+  },
+  {
+   "mpn": "GBU6G",
+   "note": "this record"
+  },
+  {
+   "mpn": "GBU6J",
+   "note": "own record"
+  },
+  {
+   "mpn": "GBU6M",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/gbu6m-d.pdf",
+   "revision": "June, 2022 − Rev. 3",
+   "retrieved": "2026-12-25",
+   "sha256": "3d2d2efd08251eb7b5a189a655f08427907ccf73258e1219e5d748d7a5a1dd22"
+  }
+ ],
+ "package": {
+  "name": "GBU 4L (case 127EL)",
+  "body_mm": [
+   22.3,
+   3.56,
+   18.8
+  ],
+  "pins": {
+   "1": "MINUS",
+   "2": "AC1",
+   "3": "AC2",
+   "4": "PLUS"
+  },
+  "src": "ds",
+  "loc": "p. 4 package outline"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 400.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "io_avg_A": {
+   "max": 6.0,
+   "cond": "output of the bridge, TA 100 C as printed",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ifsm_A": {
+   "max": 175.0,
+   "cond": "one half sine wave of 8.3 ms",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "i2t_A2s": {
+   "max": 127.0,
+   "cond": "t < 8.35 ms",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 1.0,
+   "cond": "6.0 A, 25 C, per diode",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 6.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 5.0,
+   "cond": "rated VRRM, 25 C, per diode",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_K_W": {
+   "typ": 18.6,
+   "cond": "junction to ambient, per diode, on a board of 12 x 12 mm",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "ir_125C_uA": {
+   "max": 500.0,
+   "cond": "rated VRRM, 125 C, per diode",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_jl_K_W": {
+   "typ": 3.1,
+   "cond": "junction to lead, per diode, on an aluminum plate of 6.5 x 3.5 x 0.15 cm",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "pd_W": {
+   "max": 12.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.1003,
+     0.7598
+    ],
+    [
+     0.2306,
+     0.7871
+    ],
+    [
+     0.4897,
+     0.8151
+    ],
+    [
+     1.136,
+     0.8535
+    ],
+    [
+     2.541,
+     0.8956
+    ],
+    [
+     5.315,
+     0.9434
+    ],
+    [
+     10.05,
+     0.9943
+    ],
+    [
+     17.57,
+     1.047
+    ],
+    [
+     28.61,
+     1.098
+    ],
+    [
+     43.85,
+     1.148
+    ],
+    [
+     100.2,
+     1.29
+    ]
+   ],
+   "cond": "25 C, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 2",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     11.79,
+     0.01201
+    ],
+    [
+     179.6,
+     0.02483
+    ],
+    [
+     267.1,
+     0.02909
+    ],
+    [
+     311.9,
+     0.03026
+    ],
+    [
+     355.1,
+     0.03026
+    ],
+    [
+     385.3,
+     0.03158
+    ],
+    [
+     408.8,
+     0.03441
+    ],
+    [
+     420.0,
+     0.03708
+    ],
+    [
+     430.6,
+     0.04074
+    ],
+    [
+     440.5,
+     0.04558
+    ],
+    [
+     449.5,
+     0.05188
+    ],
+    [
+     457.5,
+     0.06
+    ],
+    [
+     464.4,
+     0.07041
+    ],
+    [
+     468.3,
+     0.08276
+    ],
+    [
+     470.2,
+     0.09968
+    ]
+   ],
+   "cond": "25 C, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 3",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.996,
+     395.4
+    ],
+    [
+     1.408,
+     355.7
+    ],
+    [
+     2.038,
+     319.0
+    ],
+    [
+     3.038,
+     283.7
+    ],
+    [
+     4.764,
+     246.6
+    ],
+    [
+     7.493,
+     212.6
+    ],
+    [
+     10.54,
+     190.3
+    ],
+    [
+     14.67,
+     168.7
+    ],
+    [
+     20.05,
+     148.8
+    ],
+    [
+     26.75,
+     132.4
+    ],
+    [
+     35.79,
+     116.4
+    ],
+    [
+     46.68,
+     102.3
+    ],
+    [
+     60.46,
+     90.28
+    ],
+    [
+     77.55,
+     79.64
+    ],
+    [
+     99.75,
+     70.03
+    ]
+   ],
+   "cond": "25 C, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 5",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "gaps": [
+  {
+   "key": "cj_pF",
+   "reason": "Figure 5 (p. 3) only."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Through hole: the sheet gives no hole pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "ir_vs_vr"
+   ],
+   "says": "Figure 3 (p. 3) prints its current axis in mA; the table allows 5 µA at the rated voltage and 25 C, and in the printed unit the curve would lie far above that.",
+   "used": "the figures of the axis as µA"
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "io_avg_A"
+   ],
+   "says": "The table prints 6 A at 100 C; the derating curve of Figure 1 (p. 3) starts at 5 A.",
+   "used": "6 A, the table"
+  }
+ ],
+ "notes": [
+  "The sheet marks the leads with signs only; numbered here from left to right, seen from the marked side."
+ ]
+}

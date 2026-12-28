@@ -1,0 +1,191 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCLAMP1871P.TNT",
+ "manufacturer": "Semtech",
+ "class": "protection",
+ "status": "research record",
+ "summary": "UCLAMP1871P.TNT: one-line 18 V, 35 A unidirectional surge protection diode in 1.6 x 1.0 mm; stand-off 18 V, clamps at 45 V max at 35 A (8/20 us pulse), 225 pF.",
+ "family": "Semtech uClamp0571P to uClamp3671P",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5e4b50b5a783d3ec290b807adf5d21e8.pdf?productCode=C512387",
+   "revision": "uClamp0571P - uClamp3671P, Final Datasheet Rev 8.0, Revision Date 1/11/2018",
+   "retrieved": "2026-12-25",
+   "sha256": "e4cc3a5ea740e4cfee1d5509f358b6909d14b78e31273fde52c78c58ad3a3d2c"
+  }
+ ],
+ "package": {
+  "name": "SGP1610N2 (Semtech)",
+  "body_mm": [
+   1.6,
+   1.0,
+   0.55
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.6125,
+    0,
+    0.625,
+    1.0
+   ],
+   [
+    2,
+    0.6125,
+    0,
+    0.625,
+    1.0
+   ]
+  ],
+  "loc": "p. 12 \"Land Pattern\": pads 0.625 x 1.00 mm, rows 1.225 mm apart, 1.85 mm over both; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "K (cathode)",
+   "2": "A (anode)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 18.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 20.0,
+   "typ": 22.0,
+   "max": 25.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "18 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "cj_pF": {
+   "max": 225.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.1,
+   "cond": "TLP, 0.2/100 ns, from 4 A to 16 A",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 35.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "printed as operating temperature, symbol TJ",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vclamp_10A_V": {
+   "max": 28.0,
+   "cond": "10 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 45.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 35.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     10.0,
+     28.0
+    ],
+    [
+     35.0,
+     45.0
+    ]
+   ],
+   "cond": "8/20 us pulse, maxima",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no figure of capacitance against voltage."
+  },
+  {
+   "key": "vf_V",
+   "reason": "Not in the table; the forward figure on p. 7, for the family, has 0.9 V at 1 A and 4.2 V at 80 A (8/20 us)."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "The sheet gives 1200 to 1500 W (8/20 us) for the whole family."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

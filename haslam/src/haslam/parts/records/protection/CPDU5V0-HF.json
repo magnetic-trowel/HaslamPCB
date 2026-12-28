@@ -1,0 +1,207 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CPDU5V0-HF",
+ "manufacturer": "Comchip",
+ "class": "protection",
+ "status": "research record",
+ "summary": "CPDU5V0-HF: one-line 5 V, 15 pF bidirectional ESD protection diode in 0603; stand-off 5 V, clamps at 15 V max at 5 A (8/20 us pulse), 15 pF.",
+ "family": "Comchip CPDU, bidirectional ESD protection diodes",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0d86bde803435d9718f76733a39eae86.pdf?productCode=C2443680",
+   "revision": "CPDU Series-HF, QW-G7004, REV:F",
+   "retrieved": "2026-12-25",
+   "sha256": "cbda9b052075472d3c511b19b7813258a0c56e43735321f3e8fa3172f9b9d428"
+  }
+ ],
+ "package": {
+  "name": "0603/SOD-523F (Comchip)",
+  "body_mm": [
+   1.7,
+   0.9,
+   0.775
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.85,
+    0,
+    0.6,
+    0.8
+   ],
+   [
+    2,
+    0.85,
+    0,
+    0.6,
+    0.8
+   ]
+  ],
+  "loc": "p. 4 \"Suggested PAD Layout\": pads 0.60 x 0.80 mm, centres 1.70 mm apart, 2.30 mm over both; body middles, height maximum of p. 1",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "the voltage of the leakage row; the sheet gives no stand-off voltage",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 5.1,
+   "typ": 7.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.1,
+   "max": 2.0,
+   "cond": "5 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 15.0,
+   "max": 20.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 75.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "max": 8.0,
+   "cond": "IEC 61000-4-2 contact discharge, printed as a maximum",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "max": 16.0,
+   "cond": "IEC 61000-4-2 air discharge, printed as a maximum",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operation temperature, symbol Tj",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_1A_V": {
+   "max": 10.0,
+   "cond": "1 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 15.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     10.0
+    ],
+    [
+     5.0,
+     15.0
+    ]
+   ],
+   "cond": "8/20 us pulse, maxima",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     15.0
+    ],
+    [
+     3.0,
+     13.5
+    ],
+    [
+     5.8,
+     12.2
+    ]
+   ],
+   "cond": "typical, Figure 3",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure",
+   "uncertainty": "read by eye from the rendered page, about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "ipp_A",
+   "reason": "The sheet gives a pulse power and no pulse current."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "The CPDUR series in the same package has the same table."
+ ]
+}

@@ -1,0 +1,721 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BAT48ZFILM",
+ "manufacturer": "STMicroelectronics",
+ "class": "diode",
+ "status": "research record",
+ "summary": "BAT48ZFILM: 40 V 350 mA small signal Schottky diode in SOD-123; VF 0.75 V max (IF 200 mA), IR 25 uA max at 25 C, CJ 18 pF, no SPICE model.",
+ "family": "STMicroelectronics BAT48, small signal Schottky diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f3bfcdc5a0b11a416d28a9b06b643ea4.pdf?productCode=C2935154",
+   "revision": "Doc ID 12634 Rev 2, July 2011",
+   "retrieved": "2026-12-25",
+   "sha256": "ff412ed5ad2ecdac62a871016571ab57835345d065fa3a12e4f643e6cfabd354"
+  }
+ ],
+ "package": {
+  "name": "SOD-123 (STMicroelectronics)",
+  "body_mm": [
+   2.7,
+   1.55,
+   1.45
+  ],
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.675,
+    0,
+    0.65,
+    0.57
+   ],
+   [
+    2,
+    1.675,
+    0,
+    0.65,
+    0.57
+   ]
+  ],
+  "loc": "p. 5 Table 6: D 2.55-2.85, E 1.40-1.70 mm, middles, A 1.45 mm maximum; Figure 9 footprint: pads 0.65 x 0.57 mm, gap 2.70, 4.00 mm over both",
+  "note": "Pin numbers assigned here (cathode = 1); the sheet marks the cathode by a band only.",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 40.0,
+   "cond": "repetitive peak",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 0.35,
+   "cond": "continuous forward current; average current against ambient temperature in Figure 2",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 2.0,
+   "cond": "10 ms half sine, non-repetitive",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 500.0,
+   "cond": "junction to ambient, epoxy board with the recommended pads; the table does not say whether typical or maximum",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "theta_K_W": {
+   "max": 500.0,
+   "cond": "junction to ambient, epoxy board with the recommended pads; no junction-to-lead value for this package",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "v_br_V": {
+   "min": 40.0,
+   "cond": "IR 25 uA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "ir_1V5_uA": {
+   "max": 1.0,
+   "cond": "VR 1.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "same_as": "BAT48JFILM"
+  },
+  "ir_10V_uA": {
+   "max": 2.0,
+   "cond": "VR 10 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "same_as": "BAT48JFILM"
+  },
+  "ir_20V_uA": {
+   "max": 5.0,
+   "cond": "VR 20 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "same_as": "BAT48JFILM"
+  },
+  "ir_uA": {
+   "max": 25.0,
+   "cond": "VR 40 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "same_as": "BAT48JFILM"
+  },
+  "ir_1V5_60C_uA": {
+   "max": 10.0,
+   "cond": "VR 1.5 V, 60 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "same_as": "BAT48JFILM"
+  },
+  "ir_10V_60C_uA": {
+   "max": 15.0,
+   "cond": "VR 10 V, 60 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "same_as": "BAT48JFILM"
+  },
+  "ir_20V_60C_uA": {
+   "max": 25.0,
+   "cond": "VR 20 V, 60 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "same_as": "BAT48JFILM"
+  },
+  "ir_60C_uA": {
+   "max": 50.0,
+   "cond": "VR 40 V, 60 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "same_as": "BAT48JFILM"
+  },
+  "vf_0A1m_V": {
+   "max": 0.25,
+   "cond": "IF 0.1 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "same_as": "BAT48JFILM"
+  },
+  "vf_1mA_V": {
+   "max": 0.3,
+   "cond": "IF 1 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "same_as": "BAT48JFILM"
+  },
+  "vf_10mA_V": {
+   "max": 0.4,
+   "cond": "IF 10 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "same_as": "BAT48JFILM"
+  },
+  "vf_50mA_V": {
+   "max": 0.5,
+   "cond": "IF 50 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "same_as": "BAT48JFILM"
+  },
+  "vf_V": {
+   "max": 0.75,
+   "cond": "IF 200 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "same_as": "BAT48JFILM"
+  },
+  "vf_500mA_V": {
+   "max": 0.9,
+   "cond": "IF 500 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "same_as": "BAT48JFILM"
+  },
+  "cj_0V_pF": {
+   "typ": 30.0,
+   "cond": "VR 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 18.0,
+   "cond": "VR 1 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "qc_nC": {
+   "typ": 0.274,
+   "cond": "junction charge, integral of the typical capacitance curve from 0 to 40 V",
+   "src": "ds",
+   "loc": "p. 4 Figure 5 Junction capacitance versus reverse applied voltage",
+   "method": "computed"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.3227,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, Tj 25 C typical, max residual 13.6 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.02-0.2 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.9331,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, Tj 25 C typical, max residual 13.6 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.02-0.2 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_125C_V": {
+   "typ": 0.1939,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, Tj 125 C typical, max residual 22.0 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.02-0.2 A",
+   "method": "fit"
+  },
+  "rd_fit_125C_ohm": {
+   "typ": 1.478,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, Tj 125 C typical, max residual 22.0 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.02-0.2 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if_125C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0001019,
+     0.0198
+    ],
+    [
+     0.0001874,
+     0.03254
+    ],
+    [
+     0.0003369,
+     0.04647
+    ],
+    [
+     0.0008337,
+     0.0726
+    ],
+    [
+     0.001486,
+     0.09225
+    ],
+    [
+     0.002381,
+     0.1086
+    ],
+    [
+     0.003679,
+     0.1236
+    ],
+    [
+     0.00585,
+     0.1412
+    ],
+    [
+     0.01008,
+     0.1673
+    ],
+    [
+     0.01868,
+     0.1977
+    ],
+    [
+     0.0263,
+     0.2193
+    ],
+    [
+     0.06284,
+     0.2954
+    ],
+    [
+     0.07886,
+     0.3223
+    ],
+    [
+     0.09896,
+     0.3493
+    ],
+    [
+     0.1218,
+     0.3846
+    ],
+    [
+     0.1656,
+     0.4388
+    ],
+    [
+     0.2221,
+     0.4962
+    ],
+    [
+     0.2798,
+     0.5436
+    ],
+    [
+     0.3247,
+     0.5709
+    ],
+    [
+     0.3988,
+     0.6058
+    ],
+    [
+     0.555,
+     0.6599
+    ],
+    [
+     0.6529,
+     0.6873
+    ],
+    [
+     0.7652,
+     0.7141
+    ],
+    [
+     0.9996,
+     0.7596
+    ]
+   ],
+   "cond": "Tj 125 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Figure 6 Forward voltage drop versus forward current",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "note": "As drawn: the lines of the two temperatures come close to each other near 0.3 A and part again without crossing.",
+   "same_as": "BAT48JFILM"
+  },
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0001019,
+     0.1755
+    ],
+    [
+     0.0001744,
+     0.1898
+    ],
+    [
+     0.0002702,
+     0.2014
+    ],
+    [
+     0.0005825,
+     0.2222
+    ],
+    [
+     0.0009974,
+     0.238
+    ],
+    [
+     0.001598,
+     0.2509
+    ],
+    [
+     0.002469,
+     0.2628
+    ],
+    [
+     0.003548,
+     0.2727
+    ],
+    [
+     0.006947,
+     0.2923
+    ],
+    [
+     0.01115,
+     0.3083
+    ],
+    [
+     0.0175,
+     0.3239
+    ],
+    [
+     0.04046,
+     0.3597
+    ],
+    [
+     0.06976,
+     0.3933
+    ],
+    [
+     0.1218,
+     0.4432
+    ],
+    [
+     0.2018,
+     0.5028
+    ],
+    [
+     0.2521,
+     0.545
+    ],
+    [
+     0.3438,
+     0.611
+    ],
+    [
+     0.446,
+     0.6768
+    ],
+    [
+     0.513,
+     0.7149
+    ],
+    [
+     0.5993,
+     0.7574
+    ],
+    [
+     0.6902,
+     0.796
+    ],
+    [
+     0.8201,
+     0.8313
+    ],
+    [
+     0.9996,
+     0.8706
+    ]
+   ],
+   "cond": "Tj 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Figure 6 Forward voltage drop versus forward current",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "note": "As drawn: the lines of the two temperatures come close to each other near 0.3 A and part again without crossing.",
+   "same_as": "BAT48JFILM"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     2.018,
+     0.1294
+    ],
+    [
+     18.03,
+     0.3522
+    ],
+    [
+     30.03,
+     0.6154
+    ],
+    [
+     40.01,
+     1.075
+    ]
+   ],
+   "cond": "Tj 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Figure 3 Reverse leakage current versus reverse applied voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "BAT48JFILM"
+  },
+  "ir_vs_vr_50C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     2.018,
+     0.9621
+    ],
+    [
+     21.97,
+     2.823
+    ],
+    [
+     30.03,
+     4.096
+    ],
+    [
+     35.34,
+     5.503
+    ],
+    [
+     40.01,
+     7.415
+    ]
+   ],
+   "cond": "Tj 50 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Figure 3 Reverse leakage current versus reverse applied voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "BAT48JFILM"
+  },
+  "ir_vs_vr_75C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     2.018,
+     6.155
+    ],
+    [
+     12.0,
+     11.59
+    ],
+    [
+     21.97,
+     18.13
+    ],
+    [
+     30.03,
+     26.3
+    ],
+    [
+     35.81,
+     36.18
+    ],
+    [
+     40.01,
+     47.61
+    ]
+   ],
+   "cond": "Tj 75 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Figure 3 Reverse leakage current versus reverse applied voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "BAT48JFILM"
+  },
+  "ir_vs_vr_100C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     2.018,
+     38.0
+    ],
+    [
+     4.028,
+     47.61
+    ],
+    [
+     18.03,
+     96.29
+    ],
+    [
+     28.01,
+     150.6
+    ],
+    [
+     34.71,
+     218.0
+    ],
+    [
+     40.01,
+     304.6
+    ]
+   ],
+   "cond": "Tj 100 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Figure 3 Reverse leakage current versus reverse applied voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "BAT48JFILM"
+  },
+  "ir_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     2.018,
+     244.1
+    ],
+    [
+     20.04,
+     664.0
+    ],
+    [
+     31.28,
+     1123.0
+    ],
+    [
+     34.4,
+     1326.0
+    ],
+    [
+     40.01,
+     1880.0
+    ]
+   ],
+   "cond": "Tj 125 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Figure 3 Reverse leakage current versus reverse applied voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "BAT48JFILM"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     30.0
+    ],
+    [
+     0.002578,
+     29.59
+    ],
+    [
+     0.0947,
+     27.41
+    ],
+    [
+     0.2033,
+     25.33
+    ],
+    [
+     0.4841,
+     21.41
+    ],
+    [
+     0.9821,
+     17.66
+    ],
+    [
+     1.481,
+     15.5
+    ],
+    [
+     1.979,
+     13.99
+    ],
+    [
+     2.976,
+     12.0
+    ],
+    [
+     3.972,
+     10.58
+    ],
+    [
+     5.215,
+     9.49
+    ],
+    [
+     6.528,
+     8.643
+    ],
+    [
+     7.895,
+     7.997
+    ],
+    [
+     10.73,
+     7.132
+    ],
+    [
+     15.0,
+     6.243
+    ],
+    [
+     19.99,
+     5.576
+    ],
+    [
+     30.02,
+     4.747
+    ],
+    [
+     39.99,
+     4.321
+    ]
+   ],
+   "cond": "Tj 25 C, typical, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Figure 5 Junction capacitance versus reverse applied voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %",
+   "same_as": "BAT48JFILM"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; none was looked for elsewhere."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published; qc_nC is the junction charge from the capacitance curve."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": []
+}

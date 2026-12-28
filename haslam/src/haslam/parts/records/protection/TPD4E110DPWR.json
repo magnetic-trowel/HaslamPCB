@@ -1,0 +1,317 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPD4E110DPWR",
+ "manufacturer": "TI",
+ "class": "protection",
+ "status": "research record",
+ "summary": "TPD4E110DPWR: four-line 0.45 pF ESD protector in 0.8 x 0.8 mm; stand-off 5.5 V, clamps at 13 V typical at 5 A (100 ns transmission line pulse), 0.45 pF.",
+ "family": "TI TPD4E110, four-line unidirectional ESD protection array",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpd4e110.pdf",
+   "revision": "SLVSC54B, July 2013, revised April 2014",
+   "retrieved": "2026-12-24",
+   "sha256": "1bf82b727147d7e498d7db688deda8ff6bc2a48b8c9ad4522e88b01746a7de36"
+  }
+ ],
+ "package": {
+  "name": "X2SON-4 (DPW0004A)",
+  "body_mm": [
+   0.8,
+   0.8,
+   0.4
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.39,
+    -0.24,
+    0.42,
+    0.22
+   ],
+   [
+    2,
+    -0.39,
+    0.24,
+    0.42,
+    0.22
+   ],
+   [
+    3,
+    0.39,
+    0.24,
+    0.42,
+    0.22
+   ],
+   [
+    4,
+    0.39,
+    -0.24,
+    0.42,
+    0.22
+   ],
+   [
+    5,
+    0,
+    0,
+    0.35,
+    0.35
+   ]
+  ],
+  "loc": "example board layout DPW0004A: pads 0.42 x 0.22 mm with the inner corner cut off, centres 0.78 x 0.48 mm apart; the ground pad in the middle (5) is a square of 0.25 mm on its corner, here the square around it; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "I/O 2",
+   "3": "I/O 3",
+   "4": "I/O 4",
+   "5": "GND"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "5"
+   ],
+   [
+    "avalanche",
+    "2",
+    "5"
+   ],
+   [
+    "avalanche",
+    "3",
+    "5"
+   ],
+   [
+    "avalanche",
+    "4",
+    "5"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "reference": "5"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.5,
+   "cond": "10 uA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.5,
+   "typ": 7.5,
+   "max": 8.5,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 2e-05,
+   "max": 0.001,
+   "cond": "2.5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.8,
+   "cond": "line to GND, TLP between 10 and 20 A",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rdyn_negative_ohm": {
+   "typ": 0.7,
+   "cond": "GND to line, TLP between 10 and 20 A",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.45,
+   "max": 0.55,
+   "cond": "2.5 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "cj_at_V": {
+   "typ": 2.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 2.5,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 35.0,
+   "cond": "8/20 us, line to GND",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 12.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 291.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vclamp_1A_V": {
+   "typ": 10.0,
+   "cond": "1 A, 100 ns transmission line pulse, line to GND",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 13.0,
+   "cond": "100 ns transmission line pulse, line to GND",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     10.0
+    ],
+    [
+     5.0,
+     13.0
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, line to GND, typical",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vclamp_negative_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     3.0
+    ],
+    [
+     5.0,
+     6.0
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, GND to line, typical, magnitudes",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     0.4824
+    ],
+    [
+     0.5,
+     0.4641
+    ],
+    [
+     0.9999,
+     0.454
+    ],
+    [
+     1.5,
+     0.4499
+    ],
+    [
+     1.999,
+     0.449
+    ],
+    [
+     2.5,
+     0.452
+    ],
+    [
+     3.0,
+     0.4581
+    ],
+    [
+     3.5,
+     0.462
+    ],
+    [
+     4.0,
+     0.468
+    ],
+    [
+     4.5,
+     0.476
+    ],
+    [
+     4.986,
+     0.4856
+    ]
+   ],
+   "cond": "line to GND, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient temperature range is given (-40 to 125 C)."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No model was looked up: TI offers IBIS or S-parameter files for some of these parts on the product pages."
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,188 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BDFN2C241V35",
+ "manufacturer": "Born Semiconductor",
+ "class": "protection",
+ "status": "research record",
+ "summary": "BDFN2C241V35: one-line 24 V, 20 pF, 7 A bidirectional ESD and surge protection diode in DFN1006; stand-off 24 V, clamps at 40 V typical at 7 A (8/20 us pulse), 20 pF.",
+ "family": "Born Semiconductor BDFN2C241V35",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/929ea3c8162d93c8001297cd8d1675d7.pdf?productCode=C152019",
+   "revision": "BDFN2C241V35, Revision: 2022-Jan-1-A",
+   "retrieved": "2026-12-25",
+   "sha256": "5e1b12030c1fc0f3a5aa3d5d2a0b467eaaeff53b0d0a885146127eef32eb9e99"
+  }
+ ],
+ "package": {
+  "name": "DFN1006 (BORN)",
+  "body_mm": [
+   1.0,
+   0.6,
+   0.55
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.4,
+    0,
+    0.5,
+    0.6
+   ],
+   [
+    2,
+    0.4,
+    0,
+    0.5,
+    0.6
+   ]
+  ],
+  "loc": "p. 4 pad drawing: pads 0.5 x 0.6 mm, gap 0.3 mm; body typical, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 24.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 26.7,
+   "typ": 28.5,
+   "max": 31.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.1,
+   "max": 0.2,
+   "cond": "24 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 20.0,
+   "max": 25.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 7.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 350.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 40.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "max": 47.0
+  },
+  "vclamp_at_A": {
+   "typ": 7.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     28.5
+    ],
+    [
+     7.0,
+     40.0
+    ]
+   ],
+   "cond": "8/20 us pulse, typical; the first point is the typical breakdown voltage at its test current, not a pulse",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no figure of capacitance against voltage."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "notes": []
+}

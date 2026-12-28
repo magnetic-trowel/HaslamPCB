@@ -1,0 +1,299 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CDDFN6-3312P",
+ "manufacturer": "Bourns",
+ "class": "protection",
+ "status": "research record",
+ "summary": "CDDFN6-3312P: two-line 3.3 V, 0.18 pF ESD protector for HDMI, DisplayPort and USB 3.1 in DFN6; stand-off 3.3 V, clamps at 7.9 V typical at 6.14 A (100 ns transmission line pulse), 0.18 pF.",
+ "family": "Bourns CDDFN6-3312P",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/Product-Datasheets/CDDFN6-3312P.pdf",
+   "revision": "CDDFN6-3312P, REV. 08/19",
+   "retrieved": "2026-12-25",
+   "sha256": "2f58624848c77818891c20dbb9fa04dd870e6b6590a3dceea3ca85f7274625a3"
+  }
+ ],
+ "package": {
+  "name": "DFN6 1.2 x 1.0 (Bourns)",
+  "body_mm": [
+   1.2,
+   1.0,
+   0.5
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.4,
+    0.4375,
+    0.2,
+    0.675
+   ],
+   [
+    2,
+    0.0,
+    0.4375,
+    0.2,
+    0.675
+   ],
+   [
+    3,
+    0.4,
+    0.4375,
+    0.2,
+    0.675
+   ],
+   [
+    4,
+    0.4,
+    -0.4375,
+    0.2,
+    0.675
+   ],
+   [
+    5,
+    0.0,
+    -0.4375,
+    0.2,
+    0.675
+   ],
+   [
+    6,
+    -0.4,
+    -0.4375,
+    0.2,
+    0.675
+   ]
+  ],
+  "loc": "p. 4 \"Recommended Footprint\": pads 0.20 x 0.675 mm, pitch 0.40, rows 0.875 mm apart, 1.55 mm over both; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "I/O 2",
+   "3": "GND",
+   "4": "not connected",
+   "5": "not connected",
+   "6": "not connected"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "3"
+   ],
+   [
+    "avalanche",
+    "2",
+    "3"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2"
+  ],
+  "reference": "3"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 3.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 4.5,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.5,
+   "cond": "3.3 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.18,
+   "max": 0.27,
+   "cond": "I/O to GND, 1.65 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 8.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 3.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 85.0,
+   "cond": "printed as operating temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_tlp_16A_V": {
+   "typ": 13.0,
+   "cond": "16 A, 100 ns transmission line pulse; printed as IEC 61000-4-2 +8 kV",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_V": {
+   "typ": 0.9,
+   "max": 1.1,
+   "cond": "15 mA",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 0.015,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cj_line_line_pF": {
+   "typ": 0.04,
+   "max": 0.08,
+   "cond": "I/O to I/O, 1.65 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 7.9,
+   "cond": "100 ns transmission line pulse, typical",
+   "src": "ds",
+   "loc": "p. 2 figure",
+   "method": "digitized",
+   "note": "Read from the figure; the table prints 13 V typical (16 A, 100 ns transmission line pulse; printed as IEC 61000-4-2 +8 kV)."
+  },
+  "vclamp_at_A": {
+   "typ": 6.14,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 figure"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.13,
+     5.24
+    ],
+    [
+     1.65,
+     5.93
+    ],
+    [
+     3.25,
+     6.54
+    ],
+    [
+     6.14,
+     7.9
+    ],
+    [
+     8.78,
+     9.11
+    ],
+    [
+     11.7,
+     10.6
+    ],
+    [
+     16.2,
+     13.2
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure",
+   "uncertainty": "read by eye from the rendered page, current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     0.235
+    ],
+    [
+     0.3,
+     0.21
+    ],
+    [
+     0.6,
+     0.191
+    ],
+    [
+     1.65,
+     0.181
+    ],
+    [
+     2.4,
+     0.174
+    ],
+    [
+     3.0,
+     0.174
+    ]
+   ],
+   "cond": "I/O to GND, 1 MHz, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure",
+   "uncertainty": "read by eye from the rendered page, about 0.01 pF"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "Not given."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "Pins 4, 5 and 6 have no connection inside: each line runs through the package.",
+  "cj_pF: the figure reads 0.235 pF at 0 V, the table 0.18 pF typical. Both are kept."
+ ]
+}

@@ -1,0 +1,314 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HKTG90N03",
+ "manufacturer": "Hottech",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "30 V N-channel MOSFET in PDFN56-8; 3.8 / 5 mohm typ/max at VGS 10 V, VGS max 20 V, 90 A continuous.",
+ "family": "Hottech HKTG series MOSFET; the sheet names no cell technology",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/582eef8016bce769d1b317ce28b5048d.pdf?productCode=C5190212",
+   "revision": "undated (the sheet prints no revision)",
+   "retrieved": "2026-12-25",
+   "sha256": "1176ff6c20e4bfa04ba0047ad88fd2dde21a2fbabe53c6edb805afddc2f00372"
+  }
+ ],
+ "package": {
+  "name": "PDFN56-8 (PDFN5x6, Hottech)",
+  "body_mm": [
+   5.75,
+   4.9,
+   1.0
+  ],
+  "pins": {
+   "1": "S",
+   "2": "S",
+   "3": "S",
+   "4": "G",
+   "5": "D",
+   "6": "D",
+   "7": "D",
+   "8": "D",
+   "9": "D (pad)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.905,
+    2.7,
+    0.8,
+    1.0
+   ],
+   [
+    2,
+    -0.635,
+    2.7,
+    0.8,
+    1.0
+   ],
+   [
+    3,
+    0.635,
+    2.7,
+    0.8,
+    1.0
+   ],
+   [
+    4,
+    1.905,
+    2.7,
+    0.8,
+    1.0
+   ],
+   [
+    5,
+    1.905,
+    -2.775,
+    0.8,
+    0.85
+   ],
+   [
+    6,
+    0.635,
+    -2.775,
+    0.8,
+    0.85
+   ],
+   [
+    7,
+    -0.635,
+    -2.775,
+    0.8,
+    0.85
+   ],
+   [
+    8,
+    -1.905,
+    -2.775,
+    0.8,
+    0.85
+   ],
+   [
+    9,
+    0,
+    -0.525,
+    4.6,
+    3.65
+   ]
+  ],
+  "loc": "p. 4 \"Suggested Pad Layout\": leads 0.80 x 1.00 mm, pitch 1.27, 0.90 to the drain land of 4.60 x 4.50 with its four fingers of 0.80 x 0.85 (pads 5 to 8 here), 6.40 over all. Body: middles of D2 4.824-4.976, E2 5.674-5.826 (E 6.05 over the leads), height A is the 1.00 maximum; the drawing is a picture without text; pins from the view on p. 1; origin at the pattern centre, y down",
+  "src": "ds"
+ },
+ "params": {
+  "vgs_max_V": {
+   "max": 20.0,
+   "min": -20.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vds_max_V": {
+   "max": 30.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_A": {
+   "max": 90.0,
+   "cond": "continuous, TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "pd_W": {
+   "max": 90.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 18.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "bvdss_V": {
+   "min": 30.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 1.0,
+   "typ": 1.6,
+   "max": 2.5,
+   "cond": "VDS 20 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VGS 20 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS 30 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 3.8,
+   "max": 5.0,
+   "cond": "VGS 10 V, ID 20 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "rds_on_4V5_mohm": {
+   "typ": 5.5,
+   "max": 7.0,
+   "cond": "VGS 4.5 V, ID 10 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 2000.0,
+   "cond": "VDS 15 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 320.0,
+   "cond": "VDS 15 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 240.0,
+   "cond": "VDS 15 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 13.0,
+   "cond": "VDS 15 V, VGS 10 V, ID 30 A, RG 3 ohm",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 36.0,
+   "cond": "VDS 15 V, VGS 10 V, ID 30 A, RG 3 ohm",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 42.0,
+   "cond": "VDS 15 V, VGS 10 V, ID 30 A, RG 3 ohm",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 16.0,
+   "cond": "VDS 15 V, VGS 10 V, ID 30 A, RG 3 ohm",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "No Coss curve to integrate."
+  },
+  {
+   "key": "qg_nC",
+   "reason": "No gate charge in the table."
+  },
+  {
+   "key": "qgs_nC",
+   "reason": "No gate-source charge in the table."
+  },
+  {
+   "key": "qgd_nC",
+   "reason": "No gate-drain charge in the table."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "body_diode_vf_V",
+   "reason": "No body-diode voltage in the table."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "The sheet gives no reverse-recovery charge."
+  },
+  {
+   "key": "theta_jc_K_W",
+   "reason": "No junction-to-case value; only junction to ambient."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "transfer_25C",
+   "reason": "The axes of the transfer figure on p. 2 could not be fitted to their labels; not read."
+  },
+  {
+   "key": "output",
+   "reason": "The output figure on p. 2 is not read: its frame or curves were not found among the lines of the drawing."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "pd_W",
+    "theta_ja_K_W"
+   ],
+   "says": "90 W and 18 K/W together mean a rise of 1620 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time",
+   "used": "the printed values"
+  }
+ ],
+ "notes": [
+  "Read from a distributor's copy of the sheet (undated (the sheet prints no revision)); the maker may have issued a later one."
+ ]
+}

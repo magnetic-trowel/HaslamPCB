@@ -1,0 +1,201 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BC557A (LGE)",
+ "manufacturer": "LGE",
+ "class": "bjt",
+ "polarity": "P",
+ "status": "research record",
+ "summary": "BC557A (LGE): 45 V 100 mA PNP transistor in TO-92; hFE 120-220 (IC 2 mA), VCE(sat) 0.65 V max (IC 100 mA, IB 5 mA), no SPICE model.",
+ "family": "LGE BC557A (LGE)",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/901970943a29ea432d31772ee70d95a2.pdf?productCode=C713617",
+   "revision": "20170701-P1",
+   "retrieved": "2026-12-25",
+   "sha256": "3f07b60d7056ca349e19f3f0048019c431f20a051e64bbf1dcc5be8e6ecb6f87"
+  }
+ ],
+ "package": {
+  "name": "TO-92 (LGE)",
+  "body_mm": [
+   4.83,
+   4.83,
+   4.19
+  ],
+  "pins": {
+   "1": "C",
+   "2": "B",
+   "3": "E"
+  },
+  "loc": "p. 1 pin list; same page: outline (middles of 4.45-5.21, 4.32-5.33 and 3.18-4.19); the height is the largest value of the outline",
+  "note": "Through-hole; pitch 1.27.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 45.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 50.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 5.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 0.1,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.625,
+   "cond": "TA 25 C, the sheet states no board",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction and storage",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "hfe_ratio": {
+   "min": 120.0,
+   "max": 220.0,
+   "cond": "IC 2 mA, VCE 5 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.002,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_V": {
+   "max": 0.65,
+   "cond": "IC 100 mA, IB 5 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.1,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 20.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "method": "computed"
+  },
+  "vbe_sat_V": {
+   "max": 1.0,
+   "cond": "IC 100 mA, IB 5 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "min": 150.0,
+   "cond": "IC 10 mA, VCE 5 V, f 100 MHz",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "icbo_nA": {
+   "max": 100.0,
+   "cond": "VCB 45 V, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "iceo_nA": {
+   "max": 100.0,
+   "cond": "VCE 40 V, base open, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "iebo_nA": {
+   "max": 100.0,
+   "cond": "VEB 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "hfe_vs_ic",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives a power rating only."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "The table limits VBE(sat) only (vbe_sat_V)."
+  },
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "cob_pF",
+   "reason": "Drawn only (p. 2 and 3), as pictures."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "Drawn only (p. 2 and 3), as pictures."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "Through-hole part: the data sheet gives no hole pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the junction limit as a rating only, not as an operating limit (tj_abs_max_C)."
+  }
+ ],
+ "notes": []
+}

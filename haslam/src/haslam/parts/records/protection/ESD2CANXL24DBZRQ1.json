@@ -1,0 +1,222 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESD2CANXL24DBZRQ1",
+ "manufacturer": "TI",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESD2CANXL24DBZRQ1: automotive two-line 24 V 1.7 pF bidirectional ESD protector for CAN XL in SOT-23; stand-off 24 V, clamps at 38 V typical at 16 A (100 ns transmission line pulse), 1.7 pF.",
+ "family": "TI ESD2CANxx24-Q1, automotive bidirectional snapback ESD protection array",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/esd2can24-q1.pdf",
+   "revision": "SLVSFW5D, April 2022, revised March 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "1ea6aa251e2334e26e383459a1d0b7715e66bfa8e19efb6ea31c0686d89c29b4"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-3 (DBZ0003A)",
+  "body_mm": [
+   2.9,
+   1.3,
+   1.12
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.05,
+    -0.95,
+    1.3,
+    0.6
+   ],
+   [
+    2,
+    -1.05,
+    0.95,
+    1.3,
+    0.6
+   ],
+   [
+    3,
+    1.05,
+    0,
+    1.3,
+    0.6
+   ]
+  ],
+  "loc": "example board layout DBZ0003A: pads 1.3 x 0.6 mm, 2X 0.95 mm to the centre line, rows 2.1 mm apart; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "I/O 2",
+   "3": "GND"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "3"
+   ],
+   [
+    "bidirectional",
+    "2",
+    "3"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2"
+  ],
+  "reference": "3"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 24.0,
+   "cond": "either polarity",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 25.5,
+   "max": 35.5,
+   "cond": "10 mA, before the snapback, either polarity",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vhold_V": {
+   "typ": 30.0,
+   "cond": "after the snapback, 100 ns TLP",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.005,
+   "max": 0.05,
+   "cond": "24 V, either polarity",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.57,
+   "cond": "either polarity, 100 ns TLP",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vclamp_8_20us_V": {
+   "typ": 36.0,
+   "cond": "2.5 A, 8/20 us, I/O to GND",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 1.7,
+   "max": 2.8,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 325.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "esd_contact_kV": {
+   "min": 20.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 20.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 2.5,
+   "cond": "8/20 us, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 90.0,
+   "cond": "8/20 us, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 38.0,
+   "cond": "100 ns transmission line pulse, I/O to GND",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 16.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.01,
+     30.5
+    ],
+    [
+     16.0,
+     38.0
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, I/O to GND, typical; the first point is the middle of the breakdown voltage limits at its test current, not a pulse",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "cj_vs_vr",
+   "reason": "The figures of the sheet are for the ESD2CAN24-Q1 and the ESD2CANFD24-Q1."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No model was looked up: TI offers IBIS or S-parameter files for some of these parts on the product pages."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "notes": [
+  "The part snaps back from VBR to about 30 V once it triggers: do not put it on a line held above 30 V."
+ ]
+}

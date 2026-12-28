@@ -1,0 +1,265 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESDM1131MX4T5G",
+ "manufacturer": "onsemi",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESDM1131MX4T5G: one-line 4 pF 3.3 V bidirectional ESD protector in 01005; stand-off 3.3 V, clamps at 7 V typical at 16 A (100 ns transmission line pulse), 4 pF.",
+ "family": "onsemi ESDM1131, 3.3 V low capacitance bidirectional ESD protector",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/esdm1131-d.pdf",
+   "revision": "ESDM1131/D, March 2018, Rev. 1",
+   "retrieved": "2026-12-25",
+   "sha256": "46ce1bbc0d9b6c8bafbf6776c691e478da103e51f7bd56849c1b4a939952af9e"
+  }
+ ],
+ "package": {
+  "name": "X4DFN-2 (01005, onsemi CASE 718AA)",
+  "body_mm": [
+   0.445,
+   0.24,
+   0.21
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.135,
+    0,
+    0.13,
+    0.21
+   ],
+   [
+    2,
+    0.135,
+    0,
+    0.13,
+    0.21
+   ]
+  ],
+  "loc": "case outline 718AA \"Recommended mounting footprint\": pads 0.130 x 0.210 mm, centres 0.270 mm apart; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 3.3,
+   "cond": "either polarity",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 4.0,
+   "typ": 5.0,
+   "max": 6.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "3.3 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_8_20us_V": {
+   "typ": 5.6,
+   "cond": "4 A, 8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 4.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 16.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 16.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_8A_V": {
+   "typ": 5.5,
+   "cond": "8 A, 100 ns transmission line pulse, either polarity",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 7.0,
+   "cond": "100 ns transmission line pulse, either polarity",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 16.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1,
+     4.427
+    ],
+    [
+     2,
+     4.611
+    ],
+    [
+     3,
+     4.756
+    ],
+    [
+     4,
+     4.882
+    ],
+    [
+     5,
+     5.029
+    ],
+    [
+     6,
+     5.182
+    ],
+    [
+     8,
+     5.499
+    ],
+    [
+     10,
+     5.789
+    ],
+    [
+     12,
+     6.097
+    ],
+    [
+     14,
+     6.381
+    ],
+    [
+     16,
+     6.685
+    ],
+    [
+     18,
+     7.026
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, either polarity, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0,
+     4.47
+    ],
+    [
+     0.5,
+     4.15
+    ],
+    [
+     1,
+     3.94
+    ],
+    [
+     1.5,
+     3.79
+    ],
+    [
+     2,
+     3.67
+    ],
+    [
+     2.6,
+     3.56
+    ],
+    [
+     3.2,
+     3.48
+    ]
+   ],
+   "cond": "typical, Figure 1",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "read by eye from the rendered page, about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "ipp_A",
+   "reason": "No surge rating; the clamping voltage is given at 4 A."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returned no file under this part's name."
+  }
+ ],
+ "notes": []
+}

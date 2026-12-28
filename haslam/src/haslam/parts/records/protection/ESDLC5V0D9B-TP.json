@@ -1,0 +1,287 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESDLC5V0D9B-TP",
+ "manufacturer": "MCC (Micro Commercial Components)",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESDLC5V0D9B-TP: one-line 5 V, 2.1 pF bidirectional ESD protector in SOD-923; stand-off 5 V, clamps at 12 V max at 1.5 A (8/20 us pulse), 2.1 pF.",
+ "family": "MCC (Micro Commercial Components) ESDLC5V0D9B",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.mccsemi.com/pdf/Products/ESDLC5V0D9B(SOD-923).pdf",
+   "revision": "ESDLC5V0D9B, Rev.3-6-02052025",
+   "retrieved": "2026-12-25",
+   "sha256": "8d626539ee7356ff14e57faa3305f5e9ebedf395f1b6ec2a98c6b31d60c19a8f"
+  }
+ ],
+ "package": {
+  "name": "SOD-923 (MCC)",
+  "body_mm": [
+   0.8,
+   0.6,
+   0.43
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.45,
+    0,
+    0.3,
+    0.4
+   ],
+   [
+    2,
+    0.45,
+    0,
+    0.3,
+    0.4
+   ]
+  ],
+  "loc": "p. 1 \"Suggested Solder Pad Layout\": pads 0.30 x 0.40 mm, centres 0.90 mm apart; body middles, height maximum",
+  "note": "Pin 1 is the cathode band; bidirectional types have no band.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 5.6,
+   "typ": 6.7,
+   "max": 7.8,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 2.1,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 8.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "printed as operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_1A_V": {
+   "max": 10.0,
+   "cond": "1 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 12.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 1.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     4.018,
+     9.311
+    ],
+    [
+     7.351,
+     10.92
+    ],
+    [
+     10.91,
+     12.58
+    ],
+    [
+     15.14,
+     14.6
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "read by eye from the rendered page, current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     2.078
+    ],
+    [
+     0.1843,
+     2.069
+    ],
+    [
+     0.2028,
+     2.068
+    ],
+    [
+     0.4856,
+     2.056
+    ],
+    [
+     0.7685,
+     2.043
+    ],
+    [
+     1.051,
+     2.032
+    ],
+    [
+     1.335,
+     2.021
+    ],
+    [
+     1.618,
+     2.011
+    ],
+    [
+     1.901,
+     2.003
+    ],
+    [
+     2.184,
+     1.996
+    ],
+    [
+     2.467,
+     1.991
+    ],
+    [
+     2.533,
+     1.991
+    ],
+    [
+     2.818,
+     1.988
+    ],
+    [
+     3.103,
+     1.985
+    ],
+    [
+     3.389,
+     1.982
+    ],
+    [
+     3.674,
+     1.979
+    ],
+    [
+     3.96,
+     1.977
+    ],
+    [
+     4.245,
+     1.974
+    ],
+    [
+     4.53,
+     1.971
+    ],
+    [
+     4.816,
+     1.968
+    ],
+    [
+     4.834,
+     1.968
+    ],
+    [
+     5.0,
+     1.966
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "ipp_A",
+   "reason": "The ratings have no pulse current; the clamping voltages are given up to 1.5 A."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "Not given."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

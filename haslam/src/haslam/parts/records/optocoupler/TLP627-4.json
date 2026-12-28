@@ -1,0 +1,398 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLP627-4",
+ "manufacturer": "Toshiba",
+ "class": "optocoupler",
+ "status": "research record",
+ "summary": "TLP627-4: optocoupler with photodarlington, 5 kV, 300 V, current transfer ratio above 1000 %, four channels, DIP-16 (11-20A3).",
+ "family": "Toshiba TLP627, photodarlington optocoupler",
+ "variants": [
+  {
+   "mpn": "TLP627",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLP627-2",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLP627-4",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a6fa74c4ff9977eec85f8923e0d3e493.pdf?productCode=C96253",
+   "revision": "2017-05-16",
+   "retrieved": "2026-12-25",
+   "sha256": "17942af54755dee498194336ce72e604dad8d3935bada6de2e3f01638eef4c91"
+  }
+ ],
+ "package": {
+  "name": "DIP-16 (11-20A3)",
+  "body_mm": [
+   19.82,
+   6.4,
+   3.8
+  ],
+  "pins": {
+   "1": "ANODE",
+   "2": "CATHODE",
+   "3": "ANODE",
+   "4": "CATHODE",
+   "5": "ANODE",
+   "6": "CATHODE",
+   "7": "ANODE",
+   "8": "CATHODE",
+   "9": "EMITTER",
+   "10": "COLLECTOR",
+   "11": "EMITTER",
+   "12": "COLLECTOR",
+   "13": "EMITTER",
+   "14": "COLLECTOR",
+   "15": "EMITTER",
+   "16": "COLLECTOR"
+  },
+  "src": "ds",
+  "loc": "p. 1 package outline; height of the body only, no seated height is printed"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 4.0,
+   "cond": "four channels",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "input_vf_V": {
+   "min": 1.0,
+   "typ": 1.15,
+   "max": 1.3,
+   "cond": "IF 10 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_abs_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum, continuous",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "isolation_kV": {
+   "min": 5.0,
+   "cond": "rms, one minute",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "isolation_capacitance_pF": {
+   "typ": 0.8,
+   "cond": "1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -55.0,
+   "max": 100.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ctr_pct": {
+   "min": 1000.0,
+   "typ": 4000.0,
+   "cond": "IF 1 mA, VCE 1 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ctr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vce_sat_V": {
+   "max": 1.0,
+   "cond": "IF 1 mA, IC 10 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "dark_current_nA": {
+   "typ": 10.0,
+   "max": 200.0,
+   "cond": "VCE 200 V, no input current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_reverse_max_V": {
+   "max": 5.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vceo_V": {
+   "max": 300.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "collector_max_mA": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 30.0,
+   "cond": "1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 40.0,
+   "cond": "VCC 10 V, IC 10 mA, 100 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "fall_time_us": {
+   "typ": 15.0,
+   "cond": "VCC 10 V, IC 10 mA, 100 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switching_load_ohm": {
+   "typ": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "curves": {
+  "ctr_vs_current": {
+   "x": "input_mA",
+   "y": "ctr_pct",
+   "points": [
+    [
+     0.45,
+     2672.0
+    ],
+    [
+     0.527,
+     2926.0
+    ],
+    [
+     0.616,
+     3156.0
+    ],
+    [
+     0.721,
+     3287.0
+    ],
+    [
+     0.843,
+     3312.0
+    ],
+    [
+     1.07,
+     3180.0
+    ],
+    [
+     1.35,
+     2972.0
+    ],
+    [
+     1.85,
+     2585.0
+    ],
+    [
+     2.53,
+     2203.0
+    ],
+    [
+     3.2,
+     1929.0
+    ],
+    [
+     3.75,
+     1761.0
+    ],
+    [
+     4.39,
+     1599.0
+    ],
+    [
+     5.13,
+     1456.0
+    ],
+    [
+     6.49,
+     1262.0
+    ],
+    [
+     8.89,
+     1030.0
+    ],
+    [
+     11.2,
+     884.3
+    ],
+    [
+     14.2,
+     761.3
+    ],
+    [
+     16.7,
+     687.6
+    ],
+    [
+     21.1,
+     588.5
+    ],
+    [
+     26.7,
+     505.2
+    ],
+    [
+     33.8,
+     432.5
+    ],
+    [
+     39.5,
+     390.3
+    ],
+    [
+     46.2,
+     350.9
+    ]
+   ],
+   "cond": "VCE 1 V, 25 C",
+   "loc": "p. 6 figure IC/IF - IF",
+   "method": "digitized",
+   "uncertainty": "traced on the page drawn at 400 dpi, axes set by the printed grid; reading error about 1 to 2 % of the axis",
+   "src": "ds"
+  },
+  "ctr_vs_temperature": {
+   "x": "temperature_C",
+   "y": "ctr_ratio",
+   "points": [
+    [
+     -27.8,
+     0.7971
+    ],
+    [
+     -10.5,
+     0.899
+    ],
+    [
+     2.5,
+     0.9585
+    ],
+    [
+     28.5,
+     0.9999
+    ],
+    [
+     43.7,
+     0.9683
+    ],
+    [
+     63.2,
+     0.8983
+    ],
+    [
+     97.8,
+     0.7378
+    ]
+   ],
+   "cond": "IF 1 mA, VCE 1 V, relative to 25 C",
+   "loc": "p. 7 figure normalized IC - Ta",
+   "method": "digitized",
+   "uncertainty": "traced on the page drawn at 400 dpi, axes set by the printed grid; reading error about 1 to 2 % of the axis",
+   "src": "ds"
+  },
+  "input_vf_vs_current": {
+   "x": "input_mA",
+   "y": "input_vf_V",
+   "points": [
+    [
+     0.123,
+     0.9329
+    ],
+    [
+     0.178,
+     0.9579
+    ],
+    [
+     0.257,
+     0.9783
+    ],
+    [
+     0.448,
+     1.004
+    ],
+    [
+     0.778,
+     1.028
+    ],
+    [
+     1.35,
+     1.052
+    ],
+    [
+     2.83,
+     1.086
+    ],
+    [
+     5.92,
+     1.123
+    ],
+    [
+     10.3,
+     1.155
+    ],
+    [
+     17.9,
+     1.193
+    ],
+    [
+     31.2,
+     1.242
+    ],
+    [
+     45.1,
+     1.284
+    ]
+   ],
+   "cond": "25 C",
+   "loc": "p. 5 figure IF - VF",
+   "method": "digitized",
+   "uncertainty": "traced on the page drawn at 400 dpi, axes set by the printed grid; reading error about 1 to 2 % of the axis",
+   "src": "ds"
+  }
+ },
+ "notes": [
+  "Marked as not recommended for new design in the sheet of 2017-05-16."
+ ],
+ "gaps": [
+  {
+   "key": "creepage_mm",
+   "reason": "The sheet gives no creepage distance."
+  },
+  {
+   "key": "bandwidth_kHz",
+   "reason": "The sheet gives switching times only."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Through hole: the sheet gives no hole pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

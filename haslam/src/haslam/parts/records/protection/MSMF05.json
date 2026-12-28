@@ -1,0 +1,238 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MSMF05",
+ "manufacturer": "ProTek Devices",
+ "class": "protection",
+ "status": "research record",
+ "summary": "MSMF05: four-line 5.0 V, 40 pF ESD protection array in SOT-553; stand-off 5 V, clamps at 12 V max at 9 A (8/20 us pulse), 40 pF.",
+ "family": "ProTek MSMF05 to MSMF24, four-line ESD protection arrays",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://protekdevices.com/wp-content/uploads/datasheets/msmf.pdf",
+   "revision": "05203.R8 9/12",
+   "retrieved": "2026-12-25",
+   "sha256": "0f408ac8f1b0d4841d4e770bc35996cfcd36084ac05fd903de64464190038871"
+  }
+ ],
+ "package": {
+  "name": "SOT-553 (ProTek)",
+  "body_mm": [
+   1.6,
+   1.2,
+   0.6
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.7,
+    -0.51,
+    0.51,
+    0.3
+   ],
+   [
+    2,
+    -0.7,
+    0,
+    0.51,
+    0.3
+   ],
+   [
+    3,
+    -0.7,
+    0.51,
+    0.51,
+    0.3
+   ],
+   [
+    4,
+    0.7,
+    0.51,
+    0.51,
+    0.3
+   ],
+   [
+    5,
+    0.7,
+    -0.51,
+    0.51,
+    0.3
+   ]
+  ],
+  "loc": "p. 4 \"Pad layout dimensions\": pads 0.51 x 0.30 mm, pitch 0.51, rows 1.40 mm apart; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "GND",
+   "3": "I/O 2",
+   "4": "I/O 3",
+   "5": "I/O 4"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ],
+   [
+    "avalanche",
+    "3",
+    "2"
+   ],
+   [
+    "avalanche",
+    "4",
+    "2"
+   ],
+   [
+    "avalanche",
+    "5",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1",
+   "3",
+   "4",
+   "5"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "5.0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 40.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 100.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "printed as operating temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vf_V": {
+   "max": 1.0,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 0.01,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 9.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 12.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 9.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     7.6
+    ],
+    [
+     2.0,
+     8.2
+    ],
+    [
+     4.0,
+     9.25
+    ],
+    [
+     6.0,
+     10.3
+    ],
+    [
+     8.2,
+     11.4
+    ]
+   ],
+   "cond": "8/20 us pulse, typical, Figure 4",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "read by eye from the rendered page, current levels interpolated along the drawn line, about 0.2 V"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "esd_contact_kV",
+   "reason": "The features say compatible with the IEC 61000-4-2 levels; the ratings table has no ESD rating."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no capacitance figure."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

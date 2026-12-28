@@ -1,0 +1,288 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ALS-PT19-315C/L177/TR8",
+ "manufacturer": "Everlight",
+ "class": "phototransistor",
+ "status": "research record",
+ "summary": "ALS-PT19-315C/L177/TR8: phototransistor, ambient light sensor, 0603, close to the response of the eye, 0603 (1.7 x 0.8 mm).",
+ "family": "Everlight ALS-PT19-315C",
+ "variants": [
+  {
+   "mpn": "ALS-PT19-315C/L177/TR8",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.everlight.com.cn/wp-content/plugins/ItemRelationship/product_files/pdf/ALS-PT19-315C-L177-TR8_V8.pdf",
+   "revision": "DLS-0000039 Rev.8",
+   "retrieved": "2026-12-25",
+   "sha256": "6f22f6dcb2b5b0b11df5e1b373d4c19ade98b63b05e6d1df7b10e9152f31f0cc"
+  }
+ ],
+ "package": {
+  "name": "0603 (1.7 x 0.8 mm)",
+  "body_mm": [
+   1.7,
+   0.8,
+   0.7
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.75,
+    0,
+    0.8,
+    0.8
+   ],
+   [
+    2,
+    0.75,
+    0,
+    0.8,
+    0.8
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "COLLECTOR",
+   "2": "EMITTER"
+  },
+  "src": "ds",
+  "loc": "p. 2 land pattern two of 0.8 x 0.8, 1.5 between the centres, of a drawing that is a picture mm; nominal body, maximum height"
+ },
+ "params": {
+  "dark_current_nA": {
+   "max": 100.0,
+   "cond": "VCE = 10 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vceo_V": {
+   "max": 6.0,
+   "cond": "rated as the supply voltage",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "veco_V": {
+   "max": 0.5,
+   "cond": "rated as the negative limit of the supply voltage",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "vce_sat_V": {
+   "max": 0.4,
+   "cond": "1000 lx",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "wavelength_peak_nm": {
+   "typ": 630.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 110.0,
+   "cond": "VCC = 5 V, 7.5 kohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "photocurrent_visible_uA": {
+   "min": 140.0,
+   "typ": 520.0,
+   "cond": "VCE = 5 V, standard illuminant A, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "photocurrent_visible_at_lx": {
+   "typ": 1000.0,
+   "cond": "of photocurrent_visible_uA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "fall_time_us": {
+   "typ": 220.0,
+   "cond": "VCC = 5 V, 7.5 kohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "curves": {
+  "sensitivity_vs_wavelength": {
+   "x": "wavelength_nm",
+   "y": "sensitivity_ratio",
+   "points": [
+    [
+     300.0,
+     0.03563
+    ],
+    [
+     350.0,
+     0.05899
+    ],
+    [
+     380.0,
+     0.09643
+    ],
+    [
+     400.0,
+     0.1516
+    ],
+    [
+     424.9,
+     0.2258
+    ],
+    [
+     450.0,
+     0.3146
+    ],
+    [
+     475.0,
+     0.4115
+    ],
+    [
+     575.0,
+     0.8164
+    ],
+    [
+     600.0,
+     0.9075
+    ],
+    [
+     610.0,
+     0.9402
+    ],
+    [
+     620.0,
+     0.9653
+    ],
+    [
+     623.0,
+     0.9801
+    ],
+    [
+     629.0,
+     0.995
+    ],
+    [
+     630.0,
+     1.0
+    ],
+    [
+     631.0,
+     0.995
+    ],
+    [
+     631.9,
+     0.985
+    ],
+    [
+     635.0,
+     0.9673
+    ],
+    [
+     640.0,
+     0.7893
+    ],
+    [
+     650.0,
+     0.636
+    ],
+    [
+     659.9,
+     0.4661
+    ],
+    [
+     669.9,
+     0.3234
+    ],
+    [
+     684.9,
+     0.204
+    ],
+    [
+     700.0,
+     0.1223
+    ],
+    [
+     725.0,
+     0.09475
+    ],
+    [
+     749.9,
+     0.07966
+    ],
+    [
+     849.9,
+     0.08135
+    ],
+    [
+     900.0,
+     0.07448
+    ]
+   ],
+   "cond": "relative to the peak",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Fig. 3 Spectral Response",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "notes": [
+  "Under white light of 6500 K the sheet gives 5 uA at least and 15 uA typically at 100 lx, 50 and 150 uA at 1000 lx.",
+  "The sheet asks for a supply of 2.5 to 5.5 V; its dark current is that at 10 V, beyond its own limit."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range, no junction temperature."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet prints no thermal resistance."
+  },
+  {
+   "key": "cce_pF",
+   "reason": "The sheet prints no capacitance."
+  },
+  {
+   "key": "half_angle_deg",
+   "reason": "The sheet prints no angle."
+  },
+  {
+   "key": "dark_current_vs_temperature",
+   "reason": "The sheet has no figure of the dark current."
+  },
+  {
+   "key": "pd_W",
+   "reason": "The sheet rates no power."
+  },
+  {
+   "key": "collector_max_mA",
+   "reason": "The sheet rates no current."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

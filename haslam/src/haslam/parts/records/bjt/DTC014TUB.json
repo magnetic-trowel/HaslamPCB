@@ -1,0 +1,199 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DTC014TUB",
+ "manufacturer": "ROHM",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "DTC014TUB: 50 V 100 mA NPN digital transistor, a built-in 10 k ohm series base resistor and no base-emitter resistor, in SOT-323FL; hFE 100-600 (IC 5 mA), VCE(sat) 0.15 V max (IC 5 mA, IB 0.5 mA), no SPICE model.",
+ "family": "ROHM DTC014TUB",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/discrete/transistor/digital/dtc014tubtl-e.pdf",
+   "revision": "20160426 - Rev.003",
+   "retrieved": "2026-12-25",
+   "sha256": "f6792b802380a9bdd544c5708d0a6356bb7b728f086d1284f8ab409360e2b22e"
+  }
+ ],
+ "package": {
+  "name": "SOT-323FL (SC-85, ROHM UMT3F)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "pins": {
+   "1": "B (input, through R1)",
+   "2": "E",
+   "3": "C"
+  },
+  "loc": "p. 6 dimensions D and E middles, height A maximum; pins from the circuit on p. 1",
+  "note": "The sheet draws the areas of the terminals and says that they are not a pattern of soldering pads.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 50.0,
+   "cond": "collector to emitter",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 50.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 5.0,
+   "cond": "emitter to base pin",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 0.1,
+   "cond": "continuous, of the built-in transistor",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.2,
+   "cond": "TA 25 C, each terminal on a reference land",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "hfe_ratio": {
+   "min": 100.0,
+   "max": 600.0,
+   "cond": "IC 5 mA, VCE 10 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.005,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_V": {
+   "typ": 0.05,
+   "max": 0.15,
+   "cond": "IC 5 mA, IB 0.5 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.005,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 10.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "computed"
+  },
+  "ft_MHz": {
+   "typ": 250.0,
+   "cond": "IC 5 mA, VCE 10 V, f 100 MHz; of the built-in transistor",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "icbo_nA": {
+   "max": 500.0,
+   "cond": "VCB 50 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "iebo_nA": {
+   "max": 500.0,
+   "cond": "VEB 4 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "r1_kohm": {
+   "min": 7.0,
+   "typ": 10.0,
+   "max": 13.0,
+   "cond": "built in, from the base pin to the base; there is no base-emitter resistor",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "hfe_vs_ic",
+   "reason": "Drawn on p. 3 as a picture; not digitized."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "Drawn on p. 3 as a picture; not digitized."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "Drawn on p. 3 as a picture; not digitized."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "The base is behind R1; the sheet gives no input voltage limits, only the typical curve on p. 3."
+  },
+  {
+   "key": "cob_pF",
+   "reason": "Not in the sheet."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The sheet draws none."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "Not in the sheet."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "Not in the sheet; it gives the power limit pd_W at 25 C and a junction limit of 150 C."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "The sheet draws terminal areas and says they are not a pattern of soldering pads."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives only the absolute maximum, tj_abs_max_C."
+  }
+ ],
+ "notes": [
+  "No resistor from base to emitter: the driver must pull the input low."
+ ]
+}

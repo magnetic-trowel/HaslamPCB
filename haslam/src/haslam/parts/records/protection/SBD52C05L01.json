@@ -1,0 +1,180 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SBD52C05L01",
+ "manufacturer": "Brightking",
+ "class": "protection",
+ "status": "research record",
+ "summary": "SBD52C05L01: one-line 5 V, 30 pF bidirectional ESD protection diode in SOD-523; stand-off 5 V, clamps at 9.8 V max at 1 A (8/20 us pulse), 30 pF.",
+ "family": "Brightking SBD52C05L01",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/709bb5571c104db080ed1edf0d0b5462.pdf?productCode=C78433",
+   "revision": "SBD52C05L01, Revision 13-Jan-16",
+   "retrieved": "2026-12-25",
+   "sha256": "8375796e824e12f03eb8220357a637435b7dc02f64d2d083058f09a84d20bc74"
+  }
+ ],
+ "package": {
+  "name": "SOD-523 (Brightking)",
+  "body_mm": [
+   1.2,
+   0.8,
+   0.7
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.675,
+    0,
+    0.55,
+    0.5
+   ],
+   [
+    2,
+    0.675,
+    0,
+    0.55,
+    0.5
+   ]
+  ],
+  "loc": "p. 4 \"Recommended Soldering Pad Layout\": pads 0.55 x 0.50 mm, gap 0.80 mm, 1.90 mm over both; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 5.6,
+   "max": 8.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 5.0,
+   "cond": "5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 30.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 150.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 8.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "storage and operating temperature range, symbol TJ",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_V": {
+   "max": 9.8,
+   "cond": "8/20 us pulse, maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     6.8
+    ],
+    [
+     1.0,
+     9.8
+    ]
+   ],
+   "cond": "8/20 us pulse, maximum; the first point is the middle of the breakdown voltage limits at its test current, not a pulse",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no figure of capacitance against voltage."
+  },
+  {
+   "key": "ipp_A",
+   "reason": "The sheet gives a pulse power and no pulse current; Figure 3 is drawn up to 5 A."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "Figure 3 has about 9.8 V at 1 A and 19.5 V at 5 A for 8/20 us."
+ ]
+}

@@ -1,0 +1,242 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PESD12VL2BT,215",
+ "manufacturer": "Nexperia",
+ "class": "protection",
+ "status": "research record",
+ "summary": "PESD12VL2BT,215: two-line 12 V, 19 pF bidirectional ESD protection diode in SOT23; stand-off 12 V, clamps at 37 V max at 5 A (8/20 us pulse), 19 pF.",
+ "family": "Nexperia PESDxL2BT, two-line bidirectional ESD protection diodes",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cb5900b754ae2ec950e7d2b5a6de5936.pdf?productCode=C38838",
+   "revision": "PESDxL2BT series, Rev. 02 - 25 August 2009",
+   "retrieved": "2026-12-25",
+   "sha256": "566cb453d15da848b77a20e8d4ebaa5dce12ee7d22a4c3b6ed9727db70a4604c"
+  }
+ ],
+ "package": {
+  "name": "SOT23 (Nexperia, PESDxL2BT)",
+  "body_mm": [
+   2.9,
+   1.3,
+   1.1
+  ],
+  "loc": "p. 11 outline SOT23: body middles, height maximum; no footprint is printed",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "I/O 2",
+   "3": "GND"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "3"
+   ],
+   [
+    "bidirectional",
+    "2",
+    "3"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2"
+  ],
+  "reference": "3"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 12.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 14.2,
+   "typ": 15.8,
+   "max": 16.7,
+   "cond": "5 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.05,
+   "cond": "12 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 19.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 5.0,
+   "cond": "8/20 us, pin 1 or pin 2 to pin 3",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 200.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "vclamp_1A_V": {
+   "max": 20.0,
+   "cond": "1 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 37.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     20.0
+    ],
+    [
+     5.0,
+     37.0
+    ]
+   ],
+   "cond": "8/20 us pulse, maxima",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     19.22
+    ],
+    [
+     0.4988,
+     17.71
+    ],
+    [
+     0.9974,
+     16.57
+    ],
+    [
+     2.001,
+     15.08
+    ],
+    [
+     2.999,
+     14.11
+    ],
+    [
+     4.003,
+     13.41
+    ],
+    [
+     5.0,
+     12.85
+    ],
+    [
+     6.004,
+     12.4
+    ],
+    [
+     7.001,
+     12.02
+    ],
+    [
+     7.999,
+     11.7
+    ],
+    [
+     9.003,
+     11.42
+    ],
+    [
+     10.0,
+     11.17
+    ],
+    [
+     11.0,
+     10.95
+    ],
+    [
+     12.0,
+     10.76
+    ]
+   ],
+   "cond": "1 MHz, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "The sheet gives only the differential resistance at 1 mA; the slope of vclamp_vs_ipp gives the dynamic one."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "P. 11 outline SOT23: body middles, height maximum; no footprint is printed."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "notes": []
+}

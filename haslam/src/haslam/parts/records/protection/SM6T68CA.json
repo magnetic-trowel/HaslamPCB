@@ -1,0 +1,320 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SM6T68CA",
+ "manufacturer": "ST",
+ "class": "protection",
+ "status": "research record",
+ "summary": "SM6T68CA: 58.1 V 600 W bidirectional TVS diode in SMB; stand-off 58.1 V, clamps at 92 V max at 6.5 A (10/1000 us pulse).",
+ "family": "ST SM6T, TVS diode, 600 W 10/1000 us",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/85618d85f8ec259055c23c4f75711a90.pdf?productCode=C133688",
+   "revision": "Doc ID 3082 Rev 9, October 2010",
+   "retrieved": "2026-12-25",
+   "sha256": "9340708960a8d7f6ed064af36a872de6d260e261e5543be5fc4ee73e95268ca8"
+  }
+ ],
+ "package": {
+  "name": "SMB (ST, SM6T)",
+  "body_mm": [
+   4.33,
+   3.63,
+   2.45
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.11,
+    0,
+    1.62,
+    2.18
+   ],
+   [
+    2,
+    2.11,
+    0,
+    1.62,
+    2.18
+   ]
+  ],
+  "loc": "Figure 13 footprint: pads 1.62 x 2.18 mm, 2.60 mm between them, 5.84 mm over both; body middles, height maximum",
+  "note": "Pin 1 is the cathode band; bidirectional types have no band.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 58.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 64.6,
+   "typ": 68.0,
+   "max": 71.4,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.2,
+   "cond": "58.1 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 6.5,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_8_20us_V": {
+   "max": 121.0,
+   "cond": "33 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ipp_8_20us_A": {
+   "max": 33.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 600.0,
+   "cond": "10/1000 us pulse, Tj initial 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction temperature range",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 100.0,
+   "cond": "on printed circuit with recommended pad layout",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "vclamp_V": {
+   "max": 92.0,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 6.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     71.4
+    ],
+    [
+     6.5,
+     92.0
+    ]
+   ],
+   "cond": "10/1000 us pulse, maxima; the first point is the highest VBR at its test current",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_8_20us_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     71.4
+    ],
+    [
+     33.0,
+     121.0
+    ]
+   ],
+   "cond": "8/20 us pulse, maxima; the first point is the highest VBR at its test current",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.9988,
+     337.8
+    ],
+    [
+     1.382,
+     323.6
+    ],
+    [
+     1.913,
+     308.7
+    ],
+    [
+     2.646,
+     293.5
+    ],
+    [
+     3.659,
+     278.1
+    ],
+    [
+     5.06,
+     262.6
+    ],
+    [
+     6.994,
+     247.1
+    ],
+    [
+     9.664,
+     231.7
+    ],
+    [
+     13.35,
+     216.7
+    ],
+    [
+     14.3,
+     213.6
+    ],
+    [
+     15.32,
+     210.8
+    ],
+    [
+     16.41,
+     208.1
+    ],
+    [
+     17.58,
+     205.5
+    ],
+    [
+     18.84,
+     202.7
+    ],
+    [
+     20.19,
+     199.8
+    ],
+    [
+     21.62,
+     196.7
+    ],
+    [
+     23.16,
+     193.2
+    ],
+    [
+     25.99,
+     189.7
+    ],
+    [
+     29.15,
+     185.7
+    ],
+    [
+     32.7,
+     181.2
+    ],
+    [
+     36.66,
+     176.7
+    ],
+    [
+     41.11,
+     172.2
+    ],
+    [
+     46.11,
+     168.0
+    ],
+    [
+     51.72,
+     164.3
+    ],
+    [
+     58.04,
+     161.1
+    ]
+   ],
+   "cond": "1 MHz, 25 C, typical, from 1 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "esd_contact_kV",
+   "reason": "The sheet gives no ESD rating in its tables."
+  },
+  {
+   "key": "vf_V",
+   "reason": "The sheet gives no forward voltage in its tables."
+  },
+  {
+   "key": "cj_pF",
+   "reason": "Not in the table; the curve of the figure begins at 1 V."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "The table is for 25 C. The surge ratings are for a single pulse, derated above 25 C by the pulse derating curve."
+ ]
+}

@@ -1,0 +1,268 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RBA250N10CHPF-4UA02",
+ "manufacturer": "Renesas",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "100 V N-channel MOSFET in TO-263-7; 1.9 / 2.4 mohm typ/max at VGS 10 V, Qg 190 nC at 10 V, VGS max 20 V, 250 A continuous.",
+ "family": "Renesas RBA series automotive MOSFET",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0540d9d16eebd1bf17ab73f623e4e8d6.pdf?productCode=C3281635",
+   "revision": "R07DS1488EJ0100, Rev.1.00, Jul. 08, 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "b7d4d48c9e985ab39fba7ed0eb65a4098201f0d198832a595200aaa458145344"
+  }
+ ],
+ "package": {
+  "name": "TO-263-7 (MP-25ZU, PRSS0008DC-A, Renesas)",
+  "body_mm": [
+   10.0,
+   9.15,
+   4.65
+  ],
+  "pins": {
+   "1": "G",
+   "2": "D",
+   "3": "S",
+   "4": "S",
+   "5": "S",
+   "6": "S",
+   "7": "S",
+   "8": "D (tab)"
+  },
+  "loc": "p. 7 outline MP-25ZU: body 10.0 x 9.15, height 4.45 + 0.2 mm, 11.85 over leads and tab, leads 1.27 apart, tab 8.4 x 6.9; the pins are named on p. 1. The height in body_mm, 4.65 mm, is the maximum",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 100.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vgs_max_V": {
+   "max": 20.0,
+   "min": -20.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "id_A": {
+   "max": 250.0,
+   "min": -250.0,
+   "cond": "continuous, TC 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "idm_A": {
+   "max": 500.0,
+   "min": -500.0,
+   "cond": "pulse 10 us, duty cycle 1 %",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "ias_A": {
+   "max": 64.0,
+   "cond": "VGS 20 V to 0 V, RG 25 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "eas_J": {
+   "max": 0.409,
+   "cond": "L 100 uH, VDD 20 V, VGS 20 V to 0 V, RG 25 ohm",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "pd_tc25_W": {
+   "max": 348.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 1.8,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_jc_K_W": {
+   "typ": 0.43,
+   "cond": "channel to case",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 83.3,
+   "cond": "channel to ambient",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 175.0,
+   "cond": "channel temperature, under \"Absolute Maximum Ratings\"",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 10.0,
+   "cond": "VDS 100 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VGS 20 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 1.8,
+   "typ": 2.8,
+   "max": 3.8,
+   "cond": "VDS = VGS, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 1.9,
+   "max": 2.4,
+   "cond": "VGS 10 V, ID 125 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 9500.0,
+   "cond": "VDS 50 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 460.0,
+   "cond": "VDS 50 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 190.0,
+   "cond": "VDS 50 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 190.0,
+   "cond": "VDD 80 V, ID 250 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 55.0,
+   "cond": "VDD 80 V, ID 250 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 50.0,
+   "cond": "VDD 80 V, ID 250 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 30.0,
+   "cond": "VDS 50 V, ID 125 A, VGS 10 V, RG 0 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 30.0,
+   "cond": "VDS 50 V, ID 125 A, VGS 10 V, RG 0 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 130.0,
+   "cond": "VDS 50 V, ID 125 A, VGS 10 V, RG 0 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 15.0,
+   "cond": "VDS 50 V, ID 125 A, VGS 10 V, RG 0 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "typ": 0.9,
+   "max": 1.5,
+   "cond": "IS 250 A, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "trr_ns": {
+   "typ": 50.0,
+   "cond": "IF 250 A, VGS 0 V, di/dt 100 A/us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qrr_nC": {
+   "typ": 85.0,
+   "cond": "IF 250 A, VGS 0 V, di/dt 100 A/us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The figures of the sheet are pictures without lines to read."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "The figures of the sheet are pictures without lines to read."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "The figures of the sheet are pictures without lines to read."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "The figures of the sheet are pictures without lines to read."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "The figures of the sheet are pictures without lines to read."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "The figures of the sheet are pictures without lines to read."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives no land pattern."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the absolute maximum of the junction is given. See tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "Read from a distributor's copy of the sheet (R07DS1488EJ0100, Rev.1.00, Jul. 08, 2020); the maker may have issued a later one."
+ ]
+}

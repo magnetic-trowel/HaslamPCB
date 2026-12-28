@@ -1,0 +1,346 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPD6E001RSER",
+ "manufacturer": "TI",
+ "class": "protection",
+ "status": "research record",
+ "summary": "TPD6E001RSER: six-line 1.5 pF ESD protector with supply clamp; stand-off 5.5 V, clamping voltage not given, 1.5 pF.",
+ "family": "TI TPDxE001, ESD protection arrays with supply clamp",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpd6e001.pdf",
+   "revision": "SLLS685D, July 2006, revised September 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "2ac09d1a40497e97f41381a62d979bd68bced7105db31e6b8316e263d317af05"
+  }
+ ],
+ "package": {
+  "name": "UQFN-10 (RSE0010A)",
+  "body_mm": [
+   2.0,
+   1.5,
+   0.6
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.675,
+    -0.75,
+    0.55,
+    0.25
+   ],
+   [
+    2,
+    -0.675,
+    -0.25,
+    0.55,
+    0.2
+   ],
+   [
+    3,
+    -0.675,
+    0.25,
+    0.55,
+    0.2
+   ],
+   [
+    4,
+    -0.675,
+    0.75,
+    0.55,
+    0.25
+   ],
+   [
+    6,
+    0.675,
+    0.75,
+    0.55,
+    0.25
+   ],
+   [
+    7,
+    0.675,
+    0.25,
+    0.55,
+    0.2
+   ],
+   [
+    8,
+    0.675,
+    -0.25,
+    0.55,
+    0.2
+   ],
+   [
+    9,
+    0.675,
+    -0.75,
+    0.55,
+    0.25
+   ],
+   [
+    5,
+    0,
+    0.9,
+    0.3,
+    0.6
+   ],
+   [
+    10,
+    0,
+    -0.9,
+    0.3,
+    0.6
+   ]
+  ],
+  "loc": "example board layout RSE0010A: side pads 0.55 mm long, 0.25 mm wide at the corners and 0.2 mm between, pitch 0.5, rows 1.35 mm apart; end pads 0.3 x 0.6 mm, centres 1.8 mm apart; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "I/O 2",
+   "3": "I/O 3",
+   "4": "not connected",
+   "5": "GND",
+   "6": "I/O 4",
+   "7": "I/O 5",
+   "8": "I/O 6",
+   "9": "not connected",
+   "10": "VCC"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "steering",
+    "5",
+    "1"
+   ],
+   [
+    "steering",
+    "1",
+    "10"
+   ],
+   [
+    "steering",
+    "5",
+    "2"
+   ],
+   [
+    "steering",
+    "2",
+    "10"
+   ],
+   [
+    "steering",
+    "5",
+    "3"
+   ],
+   [
+    "steering",
+    "3",
+    "10"
+   ],
+   [
+    "steering",
+    "5",
+    "6"
+   ],
+   [
+    "steering",
+    "6",
+    "10"
+   ],
+   [
+    "steering",
+    "5",
+    "7"
+   ],
+   [
+    "steering",
+    "7",
+    "10"
+   ],
+   [
+    "steering",
+    "5",
+    "8"
+   ],
+   [
+    "steering",
+    "8",
+    "10"
+   ],
+   [
+    "avalanche",
+    "10",
+    "5"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2",
+   "3",
+   "6",
+   "7",
+   "8"
+  ],
+  "reference": "5",
+  "supply": "10"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.5,
+   "cond": "highest supply voltage; a line must stay between GND and VCC",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vf_V": {
+   "min": 0.65,
+   "max": 0.95,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 0.01,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 11.0,
+   "cond": "10 mA, VCC to GND",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.001,
+   "cond": "line at GND or VCC",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 1.5,
+   "cond": "VCC 5 V, line at VCC/2, 10 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_at_V": {
+   "typ": 2.5,
+   "cond": "half of VCC 5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 235.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 8.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "curves": {
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     1.65
+    ],
+    [
+     1.0,
+     1.53
+    ],
+    [
+     2.0,
+     1.49
+    ],
+    [
+     2.5,
+     1.49
+    ],
+    [
+     3.0,
+     1.5
+    ],
+    [
+     4.0,
+     1.57
+    ],
+    [
+     5.0,
+     1.73
+    ]
+   ],
+   "cond": "I/O to GND, VCC 5 V, typical, Figure 1; the voltage axis is unequal: 0, 1, 2, 2.5, 3, 4 and 5 V are printed at equal distances, and the points are the vertices of the line at these labels",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 figure",
+   "uncertainty": "read by eye from the rendered page, about 0.02 pF"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not in the table."
+  },
+  {
+   "key": "ipp_A",
+   "reason": "No surge current rating."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "vclamp_V",
+   "reason": "The maker specifies the clamp as VCC + 25 V at 10 A (HBM), VCC + 60 V at 24 A and VCC + 100 V at 45 A: steering diodes into an external supply, not a clamp between line and ground."
+  },
+  {
+   "key": "vclamp_at_A",
+   "reason": "The maker specifies the clamp as VCC + 25 V at 10 A (HBM), VCC + 60 V at 24 A and VCC + 100 V at 45 A: steering diodes into an external supply, not a clamp between line and ground."
+  },
+  {
+   "key": "vclamp_vs_ipp",
+   "reason": "No figure or table of the clamping voltage from line to ground."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No model was looked up: TI offers IBIS or S-parameter files for some of these parts on the product pages."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "notes": [
+  "The maker specifies the clamp as VCC + 25 V at 10 A (HBM), VCC + 60 V at 24 A and VCC + 100 V at 45 A: steering diodes into an external supply, not a clamp between line and ground."
+ ]
+}

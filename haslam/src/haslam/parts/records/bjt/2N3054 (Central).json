@@ -1,0 +1,215 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "2N3054 (Central)",
+ "manufacturer": "Central Semiconductor",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "2N3054 (Central): 55 V 4 A NPN power transistor in TO-66; hFE 25-150 (IC 500 mA), VCE(sat) 1 V max (IC 500 mA, IB 50 mA), no SPICE model.",
+ "family": "Central Semiconductor 2N3054 (Central)",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://central.aeminc.com/datasheets/2N3054.PDF",
+   "revision": "R3 (29-November 2022)",
+   "retrieved": "2026-12-25",
+   "sha256": "4f4e9d4ba2d8f58e8a11e4b4879b160ce9d44fe2537a505cc292fa09fb710fef"
+  }
+ ],
+ "package": {
+  "name": "TO-66 (Central)",
+  "body_mm": [
+   31.5,
+   17.5,
+   8.64
+  ],
+  "pins": {
+   "1": "B",
+   "2": "E",
+   "3": "C (case)"
+  },
+  "loc": "p. 4 mechanical drawing, which names base and emitter and gives them no numbers; length and width from the hole distance F and the radii K and L; the height is the largest value of the outline",
+  "note": "Through-hole and screws; the sheet gives no hole pattern.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 55.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 90.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 7.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 4.0,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ib_max_A": {
+   "max": 2.0,
+   "cond": "base current",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_case_W": {
+   "max": 25.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "theta_jc_K_W": {
+   "max": 7.0,
+   "cond": "junction to case; face not stated",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -65.0,
+   "max": 200.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "hfe_ratio": {
+   "min": 25.0,
+   "max": 150.0,
+   "cond": "IC 500 mA, VCE 4 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.5,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "method": "text"
+  },
+  "hfe_3A_ratio": {
+   "min": 5.0,
+   "cond": "IC 3 A, VCE 4 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vce_sat_V": {
+   "max": 1.0,
+   "cond": "IC 500 mA, IB 50 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.5,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 10.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "method": "computed"
+  },
+  "vce_sat_3A_V": {
+   "max": 6.0,
+   "cond": "IC 3 A, IB 1000 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vbe_on_V": {
+   "max": 1.7,
+   "cond": "IC 500 mA, VCE 4 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "min": 3.0,
+   "cond": "IC 200 mA, VCE 10 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "iceo_nA": {
+   "max": 500000.0,
+   "cond": "VCE 30 V, base open, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "iebo_nA": {
+   "max": 1000000.0,
+   "cond": "VEB 7 V, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "cob_pF",
+   "reason": "The sheet gives no capacitances."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "The sheet gives no capacitances."
+  },
+  {
+   "key": "hfe_vs_ic",
+   "reason": "Drawn on p. 3 as pictures, which the reader does not take."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "Drawn on p. 3 as pictures, which the reader does not take."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "Drawn on p. 3 as pictures, which the reader does not take."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The sheet draws no capacitance."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives the resistance to the case only."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "Through-hole part: the data sheet gives no hole pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "pd_W",
+   "reason": "The sheet rates the power at the case only (pd_case_W), not at an ambient temperature."
+  }
+ ],
+ "notes": []
+}

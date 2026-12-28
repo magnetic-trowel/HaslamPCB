@@ -1,0 +1,321 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CJAC13TH06",
+ "manufacturer": "JSCJ",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "60 V N-channel MOSFET in PDFN56-8; 2.2 / 3 mohm typ/max at VGS 10 V, Qg 63.7 nC at 10 V, VGS max 20 V, 130 A continuous.",
+ "family": "JSCJ CJAC series shielded gate trench MOSFET",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.jscj-elec.com/uploads/20260709/6ee6ad9b7d4fdf68f8066a59900651b1.pdf",
+   "revision": "Rev . - 2.2",
+   "retrieved": "2026-12-25",
+   "sha256": "b6db488d5dfb785b14f83377613d1e40e1f71744ce0ca38e91888e7c786445fa"
+  }
+ ],
+ "package": {
+  "name": "PDFN56-8 (PDFNWB5x6-8L, JSCJ)",
+  "body_mm": [
+   5.75,
+   4.9,
+   1.1
+  ],
+  "pins": {
+   "1": "S",
+   "2": "S",
+   "3": "S",
+   "4": "G",
+   "5": "D",
+   "6": "D",
+   "7": "D",
+   "8": "D",
+   "9": "D (pad)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.905,
+    2.7,
+    0.8,
+    1.0
+   ],
+   [
+    2,
+    -0.635,
+    2.7,
+    0.8,
+    1.0
+   ],
+   [
+    3,
+    0.635,
+    2.7,
+    0.8,
+    1.0
+   ],
+   [
+    4,
+    1.905,
+    2.7,
+    0.8,
+    1.0
+   ],
+   [
+    5,
+    1.905,
+    -2.775,
+    0.8,
+    0.85
+   ],
+   [
+    6,
+    0.635,
+    -2.775,
+    0.8,
+    0.85
+   ],
+   [
+    7,
+    -0.635,
+    -2.775,
+    0.8,
+    0.85
+   ],
+   [
+    8,
+    -1.905,
+    -2.775,
+    0.8,
+    0.85
+   ],
+   [
+    9,
+    0,
+    -0.525,
+    4.61,
+    3.65
+   ]
+  ],
+  "loc": "p. 5 \"PDFNWB5x6-8L Suggested Pad Layout\": leads 0.80 x 1.00 mm at 1.27 pitch, 0.90 from the drain copper of 4.61 x 4.50 mm, which ends in four fingers of 0.80 x 0.85 mm. Body: middles of D1 4.80-5.00, E1 5.65-5.85, height is the 1.10 maximum; pins from the circuit on p. 1; origin as in the drawing, y down",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 60.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vgs_max_V": {
+   "max": 20.0,
+   "min": -20.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_A": {
+   "max": 130.0,
+   "cond": "continuous, TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "idm_A": {
+   "max": 390.0,
+   "cond": "pulsed",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "pd_tc25_W": {
+   "max": 140.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "eas_J": {
+   "max": 0.25,
+   "cond": "single pulse",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 62.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "max": 0.89,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "bvdss_V": {
+   "min": 60.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 1.0,
+   "typ": 1.8,
+   "max": 2.5,
+   "cond": "VDS = VGS, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VGS 20 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS 48 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_125C_uA": {
+   "max": 100.0,
+   "cond": "VDS 48 V, VGS 0 V, TJ 125 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 2.2,
+   "max": 3.0,
+   "cond": "VGS 10 V, ID 12 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_4V5_mohm": {
+   "typ": 3.0,
+   "max": 4.5,
+   "cond": "VGS 4.5 V, ID 12 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "max": 1.3,
+   "cond": "IS 20 A, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 5298.0,
+   "cond": "VDS 25 V, VGS 0 V, f 0.1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 1635.0,
+   "cond": "VDS 25 V, VGS 0 V, f 0.1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 74.8,
+   "cond": "VDS 25 V, VGS 0 V, f 0.1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 63.7,
+   "cond": "VDS 30 V, ID 25 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 10.3,
+   "cond": "VDS 30 V, ID 25 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 11.4,
+   "cond": "VDS 30 V, ID 25 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 21.8,
+   "cond": "VDS 30 V, VGS 10 V, ID 25 A, RG 2 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 6.3,
+   "cond": "VDS 30 V, VGS 10 V, ID 25 A, RG 2 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 78.5,
+   "cond": "VDS 30 V, VGS 10 V, ID 25 A, RG 2 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 27.1,
+   "cond": "VDS 30 V, VGS 10 V, ID 25 A, RG 2 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "No Coss curve to integrate."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "The sheet gives no reverse-recovery charge."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": []
+}

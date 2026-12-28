@@ -1,0 +1,311 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "D3V3F4U6S-7",
+ "manufacturer": "Diodes Incorporated",
+ "class": "protection",
+ "status": "research record",
+ "summary": "D3V3F4U6S-7: four-line 3.3 V, 0.85 pF ESD protector with supply clamp in SOT363; stand-off 3.3 V, clamps at 10 V typical at 1 A (8/20 us pulse), 0.85 pF.",
+ "family": "Diodes Incorporated DS35999 Rev. 3-2",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cc900aa429efdb0e69cef2505d3ecacc.pdf?productCode=C1869321",
+   "revision": "DS35999 Rev. 3-2, June 2013",
+   "retrieved": "2026-12-24",
+   "sha256": "af7ef219ca3ddf6ad66812af39d3367de4668995512a8b62042533a23bbe5e0d"
+  }
+ ],
+ "package": {
+  "name": "SOT363 (Diodes)",
+  "body_mm": [
+   2.15,
+   1.3,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.95,
+    -0.65,
+    0.6,
+    0.42
+   ],
+   [
+    2,
+    -0.95,
+    0.0,
+    0.6,
+    0.42
+   ],
+   [
+    3,
+    -0.95,
+    0.65,
+    0.6,
+    0.42
+   ],
+   [
+    4,
+    0.95,
+    0.65,
+    0.6,
+    0.42
+   ],
+   [
+    5,
+    0.95,
+    0.0,
+    0.6,
+    0.42
+   ],
+   [
+    6,
+    0.95,
+    -0.65,
+    0.6,
+    0.42
+   ]
+  ],
+  "loc": "p. 4 \"Suggested Pad Layout\": pads 0.42 x 0.6 mm, pitch 0.65, rows 1.9 mm apart; body typical, height maximum of the body plus stand-off",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "GND",
+   "3": "I/O 2",
+   "4": "I/O 3",
+   "5": "VCC",
+   "6": "I/O 4"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "steering",
+    "2",
+    "1"
+   ],
+   [
+    "steering",
+    "1",
+    "5"
+   ],
+   [
+    "steering",
+    "2",
+    "3"
+   ],
+   [
+    "steering",
+    "3",
+    "5"
+   ],
+   [
+    "steering",
+    "2",
+    "4"
+   ],
+   [
+    "steering",
+    "4",
+    "5"
+   ],
+   [
+    "steering",
+    "2",
+    "6"
+   ],
+   [
+    "steering",
+    "6",
+    "5"
+   ],
+   [
+    "avalanche",
+    "5",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1",
+   "3",
+   "4",
+   "6"
+  ],
+  "reference": "2",
+  "supply": "5"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 3.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.2,
+   "cond": "3.3 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.85,
+   "max": 1.2,
+   "cond": "I/O to pin 2, 1.65 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 8.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 5.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating and storage temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "cj_at_V": {
+   "typ": 1.65,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.9,
+   "cond": "1 A, 8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_V": {
+   "min": 0.6,
+   "typ": 0.8,
+   "max": 0.95,
+   "cond": "8 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 0.008,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 10.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     6.0
+    ],
+    [
+     1.0,
+     10.0
+    ]
+   ],
+   "cond": "8/20 us pulse, typical; the first point is the minimum breakdown voltage at its test current, not a pulse",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     1.04
+    ],
+    [
+     0.4,
+     0.94
+    ],
+    [
+     1.0,
+     0.915
+    ],
+    [
+     2.0,
+     0.88
+    ],
+    [
+     3.0,
+     0.86
+    ],
+    [
+     4.0,
+     0.85
+    ],
+    [
+     5.0,
+     0.845
+    ]
+   ],
+   "cond": "1 MHz, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "read by eye from the rendered page, about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "ppk_W",
+   "reason": "Not given."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

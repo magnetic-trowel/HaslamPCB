@@ -1,0 +1,206 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "2SB1181",
+ "manufacturer": "ROHM",
+ "class": "bjt",
+ "polarity": "P",
+ "status": "research record",
+ "summary": "2SB1181: 80 V 1 A PNP transistor in DPAK; hFE 120-390 (IC 100 mA), VCE(sat) 0.4 V max (IC 1 A, IB 50 mA), no SPICE model.",
+ "family": "ROHM 2SB1181",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet-nrnd/discrete/transistor/bipolar/2sb1260.pdf",
+   "revision": "2013.07 Rev.H",
+   "retrieved": "2026-12-25",
+   "sha256": "1d1fe78b853bed4f1468af1af4eaa24690aa7d543a35c7649c411e68cab45860"
+  }
+ ],
+ "package": {
+  "name": "TO-252 (ROHM CPT3, SC-63)",
+  "body_mm": [
+   6.5,
+   5.6,
+   2.5
+  ],
+  "pins": {
+   "1": "B",
+   "2": "C",
+   "3": "E"
+  },
+  "loc": "p. 1 outline names base left, emitter right, collector on the tab; body D, E, A2 middles p. 7 (6.30-6.70, 5.40-5.80, 2.20-2.50); the height is the largest value of the outline",
+  "note": "Pin 2 is cut off; the tab is the collector.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 80.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 80.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 5.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 1.0,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "icm_A": {
+   "max": 2.0,
+   "cond": "peak, 20 ms, half duty",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "pd_case_W": {
+   "max": 10.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 1.0,
+   "cond": "TA 25 C, mounted on a substrate",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction and storage",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "hfe_ratio": {
+   "min": 120.0,
+   "max": 390.0,
+   "cond": "IC 100 mA, VCE 3 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.1,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_V": {
+   "max": 0.4,
+   "cond": "IC 1 A, IB 50 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 1.0,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 20.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "computed"
+  },
+  "cob_pF": {
+   "typ": 25.0,
+   "cond": "VCB 10 V, IE 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "typ": 100.0,
+   "cond": "IE 50 mA, VCE 10 V, f 100 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "icbo_nA": {
+   "max": 1000.0,
+   "cond": "VCB 60 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "iebo_nA": {
+   "max": 1000.0,
+   "cond": "VEB 4 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "lands_mm",
+   "reason": "The sheet draws the areas of the terminals and says that they are not a pattern of soldering pads."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives power ratings only."
+  },
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "Not in the table."
+  },
+  {
+   "key": "hfe_vs_ic",
+   "reason": "Drawn on p. 3 to 5 on axes the reader cannot calibrate; not taken over."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "Drawn on p. 3 to 5 on axes the reader cannot calibrate; not taken over."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "Drawn on p. 3 to 5 on axes the reader cannot calibrate; not taken over."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "Drawn on p. 3 to 5 on axes the reader cannot calibrate; not taken over."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "The table limits VBE(sat) only (vbe_sat_V)."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the junction limit as a rating only, not as an operating limit (tj_abs_max_C)."
+  }
+ ],
+ "notes": [
+  "The sheet is marked \"Not Recommended for New Designs\".",
+  "The part is sold in gain groups Q (120 to 270) and R (180 to 390); the limits here span both."
+ ]
+}

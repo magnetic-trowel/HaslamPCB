@@ -1,0 +1,270 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AOZ8S325BDS-40",
+ "manufacturer": "Alpha & Omega Semiconductor",
+ "class": "protection",
+ "status": "research record",
+ "summary": "AOZ8S325BDS-40: one-line 40 V, 0.35 pF bidirectional ESD protection diode in DFN 1.0 x 0.6; stand-off 40 V, clamps at 78 V typical at 14 A (100 ns transmission line pulse), 0.35 pF.",
+ "family": "Alpha & Omega AOZ8S325BDS-40",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/bf070ad815e06278a048f6016b8e3e79.pdf?productCode=C20266673",
+   "revision": "AOZ8S325BDS-40, Rev. 2.0, March 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "a276bb7a3b6d9b03bb230a7bb10e830275f9323a969c86b23522507556c275d5"
+  }
+ ],
+ "package": {
+  "name": "DFN1.0x0.6_2L (Alpha & Omega)",
+  "body_mm": [
+   1.0,
+   0.6,
+   0.5
+  ],
+  "loc": "p. 1: 1.0 x 0.6 x 0.5 mm, nominal; the sheet prints no footprint",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 40.0,
+   "cond": "either polarity",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 43.0,
+   "typ": 46.0,
+   "max": 53.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.001,
+   "max": 0.1,
+   "cond": "40 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.35,
+   "max": 0.6,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 1.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_8_20us_1A_V": {
+   "typ": 58.0,
+   "cond": "1 A, 8/20 us",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 125.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "esd_contact_kV": {
+   "min": 8.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 8.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_1A_V": {
+   "typ": 55.0,
+   "cond": "1 A, 100 ns transmission line pulse",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 78.0,
+   "cond": "100 ns transmission line pulse",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 14.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     55.0
+    ],
+    [
+     14.0,
+     78.0
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, typical",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_negative_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     54.15
+    ],
+    [
+     1,
+     55.67
+    ],
+    [
+     2,
+     58.67
+    ],
+    [
+     3,
+     61.05
+    ],
+    [
+     4,
+     62.87
+    ],
+    [
+     5,
+     64.28
+    ],
+    [
+     6,
+     65.24
+    ],
+    [
+     8,
+     67.15
+    ],
+    [
+     10,
+     69.58
+    ],
+    [
+     12,
+     73.56
+    ],
+    [
+     14,
+     78.92
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, pin 2 against pin 1, typical, magnitudes",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     0.3321
+    ],
+    [
+     1.326,
+     0.3197
+    ],
+    [
+     3.99,
+     0.3131
+    ],
+    [
+     11.24,
+     0.3052
+    ],
+    [
+     20.0,
+     0.303
+    ],
+    [
+     28.75,
+     0.3002
+    ],
+    [
+     37.5,
+     0.2996
+    ]
+   ],
+   "cond": "1 MHz, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not printed."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "P. 1: 1.0 x 0.6 x 0.5 mm, nominal; the sheet prints no footprint."
+  }
+ ],
+ "notes": []
+}

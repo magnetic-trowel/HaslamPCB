@@ -1,0 +1,207 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESDA041-1JY",
+ "manufacturer": "ST",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESDA041-1JY: one-line 4 V, 190 pF automotive ESD and surge protection diode in SOD323; stand-off 4 V, clamps at 9 V max at 7 A (8/20 us pulse), 190 pF.",
+ "family": "ST DS13134",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/763869d3466e9c470c934fb79c466745.pdf?productCode=C2970627",
+   "revision": "DS13134, Rev 1",
+   "retrieved": "2026-12-24",
+   "sha256": "2ab0f060dc1522e025982d4e118d563f8788d52dbc3ef48cd93fde9ae4f55c84"
+  }
+ ],
+ "package": {
+  "name": "SOD323 (ST)",
+  "body_mm": [
+   1.66,
+   1.28,
+   1.17
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.07,
+    0,
+    0.86,
+    0.54
+   ],
+   [
+    2,
+    1.07,
+    0,
+    0.86,
+    0.54
+   ]
+  ],
+  "loc": "Figure 24 footprint: pads 0.86 x 0.54 mm, 1.28 mm apart, 3.00 mm over both",
+  "note": "Pin 1 is the cathode band; bidirectional types have no band.",
+  "pins": {
+   "1": "K (cathode)",
+   "2": "A (anode)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 4.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.2,
+   "typ": 6.5,
+   "max": 6.8,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "4 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 190.0,
+   "cond": "0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "ISO 10605 and IEC 61000-4-2, 150 pF, 330 Ohm, contact discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "ISO 10605 and IEC 61000-4-2, 150 pF, 330 Ohm, air discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 20.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "rdyn_ohm": {
+   "max": 0.3,
+   "cond": "8/20 us; VCL max = VBR max + RD x IPP",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_V": {
+   "typ": 0.78,
+   "max": 0.9,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 0.01,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 9.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 7.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     2.371,
+     7.192
+    ],
+    [
+     6.065,
+     7.888
+    ],
+    [
+     8.687,
+     8.517
+    ],
+    [
+     13.71,
+     9.764
+    ],
+    [
+     19.38,
+     11.52
+    ]
+   ],
+   "cond": "8/20 us pulse, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "read by eye from the rendered page, current levels interpolated along the drawn line, about 0.2 V"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no capacitance figure."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "Not given."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,272 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "1SMB5934BT3G",
+ "manufacturer": "onsemi",
+ "class": "zener",
+ "status": "research record",
+ "summary": "1SMB5934BT3G: 24 V, 22.8 to 25.2 V, 3 W Zener diode, SMB, at most 19 ohm at 15.6 mA.",
+ "family": "onsemi 1SMB59xxB series, Zener voltage regulator, 3 W",
+ "variants": [
+  {
+   "mpn": "1SMB5934BT3G",
+   "note": "this record; the sheet covers the whole series, of which the library holds a few voltages"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/1smb5913bt3-d.pdf",
+   "revision": "1SMB5913BT3/D, August 2021, Rev. 10",
+   "retrieved": "2026-12-25",
+   "sha256": "7ab8d36b436aa7c15e34e3d5227699ec8ed42b45fc5280b0cb3544415061cca0",
+   "note": "data sheet of the series."
+  }
+ ],
+ "params": {
+  "vz_V": {
+   "min": 22.8,
+   "typ": 24.0,
+   "max": 25.2,
+   "cond": "15.6 mA, lead at 30 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics",
+   "same_as": "1N5934B"
+  },
+  "vz_at_mA": {
+   "typ": 15.6,
+   "cond": "test current of vz_V and zz_ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics",
+   "same_as": "1N5934B"
+  },
+  "zz_ohm": {
+   "max": 19.0,
+   "cond": "15.6 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics",
+   "same_as": "1N5934B"
+  },
+  "zzk_ohm": {
+   "max": 700.0,
+   "cond": "0.25 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics",
+   "same_as": "1N5934B"
+  },
+  "zzk_at_mA": {
+   "typ": 0.25,
+   "cond": "test current of zzk_ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics",
+   "same_as": "1N5934B"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "VR 18.2 V, lead at 30 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics",
+   "same_as": "1N5934B"
+  },
+  "ir_at_V": {
+   "typ": 18.2,
+   "cond": "test voltage of ir_uA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics",
+   "same_as": "1N5934B"
+  },
+  "tempco_mV_K": {
+   "typ": 22.2,
+   "cond": "at the test current, typical, read at this nominal voltage",
+   "loc": "p. 4 Figure 4",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "1 % of the axis on linear axes, 3 % of the value on logarithmic ones"
+  },
+  "vf_V": {
+   "max": 1.5,
+   "cond": "200 mA, 25 C, all types",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "max": 200.0,
+   "cond": "test current of vf_V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 385.0,
+   "cond": "VR 0 V, 25 C, typical, read at this nominal voltage",
+   "loc": "p. 5 Figure 9",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "3 % of the value on logarithmic axes: half the width of the drawn line and of the labels' fit"
+  },
+  "pd_W": {
+   "max": 3.0,
+   "cond": "lead at 75 C, zero lead length; 0.55 W at 25 C ambient",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 226.0,
+   "cond": "junction to ambient, board of the note",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -65.0,
+   "max": 150.0,
+   "cond": "operating and storage temperature, TJ",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "izm_mA": {
+   "max": 62.0,
+   "cond": "maximum DC current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_jl_K_W": {
+   "max": 25.0,
+   "cond": "junction to lead",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  }
+ },
+ "curves": {
+  "zz_vs_iz": {
+   "x": "iz_mA",
+   "y": "zz_ohm",
+   "points": [
+    [
+     1,
+     35.4
+    ],
+    [
+     10,
+     10.2
+    ],
+    [
+     20,
+     7.95
+    ]
+   ],
+   "cond": "25 C, typical, read at this nominal voltage",
+   "loc": "p. 5 Figure 7",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "3 % of the value on logarithmic axes: half the width of the drawn line and of the labels' fit"
+  },
+  "vz_vs_iz": {
+   "x": "iz_mA",
+   "y": "vz_V",
+   "points": [
+    [
+     1,
+     23.803
+    ],
+    [
+     1.5,
+     23.818
+    ],
+    [
+     2,
+     23.832
+    ],
+    [
+     3,
+     23.853
+    ],
+    [
+     5,
+     23.887
+    ],
+    [
+     7,
+     23.914
+    ],
+    [
+     10,
+     23.948
+    ],
+    [
+     15,
+     23.995
+    ],
+    [
+     15.6,
+     24.0
+    ],
+    [
+     20,
+     24.037
+    ]
+   ],
+   "src": "ds",
+   "method": "computed",
+   "loc": "p. 5 Figure 7 and the table of electrical characteristics",
+   "cond": "25 C at the junction, typical: nominal voltage at 15.6 mA plus the integral of zz_vs_iz"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     385.0
+    ],
+    [
+     12.0,
+     138.0
+    ]
+   ],
+   "cond": "25 C, typical, read at this nominal voltage; the last point is half of it",
+   "loc": "p. 5 Figure 9",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "3 % of the value on logarithmic axes: half the width of the drawn line and of the labels' fit"
+  }
+ },
+ "package": {
+  "name": "SMB (onsemi CASE 403A-03)",
+  "body_mm": [
+   4.6,
+   3.95,
+   2.47
+  ],
+  "pins": {
+   "1": "cathode",
+   "2": "anode"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.21,
+    0,
+    2.159,
+    2.743
+   ],
+   [
+    2,
+    2.21,
+    0,
+    2.159,
+    2.743
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 6 case outline 403A-03, maxima; polarity band at the cathode, pin 1 as in the other sheets of this case; soldering footprint: pads 2.159 x 2.743 mm, gap 2.261 mm"
+ },
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library was not searched for this series"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

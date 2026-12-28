@@ -41,9 +41,10 @@ def bench(record,body,control):
 
 # Parts that the model misses by more than 3 % at the last point of the capacitance curve. RISING: the capacitance rises
 # with the voltage, a junction's falls.
-RISING = {'ESD204DQAR','ESD224DQAR','ESD2CANFD24DBZR','ESD321DPYR','ESD321DYAR','ESD351DPYR','ESD7004MUTAG','ESD751DYAR','ESDS302DBVR','ESDS304DBVR',
-    'ESDS311DYFR','ESDS312DBVR','ESDS314DBVR','TPD1E0B04DPLR','TPD1E0B04DPYR','TPD2E009DBZR','TPD2E009DRTR','TPD2EUSB30ADRTR','TPD2EUSB30DRTR',
-    'TPD4E02B04DQAR','TPD4EUSB30DQAR','TSD03DYFR'}
+RISING = {'ESD102U102ELSE6327XTSA1','ESD112B102ELE6327XTMA1','ESD113-B1-02ELS','ESD114U102ELE6327XTMA1','ESD131B1W0201E6327','ESD5V3U2U03FH6327XTSA1','ESD7321MUT5G','ESD8006MUTAG','NSP8814MUTAG','TPD4E101DPWR','TPD4E6B06DPWR','WE05DRF-B','WE05DUCF-B','TPD4E02B04DQAR','TPD1E0B04DPLR','TPD1E0B04DPYR','TPD2E009DRTR','TPD2E009DBZR','TPD2EUSB30DRTR','TPD2EUSB30ADRTR','TPD4EUSB30DQAR','ESD7004MUTAG',
+    'ESD204DQAR','ESD224DQAR','ESD2CANFD24DBZR','ESD321DPYR','ESD321DYAR','ESD351DPYR','ESD751DYAR','ESDS302DBVR','ESDS304DBVR','ESDS311DYFR','ESDS312DBVR','ESDS314DBVR','TSD03DYFR',
+    'TPD1E1B04DPYR','TPD2E2U06QDBZRQ1','TPD2E2U06QDCKRQ1','TPD4E1B06DCKR','TPD4E1B06DRLR','ESD8351MUT5G','ESD8704MUTAG','D3V3XA4B10LP-7','SP3012-04UTG','SP3012-06UTG','ESD8451MUT5G','ESD8451N2T5G','ESD7551N2T5G','NSPM0051MUT5G',
+    'ESD7381MUT5G','ESD7462N2T5G','ESD7481MUT5G','ESD7501MUT5G','ESD8004MUTAG','ESD8024MNTAG','ESD8111FCT5G','ESD8118MUTAG','ESD9101P2T5G','VBUS05L1-DD1-G-08'}
 
 
 def capacitance(jobs):
@@ -64,14 +65,15 @@ def capacitance(jobs):
 
 
 # Parts whose clamping curve begins below the breakdown voltage because they snap back: the model follows it from the first point above
-SNAPBACK = {'AOZ8846DT-05':8,'DT1042-04SO-7':6,'PUSB3F96X':10,'PUSB3FR4Z':14,'TPD2E001DRLR':10}
+SNAPBACK = {'ESD131B1W0201E6327':6,'ESD249B1W0201E6327XTSA1':10,'PUSB3F96X':10,'TPD2E001DRLR':10,'AOZ8846DT-05':8,'PUSB3FR4Z':14,'DT1042-04SO-7':6,'ESD8351HT1G':8,'ESD8351XV2T1G':8,'ESD8351MUT5G':8,'ESD8704MUTAG':10,'D3V3XA4B10LP-7':10,'ESD8011MUT5G':5,'ESD8451MUT5G':3,'ESD8451N2T5G':5,'ESDL1531MX4T5G':8,
+    'ESD8004MUTAG':10,'ESD8006MUTAG':16,'ESD8024MNTAG':10,'ESD8111FCT5G':8,'ESD8708MUTAG':8,'ESD9101P2T5G':12}
 # Parts whose curve bends down in its middle, below what a table can follow: the straight line is up to 8 % too high there, and the model says so
-BENDS = set()
+BENDS = {'TPD1E01B04DPYR','TPD1E01B04DPLR','TPD1E04U04DPYR','TPD1E04U04DPLR','ESDLIN1524BJ','PESD1LIN','LR1LINT1G'}
 # Parts whose stand-off and leakage lie so close to the breakdown voltage that the exponential must be steeper than ngspice's relative
 # tolerance follows: at some points it stops up to 5.4 % too high (0.1 % with reltol=1e-5)
-TIGHT = set()
+TIGHT = {'DESD3V3S1BL-7B','ESD7951ST5G','NSPM2051MUT5G'}
 # The capacitance curve goes on to 6 V, the table allows breakdown from 4 V, and there the model conducts
-CONDUCTS = set()
+CONDUCTS = {'ESDBM3V3AH1'}
 K1 = math.exp(-(1.1/2)*(1.8*2/1.1)**(1/1.8))            # IEC 61000-4-2, the normalising constants of its current waveform
 K2 = math.exp(-(12/37)*(1.8*37/12)**(1/1.8))
 
@@ -222,7 +224,7 @@ class Ngspice(unittest.TestCase):
 
     def test_every_clamping_point_of_the_parts_with_a_table(self):
         some = {r['mpn']:r for r in CLAMPED if ' V=pwl(' in protection.subckt(r)[0]}
-        self.assertEqual(len(some),66)
+        self.assertEqual(len(some),202)
         self.assertLess(set(SNAPBACK),set(some))
         for mpn,r in some.items():
             for sign in (1,-1) if r['topology']['elements'][0][0]=='bidirectional' else (1,):

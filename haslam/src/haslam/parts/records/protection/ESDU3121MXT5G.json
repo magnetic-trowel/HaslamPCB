@@ -1,0 +1,332 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESDU3121MXT5G",
+ "manufacturer": "onsemi",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESDU3121MXT5G: one-line 12 V ESD and surge protection diode in 0402; stand-off 12 V, clamps at 20.3 V typical at 8.5 A (8/20 us pulse), 55 pF.",
+ "family": "onsemi ESDU3121, 12 V ESD and surge protection diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/esdu3121-d.pdf",
+   "revision": "ESDU3121/D, February 2024, Rev. 2",
+   "retrieved": "2026-12-25",
+   "sha256": "6e0bb39aadf90bb797bab86514cd9f9dad9e227e5b7ddbff04f723d39e6a51a5"
+  }
+ ],
+ "package": {
+  "name": "X2DFN-2 (onsemi CASE 714AB)",
+  "body_mm": [
+   1.0,
+   0.6,
+   0.4
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.365,
+    0,
+    0.47,
+    0.6
+   ],
+   [
+    2,
+    0.365,
+    0,
+    0.47,
+    0.6
+   ]
+  ],
+  "loc": "case outline 714AB \"Recommended mounting footprint\": pads 0.47 x 0.60 mm, 1.20 mm over both; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "K (cathode)",
+   "2": "A (anode)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 12.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 14.1,
+   "typ": 15.0,
+   "max": 15.8,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "12 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.7,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 55.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 8.5,
+   "cond": "8/20 us; the sheet prints it as the minimum the part takes",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -65.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_V": {
+   "typ": 20.3,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "max": 22.0
+  },
+  "vclamp_at_A": {
+   "typ": 8.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.9567,
+     15.16
+    ],
+    [
+     1.313,
+     15.56
+    ],
+    [
+     1.668,
+     15.95
+    ],
+    [
+     2.022,
+     16.26
+    ],
+    [
+     2.367,
+     16.46
+    ],
+    [
+     2.724,
+     16.65
+    ],
+    [
+     3.117,
+     16.9
+    ],
+    [
+     3.541,
+     17.2
+    ],
+    [
+     3.953,
+     17.48
+    ],
+    [
+     4.273,
+     17.66
+    ],
+    [
+     4.616,
+     17.85
+    ],
+    [
+     5.155,
+     18.17
+    ],
+    [
+     6.031,
+     18.72
+    ],
+    [
+     6.901,
+     19.27
+    ],
+    [
+     7.41,
+     19.53
+    ],
+    [
+     7.728,
+     19.62
+    ],
+    [
+     8.019,
+     19.72
+    ],
+    [
+     8.415,
+     19.97
+    ],
+    [
+     8.829,
+     20.26
+    ],
+    [
+     9.212,
+     20.54
+    ],
+    [
+     9.552,
+     20.8
+    ],
+    [
+     9.896,
+     21.06
+    ],
+    [
+     10.29,
+     21.31
+    ],
+    [
+     10.72,
+     21.56
+    ],
+    [
+     11.15,
+     21.8
+    ]
+   ],
+   "cond": "8/20 us pulse, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     50.5
+    ],
+    [
+     0.25,
+     45.0
+    ],
+    [
+     0.5,
+     41.0
+    ],
+    [
+     1.0,
+     35.7
+    ],
+    [
+     2.0,
+     30.3
+    ],
+    [
+     3.0,
+     27.2
+    ],
+    [
+     4.0,
+     25.0
+    ],
+    [
+     5.0,
+     23.5
+    ],
+    [
+     6.0,
+     22.3
+    ],
+    [
+     8.0,
+     20.4
+    ],
+    [
+     10.0,
+     19.0
+    ],
+    [
+     12.0,
+     18.0
+    ]
+   ],
+   "cond": "typical, Figure 5",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "read by eye from the rendered page, about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returned no file under this part's name."
+  }
+ ],
+ "notes": [
+  "The 100 ns pulse curve of Figure 6 lies at 21.1 V at 18 A."
+ ]
+}

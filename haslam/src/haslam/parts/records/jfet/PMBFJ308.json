@@ -1,0 +1,294 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PMBFJ308",
+ "manufacturer": "NXP",
+ "class": "jfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "PMBFJ308: N-channel RF JFET, 25 V, SOT-23-3 (TO-236AB, NXP SOT23).",
+ "family": "NXP PMBFJ308 to 310, N-channel RF JFET",
+ "variants": [
+  {
+   "mpn": "PMBFJ308",
+   "note": "this record"
+  },
+  {
+   "mpn": "PMBFJ309",
+   "note": "own record"
+  },
+  {
+   "mpn": "PMBFJ310",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PMBFJ308_309_310.pdf",
+   "revision": "Rev. 4 — 20 September 2011",
+   "retrieved": "2026-12-25",
+   "sha256": "aee06e044e7eebc61fc5a7d505a6f3cd4f9093b0e844bec10e425183a00c7416"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-3 (TO-236AB, NXP SOT23)",
+  "body_mm": [
+   2.9,
+   1.3,
+   1.1
+  ],
+  "pins": {
+   "1": "S",
+   "2": "D",
+   "3": "G"
+  },
+  "src": "ds",
+  "loc": "p. 11 package outline, body the middle of the limits, height maximum"
+ },
+ "params": {
+  "vgd_max_V": {
+   "max": 25.0,
+   "cond": "absolute maximum, gate to drain and source, reverse",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ig_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum, forward gate current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vgs_off_V": {
+   "min": 1.0,
+   "max": 6.5,
+   "cond": "VDS 10 V, ID 1 µA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "idss_mA": {
+   "min": 12.0,
+   "max": 60.0,
+   "cond": "VDS 10 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 1.0,
+   "cond": "VGS 15 V reverse, VDS 0",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gfs_S": {
+   "min": 0.01,
+   "cond": "VDS 10 V, ID 10 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_ohm": {
+   "typ": 50.0,
+   "cond": "VGS 0, VDS 0.1 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 6.0,
+   "cond": "VDS 10 V, VGS 0",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 1.3,
+   "max": 2.5,
+   "cond": "VDS 0, VGS -10 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "noise_nV_rtHz": {
+   "typ": 6.0,
+   "cond": "VDS 10 V, ID 10 mA, 100 Hz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.25,
+   "cond": "ambient up to 25 C, on a printed board",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 500.0,
+   "cond": "junction to ambient, on a printed board",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  }
+ },
+ "curves": {
+  "id_vs_vgs": {
+   "x": "vgs_V",
+   "y": "id_mA",
+   "points": [
+    [
+     0.0,
+     13.6
+    ],
+    [
+     0.2153,
+     10.24
+    ],
+    [
+     0.3821,
+     7.725
+    ],
+    [
+     0.5005,
+     5.97
+    ],
+    [
+     0.6263,
+     4.252
+    ],
+    [
+     0.7487,
+     2.89
+    ],
+    [
+     0.8737,
+     1.847
+    ],
+    [
+     1.007,
+     1.082
+    ],
+    [
+     1.155,
+     0.5554
+    ],
+    [
+     1.324,
+     0.2283
+    ],
+    [
+     1.52,
+     0.06101
+    ],
+    [
+     1.747,
+     0.0
+    ]
+   ],
+   "cond": "VDS 10 V, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Fig 7",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "id_vs_vds": {
+   "x": "vds_V",
+   "y": "id_mA",
+   "points": [
+    [
+     0.0,
+     0.05156
+    ],
+    [
+     0.1245,
+     1.554
+    ],
+    [
+     0.3177,
+     3.173
+    ],
+    [
+     0.5742,
+     5.073
+    ],
+    [
+     0.8704,
+     7.032
+    ],
+    [
+     1.183,
+     8.829
+    ],
+    [
+     1.487,
+     10.24
+    ],
+    [
+     1.761,
+     11.04
+    ],
+    [
+     2.062,
+     11.44
+    ],
+    [
+     2.437,
+     11.77
+    ],
+    [
+     2.872,
+     12.03
+    ],
+    [
+     3.349,
+     12.25
+    ],
+    [
+     4.367,
+     12.57
+    ],
+    [
+     5.902,
+     12.92
+    ],
+    [
+     7.939,
+     13.24
+    ],
+    [
+     10.74,
+     13.56
+    ],
+    [
+     13.68,
+     13.76
+    ],
+    [
+     15.01,
+     13.76
+    ]
+   ],
+   "cond": "VGS 0, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Fig 6",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "gaps": [
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet draws the case without a land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ]
+}

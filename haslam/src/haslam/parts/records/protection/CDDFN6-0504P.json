@@ -1,0 +1,308 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CDDFN6-0504P",
+ "manufacturer": "Bourns",
+ "class": "protection",
+ "status": "research record",
+ "summary": "CDDFN6-0504P: four-line 5 V, 1.2 pF ESD and surge protector with supply clamp in DFN6; stand-off 5 V, clamps at 8.22 V typical at 4.758 A (8/20 us pulse), 1.6 pF.",
+ "family": "Bourns CDDFN6-0504P",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/cddfn6-0504p.pdf",
+   "revision": "CDDFN6-0504P, REV. 08/19",
+   "retrieved": "2026-12-25",
+   "sha256": "3de2fc90bb7002c6c37bce29714a22de9269f64049b10596f0a95195ac5c2834"
+  }
+ ],
+ "package": {
+  "name": "DFN6 1.6x1.6 (Bourns)",
+  "body_mm": [
+   1.6,
+   1.6,
+   0.6
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.5,
+    0.76,
+    0.35,
+    0.63
+   ],
+   [
+    2,
+    0.0,
+    0.76,
+    0.35,
+    0.63
+   ],
+   [
+    3,
+    0.5,
+    0.76,
+    0.35,
+    0.63
+   ],
+   [
+    4,
+    0.5,
+    -0.76,
+    0.35,
+    0.63
+   ],
+   [
+    5,
+    0.0,
+    -0.76,
+    0.35,
+    0.63
+   ],
+   [
+    6,
+    -0.5,
+    -0.76,
+    0.35,
+    0.63
+   ],
+   [
+    7,
+    0,
+    0,
+    1.3,
+    0.45
+   ]
+  ],
+  "loc": "p. 2 \"Recommended Footprint\": pads 0.35 x 0.63 mm, pitch 0.50, rows 1.52 mm apart, 2.15 mm over both, centre tab 1.30 x 0.45 mm; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "GND",
+   "3": "I/O 2",
+   "4": "I/O 3",
+   "5": "VCC",
+   "6": "I/O 4",
+   "7": "GND (centre tab)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "steering",
+    "2",
+    "1"
+   ],
+   [
+    "steering",
+    "1",
+    "5"
+   ],
+   [
+    "steering",
+    "2",
+    "3"
+   ],
+   [
+    "steering",
+    "3",
+    "5"
+   ],
+   [
+    "steering",
+    "2",
+    "4"
+   ],
+   [
+    "steering",
+    "4",
+    "5"
+   ],
+   [
+    "steering",
+    "2",
+    "6"
+   ],
+   [
+    "steering",
+    "6",
+    "5"
+   ],
+   [
+    "avalanche",
+    "5",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1",
+   "3",
+   "4",
+   "6"
+  ],
+  "reference": "2",
+  "supply": "5"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.0,
+   "cond": "1 mA, pin 5 to pin 2",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 5.0,
+   "cond": "5.0 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cj_pF": {
+   "max": 1.6,
+   "cond": "I/O to GND, 2.5 V with 5 V on pin 5, 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "max": 14.0,
+   "cond": "IEC 61000-4-2 contact discharge, I/O to GND, printed among the absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "max": 18.0,
+   "cond": "IEC 61000-4-2 air discharge, I/O to GND, printed among the absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 6.5,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 150.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "printed as operating temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "cj_line_line_pF": {
+   "max": 0.14,
+   "cond": "between I/O pins, 2.5 V with 5 V on pin 5, 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vclamp_table_V": {
+   "typ": 8.1,
+   "cond": "I/O pins to pin 2; neither current nor pulse shape is printed",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vclamp_esd_6kV_V": {
+   "typ": 12.5,
+   "cond": "I/O, IEC 61000-4-2 +6 kV contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 1.0,
+   "cond": "15 mA, pin 2 to pin 5",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 0.015,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 8.22,
+   "cond": "8/20 us pulse, I/O to GND, typical",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "method": "digitized",
+   "note": "Read from the figure; the table prints 8.1 V typical (I/O pins to pin 2; neither current nor pulse shape is printed); 12.5 V typical (I/O, IEC 61000-4-2 +6 kV contact discharge)."
+  },
+  "vclamp_at_A": {
+   "typ": 4.758,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 figure"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     4.758,
+     8.22
+    ],
+    [
+     5.257,
+     8.37
+    ],
+    [
+     5.962,
+     8.63
+    ],
+    [
+     6.764,
+     8.99
+    ],
+    [
+     7.148,
+     9.2
+    ]
+   ],
+   "cond": "8/20 us pulse, I/O to GND, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "read by eye from the rendered page, current levels interpolated along the drawn line, about 0.2 V"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The figure is drawn with 5 V on pin 5, not for the line alone."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

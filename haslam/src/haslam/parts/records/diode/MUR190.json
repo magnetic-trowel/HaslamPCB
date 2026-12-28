@@ -1,0 +1,379 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MUR190",
+ "manufacturer": "Taiwan Semiconductor",
+ "class": "diode",
+ "status": "research record",
+ "summary": "MUR190: 900 V 1 A ultrafast rectifier in DO-15 axial; VF 1.7 V max (IF 1 A), IR 5 uA max at 25 C, CJ 15 pF, no SPICE model.",
+ "family": "Taiwan Semiconductor MUR160 and MUR190, high efficient rectifier, glass passivated chip junction",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://services.taiwansemi.com/storage/resources/datasheet/MUR160%20SERIES_L2107.pdf",
+   "revision": "Version L2107",
+   "retrieved": "2026-12-25",
+   "sha256": "a03d0adcf3cf8524f3a6a26e2acd666259e73949861e5a1956e573d83bb357d7"
+  }
+ ],
+ "package": {
+  "name": "DO-15 axial (DO-204AC, Taiwan Semiconductor)",
+  "body_mm": [
+   7.6,
+   3.6,
+   3.6
+  ],
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "loc": "p. 5 package outline DO-204AC",
+  "note": "Axial leads: no land pattern is given; the hole spacing is the designer's choice. Lead diameter 0.70-0.90 mm. body_mm is length x diameter x diameter, maxima. Pin numbers assigned here (cathode = 1); the sheet marks the cathode by a band only.",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 900.0,
+   "cond": "repetitive peak",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 1.0,
+   "cond": "forward current; derated with the lead temperature in Fig. 1",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 35.0,
+   "cond": "8.3 ms half sine on rated load",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "theta_K_W": {
+   "typ": 50.0,
+   "cond": "junction to ambient; the sheet gives no junction-to-lead value",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 50.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "vf_V": {
+   "max": 1.7,
+   "cond": "IF 1 A, 25 C, pulse 0.3 ms",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 5.0,
+   "cond": "VR 900 V, 25 C, pulse 30 ms",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_125C_uA": {
+   "max": 150.0,
+   "cond": "VR 900 V, 125 C, pulse 30 ms",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 15.0,
+   "cond": "VR 4.0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "trr_ns": {
+   "max": 75.0,
+   "cond": "IF 0.5 A, IR 1.0 A, recovered to 0.25 A",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vf_150C_V": {
+   "max": 1.5,
+   "cond": "IF 1 A, 150 C, pulse 0.3 ms",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "qc_nC": {
+   "typ": 0.662,
+   "cond": "junction charge, integral of the typical capacitance curve from 0 to 100 V",
+   "src": "ds",
+   "loc": "p. 3 Fig.2 Typical Junction Capacitance",
+   "method": "computed"
+  },
+  "vf_knee_fit_V": {
+   "typ": 1.14,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TA 25 C typical, max residual 79.4 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.1-1 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.3969,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TA 25 C typical, max residual 79.4 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.1-1 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.1001,
+     1.1
+    ],
+    [
+     0.1359,
+     1.152
+    ],
+    [
+     0.1812,
+     1.201
+    ],
+    [
+     0.2331,
+     1.243
+    ],
+    [
+     0.2999,
+     1.285
+    ],
+    [
+     0.4702,
+     1.362
+    ],
+    [
+     0.6986,
+     1.432
+    ],
+    [
+     1.019,
+     1.504
+    ],
+    [
+     1.371,
+     1.562
+    ],
+    [
+     1.766,
+     1.613
+    ],
+    [
+     2.284,
+     1.666
+    ],
+    [
+     2.897,
+     1.715
+    ],
+    [
+     3.6,
+     1.762
+    ],
+    [
+     5.224,
+     1.844
+    ],
+    [
+     7.293,
+     1.921
+    ],
+    [
+     10.1,
+     2.003
+    ]
+   ],
+   "cond": "TA 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.4 Typical Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     90.25,
+     0.01
+    ],
+    [
+     180.2,
+     0.02001
+    ],
+    [
+     540.0,
+     0.04002
+    ],
+    [
+     806.7,
+     0.07142
+    ],
+    [
+     854.8,
+     0.08131
+    ],
+    [
+     901.4,
+     0.101
+    ]
+   ],
+   "cond": "TJ 25 C, typical; x converted from percent of rated VRRM, 900 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.3 Typical Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     90.25,
+     10.01
+    ],
+    [
+     180.2,
+     20.02
+    ],
+    [
+     437.2,
+     35.68
+    ],
+    [
+     543.2,
+     45.42
+    ],
+    [
+     901.4,
+     90.39
+    ]
+   ],
+   "cond": "TJ 125 C, typical; x converted from percent of rated VRRM, 900 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.3 Typical Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.09992,
+     45.02
+    ],
+    [
+     0.1824,
+     38.93
+    ],
+    [
+     0.3,
+     34.67
+    ],
+    [
+     0.6408,
+     28.57
+    ],
+    [
+     1.11,
+     24.12
+    ],
+    [
+     1.602,
+     21.16
+    ],
+    [
+     2.704,
+     17.21
+    ],
+    [
+     4.004,
+     14.62
+    ],
+    [
+     5.34,
+     12.95
+    ],
+    [
+     6.937,
+     11.61
+    ],
+    [
+     10.55,
+     9.79
+    ],
+    [
+     14.82,
+     8.55
+    ],
+    [
+     19.76,
+     7.624
+    ],
+    [
+     31.66,
+     6.321
+    ],
+    [
+     45.66,
+     5.463
+    ],
+    [
+     62.51,
+     4.821
+    ],
+    [
+     100.1,
+     3.996
+    ]
+   ],
+   "cond": "TA 25 C, typical, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.2 Typical Junction Capacitance",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; the maker's model pages were not searched for it."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "Only a recovery time is published, no charge."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "Axial part: the data sheet gives no hole pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "notes": [
+  "The forward figure draws 25 C only, one curve for each type."
+ ]
+}

@@ -1,0 +1,604 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BAT43W RHG",
+ "manufacturer": "Taiwan Semiconductor",
+ "class": "diode",
+ "status": "research record",
+ "summary": "BAT43W RHG: 30 V 200 mA Schottky diode in SOD-123; VF 1 V max (IF 200 mA), IR 0.5 uA max at 25 C, CJ 10 pF, no SPICE model.",
+ "family": "Taiwan Semiconductor BAT42W, BAT43W, Schottky barrier diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://services.taiwansemi.com/storage/resources/datasheet/BAT42W%20SERIES_H2606.pdf",
+   "revision": "Version H2606",
+   "retrieved": "2026-12-25",
+   "sha256": "9acdf51fefcb0332eccbe87d2720104c8d9605481f018b5a63302ac07619c912"
+  }
+ ],
+ "package": {
+  "name": "SOD-123 (Taiwan Semiconductor)",
+  "body_mm": [
+   2.85,
+   1.8,
+   1.35
+  ],
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.65,
+    0,
+    0.9,
+    1.0
+   ],
+   [
+    2,
+    1.65,
+    0,
+    0.9,
+    1.0
+   ]
+  ],
+  "loc": "p. 4 package outline SOD-123, maxima; suggested pad layout: pads 0.90 x 1.00 mm, centres 3.30 mm; pin numbers p. 1",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 30.0,
+   "cond": "repetitive peak and DC blocking",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 0.2,
+   "cond": "forward current; no half-wave average rating is given",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifrm_A": {
+   "max": 0.5,
+   "cond": "repetitive peak",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 4.0,
+   "cond": "t below 1.0 ms",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.2,
+   "cond": "25 C ambient, FR-4, standard footprint",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "theta_K_W": {
+   "max": 500.0,
+   "cond": "junction to ambient, FR-4, standard footprint; no junction-to-lead value",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 500.0,
+   "cond": "junction to ambient, FR-4, standard footprint",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "vf_V": {
+   "max": 1.0,
+   "cond": "IF 200 mA, 25 C, pulse 0.3 ms",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vf_2mA_V": {
+   "max": 0.33,
+   "cond": "IF 2 mA, 25 C, pulse 0.3 ms",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vf_15mA_V": {
+   "max": 0.45,
+   "cond": "IF 15 mA, 25 C, pulse 0.3 ms",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.5,
+   "cond": "VR 25 V, 25 C, pulse 30 ms",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cj_pF": {
+   "max": 10.0,
+   "cond": "VR 1 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "trr_ns": {
+   "max": 5.0,
+   "cond": "IF = IR = 10 mA, to 1 mA, 100 ohm",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "qc_nC": {
+   "typ": 0.115,
+   "cond": "junction charge, integral of the typical capacitance curve from 0 to 30 V",
+   "src": "ds",
+   "loc": "p. 3 Fig.2 Typical Junction Capacitance",
+   "method": "computed"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.3438,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 13.1 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.02-0.2 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 1.323,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 13.1 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.02-0.2 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_125C_V": {
+   "typ": 0.2367,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 125 C typical, max residual 34.5 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.02-0.2 A",
+   "method": "fit"
+  },
+  "rd_fit_125C_ohm": {
+   "typ": 1.782,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 125 C typical, max residual 34.5 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.02-0.2 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if_125C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0001,
+     0.02204
+    ],
+    [
+     0.0002608,
+     0.04999
+    ],
+    [
+     0.0005889,
+     0.07758
+    ],
+    [
+     0.001031,
+     0.09755
+    ],
+    [
+     0.001638,
+     0.1146
+    ],
+    [
+     0.003634,
+     0.1464
+    ],
+    [
+     0.007001,
+     0.1761
+    ],
+    [
+     0.01211,
+     0.2053
+    ],
+    [
+     0.02,
+     0.2378
+    ],
+    [
+     0.03979,
+     0.2999
+    ],
+    [
+     0.07922,
+     0.3947
+    ],
+    [
+     0.1145,
+     0.4629
+    ],
+    [
+     0.1545,
+     0.5192
+    ],
+    [
+     0.2,
+     0.5648
+    ]
+   ],
+   "cond": "TJ 125 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.4 Typical Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "BAT42W RHG"
+  },
+  "vf_vs_if_85C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0001,
+     0.08076
+    ],
+    [
+     0.0002297,
+     0.1097
+    ],
+    [
+     0.0004405,
+     0.132
+    ],
+    [
+     0.0008056,
+     0.1532
+    ],
+    [
+     0.001258,
+     0.1689
+    ],
+    [
+     0.002775,
+     0.1967
+    ],
+    [
+     0.005132,
+     0.2199
+    ],
+    [
+     0.01394,
+     0.2652
+    ],
+    [
+     0.03092,
+     0.3159
+    ],
+    [
+     0.06625,
+     0.3922
+    ],
+    [
+     0.1194,
+     0.4899
+    ],
+    [
+     0.159,
+     0.5487
+    ],
+    [
+     0.2,
+     0.5997
+    ]
+   ],
+   "cond": "TJ 85 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.4 Typical Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "BAT42W RHG"
+  },
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0001,
+     0.186
+    ],
+    [
+     0.0002297,
+     0.2127
+    ],
+    [
+     0.000452,
+     0.2358
+    ],
+    [
+     0.001,
+     0.2588
+    ],
+    [
+     0.002131,
+     0.2807
+    ],
+    [
+     0.004025,
+     0.2996
+    ],
+    [
+     0.01145,
+     0.3351
+    ],
+    [
+     0.02357,
+     0.3663
+    ],
+    [
+     0.04301,
+     0.4025
+    ],
+    [
+     0.08557,
+     0.4639
+    ],
+    [
+     0.2,
+     0.6034
+    ]
+   ],
+   "cond": "TJ 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.4 Typical Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "BAT42W RHG"
+  },
+  "vf_vs_if_m55C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0001,
+     0.329
+    ],
+    [
+     0.0002075,
+     0.3483
+    ],
+    [
+     0.0003675,
+     0.3628
+    ],
+    [
+     0.001,
+     0.3857
+    ],
+    [
+     0.002064,
+     0.4013
+    ],
+    [
+     0.00376,
+     0.4142
+    ],
+    [
+     0.009669,
+     0.4373
+    ],
+    [
+     0.02091,
+     0.4585
+    ],
+    [
+     0.05,
+     0.4925
+    ],
+    [
+     0.1177,
+     0.5499
+    ],
+    [
+     0.2,
+     0.6068
+    ]
+   ],
+   "cond": "TJ -55 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.4 Typical Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "BAT42W RHG"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     1.352,
+     0.06508
+    ],
+    [
+     17.38,
+     0.1748
+    ],
+    [
+     30.05,
+     0.292
+    ]
+   ],
+   "cond": "TJ 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.3 Typical Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "BAT42W RHG"
+  },
+  "ir_vs_vr_75C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     1.118,
+     3.855
+    ],
+    [
+     4.223,
+     5.219
+    ],
+    [
+     30.05,
+     13.65
+    ]
+   ],
+   "cond": "TJ 75 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.3 Typical Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "BAT42W RHG"
+  },
+  "ir_vs_vr_85C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     1.144,
+     8.09
+    ],
+    [
+     4.312,
+     10.69
+    ],
+    [
+     30.04,
+     26.81
+    ]
+   ],
+   "cond": "TJ 85 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.3 Typical Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "BAT42W RHG"
+  },
+  "ir_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     1.112,
+     93.99
+    ],
+    [
+     30.05,
+     312.7
+    ]
+   ],
+   "cond": "TJ 125 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.3 Typical Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "BAT42W RHG"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     16.69
+    ],
+    [
+     0.1208,
+     14.84
+    ],
+    [
+     0.3502,
+     12.52
+    ],
+    [
+     0.6006,
+     10.96
+    ],
+    [
+     0.9522,
+     9.469
+    ],
+    [
+     1.803,
+     7.663
+    ],
+    [
+     2.499,
+     6.6
+    ],
+    [
+     3.254,
+     5.866
+    ],
+    [
+     4.176,
+     5.268
+    ],
+    [
+     5.506,
+     4.709
+    ],
+    [
+     7.344,
+     4.175
+    ],
+    [
+     11.25,
+     3.4
+    ],
+    [
+     15.62,
+     2.986
+    ],
+    [
+     20.0,
+     2.718
+    ],
+    [
+     30.0,
+     2.343
+    ]
+   ],
+   "cond": "TA 25 C, typical, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.2 Typical Junction Capacitance",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %",
+   "same_as": "BAT42W RHG"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; the maker's model pages were not searched for it."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "Only a recovery time in a small-signal test is published, no charge."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "notes": [
+  "Forward curves: both types share one forward figure, while their limits differ; the vf rows are this part's own."
+ ]
+}

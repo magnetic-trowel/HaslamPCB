@@ -1,0 +1,378 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STL56N3LLH5",
+ "manufacturer": "STMicroelectronics",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "30 V N-channel MOSFET in PowerFLAT 5x6; 9.9 / 11.2 mohm typ/max at VGS 4.5 V, Qg 6.5 nC at 4.5 V, VGS max 22 V, 56 A continuous.",
+ "family": "STMicroelectronics STL series STripFET H5 Power MOSFET",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/00988191f97d291fa424982ff19864fa.pdf?productCode=C5271121",
+   "revision": "DocID18415 Rev 5, July 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "b7e4486cf34dfe27af5d87ed8140df1b5d9e745126daf357074801a96de7eb78"
+  }
+ ],
+ "package": {
+  "name": "PowerFLAT 5x6 (type S-R, STMicroelectronics)",
+  "body_mm": [
+   6.15,
+   5.2,
+   1.0
+  ],
+  "pins": {
+   "1": "S",
+   "2": "S",
+   "3": "S",
+   "4": "G",
+   "5": "D",
+   "6": "D",
+   "7": "D",
+   "8": "D",
+   "9": "D (pad)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.905,
+    2.675,
+    0.65,
+    1.25
+   ],
+   [
+    2,
+    -0.635,
+    2.675,
+    0.65,
+    1.25
+   ],
+   [
+    3,
+    0.635,
+    2.675,
+    0.65,
+    1.25
+   ],
+   [
+    4,
+    1.905,
+    2.675,
+    0.65,
+    1.25
+   ],
+   [
+    5,
+    1.9,
+    -3.025,
+    0.65,
+    0.55
+   ],
+   [
+    6,
+    0.625,
+    -3.025,
+    0.65,
+    0.55
+   ],
+   [
+    7,
+    -0.625,
+    -3.025,
+    0.65,
+    0.55
+   ],
+   [
+    8,
+    -1.9,
+    -3.025,
+    0.65,
+    0.55
+   ],
+   [
+    9,
+    0,
+    -0.8,
+    4.45,
+    3.9
+   ]
+  ],
+  "loc": "p. 12 \"Recommended footprint\": leads 0.65 x 1.25 mm at 1.27 pitch, 0.90 to the drain pad of 4.45 x 3.90 mm, 6.60 over all with the drain fingers (0.55 long, cuts between 1.90 and 3.15 over the middle). The two middle fingers are stored as wide as a lead. Body (type S-R): typical D 5.20, E 6.15, A 0.80-1.00 mm; origin at the pattern centre, y down. The height in body_mm, 1 mm, is the maximum",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 30.0,
+   "cond": "temperature not stated",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "vgs_max_V": {
+   "min": -20.0,
+   "max": 22.0,
+   "cond": "the negative limit is 20 V",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "id_A": {
+   "max": 56.0,
+   "cond": "continuous, TC 25 C",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "id_tc100_A": {
+   "max": 37.0,
+   "cond": "continuous, TC 100 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "idsm_A": {
+   "max": 15.0,
+   "cond": "continuous, board at 25 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "pd_tc25_W": {
+   "max": 62.5,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "pdsm_W": {
+   "max": 4.0,
+   "cond": "board at 25 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "eas_J": {
+   "max": 0.15,
+   "cond": "single pulse",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "theta_jc_K_W": {
+   "max": 2.0,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "bvdss_V": {
+   "min": 30.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 1.0,
+   "max": 2.5,
+   "cond": "VDS = VGS, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VGS +22 V and -20 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS 30 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "idss_125C_uA": {
+   "max": 10.0,
+   "cond": "VDS 30 V, VGS 0 V, TJ 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_10V_mohm": {
+   "typ": 7.6,
+   "max": 9.0,
+   "cond": "VGS 10 V, ID 7.5 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 9.9,
+   "max": 11.2,
+   "cond": "VGS 4.5 V, ID 7.5 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "max": 1.1,
+   "cond": "IS 15 A, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 950.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 193.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 27.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 6.5,
+   "max": 10.0,
+   "cond": "VDS 15 V, ID 15 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 3.3,
+   "cond": "VDS 15 V, ID 15 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 2.4,
+   "cond": "VDS 15 V, ID 15 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 10.8,
+   "cond": "VDS 15 V, VGS 10 V, ID 7.5 A, RG 4.7 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 15.6,
+   "cond": "VDS 15 V, VGS 10 V, ID 7.5 A, RG 4.7 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 14.2,
+   "cond": "VDS 15 V, VGS 10 V, ID 7.5 A, RG 4.7 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 6.0,
+   "cond": "VDS 15 V, VGS 10 V, ID 7.5 A, RG 4.7 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "trr_ns": {
+   "typ": 20.0,
+   "max": 36.0,
+   "cond": "IF 15 A, di/dt 100 A/us, VDD 25 V, TJ 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "qrr_nC": {
+   "typ": 10.0,
+   "max": 18.0,
+   "cond": "IF 15 A, di/dt 100 A/us, VDD 25 V, TJ 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "irrm_A": {
+   "typ": 1.0,
+   "cond": "IF 15 A, di/dt 100 A/us, VDD 25 V, TJ 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rg_ohm": {
+   "typ": 1.7,
+   "max": 2.5,
+   "cond": "f 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "is_A": {
+   "max": 56.0,
+   "cond": "continuous body diode current",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "idm_A": {
+   "max": 224.0,
+   "cond": "pulsed, rated by junction to case",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "idsm_100C_A": {
+   "max": 10.0,
+   "cond": "continuous, board at 100 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_10s_K_W": {
+   "max": 31.3,
+   "cond": "junction to the board as the sheet names it (Rthj-pcb), mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "ism_A": {
+   "max": 224.0,
+   "cond": "pulsed body diode current",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "No Coss curve to integrate."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "Read from a distributor's copy of the sheet (DocID18415 Rev 5, July 2014); the maker may have issued a later one."
+ ]
+}

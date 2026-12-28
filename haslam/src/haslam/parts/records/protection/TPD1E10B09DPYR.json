@@ -1,0 +1,262 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPD1E10B09DPYR",
+ "manufacturer": "TI",
+ "class": "protection",
+ "status": "research record",
+ "summary": "TPD1E10B09DPYR: one-line 10 pF bidirectional 9 V ESD protector in 0402; stand-off 9 V, clamps at 17 V max at 5 A (8/20 us pulse), 10 pF.",
+ "family": "TI TPD1E10B09, bidirectional ESD protection diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpd1e10b09.pdf",
+   "revision": "SLLSEB0E, February 2012, revised September 2023",
+   "retrieved": "2026-12-24",
+   "sha256": "54575e308fa388e27ac31b2e4afe7fd8d429ccf41060ff79e7443fc6202a6040"
+  }
+ ],
+ "package": {
+  "name": "X1SON-2 (DPY0002A)",
+  "body_mm": [
+   1.0,
+   0.6,
+   0.45
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.35,
+    0,
+    0.3,
+    0.5
+   ],
+   [
+    2,
+    0.35,
+    0,
+    0.3,
+    0.5
+   ]
+  ],
+  "loc": "example board layout DPY0002A: pads 0.3 x 0.5 mm, centres 0.7 mm apart; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O",
+   "2": "I/O or GND"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 9.0,
+   "cond": "pin 1 to 2 or pin 2 to 1",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 9.5,
+   "cond": "1 mA, either polarity",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.5,
+   "cond": "either polarity, TLP between 10 and 20 A",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 10.0,
+   "cond": "2.5 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_at_V": {
+   "typ": 2.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 125.0,
+   "cond": "note 2 of the thermal table: maximum junction temperature; the sheet says neither operating nor absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "ipp_A": {
+   "max": 4.5,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 90.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 20.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 20.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 615.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vclamp_1A_V": {
+   "max": 13.0,
+   "cond": "1 A, 8/20 us pulse, pin 1 against pin 2",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 17.0,
+   "cond": "8/20 us pulse, pin 1 against pin 2",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     13.0
+    ],
+    [
+     5.0,
+     17.0
+    ]
+   ],
+   "cond": "8/20 us pulse, pin 1 against pin 2, maxima",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_negative_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     13.0
+    ],
+    [
+     4.5,
+     20.0
+    ]
+   ],
+   "cond": "8/20 us pulse, pin 2 against pin 1, maxima, magnitudes",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     12.91
+    ],
+    [
+     0.5,
+     11.94
+    ],
+    [
+     1.0,
+     11.17
+    ],
+    [
+     2.0,
+     10.2
+    ],
+    [
+     3.0,
+     9.54
+    ],
+    [
+     4.0,
+     9.06
+    ],
+    [
+     5.0,
+     8.7
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No model was looked up: TI offers IBIS or S-parameter files for some of these parts on the product pages."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "ipp_A",
+    "vclamp_V"
+   ],
+   "says": "p. 4 rates the peak pulse current at 4.5 A (8/20 us); p. 5 gives a clamping voltage at 5 A from pin 1 to pin 2 and at 4.5 A from pin 2 to pin 1.",
+   "used": "ipp_A holds the rating; the clamping points stand at the currents printed."
+  }
+ ],
+ "notes": []
+}

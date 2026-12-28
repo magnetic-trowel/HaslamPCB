@@ -1,0 +1,283 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "B0540W RHG",
+ "manufacturer": "Taiwan Semiconductor",
+ "class": "diode",
+ "status": "research record",
+ "summary": "B0540W RHG: 40 V 500 mA Schottky diode in SOD-123; VF 0.51 V max (IF 500 mA), IR 20 uA max at 25 C, CJ 170 pF, no SPICE model.",
+ "family": "Taiwan Semiconductor B0520LW, B0530W, B0540W, Schottky barrier diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://services.taiwansemi.com/storage/resources/datasheet/B0520LW%20SERIES_J2112.pdf",
+   "revision": "Version J2112",
+   "retrieved": "2026-12-25",
+   "sha256": "ab739de3f152a83e095c529c2f6df427e639b42d1ebf5f8f4a868320c31a01c8"
+  }
+ ],
+ "package": {
+  "name": "SOD-123 (Taiwan Semiconductor)",
+  "body_mm": [
+   2.85,
+   1.7,
+   1.4
+  ],
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.575,
+    0,
+    0.9,
+    0.95
+   ],
+   [
+    2,
+    1.575,
+    0,
+    0.9,
+    0.95
+   ]
+  ],
+  "loc": "p. 4 package outline SOD-123, maxima (height is the sum of A2 1.30 and stand-off A1 0.10); suggested pad layout: pads 0.90 x 0.95 mm, gap 2.25 mm, 4.05 mm over both",
+  "note": "Pin numbers assigned here (cathode = 1); the sheet marks the cathode by a band only.",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 40.0,
+   "cond": "repetitive peak",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 0.5,
+   "cond": "forward current; derated with the lead temperature in Fig. 2",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 5.5,
+   "cond": "8.3 ms half sine on rated load",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.41,
+   "cond": "25 C ambient",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "theta_K_W": {
+   "typ": 244.0,
+   "cond": "junction to ambient; no junction-to-lead value",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 244.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "cj_pF": {
+   "max": 170.0,
+   "cond": "VR 0 V, 1 MHz; the column is headed value",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vf_V": {
+   "max": 0.51,
+   "cond": "IF 500 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vf_1000mA_V": {
+   "max": 0.62,
+   "cond": "IF 1000 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 20.0,
+   "cond": "VR 40 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_20V_uA": {
+   "max": 10.0,
+   "cond": "VR 20 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "qc_nC": {
+   "typ": 1.33,
+   "cond": "junction charge, integral of the typical capacitance curve from 0 to 25 V",
+   "src": "ds",
+   "loc": "p. 3 Fig.4 Typical Capacitance vs. Reverse Voltage",
+   "method": "computed"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.3231,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TA 25 C typical, max residual 15.7 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.05-0.5 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.3227,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TA 25 C typical, max residual 15.7 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.05-0.5 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.009998,
+     0.2731
+    ],
+    [
+     0.01716,
+     0.2893
+    ],
+    [
+     0.02797,
+     0.3047
+    ],
+    [
+     0.05854,
+     0.3309
+    ],
+    [
+     0.1301,
+     0.3698
+    ],
+    [
+     0.1891,
+     0.3931
+    ],
+    [
+     0.6197,
+     0.5114
+    ],
+    [
+     0.9995,
+     0.6031
+    ]
+   ],
+   "cond": "TA 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.1 Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.004221,
+     180.2
+    ],
+    [
+     0.941,
+     143.3
+    ],
+    [
+     1.644,
+     120.7
+    ],
+    [
+     2.889,
+     92.84
+    ],
+    [
+     3.882,
+     78.1
+    ],
+    [
+     5.003,
+     68.03
+    ],
+    [
+     7.801,
+     53.15
+    ],
+    [
+     10.61,
+     43.23
+    ],
+    [
+     13.34,
+     38.95
+    ],
+    [
+     20.46,
+     31.36
+    ],
+    [
+     25.0,
+     20.0
+    ]
+   ],
+   "cond": "TA 25 C, typical, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.4 Typical Capacitance vs. Reverse Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; the maker's model pages were not searched for it."
+  },
+  {
+   "key": "ir_vs_vr",
+   "reason": "The sheet draws no leakage curve, only table limits at 25 C."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published; qc_nC is the junction charge from the capacitance curve."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "cj_pF"
+   ],
+   "says": "cj_pF: the typical curve reads 180, above the table maximum of 170: figure and table disagree, both are kept.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "The forward figure draws 25 C only, one curve for each type."
+ ]
+}

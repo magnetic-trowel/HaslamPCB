@@ -1,0 +1,679 @@
+# defaults
+trim: yes
+maker: Goford
+
+# G01N20LE
+file: lcsc/C2840756
+polarity: N
+package: GF_SOT23_3L
+pkg_page: 6
+revision: A1451
+family: Goford trench power MOSFET
+curves: {'raster': 'The figures are pictures, not drawings, and were not read.'}
+ambiguity_a: document|pd_W theta_ja_K_W|The heading of the ratings says TC = 25 C, but 1.5 W is the 125 K up to 150 C over the 83 K/W to ambient|the power as that at TA 25 C
+gap_transfer: The transfer figure on p. 4 is a picture, not a drawing; not read.
+gap_output: The output figure on p. 4 is a picture, not a drawing; not read.
+vds_max_V|1|//200|1|TC 25 C
+id_A|1|//1.7|1|continuous, TC 25 C
+idm_A|1|//6.8|1|pulsed
+vgs_max_V|1|//±20|1|TC 25 C
+pd_W|1|//1.5|1|TA 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|1|//83|1|junction to ambient
+bvdss_V|2|200//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1/1.8/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//30|1000|VGS 20 V
+idss_uA|2|//1|1|VDS 200 V, VGS 0 V
+rds_on_mohm|2|/0.56/0.85|1000|VGS 10 V, ID 1.7 A, TJ 25 C
+rds_on_4V5_mohm|2|/0.58/0.9|1000|VGS 4.5 V, ID 1.7 A, TJ 25 C
+gfs_S|2|/8/|1|VDS 15 V, ID 1.7 A
+body_diode_vf_V|2|//1.2|1|IS 1.7 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/580/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/90/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/30/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/12/|1|VDS 100 V, ID 1.7 A, VGS 10 V
+qgs_nC|2|/2.5/|1|VDS 100 V, ID 1.7 A, VGS 10 V
+qgd_nC|2|/3.8/|1|VDS 100 V, ID 1.7 A, VGS 10 V
+td_on_ns|2|/10/|1|VDS 100 V, ID 1.7 A, RG 2.5 ohm
+tr_ns|2|/12/|1|VDS 100 V, ID 1.7 A, RG 2.5 ohm
+td_off_ns|2|/15/|1|VDS 100 V, ID 1.7 A, RG 2.5 ohm
+tf_ns|2|/15/|1|VDS 100 V, ID 1.7 A, RG 2.5 ohm
+is_A|2|//1.7|1|continuous body diode current, TC 25 C
+
+# G08N06S
+file: lcsc/C840064
+polarity: N
+package: GF_SO8
+pkg_page: 6
+revision: A1588
+family: Goford trench power MOSFET
+curves: {'crossing': True, 'rules': True, 'ribbons': True, 'tol': 0.008, 'figures': {'gate': (4, 3, 'Figure 4. Gate Charge'), 'cap': (4, 4, 'Figure 5. Capacitance')}, 'skip': {'rds_v': 'The sheet draws RDS(on) against drain current (Figure 3), not against gate voltage.', 'diode': 'The curve of Figure 6 was not found among the lines of the drawing; not read.', 'rds_t': 'The curves of Figure 7 were not found among the lines of the drawing; not read.'}, 'pieces': True}
+ambiguity_a: document|pd_W theta_ja_K_W|The heading of the ratings says TC = 25 C, but 2.1 W is the 125 K up to 150 C over the 60 K/W to ambient|the power as that at TA 25 C
+channel: {'transfer': (4, 1, 'Figure 2. Transfer Characteristics', 'VDS 5 V', (25,)), 'output': (4, 0, 'Figure 1. Output Characteristics', (10.0, 4.5, 3.8, 3.6, 3.3, 3.0))}
+vds_max_V|1|//60|1|TC 25 C
+id_A|1|//5|1|continuous, TC 25 C
+idm_A|1|//20|1|pulsed
+vgs_max_V|1|//±20|1|TC 25 C
+pd_W|1|//2.1|1|TA 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|1|//60|1|junction to ambient
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1/1.5/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+rds_on_mohm|2|/26/30|1|VGS 10 V, ID 5 A, TJ 25 C
+rds_on_4V5_mohm|2|/29/35|1|VGS 4.5 V, ID 5 A, TJ 25 C
+gfs_S|2|/11/|1|ID 5 A; the sheet prints VGS = 5 V where the drain voltage belongs
+body_diode_vf_V|2|//1.2|1|IS 5 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1360/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/52/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/50/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_nC|2|/50/|1|VDS 30 V, ID 2.5 A, VGS 10 V
+qgs_nC|2|/8/|1|VDS 30 V, ID 2.5 A, VGS 10 V
+qgd_nC|2|/16/|1|VDS 30 V, ID 2.5 A, VGS 10 V
+td_on_ns|2|/8/|1|VDS 30 V, ID 2.5 A, RG 3 ohm
+tr_ns|2|/5/|1|VDS 30 V, ID 2.5 A, RG 3 ohm
+td_off_ns|2|/29/|1|VDS 30 V, ID 2.5 A, RG 3 ohm
+tf_ns|2|/6/|1|VDS 30 V, ID 2.5 A, RG 3 ohm
+qrr_nC|2|/43/|1|IF 2.5 A, di/dt 100 A/us
+trr_ns|2|/35/|1|IF 2.5 A, di/dt 100 A/us
+is_A|2|//5|1|continuous body diode current, TC 25 C
+
+# G12P04K
+file: lcsc/C3038557
+polarity: P
+package: GF_DPAK
+pkg_page: 6
+revision: A1340
+family: Goford trench power MOSFET
+curves: {'raster': 'The figures are pictures, not drawings, and were not read.'}
+ambiguity_a: document|qrr_nC|The table prints the reverse recovery charge 31 in ns|nC
+gap_transfer: The transfer figure on p. 4 is a picture, not a drawing; not read.
+gap_output: The output figure on p. 4 is a picture, not a drawing; not read.
+vds_max_V|1|//40|1|TC 25 C
+id_A|1|//12|1|continuous, TC 25 C
+idm_A|1|//48|1|pulsed
+vgs_max_V|1|//±20|1|TC 25 C
+pd_tc25_W|1|//50|1|TC 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_jc_K_W|1|//2.5|1|junction to case
+bvdss_V|2|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.8/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V
+idss_uA|2|//1|1|VDS 40 V, VGS 0 V
+rds_on_mohm|2|/27/35|1|VGS 10 V, ID 6 A, TJ 25 C
+rds_on_4V5_mohm|2|/39/45|1|VGS 4.5 V, ID 5 A, TJ 25 C
+gfs_S|2|/10/|1|VDS 10 V, ID 6 A
+body_diode_vf_V|2|//1.2|1|IS 6 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/930/|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|2|/85/|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|2|/35/|1|VDS 20 V, VGS 0 V, f 1 MHz
+qg_nC|2|/25/|1|VDS 20 V, ID 6 A, VGS 10 V
+qgs_nC|2|/3/|1|VDS 20 V, ID 6 A, VGS 10 V
+qgd_nC|2|/7/|1|VDS 20 V, ID 6 A, VGS 10 V
+td_on_ns|2|/8/|1|VDS 20 V, ID 6 A, RG 3 ohm
+tr_ns|2|/4/|1|VDS 20 V, ID 6 A, RG 3 ohm
+td_off_ns|2|/32/|1|VDS 20 V, ID 6 A, RG 3 ohm
+tf_ns|2|/7/|1|VDS 20 V, ID 6 A, RG 3 ohm
+trr_ns|2|/25/|1|IF 6 A, di/dt 100 A/us
+qrr_nC|2|/31/|1|IF 6 A, di/dt 100 A/us
+is_A|2|//12|1|continuous body diode current, TC 25 C
+
+# G1K6P15K
+file: lcsc/C19673854
+polarity: P
+package: GF_DPAK
+pkg_page: 6
+revision: A1854-V1.1
+family: Goford trench power MOSFET
+curves: {'crossing': True, 'rules': True, 'ribbons': True, 'tol': 0.008, 'figures': {'gate': (4, 3, 'Figure 4. Gate Charge'), 'cap': (4, 4, 'Figure 5. Capacitance')}, 'skip': {'rds_v': 'The sheet draws RDS(on) against drain current (Figure 3), not against gate voltage.', 'diode': 'The curve of Figure 6 was not found among the lines of the drawing; not read.', 'rds_t': 'The curves of Figure 7 were not found among the lines of the drawing; not read.'}, 'pieces': True}
+channel: {'transfer': (4, 1, 'Figure 2. Transfer Characteristics', 'VDS 5 V', (25,)), 'output': (4, 0, 'Figure 1. Output Characteristics', (10.0, 4.5, 4.0, 3.8, 3.5, 3.2))}
+vds_max_V|1|//150|1|TC 25 C
+id_A|1|//24|1|continuous, TC 25 C
+idm_A|1|//96|1|pulsed
+vgs_max_V|1|//±20|1|TC 25 C
+pd_tc25_W|1|//90|1|TC 25 C
+eas_J|1|//42|0.001|single pulse, L 0.5 mH, VDD 50 V, VGS 10 V, RG 25 ohm
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|1|//50|1|junction to ambient
+theta_jc_K_W|1|//1.38|1|junction to case
+bvdss_V|2|150//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.5/2.5/3.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V
+idss_uA|2|//1|1|VDS 150 V, VGS 0 V
+rds_on_mohm|2|/132/160|1|VGS 10 V, ID 5 A, TJ 25 C
+gfs_S|2|/8/|1|VDS 5 V, ID 5 A
+body_diode_vf_V|2|//1.2|1|IS 5 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1986/|1|VDS 75 V, VGS 0 V, f 1 MHz
+coss_pF|2|/84/|1|VDS 75 V, VGS 0 V, f 1 MHz
+crss_pF|2|/57/|1|VDS 75 V, VGS 0 V, f 1 MHz
+qg_nC|2|/22/|1|VDS 75 V, ID 5 A, VGS 10 V
+qgs_nC|2|/6.5/|1|VDS 75 V, ID 5 A, VGS 10 V
+qgd_nC|2|/4/|1|VDS 75 V, ID 5 A, VGS 10 V
+td_on_ns|2|/20/|1|VDS 75 V, ID 5 A, RG 6 ohm
+tr_ns|2|/5/|1|VDS 75 V, ID 5 A, RG 6 ohm
+td_off_ns|2|/34/|1|VDS 75 V, ID 5 A, RG 6 ohm
+tf_ns|2|/12/|1|VDS 75 V, ID 5 A, RG 6 ohm
+qrr_nC|2|/314/|1|IF 5 A, di/dt 100 A/us
+trr_ns|2|/130/|1|IF 5 A, di/dt 100 A/us
+is_A|2|//24|1|continuous body diode current, TC 25 C
+
+# G30N03D3-L
+file: lcsc/C19673813
+polarity: N
+package: GF_DFN33
+pkg_page: 6
+revision: A1823-V1.0
+family: Goford trench power MOSFET
+curves: {'crossing': True, 'rules': True, 'ribbons': True, 'tol': 0.008, 'figures': {'gate': (4, 3, 'Figure 4. Gate Charge'), 'cap': (4, 4, 'Figure 5. Capacitance')}, 'skip': {'rds_v': 'The sheet draws RDS(on) against drain current (Figure 3), not against gate voltage.', 'diode': 'The curve of Figure 6 was not found among the lines of the drawing; not read.', 'rds_t': 'The curves of Figure 7 were not found among the lines of the drawing; not read.'}, 'pieces': True}
+channel: {'transfer': (4, 1, 'Figure 2. Transfer Characteristics', 'VDS 5 V', (25,)), 'output': (4, 0, 'Figure 1. Output Characteristics', (10.0, 4.5, 4.0, 3.5, 3.0, 2.5))}
+ambiguity: figure|rds_on_mohm output_10V rds_on_4V5_mohm output_4V5|at VGS 10 V and 20 A the output curve gives 12 mohm (its VDS over its ID), the table 5.7 mohm typical, 7 maximum; at VGS 4.5 V and 15 A the output curve gives 13.9 mohm (its VDS over its ID), the table 7.6 mohm typical, 10 maximum: the output figure on p. 4 and the table disagree|the table counts for RDS(on); the curves are kept as drawn. Neither is corrected.
+vds_max_V|1|//30|1|TC 25 C
+id_A|1|//28|1|continuous, TC 25 C
+idm_A|1|//112|1|pulsed
+vgs_max_V|1|//±20|1|TC 25 C
+pd_tc25_W|1|//20|1|TC 25 C
+eas_J|1|//43|0.001|single pulse, L 0.5 mH, VDD 30 V, VGS 10 V, RG 25 ohm
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|1|//50|1|junction to ambient
+theta_jc_K_W|1|//6.25|1|junction to case
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.7/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+rds_on_mohm|2|/5.7/7|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_4V5_mohm|2|/7.6/10|1|VGS 4.5 V, ID 15 A, TJ 25 C
+gfs_S|2|/45/|1|ID 20 A; the sheet prints VGS = 5 V where the drain voltage belongs
+body_diode_vf_V|2|//1.2|1|IS 20 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1062/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/182/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/143/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/18/|1|VDS 15 V, ID 20 A, VGS 10 V
+qgs_nC|2|/3/|1|VDS 15 V, ID 20 A, VGS 10 V
+qgd_nC|2|/4/|1|VDS 15 V, ID 20 A, VGS 10 V
+td_on_ns|2|/6/|1|VDS 15 V, ID 20 A, RG 3 ohm
+tr_ns|2|/13/|1|VDS 15 V, ID 20 A, RG 3 ohm
+td_off_ns|2|/20/|1|VDS 15 V, ID 20 A, RG 3 ohm
+tf_ns|2|/7/|1|VDS 15 V, ID 20 A, RG 3 ohm
+qrr_nC|2|/11/|1|IF 20 A, di/dt 100 A/us
+trr_ns|2|/20/|1|IF 20 A, di/dt 100 A/us
+is_A|2|//28|1|continuous body diode current, TC 25 C
+
+# G36N03K
+file: lcsc/C5258954
+polarity: N
+package: GF_DPAK
+pkg_page: 6
+revision: A1555
+family: Goford trench power MOSFET
+curves: {'crossing': True, 'rules': True, 'ribbons': True, 'tol': 0.008, 'figures': {'gate': (4, 3, 'Figure 4. Gate Charge'), 'cap': (4, 4, 'Figure 5. Capacitance')}, 'skip': {'rds_v': 'The sheet draws RDS(on) against drain current (Figure 3), not against gate voltage.', 'diode': 'The curve of Figure 6 was not found among the lines of the drawing; not read.', 'rds_t': 'The curves of Figure 7 were not found among the lines of the drawing; not read.'}, 'pieces': True}
+ambiguity_a: document|theta_ja_K_W|The table names the row of 50 K/W junction-to-case and gives it the symbol RthJA|the symbol, as a junction-to-case row of 4 K/W follows
+channel: {'transfer': (4, 1, 'Figure 2. Transfer Characteristics', 'VDS 5 V', (25,)), 'output': (4, 0, 'Figure 1. Output Characteristics', (10.0, 6.0, 5.0, 4.5, 4.0, 3.5))}
+ambiguity: figure|rds_on_mohm output_10V|at VGS 10 V and 20 A the output curve gives 10.2 mohm (its VDS over its ID), the table 7 mohm typical, 8.5 maximum: the output figure on p. 4 and the table disagree|the table counts for RDS(on); the curves are kept as drawn. Neither is corrected.
+vds_max_V|1|//30|1|TC 25 C
+id_A|1|//36|1|continuous, TC 25 C
+idm_A|1|//144|1|pulsed
+vgs_max_V|1|//±20|1|TC 25 C
+pd_tc25_W|1|//31|1|TC 25 C
+eas_J|1|//36|0.001|single pulse, L 0.5 mH, VDD 30 V, VGS 10 V, RG 25 ohm
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|1|//50|1|junction to ambient
+theta_jc_K_W|1|//4|1|junction to case
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.6/2.2|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+rds_on_mohm|2|/7/8.5|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_4V5_mohm|2|/11/14|1|VGS 4.5 V, ID 15 A, TJ 25 C
+gfs_S|2|/30/|1|ID 20 A; the sheet prints VGS = 5 V where the drain voltage belongs
+body_diode_vf_V|2|//1.2|1|IS 20 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1040/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/150/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/136/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/14/|1|VDS 15 V, ID 20 A, VGS 10 V
+qgs_nC|2|/3/|1|VDS 15 V, ID 20 A, VGS 10 V
+qgd_nC|2|/2.5/|1|VDS 15 V, ID 20 A, VGS 10 V
+td_on_ns|2|/7/|1|VDS 15 V, ID 20 A, RG 3 ohm
+tr_ns|2|/13.5/|1|VDS 15 V, ID 20 A, RG 3 ohm
+td_off_ns|2|/18.5/|1|VDS 15 V, ID 20 A, RG 3 ohm
+tf_ns|2|/4/|1|VDS 15 V, ID 20 A, RG 3 ohm
+qrr_nC|2|/20/|1|IF 20 A, di/dt 500 A/us
+trr_ns|2|/12/|1|IF 20 A, di/dt 500 A/us
+is_A|2|//30|1|continuous body diode current, TC 25 C
+
+# G3K8N15KE
+file: lcsc/C7465438
+polarity: N
+package: GF_DPAK
+pkg_page: 6
+revision: A1771-V1.0
+family: Goford trench power MOSFET
+curves: {'crossing': True, 'rules': True, 'ribbons': True, 'tol': 0.008, 'figures': {'gate': (4, 3, 'Figure 4. Gate Charge'), 'cap': (4, 4, 'Figure 5. Capacitance')}, 'skip': {'rds_v': 'The sheet draws RDS(on) against drain current (Figure 3), not against gate voltage.', 'diode': 'The curve of Figure 6 was not found among the lines of the drawing; not read.', 'rds_t': 'The curves of Figure 7 were not found among the lines of the drawing; not read.'}, 'pieces': True}
+channel: {'transfer': (4, 1, 'Figure 2. Transfer Characteristics', 'VDS 5 V', (25,)), 'output': (4, 0, 'Figure 1. Output Characteristics', (10.0, 4.5, 3.5, 3.3, 3.0, 2.8))}
+vds_max_V|1|//150|1|TC 25 C
+id_A|1|//6|1|continuous, TC 25 C
+idm_A|1|//24|1|pulsed
+vgs_max_V|1|//±20|1|TC 25 C
+pd_tc25_W|1|//20|1|TC 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|1|//50|1|junction to ambient
+theta_jc_K_W|1|//6.16|1|junction to case
+bvdss_V|2|150//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/2.0/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V
+idss_uA|2|//1|1|VDS 150 V, VGS 0 V
+rds_on_mohm|2|/310/370|1|VGS 10 V, ID 2 A, TJ 25 C
+rds_on_4V5_mohm|2|/325/390|1|VGS 4.5 V, ID 2 A, TJ 25 C
+gfs_S|2|/5/|1|ID 2 A; the sheet prints VGS = 5 V where the drain voltage belongs
+body_diode_vf_V|2|//1.2|1|IS 2 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/549/|1|VDS 75 V, VGS 0 V, f 1 MHz
+coss_pF|2|/15/|1|VDS 75 V, VGS 0 V, f 1 MHz
+crss_pF|2|/13/|1|VDS 75 V, VGS 0 V, f 1 MHz
+qg_nC|2|/20/|1|VDS 75 V, ID 2 A, VGS 10 V
+qgs_nC|2|/3/|1|VDS 75 V, ID 2 A, VGS 10 V
+qgd_nC|2|/5/|1|VDS 75 V, ID 2 A, VGS 10 V
+td_on_ns|2|/8/|1|VDS 75 V, ID 2 A, RG 6 ohm
+tr_ns|2|/11/|1|VDS 75 V, ID 2 A, RG 6 ohm
+td_off_ns|2|/21/|1|VDS 75 V, ID 2 A, RG 6 ohm
+tf_ns|2|/15/|1|VDS 75 V, ID 2 A, RG 6 ohm
+qrr_nC|2|/266/|1|IF 2 A, di/dt 100 A/us
+trr_ns|2|/103/|1|IF 2 A, di/dt 100 A/us
+is_A|2|//6|1|continuous body diode current, TC 25 C
+
+# G500P03IE
+file: lcsc/C19673826
+polarity: P
+package: GF_SOT23
+pkg_page: 6
+revision: A1871-V1.0
+family: Goford trench power MOSFET
+curves: {'crossing': True, 'rules': True, 'ribbons': True, 'tol': 0.008, 'figures': {'gate': (4, 3, 'Figure 4. Gate Charge'), 'cap': (4, 4, 'Figure 5. Capacitance')}, 'skip': {'rds_v': 'The sheet draws RDS(on) against drain current (Figure 3), not against gate voltage.', 'diode': 'The curve of Figure 6 was not found among the lines of the drawing; not read.', 'rds_t': 'The curves of Figure 7 were not found among the lines of the drawing; not read.'}, 'pieces': True}
+ambiguity_a: document|pd_W theta_ja_10s_K_W|The heading of the ratings says TC = 25 C, but 1.4 W is the 125 K up to 150 C over the 89 K/W to ambient|the power as that at TA 25 C
+channel: {'transfer': (4, 1, 'Figure 2. Transfer Characteristics', 'VDS 5 V', (25,)), 'output': (4, 0, 'Figure 1. Output Characteristics', (10.0, 4.5, 3.0, 2.5, 2.0, 1.5))}
+vds_max_V|1|//30|1|TC 25 C
+id_A|1|//4.6|1|continuous, TC 25 C
+idm_A|1|//18.4|1|pulsed
+vgs_max_V|1|//±12|1|TC 25 C
+pd_W|1|//1.4|1|TA 25 C
+eas_J|1|//14|0.001|single pulse, L 0.5 mH, VDD 50 V, VGS 10 V, RG 25 ohm
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_10s_K_W|1|//89|1|junction to ambient, t at most 10 s
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.6/0.8/1.3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 12 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+rds_on_mohm|2|/42/55|1|VGS 10 V, ID 4 A, TJ 25 C
+rds_on_4V5_mohm|2|/48/65|1|VGS 4.5 V, ID 4 A, TJ 25 C
+rds_on_2V5_mohm|2|/62/90|1|VGS 2.5 V, ID 2 A, TJ 25 C
+gfs_S|2|/9/|1|VDS 5 V, ID 4 A
+body_diode_vf_V|2|//1.2|1|IS 4 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/680/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/79/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/62/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/13/|1|VDS 15 V, ID 4 A, VGS 10 V
+qgs_nC|2|/2.9/|1|VDS 15 V, ID 4 A, VGS 10 V
+qgd_nC|2|/2.7/|1|VDS 15 V, ID 4 A, VGS 10 V
+td_on_ns|2|/9/|1|VDS 15 V, ID 4 A, RG 3 ohm
+tr_ns|2|/5/|1|VDS 15 V, ID 4 A, RG 3 ohm
+td_off_ns|2|/27/|1|VDS 15 V, ID 4 A, RG 3 ohm
+tf_ns|2|/13/|1|VDS 15 V, ID 4 A, RG 3 ohm
+qrr_nC|2|/11/|1|IF 4 A, di/dt 100 A/us
+trr_ns|2|/5.3/|1|IF 4 A, di/dt 100 A/us
+is_A|2|//4.6|1|continuous body diode current, TC 25 C
+
+# G50N03K
+file: lcsc/C840061
+polarity: N
+package: GF_DPAK
+pkg_page: 6
+revision: undated, the sheet prints no revision
+family: Goford trench power MOSFET
+curves: {'raster': 'The figures are pictures, not drawings, and were not read.'}
+gap_transfer: The transfer figure on p. 4 is a picture, not a drawing; not read.
+gap_output: The output figure on p. 4 is a picture, not a drawing; not read.
+vds_max_V|1|//30|1|TC 25 C
+id_A|1|//65|1|continuous, TC 25 C
+idm_A|1|//260|1|pulsed
+vgs_max_V|1|//±20|1|TC 25 C
+pd_tc25_W|1|//48|1|TC 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_jc_K_W|1|//2.59|1|junction to case
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1/1.45/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+rds_on_mohm|2|/5.5/7|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_5V_mohm|2|/7.8/12|1|VGS 5 V, ID 15 A, TJ 25 C
+gfs_S|2|/25/|1|VDS 10 V, ID 10 A
+body_diode_vf_V|2|//1.2|1|IS 10 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/950/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/280/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/160/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/16.6/|1|VDS 10 V, ID 20 A, VGS 10 V
+qgs_nC|2|/3.6/|1|VDS 10 V, ID 20 A, VGS 10 V
+qgd_nC|2|/3/|1|VDS 10 V, ID 20 A, VGS 10 V
+td_on_ns|2|/10/|1|VDS 15 V, ID 20 A, RG 1.8 ohm
+tr_ns|2|/8/|1|VDS 15 V, ID 20 A, RG 1.8 ohm
+td_off_ns|2|/30/|1|VDS 15 V, ID 20 A, RG 1.8 ohm
+tf_ns|2|/5/|1|VDS 15 V, ID 20 A, RG 1.8 ohm
+is_A|2|//65|1|continuous body diode current, TC 25 C
+
+# G6N02L-B
+file: lcsc/C22362811
+polarity: N
+package: GF_SOT23_3L
+pkg_page: 6
+revision: undated, the sheet prints no revision
+family: Goford trench power MOSFET
+curves: {'crossing': True, 'rules': True, 'ribbons': True, 'tol': 0.008, 'figures': {'gate': (4, 3, 'Figure 4. Gate Charge'), 'cap': (4, 4, 'Figure 5. Capacitance')}, 'skip': {'rds_v': 'The sheet draws RDS(on) against drain current (Figure 3), not against gate voltage.', 'diode': 'The curve of Figure 6 was not found among the lines of the drawing; not read.', 'rds_t': 'The curves of Figure 7 were not found among the lines of the drawing; not read.'}, 'pieces': True, 'accept': {'gate_charge': 'the plateau is printed falling slightly'}}
+ambiguity_a: document|pd_W theta_ja_K_W|The heading of the ratings says TC = 25 C, but 1 W is the 125 K up to 150 C over the 120 K/W to ambient|the power as that at TA 25 C
+channel: {'transfer': (4, 1, 'Figure 2. Transfer Characteristics', 'VDS 5 V', (25,)), 'output': (4, 0, 'Figure 1. Output Characteristics', (10.0, 4.5, 3.5, 3.0, 2.5, 2.0))}
+vds_max_V|1|//20|1|TC 25 C
+id_A|1|//6|1|continuous, TC 25 C
+idm_A|1|//24|1|pulsed
+vgs_max_V|1|//±12|1|TC 25 C
+pd_W|1|//1|1|TA 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|1|//120|1|junction to ambient
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.5/0.7/0.9|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 12 V
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+rds_on_mohm|2|/13/15|1|VGS 4.5 V, ID 3 A, TJ 25 C
+rds_on_2V5_mohm|2|/15/17|1|VGS 2.5 V, ID 3 A, TJ 25 C
+gfs_S|2|/24/|1|ID 3 A; the sheet prints VGS = 5 V where the drain voltage belongs
+body_diode_vf_V|2|//1.2|1|IS 3 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1151/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/160/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/152/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|2|/12.5/|1|VDS 4.5 V, ID 6 A, VGS 10 V
+qgs_nC|2|/1.2/|1|VDS 4.5 V, ID 6 A, VGS 10 V
+qgd_nC|2|/2.7/|1|VDS 4.5 V, ID 6 A, VGS 10 V
+td_on_ns|2|/2.7/|1|VDS 4.5 V, ID 3 A, RG 3 ohm
+tr_ns|2|/3/|1|VDS 4.5 V, ID 3 A, RG 3 ohm
+td_off_ns|2|/37/|1|VDS 4.5 V, ID 3 A, RG 3 ohm
+tf_ns|2|/7/|1|VDS 4.5 V, ID 3 A, RG 3 ohm
+is_A|2|//6|1|continuous body diode current, TC 25 C
+
+# G70P02K
+file: lcsc/C3038558
+polarity: P
+package: GF_DPAK
+pkg_page: 6
+revision: A1446
+family: Goford trench power MOSFET
+curves: {'crossing': True, 'rules': True, 'ribbons': True, 'tol': 0.008, 'figures': {'gate': (4, 3, 'Figure 4. Gate Charge'), 'cap': (4, 4, 'Figure 5. Capacitance')}, 'skip': {'rds_v': 'The sheet draws RDS(on) against drain current (Figure 3), not against gate voltage.', 'diode': 'The curve of Figure 6 was not found among the lines of the drawing; not read.', 'rds_t': 'The curves of Figure 7 were not found among the lines of the drawing; not read.'}, 'pieces': True}
+channel: {'transfer': (4, 1, 'Figure 2. Transfer Characteristics', 'VDS 5 V', (25,)), 'output': (4, 0, 'Figure 1. Output Characteristics', (10.0, 4.5, 3.5, 3.0, 2.5, 2.0))}
+ambiguity: figure|rds_on_mohm output_4V5 rds_on_2V5_mohm output_2V5|at VGS 4.5 V and 20 A the output curve gives 9.19 mohm (its VDS over its ID), the table 5 mohm typical, 8.5 maximum; at VGS 2.5 V and 20 A the output curve gives 10.6 mohm (its VDS over its ID), the table 7 mohm typical, 12 maximum: the output figure on p. 4 and the table disagree|the table counts for RDS(on); the curves are kept as drawn. Neither is corrected.
+vds_max_V|1|//15|1|TC 25 C
+id_A|1|//70|1|continuous, TC 25 C
+idm_A|1|//230|1|pulsed
+vgs_max_V|1|//±12|1|TC 25 C
+pd_tc25_W|1|//70|1|TC 25 C
+eas_J|1|//64|0.001|single pulse, L 0.5 mH, VDD 15 V, VGS 10 V, RG 25 ohm
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|1|//55|1|junction to ambient
+theta_jc_K_W|1|//1.8|1|junction to case
+bvdss_V|2|15//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.4/0.6/1.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 12 V
+idss_uA|2|//1|1|VDS 15 V, VGS 0 V
+rds_on_mohm|2|/5/8.5|1|VGS 4.5 V, ID 20 A, TJ 25 C
+rds_on_2V5_mohm|2|/7/12|1|VGS 2.5 V, ID 20 A, TJ 25 C
+gfs_S|2|/58/|1|VDS 5 V, ID 20 A
+body_diode_vf_V|2|//1.2|1|IS 20 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/5869/|1|VDS 7.5 V, VGS 0 V, f 1 MHz
+coss_pF|2|/1305/|1|VDS 7.5 V, VGS 0 V, f 1 MHz
+crss_pF|2|/1263/|1|VDS 7.5 V, VGS 0 V, f 1 MHz
+qg_nC|2|/110/|1|VDS 7.5 V, ID 20 A, VGS 10 V
+qgs_nC|2|/20/|1|VDS 7.5 V, ID 20 A, VGS 10 V
+qgd_nC|2|/30/|1|VDS 7.5 V, ID 20 A, VGS 10 V
+td_on_ns|2|/84/|1|VDS 7.5 V, ID 20 A, RG 0.5 ohm
+tr_ns|2|/36/|1|VDS 7.5 V, ID 20 A, RG 0.5 ohm
+td_off_ns|2|/170/|1|VDS 7.5 V, ID 20 A, RG 0.5 ohm
+tf_ns|2|/46/|1|VDS 7.5 V, ID 20 A, RG 0.5 ohm
+qrr_nC|2|/106/|1|IF 20 A, di/dt 100 A/us
+trr_ns|2|/94/|1|IF 20 A, di/dt 100 A/us
+is_A|2|//70|1|continuous body diode current, TC 25 C
+
+# G75P04M
+file: lcsc/C19673798
+polarity: P
+package: GF_D2PAK
+pkg_page: 6
+revision: A1855-V1.0
+family: Goford trench power MOSFET
+curves: {'crossing': True, 'rules': True, 'ribbons': True, 'tol': 0.008, 'figures': {'gate': (4, 3, 'Figure 4. Gate Charge'), 'cap': (4, 4, 'Figure 5. Capacitance')}, 'skip': {'rds_v': 'The sheet draws RDS(on) against drain current (Figure 3), not against gate voltage.', 'diode': 'The curve of Figure 6 was not found among the lines of the drawing; not read.', 'rds_t': 'The curves of Figure 7 were not found among the lines of the drawing; not read.'}, 'pieces': True}
+channel: {'transfer': (4, 1, 'Figure 2. Transfer Characteristics', 'VDS 5 V', (25,)), 'output': (4, 0, 'Figure 1. Output Characteristics', (10.0, 4.5, 4.0, 3.5, 3.0, 2.5))}
+ambiguity: figure|rds_on_mohm output_10V rds_on_4V5_mohm output_4V5|at VGS 10 V and 30 A the output curve gives 10.4 mohm (its VDS over its ID), the table 5.3 mohm typical, 6.5 maximum; at VGS 4.5 V and 30 A the output curve gives 11.4 mohm (its VDS over its ID), the table 7 mohm typical, 8.5 maximum: the output figure on p. 4 and the table disagree|the table counts for RDS(on); the curves are kept as drawn. Neither is corrected.
+vds_max_V|1|//40|1|TC 25 C
+id_A|1|//80|1|continuous, TC 25 C
+idm_A|1|//320|1|pulsed
+vgs_max_V|1|//±20|1|TC 25 C
+pd_tc25_W|1|//115|1|TC 25 C
+eas_J|1|//306|0.001|single pulse, L 0.5 mH, VDD 40 V, VGS 10 V, RG 25 ohm
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|1|//55|1|junction to ambient
+theta_jc_K_W|1|//1.08|1|junction to case
+bvdss_V|2|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.7/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V
+idss_uA|2|//1|1|VDS 40 V, VGS 0 V
+rds_on_mohm|2|/5.3/6.5|1|VGS 10 V, ID 30 A, TJ 25 C
+rds_on_4V5_mohm|2|/7.0/8.5|1|VGS 4.5 V, ID 30 A, TJ 25 C
+gfs_S|2|/52/|1|VDS 5 V, ID 30 A
+body_diode_vf_V|2|//1.2|1|IS 30 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/6516/|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|2|/698/|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|2|/668/|1|VDS 20 V, VGS 0 V, f 1 MHz
+qg_nC|2|/106/|1|VDS 20 V, ID 30 A, VGS 10 V
+qgs_nC|2|/22/|1|VDS 20 V, ID 30 A, VGS 10 V
+qgd_nC|2|/27/|1|VDS 20 V, ID 30 A, VGS 10 V
+td_on_ns|2|/15/|1|VDS 20 V, ID 30 A, RG 1 ohm
+tr_ns|2|/12/|1|VDS 20 V, ID 30 A, RG 1 ohm
+td_off_ns|2|/70/|1|VDS 20 V, ID 30 A, RG 1 ohm
+tf_ns|2|/18/|1|VDS 20 V, ID 30 A, RG 1 ohm
+qrr_nC|2|/50/|1|IF 30 A, di/dt 100 A/us
+trr_ns|2|/53/|1|IF 30 A, di/dt 100 A/us
+is_A|2|//80|1|continuous body diode current, TC 25 C
+
+# GT011N03D5E
+file: lcsc/C7465394
+polarity: N
+package: GF_DFN56
+pkg_page: 6
+revision: A1753-V1.1
+family: Goford trench power MOSFET
+curves: {'crossing': True, 'rules': True, 'ribbons': True, 'tol': 0.008, 'figures': {'gate': (4, 3, 'Figure 4. Gate Charge'), 'cap': (4, 4, 'Figure 5. Capacitance')}, 'skip': {'rds_v': 'The sheet draws RDS(on) against drain current (Figure 3), not against gate voltage.', 'diode': 'The curve of Figure 6 was not found among the lines of the drawing; not read.', 'rds_t': 'The curves of Figure 7 were not found among the lines of the drawing; not read.'}, 'pieces': True}
+channel: {'transfer': (4, 1, 'Figure 2. Transfer Characteristics', 'VDS 5 V', (25,)), 'output': (4, 0, 'Figure 1. Output Characteristics', (10.0, 5.0, 4.5, 4.0, 3.5, 3.3))}
+ambiguity: figure|rds_on_mohm output_10V rds_on_4V5_mohm output_4V5|at VGS 10 V and 10 A the output curve gives 15.5 mohm (its VDS over its ID), the table 0.78 mohm typical, 0.95 maximum; at VGS 4.5 V and 10 A the output curve gives 15.4 mohm (its VDS over its ID), the table 1.24 mohm typical, 1.8 maximum: the output figure on p. 4 and the table disagree|the table counts for RDS(on); the curves are kept as drawn. Neither is corrected.
+vds_max_V|1|//30|1|TC 25 C
+id_A|1|//209|1|continuous, TC 25 C
+idm_A|1|//836|1|pulsed
+vgs_max_V|1|//±18|1|TC 25 C
+pd_tc25_W|1|//89|1|TC 25 C
+eas_J|1|//361|0.001|single pulse, L 0.5 mH, VDD 30 V, VGS 10 V, RG 25 ohm
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|1|//55|1|junction to ambient
+theta_jc_K_W|1|//1.4|1|junction to case
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1/1.5/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//50|1000|VGS 18 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+rds_on_mohm|2|/0.78/0.95|1|VGS 10 V, ID 10 A, TJ 25 C
+rds_on_4V5_mohm|2|/1.24/1.8|1|VGS 4.5 V, ID 10 A, TJ 25 C
+gfs_S|2|/35/|1|ID 10 A; the sheet prints VGS = 5 V where the drain voltage belongs
+body_diode_vf_V|2|//1.2|1|IS 30 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/6503/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/2215/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/572/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/98/|1|VDS 15 V, ID 30 A, VGS 10 V
+qgs_nC|2|/16/|1|VDS 15 V, ID 30 A, VGS 10 V
+qgd_nC|2|/11/|1|VDS 15 V, ID 30 A, VGS 10 V
+td_on_ns|2|/13/|1|VDS 15 V, ID 30 A, RG 1.6 ohm
+tr_ns|2|/7.5/|1|VDS 15 V, ID 30 A, RG 1.6 ohm
+td_off_ns|2|/51/|1|VDS 15 V, ID 30 A, RG 1.6 ohm
+tf_ns|2|/8.6/|1|VDS 15 V, ID 30 A, RG 1.6 ohm
+qrr_nC|2|/112/|1|IF 30 A, di/dt 100 A/us
+trr_ns|2|/32/|1|IF 30 A, di/dt 100 A/us
+is_A|2|//209|1|continuous body diode current, TC 25 C
+
+# GT080N10M
+file: lcsc/C2840758
+polarity: N
+package: GF_D2PAK_A1
+pkg_page: 6
+revision: A1326
+family: Goford trench power MOSFET
+curves: {'crossing': True, 'rules': True, 'ribbons': True, 'tol': 0.008, 'figures': {'gate': (4, 3, 'Figure 4. Gate Charge'), 'cap': (4, 4, 'Figure 5. Capacitance')}, 'skip': {'rds_v': 'The sheet draws RDS(on) against drain current (Figure 3), not against gate voltage.', 'diode': 'The curve of Figure 6 was not found among the lines of the drawing; not read.', 'rds_t': 'The curves of Figure 7 were not found among the lines of the drawing; not read.'}, 'pieces': True}
+channel: {'transfer': (4, 1, 'Figure 2. Transfer Characteristics', 'VDS 5 V', (25,)), 'output': (4, 0, 'Figure 1. Output Characteristics', (10.0, 6.0, 5.5, 5.0, 4.5, 4.0))}
+ambiguity: figure|rds_on_mohm output_10V rds_on_4V5_mohm output_4V5|at VGS 10 V and 50 A the output curve gives 8.82 mohm (its VDS over its ID), the table 6 mohm typical, 8 maximum; at VGS 4.5 V and 50 A the output curve gives 12.7 mohm (its VDS over its ID), the table 9 mohm typical, 12 maximum: the output figure on p. 4 and the table disagree|the table counts for RDS(on); the curves are kept as drawn. Neither is corrected.
+vds_max_V|1|//100|1|TC 25 C
+id_A|1|//70|1|continuous, TC 25 C
+idm_A|1|//220|1|pulsed
+vgs_max_V|1|//±20|1|TC 25 C
+pd_tc25_W|1|//100|1|TC 25 C
+eas_J|1|//196|0.001|single pulse, L 0.5 mH, VDD 50 V, VGS 10 V, RG 25 ohm
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|1|//60|1|junction to ambient
+theta_jc_K_W|1|//1.25|1|junction to case
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1/2/3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V
+idss_uA|2|//1|1|VDS 100 V, VGS 0 V
+rds_on_mohm|2|/6/8|1|VGS 10 V, ID 50 A, TJ 25 C
+rds_on_4V5_mohm|2|/9/12|1|VGS 4.5 V, ID 50 A, TJ 25 C
+gfs_S|2|/65/|1|ID 50 A; the sheet prints VGS = 5 V where the drain voltage belongs
+body_diode_vf_V|2|//1.2|1|IS 50 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/2956/|1|VDS 50 V, VGS 0 V, f 1 MHz
+coss_pF|2|/459/|1|VDS 50 V, VGS 0 V, f 1 MHz
+crss_pF|2|/15/|1|VDS 50 V, VGS 0 V, f 1 MHz
+qg_nC|2|/35/|1|VDS 50 V, ID 50 A, VGS 10 V
+qgs_nC|2|/8/|1|VDS 50 V, ID 50 A, VGS 10 V
+qgd_nC|2|/5/|1|VDS 50 V, ID 50 A, VGS 10 V
+td_on_ns|2|/10/|1|VDS 50 V, ID 50 A, RG 3 ohm
+tr_ns|2|/4/|1|VDS 50 V, ID 50 A, RG 3 ohm
+td_off_ns|2|/31/|1|VDS 50 V, ID 50 A, RG 3 ohm
+tf_ns|2|/6/|1|VDS 50 V, ID 50 A, RG 3 ohm
+qrr_nC|2|/170/|1|IF 50 A, di/dt 500 A/us
+trr_ns|2|/34/|1|IF 50 A, di/dt 500 A/us
+is_A|2|//70|1|continuous body diode current, TC 25 C
+
+# GT105N10K
+file: lcsc/C5258999
+polarity: N
+package: GF_DPAK
+pkg_page: 6
+revision: A1547
+family: Goford trench power MOSFET
+curves: {'crossing': True, 'rules': True, 'ribbons': True, 'tol': 0.008, 'figures': {'gate': (4, 3, 'Figure 4. Gate Charge'), 'cap': (4, 4, 'Figure 5. Capacitance')}, 'skip': {'rds_v': 'The sheet draws RDS(on) against drain current (Figure 3), not against gate voltage.', 'diode': 'The curve of Figure 6 was not found among the lines of the drawing; not read.', 'rds_t': 'The curves of Figure 7 were not found among the lines of the drawing; not read.'}, 'pieces': True}
+channel: {'transfer': (4, 1, 'Figure 2. Transfer Characteristics', 'VDS 5 V', (25,)), 'output': (4, 0, 'Figure 1. Output Characteristics', (10.0, 8.0, 6.0, 5.0, 4.5, 4.0))}
+vds_max_V|1|//100|1|TC 25 C
+id_A|1|//60|1|continuous, TC 25 C
+idm_A|1|//240|1|pulsed
+vgs_max_V|1|//±20|1|TC 25 C
+pd_tc25_W|1|//83|1|TC 25 C
+eas_J|1|//72|0.001|single pulse, L 0.5 mH, VDD 50 V, VGS 10 V, RG 25 ohm
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|1|//42|1|junction to ambient
+theta_jc_K_W|1|//1.5|1|junction to case
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.5/2.9/4|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V
+idss_uA|2|//1|1|VDS 100 V, VGS 0 V
+rds_on_mohm|2|/8.5/10.5|1|VGS 10 V, ID 35 A, TJ 25 C
+gfs_S|2|/52/|1|ID 35 A; the sheet prints VGS = 5 V where the drain voltage belongs
+body_diode_vf_V|2|//1.2|1|IS 35 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1574/|1|VDS 50 V, VGS 0 V, f 1 MHz
+coss_pF|2|/644/|1|VDS 50 V, VGS 0 V, f 1 MHz
+crss_pF|2|/7/|1|VDS 50 V, VGS 0 V, f 1 MHz
+qg_nC|2|/16/|1|VDS 50 V, ID 35 A, VGS 10 V
+qgs_nC|2|/5/|1|VDS 50 V, ID 35 A, VGS 10 V
+qgd_nC|2|/3/|1|VDS 50 V, ID 35 A, VGS 10 V
+td_on_ns|2|/7.5/|1|VDS 50 V, ID 35 A, RG 3 ohm
+tr_ns|2|/2.5/|1|VDS 50 V, ID 35 A, RG 3 ohm
+td_off_ns|2|/16.4/|1|VDS 50 V, ID 35 A, RG 3 ohm
+tf_ns|2|/3/|1|VDS 50 V, ID 35 A, RG 3 ohm
+qrr_nC|2|/132/|1|IF 35 A, di/dt 500 A/us
+trr_ns|2|/30/|1|IF 35 A, di/dt 500 A/us
+is_A|2|//60|1|continuous body diode current, TC 25 C
+
+# GT750P08K
+file: lcsc/C19673800
+polarity: P
+package: GF_DPAK
+pkg_page: 6
+revision: A1808-V1.0
+family: Goford trench power MOSFET
+curves: {'crossing': True, 'rules': True, 'ribbons': True, 'tol': 0.008, 'figures': {'gate': (4, 3, 'Figure 4. Gate Charge'), 'cap': (4, 4, 'Figure 5. Capacitance')}, 'skip': {'rds_v': 'The sheet draws RDS(on) against drain current (Figure 3), not against gate voltage.', 'diode': 'The curve of Figure 6 was not found among the lines of the drawing; not read.', 'rds_t': 'The curves of Figure 7 were not found among the lines of the drawing; not read.'}, 'pieces': True}
+channel: {'transfer': (4, 1, 'Figure 2. Transfer Characteristics', 'VDS 5 V', (25,)), 'output': (4, 0, 'Figure 1. Output Characteristics', (10.0, 4.5, 4.0, 3.6, 3.3, 3.0))}
+vds_max_V|1|//80|1|TC 25 C
+id_A|1|//28|1|continuous, TC 25 C
+idm_A|1|//112|1|pulsed
+vgs_max_V|1|//±20|1|TC 25 C
+pd_tc25_W|1|//80|1|TC 25 C
+eas_J|1|//100|0.001|single pulse, L 0.5 mH, VDD 50 V, VGS 10 V, RG 25 ohm
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|1|//50|1|junction to ambient
+theta_jc_K_W|1|//1.56|1|junction to case
+bvdss_V|2|80//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/2.0/3.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V
+idss_uA|2|//1|1|VDS 80 V, VGS 0 V
+rds_on_mohm|2|/52/70|1|VGS 10 V, ID 5 A, TJ 25 C
+rds_on_4V5_mohm|2|/65/80|1|VGS 4.5 V, ID 5 A, TJ 25 C
+gfs_S|2|/12/|1|VDS 5 V, ID 5 A
+body_diode_vf_V|2|//1.2|1|IS 5 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1981/|1|VDS 40 V, VGS 0 V, f 1 MHz
+coss_pF|2|/169/|1|VDS 40 V, VGS 0 V, f 1 MHz
+crss_pF|2|/23/|1|VDS 40 V, VGS 0 V, f 1 MHz
+qg_nC|2|/36/|1|VDS 40 V, ID 5 A, VGS 10 V
+qgs_nC|2|/4/|1|VDS 40 V, ID 5 A, VGS 10 V
+qgd_nC|2|/8/|1|VDS 40 V, ID 5 A, VGS 10 V
+td_on_ns|2|/13/|1|VDS 40 V, ID 5 A, RG 3 ohm
+tr_ns|2|/17/|1|VDS 40 V, ID 5 A, RG 3 ohm
+td_off_ns|2|/40/|1|VDS 40 V, ID 5 A, RG 3 ohm
+tf_ns|2|/15/|1|VDS 40 V, ID 5 A, RG 3 ohm
+qrr_nC|2|/45/|1|IF 5 A, di/dt 100 A/us
+trr_ns|2|/41/|1|IF 5 A, di/dt 100 A/us
+is_A|2|//28|1|continuous body diode current, TC 25 C
+
+# GT750P10D5
+file: lcsc/C19673803
+polarity: P
+package: GF_DFN56
+pkg_page: 6
+revision: A1840-V1.0
+family: Goford trench power MOSFET
+curves: {'crossing': True, 'rules': True, 'ribbons': True, 'tol': 0.008, 'figures': {'gate': (4, 3, 'Figure 4. Gate Charge'), 'cap': (4, 4, 'Figure 5. Capacitance')}, 'skip': {'rds_v': 'The sheet draws RDS(on) against drain current (Figure 3), not against gate voltage.', 'diode': 'The curve of Figure 6 was not found among the lines of the drawing; not read.', 'rds_t': 'The curves of Figure 7 were not found among the lines of the drawing; not read.'}, 'pieces': True, 'gate_at': 'VDS 50 V, ID 20 A'}
+channel: {'transfer': (4, 1, 'Figure 2. Transfer Characteristics', 'VDS 5 V', (25,)), 'output': (4, 0, 'Figure 1. Output Characteristics', (10.0, 4.5, 3.8, 3.3, 3.0, 2.7))}
+vds_max_V|1|//100|1|TC 25 C
+id_A|1|//24|1|continuous, TC 25 C
+idm_A|1|//96|1|pulsed
+vgs_max_V|1|//±20|1|TC 25 C
+pd_tc25_W|1|//79|1|TC 25 C
+eas_J|1|//272|0.001|single pulse, L 0.5 mH, VDD 50 V, VGS 10 V, RG 25 ohm
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|1|//50|1|junction to ambient
+theta_jc_K_W|1|//1.58|1|junction to case
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.8/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V
+idss_uA|2|//1|1|VDS 100 V, VGS 0 V
+rds_on_mohm|2|/50/60|1|VGS 10 V, ID 10 A, TJ 25 C
+rds_on_4V5_mohm|2|/62/75|1|VGS 4.5 V, ID 10 A, TJ 25 C
+gfs_S|2|/22/|1|VDS 5 V, ID 10 A
+body_diode_vf_V|2|//1.2|1|IS 10 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1930/|1|VDS 50 V, VGS 0 V, f 1 MHz
+coss_pF|2|/154/|1|VDS 50 V, VGS 0 V, f 1 MHz
+crss_pF|2|/20/|1|VDS 50 V, VGS 0 V, f 1 MHz
+qg_nC|2|/40/|1|VDS 50 V, ID 10 A, VGS 10 V
+qgs_nC|2|/7.8/|1|VDS 50 V, ID 10 A, VGS 10 V
+qgd_nC|2|/8.6/|1|VDS 50 V, ID 10 A, VGS 10 V
+td_on_ns|2|/13/|1|VDS 50 V, ID 10 A, RG 6 ohm
+tr_ns|2|/39/|1|VDS 50 V, ID 10 A, RG 6 ohm
+td_off_ns|2|/100/|1|VDS 50 V, ID 10 A, RG 6 ohm
+tf_ns|2|/105/|1|VDS 50 V, ID 10 A, RG 6 ohm
+qrr_nC|2|/280/|1|IF 10 A, di/dt 100 A/us
+trr_ns|2|/104/|1|IF 10 A, di/dt 100 A/us
+is_A|2|//24|1|continuous body diode current, TC 25 C

@@ -1,0 +1,385 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCQ4953-TP",
+ "manufacturer": "Micro Commercial",
+ "class": "mosfet",
+ "polarity": "P",
+ "status": "research record",
+ "summary": "30 V dual P-channel MOSFET in SOP-8; 50 / 60 mohm typ/max at VGS 10 V, Qg 25 nC max at 10 V, VGS max 20 V, 5 A continuous.",
+ "family": "Micro Commercial MCQ series MOSFET; the sheet names no cell technology",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/456402880d138cf48ad3de1c070c5fc4.pdf?productCode=C668960",
+   "revision": "Rev.3-3-07192019",
+   "retrieved": "2026-12-25",
+   "sha256": "c1edab2b32059fd27dedb151d6719fb504b583e4960bc01f51db48e21e385f3f"
+  }
+ ],
+ "package": {
+  "name": "SOP-8 (MCC)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "S1",
+   "2": "G1",
+   "3": "S2",
+   "4": "G2",
+   "5": "D2",
+   "6": "D2",
+   "7": "D1",
+   "8": "D1"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.905,
+    2.5,
+    0.8,
+    1.5
+   ],
+   [
+    2,
+    -0.635,
+    2.5,
+    0.8,
+    1.5
+   ],
+   [
+    3,
+    0.635,
+    2.5,
+    0.8,
+    1.5
+   ],
+   [
+    4,
+    1.905,
+    2.5,
+    0.8,
+    1.5
+   ],
+   [
+    5,
+    1.905,
+    -2.5,
+    0.8,
+    1.5
+   ],
+   [
+    6,
+    0.635,
+    -2.5,
+    0.8,
+    1.5
+   ],
+   [
+    7,
+    -0.635,
+    -2.5,
+    0.8,
+    1.5
+   ],
+   [
+    8,
+    -1.905,
+    -2.5,
+    0.8,
+    1.5
+   ]
+  ],
+  "loc": "p. 1 \"Suggested Solder Pad Layout\": pads 0.80 x 1.50 mm, pitch 1.27, 4.61 over a row, 6.50 over both rows. Body: middles of F 4.70-5.10, J 3.80-4.00, height is the 1.75 maximum; pins from the circuit; origin at the pattern centre, y down",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 30.0,
+   "cond": "temperature not stated",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vgs_max_V": {
+   "max": 20.0,
+   "min": -20.0,
+   "cond": "temperature not stated",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_A": {
+   "max": 5.0,
+   "cond": "continuous, temperature not stated",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "pd_W": {
+   "max": 2.5,
+   "cond": "temperature not stated",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "bvdss_V": {
+   "min": 30.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 1.0,
+   "typ": 1.5,
+   "max": 2.5,
+   "cond": "VDS = VGS, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VGS 20 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS 30 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 50.0,
+   "max": 60.0,
+   "cond": "VGS 10 V, ID 4.9 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_4V5_mohm": {
+   "typ": 66.0,
+   "max": 90.0,
+   "cond": "VGS 4.5 V, ID 3.7 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "gfs_S": {
+   "min": 6.0,
+   "cond": "VDS 10 V, ID 4.9 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "max": 1.2,
+   "cond": "IS 1.7 A, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qg_nC": {
+   "max": 25.0,
+   "cond": "VDS 15 V, ID 4.9 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 4.0,
+   "cond": "VDS 15 V, ID 4.9 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 2.0,
+   "cond": "VDS 15 V, ID 4.9 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_on_ns": {
+   "max": 15.0,
+   "cond": "VDS 15 V, VGS 10 V, ID 1 A, RL 15 ohm, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tr_ns": {
+   "max": 20.0,
+   "cond": "VDS 15 V, VGS 10 V, ID 1 A, RL 15 ohm, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_off_ns": {
+   "max": 80.0,
+   "cond": "VDS 15 V, VGS 10 V, ID 1 A, RL 15 ohm, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tf_ns": {
+   "max": 40.0,
+   "cond": "VDS 15 V, VGS 10 V, ID 1 A, RL 15 ohm, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 50.0,
+   "cond": "junction to ambient, FR4 board, t < 10 s",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_vgs_25C": {
+   "x": "vgs_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     2.984,
+     139.9
+    ],
+    [
+     3.089,
+     119.6
+    ],
+    [
+     3.13,
+     112.8
+    ],
+    [
+     3.178,
+     106.0
+    ],
+    [
+     3.237,
+     99.2
+    ],
+    [
+     3.309,
+     92.52
+    ],
+    [
+     3.397,
+     85.93
+    ],
+    [
+     3.47,
+     81.41
+    ],
+    [
+     3.549,
+     76.92
+    ],
+    [
+     3.66,
+     71.62
+    ],
+    [
+     3.791,
+     66.85
+    ],
+    [
+     3.965,
+     63.29
+    ],
+    [
+     4.302,
+     59.58
+    ],
+    [
+     4.796,
+     56.17
+    ],
+    [
+     6.528,
+     47.18
+    ],
+    [
+     7.388,
+     43.44
+    ],
+    [
+     8.481,
+     40.54
+    ],
+    [
+     10.0,
+     39.83
+    ]
+   ],
+   "cond": "ID 4.3 A, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"On-Resistance vs. Gate-Source Voltage (Fig. 4)\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 10 V reads 39.8 against 50 typ in the table (-20%: the figure and the table disagree) (table at ID 4.9 A)"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "No RDS(on) against temperature figure of the sheet could be read."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "No capacitance figure of the sheet could be read."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "No capacitance figure of the sheet could be read."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "No gate-charge figure of the sheet could be read."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "The body-diode figure could not be read curve by curve."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "The sheet gives no reverse-recovery charge."
+  },
+  {
+   "key": "theta_jc_K_W",
+   "reason": "No junction-to-case value; only junction to ambient."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "rds_on_4V5_mohm",
+    "rds_on_vs_vgs_25C"
+   ],
+   "says": "rds_on_4V5_mohm: at 4.5 V the curve rds_on_vs_vgs_25C (ID 4.3 A) reads 58.1 mohm, the table gives 66 typ (VGS 4.5 V, ID 3.7 A, TJ 25 C; -12%): the figure and the table disagree.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "rds_on_vs_vgs_25C"
+   ],
+   "says": "rds_on_vs_vgs_25C: at 10 V reads 39.8 against 50 typ in the table (-20%: the figure and the table disagree) (table at ID 4.9 A)",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "Read from a distributor's copy of the sheet (Rev.3-3-07192019); the maker may have issued a later one.",
+  "Two equal transistors in one package. Every current, resistance, charge and capacitance is for one transistor. The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.",
+  "P-channel: every VDS, VGS, ID, threshold and charge here is a magnitude; polarity carries the sign."
+ ]
+}

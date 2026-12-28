@@ -1,0 +1,756 @@
+# defaults
+trim: yes
+maker: LRC
+
+# L2N7002DW1T1G
+file: lcsc/C383161
+polarity: N
+package: LRC_SC88_DUAL
+pkg_page: 6
+revision: Rev.B Mar 2016
+family: LRC L series MOSFET; the sheet names no cell technology
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'diode_t': (85, 25), 'temp': '10/? 5/?', 'figures': {'rds_v': (4, 0, 'RDS(on) against VGS (no caption)'), 'rds_t': (4, 1, 'RDS(on) against junction temperature (no caption)'), 'cap': (4, 2, 'C,Capacitor(Pf) 0 5 10 15 20 25 30 35 against VDS, Drain-to-Source Voltage(V)'), 'diode': (4, 3, 'IS, Source Current(A) 0.01 0.1 1 10 against VSD, Source-to-Drain Voltage(V)')}, 'skip': {'gate': 'No gate-charge figure of the sheet could be read.'}, 'rds_v_currents': ('ID 0.2 A', 'ID 0.5 A'), 'vgs_scale': 1000}
+gap_transfer: The transfer figure on p. 3 is not read: the reader tells the temperatures apart at a small current, where these curves lie on each other; higher up they are apart and labelled.
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|continuous
+vgs_max_transient_V|1|//±40|1|non-repetitive, tp 50 us
+id_A|1|//115|0.001|continuous, TC 25 C
+id_tc100_A|1|//75|0.001|continuous, TC 100 C
+idm_A|1|//800|0.001|pulsed, pulse 300 us, duty 2%
+pd_W|1|//380|0.001|TA 25 C, FR-5 board 1.0 x 0.75 x 0.062 in
+theta_ja_K_W|1|//328|1|junction to ambient, FR-5 board 1.0 x 0.75 x 0.062 in
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|60//|1|VGS 0 V, ID 10 uA
+idss_uA|2|//1.0|1|VDS 60 V, VGS 0 V
+idss_125C_uA|2|//500|1|VDS 60 V, VGS 0 V, TJ 125 C
+igss_nA|2|//1.0|1000|VGS 20 V
+vgs_th_V|2|1.0//2.0|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|//7.5|1000|VGS 10 V, ID 0.5 A, TC 25 C
+rds_on_10V_125C_mohm|2|//13.5|1000|VGS 10 V, ID 0.5 A, TC 125 C
+rds_on_5V_mohm|2|//7.5|1000|VGS 5 V, ID 0.05 A, TC 25 C
+rds_on_5V_125C_mohm|2|//13.5|1000|VGS 5 V, ID 0.05 A, TC 125 C
+gfs_S|2|80//|0.001|VDS at least 2 x VDS(on), ID 0.2 A
+ciss_pF|2|//50|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|//25|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|//5.0|1|VDS 25 V, VGS 0 V, f 1 MHz
+td_on_ns|2|//20|1|VDD 25 V, VGS 10 V, ID 0.5 A, RL 50 ohm, RG 25 ohm
+td_off_ns|2|//40|1|VDD 25 V, VGS 10 V, ID 0.5 A, RL 50 ohm, RG 25 ohm
+body_diode_vf_V|2|//1.5|1|IS 0.115 A, VGS 0 V, TJ 25 C
+is_A|2|//115|0.001|continuous body diode current
+ism_A|2|//800|0.001|pulsed body diode current
+
+# L2N7002KLT1G
+file: lcsc/C78564
+polarity: N
+package: LRC_SOT23_INCH
+pkg_page: 5
+revision: Rev.E
+family: LRC L series MOSFET; the sheet names no cell technology
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+gap_transfer: The transfer figure on p. 3 is a picture, not a drawing; not read.
+gap_output: The output figure on p. 3 is a picture, not a drawing; not read.
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//320|0.001|continuous, steady state, TA 25 C
+id_85C_A|1|//230|0.001|continuous, steady state, TA 85 C
+id_5s_A|1|//380|0.001|t < 5 s, TA 25 C
+id_5s_85C_A|1|//270|0.001|t < 5 s, TA 85 C
+idm_A|1|//1.5|1|pulsed, tp 10 us
+is_A|1|//300|0.001|continuous body diode current
+pd_W|1|//300|0.001|TA 25 C, steady state, on a 1 in2 1 oz copper pad
+pd_5s_W|1|//420|0.001|TA 25 C, t < 5 s, on a 1 in2 1 oz copper pad
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|2|//417|1|junction to ambient, steady state, on a 1 in2 1 oz copper pad
+theta_ja_5s_K_W|2|//300|1|junction to ambient, t < 5 s, on a 1 in2 1 oz copper pad
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+idss_125C_uA|2|//500|1|VDS 60 V, VGS 0 V, TJ 125 C
+idss_50V_uA|2|//100|0.001|VDS 50 V, VGS 0 V
+igss_nA|2|//10|1000|VGS 20 V, VDS 0 V
+vgs_th_V|2|1//2.5|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|//2.3|1000|VGS 10 V, ID 0.5 A, TJ 25 C
+rds_on_5V_mohm|2|//2.7|1000|VGS 5 V, ID 0.05 A, TJ 25 C
+gfs_S|2|/80/|0.001|VDS 5 V, ID 0.2 A
+ciss_pF|2|/34/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/3/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/2.2/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/0.71/|1|VDS 10 V, ID 0.5 A, VGS 4.5 V
+qgs_nC|2|/0.32/|1|VDS 10 V, ID 0.5 A, VGS 4.5 V
+qgd_nC|2|/0.16/|1|VDS 10 V, ID 0.5 A, VGS 4.5 V
+td_on_ns|2|/3.8/|1|VDS 10 V, VGS 10 V, ID 0.5 A
+tr_ns|2|/3.4/|1|VDS 10 V, VGS 10 V, ID 0.5 A
+td_off_ns|2|/19/|1|VDS 10 V, VGS 10 V, ID 0.5 A
+tf_ns|2|/12/|1|VDS 10 V, VGS 10 V, ID 0.5 A
+body_diode_vf_V|2|//1.4|1|IS 0.115 A, VGS 0 V, TJ 25 C
+
+# L2N7002LT1G
+file: lcsc/C12779
+polarity: N
+package: LRC_SOT23
+pkg_page: 6
+revision: Rev.B Mar 2016
+family: LRC L series MOSFET; the sheet names no cell technology
+curves: {'diode_t': (85, 25), 'temp': '10/? 5/?', 'figures': {'rds_t': (4, 1, 'RDS(on) against junction temperature (no caption)'), 'cap': (4, 2, 'C,Capacitor(Pf) 0 5 10 15 20 25 30 35 against VDS, Drain-to-Source Voltage(V)'), 'diode': (4, 3, 'IS, Source Current(A) 0.01 0.1 1 10 against VSD, Source-to-Drain Voltage(V)')}, 'skip': {'gate': 'No gate-charge figure of the sheet could be read.', 'rds_v': 'The RDS(on) against VGS figure on p. 4 reads 2.9 ohm at VGS 10 V and 0.5 A where the table gives 1.4 typ: the two disagree and the curve is left out.'}, 'vgs_scale': 1000}
+ambiguity: document|rds_on_mohm|The figure on p. 4 reads 2.9 ohm at VGS 10 V and ID 0.5 A, the table on p. 2 gives 1.4 ohm typ|the table value; the curve is left out
+gap_transfer: The transfer figure on p. 3 is not read: the reader tells the temperatures apart at a small current, where these curves lie on each other; higher up they are apart and labelled.
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|continuous
+vgs_max_transient_V|1|//±40|1|non-repetitive, tp 50 us
+id_A|1|//115|0.001|continuous, TC 25 C
+id_tc100_A|1|//75|0.001|continuous, TC 100 C
+idm_A|1|//800|0.001|pulsed, pulse 300 us, duty 2%
+pd_W|1|//225|0.001|TA 25 C, FR-5 board 1.0 x 0.75 x 0.062 in
+theta_ja_K_W|1|//556|1|junction to ambient, FR-5 board 1.0 x 0.75 x 0.062 in
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|60//|1|VGS 0 V, ID 10 uA
+idss_uA|2|//1.0|1|VDS 60 V, VGS 0 V
+idss_125C_uA|2|//500|1|VDS 60 V, VGS 0 V, TJ 125 C
+igss_nA|2|//1.0|1000|VGS 20 V
+vgs_th_V|2|1.0/1.6/2.0|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/1.4/7.5|1000|VGS 10 V, ID 0.5 A, TC 25 C
+rds_on_10V_125C_mohm|2|//13.5|1000|VGS 10 V, ID 0.5 A, TC 125 C
+rds_on_5V_mohm|2|/1.8/7.5|1000|VGS 5 V, ID 0.05 A, TC 25 C
+rds_on_5V_125C_mohm|2|//13.5|1000|VGS 5 V, ID 0.05 A, TC 125 C
+gfs_S|2|80//|0.001|VDS at least 2 x VDS(on), ID 0.2 A
+ciss_pF|2|/17/50|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/10/25|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/2.5/5.0|1|VDS 25 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/7/20|1|VDD 25 V, VGS 10 V, ID 0.5 A, RL 50 ohm, RG 25 ohm
+td_off_ns|2|/11/40|1|VDD 25 V, VGS 10 V, ID 0.5 A, RL 50 ohm, RG 25 ohm
+body_diode_vf_V|2|//1.5|1|IS 0.115 A, VGS 0 V, TJ 25 C
+is_A|2|//115|0.001|continuous body diode current
+ism_A|2|//800|0.001|pulsed body diode current
+
+# L2N7002SLT1G
+file: lcsc/C250818
+polarity: N
+package: LRC_SOT23
+pkg_page: 6
+revision: Rev.B Mar. 2019
+family: LRC L series MOSFET; the sheet names no cell technology
+curves: {'diode_t': (150, 25, -55), 'vgs_current': 'ID 0.5 A', 'vgs_t': (-55, 25, 150), 'temp': '4.5/0.2 10/0.5', 'figures': {'diode': (4, 2, 'IS,Diode Forward Current(A) 0.0001 0.001 against VSD,Diode Forward Voltage(V)'), 'rds_v': (5, 0, 'RDS(on) against VGS (no caption)'), 'rds_t': (5, 1, 'RDS(on) against junction temperature (no caption)'), 'cap': (5, 3, 'Capacitance')}, 'rds_t_mohm': True, 'skip': {'gate': 'No gate-charge figure of the sheet could be read.'}}
+channel: {'transfer': (4, 1, 'ID vs. VGS', 'VDS 2 V', (-55, 25, 150)), 'way': {'tol': 0.006, 'crossing': True}, 'output': (4, 0, 'ID vs. VDS', (10.0, 5.0, 4.5, 4.0, 3.5, 3.0, 2.5)), 'output_way': {'tol': 0.006, 'crossing': True}}
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//320|0.001|continuous, steady state, TA 25 C
+id_85C_A|1|//230|0.001|continuous, steady state, TA 85 C
+id_5s_A|1|//380|0.001|t < 5 s, TA 25 C
+id_5s_85C_A|1|//270|0.001|t < 5 s, TA 85 C
+idm_A|1|//1.5|1|pulsed, tp 10 us
+is_A|1|//300|0.001|continuous body diode current
+pd_W|2|//300|0.001|TA 25 C, steady state, FR-4 board 1.0 x 0.75 x 0.062 in
+pd_5s_W|2|//420|0.001|TA 25 C, t < 5 s, FR-4 board 1.0 x 0.75 x 0.062 in
+theta_ja_K_W|2|//417|1|junction to ambient, steady state, FR-4 board 1.0 x 0.75 x 0.062 in
+theta_ja_5s_K_W|2|//300|1|junction to ambient, t < 5 s, FR-4 board 1.0 x 0.75 x 0.062 in
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1.0|1|VDS 60 V, VGS 0 V
+idss_125C_uA|2|//500|1|VDS 60 V, VGS 0 V, TJ 125 C
+idss_50V_uA|2|//100|0.001|VDS 50 V, VGS 0 V
+igss_nA|2|//10|1000|VGS 20 V
+vgs_th_V|2|1.0//2.0|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|//2.8|1000|VGS 10 V, ID 0.5 A, TJ 25 C
+rds_on_4V5_mohm|2|//3.2|1000|VGS 4.5 V, ID 0.2 A, TJ 25 C
+gfs_S|2|80//|0.001|VDS 5 V, ID 0.2 A
+ciss_pF|2|//35|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|//10|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|//5|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/0.44/|1|VDS 10 V, ID 0.5 A, VGS 4.5 V
+qgs_nC|2|/0.2/|1|VDS 10 V, ID 0.5 A, VGS 4.5 V
+qgd_nC|2|/0.1/|1|VDS 10 V, ID 0.5 A, VGS 4.5 V
+td_on_ns|3|/2.7/|1|VDS 30 V, VGS 10 V, ID 0.5 A, RL 60 ohm, RG 25 ohm
+tr_ns|3|/2.5/|1|VDS 30 V, VGS 10 V, ID 0.5 A, RL 60 ohm, RG 25 ohm
+td_off_ns|3|/13/|1|VDS 30 V, VGS 10 V, ID 0.5 A, RL 60 ohm, RG 25 ohm
+tf_ns|3|/8/|1|VDS 30 V, VGS 10 V, ID 0.5 A, RL 60 ohm, RG 25 ohm
+body_diode_vf_V|3|/0.85/|1|IS 0.5 A, VGS 0 V
+
+# L2SK3018WT1G
+file: lcsc/C417317
+polarity: N
+package: LRC_SC70_B
+pkg_page: 5
+revision: Rev.B   Jun    2018
+family: LRC L series MOSFET; the sheet names no cell technology
+curves: {'diode_t': (150, 25, -55), 'temp': '4/0.1 4/0.05', 'figures': {'diode': (3, 2, 'IS,Diode FOrward Current(A) 0.0001 0.001 against VSD,Diode Forward Voltage(V)'), 'rds_t': (4, 0, 'RDS(on) against junction temperature (no caption)'), 'cap': (4, 2, 'Capacitance')}, 'rds_t_mohm': True, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.'}}
+channel: {'transfer': (3, 1, 'ID vs. VGS', 'VDS 3 V', (-55, 25, 150)), 'way': {'tol': 0.006, 'crossing': True}}
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+pd_W|1|//200|0.001|TC 25 C, each pin on the recommended lands
+gfs_S|2|20//|0.001|VDS 3 V, ID 10 mA
+ciss_pF|2|/13/|1|VDS 5 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/15/|1|VDD 5 V, VGS 5 V, ID 10 mA, RL 500 ohm, RG 10 ohm
+tr_ns|2|/35/|1|VDD 5 V, VGS 5 V, ID 10 mA, RL 500 ohm, RG 10 ohm
+td_off_ns|2|/80/|1|VDD 5 V, VGS 5 V, ID 10 mA, RL 500 ohm, RG 10 ohm
+tf_ns|2|/80/|1|VDD 5 V, VGS 5 V, ID 10 mA, RL 500 ohm, RG 10 ohm
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//100|0.001|continuous, TA 25 C
+idm_A|1|//400|0.001|pulsed
+tj_max_C|1|//150|1|junction temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 10 uA
+vgs_th_V|2|0.8//1.5|1|VDS 3 V, ID 100 uA
+igss_nA|2|//1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+rds_on_mohm|2|/5/8|1000|VGS 4 V, TJ 25 C
+rds_on_2V5_mohm|2|/7/13|1000|VGS 2.5 V, TJ 25 C
+coss_pF|2|/9/|1|VDS 5 V, VGS 0 V, f 1 MHz
+crss_pF|2|/4/|1|VDS 5 V, VGS 0 V, f 1 MHz
+
+# LBSS123LT1G
+file: lcsc/C8491
+polarity: N
+package: LRC_SOT23_INCH
+pkg_page: 4
+revision: Rev .A
+family: LRC LBSS series MOSFET; the sheet names no cell technology
+curves: {'figures': {}, 'crossing': True, 'tol': 0.008, 'skip': {'rds_t': 'The temperature axis of Figure 3 could not be fitted to its grid; not read.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.', 'gate': 'The sheet has no gate-charge figure.', 'cap': 'The sheet has no capacitance figure.', 'diode': 'The sheet has no body-diode figure.'}}
+channel: {'transfer': (3, 1, 'Figure 2. Transfer Characteristics', 'VDS 10 V', (-55, 25, 125))}
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+vds_max_V|1|//100|1|TA 25 C
+vgs_max_V|1|//±20|1|continuous
+vgs_max_transient_V|1|//±40|1|non-repetitive, tp 50 us
+id_A|1|//0.17|1|continuous
+idm_A|1|//0.68|1|pulsed
+pd_W|1|//225|0.001|TA 25 C, FR-5 board 1.0 x 0.75 x 0.062 in
+theta_ja_K_W|1|//556|1|junction to ambient, FR-5 board 1.0 x 0.75 x 0.062 in
+idss_uA|2|//15|1|VDS 100 V, VGS 0 V
+idss_125C_uA|2|//60|1|VDS 100 V, VGS 0 V, TJ 125 C
+igss_nA|2|//50|1|VGS 20 V, VDS 0 V
+gfs_S|2|80//|0.001|VDS 25 V, ID 0.1 A
+td_on_ns|2|/20/|1|VCC 30 V, VGS 10 V, ID 0.28 A, RG 50 ohm
+td_off_ns|2|/40/|1|VCC 30 V, VGS 10 V, ID 0.28 A, RG 50 ohm
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.8//2.0|1|VDS = VGS, ID 1 mA
+rds_on_mohm|2|/5.0/6.0|1000|VGS 10 V, ID 0.1 A, TJ 25 C
+body_diode_vf_V|2|//1.3|1|IS 0.34 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/20/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/9.0/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/4.0/|1|VDS 25 V, VGS 0 V, f 1 MHz
+
+# LBSS138DW1T1G
+file: lcsc/C525406
+polarity: N
+package: LRC_SC88_DUAL
+pkg_page: 6
+revision: Rev.B Mar 2016
+family: LRC LBSS series MOSFET; the sheet names no cell technology
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'temp': '5/0.2 2.75/0.2', 'diode_t': (150, 25, -55), 'figures': {'rds_t': (3, 2, 'RDS(on) vs. Temperature'), 'diode': (5, 0, '6.ELECTRICAL CHARACTERISTICS CURVES(Con.)'), 'cap': (5, 1, 'Capacitance against VDS (no caption)')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.'}}
+channel: {'transfer': (3, 1, 'Transfer Characteristics', 'VDS 10 V', (-55, 25, 150)), 'way': {'tol': 0.006, 'crossing': True}, 'output': (3, 0, 'On-Region Characteristics', (3.5, 3.25, 3.0, 2.75, 2.5), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.006, 'crossing': True}}
+vds_max_V|1|//50|1|TA 25 C
+vgs_max_V|1|//±20|1|continuous
+id_A|1|//200|0.001|continuous, TA 25 C
+idm_A|1|//800|0.001|pulsed, tp 10 us
+pd_W|1|//225|0.001|TA 25 C, FR-5 board 1.0 x 0.75 x 0.062 in
+theta_ja_K_W|1|//556|1|junction to ambient, FR-5 board 1.0 x 0.75 x 0.062 in
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|50//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//0.5|1|VDS 50 V, VGS 0 V
+idss_25V_uA|2|//0.1|1|VDS 25 V, VGS 0 V
+igss_nA|2|//0.1|1000|VGS 20 V
+vgs_th_V|2|0.5//1.5|1|VDS = VGS, ID 1 mA
+rds_on_mohm|2|//3.5|1000|VGS 5 V, ID 0.2 A, TJ 25 C
+rds_on_2V75_mohm|2|/5.6/10|1000|VGS 2.75 V, ID < 0.2 A, TA -40 to 85 C
+gfs_S|2|100//|0.001|VDS 25 V, ID 0.2 A
+ciss_pF|2|/40/50|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/12/25|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/3.5/5.0|1|VDS 25 V, VGS 0 V, f 1 MHz
+td_on_ns|2|//20|1|VDD 30 V, ID 0.2 A
+td_off_ns|2|//20|1|VDD 30 V, ID 0.2 A
+
+# LBSS138LT1G
+file: lcsc/C8490
+polarity: N
+package: LRC_SOT23_INCH
+pkg_page: 5
+revision: Rev .O
+family: LRC LBSS series MOSFET; the sheet names no cell technology
+curves: {'ends': {(4, 194.6, 227.6): (('linear', 0.0, 0.25), ('linear', 1.0, 10.0)), (4, 442.2, 436.3): (('linear', 0.0, 0.5), ('linear', 1.0, 4.5)), (4, 194.8, 654.2): (('linear', 0.0, 1.2), ('log', 0.001, 1.0))}, 'temp': '10/0.8 4.5/0.5', 'gate_at': 'VDS 40 V, ID 0.2 A', 'diode_t': (150, 25, -55), 'figures': {'output': (3, 0, 'Figure 1. On-Region Characteristics'), 'transfer': (3, 1, 'Figure 2. Transfer Characteristics'), 'rds_t': (3, 2, 'Figure 3. On-Resistance Variation with Temperature'), 'gate': (3, 4, 'Figure 5. Gate Charge'), 'diode': (4, 4, 'Figure 10. Body Diode Forward Voltage'), 'cap': (4, 5, 'Figure 11. Capacitance')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+channel: {'transfer': (3, 1, 'Figure 2. Transfer Characteristics', 'VDS 10 V', (-55, 25, 150)), 'way': {'tol': 0.006, 'crossing': True}, 'output': (3, 0, 'Figure 1. On-Region Characteristics', (3.5, 3.25, 3.0, 2.75, 2.5)), 'output_way': {'tol': 0.006, 'crossing': True}}
+vds_max_V|1|//50|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C, continuous
+id_A|1|//200|0.001|continuous, TA 25 C
+idm_A|1|//800|0.001|pulsed, tp 10 us
+pd_W|1|//225|0.001|TA 25 C
+tj_max_C|1|//150|1|operating junction temperature
+theta_ja_K_W|1|//556|1|junction to ambient
+bvdss_V|2|50//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//0.5|1|VDS 50 V, VGS 0 V
+idss_25V_uA|2|//0.1|1|VDS 25 V, VGS 0 V
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+vgs_th_V|2|0.5//1.5|1|VDS = VGS, ID 1 mA
+rds_on_mohm|2|//3.5|1000|VGS 5 V, ID 0.2 A, TJ 25 C
+rds_on_2V75_mohm|2|/5.6/10|1000|VGS 2.75 V, ID < 0.2 A, TA -40 to 85 C
+gfs_S|2|100//|0.001|VDS 25 V, ID 0.2 A, f 1 kHz
+ciss_pF|2|/40/50|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/12/25|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/3.5/5.0|1|VDS 25 V (printed VDG), VGS 0 V, f 1 MHz
+td_on_ns|2|//20|1|VDD 30 V, ID 0.2 A
+td_off_ns|2|//20|1|VDD 30 V, ID 0.2 A
+
+# LBSS138WT1G
+file: lcsc/C383201
+polarity: N
+package: LRC_SC70
+pkg_page: 6
+revision: Rev.B Mar 2016
+family: LRC LBSS series MOSFET; the sheet names no cell technology
+ambiguity_a: document|pd_W theta_ja_K_W|0.15 W and 556 K/W together mean a rise of 83 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time|the printed values
+curves: {'temp': '5/0.2 2.75/0.2', 'diode_t': (150, 25, -55), 'figures': {'transfer': (3, 1, 'Transfer Characteristics'), 'rds_t': (3, 2, 'RDS(on) vs. Temperature'), 'diode': (5, 0, '6.ELECTRICAL CHARACTERISTICS CURVES(Con.)'), 'cap': (5, 1, 'Capacitance against VDS (no caption)')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.'}}
+channel: {'transfer': (3, 1, 'Transfer Characteristics', 'VDS 10 V', (-55, 25, 150)), 'way': {'tol': 0.006, 'crossing': True}, 'output': (3, 0, 'On-Region Characteristics', (3.5, 3.25, 3.0, 2.75, 2.5), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.006, 'crossing': True}}
+vds_max_V|1|//50|1|TA 25 C
+vgs_max_V|1|//±20|1|continuous
+id_A|1|//200|0.001|continuous, TA 25 C
+idm_A|1|//800|0.001|pulsed, tp 10 us
+pd_W|1|//150|0.001|TA 25 C, FR-5 board 1.0 x 0.75 x 0.062 in
+theta_ja_K_W|1|//556|1|junction to ambient, FR-5 board 1.0 x 0.75 x 0.062 in
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|50//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//0.5|1|VDS 50 V, VGS 0 V
+idss_25V_uA|2|//0.1|1|VDS 25 V, VGS 0 V
+igss_nA|2|//0.1|1000|VGS 20 V
+vgs_th_V|2|0.5//1.5|1|VDS = VGS, ID 1 mA
+rds_on_mohm|2|//3.5|1000|VGS 5 V, ID 0.2 A, TJ 25 C
+rds_on_2V75_mohm|2|/5.6/10|1000|VGS 2.75 V, ID < 0.2 A, TA -40 to 85 C
+gfs_S|2|100//|0.001|VDS 25 V, ID 0.2 A
+ciss_pF|2|/40/50|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/12/25|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/3.5/5.0|1|VDS 25 V, VGS 0 V, f 1 MHz
+td_on_ns|2|//20|1|VDD 30 V, ID 0.2 A
+td_off_ns|2|//20|1|VDD 30 V, ID 0.2 A
+
+# LBSS84LT1G
+file: lcsc/C8492
+polarity: P
+package: LRC_SOT23_INCH
+pkg_page: 4
+revision: Rev .A
+family: LRC LBSS series MOSFET; the sheet names no cell technology
+note: The gate charge row prints 6000 pC typical without a gate voltage; it is left out.
+ambiguity: document|td_on_ns tr_ns td_off_ns tf_ns|the switching times are stated at ID 2.5 A with RL 50 ohm at 15 V, which can carry 0.3 A, in a part of 0.52 A pulsed|the printed values and conditions
+curves: {'ends': {(3, 313.5, 659.7): (('linear', 0.0, 3.0), ('log', 0.001, 1.0))}, 'temp': '10/0.52 4.5/0.13', 'gate_at': 'VDS 40 V, ID 0.5 A', 'figures': {'transfer': (2, 0, 'Figure 1. Transfer Characteristics'), 'output': (2, 1, 'Figure 2. On-Region Characteristics'), 'rds_t': (3, 2, 'Figure 5. On-Resistance Variation with Temperature'), 'gate': (3, 3, 'Figure 6. Gate Charge')}, 'skip': {'cap': 'No capacitance figure of the sheet could be read.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.', 'diode': 'The table states no current for the body-diode voltage, so the figure on p. 3 could not be compared and was left out.'}}
+channel: {'transfer': (2, 0, 'Figure 1. Transfer Characteristics', 'VDS 10 V', (-55, 25, 150)), 'way': {'tol': 0.006, 'crossing': True}, 'output': (2, 1, 'Figure 2. On-Region Characteristics', (3.5, 3.25, 3.0, 2.75, 2.5, 2.25)), 'output_way': {'tol': 0.006, 'crossing': True}}
+vds_max_V|1|//50|1|TJ 25 C
+vgs_max_V|1|//±20|1|continuous
+id_A|1|//130|0.001|continuous, TA 25 C
+idm_A|1|//520|0.001|pulsed, tp 10 us
+pd_W|1|//225|0.001|TA 25 C
+tj_max_C|1|//150|1|operating junction temperature
+theta_ja_K_W|1|//556|1|junction to ambient
+bvdss_V|2|50//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//15|1|VDS 50 V, VGS 0 V
+idss_25V_uA|2|//0.1|1|VDS 25 V, VGS 0 V
+idss_125C_uA|2|//60|1|VDS 50 V, VGS 0 V, TJ 125 C
+igss_nA|2|//10|1|VGS 20 V, VDS 0 V
+vgs_th_V|2|0.8//2.0|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/5.0/10|1000|VGS 5 V, ID 0.1 A, TJ 25 C
+gfs_S|2|50//|0.001|VDS 25 V, ID 0.1 A, f 1 kHz
+ciss_pF|2|/30/|1|VDS 5 V
+coss_pF|2|/10/|1|VDS 5 V
+crss_pF|2|/5.0/|1|VDS 5 V (printed VDG)
+td_on_ns|2|/2.5/|1|VDD 15 V, ID 2.5 A, RL 50 ohm
+tr_ns|2|/1.0/|1|VDD 15 V, ID 2.5 A, RL 50 ohm
+td_off_ns|2|/16/|1|VDD 15 V, ID 2.5 A, RL 50 ohm
+tf_ns|2|/8.0/|1|VDD 15 V, ID 2.5 A, RL 50 ohm
+body_diode_vf_V|2|/2.5/|1|TJ 25 C; the sheet states no current
+is_A|2|//0.130|1|continuous body diode current
+ism_A|2|//0.520|1|pulsed body diode current
+
+# LN2302LT1G
+file: lcsc/C77962
+polarity: N
+package: LRC_SOT23_INCH
+pkg_page: 5
+revision: Rev .B
+family: LRC LN series MOSFET; the sheet names no cell technology
+curves: {'vgs_current': 'ID 3.5 A', 'temp_drive': 'the figure states no VGS or ID', 'figures': {'transfer': (3, 2, 'FIG.1 Transfer Characteristics'), 'rds_v': (3, 3, 'FIG.4 On-Resistance vs. Gate-to-Source Voltage'), 'rds_t': (4, 0, 'RDSon (Ω) 0.06 0.08 0.10 0.12 0.14 0.16 against Ta (°C)')}, 'rds_t_mohm': True, 'skip': {'cap': 'No capacitance figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.'}}
+gap_transfer: The transfer figure on p. 3 does not say at which temperature its curve holds; not read.
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+rds_on_mohm|2|/40/60|1|VGS 4.5 V, ID 2.8 A, TJ 25 C
+rds_on_2V5_mohm|2|/50/115|1|VGS 2.5 V, ID 2 A, TJ 25 C
+ciss_pF|2|/427.12/|1|VDS 6 V, VGS 0 V, f 1 MHz
+coss_pF|2|/80.56/|1|VDS 6 V, VGS 0 V, f 1 MHz
+crss_pF|2|/57.00/|1|VDS 6 V, VGS 0 V, f 1 MHz
+qg_nC|2|/3.69/|1|VDS 6 V, ID 2.8 A, VGS 4.5 V
+qgs_nC|2|/0.70/|1|VDS 6 V, ID 2.8 A, VGS 4.5 V
+qgd_nC|2|/1.06/|1|VDS 6 V, ID 2.8 A, VGS 4.5 V
+td_on_ns|2|/6.16/|1|VDD 6 V, VGS 4.5 V, ID 1 A, RL 6 ohm, RG 6 ohm
+tr_ns|2|/7.56/|1|VDD 6 V, VGS 4.5 V, ID 1 A, RL 6 ohm, RG 6 ohm
+td_off_ns|2|/16.61/|1|VDD 6 V, VGS 4.5 V, ID 1 A, RL 6 ohm, RG 6 ohm
+tf_ns|2|/4.07/|1|VDD 6 V, VGS 4.5 V, ID 1 A, RL 6 ohm, RG 6 ohm
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±8|1|TA 25 C
+id_A|1|//2.3|1|continuous, TA 25 C
+idm_A|1|//8|1|pulsed
+pd_W|1|//0.9|1|TA 25 C
+pd_75C_W|1|//0.57|1|TA 75 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|1|//145|1|junction to ambient
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.6/0.95/1.2|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 8 V, VDS 0 V
+idss_uA|2|//1|1|VDS 9.6 V, VGS 0 V
+gfs_S|2|/6.5/|1|VDS 5 V, ID 4 A
+body_diode_vf_V|2|//1.2|1|IS 1.6 A, VGS 0 V, TJ 25 C
+
+# LN2306LT1G
+file: lcsc/C78724
+polarity: N
+package: LRC_SOT23
+pkg_page: 5
+revision: Rev.C Mar 2016
+family: LRC LN series trench MOSFET
+ambiguity_a: document|pd_W theta_ja_K_W|1.4 W and 140 K/W together mean a rise of 196 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time|the printed values
+curves: {'figures': {'rds_v': (4, 0, 'RDS(on) against VGS (no caption)')}, 'skip': {'rds_t': 'No RDS(on) against temperature figure of the sheet could be read.', 'cap': 'No capacitance figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.'}, 'vgs_t': (25,), 'labels': {'rds_v': 'not printed'}, 'vgs_current': 'ID not printed at the figure'}
+ambiguity: document|idss_uA|the drain leakage is specified at VDS 9.6 V, far below the rating of 30 V: it says nothing of the leakage near the rating|as printed
+channel: {'transfer': (3, 0, 'Transfer Characteristics', 'VDS 6 V', (-55, 25, 150)), 'way': {'tol': 0.006, 'crossing': True}, 'output': (3, 1, 'ON-Region Characteristics', (2.5, 2.0, 1.5), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.006, 'crossing': True}}
+idss_uA|2|//1|1|VDS 9.6 V, VGS 0 V
+igss_nA|2|//100|1|VGS 8 V, VDS 0 V
+gfs_S|2|10/15/|1|VDS 5 V, ID 5 A
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|1|//140|1|junction to ambient, on a 1 in2 2 oz copper pad
+td_on_ns|2|/7/14|1|VDD 15 V, VGS 10 V, ID 1 A, RL 2.7 ohm, RG 3 ohm
+tr_ns|2|/15/30|1|VDD 15 V, VGS 10 V, ID 1 A, RL 2.7 ohm, RG 3 ohm
+td_off_ns|2|/38/76|1|VDD 15 V, VGS 10 V, ID 1 A, RL 2.7 ohm, RG 3 ohm
+tf_ns|2|/3/6|1|VDD 15 V, VGS 10 V, ID 1 A, RL 2.7 ohm, RG 3 ohm
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±12|1|TA 25 C
+id_A|1|//5.8|1|continuous, TA 25 C
+idm_A|1|//30|1|pulsed
+pd_W|1|//1.4|1|TA 25 C
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.7//1.4|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/31/38|1|VGS 10 V, ID 5.8 A, TJ 25 C
+rds_on_4V5_mohm|2|/34/43|1|VGS 4.5 V, ID 5 A, TJ 25 C
+rds_on_2V5_mohm|2|/45/62|1|VGS 2.5 V, ID 4 A, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/513.51/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/80.85/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/54.87/|1|VDS 15 V, VGS 0 V, f 1 MHz
+
+# LN237N3T5G
+file: lcsc/C383245
+polarity: N
+package: LRC_SOT883
+pkg_page: 5
+revision: Rev.D Jan. 2020
+family: LRC LN series trench MOSFET
+ambiguity_a: document|pd_W theta_ja_K_W|0.715 W and 305 K/W together mean a rise of 218 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time|the printed values
+note: The current of the 2.5 V on-resistance prints "5`00mA", read as 500 mA.
+curves: {'diode_t': (150, 25, -55), 'vgs_current': 'ID 0.5 A', 'vgs_t': (-55, 25, 150), 'temp': '2.5/0.5 4.5/0.5', 'figures': {'diode': (3, 2, 'IS(A) 0.0001 0.001 0.01 0.1 1 0.0 against VSD(V)'), 'rds_v': (4, 0, 'RDS(on) against VGS (no caption)'), 'rds_t': (4, 1, 'RDS(on) against junction temperature (no caption)')}, 'rds_t_mohm': True, 'skip': {'cap': 'No capacitance figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.'}}
+channel: {'transfer': (3, 1, 'ID vs. VGS', 'VDS 5 V', (-55, 25, 150)), 'way': {'tol': 0.006, 'crossing': True}}
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+id_100C_A|1|//1|1|continuous, steady state, TA 100 C
+rds_on_2V5_mohm|2|//0.68|1000|VGS 2.5 V, ID 0.5 A, TJ 25 C
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±12|1|TA 25 C
+id_A|1|//1.5|1|continuous, TA 25 C
+pd_W|1|//715|0.001|TA 25 C
+idm_A|1|//3.7|1|pulsed
+theta_ja_K_W|1|//305|1|junction to ambient, steady state
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.45//1.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//10|1000|VGS 12 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+rds_on_mohm|2|//0.46|1000|VGS 4.5 V, ID 0.5 A, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 0.3 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/55.8/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/6.5/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/4.2/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/0.75/|1|VDS 15 V, VGS 4.5 V
+qgs_nC|2|/0.13/|1|VDS 15 V, VGS 4.5 V
+qgd_nC|2|/0.29/|1|VDS 15 V, VGS 4.5 V
+td_on_ns|2|/3.5/|1|VDS 15 V, VGS 4.5 V, ID 0.5 A, RG 2 ohm
+tr_ns|2|/3.15/|1|VDS 15 V, VGS 4.5 V, ID 0.5 A, RG 2 ohm
+td_off_ns|2|/10.10/|1|VDS 15 V, VGS 4.5 V, ID 0.5 A, RG 2 ohm
+tf_ns|2|/5.05/|1|VDS 15 V, VGS 4.5 V, ID 0.5 A, RG 2 ohm
+rg_ohm|2|/9.7/|1|VGS 0 V, VDS 0 V, f 1 MHz
+
+# LP0404N3T5G
+file: lcsc/C172433
+polarity: P
+package: LRC_SOT883
+pkg_page: 5
+revision: Rev.O Sep 2016
+family: LRC LP series MOSFET; the sheet names no cell technology
+note: The outline table prints the limits of D and E the wrong way round (minimum 1.05 and 0.65, maximum 0.95 and 0.50).
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+gap_transfer: The sheet has no transfer figure.
+gap_output: The output figure on p. 4 is not read: its frame or curves were not found among the lines of the drawing.
+td_on_ns|2|/51.3/|1|VDD 10 V, VGS 5 V, ID 0.2 A, RL 50 ohm, RG 10 ohm
+tr_ns|2|/24.2/|1|VDD 10 V, VGS 5 V, ID 0.2 A, RL 50 ohm, RG 10 ohm
+td_off_ns|2|/246/|1|VDD 10 V, VGS 5 V, ID 0.2 A, RL 50 ohm, RG 10 ohm
+tf_ns|2|/81.2/|1|VDD 10 V, VGS 5 V, ID 0.2 A, RL 50 ohm, RG 10 ohm
+qg_nC|2|/2.8/|1|VDS 16 V, ID 0.2 A, VGS 4.5 V
+qgs_nC|2|/2.1/|1|VDS 16 V, ID 0.2 A, VGS 4.5 V
+qgd_nC|2|/0.5/|1|VDS 16 V, ID 0.2 A, VGS 4.5 V
+ciss_pF|2|/152/|1|VDS 16 V, VGS 0 V, f 1 MHz
+coss_pF|2|/18.5/|1|VDS 16 V, VGS 0 V, f 1 MHz
+crss_pF|2|/6/|1|VDS 16 V, VGS 0 V, f 1 MHz
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±6|1|TA 25 C
+id_A|1|//1.4|1|continuous, TA 25 C
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.4//1.2|1|VDS = VGS, ID 250 uA
+igss_nA|2|//10|1000|VGS 4.5 V, VDS 0 V
+idss_uA|2|//1|1|VDS 16 V, VGS 0 V
+rds_on_mohm|2|//0.48|1000|VGS 4.5 V, ID 0.78 A, TJ 25 C
+rds_on_2V5_mohm|2|//0.67|1000|VGS 2.5 V, ID 0.66 A, TJ 25 C
+rds_on_1V8_mohm|2|//0.95|1000|VGS 1.8 V, ID 0.1 A, TJ 25 C
+rds_on_1V5_mohm|2|//2.2|1000|VGS 1.5 V, ID 0.1 A, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 0.35 A, VGS 0 V, TJ 25 C
+
+# LP137N3T5G
+file: lcsc/C2936675
+polarity: P
+package: LRC_SOT883
+pkg_page: 6
+revision: Rev.B Sep. 2020
+family: LRC LP series MOSFET; the sheet names no cell technology
+curves: {'ends': {(3, 183.2, 558.9): (('linear', 0.2, 1.0), ('log', 0.0002, 2.0))}, 'diode_t': (150, 25, -55), 'vgs_current': 'ID 0.2 A', 'vgs_t': (-55, 25, 150), 'temp': '2.5/0.2 4.5/0.2', 'figures': {'diode': (3, 2, 'IS(A) 0.0002 0.002 0.02 0.2 2 against VSD(V)'), 'rds_v': (4, 0, 'RDS(on) against VGS (no caption)'), 'rds_t': (4, 1, 'RDS(on) against junction temperature (no caption)'), 'cap': (4, 3, 'Capacitance')}, 'rds_t_mohm': True, 'skip': {'gate': 'No gate-charge figure of the sheet could be read.'}}
+ambiguity: document|rg_ohm|the gate resistance is printed as 1402 ohm; with 10 ohm outside the switching times of the table would follow from it|as printed
+channel: {'transfer': (3, 1, 'ID vs. VGS', 'VDS 10 V', (-55, 25, 150)), 'way': {'tol': 0.006, 'crossing': True}, 'output': (3, 0, 'ID vs. VDS', (5.0, 2.0, 1.5, 1.4, 1.3, 1.2, 1.1, 1.0), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.006, 'crossing': True}}
+theta_ja_K_W|1|//305|1|junction to ambient, steady state, on a 1 in2 1 oz copper pad
+ciss_pF|2|/54/|1|VDS 16 V, VGS 0 V, f 1 MHz
+coss_pF|2|/9.7/|1|VDS 16 V, VGS 0 V, f 1 MHz
+crss_pF|2|/5.5/|1|VDS 16 V, VGS 0 V, f 1 MHz
+qg_nC|2|/1.4/|1|VDS 16 V, ID 0.2 A, VGS 4.5 V
+qgs_nC|2|/0.15/|1|VDS 16 V, ID 0.2 A, VGS 4.5 V
+qgd_nC|2|/0.5/|1|VDS 16 V, ID 0.2 A, VGS 4.5 V
+td_on_ns|2|/26/|1|VDD 10 V, VGS 5 V, ID 0.2 A, RL 50 ohm, RG 10 ohm
+tr_ns|2|/66/|1|VDD 10 V, VGS 5 V, ID 0.2 A, RL 50 ohm, RG 10 ohm
+td_off_ns|2|/82/|1|VDD 10 V, VGS 5 V, ID 0.2 A, RL 50 ohm, RG 10 ohm
+tf_ns|2|/280/|1|VDD 10 V, VGS 5 V, ID 0.2 A, RL 50 ohm, RG 10 ohm
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±8|1|TA 25 C
+id_A|1|//0.9|1|continuous, TA 25 C
+idm_A|1|//3.6|1|pulsed
+pd_W|1|//0.4|1|TA 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.4/0.68/1|1|VDS = VGS, ID 250 uA
+igss_nA|2|//10|1000|VGS 8 V, VDS 0 V
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+rds_on_mohm|2|//310|1|VGS 4.5 V, ID 0.2 A, TJ 25 C
+rds_on_2V5_mohm|2|//420|1|VGS 2.5 V, ID 0.2 A, TJ 25 C
+rds_on_1V8_mohm|2|//890|1|VGS 1.8 V, ID 0.2 A, TJ 25 C
+body_diode_vf_V|2|//1.5|1|IS 1 A, VGS 0 V, TJ 25 C
+trr_ns|2|/75/|1|IF 0.8 A, di/dt 15 A/us
+qrr_nC|2|/9.5/|1|IF 0.8 A, di/dt 15 A/us
+rg_ohm|2|/1402/|1|VGS 0 V, VDS 0 V, f 1 MHz
+
+# LP2309LT1G
+file: lcsc/C383253
+polarity: P
+package: LRC_SOT23
+pkg_page: 5
+revision: Rev.D Oct. 2018
+family: LRC LP series MOSFET; the sheet names no cell technology
+ambiguity_a: document|pd_W theta_ja_K_W|1.4 W and 225 K/W together mean a rise of 315 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time|the printed values
+curves: {'diode_t': (150, 25, -55), 'temp': '4.5/1.4 10/1.8', 'vgs_current': 'ID 1 A', 'vgs_t': (-55, 25, 150), 'figures': {'diode': (3, 2, 'IS,Diode Forward Current(A) 0.001 0.01 0 against VSD,Diode forward Voltage(V)'), 'rds_t': (4, 0, 'RDS(on) against junction temperature (no caption)'), 'rds_v': (4, 1, 'RDS(on) against VGS (no caption)'), 'cap': (4, 3, 'Capacitance')}, 'rds_t_mohm': True, 'skip': {'gate': 'No gate-charge figure of the sheet could be read.'}}
+channel: {'transfer': (3, 1, 'ID vs. VGS', 'the figure states no VDS', (-55, 25, 150)), 'way': {'tol': 0.006, 'crossing': True}, 'output': (3, 0, 'ID vs. VDS', (5.0, 4.0, 3.0, 2.8, 2.6)), 'output_way': {'tol': 0.006, 'crossing': True}}
+rds_on_mohm|2|/170/215|1|VGS 10 V, ID 1.8 A, TJ 25 C
+rds_on_4V5_mohm|2|/200/260|1|VGS 4.5 V, ID 1.4 A, TJ 25 C
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//10|1|VDS 60 V, VGS 0 V
+theta_ja_K_W|1|//225|1|junction to ambient, steady state, 1 in2 FR-4 board, 2 oz copper
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//1.9|1|continuous, TA 25 C
+id_70C_A|1|//1.5|1|continuous, TA 70 C
+idm_A|1|//7.6|1|pulsed
+pd_W|1|//1.4|1|TA 25 C
+pd_70C_W|1|//0.9|1|TA 70 C
+tj_max_C|1|//150|1|junction temperature
+theta_ja_10s_K_W|1|//170|1|junction to ambient, t < 10 s
+theta_jc_K_W|1|//90|1|junction to case; face not stated
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1//3|1|VDS = VGS, ID 250 uA
+body_diode_vf_V|2|//1.2|1|IS 1.2 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/358/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/23/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/17/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_nC|2|/6.3/|1|VDS 48 V, ID 1 A, VGS 4.5 V
+qgs_nC|2|/2.3/|1|VDS 48 V, ID 1 A, VGS 4.5 V
+qgd_nC|2|/1.8/|1|VDS 48 V, ID 1 A, VGS 4.5 V
+td_on_ns|2|/20/|1|VDS 30 V, VGS 10 V, ID 1 A, RL 30 ohm, RG 3.3 ohm
+tr_ns|2|/33.1/|1|VDS 30 V, VGS 10 V, ID 1 A, RL 30 ohm, RG 3.3 ohm
+td_off_ns|2|/5.2/|1|VDS 30 V, VGS 10 V, ID 1 A, RL 30 ohm, RG 3.3 ohm
+tf_ns|2|/3.8/|1|VDS 30 V, VGS 10 V, ID 1 A, RL 30 ohm, RG 3.3 ohm
+
+# LP2371LT1G
+file: lcsc/C5273712
+polarity: P
+package: LRC_SOT23
+pkg_page: 6
+revision: Rev.B Dec. 2020
+family: LRC LP series trench MOSFET
+ambiguity_a: document|pd_W theta_ja_K_W|1.3 W and 166 K/W together mean a rise of 216 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time|the printed values
+curves: {'ends': {(3, 176.1, 547.7): (('linear', 0.2, 1.2), ('log', 0.002, 20.0))}, 'diode_t': (150, 25, -55), 'vgs_current': 'ID 1 A', 'vgs_t': (-55, 25, 150), 'temp': '4.5/0.9 10/1', 'figures': {'diode': (3, 2, 'IS(A) 0.002 0.02 0.2 20 2 against VSD(V)'), 'rds_v': (3, 3, 'RDSON vs. VGS'), 'rds_t': (4, 0, 'RDS(on) against junction temperature (no caption)'), 'cap': (4, 3, 'Capacitance')}, 'rds_t_mohm': True, 'skip': {'gate': 'No gate-charge figure of the sheet could be read.'}, 'crossing': 'vertices'}
+channel: {'transfer': (3, 1, 'ID vs. VGS', 'VDS 10 V', (-55, 25, 150)), 'way': {'tol': 0.006, 'crossing': 'vertices'}, 'output': (3, 0, 'ID vs. VDS', (10.0, 4.0, 3.5, 3.0, 2.5), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.006, 'crossing': 'vertices'}}
+vds_max_V|1|//100|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//1|1|continuous, TA 25 C
+id_70C_A|1|//0.8|1|continuous, TA 70 C
+idm_A|1|//2.6|1|pulsed
+pd_W|1|//1.3|1|TA 25 C
+pd_70C_W|1|//0.8|1|TA 70 C
+tj_max_C|1|//150|1|junction temperature
+theta_ja_10s_K_W|1|//100|1|junction to ambient, t < 10 s
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1//3.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 80 V, VGS 0 V
+idss_55C_uA|2|//25|1|VDS 80 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|2|//1.4|1000|VGS 10 V, ID 1 A, TJ 25 C
+rds_on_mohm|2|//1.5|1000|VGS 4.5 V, ID 0.9 A, TJ 25 C
+body_diode_vf_V|2|/0.81/1.3|1|IS 0.8 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/472/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/18.6/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/14.4/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/4/|1|VDS 50 V, ID 1 A, VGS 4.5 V
+qgs_nC|2|/1.6/|1|VDS 50 V, ID 1 A, VGS 4.5 V
+qgd_nC|2|/1.2/|1|VDS 50 V, ID 1 A, VGS 4.5 V
+td_on_ns|2|/3.6/|1|VDS 50 V, VGS 10 V, ID 1 A, RL 50 ohm, RG 6.2 ohm
+tr_ns|2|/1.1/|1|VDS 50 V, VGS 10 V, ID 1 A, RL 50 ohm, RG 6.2 ohm
+td_off_ns|2|/19.9/|1|VDS 50 V, VGS 10 V, ID 1 A, RL 50 ohm, RG 6.2 ohm
+tf_ns|2|/1.9/|1|VDS 50 V, VGS 10 V, ID 1 A, RL 50 ohm, RG 6.2 ohm
+theta_ja_K_W|1|//166|1|junction to ambient, steady state
+
+# LP3401LT1G
+file: lcsc/C81618
+polarity: P
+package: LRC_SOT23_INCH
+pkg_page: 5
+revision: Rev.A
+family: LRC LP series trench MOSFET
+ambiguity_a: document|pd_W theta_ja_K_W|1.4 W and 125 K/W together mean a rise of 175 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time|the printed values
+ambiguity: document|idss_uA|the unit of IDSS is printed as V|5 uA, the unit used for this row in the sheets of the same maker
+curves: {'figures': {'rds_t': (3, 3, 'FIG.4 On-Resistance vs. Junction Temperature'), 'diode': (4, 1, 'FIG.6 Body-Diode Characteristics')}, 'crossing': True, 'tol': 0.008, 'temp': '2.5/1 4.5/3.5 10/3.5', 'diode_t': (125, 25), 'skip': {'gate': 'The sheet has no gate-charge figure.', 'cap': 'The sheet has no capacitance figure.', 'rds_v': 'FIG.5 reads 140 mohm at VGS 10 V and TJ 25 C, twice the 70 mohm maximum of the table; not taken over.'}, 'labels': {'diode': 'in the legend below the figure'}}
+channel: {'transfer': (3, 1, 'FIG.2 Transfer Characteristics', 'VDS 5 V', (25, 125))}
+ambiguity_b: document|rds_on_10V_mohm|FIG.5 reads 140 mohm at VGS 10 V and TJ 25 C and FIG.3 about 145 mohm, twice the 70 mohm maximum of the table|the table
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+theta_ja_K_W|1|/85/125|1|junction to ambient, steady state
+idss_uA|2|//5|1|VDS 24 V, VGS 0 V
+rds_on_10V_mohm|2|//70|1|VGS 10 V, ID 4.2 A, TJ 25 C
+rds_on_mohm|2|//80|1|VGS 4.5 V, ID 4 A, TJ 25 C
+rds_on_2V5_mohm|2|//120|1|VGS 2.5 V, ID 1 A, TJ 25 C
+qg_nC|2|/9.4/|1|VDS 15 V, ID 4 A, VGS 4.5 V
+qgs_nC|2|/2/|1|VDS 15 V, ID 4 A, VGS 4.5 V
+qgd_nC|2|/3/|1|VDS 15 V, ID 4 A, VGS 4.5 V
+trr_ns|2|/20.2/|1|IF 4 A, di/dt 100 A/us
+qrr_nC|2|/11.2/|1|IF 4 A, di/dt 100 A/us
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±12|1|TA 25 C
+id_A|1|//4.2|1|continuous, TA 25 C
+id_75C_A|1|//3.5|1|continuous, TA 75 C
+idm_A|1|//30|1|pulsed
+pd_W|1|//1.4|1|TA 25 C
+pd_75C_W|1|//1.00|1|TA 75 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_10s_K_W|1|/65/90|1|junction to ambient, t < 10 s
+theta_jl_K_W|1|/43/60|1|junction to lead, foot or solder point, steady state
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.7/1/1.3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 12 V, VDS 0 V
+gfs_S|2|7/11/|1|VDS 5 V, ID 5 A
+body_diode_vf_V|2|/0.75/1|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/954/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/115/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/77/|1|VDS 15 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/6.3/|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 6 ohm
+tr_ns|2|/3.2/|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 6 ohm
+td_off_ns|2|/38.2/|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 6 ohm
+tf_ns|2|/12/|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 6 ohm
+rg_ohm|2|/6/|1|f 1 MHz
+is_A|2|//2.2|1|continuous body diode current
+
+# LP3407LT1G
+file: lcsc/C49583
+polarity: P
+package: LRC_SOT23_INCH
+pkg_page: 6
+revision: Rev .O
+family: LRC LP series trench MOSFET
+ambiguity_a: document|pd_W theta_ja_K_W|1.4 W and 125 K/W together mean a rise of 175 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time|the printed values
+curves: {'temp': '10/4 4.5/3', 'vgs_current': 'ID 4 A', 'vgs_t': (25, 125), 'diode_t': (125, 25), 'gate_at': 'VDS 15 V, ID 4 A', 'figures': {'output': (3, 0, 'Fig 1: On-Region Characteristics (Note E)'), 'transfer': (3, 1, 'Figure 2: Transfer Characteristics (Note E)'), 'rds_t': (3, 3, 'Figure 4: On-Resistance vs. Junction Temperature 18'), 'rds_v': (3, 4, 'Figure 5: On-Resistance vs. Gate-Source Voltage'), 'diode': (3, 5, 'Figure 6: Body-Diode Characteristics (Note E)'), 'gate': (4, 0, 'Figure 7: Gate-Charge Characteristics'), 'cap': (4, 1, 'Figure 8: Capacitance Characteristics')}}
+channel: {'transfer': (3, 1, 'Figure 2: Transfer Characteristics (Note E)', 'VDS 5 V', (25, 125)), 'way': {'tol': 0.006, 'crossing': True}, 'pieces': True, 'output': (3, 0, 'Fig 1: On-Region Characteristics (Note E)', (10.0, 6.0, 4.5, 4.0, 3.5), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.006, 'crossing': True}}
+cut: {'transfer_25C': (0, 'the curve is read up to 20 A; the last piece of the line, up to 30 A, was not found among the lines of the drawing')}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//4.1|1|continuous, TA 25 C
+id_70C_A|1|//3.5|1|continuous, TA 70 C
+idm_A|1|//25|1|pulsed
+pd_W|1|//1.4|1|TA 25 C
+pd_70C_W|1|//0.9|1|TA 70 C
+theta_ja_K_W|1|/100/125|1|junction to ambient, steady state
+theta_ja_10s_K_W|1|/70/90|1|junction to ambient, t < 10 s
+theta_jl_K_W|1|/63/80|1|junction to lead, foot or solder point, steady state
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1/2/3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 24 V, VGS 0 V
+idss_55C_uA|2|//5|1|VDS 24 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|2|//70|1|VGS 10 V, ID 4.1 A, TJ 25 C
+rds_on_10V_125C_mohm|2|//95|1|VGS 10 V, ID 4.1 A, TJ 125 C
+rds_on_mohm|2|//100|1|VGS 4.5 V, ID 3 A, TJ 25 C
+gfs_S|2|/10/|1|VDS 5 V, ID 4 A
+body_diode_vf_V|2|/0.7/1|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|415/520/625|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|70/100/130|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|40/65/90|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|7.4/9.2/11|1|VDS 15 V, ID 4 A, VGS 10 V
+qg_nC|2|3.7/4.6/6|1|VDS 15 V, ID 4 A, VGS 4.5 V
+qgs_nC|2|1.3/1.6/1.9|1|VDS 15 V, ID 4 A, VGS 10 V
+qgd_nC|2|1.3/2.2/3.1|1|VDS 15 V, ID 4 A, VGS 10 V
+td_on_ns|2|/7.5/|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 3 ohm
+tr_ns|2|/5.5/|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 3 ohm
+td_off_ns|2|/19/|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 3 ohm
+tf_ns|2|/7/|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 3 ohm
+trr_ns|2|8.8/11/13|1|IF 4 A, di/dt 100 A/us
+qrr_nC|2|4/5.3/6.4|1|IF 4 A, di/dt 100 A/us
+rg_ohm|2|3.5/7.5/11.5|1|VGS 0 V, VDS 0 V, f 1 MHz
+is_A|2|//2|1|continuous body diode current
+
+# LSI1012XT1G
+file: lcsc/C383275
+polarity: N
+package: LRC_SC89
+pkg_page: 5
+revision: Rev.D Jan. 2021
+family: LRC LSI series MOSFET; the sheet names no cell technology
+curves: {'diode_t': (150, 25, -55), 'vgs_current': 'ID 0.6 A', 'vgs_t': (-55, 25, 150), 'temp': '2.5/0.5 4.5/0.6', 'figures': {'diode': (3, 2, 'IS Diode Forward Current(A) 0.001 0.01 0 against VSD Diode Forward Voltage(V)'), 'rds_v': (4, 0, 'RDS(on) against VGS (no caption)'), 'rds_t': (4, 1, 'RDS(on) against junction temperature (no caption)'), 'cap': (4, 3, 'Capacitance')}, 'rds_t_mohm': True, 'skip': {'gate': 'No gate-charge figure of the sheet could be read.'}}
+channel: {'transfer': (3, 1, 'ID vs. VGS', 'VDS 10 V', (-55, 25, 150)), 'way': {'tol': 0.006, 'crossing': True}, 'output': (3, 0, 'ID vs. VDS', (3.0, 2.5, 2.0, 1.5, 1.4, 1.3, 1.2), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.006, 'crossing': True}}
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±6|1|TA 25 C
+id_A|1|//500|0.001|continuous, steady state, TA 25 C
+id_85C_A|1|//350|0.001|continuous, steady state, TA 85 C
+id_5s_A|1|//600|0.001|t 5 s, TA 25 C
+id_5s_85C_A|1|//400|0.001|t 5 s, TA 85 C
+idm_A|1|//1000|0.001|pulsed
+is_A|1|//250|0.001|continuous body diode current, steady state
+pd_W|1|//250|0.001|TA 25 C, steady state
+pd_85C_W|1|//140|0.001|TA 85 C, steady state
+pd_5s_W|1|//275|0.001|TA 25 C, t 5 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+qg_nC|2|/750/|0.001|VDS 10 V, ID 0.25 A, VGS 4.5 V
+qgs_nC|2|/75/|0.001|VDS 10 V, ID 0.25 A, VGS 4.5 V
+qgd_nC|2|/225/|0.001|VDS 10 V, ID 0.25 A, VGS 4.5 V
+td_on_ns|2|/5/|1|VDD 10 V, VGS 4.5 V, ID 0.2 A, RL 47 ohm, RG 10 ohm
+tr_ns|2|/5/|1|VDD 10 V, VGS 4.5 V, ID 0.2 A, RL 47 ohm, RG 10 ohm
+td_off_ns|2|/25/|1|VDD 10 V, VGS 4.5 V, ID 0.2 A, RL 47 ohm, RG 10 ohm
+tf_ns|2|/11/|1|VDD 10 V, VGS 4.5 V, ID 0.2 A, RL 47 ohm, RG 10 ohm
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.45//0.9|1|VDS = VGS, ID 250 uA
+igss_nA|2|/0.5/1|1000|VGS 4.5 V, VDS 0 V
+idss_uA|2|/0.3/100|0.001|VDS 20 V, VGS 0 V
+idss_85C_uA|2|//5|1|VDS 20 V, VGS 0 V, TJ 85 C
+rds_on_mohm|2|/0.41/0.7|1000|VGS 4.5 V, ID 0.6 A, TJ 25 C
+rds_on_2V5_mohm|2|/0.53/0.85|1000|VGS 2.5 V, ID 0.5 A, TJ 25 C
+rds_on_1V8_mohm|2|/0.7/1.25|1000|VGS 1.8 V, ID 0.35 A, TJ 25 C
+body_diode_vf_V|2|/0.8/1.2|1|IS 0.15 A, VGS 0 V, TJ 25 C

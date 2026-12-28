@@ -1,0 +1,279 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TK10A80E",
+ "manufacturer": "Toshiba",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "800 V N-channel MOSFET in TO-220SIS; 0.7 / 1 ohm typ/max at VGS 10 V, Qg 46 nC at 10 V, VGS max 30 V, 10 A continuous.",
+ "family": "Toshiba TK series, silicon N-channel MOS (pi-MOS)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8fc52c641c239856c8b41f31ea2613d4.pdf?productCode=C5379814",
+   "revision": "2014-03-04",
+   "retrieved": "2026-12-25",
+   "sha256": "420131ca279c5be4e5ff943a11c93a358ac3a5564ffab62e7bc70ea21e5bdf3d"
+  }
+ ],
+ "package": {
+  "name": "TO-220SIS (Toshiba 2-10U1S)",
+  "body_mm": [
+   10.0,
+   4.5,
+   15.3
+  ],
+  "pins": {
+   "1": "G",
+   "2": "D",
+   "3": "S"
+  },
+  "note": "Through-hole, full-pack body.",
+  "loc": "p. 8 outline TO-220SIS: 10 +-0.3 wide, 4.5 +-0.2 thick, 15 +-0.3 high; leads in line at 2.54 mm, 0.69 x 0.64 mm; pins from p. 1. The height in body_mm, 15.3 mm, is the maximum",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 800.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vgs_max_V": {
+   "max": 30.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "id_A": {
+   "max": 10.0,
+   "cond": "continuous, TC 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "idm_A": {
+   "max": 30.0,
+   "cond": "pulsed",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "pd_tc25_W": {
+   "max": 50.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "eas_J": {
+   "max": 0.454,
+   "cond": "single pulse, VDD 90 V, L 8.3 mH, RG 25 ohm, TJ 25 C at the start",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "ias_A": {
+   "max": 10.0,
+   "cond": "single pulse, VDD 90 V, L 8.3 mH, RG 25 ohm, TJ 25 C at the start",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "is_A": {
+   "max": 10.0,
+   "cond": "continuous body diode current",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ism_A": {
+   "max": 30.0,
+   "cond": "pulsed body diode current",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "channel temperature, under \"Absolute Maximum Ratings\"",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_jc_K_W": {
+   "max": 2.5,
+   "cond": "maximum; face not stated",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 62.5,
+   "cond": "maximum",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "igss_nA": {
+   "max": 1000.0,
+   "cond": "VGS 30 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 10.0,
+   "cond": "VDS 640 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "bvdss_V": {
+   "min": 800.0,
+   "cond": "VGS 0 V, ID 10 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 2.5,
+   "max": 4.0,
+   "cond": "VDS 10 V, ID 1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 700.0,
+   "max": 1000.0,
+   "cond": "VGS 10 V, ID 5 A, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 2000.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 15.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 150.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rg_ohm": {
+   "typ": 3.5,
+   "cond": "gate resistance",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 40.0,
+   "cond": "VDD 400 V, ID 5 A, VGS 0 to 10 V, RG 25 ohm, RL 80 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "t_on_ns": {
+   "typ": 80.0,
+   "cond": "VDD 400 V, ID 5 A, VGS 0 to 10 V, RG 25 ohm, RL 80 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 35.0,
+   "cond": "VDD 400 V, ID 5 A, VGS 0 to 10 V, RG 25 ohm, RL 80 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "t_off_ns": {
+   "typ": 140.0,
+   "cond": "VDD 400 V, ID 5 A, VGS 0 to 10 V, RG 25 ohm, RL 80 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 46.0,
+   "cond": "VDS 400 V, ID 10 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 13.0,
+   "cond": "VDS 400 V, ID 10 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 18.0,
+   "cond": "VDS 400 V, ID 10 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "max": 1.7,
+   "cond": "IS 10 A, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "trr_ns": {
+   "typ": 1200.0,
+   "cond": "IF 10 A, VGS 0 V, di/dt 100 A/us",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qrr_nC": {
+   "typ": 12000.0,
+   "cond": "IF 10 A, VGS 0 V, di/dt 100 A/us",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "irrm_A": {
+   "typ": 24.0,
+   "cond": "IF 10 A",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The figures of this sheet are pictures and were not read."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "The figures of this sheet are pictures and were not read."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "The figures of this sheet are pictures and were not read."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "The figures of this sheet are pictures and were not read."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "The figures of this sheet are pictures and were not read."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "No Coss curve to integrate."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives no hole or land pattern."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the absolute maximum of the junction is given. See tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "Read from a distributor's copy of the sheet (2014-03-04); the maker may have issued a later one."
+ ]
+}

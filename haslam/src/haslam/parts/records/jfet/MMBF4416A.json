@@ -1,0 +1,137 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MMBF4416A",
+ "manufacturer": "onsemi",
+ "class": "jfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "MMBF4416A: N-channel RF JFET, 35 V, SOT-23-3 (onsemi CASE 318BM).",
+ "family": "onsemi MMBF4416A, N-channel RF JFET",
+ "variants": [
+  {
+   "mpn": "MMBF4416A",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mmbf4416a-d.pdf",
+   "revision": "August, 2022 − Rev. 2",
+   "retrieved": "2026-12-25",
+   "sha256": "ca546438abe4b3b905cd60ffacab266a71c9a74e9b1feb03ea51e74524bb5661"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-3 (onsemi CASE 318BM)",
+  "pins": {
+   "1": "D",
+   "2": "S",
+   "3": "G"
+  },
+  "src": "ds",
+  "loc": "p. 1 ordering information"
+ },
+ "params": {
+  "vgd_max_V": {
+   "max": 35.0,
+   "cond": "absolute maximum, gate to drain and source, reverse",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ig_max_mA": {
+   "max": 10.0,
+   "cond": "absolute maximum, forward gate current",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vgs_off_V": {
+   "min": 2.5,
+   "max": 6.0,
+   "cond": "VDS 15 V, ID 1 nA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_mA": {
+   "min": 5.0,
+   "max": 15.0,
+   "cond": "VDS 15 V (the sheet prints VGS = 15 V)",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 0.1,
+   "cond": "VGS 20 V reverse, VDS 0",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "gfs_S": {
+   "min": 0.0045,
+   "max": 0.0075,
+   "cond": "VDS 15 V, VGS 0, 1 kHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ciss_pF": {
+   "max": 4.0,
+   "cond": "VDS 15 V, VGS 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "crss_pF": {
+   "max": 0.8,
+   "cond": "VDS 15 V, VGS 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.225,
+   "cond": "ambient 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating junction and storage temperature, printed in the absolute maximum table",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 556.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "rds_on_ohm",
+   "reason": "The sheet gives no on resistance."
+  },
+  {
+   "key": "noise_nV_rtHz",
+   "reason": "The sheet gives no noise voltage density."
+  },
+  {
+   "key": "id_vs_vgs",
+   "reason": "The sheet has no such figure."
+  },
+  {
+   "key": "id_vs_vds",
+   "reason": "The sheet has no such figure."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet names the case and draws no outline."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

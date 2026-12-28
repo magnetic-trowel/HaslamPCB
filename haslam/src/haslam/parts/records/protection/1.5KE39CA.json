@@ -1,0 +1,197 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "1.5KE39CA",
+ "manufacturer": "DOWO (Dongwo Electronics)",
+ "class": "protection",
+ "status": "research record",
+ "summary": "1.5KE39CA: 33.3 V 1500 W bidirectional TVS diode in DO-201 axial; stand-off 33.3 V, clamps at 53.9 V max at 27.83 A (10/1000 us pulse), 980 pF.",
+ "family": "DOWO (Dongwo Electronics) 1.5KE, TVS diode, 1500 W 10/1000 us",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/116bd5122ca8a9f7af3d57cf0f9f69ef.pdf?productCode=C294199",
+   "revision": "1.5KE Series",
+   "retrieved": "2026-12-25",
+   "sha256": "332c6c4e0f3105cad6c3ebe04efad41f8c70a51ed9d9fd9c29c5f96f7b251061"
+  }
+ ],
+ "package": {
+  "name": "DO-201 axial (DOWO)",
+  "body_mm": [
+   9.53,
+   5.3,
+   5.3
+  ],
+  "loc": "p. 1 outline: body 7.24-9.53 mm long, 4.79-5.30 mm in diameter, maxima; leads 0.97-1.07 mm in diameter, 25.40 mm long; no hole pattern is printed",
+  "note": "Axial part with wire leads. Pin 1 is the cathode band; bidirectional types have no band.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 33.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 37.05,
+   "max": 40.95,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "33.3 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 27.83,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 1500.0,
+   "cond": "10/1000 us pulse, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 6.5,
+   "cond": "steady state, leads at 75 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction temperature range",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "cj_pF": {
+   "typ": 980.0,
+   "cond": "0 V, 1 MHz, 25 C, typical of the series at this voltage",
+   "src": "ds",
+   "loc": "p. 2 Figure 6 typical junction capacitance, the bidirectional lines at VBR 39 V, the middle of its limits",
+   "method": "digitized",
+   "uncertainty": "read by eye from a picture, straight in log-log, about 15 %"
+  },
+  "vclamp_V": {
+   "max": 53.9,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 27.83,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     40.95
+    ],
+    [
+     27.83,
+     53.9
+    ]
+   ],
+   "cond": "10/1000 us pulse, maxima; the first point is the highest VBR at its test current",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     980.0
+    ],
+    [
+     33.3,
+     414.0
+    ]
+   ],
+   "cond": "1 MHz, 25 C, typical; two points, 0 V and VR, taken as the stand-off voltage",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure",
+   "uncertainty": "read by eye from a picture, straight in log-log, about 15 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "esd_contact_kV",
+   "reason": "The sheet gives no ESD rating in its tables."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives no thermal resistance to ambient."
+  },
+  {
+   "key": "ifsm_A",
+   "reason": "The sheet gives it for unidirectional types only."
+  },
+  {
+   "key": "vf_V",
+   "reason": "The sheet gives it for unidirectional types only."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "P. 1 outline: body 7.24-9.53 mm long, 4.79-5.30 mm in diameter, maxima; leads 0.97-1.07 mm in diameter, 25.40 mm long; no hole pattern is printed."
+  }
+ ],
+ "notes": [
+  "The table is for 25 C. The surge ratings are for a single pulse, derated above 25 C by the pulse derating curve."
+ ]
+}

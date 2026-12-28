@@ -1,0 +1,202 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "P4SMA33A",
+ "manufacturer": "Eaton",
+ "class": "protection",
+ "status": "research record",
+ "summary": "P4SMA33A: 28.2 V 400 W unidirectional TVS diode in SMA; stand-off 28.2 V, clamps at 45.7 V max at 9 A (10/1000 us pulse).",
+ "family": "Eaton P4SMA, TVS diode, 400 W 10/1000 us",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e725fdc6ca918189113839215fa79ca1.pdf?productCode=C37272851",
+   "revision": "P4SMA, Technical Data 11211, Effective March 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "c73dbb35a0a53b5567cd585dd67bd83dc0a8844ae99cdb29558834fa5feb457a"
+  }
+ ],
+ "package": {
+  "name": "SMA (Eaton)",
+  "body_mm": [
+   4.4,
+   2.8,
+   2.44
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.15,
+    0,
+    2.0,
+    1.8
+   ],
+   [
+    2,
+    2.15,
+    0,
+    2.0,
+    1.8
+   ]
+  ],
+  "loc": "p. 2 pad layout: pads 2.00 x 1.80 mm, gap 2.30 mm; body middles of the table, height maximum",
+  "note": "Pin 1 is the cathode band; bidirectional types have no band.",
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 28.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 31.4,
+   "max": 34.7,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "28.2 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 9.0,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 400.0,
+   "cond": "10/1000 us pulse, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 3.3,
+   "cond": "steady state, lead at 75 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction temperature range",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 120.0,
+   "cond": "typical",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "ifsm_A": {
+   "max": 60.0,
+   "cond": "8.3 ms half sine wave",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 5.0,
+   "cond": "100 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 45.7,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 9.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     34.7
+    ],
+    [
+     9.0,
+     45.7
+    ]
+   ],
+   "cond": "10/1000 us pulse, maxima; the first point is the highest VBR at its test current",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "esd_contact_kV",
+   "reason": "The sheet gives no ESD rating in its tables."
+  },
+  {
+   "key": "cj_pF",
+   "reason": "The sheet gives no capacitance."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet gives no capacitance."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "The table is for 25 C. The surge ratings are for a single pulse, derated above 25 C by the pulse derating curve."
+ ]
+}

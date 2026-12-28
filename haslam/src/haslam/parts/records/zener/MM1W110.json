@@ -1,0 +1,166 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MM1W110",
+ "manufacturer": "Zhuhai Hongjiacheng (R+O)",
+ "class": "zener",
+ "status": "research record",
+ "summary": "MM1W110: 110 V, 104 to 116 V, 1 W Zener diode, SOD-123, at most 450 ohm at 2.3 mA.",
+ "family": "Zhuhai Hongjiacheng (R+O) MM1W3V3 to MM1W330, silicon Zener diode, 1 W",
+ "variants": [
+  {
+   "mpn": "MM1W110",
+   "note": "this record; the series is one record per type"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/077faed2dc2c01fa087e9a56234c9cca.pdf?productCode=C22435086",
+   "revision": "MM1W3V3 THRU MM1W330, Rev:2.1",
+   "retrieved": "2026-12-25",
+   "sha256": "cf075e0c300108c6ea1551b5e4dd9ebb79ea55e1648137fb9ac4fb2599fc0db5",
+   "note": "copy of the maker's sheet kept by LCSC under C22435086"
+  }
+ ],
+ "params": {
+  "vz_V": {
+   "min": 104.0,
+   "typ": 110.0,
+   "max": 116.0,
+   "cond": "2.3 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vz_at_mA": {
+   "typ": 2.3,
+   "cond": "test current of vz_V and zz_ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "zz_ohm": {
+   "max": 450.0,
+   "cond": "2.3 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "VR 84 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ir_at_V": {
+   "typ": 84.0,
+   "cond": "test voltage of ir_uA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 1.2,
+   "cond": "200 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "max": 200.0,
+   "cond": "test current of vf_V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 1.0,
+   "cond": "case at 75 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 375.0,
+   "cond": "the sheet states no board",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  }
+ },
+ "package": {
+  "name": "SOD-123 (Zhuhai Hongjiacheng)",
+  "body_mm": [
+   2.7,
+   1.6,
+   1.35
+  ],
+  "pins": {
+   "1": "cathode",
+   "2": "anode"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.635,
+    0,
+    0.91,
+    1.22
+   ],
+   [
+    2,
+    1.635,
+    0,
+    0.91,
+    1.22
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 4 outline: B 2.55-2.85, C 1.40-1.80 mm, middles, D 1.35 mm maximum; suggested pads J 0.91 mm least, K (gap) 2.36 mm most, M 1.22 mm least. The band marks the cathode (p. 1 diagram: terminal 1)"
+ },
+ "notes": [
+  "1 W holds for a case at 75 C; with the 375 K/W to ambient of the same table the junction reaches 150 C at 0.33 W in 25 C air."
+ ],
+ "gaps": [
+  {
+   "key": "zzk_ohm",
+   "reason": "the table has no impedance at a low current, although p. 1 defines it"
+  },
+  {
+   "key": "zzk_at_mA",
+   "reason": "the table has no impedance at a low current"
+  },
+  {
+   "key": "tempco_mV_K",
+   "reason": "the sheet gives no temperature coefficient"
+  },
+  {
+   "key": "cj_pF",
+   "reason": "the sheet gives no capacitance"
+  },
+  {
+   "key": "zz_vs_iz",
+   "reason": "the sheet gives one maximum and no figure"
+  },
+  {
+   "key": "vz_vs_iz",
+   "reason": "the sheet draws no breakdown curve"
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "the sheet gives no capacitance"
+  },
+  {
+   "key": "spice_model",
+   "reason": "the sheet names no SPICE model; none was looked for elsewhere"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives only the absolute maximum, tj_abs_max_C."
+  }
+ ]
+}

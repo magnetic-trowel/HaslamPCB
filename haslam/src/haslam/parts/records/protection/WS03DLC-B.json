@@ -1,0 +1,218 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "WS03DLC-B",
+ "manufacturer": "Wayon",
+ "class": "protection",
+ "status": "research record",
+ "summary": "WS03DLC-B: one-line 3.3 V, 1 pF, 20 A bidirectional ESD and surge protection diode in SOD-323; stand-off 3.3 V, clamps at 19 V max at 20 A (8/20 us pulse), 1 pF.",
+ "family": "Wayon WS03DLC-B",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5a296e5a2f85be93d9f362021a0cd01f.pdf?productCode=C607966",
+   "revision": "WS03DLC-B, Document: W0301117, Rev: C",
+   "retrieved": "2026-12-25",
+   "sha256": "bd3f3b456d6064e475cfe84a101b4122c0e459022b220cfe93ddfe9b0215a5ae"
+  }
+ ],
+ "package": {
+  "name": "SOD-323 (Wayon)",
+  "body_mm": [
+   1.7,
+   1.3,
+   1.0
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.1,
+    0,
+    0.8,
+    0.8
+   ],
+   [
+    2,
+    1.1,
+    0,
+    0.8,
+    0.8
+   ]
+  ],
+  "loc": "p. 4 \"Mounting Pad\": pads 0.80 mm square, 3.00 mm over both; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 3.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 4.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "3.3 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 1.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 20.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 350.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 8.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating temperature, symbol TJ",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vclamp_1A_V": {
+   "max": 7.0,
+   "cond": "1 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 19.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 20.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     7.0
+    ],
+    [
+     20.0,
+     19.0
+    ]
+   ],
+   "cond": "8/20 us pulse, maxima",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     0.97
+    ],
+    [
+     0.5,
+     0.94
+    ],
+    [
+     1.0,
+     0.9
+    ],
+    [
+     1.5,
+     0.86
+    ],
+    [
+     2.0,
+     0.83
+    ],
+    [
+     2.5,
+     0.81
+    ]
+   ],
+   "cond": "1 MHz, typical, Figure 4",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "read by eye from a picture, straight in log-log, about 3 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "The feature list also claims ESD protection above 40 kV."
+ ]
+}

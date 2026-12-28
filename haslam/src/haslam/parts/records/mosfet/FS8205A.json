@@ -1,0 +1,253 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FS8205A",
+ "manufacturer": "Fuxin Semiconductor",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "20 V N-channel MOSFET in SOT-23-6L; 18 / 25 mohm typ/max at VGS 4.5 V, Qg 11 nC at 4.5 V, VGS max 12 V, 6 A continuous.",
+ "family": "FS8205A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5d5d336ed528176185784e3faf8fb551.pdf?productCode=C908265",
+   "revision": "Ver2.1",
+   "retrieved": "2026-12-22",
+   "sha256": "7896e3ce79a3accfd6cd8b7aecd420c72c173cef8ff2e552fa03e6c9bd67e796"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6L (Fuxin), dual with common drain",
+  "body_mm": [
+   2.92,
+   1.6,
+   1.25
+  ],
+  "pins": {
+   "1": "S1",
+   "2": "D1/D2",
+   "3": "S2",
+   "4": "G2",
+   "5": "D1/D2",
+   "6": "G1"
+  },
+  "loc": "p. 4 SOT-23-6L Package Information: D and E1 middles, height A maximum. Pin functions from the marking drawing on p. 1 (dot at S1)",
+  "note": "The sheet gives no land pattern. The two drains are joined inside.",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 20.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vgs_max_V": {
+   "max": 12.0,
+   "min": -12.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "id_A": {
+   "max": 6.0,
+   "cond": "continuous, TA 25 C; the sheet names no board",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "idm_A": {
+   "max": 25.0,
+   "cond": "pulsed",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "pd_W": {
+   "max": 1.5,
+   "cond": "TA 25 C; the sheet names no board",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction and storage temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "bvdss_V": {
+   "min": 20.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS 20 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VGS 12 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 0.5,
+   "max": 1.2,
+   "cond": "VDS = VGS, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 18.0,
+   "max": 25.0,
+   "cond": "VGS 4.5 V, ID 6 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_2V5_mohm": {
+   "typ": 23.0,
+   "max": 32.0,
+   "cond": "VGS 2.5 V, ID 5 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "gfs_S": {
+   "min": 9.0,
+   "cond": "VDS 5 V, ID 7 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 800.0,
+   "cond": "VDS 8 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 155.0,
+   "cond": "VDS 8 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 125.0,
+   "cond": "VDS 8 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 11.0,
+   "cond": "VDS 10 V, ID 4 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 2.3,
+   "cond": "VDS 10 V, ID 4 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 2.5,
+   "cond": "VDS 10 V, ID 4 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 13.0,
+   "cond": "VDD 10 V, ID 1 A, VGS 4 V, RG 10 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 54.0,
+   "cond": "as td_on_ns",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 18.0,
+   "cond": "as td_on_ns",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 11.0,
+   "cond": "as td_on_ns",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "max": 1.2,
+   "cond": "VGS 0 V, IS 4 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "Drawn on p. 3 as a small picture (not vector lines); not read."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "Drawn on p. 3 as a small picture (not vector lines); not read."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "Not in the table; the capacitance figure is a small picture and was not read."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "Drawn on p. 3 as a small picture (not vector lines); not read."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "The sheet has no RDS(on) against VGS figure."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "The sheet has no body-diode figure."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "The sheet gives no reverse-recovery charge."
+  },
+  {
+   "key": "theta_jc_K_W",
+   "reason": "The sheet gives no thermal resistance, only the power pd_W."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives no land pattern."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives no thermal resistance, only the power pd_W."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "notes": [
+  "Two transistors with a common drain in one package, made for the protection switch of a lithium cell: every value is taken as that of one of them; the sheet does not say so for current and power. Several makers sell an FS8205A or 8205A with other values."
+ ]
+}

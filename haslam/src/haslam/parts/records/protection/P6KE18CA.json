@@ -1,0 +1,180 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "P6KE18CA",
+ "manufacturer": "Good-Ark",
+ "class": "protection",
+ "status": "research record",
+ "summary": "P6KE18CA: 15.3 V 600 W bidirectional TVS diode in DO-204AC; stand-off 15.3 V, clamps at 25.2 V max at 23.8 A (10/1000 us pulse).",
+ "family": "Good-Ark P6KE, TVS diode, 600 W 10/1000 us",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e4574aea0fb05b3fe5276c81fa5b5868.pdf?productCode=C280388",
+   "revision": "P6KE6.8 thru P6KE550CA, pages 582 to 585",
+   "retrieved": "2026-12-25",
+   "sha256": "811b500c5c66e88843b63ef47838bd3bd8aa528f4b9dd7d5ce21e9df92e814a4"
+  }
+ ],
+ "package": {
+  "name": "DO-204AC (DO-15) (Good-Ark)",
+  "body_mm": [
+   6.7,
+   3.2,
+   3.2
+  ],
+  "loc": "p. 1 outline: body 5.8-7.6 mm long, 2.6-3.6 mm across (the drawing gives 0.230-0.300 and 0.104-0.140 inch), leads 0.7-0.9 mm; axial leads, no land pattern is printed",
+  "note": "Pin 1 is the cathode band; bidirectional types have no band.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 15.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 17.1,
+   "max": 18.9,
+   "cond": "1.0 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "15.3 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 23.8,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "min": 600.0,
+   "cond": "10/1000 us pulse; the sheet prints it as the minimum",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 5.0,
+   "cond": "leads at 75 C, lead length 9.5 mm",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction temperature range",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 75.0,
+   "cond": "typical",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "vclamp_V": {
+   "max": 25.2,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 23.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     18.9
+    ],
+    [
+     23.8,
+     25.2
+    ]
+   ],
+   "cond": "10/1000 us pulse, maxima; the first point is the highest VBR at its test current",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "esd_contact_kV",
+   "reason": "The sheet gives no ESD rating in its tables."
+  },
+  {
+   "key": "ifsm_A",
+   "reason": "The sheet gives it for unidirectional types only."
+  },
+  {
+   "key": "vf_V",
+   "reason": "The sheet gives it for unidirectional types only."
+  },
+  {
+   "key": "cj_pF",
+   "reason": "The capacitance figure is for unidirectional types only."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The capacitance figure is for unidirectional types only."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "P. 1 outline: body 5.8-7.6 mm long, 2.6-3.6 mm across (the drawing gives 0.230-0.300 and 0.104-0.140 inch), leads 0.7-0.9 mm; axial leads, no land pattern is printed."
+  }
+ ],
+ "notes": [
+  "The table is for 25 C. The surge ratings are for a single pulse, derated above 25 C by the pulse derating curve."
+ ]
+}

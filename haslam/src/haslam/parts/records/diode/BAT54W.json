@@ -1,0 +1,604 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BAT54W",
+ "manufacturer": "Panjit",
+ "class": "diode",
+ "status": "research record",
+ "summary": "BAT54W: 30 V 200 mA Schottky diode in SOT-323; VF 0.6 V max (IF 100 mA), IR 2 uA max at 25 C, CJ 10 pF, no SPICE model.",
+ "family": "Panjit BAT54W series, surface mount Schottky barrier",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.panjit.com.tw/upload/datasheet/BAT54W_SERIES.pdf",
+   "revision": "REV.10S, September 21, 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "2b0e2273438efde6d58dda0aad62fb07bbed3584237537c87ccf26337fcc5036"
+  }
+ ],
+ "package": {
+  "name": "SOT-323 (Panjit)",
+  "body_mm": [
+   2.2,
+   1.35,
+   1.1
+  ],
+  "pins": {
+   "1": "A (anode)",
+   "2": "not connected",
+   "3": "K (cathode)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.65,
+    0.925,
+    0.65,
+    0.8
+   ],
+   [
+    2,
+    0.65,
+    0.925,
+    0.65,
+    0.8
+   ],
+   [
+    3,
+    0,
+    -0.925,
+    0.65,
+    0.8
+   ]
+  ],
+  "loc": "p. 1 outline drawing, maxima; p. 3 mounting pad layout: pads 0.65 x 0.8 mm, rows 1.85 mm apart, 0.65 mm to the centre line; circuit drawings on p. 1",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 30.0,
+   "cond": "peak repetitive",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 0.2,
+   "cond": "average forward current; derated with the ambient temperature in Fig. 1",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 0.6,
+   "cond": "1 s",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vf_V": {
+   "max": 0.6,
+   "cond": "IF 100 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "same_as": "BAT54AW"
+  },
+  "vf_1mA_V": {
+   "max": 0.32,
+   "cond": "IF 1 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "same_as": "BAT54AW"
+  },
+  "ir_uA": {
+   "max": 2.0,
+   "cond": "VR 25 V, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "same_as": "BAT54AW"
+  },
+  "cj_pF": {
+   "max": 10.0,
+   "cond": "VR 1 V; the sheet does not say whether typical or maximum",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "theta_K_W": {
+   "typ": 635.0,
+   "cond": "junction to ambient; no junction-to-lead value",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 635.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "pd_W": {
+   "max": 0.2,
+   "cond": "25 C ambient",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "qc_nC": {
+   "typ": 0.0652,
+   "cond": "junction charge, integral of the typical capacitance curve from 0 to 29.8 V",
+   "src": "ds",
+   "loc": "p. 2 Fig.2 Typical Junction Capacitance",
+   "method": "computed"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.3572,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 13.7 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.01-0.1 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 1.6,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 13.7 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.01-0.1 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_125C_V": {
+   "typ": 0.2335,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 125 C typical, max residual 19.4 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.01-0.1 A",
+   "method": "fit"
+  },
+  "rd_fit_125C_ohm": {
+   "typ": 2.381,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 125 C typical, max residual 19.4 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.01-0.1 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if_125C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.000107,
+     0.0645
+    ],
+    [
+     0.0002196,
+     0.08706
+    ],
+    [
+     0.000434,
+     0.1115
+    ],
+    [
+     0.001028,
+     0.1412
+    ],
+    [
+     0.002349,
+     0.174
+    ],
+    [
+     0.00403,
+     0.1977
+    ],
+    [
+     0.008885,
+     0.2331
+    ],
+    [
+     0.02031,
+     0.2823
+    ],
+    [
+     0.03482,
+     0.3252
+    ],
+    [
+     0.06854,
+     0.4018
+    ],
+    [
+     0.1157,
+     0.4917
+    ],
+    [
+     0.1624,
+     0.5551
+    ],
+    [
+     0.2169,
+     0.605
+    ],
+    [
+     0.2939,
+     0.6546
+    ],
+    [
+     0.3928,
+     0.7024
+    ]
+   ],
+   "cond": "TJ 125 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.4 Typical Forward Characteristics",
+   "uncertainty": "traced from the pixels of a picture, axes from its grid lines; about +/- 5 mV",
+   "same_as": "BAT54"
+  },
+  "vf_vs_if_100C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.000107,
+     0.1056
+    ],
+    [
+     0.0001903,
+     0.1237
+    ],
+    [
+     0.0003255,
+     0.1417
+    ],
+    [
+     0.0006001,
+     0.1627
+    ],
+    [
+     0.001231,
+     0.1889
+    ],
+    [
+     0.00211,
+     0.2092
+    ],
+    [
+     0.004654,
+     0.239
+    ],
+    [
+     0.009211,
+     0.267
+    ],
+    [
+     0.01579,
+     0.2954
+    ],
+    [
+     0.02519,
+     0.3248
+    ],
+    [
+     0.05863,
+     0.398
+    ]
+   ],
+   "cond": "TJ 100 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.4 Typical Forward Characteristics",
+   "uncertainty": "traced from the pixels of a picture, axes from its grid lines; about +/- 5 mV",
+   "same_as": "BAT54"
+  },
+  "vf_vs_if_75C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.000107,
+     0.1437
+    ],
+    [
+     0.0001903,
+     0.1618
+    ],
+    [
+     0.000303,
+     0.1765
+    ],
+    [
+     0.0006449,
+     0.2001
+    ],
+    [
+     0.001371,
+     0.2251
+    ],
+    [
+     0.00211,
+     0.2408
+    ],
+    [
+     0.005001,
+     0.271
+    ],
+    [
+     0.009548,
+     0.2971
+    ],
+    [
+     0.02519,
+     0.3477
+    ],
+    [
+     0.05863,
+     0.4135
+    ]
+   ],
+   "cond": "TJ 75 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.4 Typical Forward Characteristics",
+   "uncertainty": "traced from the pixels of a picture, axes from its grid lines; about +/- 5 mV",
+   "same_as": "BAT54"
+  },
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.000107,
+     0.2317
+    ],
+    [
+     0.000303,
+     0.2586
+    ],
+    [
+     0.0005196,
+     0.2743
+    ],
+    [
+     0.001584,
+     0.3046
+    ],
+    [
+     0.00302,
+     0.326
+    ],
+    [
+     0.005984,
+     0.3463
+    ],
+    [
+     0.0189,
+     0.3888
+    ],
+    [
+     0.03741,
+     0.4233
+    ],
+    [
+     0.1065,
+     0.5222
+    ],
+    [
+     0.2169,
+     0.657
+    ],
+    [
+     0.3165,
+     0.7606
+    ],
+    [
+     0.3928,
+     0.827
+    ]
+   ],
+   "cond": "TJ 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.4 Typical Forward Characteristics",
+   "uncertainty": "traced from the pixels of a picture, axes from its grid lines; about +/- 5 mV",
+   "same_as": "BAT54"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     6.15,
+     0.0339
+    ],
+    [
+     21.06,
+     0.0725
+    ],
+    [
+     29.85,
+     0.111
+    ]
+   ],
+   "cond": "TJ 25 C, typical; x converted from percent of rated VRRM, 30 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.3 Typical Reverse Characteristics",
+   "uncertainty": "traced from the pixels of a picture, axes from its grid lines; about +/- 5 %",
+   "same_as": "BAT54"
+  },
+  "ir_vs_vr_75C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     6.15,
+     1.78
+    ],
+    [
+     18.03,
+     2.97
+    ],
+    [
+     27.06,
+     4.07
+    ],
+    [
+     29.85,
+     4.64
+    ]
+   ],
+   "cond": "TJ 75 C, typical; x converted from percent of rated VRRM, 30 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.3 Typical Reverse Characteristics",
+   "uncertainty": "traced from the pixels of a picture, axes from its grid lines; about +/- 5 %",
+   "same_as": "BAT54"
+  },
+  "ir_vs_vr_100C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     6.15,
+     8.41
+    ],
+    [
+     23.74,
+     15.87
+    ],
+    [
+     29.85,
+     19.8
+    ]
+   ],
+   "cond": "TJ 100 C, typical; x converted from percent of rated VRRM, 30 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.3 Typical Reverse Characteristics",
+   "uncertainty": "traced from the pixels of a picture, axes from its grid lines; about +/- 5 %",
+   "same_as": "BAT54"
+  },
+  "ir_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     6.15,
+     38.4
+    ],
+    [
+     21.06,
+     65.1
+    ],
+    [
+     29.85,
+     87.6
+    ]
+   ],
+   "cond": "TJ 125 C, typical; x converted from percent of rated VRRM, 30 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.3 Typical Reverse Characteristics",
+   "uncertainty": "traced from the pixels of a picture, axes from its grid lines; about +/- 5 %",
+   "same_as": "BAT54"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.07,
+     9.3
+    ],
+    [
+     0.1,
+     8.19
+    ],
+    [
+     0.206,
+     7.45
+    ],
+    [
+     0.343,
+     6.71
+    ],
+    [
+     0.48,
+     6.23
+    ],
+    [
+     0.89,
+     5.35
+    ],
+    [
+     1.64,
+     4.37
+    ],
+    [
+     2.26,
+     3.85
+    ],
+    [
+     2.95,
+     3.42
+    ],
+    [
+     3.63,
+     3.07
+    ],
+    [
+     4.52,
+     2.79
+    ],
+    [
+     6.71,
+     2.29
+    ],
+    [
+     8.08,
+     2.13
+    ],
+    [
+     11.5,
+     1.89
+    ],
+    [
+     13.6,
+     1.81
+    ],
+    [
+     21.8,
+     1.61
+    ],
+    [
+     29.8,
+     1.48
+    ]
+   ],
+   "cond": "TJ 25 C, typical, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.2 Typical Junction Capacitance",
+   "uncertainty": "traced from the pixels of a picture, axes from its grid lines; about +/- 2 %",
+   "same_as": "BAT54"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; the maker's model pages were not searched for it."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published; qc_nC is the junction charge from the capacitance curve."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": []
+}

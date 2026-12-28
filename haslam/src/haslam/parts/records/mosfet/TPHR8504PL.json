@@ -1,0 +1,321 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPHR8504PL",
+ "manufacturer": "Toshiba",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "40 V N-channel MOSFET in SOP-8 Advance; 1 / 1.4 mohm typ/max at VGS 4.5 V, Qg 49 nC at 4.5 V, VGS max 20 V, 150 A continuous.",
+ "family": "Toshiba TPH series, silicon N-channel MOS (U-MOS)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/101c2f02aa5cb3ec4e0e0b633f8ec7bf.pdf?productCode=C22388172",
+   "revision": "2019-10-24",
+   "retrieved": "2026-12-25",
+   "sha256": "6100c2ffdb8d6e053f2ce3aa20e606b6e1c78cabf49d10216769586ceb62df6e"
+  }
+ ],
+ "package": {
+  "name": "SOP-8 Advance (Toshiba 2-5Q1S)",
+  "body_mm": [
+   5.0,
+   5.0,
+   1.0
+  ],
+  "pins": {
+   "1": "S",
+   "2": "S",
+   "3": "S",
+   "4": "G",
+   "5": "D",
+   "6": "D",
+   "7": "D",
+   "8": "D",
+   "9": "D (pad)"
+  },
+  "loc": "p. 8 outline 2-5Q1S: 5.0 +-0.2 x 5.0 +-0.2 x 0.95 +-0.05, 6.0 +-0.3 over the leads; leads at 1.27 pitch, b 0.4; drain pad 4.25 wide, 3.5 high below the body. The sheet numbers the leads only, 9 is given here to the pad; pins from p. 1. The height in body_mm, 1 mm, is the maximum",
+  "note": "The sheet offers a second body, SOP Advance(N), 2-5W1A, as well; the first one is stored.",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 40.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vgs_max_V": {
+   "max": 20.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "id_A": {
+   "max": 150.0,
+   "cond": "continuous, TC 25 C, limited by the package",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "id_silicon_A": {
+   "max": 340.0,
+   "cond": "continuous, TC 25 C, silicon limited",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idm_A": {
+   "max": 500.0,
+   "cond": "pulsed, t 100 us",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "pd_tc25_W": {
+   "max": 170.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_board_W": {
+   "max": 3.0,
+   "cond": "glass-epoxy board (a) of the sheet, FR-4 25.4 x 25.4 x 1.6 mm, 2 oz, large copper area",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 1.0,
+   "cond": "glass-epoxy board (b) of the sheet, FR-4 25.4 x 25.4 x 1.6 mm, 2 oz, small copper area",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "eas_J": {
+   "max": 0.336,
+   "cond": "single pulse, VDD 32 V, L 18 uH, TJ 25 C at the start",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "ias_A": {
+   "max": 120.0,
+   "cond": "single pulse, VDD 32 V, L 18 uH, TJ 25 C at the start",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 175.0,
+   "cond": "channel temperature, under \"Absolute Maximum Ratings\"",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_jc_K_W": {
+   "max": 0.88,
+   "cond": "maximum",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "theta_ja_board_K_W": {
+   "max": 50.0,
+   "cond": "glass-epoxy board (a) of the sheet, FR-4 25.4 x 25.4 x 1.6 mm, 2 oz, large copper area",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 142.0,
+   "cond": "glass-epoxy board (b) of the sheet, FR-4 25.4 x 25.4 x 1.6 mm, 2 oz, small copper area",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VGS 20 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 10.0,
+   "cond": "VDS 40 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "bvdss_V": {
+   "min": 40.0,
+   "cond": "VGS 0 V, ID 10 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 1.4,
+   "max": 2.4,
+   "cond": "VDS 10 V, ID 1.0 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 1.0,
+   "max": 1.4,
+   "cond": "VGS 4.5 V, ID 50 A, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_10V_mohm": {
+   "typ": 0.7,
+   "max": 0.85,
+   "cond": "VGS 10 V, ID 50 A, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 7370.0,
+   "max": 9600.0,
+   "cond": "VDS 20 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 58.0,
+   "cond": "VDS 20 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 1930.0,
+   "cond": "VDS 20 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rg_ohm": {
+   "typ": 0.6,
+   "max": 1.1,
+   "cond": "gate resistance",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 13.0,
+   "cond": "VDD 20 V, ID 50 A, VGS 0 to 10 V, RL 0.4 ohm, RGG 4.7 ohm, RGS 4.7 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "t_on_ns": {
+   "typ": 26.0,
+   "cond": "VDD 20 V, ID 50 A, VGS 0 to 10 V, RL 0.4 ohm, RGG 4.7 ohm, RGS 4.7 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 14.0,
+   "cond": "VDD 20 V, ID 50 A, VGS 0 to 10 V, RL 0.4 ohm, RGG 4.7 ohm, RGS 4.7 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "t_off_ns": {
+   "typ": 63.0,
+   "cond": "VDD 20 V, ID 50 A, VGS 0 to 10 V, RL 0.4 ohm, RGG 4.7 ohm, RGS 4.7 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qg_10V_nC": {
+   "typ": 103.0,
+   "cond": "VDS 20 V, ID 50 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 49.0,
+   "cond": "VDS 20 V, ID 50 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 25.0,
+   "cond": "VDS 20 V, ID 50 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 12.4,
+   "cond": "VDS 20 V, ID 50 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qsw_nC": {
+   "typ": 23.0,
+   "cond": "VDS 20 V, ID 50 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qoss_nC": {
+   "typ": 85.4,
+   "cond": "VDS 20 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ism_A": {
+   "max": 500.0,
+   "cond": "pulsed body diode current",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "max": 1.2,
+   "cond": "IS 150 A, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "trr_ns": {
+   "typ": 49.0,
+   "cond": "IF 37.5 A, di/dt 100 A/us, VR 20 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "qrr_nC": {
+   "typ": 93.0,
+   "cond": "IF 37.5 A, di/dt 100 A/us, VR 20 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The figures of this sheet are pictures and were not read."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "The figures of this sheet are pictures and were not read."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "The figures of this sheet are pictures and were not read."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "The figures of this sheet are pictures and were not read."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "The figures of this sheet are pictures and were not read."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives no land pattern."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the absolute maximum of the junction is given. See tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "The recovery values are trr1 and Qrr1, which the sheet defines in its Fig. 6.4.1: Qrr1 = Irr x trr1 / 2.",
+  "Read from a distributor's copy of the sheet (2019-10-24); the maker may have issued a later one."
+ ]
+}

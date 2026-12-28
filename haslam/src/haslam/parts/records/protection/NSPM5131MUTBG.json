@@ -1,0 +1,240 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NSPM5131MUTBG",
+ "manufacturer": "onsemi",
+ "class": "protection",
+ "status": "research record",
+ "summary": "NSPM5131MUTBG: one-line 13.5 V 160 A supply ESD and surge protection diode; stand-off 13.5 V, clamps at 21.5 V max at 100 A (8/20 us pulse).",
+ "family": "onsemi NSPM5131, high voltage supply protection diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/nspm5131-d.pdf",
+   "revision": "NSPM5131/D, May 2024, Rev. 3",
+   "retrieved": "2026-12-25",
+   "sha256": "e495d2e2b8d5946aa2e5e9c420ad36dae1c1e74992e4ef3d659c390a2c16b221"
+  }
+ ],
+ "package": {
+  "name": "UDFN-6 1.8 x 2.0 (onsemi CASE 517CS)",
+  "body_mm": [
+   2.0,
+   1.8,
+   0.55
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.86,
+    -0.6,
+    0.48,
+    0.25
+   ],
+   [
+    2,
+    -0.86,
+    -0.2,
+    0.48,
+    0.25
+   ],
+   [
+    3,
+    -0.86,
+    0.2,
+    0.48,
+    0.25
+   ],
+   [
+    4,
+    -0.86,
+    0.6,
+    0.48,
+    0.25
+   ],
+   [
+    5,
+    0.86,
+    0.4,
+    0.48,
+    0.25
+   ],
+   [
+    6,
+    0.86,
+    -0.4,
+    0.48,
+    0.25
+   ],
+   [
+    7,
+    0,
+    0.475,
+    0.94,
+    0.55
+   ],
+   [
+    8,
+    0,
+    -0.475,
+    0.94,
+    0.55
+   ]
+  ],
+  "loc": "case outline 517CS \"Recommended mounting footprint\": pads 0.48 x 0.25 mm, pitch 0.40, pins 5 and 6 0.40 mm from the middle, 2.20 mm over both rows; two middle pads 0.94 x 0.55 mm, 0.95 mm apart; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "VCC (protected supply)",
+   "2": "not connected",
+   "3": "not connected",
+   "4": "not connected",
+   "5": "GND",
+   "6": "GND",
+   "7": "GND",
+   "8": "GND"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "5"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "5"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 13.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 13.6,
+   "typ": 15.5,
+   "max": 17.5,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "13.5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 160.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "topr_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "operating temperature range",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 21.5,
+   "cond": "8/20 us pulse, maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.2117,
+     15.04
+    ],
+    [
+     28.02,
+     16.63
+    ],
+    [
+     64.74,
+     18.54
+    ],
+    [
+     99.47,
+     20.42
+    ],
+    [
+     130.0,
+     22.63
+    ],
+    [
+     159.4,
+     26.58
+    ]
+   ],
+   "cond": "8/20 us pulse, typical, Figure 1",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "cj_pF",
+   "reason": "The sheet gives no capacitance."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet gives no capacitance."
+  },
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only operating and storage temperatures are given."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returned no file under this part's name."
+  }
+ ],
+ "notes": []
+}

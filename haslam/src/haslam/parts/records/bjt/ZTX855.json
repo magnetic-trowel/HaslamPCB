@@ -1,0 +1,272 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ZTX855",
+ "manufacturer": "Diodes Incorporated",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "ZTX855: 150 V 4 A NPN transistor in E-Line; hFE 100-300 (IC 1 A), VCE(sat) 0.1 V max (IC 1 A, IB 100 mA), no SPICE model.",
+ "family": "Diodes Incorporated ZTX855",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b1491c73445143e3bac8d2510badad1e.pdf?productCode=C6623273",
+   "revision": "DS33136 Rev. 4-2, May 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "4852b8b717261ac01e223333e9f8dade90ef81b3badc9f3abf6adfd97d4a3b4c"
+  }
+ ],
+ "package": {
+  "name": "TO-92 (Diodes E-Line)",
+  "body_mm": [
+   4.57,
+   2.29,
+   4.01
+  ],
+  "pins": {
+   "1": "C",
+   "2": "B",
+   "3": "E"
+  },
+  "loc": "p. 1 pin-out, flat face view: C, B, E from left to right; p. 6 outline, middles of D (4.37-4.77), A (2.16-2.41) and E (3.61-4.01); the height is the largest value of the outline",
+  "note": "Through-hole at 1.27; the sheet names the leads but does not number them, they are numbered here from left to right in the flat face view.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 150.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 250.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 6.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 4.0,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "icm_A": {
+   "max": 10.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 1.2,
+   "cond": "TA 25 C, minimum recommended pad layout, 12 mm lead length",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 110.0,
+   "cond": "junction to ambient, minimum recommended pad layout, 12 mm lead length",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 200.0,
+   "cond": "operating and storage temperature, TJ",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "pd_1in2_W": {
+   "max": 1.58,
+   "cond": "TA 25 C, 2.5 mm lead length, collector lead on 25 x 25 mm of 1 oz copper",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "theta_jl_K_W": {
+   "max": 50.0,
+   "cond": "junction to the collector lead, 2.5 mm from the body",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "hfe_10mA_ratio": {
+   "min": 100.0,
+   "typ": 200.0,
+   "cond": "IC 10 mA, VCE 5 V, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "hfe_ratio": {
+   "min": 100.0,
+   "typ": 200.0,
+   "max": 300.0,
+   "cond": "IC 1 A, VCE 5 V, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 1.0,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics",
+   "method": "text"
+  },
+  "hfe_4A_ratio": {
+   "min": 35.0,
+   "typ": 55.0,
+   "cond": "IC 4 A, VCE 5 V, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "hfe_10A_ratio": {
+   "typ": 10.0,
+   "cond": "IC 10 A, VCE 5 V, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "vce_sat_V": {
+   "typ": 0.06,
+   "max": 0.1,
+   "cond": "IC 1 A, IB 100 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 1.0,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 10.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics",
+   "method": "computed"
+  },
+  "vce_sat_100mA_V": {
+   "typ": 0.02,
+   "max": 0.04,
+   "cond": "IC 100 mA, IB 5 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "vce_sat_500mA_V": {
+   "typ": 0.035,
+   "max": 0.06,
+   "cond": "IC 500 mA, IB 50 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "vce_sat_4A_V": {
+   "typ": 0.21,
+   "max": 0.26,
+   "cond": "IC 4 A, IB 400 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "vbe_sat_V": {
+   "typ": 0.96,
+   "max": 1.1,
+   "cond": "IC 4 A, IB 400 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "vbe_on_V": {
+   "typ": 0.88,
+   "max": 1.0,
+   "cond": "IC 4 A, VCE 5 V, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "typ": 90.0,
+   "cond": "IC 100 mA, VCE 10 V, f 50 MHz",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "cob_pF": {
+   "typ": 22.0,
+   "cond": "VCB 20 V, IE 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "t_on_ns": {
+   "typ": 66.0,
+   "cond": "IC 1 A, VCC 50 V, IB1 = -IB2 = 100 mA",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "t_off_ns": {
+   "typ": 2130.0,
+   "cond": "IC 1 A, VCC 50 V, IB1 = -IB2 = 100 mA",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "icbo_nA": {
+   "max": 50.0,
+   "cond": "VCB 200 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "iebo_nA": {
+   "max": 10.0,
+   "cond": "VEB 6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "hfe_vs_ic",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "Not in the table."
+  },
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives their sum only (t_off_ns)."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives their sum only (t_off_ns)."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "The sheet gives the outline only, no footprint."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": []
+}

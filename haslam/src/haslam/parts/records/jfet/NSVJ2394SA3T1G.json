@@ -1,0 +1,303 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NSVJ2394SA3T1G",
+ "manufacturer": "onsemi",
+ "class": "jfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "NSVJ2394SA3T1G: low noise N-channel RF JFET for vehicles, 15 V, 38 mS, SC-59 (CP3, onsemi CASE 318BJ).",
+ "family": "onsemi NSVJ2394SA3, low noise N-channel RF JFET",
+ "variants": [
+  {
+   "mpn": "NSVJ2394SA3T1G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/nsvj2394sa3-d.pdf",
+   "revision": "March, 2024 − Rev. 1",
+   "retrieved": "2026-12-25",
+   "sha256": "c68c5fd5211107acee2018ef5ce9a1d7d5e99c6da180ef1dd239dd4168befaf0"
+  }
+ ],
+ "package": {
+  "name": "SC-59 (CP3, onsemi CASE 318BJ)",
+  "body_mm": [
+   2.9,
+   1.5,
+   1.35
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.95,
+    1.2,
+    0.8,
+    1.0
+   ],
+   [
+    2,
+    0.95,
+    1.2,
+    0.8,
+    1.0
+   ],
+   [
+    3,
+    0,
+    -1.2,
+    0.8,
+    1.0
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "S",
+   "2": "D",
+   "3": "G"
+  },
+  "src": "ds",
+  "loc": "p. 5 case outline 318BJ \"Recommended soldering footprint\": pads 0.80 x 1.00 mm, pitch 0.95, 3.40 mm over the pad rows. Body the middle of the limits, height maximum"
+ },
+ "params": {
+  "vgd_max_V": {
+   "max": 15.0,
+   "cond": "absolute maximum, gate to drain and source, reverse",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ig_max_mA": {
+   "max": 10.0,
+   "cond": "absolute maximum, forward gate current",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vgs_off_V": {
+   "min": 0.3,
+   "typ": 0.7,
+   "max": 1.5,
+   "cond": "VDS 5 V, ID 100 µA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_mA": {
+   "min": 10.0,
+   "max": 32.0,
+   "cond": "VDS 5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 1.0,
+   "cond": "VGS 10 V reverse, VDS 0",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "gfs_S": {
+   "min": 0.02,
+   "typ": 0.038,
+   "cond": "VDS 5 V, VGS 0, 1 kHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 10.0,
+   "cond": "VDS 5 V, VGS 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 2.9,
+   "cond": "VDS 5 V, VGS 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.2,
+   "cond": "ambient 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating junction and storage temperature, printed in the absolute maximum table",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "id_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "id_vs_vgs": {
+   "x": "vgs_V",
+   "y": "id_mA",
+   "points": [
+    [
+     0.0,
+     14.99
+    ],
+    [
+     0.004977,
+     14.93
+    ],
+    [
+     0.1012,
+     11.92
+    ],
+    [
+     0.1906,
+     9.241
+    ],
+    [
+     0.2803,
+     6.738
+    ],
+    [
+     0.33,
+     5.452
+    ],
+    [
+     0.38,
+     4.235
+    ],
+    [
+     0.4313,
+     3.118
+    ],
+    [
+     0.4851,
+     2.13
+    ],
+    [
+     0.5423,
+     1.304
+    ],
+    [
+     0.6039,
+     0.6702
+    ],
+    [
+     0.6712,
+     0.2593
+    ],
+    [
+     0.7451,
+     0.1024
+    ],
+    [
+     1.385,
+     0.05022
+    ]
+   ],
+   "cond": "VDS 5 V, a part with IDSS 15 mA",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 3",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "id_vs_vds": {
+   "x": "vds_V",
+   "y": "id_mA",
+   "points": [
+    [
+     0.0,
+     0.04286
+    ],
+    [
+     0.02387,
+     0.8591
+    ],
+    [
+     0.06099,
+     2.069
+    ],
+    [
+     0.1131,
+     3.557
+    ],
+    [
+     0.1784,
+     5.209
+    ],
+    [
+     0.2549,
+     6.91
+    ],
+    [
+     0.3408,
+     8.545
+    ],
+    [
+     0.4343,
+     9.999
+    ],
+    [
+     0.5335,
+     11.16
+    ],
+    [
+     0.6714,
+     12.21
+    ],
+    [
+     0.8371,
+     13.05
+    ],
+    [
+     1.023,
+     13.7
+    ],
+    [
+     1.222,
+     14.19
+    ],
+    [
+     1.427,
+     14.55
+    ],
+    [
+     1.63,
+     14.8
+    ],
+    [
+     2.003,
+     15.1
+    ]
+   ],
+   "cond": "VGS 0, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 1",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "gaps": [
+  {
+   "key": "rds_on_ohm",
+   "reason": "The sheet gives no on resistance."
+  },
+  {
+   "key": "noise_nV_rtHz",
+   "reason": "The sheet gives a noise figure in dB, no voltage density."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives no thermal resistance to ambient."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

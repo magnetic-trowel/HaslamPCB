@@ -1,0 +1,410 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PSMN1R0-30YLC,115",
+ "manufacturer": "Nexperia",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "30 V N-channel MOSFET in LFPAK56; 1.1 / 1.4 mohm typ/max at VGS 4.5 V, Qg 50 nC at 4.5 V, VGS max 20 V, 100 A continuous.",
+ "family": "Nexperia PSMN series NextPower trench MOSFET",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/36d1e01ff0930bd017f6a082e1e7fb2b.pdf?productCode=C82742",
+   "revision": "7 June 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "4723d3ba2cfa63906a97e60490291f01f0c2acfcfee7d8941eb4b39180b721b7"
+  }
+ ],
+ "package": {
+  "name": "LFPAK56 (SOT669, Power-SO8, Nexperia)",
+  "body_mm": [
+   4.9,
+   3.95,
+   1.2
+  ],
+  "pins": {
+   "1": "S",
+   "2": "S",
+   "3": "S",
+   "4": "G",
+   "mb": "D (mounting base)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.905,
+    2.725,
+    0.7,
+    1.15
+   ],
+   [
+    2,
+    -0.635,
+    2.725,
+    0.7,
+    1.15
+   ],
+   [
+    3,
+    0.635,
+    2.725,
+    0.7,
+    1.15
+   ],
+   [
+    4,
+    1.905,
+    2.725,
+    0.7,
+    1.15
+   ],
+   [
+    "mb",
+    0,
+    -1.2,
+    4.2,
+    4.6
+   ],
+   [
+    "mb",
+    0,
+    -2.75,
+    4.7,
+    1.5
+   ]
+  ],
+  "loc": "p. 11 footprint for reflow soldering SOT669: leads 0.70 x 1.15 mm at 1.27 pitch, 2.15 to 3.30 from the origin of the drawing; drain copper 4.20 wide from 3.50 above to 1.10 below it, 4.70 wide over the upper 1.50 (3.50 - 2.00). Body: outline SOT669: E 4.8-5.0, D 3.8-4.1, A 1.01-1.20 mm (middles), H 5.8-6.2 over leads and drain tab; y down. The height in body_mm, 1.2 mm, is the maximum",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 30.0,
+   "cond": "TJ 25 to 175 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vgs_max_V": {
+   "min": -20.0,
+   "max": 20.0,
+   "cond": "gate-source voltage",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "pd_tc25_W": {
+   "max": 272.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "id_A": {
+   "max": 100.0,
+   "cond": "continuous, TC 25 C, VGS 10 V, package limited",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "id_tc100_A": {
+   "max": 100.0,
+   "cond": "continuous, TC 100 C, VGS 10 V, package limited",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idm_A": {
+   "max": 1450.0,
+   "cond": "pulsed, TC 25 C, up to 10 us",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 175.0,
+   "cond": "junction temperature, under \"Limiting values\"",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "is_A": {
+   "max": 100.0,
+   "cond": "continuous body diode current, TC 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ism_A": {
+   "max": 1450.0,
+   "cond": "pulsed body diode current, TC 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "eas_J": {
+   "max": 0.259,
+   "cond": "single pulse, ID 100 A",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "theta_jc_K_W": {
+   "typ": 0.45,
+   "max": 0.55,
+   "cond": "junction to mounting base",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "bvdss_V": {
+   "min": 30.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 1.05,
+   "typ": 1.41,
+   "max": 1.95,
+   "cond": "VDS = VGS, ID 1 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS 30 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "idss_150C_uA": {
+   "max": 100.0,
+   "cond": "VDS 30 V, VGS 0 V, TJ 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VGS 16 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 1.1,
+   "max": 1.4,
+   "cond": "VGS 4.5 V, ID 25 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_150C_mohm": {
+   "max": 2.4,
+   "cond": "VGS 4.5 V, ID 25 A, TJ 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_10V_mohm": {
+   "typ": 0.85,
+   "max": 1.15,
+   "cond": "VGS 10 V, ID 25 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_10V_150C_mohm": {
+   "max": 1.85,
+   "cond": "VGS 10 V, ID 25 A, TJ 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rg_ohm": {
+   "typ": 1.1,
+   "max": 2.2,
+   "cond": "f 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "qg_10V_nC": {
+   "typ": 103.5,
+   "max": 145.0,
+   "cond": "VDS 15 V, ID 25 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 50.0,
+   "max": 70.0,
+   "cond": "VDS 15 V, ID 25 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 12.9,
+   "cond": "VDS 15 V, ID 25 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 14.6,
+   "max": 26.0,
+   "cond": "VDS 15 V, ID 25 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vgs_plateau_V": {
+   "typ": 2.2,
+   "cond": "VDS 15 V, ID 25 A",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ciss_pF": {
+   "min": 3322.0,
+   "typ": 6645.0,
+   "max": 9968.0,
+   "cond": "VDS 15 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "coss_pF": {
+   "min": 605.0,
+   "typ": 1210.0,
+   "max": 1815.0,
+   "cond": "VDS 15 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "crss_pF": {
+   "min": 240.0,
+   "typ": 481.0,
+   "max": 842.0,
+   "cond": "VDS 15 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 44.0,
+   "cond": "VDS 15 V, VGS 4.5 V, RL 0.6 ohm, RG 4.7 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 77.0,
+   "cond": "VDS 15 V, VGS 4.5 V, RL 0.6 ohm, RG 4.7 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 108.0,
+   "cond": "VDS 15 V, VGS 4.5 V, RL 0.6 ohm, RG 4.7 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 60.0,
+   "cond": "VDS 15 V, VGS 4.5 V, RL 0.6 ohm, RG 4.7 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "qoss_nC": {
+   "typ": 35.2,
+   "cond": "VDS 15 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "typ": 0.8,
+   "max": 1.1,
+   "cond": "IS 25 A, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "trr_ns": {
+   "typ": 45.0,
+   "cond": "IF 25 A, di/dt 100 A/us, VGS 0 V, VDS 15 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "qrr_nC": {
+   "typ": 67.0,
+   "cond": "IF 25 A, di/dt 100 A/us, VGS 0 V, VDS 15 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_normalized_ratio",
+   "points": [
+    [
+     24.62,
+     0.9981
+    ],
+    [
+     90.6,
+     1.351
+    ],
+    [
+     149.7,
+     1.694
+    ]
+   ],
+   "cond": "VGS 4.5 V, ID not stated in the figure; normalized to 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7, \"Fig. 13. Normalized drain-source on-state resistance factor as a function of junction temperature\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "rds_on_vs_temperature_10V": {
+   "x": "temperature_C",
+   "y": "rds_on_normalized_ratio",
+   "points": [
+    [
+     24.62,
+     0.9981
+    ],
+    [
+     54.76,
+     1.139
+    ],
+    [
+     149.7,
+     1.619
+    ]
+   ],
+   "cond": "VGS 10 V, ID not stated in the figure; normalized to 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7, \"Fig. 13. Normalized drain-source on-state resistance factor as a function of junction temperature\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "No capacitance figure of the sheet could be read."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "No capacitance figure of the sheet could be read."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "The gate-charge figure has a curve for each drain voltage; the curves were not told apart."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "The RDS(on) against VGS figure on p. 6 could not be read curve by curve."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "The body-diode figure could not be read curve by curve."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the absolute maximum of the junction is given. See tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "The sheet is for type PSMN1R0-30YLC; PSMN1R0-30YLC,115 is the ordering code.",
+  "Read from a distributor's copy of the sheet (7 June 2024); the maker may have issued a later one."
+ ]
+}

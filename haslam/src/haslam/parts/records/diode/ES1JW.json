@@ -1,0 +1,428 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ES1JW",
+ "manufacturer": "Jingdao Microelectronics",
+ "class": "diode",
+ "status": "research record",
+ "summary": "ES1JW: 600 V 1 A superfast rectifier in SOD-123FL; VF 1.68 V max (IF 1 A), IR 5 uA max at 25 C, CJ 15 pF, no SPICE model.",
+ "family": "Jingdao Microelectronics ES1AW to ES1JW, surface mount superfast recovery rectifier",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/208e5d356c444224bc454e2bae02a2f2.pdf?productCode=C108815",
+   "revision": "SOD123FL-E-ES1AW~ES1JW-1A600V, 2016.01",
+   "retrieved": "2026-12-24",
+   "sha256": "f5afcdaa875fbdd59c02cac740644968900bb23e39a4e2e63859f4b368988aab"
+  }
+ ],
+ "package": {
+  "name": "SOD-123FL (Jingdao)",
+  "body_mm": [
+   2.9,
+   1.9,
+   1.1
+  ],
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.6,
+    0,
+    1.2,
+    1.2
+   ],
+   [
+    2,
+    1.6,
+    0,
+    1.2,
+    1.2
+   ]
+  ],
+  "loc": "p. 3 package outline, maxima; recommended mounting pad size: pads 1.2 x 1.2 mm, gap 2.0 mm; pin numbers p. 1",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 600.0,
+   "cond": "repetitive peak",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 1.0,
+   "cond": "average forward rectified current, TC 125 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 30.0,
+   "cond": "8.3 ms half sine on rated load",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vf_V": {
+   "max": 1.68,
+   "cond": "IF 1 A, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 5.0,
+   "cond": "rated VR, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "ir_125C_uA": {
+   "max": 100.0,
+   "cond": "rated VR, 125 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 15.0,
+   "cond": "VR 4 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "trr_ns": {
+   "max": 35.0,
+   "cond": "IF 0.5 A, IR 1 A, recovered to 0.25 A",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "theta_K_W": {
+   "typ": 85.0,
+   "cond": "junction to ambient, 5 x 5 cm copper pads; no junction-to-lead value",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 85.0,
+   "cond": "junction to ambient, 5 x 5 cm copper pads",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "qc_nC": {
+   "typ": 0.598,
+   "cond": "junction charge, integral of the typical capacitance curve from 0 to 96.4 V",
+   "src": "ds",
+   "loc": "p. 2 Fig.5 Typical Junction Capacitance",
+   "method": "computed"
+  },
+  "vf_knee_fit_V": {
+   "typ": 1.076,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 83.8 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.1-1 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.5556,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 83.8 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.1-1 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.001024,
+     0.5384
+    ],
+    [
+     0.001608,
+     0.5722
+    ],
+    [
+     0.002356,
+     0.6008
+    ],
+    [
+     0.005128,
+     0.6683
+    ],
+    [
+     0.008147,
+     0.7125
+    ],
+    [
+     0.01409,
+     0.7721
+    ],
+    [
+     0.02094,
+     0.8201
+    ],
+    [
+     0.02886,
+     0.8604
+    ],
+    [
+     0.05259,
+     0.9454
+    ],
+    [
+     0.08026,
+     1.013
+    ],
+    [
+     0.1185,
+     1.079
+    ],
+    [
+     0.1762,
+     1.155
+    ],
+    [
+     0.2194,
+     1.202
+    ],
+    [
+     0.2938,
+     1.263
+    ],
+    [
+     0.4074,
+     1.338
+    ],
+    [
+     0.5984,
+     1.441
+    ],
+    [
+     0.8098,
+     1.526
+    ],
+    [
+     1.118,
+     1.622
+    ],
+    [
+     1.625,
+     1.756
+    ],
+    [
+     2.067,
+     1.85
+    ],
+    [
+     3.736,
+     2.118
+    ],
+    [
+     4.298,
+     2.197
+    ],
+    [
+     4.945,
+     2.276
+    ],
+    [
+     6.432,
+     2.425
+    ]
+   ],
+   "cond": "TJ 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.4 Typical Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     21.89,
+     0.2517
+    ],
+    [
+     150.3,
+     0.5739
+    ],
+    [
+     328.1,
+     0.859
+    ],
+    [
+     596.0,
+     1.078
+    ]
+   ],
+   "cond": "TJ 25 C, typical; x converted from percent of rated VRRM, 600 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.3 Typical Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "ES1J"
+  },
+  "ir_vs_vr_75C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     19.54,
+     2.006
+    ],
+    [
+     68.49,
+     3.157
+    ],
+    [
+     140.7,
+     4.428
+    ],
+    [
+     596.0,
+     9.533
+    ]
+   ],
+   "cond": "TJ 75 C, typical; x converted from percent of rated VRRM, 600 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.3 Typical Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "ES1J"
+  },
+  "ir_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     21.87,
+     18.15
+    ],
+    [
+     156.0,
+     39.12
+    ],
+    [
+     243.3,
+     48.66
+    ],
+    [
+     596.0,
+     73.36
+    ]
+   ],
+   "cond": "TJ 125 C, typical; x converted from percent of rated VRRM, 600 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.3 Typical Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "ES1J"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.103,
+     22.2
+    ],
+    [
+     0.1967,
+     19.38
+    ],
+    [
+     0.3306,
+     17.35
+    ],
+    [
+     0.7087,
+     14.73
+    ],
+    [
+     1.212,
+     13.12
+    ],
+    [
+     1.882,
+     11.91
+    ],
+    [
+     3.743,
+     10.24
+    ],
+    [
+     6.113,
+     9.185
+    ],
+    [
+     9.498,
+     8.316
+    ],
+    [
+     13.59,
+     7.666
+    ],
+    [
+     23.52,
+     6.744
+    ],
+    [
+     37.79,
+     5.987
+    ],
+    [
+     54.16,
+     5.419
+    ],
+    [
+     96.41,
+     4.439
+    ]
+   ],
+   "cond": "TJ 25 C, typical, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.5 Typical Junction Capacitance",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; the maker's model pages were not searched for it."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "Only a recovery time is published, no charge."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "cj_pF"
+   ],
+   "says": "cj_pF: the typical curve reads 10.1, the table 15 typical (-32%): figure and table disagree, both are kept.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "The forward figure draws 25 C only, one curve for each group of voltages, grouped as in the table: ES1AW to ES1DW, ES1EW and ES1GW, ES1JW."
+ ]
+}

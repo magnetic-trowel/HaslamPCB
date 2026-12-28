@@ -1,0 +1,210 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PTVSHC1DF7VBH",
+ "manufacturer": "Prisemi",
+ "class": "protection",
+ "status": "research record",
+ "summary": "PTVSHC1DF7VBH: one-line 7 V, 520 pF, 3700 W bidirectional surge protection diode in SOD-123FL; stand-off 7 V, clamps at 19 V typical at 185 A (8/20 us pulse), 520 pF.",
+ "family": "Prisemi PTVSHC1DF7VBH",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d701392c04e74920a56180438babd729.pdf?productCode=C110751",
+   "revision": "PTVSHC1DF7VBH, Rev.06.1",
+   "retrieved": "2026-12-25",
+   "sha256": "a11dc03952a4c16b69b24ad70fc55198e3c5b89b0d2205fce38fd1426f8c283e"
+  }
+ ],
+ "package": {
+  "name": "SOD-123FL (Prisemi, PTVSHC1DF7VBH)",
+  "body_mm": [
+   2.7,
+   1.75,
+   1.2
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.6,
+    0,
+    1.2,
+    1.2
+   ],
+   [
+    2,
+    1.6,
+    0,
+    1.2,
+    1.2
+   ]
+  ],
+  "loc": "p. 5 \"The recommended mounting pad size\": pads 1.2 x 1.2 mm, gap 2.0 mm; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 7.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "typ": 7.8,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 200.0,
+   "cond": "7 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 520.0,
+   "max": 550.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 3700.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating temperature, symbol TJ",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vclamp_V": {
+   "typ": 19.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "max": 22.0
+  },
+  "vclamp_at_A": {
+   "typ": 185.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     7.8
+    ],
+    [
+     185.0,
+     19.0
+    ]
+   ],
+   "cond": "8/20 us pulse, typical; the first point is the typical breakdown voltage at its test current, not a pulse",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     546.1
+    ],
+    [
+     0.87,
+     543.7
+    ],
+    [
+     2.5,
+     538.9
+    ],
+    [
+     3.7,
+     536.5
+    ],
+    [
+     5.07,
+     534.1
+    ],
+    [
+     7.0,
+     532.5
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "ipp_A",
+   "reason": "The table gives clamping voltages up to the highest current of vclamp_vs_ipp and no rated current."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

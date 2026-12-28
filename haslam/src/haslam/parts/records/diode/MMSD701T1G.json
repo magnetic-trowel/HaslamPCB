@@ -1,0 +1,561 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MMSD701T1G",
+ "manufacturer": "onsemi",
+ "class": "diode",
+ "status": "research record",
+ "summary": "MMSD701T1G: 70 V 200 mA Schottky diode in SOD-123; VF 0.7 V typ (IF 10 mA), IR 0.2 uA max at 25 C, CJ 0.5 pF, no SPICE model.",
+ "family": "onsemi MMSD301, MMSD701, silicon hot-carrier diode, Schottky barrier",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mmsd301t1-d.pdf",
+   "revision": "Rev. 8, January 2025",
+   "retrieved": "2026-12-24",
+   "sha256": "4b51493f4d0b91965309e00166a45ef2c82a02f7c553ba6caab1688495f1534a"
+  }
+ ],
+ "package": {
+  "name": "SOD-123 (onsemi CASE 425)",
+  "body_mm": [
+   2.84,
+   1.8,
+   1.35
+  ],
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.635,
+    0,
+    0.91,
+    1.22
+   ],
+   [
+    2,
+    1.635,
+    0,
+    0.91,
+    1.22
+   ]
+  ],
+  "loc": "case outline 425 \"Recommended mounting footprint\": pads 0.91 x 1.22 mm, centres 3.27 mm apart; body maxima",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 70.0,
+   "cond": "reverse voltage",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 0.2,
+   "cond": "continuous forward current; no half-wave average rating is given",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.225,
+   "cond": "25 C ambient",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "junction temperature, maximum ratings",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "v_br_V": {
+   "min": 70.0,
+   "cond": "IR 10 uA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vf_V": {
+   "typ": 0.7,
+   "max": 1.0,
+   "cond": "IF 10 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vf_1mA_V": {
+   "typ": 0.42,
+   "max": 0.5,
+   "cond": "IF 1.0 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.009,
+   "max": 0.2,
+   "cond": "VR 35 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.5,
+   "max": 1.0,
+   "cond": "VR 20 V, 1.0 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cj_0V_pF": {
+   "typ": 0.5,
+   "max": 1.0,
+   "cond": "VR 0 V, 1.0 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "qc_nC": {
+   "typ": 0.0278,
+   "cond": "junction charge, integral of the typical capacitance curve from 0 to 50 V",
+   "src": "ds",
+   "loc": "p. 4 Figure 5. Total Capacitance",
+   "method": "computed"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.4759,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TA 25 C typical, max residual 44.1 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.002-0.02 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 14.33,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TA 25 C typical, max residual 44.1 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.002-0.02 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_85C_V": {
+   "typ": 0.406,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TA 85 C typical, max residual 42.4 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_85C over 0.002-0.02 A",
+   "method": "fit"
+  },
+  "rd_fit_85C_ohm": {
+   "typ": 12.96,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TA 85 C typical, max residual 42.4 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_85C over 0.002-0.02 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if_85C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0001008,
+     0.1944
+    ],
+    [
+     0.0002304,
+     0.2369
+    ],
+    [
+     0.0005279,
+     0.2844
+    ],
+    [
+     0.000798,
+     0.317
+    ],
+    [
+     0.001168,
+     0.3473
+    ],
+    [
+     0.002279,
+     0.4036
+    ],
+    [
+     0.003728,
+     0.4478
+    ],
+    [
+     0.006091,
+     0.4984
+    ],
+    [
+     0.009167,
+     0.545
+    ],
+    [
+     0.01298,
+     0.5881
+    ],
+    [
+     0.01737,
+     0.6251
+    ],
+    [
+     0.03269,
+     0.7134
+    ],
+    [
+     0.048,
+     0.7808
+    ],
+    [
+     0.06928,
+     0.8454
+    ],
+    [
+     0.09654,
+     0.9095
+    ]
+   ],
+   "cond": "TA 85 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Figure 8. Forward Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0001008,
+     0.2777
+    ],
+    [
+     0.0002452,
+     0.323
+    ],
+    [
+     0.000511,
+     0.3628
+    ],
+    [
+     0.0008635,
+     0.3959
+    ],
+    [
+     0.001508,
+     0.4395
+    ],
+    [
+     0.00304,
+     0.5047
+    ],
+    [
+     0.004839,
+     0.5522
+    ],
+    [
+     0.007707,
+     0.6063
+    ],
+    [
+     0.0105,
+     0.6455
+    ],
+    [
+     0.01658,
+     0.7112
+    ],
+    [
+     0.02112,
+     0.7493
+    ],
+    [
+     0.03254,
+     0.8233
+    ],
+    [
+     0.04696,
+     0.8884
+    ],
+    [
+     0.09627,
+     1.04
+    ]
+   ],
+   "cond": "TA 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Figure 8. Forward Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vf_vs_if_m40C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     9.857e-05,
+     0.423
+    ],
+    [
+     0.0002472,
+     0.4605
+    ],
+    [
+     0.0005279,
+     0.4981
+    ],
+    [
+     0.001337,
+     0.5527
+    ],
+    [
+     0.003007,
+     0.6129
+    ],
+    [
+     0.005395,
+     0.6676
+    ],
+    [
+     0.008112,
+     0.7173
+    ],
+    [
+     0.01274,
+     0.7858
+    ],
+    [
+     0.02323,
+     0.8967
+    ],
+    [
+     0.03317,
+     0.9768
+    ],
+    [
+     0.05559,
+     1.113
+    ],
+    [
+     0.07959,
+     1.238
+    ],
+    [
+     0.096,
+     1.311
+    ]
+   ],
+   "cond": "TA -40 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Figure 8. Forward Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     4.981,
+     0.001741
+    ],
+    [
+     48.64,
+     0.004452
+    ],
+    [
+     60.54,
+     0.005614
+    ],
+    [
+     69.98,
+     0.007054
+    ]
+   ],
+   "cond": "TA 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Figure 7. Reverse Leakage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_75C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     4.981,
+     0.09184
+    ],
+    [
+     50.61,
+     0.2039
+    ],
+    [
+     69.98,
+     0.2804
+    ]
+   ],
+   "cond": "TA 75 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Figure 7. Reverse Leakage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_100C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     4.981,
+     0.4642
+    ],
+    [
+     12.41,
+     0.577
+    ],
+    [
+     50.37,
+     0.9698
+    ],
+    [
+     69.98,
+     1.319
+    ]
+   ],
+   "cond": "TA 100 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Figure 7. Reverse Leakage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.1512,
+     1.596
+    ],
+    [
+     1.242,
+     1.23
+    ],
+    [
+     1.669,
+     1.103
+    ],
+    [
+     2.18,
+     1.006
+    ],
+    [
+     2.773,
+     0.9308
+    ],
+    [
+     3.987,
+     0.8254
+    ],
+    [
+     4.705,
+     0.7852
+    ],
+    [
+     7.974,
+     0.6837
+    ],
+    [
+     12.82,
+     0.5909
+    ],
+    [
+     18.65,
+     0.5256
+    ],
+    [
+     32.57,
+     0.4485
+    ],
+    [
+     50.01,
+     0.3777
+    ]
+   ],
+   "cond": "TA 25 C, typical, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Figure 5. Total Capacitance",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; onsemi's library was not searched for it."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published; qc_nC is the junction charge from the capacitance curve."
+  },
+  {
+   "key": "theta_K_W",
+   "reason": "The sheet gives no thermal resistance, only 225 mW at 25 C ambient."
+  },
+  {
+   "key": "ifsm_A",
+   "reason": "The sheet gives no surge current."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "cj_0V_pF"
+   ],
+   "says": "cj_0V_pF: the typical curve reads 1.6, above the table maximum of 1: figure and table disagree, both are kept.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "cj_0V_pF"
+   ],
+   "says": "cj_0V_pF: the typical curve reads 1.6, the table 0.5 typical (+219%): figure and table disagree, both are kept.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "ir_uA"
+   ],
+   "says": "ir_uA: the typical curve reads 0.00361, the table 0.009 typical (-60%): figure and table disagree, both are kept.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "vf_1mA_V"
+   ],
+   "says": "vf_1mA_V: the typical curve reads 0.405 V, the table 0.42 V typical (-15 mV, more than reading and rounding explain): figure and table disagree, both are kept.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "vf_V"
+   ],
+   "says": "vf_V: the typical curve reads 0.638 V, the table 0.7 V typical (-62 mV, more than reading and rounding explain): figure and table disagree, both are kept.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ]
+}

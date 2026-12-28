@@ -1,0 +1,206 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "2SB1698",
+ "manufacturer": "ROHM",
+ "class": "bjt",
+ "polarity": "P",
+ "status": "research record",
+ "summary": "2SB1698: 30 V 1.5 A low-saturation PNP transistor in SOT-89; hFE 270-680 (IC 100 mA), VCE(sat) 0.37 V max (IC 1 A, IB 50 mA), no SPICE model.",
+ "family": "ROHM 2SB1698",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet-nrnd/discrete/transistor/bipolar/2sb1698.pdf",
+   "revision": "2013.07 Rev.B",
+   "retrieved": "2026-12-25",
+   "sha256": "924933a7c8c31a7d3a2aeb964c5adc12eee4747f2cd44ee42dbd6de5efe4485d"
+  }
+ ],
+ "package": {
+  "name": "SOT-89 (ROHM MPT3, SC-62)",
+  "body_mm": [
+   4.55,
+   2.55,
+   1.5
+  ],
+  "pins": {
+   "1": "B",
+   "2": "C",
+   "3": "E"
+  },
+  "loc": "p. 1 outline names base, collector, emitter from left to right with the tab up; body D, E, A middles p. 6 (4.40-4.70, 2.40-2.70, 1.40-1.50); the height is the largest value of the outline",
+  "note": "The tab is the collector too.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 30.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 30.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 6.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 1.5,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "icm_A": {
+   "max": 3.0,
+   "cond": "peak, single pulse, 1 ms",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.5,
+   "cond": "TA 25 C, each terminal on a reference land",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction and storage",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "pd_ceramic_W": {
+   "max": 2.0,
+   "cond": "TA 25 C, ceramic board 40 x 40 x 0.7 mm",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "hfe_ratio": {
+   "min": 270.0,
+   "max": 680.0,
+   "cond": "IC 100 mA, VCE 2 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.1,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_V": {
+   "typ": 0.2,
+   "max": 0.37,
+   "cond": "IC 1 A, IB 50 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 1.0,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 20.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "computed"
+  },
+  "cob_pF": {
+   "typ": 13.0,
+   "cond": "VCB 10 V, IE 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "typ": 280.0,
+   "cond": "IE 100 mA, VCE 2 V, f 100 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "icbo_nA": {
+   "max": 100.0,
+   "cond": "VCB 30 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "iebo_nA": {
+   "max": 100.0,
+   "cond": "VEB 6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "lands_mm",
+   "reason": "The sheet draws the areas of the terminals and says that they are not a pattern of soldering pads."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives power ratings only."
+  },
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "Not in the table."
+  },
+  {
+   "key": "hfe_vs_ic",
+   "reason": "Drawn on p. 3 to 5, most of them as pictures; not taken over."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "Drawn on p. 3 to 5, most of them as pictures; not taken over."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "Drawn on p. 3 to 5, most of them as pictures; not taken over."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "Drawn on p. 3 to 5, most of them as pictures; not taken over."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "The table limits VBE(sat) only (vbe_sat_V)."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the junction limit as a rating only, not as an operating limit (tj_abs_max_C)."
+  }
+ ],
+ "notes": [
+  "The sheet is marked \"Not Recommended for New Designs\"."
+ ]
+}

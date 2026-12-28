@@ -1,0 +1,594 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PMEG1020EA,115",
+ "manufacturer": "Nexperia",
+ "class": "diode",
+ "status": "research record",
+ "summary": "PMEG1020EA,115: 10 V 2 A Schottky rectifier in SOD-323; VF 0.35 V typ (IF 2 A), IR 3000 uA max at 25 C, CJ 37 pF, no SPICE model.",
+ "family": "Nexperia PMEG1020EA, Schottky (Planar Schottky barrier rectifier)",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2ddc71810394a7a9cd2ffdbe27374e7f.pdf?productCode=C426863",
+   "revision": "1 September 2023",
+   "retrieved": "2026-12-24",
+   "sha256": "59e17442779d7c26f6567377b9a10075f680094b79f967e7361eb44ea4914ecf"
+  }
+ ],
+ "package": {
+  "name": "SOD-323 (SC-76, Nexperia)",
+  "body_mm": [
+   1.7,
+   1.25,
+   1.1
+  ],
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.1,
+    0,
+    0.6,
+    0.6
+   ],
+   [
+    2,
+    1.1,
+    0,
+    0.6,
+    0.6
+   ]
+  ],
+  "loc": "package outline: body 1.6-1.8 x 1.15-1.35 x 0.8-1.1 mm, middles, height the maximum; reflow footprint: solder lands 0.6 x 0.6 mm, centres 2.2 mm apart",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 10.0,
+   "cond": "reverse voltage; the sheet gives no separate repetitive rating",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 2.0,
+   "cond": "forward current; no average rating is given, solder point up to 55 C",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ifrm_A": {
+   "max": 3.2,
+   "cond": "tp up to 1 ms, duty up to 0.5",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 9.0,
+   "cond": "tp 8 ms, square wave",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "theta_ja_min_pad_K_W": {
+   "max": 450.0,
+   "cond": "junction to ambient, FR4 board, standard footprint",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 210.0,
+   "cond": "junction to ambient, FR4 board, 1 cm2 copper",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "theta_K_W": {
+   "max": 90.0,
+   "cond": "junction to solder point",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "vf_0A01_V": {
+   "typ": 0.1,
+   "max": 0.13,
+   "cond": "IF 0.01 A, 25 C, pulsed",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "vf_0A1_V": {
+   "typ": 0.17,
+   "max": 0.2,
+   "cond": "IF 0.1 A, 25 C, pulsed",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "vf_1A_V": {
+   "typ": 0.28,
+   "max": 0.35,
+   "cond": "IF 1 A, 25 C, pulsed",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "vf_V": {
+   "typ": 0.35,
+   "max": 0.46,
+   "cond": "IF 2 A, 25 C, pulsed",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "ir_5V_uA": {
+   "typ": 700.0,
+   "max": 2000.0,
+   "cond": "VR 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "ir_8V_uA": {
+   "typ": 1000.0,
+   "max": 2500.0,
+   "cond": "VR 8 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 1200.0,
+   "max": 3000.0,
+   "cond": "VR 10 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 37.0,
+   "max": 45.0,
+   "cond": "VR 5 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "qc_nC": {
+   "typ": 0.451,
+   "cond": "junction charge, integral of the typical capacitance curve from 0 to 9.97 V",
+   "src": "ds",
+   "loc": "p. 4 Fig. 3 Diode capacitance as a function",
+   "method": "computed"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.1862,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, Tamb 25 C typical, max residual 14.9 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.2-2 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.0885,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, Tamb 25 C typical, max residual 14.9 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.2-2 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_85C_V": {
+   "typ": 0.1147,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, Tamb 85 C typical, max residual 17.3 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_85C over 0.2-2 A",
+   "method": "fit"
+  },
+  "rd_fit_85C_ohm": {
+   "typ": 0.1039,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, Tamb 85 C typical, max residual 17.3 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_85C over 0.2-2 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if_85C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.002014,
+     0.008655
+    ],
+    [
+     0.007888,
+     0.02403
+    ],
+    [
+     0.01023,
+     0.02622
+    ],
+    [
+     0.01285,
+     0.03282
+    ],
+    [
+     0.03386,
+     0.05647
+    ],
+    [
+     0.0526,
+     0.06921
+    ],
+    [
+     0.09966,
+     0.09208
+    ],
+    [
+     0.2384,
+     0.1282
+    ],
+    [
+     0.301,
+     0.1404
+    ],
+    [
+     0.4518,
+     0.1634
+    ],
+    [
+     0.6857,
+     0.1924
+    ],
+    [
+     1.187,
+     0.2453
+    ],
+    [
+     2.049,
+     0.3182
+    ]
+   ],
+   "cond": "Tamb 85 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 1 Forward current as a function",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.002014,
+     0.05917
+    ],
+    [
+     0.003986,
+     0.07674
+    ],
+    [
+     0.006623,
+     0.08923
+    ],
+    [
+     0.01285,
+     0.1075
+    ],
+    [
+     0.03124,
+     0.131
+    ],
+    [
+     0.0632,
+     0.1536
+    ],
+    [
+     0.1292,
+     0.1755
+    ],
+    [
+     0.301,
+     0.2085
+    ],
+    [
+     0.6728,
+     0.2518
+    ],
+    [
+     1.154,
+     0.2948
+    ],
+    [
+     1.713,
+     0.3363
+    ],
+    [
+     2.049,
+     0.3578
+    ]
+   ],
+   "cond": "Tamb 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 1 Forward current as a function",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vf_vs_if_m40C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.002014,
+     0.1623
+    ],
+    [
+     0.003175,
+     0.1733
+    ],
+    [
+     0.006284,
+     0.1887
+    ],
+    [
+     0.01519,
+     0.2051
+    ],
+    [
+     0.02544,
+     0.2172
+    ],
+    [
+     0.04009,
+     0.2282
+    ],
+    [
+     0.0632,
+     0.2392
+    ],
+    [
+     0.1029,
+     0.251
+    ],
+    [
+     0.1571,
+     0.2624
+    ],
+    [
+     0.301,
+     0.2831
+    ],
+    [
+     0.5061,
+     0.3029
+    ],
+    [
+     1.085,
+     0.346
+    ],
+    [
+     2.049,
+     0.3995
+    ]
+   ],
+   "cond": "Tamb -40 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 1 Forward current as a function",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "ir_vs_vr_m40C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     0.8015,
+     1.222
+    ],
+    [
+     5.942,
+     3.326
+    ],
+    [
+     7.83,
+     4.411
+    ],
+    [
+     10.0,
+     6.06
+    ]
+   ],
+   "cond": "Tamb -40 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 2 Reverse current as a function of rev",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     0.8015,
+     367.5
+    ],
+    [
+     3.055,
+     510.8
+    ],
+    [
+     10.0,
+     1105.0
+    ]
+   ],
+   "cond": "Tamb 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 2 Reverse current as a function of rev",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_85C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     0.8015,
+     11050.0
+    ],
+    [
+     4.816,
+     21190.0
+    ],
+    [
+     7.948,
+     34950.0
+    ],
+    [
+     8.977,
+     44890.0
+    ],
+    [
+     10.0,
+     60600.0
+    ]
+   ],
+   "cond": "Tamb 85 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 2 Reverse current as a function of rev",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.1975,
+     119.8
+    ],
+    [
+     0.2862,
+     108.0
+    ],
+    [
+     0.3813,
+     98.86
+    ],
+    [
+     0.4769,
+     91.84
+    ],
+    [
+     0.5724,
+     85.89
+    ],
+    [
+     0.7631,
+     77.25
+    ],
+    [
+     0.9063,
+     74.01
+    ],
+    [
+     1.192,
+     65.91
+    ],
+    [
+     1.669,
+     57.27
+    ],
+    [
+     2.384,
+     49.71
+    ],
+    [
+     2.861,
+     45.92
+    ],
+    [
+     3.672,
+     41.61
+    ],
+    [
+     3.767,
+     41.61
+    ],
+    [
+     4.387,
+     38.9
+    ],
+    [
+     5.579,
+     35.66
+    ],
+    [
+     6.056,
+     35.12
+    ],
+    [
+     6.151,
+     34.58
+    ],
+    [
+     6.485,
+     34.58
+    ],
+    [
+     6.867,
+     33.5
+    ],
+    [
+     7.677,
+     32.96
+    ],
+    [
+     7.773,
+     32.42
+    ],
+    [
+     8.249,
+     32.42
+    ],
+    [
+     8.392,
+     31.88
+    ],
+    [
+     9.68,
+     31.34
+    ],
+    [
+     9.776,
+     30.8
+    ],
+    [
+     9.966,
+     30.8
+    ]
+   ],
+   "cond": "T 25 C, typical, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Fig. 3 Diode capacitance as a function",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; none was looked for elsewhere."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published; qc_nC is the junction charge from the capacitance curve."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "notes": []
+}

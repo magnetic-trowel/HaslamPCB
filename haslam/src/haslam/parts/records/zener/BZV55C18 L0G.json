@@ -1,0 +1,310 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BZV55C18 L0G",
+ "manufacturer": "Taiwan Semiconductor",
+ "class": "zener",
+ "status": "research record",
+ "summary": "BZV55C18 L0G: 18 V, 16.8 to 19.1 V, 500 mW Zener diode, MiniMELF, at most 50 ohm at 5 mA.",
+ "family": "Taiwan Semiconductor BZV55C series, hermetically sealed glass Zener diode, 500 mW",
+ "variants": [
+  {
+   "mpn": "BZV55C18 L0G",
+   "note": "this record; the sheet covers the whole series, of which the library holds a few voltages"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://services.taiwansemi.com/storage/resources/datasheet/BZV55C2V4%20SERIES_H2301.pdf",
+   "revision": "Version H2301",
+   "retrieved": "2026-12-25",
+   "sha256": "2d336d9d587fa149d414d1ab8ef0976047b4780c3b976498f19f7e5112770638",
+   "note": "data sheet of the series."
+  }
+ ],
+ "params": {
+  "vz_V": {
+   "min": 16.8,
+   "typ": 18.0,
+   "max": 19.1,
+   "cond": "5 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vz_at_mA": {
+   "typ": 5.0,
+   "cond": "test current of vz_V and zz_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zz_ohm": {
+   "max": 50.0,
+   "cond": "5 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zzk_ohm": {
+   "max": 170.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zzk_at_mA": {
+   "typ": 1.0,
+   "cond": "test current of zzk_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "VR 13 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_at_V": {
+   "typ": 13.0,
+   "cond": "test voltage of ir_uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 1.0,
+   "cond": "10 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "max": 10.0,
+   "cond": "test current of vf_V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 43.9,
+   "cond": "VR 0 V, 25 C, typical, read at this nominal voltage",
+   "loc": "p. 4 Fig.2",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "3 % of the value on logarithmic axes: half the width of the drawn line and of the labels' fit"
+  },
+  "pd_W": {
+   "max": 0.5,
+   "cond": "25 C ambient",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 300.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -65.0,
+   "max": 175.0,
+   "cond": "junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  }
+ },
+ "curves": {
+  "zz_vs_iz": {
+   "x": "iz_mA",
+   "y": "zz_ohm",
+   "points": [
+    [
+     1,
+     6.91
+    ],
+    [
+     2,
+     5.19
+    ],
+    [
+     5,
+     3.42
+    ],
+    [
+     10,
+     2.66
+    ]
+   ],
+   "cond": "25 C, typical, read at this nominal voltage",
+   "loc": "p. 4 Fig.3",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "3 % of the value on logarithmic axes: half the width of the drawn line and of the labels' fit"
+  },
+  "vz_vs_iz": {
+   "x": "iz_mA",
+   "y": "vz_V",
+   "points": [
+    [
+     1,
+     17.982
+    ],
+    [
+     1.5,
+     17.985
+    ],
+    [
+     2,
+     17.988
+    ],
+    [
+     3,
+     17.992
+    ],
+    [
+     5.0,
+     18.0
+    ],
+    [
+     7,
+     18.006
+    ],
+    [
+     10,
+     18.015
+    ]
+   ],
+   "src": "ds",
+   "method": "computed",
+   "loc": "p. 4 Fig.3 and the table of electrical characteristics",
+   "cond": "25 C at the junction, typical: nominal voltage at 5 mA plus the integral of zz_vs_iz"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     43.9
+    ],
+    [
+     2.0,
+     23.9
+    ],
+    [
+     5.0,
+     13.1
+    ]
+   ],
+   "cond": "25 C, typical, read at this nominal voltage",
+   "loc": "p. 4 Fig.2",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "3 % of the value on logarithmic axes: half the width of the drawn line and of the labels' fit"
+  },
+  "vf_vs_if": {
+   "x": "if_mA",
+   "y": "vf_V",
+   "points": [
+    [
+     0.1,
+     0.62
+    ],
+    [
+     1,
+     0.7008
+    ],
+    [
+     2,
+     0.7251
+    ],
+    [
+     3,
+     0.7393
+    ],
+    [
+     5,
+     0.7572
+    ],
+    [
+     7,
+     0.769
+    ],
+    [
+     10,
+     0.7815
+    ],
+    [
+     20,
+     0.8077
+    ],
+    [
+     30,
+     0.8266
+    ],
+    [
+     50,
+     0.8503
+    ],
+    [
+     70,
+     0.866
+    ],
+    [
+     100,
+     0.8826
+    ]
+   ],
+   "cond": "25 C, typical, one curve for the series",
+   "loc": "p. 4 Fig.4",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "10 mV: half the width of the drawn line and of the labels' fit",
+   "same_as": "BZV55C12 L0G"
+  }
+ },
+ "package": {
+  "name": "MiniMELF (Taiwan Semiconductor MMELF)",
+  "body_mm": [
+   3.7,
+   1.6,
+   1.6
+  ],
+  "pins": {
+   "1": "cathode",
+   "2": "anode"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.75,
+    0,
+    1.25,
+    2.0
+   ],
+   [
+    2,
+    1.75,
+    0,
+    1.25,
+    2.0
+   ]
+  ],
+  "note": "Pin numbers assigned here (cathode = 1); the sheet marks the cathode by a band only.",
+  "src": "ds",
+  "loc": "p. 5 package outline MMELF, maxima; suggested pad layout: pads 1.25 x 2.00 mm, centres 3.50 mm"
+ },
+ "gaps": [
+  {
+   "key": "tempco_mV_K",
+   "reason": "neither the table nor a figure of the sheet gives a temperature coefficient"
+  },
+  {
+   "key": "spice_model",
+   "reason": "no SPICE model is named in the sheet; the maker's model pages were not searched"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ]
+}

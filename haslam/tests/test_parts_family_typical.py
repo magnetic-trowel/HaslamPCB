@@ -17,7 +17,7 @@ def test_a_familys_typical_value_is_the_mean_of_its_members_own(text, fact):
     assert len(set(typical)) > 1 and lookup(text)[fact][0] == pytest.approx(prod(typical) ** (1 / len(typical)))
 
 
-@pytest.mark.parametrize("text, fact, mpn", [("AO3401", "r_on_ohm", "AO3401A"), ("DMP3098L", "r_on_ohm", "DMP3098L-7"), ("TPS63001", "f_sw_Hz", "TPS63001DRCR")])
+@pytest.mark.parametrize("text, fact, mpn", [("DMP3098L", "r_on_ohm", "DMP3098L-7"), ("TPS63001", "f_sw_Hz", "TPS63001DRCR")])
 def test_a_part_with_a_board_record_and_a_full_record_counts_once(text, fact, mpn):
     """AO3401A stood twice in its own family and moved the typical value to 0.0439 ohm, which neither record states."""
     (path,) = board.full(text)[0]

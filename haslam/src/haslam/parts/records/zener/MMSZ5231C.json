@@ -1,0 +1,204 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MMSZ5231C",
+ "manufacturer": "JSCJ",
+ "class": "zener",
+ "status": "research record",
+ "summary": "MMSZ5231C: 5.1 V, 5 to 5.2 V, 500 mW Zener diode, SOD-123, at most 17 ohm at 20 mA.",
+ "family": "JSCJ MMSZ52xxC series, planar die construction Zener diode, 500 mW",
+ "variants": [
+  {
+   "mpn": "MMSZ5231C",
+   "note": "this record; the sheet covers the whole series, of which the library holds a few voltages"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/49bdf9142f4eed1383dc8fa8df934999.pdf?productCode=C2910057",
+   "revision": "Rev. - 2.1",
+   "retrieved": "2026-12-25",
+   "sha256": "d0ee804c650520552c305f4fbcba58578bf6dd70c983a890b75f4571d69a6bc5",
+   "note": "data sheet of the series. It is a copy kept by LCSC."
+  }
+ ],
+ "params": {
+  "vz_V": {
+   "min": 5.0,
+   "typ": 5.1,
+   "max": 5.2,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vz_at_mA": {
+   "typ": 20.0,
+   "cond": "test current of vz_V and zz_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zz_ohm": {
+   "max": 17.0,
+   "cond": "20 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zzk_ohm": {
+   "max": 1600.0,
+   "cond": "0.25 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zzk_at_mA": {
+   "typ": 0.25,
+   "cond": "test current of zzk_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 5.0,
+   "cond": "VR 2 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_at_V": {
+   "typ": 2.0,
+   "cond": "test voltage of ir_uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 0.9,
+   "cond": "10 mA, pulse of at most 1 ms",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "max": 10.0,
+   "cond": "test current of vf_V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 124.0,
+   "cond": "VR 0 V, 25 C, typical, read at this nominal voltage",
+   "loc": "p. 3 figure \"Typical Capacitance\"",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "3 % of the value on logarithmic axes: half the width of the drawn line and of the labels' fit"
+  },
+  "pd_W": {
+   "max": 0.5,
+   "cond": "1 in2 FR-4 board with 2 oz copper, still air, 25 C (note 1)",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 250.0,
+   "cond": "junction to ambient air",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operation junction and storage",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  }
+ },
+ "curves": {
+  "zz_vs_iz": {
+   "x": "iz_mA",
+   "y": "zz_ohm",
+   "points": [
+    [
+     0.25,
+     778.0
+    ],
+    [
+     20.0,
+     2.73
+    ]
+   ],
+   "cond": "25 C, 1 kHz, typical, read at this nominal voltage: the line at 0.25 mA and the line at the test current of each type",
+   "loc": "p. 3 figure \"Effect of Zener Voltage on Zener Impedance\"",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "3 % of the value on logarithmic axes: half the width of the drawn line and of the labels' fit"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     124.0
+    ],
+    [
+     1.0,
+     93.2
+    ],
+    [
+     2.55,
+     75.3
+    ]
+   ],
+   "cond": "25 C, typical, read at this nominal voltage; the last point is half of it",
+   "loc": "p. 3 figure \"Typical Capacitance\"",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "3 % of the value on logarithmic axes: half the width of the drawn line and of the labels' fit"
+  }
+ },
+ "package": {
+  "name": "SOD-123 (JSCJ)",
+  "body_mm": [
+   2.8,
+   1.7,
+   1.25
+  ],
+  "pins": {
+   "1": "cathode",
+   "2": "anode"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.62,
+    0,
+    0.8,
+    1.0
+   ],
+   [
+    2,
+    1.62,
+    0,
+    0.8,
+    1.0
+   ]
+  ],
+  "note": "Pin numbers assigned here (cathode = 1); the sheet marks the cathode by a band only.",
+  "src": "ds",
+  "loc": "p. 4 package outline SOD-123, maxima, cathode band at the minus lead; suggested pad layout: pads 0.8 x 1 mm, centres 3.24 mm"
+ },
+ "gaps": [
+  {
+   "key": "tempco_mV_K",
+   "reason": "the figure \"Temperature Coefficients\" draws one wavy line over the nominal voltage; the reader did not separate it from its grid"
+  },
+  {
+   "key": "vz_vs_iz",
+   "reason": "the integral needs the impedance between 0.25 mA and the test current, given at these two ends only"
+  },
+  {
+   "key": "spice_model",
+   "reason": "the sheet names no SPICE model"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

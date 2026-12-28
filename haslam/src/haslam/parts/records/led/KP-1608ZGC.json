@@ -1,0 +1,184 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "KP-1608ZGC",
+ "manufacturer": "Kingbright",
+ "class": "led",
+ "chips": {
+  "green": [
+   "1",
+   "2"
+  ]
+ },
+ "status": "research record",
+ "summary": "KP-1608ZGC: LED, green, InGaN, 0603 (1608 metric).",
+ "family": "Kingbright KP-1608, 0603 chip LED",
+ "variants": [
+  {
+   "mpn": "KP-1608ZGC",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9cbbe2f06c76a6f28fa327baf8c78d26.pdf?productCode=C598270",
+   "revision": "V.13B",
+   "retrieved": "2026-12-25",
+   "sha256": "49980e264cd61e7d19295be87bcb2c961e731ddc96cbf83b3748626584e80845",
+   "note": "copy of the maker's sheet kept by LCSC under C598270"
+  }
+ ],
+ "package": {
+  "name": "0603 (1608 metric)",
+  "body_mm": [
+   1.6,
+   0.8,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.825,
+    0,
+    0.8,
+    0.8
+   ],
+   [
+    2,
+    0.825,
+    0,
+    0.8,
+    0.8
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "A",
+   "2": "K"
+  },
+  "src": "ds",
+  "loc": "p. 4 recommended pads, length, width and gap 0.8 0.8 0.85 mm; nominal body, maximum height"
+ },
+ "params": {
+  "vf_V": {
+   "typ": 3.3,
+   "max": 4.1,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "typ": 20.0,
+   "cond": "of the values of vf_V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "if_max_mA": {
+   "max": 25.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "ifp_max_mA": {
+   "max": 150.0,
+   "cond": "1/10 duty, 0.1 ms pulses",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vr_max_V": {
+   "max": 5.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "ir_uA": {
+   "max": 50.0,
+   "cond": "VR = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 45.0,
+   "cond": "VF = 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.1025,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "viewing_angle_deg": {
+   "typ": 120.0,
+   "cond": "full angle between the directions of half intensity",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "wavelength_nm": {
+   "typ": 525.0,
+   "cond": "dominant, 20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "wavelength_peak_nm": {
+   "typ": 515.0,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "intensity_mcd": {
+   "min": 200.0,
+   "typ": 400.0,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "notes": [
+  "The anode is pin 1 here; it is pin 2 in other sheets of this maker."
+ ],
+ "gaps": [
+  {
+   "key": "vf_tempco_mV_K",
+   "reason": "The sheet prints no temperature coefficient."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range, no junction temperature."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet prints no thermal resistance."
+  },
+  {
+   "key": "vf_vs_if",
+   "reason": "The figure letters its axes in drawn strokes, which the figure reader does not know: it was not read."
+  },
+  {
+   "key": "if_max_vs_temperature",
+   "reason": "The figure letters its axes in drawn strokes, which the figure reader does not know: it was not read."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

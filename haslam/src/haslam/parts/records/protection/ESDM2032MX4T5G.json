@@ -1,0 +1,270 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESDM2032MX4T5G",
+ "manufacturer": "onsemi",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESDM2032MX4T5G: one-line 18 pF 3.3 V bidirectional ESD and surge protector in 0201; stand-off 3.3 V, clamps at 5.2 V typical at 16 A (100 ns transmission line pulse), 18 pF.",
+ "family": "onsemi ESDM2032, 3.3 V bidirectional ESD and surge protector",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/esdm2032-d.pdf",
+   "revision": "ESDM2032/D, July 2025, Rev. 6",
+   "retrieved": "2026-12-25",
+   "sha256": "8cb854b8312287be6052b49f210cdc532989ca3060a32e2fb7a6c5d9b9bd95eb"
+  }
+ ],
+ "package": {
+  "name": "X4DFN-2 0.6 x 0.3 (onsemi CASE 152AX)",
+  "body_mm": [
+   0.6,
+   0.3,
+   0.225
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.195,
+    0,
+    0.26,
+    0.27
+   ],
+   [
+    2,
+    0.195,
+    0,
+    0.26,
+    0.27
+   ]
+  ],
+  "loc": "case outline 152AX \"Recommended mounting footprint\": pads 0.26 x 0.27 mm, 0.65 mm over both; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 3.3,
+   "cond": "either polarity",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 3.7,
+   "max": 6.7,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.5,
+   "cond": "3.3 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.05,
+   "cond": "TLP",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_8_20us_V": {
+   "typ": 6.3,
+   "max": 8.2,
+   "cond": "14 A, 8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 18.0,
+   "max": 23.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 14.0,
+   "cond": "8/20 us; the sheet prints it as the minimum the part takes",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction temperature, maximum ratings",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_8A_V": {
+   "typ": 4.8,
+   "cond": "8 A, 100 ns transmission line pulse, either polarity",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 5.2,
+   "cond": "100 ns transmission line pulse, either polarity",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 16.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     2,
+     4.559
+    ],
+    [
+     3,
+     4.532
+    ],
+    [
+     4,
+     4.564
+    ],
+    [
+     5,
+     4.619
+    ],
+    [
+     6,
+     4.673
+    ],
+    [
+     8,
+     4.783
+    ],
+    [
+     10,
+     4.91
+    ],
+    [
+     12,
+     5.021
+    ],
+    [
+     14,
+     5.135
+    ],
+    [
+     16,
+     5.254
+    ],
+    [
+     18,
+     5.371
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, either polarity, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0,
+     18.0
+    ],
+    [
+     0.563,
+     18.0
+    ],
+    [
+     1.125,
+     16.65
+    ],
+    [
+     1.69,
+     15.7
+    ],
+    [
+     2.25,
+     15.0
+    ],
+    [
+     2.81,
+     14.5
+    ],
+    [
+     3.3,
+     14.2
+    ]
+   ],
+   "cond": "typical, Figure 8",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "read by eye from the rendered page, about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returned no file under this part's name."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "notes": []
+}

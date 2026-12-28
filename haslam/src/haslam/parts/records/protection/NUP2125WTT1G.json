@@ -1,0 +1,360 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NUP2125WTT1G",
+ "manufacturer": "onsemi",
+ "class": "protection",
+ "status": "research record",
+ "summary": "NUP2125WTT1G: 27 V two-line bidirectional protector for CAN FD and LIN in SC-70; stand-off 24 V, clamps at 69 V typical at 20 A (100 ns transmission line pulse), 7 pF.",
+ "family": "onsemi NUP2125, two-line bidirectional bus protector",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/nup2125-d.pdf",
+   "revision": "NUP2125/D, May 2026, Rev. 9",
+   "retrieved": "2026-12-24",
+   "sha256": "7bf6e76f5fb5faf54ede4a907e7daa28030f1546e19ba7fcbb0fbca90968d555"
+  }
+ ],
+ "package": {
+  "name": "SC-70-3 (SOT-323, onsemi CASE 419)",
+  "body_mm": [
+   2.0,
+   1.24,
+   1.0
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.95,
+    -0.65,
+    0.9,
+    0.7
+   ],
+   [
+    2,
+    -0.95,
+    0.65,
+    0.9,
+    0.7
+   ],
+   [
+    3,
+    0.95,
+    0,
+    0.9,
+    0.7
+   ]
+  ],
+  "loc": "case outline 419 \"Soldering footprint\": pads 0.70 x 0.90 mm, 0.65 mm to the centre line, rows 1.90 mm apart; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "I/O 2",
+   "3": "GND"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "3"
+   ],
+   [
+    "bidirectional",
+    "2",
+    "3"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2"
+  ],
+  "reference": "3"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 24.0,
+   "cond": "the sheet prints it as a minimum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 27.0,
+   "typ": 28.5,
+   "max": 32.0,
+   "cond": "1 mA, either polarity",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.015,
+   "max": 0.1,
+   "cond": "24 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.94,
+   "cond": "TLP",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_8_20us_1A_V": {
+   "typ": 33.4,
+   "max": 36.6,
+   "cond": "1 A, 8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 7.0,
+   "max": 10.0,
+   "cond": "line to GND, 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_5V_pF": {
+   "typ": 4.5,
+   "max": 6.0,
+   "cond": "line to GND, 5 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 3.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 200.0,
+   "cond": "8/20 us, per line",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 175.0,
+   "cond": "junction temperature, maximum ratings",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_4A_V": {
+   "typ": 42.0,
+   "cond": "4 A, 100 ns transmission line pulse, line to GND",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_8A_V": {
+   "typ": 43.0,
+   "cond": "8 A, 100 ns transmission line pulse, line to GND",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_16A_V": {
+   "typ": 56.0,
+   "cond": "16 A, 100 ns transmission line pulse, line to GND",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 69.0,
+   "cond": "100 ns transmission line pulse, line to GND",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 20.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     4.0,
+     42.0
+    ],
+    [
+     8.0,
+     43.0
+    ],
+    [
+     16.0,
+     56.0
+    ],
+    [
+     20.0,
+     69.0
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, line to GND, typical",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     6.883
+    ],
+    [
+     0.2117,
+     6.656
+    ],
+    [
+     0.6054,
+     6.368
+    ],
+    [
+     1.141,
+     6.04
+    ],
+    [
+     1.793,
+     5.694
+    ],
+    [
+     2.535,
+     5.352
+    ],
+    [
+     3.34,
+     5.036
+    ],
+    [
+     4.182,
+     4.766
+    ],
+    [
+     5.035,
+     4.565
+    ],
+    [
+     5.315,
+     4.51
+    ],
+    [
+     5.64,
+     4.447
+    ],
+    [
+     6.036,
+     4.376
+    ],
+    [
+     6.53,
+     4.301
+    ],
+    [
+     7.151,
+     4.223
+    ],
+    [
+     7.924,
+     4.144
+    ],
+    [
+     8.876,
+     4.064
+    ],
+    [
+     10.04,
+     3.987
+    ],
+    [
+     11.26,
+     3.918
+    ],
+    [
+     12.94,
+     3.828
+    ],
+    [
+     14.94,
+     3.726
+    ],
+    [
+     17.13,
+     3.621
+    ],
+    [
+     19.35,
+     3.522
+    ],
+    [
+     21.49,
+     3.437
+    ],
+    [
+     23.39,
+     3.374
+    ],
+    [
+     24.93,
+     3.343
+    ]
+   ],
+   "cond": "line to GND, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returned no file under this part's name."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "vclamp_8_20us_1A_V"
+   ],
+   "says": "p. 2 gives 44.0 V typical and 50.0 V maximum at 13 A (8/20 us); p. 1 rates the part at 3 A, Figure 7 reads 41 V at 3 A, and the sheet of the NUP2115L has 44 and 50 V at 3 A.",
+   "used": "the point at 1 A only; the 13 A look like a misprint of 3 A."
+  }
+ ],
+ "notes": []
+}

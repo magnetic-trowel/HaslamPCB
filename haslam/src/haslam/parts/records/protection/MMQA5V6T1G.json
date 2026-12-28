@@ -1,0 +1,260 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MMQA5V6T1G",
+ "manufacturer": "onsemi",
+ "class": "protection",
+ "status": "research record",
+ "summary": "MMQA5V6T1G: four-line 5.6 V, 24 W surge protection array in SC-74; stand-off 3 V, clamps at 8 V max at 3 A (10/1000 us pulse).",
+ "family": "onsemi MMQA, four zener-type surge protectors with common anode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mmqa-d.pdf",
+   "revision": "MMQA/D, September 2025, Rev. 13",
+   "retrieved": "2026-12-25",
+   "sha256": "b4a3abf34565b842be4e60a34e6f64d268de62cf9004a2caf3f4201df212039d"
+  }
+ ],
+ "package": {
+  "name": "SC-74 (onsemi CASE 318F)",
+  "body_mm": [
+   3.0,
+   1.5,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.2,
+    -0.95,
+    1.0,
+    0.7
+   ],
+   [
+    2,
+    -1.2,
+    0.0,
+    1.0,
+    0.7
+   ],
+   [
+    3,
+    -1.2,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    4,
+    1.2,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    5,
+    1.2,
+    0.0,
+    1.0,
+    0.7
+   ],
+   [
+    6,
+    1.2,
+    -0.95,
+    1.0,
+    0.7
+   ]
+  ],
+  "loc": "case outline 318F \"Soldering footprint\": pads 1.00 x 0.70 mm, pitch 0.95, rows 2.40 mm apart; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "GND",
+   "3": "I/O 2",
+   "4": "I/O 3",
+   "5": "GND",
+   "6": "I/O 4"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ],
+   [
+    "avalanche",
+    "3",
+    "2"
+   ],
+   [
+    "avalanche",
+    "4",
+    "2"
+   ],
+   [
+    "avalanche",
+    "6",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1",
+   "3",
+   "4",
+   "6"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 3.0,
+   "cond": "the voltage VR of the leakage column",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 5.32,
+   "typ": 5.6,
+   "max": 5.88,
+   "cond": "1 mA, pulse test",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 2.0,
+   "cond": "3.0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 3.0,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 24.0,
+   "cond": "10/1000 us pulse, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 556.0,
+   "cond": "FR-5 board",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "vf_V": {
+   "max": 0.9,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 0.01,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction temperature, maximum ratings; the sheet says neither operating nor absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vclamp_V": {
+   "max": 8.0,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 3.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     5.6
+    ],
+    [
+     3.0,
+     8.0
+    ]
+   ],
+   "cond": "10/1000 us pulse, maxima; the first point is the typical breakdown voltage at its test current, not a pulse",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     289.0
+    ],
+    [
+     1.0,
+     215.0
+    ],
+    [
+     2.8,
+     169.0
+    ]
+   ],
+   "cond": "25 C, typical at this nominal voltage; bias 0 V, 1 V and half the nominal voltage",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "read by eye from the rendered page, about 2 pF"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "esd_contact_kV",
+   "reason": "The sheet gives only a human body model class, 3B, above 16 kV."
+  },
+  {
+   "key": "cj_pF",
+   "reason": "The table gives limits for one type only; the curve is read from Figure 1."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returned no file under this part's name."
+  }
+ ],
+ "notes": [
+  "The sheet also rates 150 W for the 8/20 us pulse, without a clamping voltage."
+ ]
+}

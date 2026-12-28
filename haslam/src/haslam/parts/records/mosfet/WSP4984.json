@@ -1,0 +1,306 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "WSP4984",
+ "manufacturer": "Winsok",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "40 V dual N-channel MOSFET in SO-8; 17.7 / 21 mohm typ/max at VGS 4.5 V, Qg 13.6 nC at 4.5 V, VGS max 20 V, 10 A continuous.",
+ "family": "Winsok WSP series trench MOSFET",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6b8cca9be352c1a4c5431a05668cc758.pdf?productCode=C148405",
+   "revision": "Rev 3.0: Nov. 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "82192b1d96c4995bef7fd45e346c0681ea127838d15ae18e2ce4d5a7ac43c26f"
+  }
+ ],
+ "package": {
+  "name": "SO-8 (SOP-8L, Winsok)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "S1",
+   "2": "G1",
+   "3": "S2",
+   "4": "G2",
+   "5": "D2",
+   "6": "D2",
+   "7": "D1",
+   "8": "D1"
+  },
+  "loc": "p. 6 \"Packaging information\", SOP-8L: middles of D 4.80-5.00, E1 3.80-4.00, height A is the 1.75 maximum, e 1.27; pins from the numbered circuit on p. 1",
+  "src": "ds"
+ },
+ "params": {
+  "pd_70C_W": {
+   "max": 1.3,
+   "cond": "TA 70 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vds_max_V": {
+   "max": 40.0,
+   "cond": "temperature not stated",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vgs_max_V": {
+   "max": 20.0,
+   "min": -20.0,
+   "cond": "temperature not stated",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_A": {
+   "max": 10.0,
+   "cond": "continuous, TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_tc70_A": {
+   "max": 8.0,
+   "cond": "continuous, TC 70 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "idm_A": {
+   "max": 50.0,
+   "cond": "pulsed",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "pd_W": {
+   "max": 2.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "pdsm_70C_W": {
+   "max": 1.3,
+   "cond": "TA 70 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 90.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "max": 40.0,
+   "cond": "junction to case; face not stated",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "bvdss_V": {
+   "min": 40.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 1.55,
+   "typ": 2.2,
+   "max": 2.7,
+   "cond": "VDS = VGS, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VGS 20 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS 24 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_55C_uA": {
+   "max": 5.0,
+   "cond": "VDS 24 V, VGS 0 V, TJ 55 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_10V_mohm": {
+   "typ": 15.0,
+   "max": 20.0,
+   "cond": "VGS 10 V, ID 6.6 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 17.7,
+   "max": 21.0,
+   "cond": "VGS 4.5 V, ID 5.9 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "gfs_S": {
+   "typ": 50.0,
+   "cond": "VDS 15 V, ID 6.6 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ciss_pF": {
+   "min": 1200.0,
+   "typ": 1500.0,
+   "max": 1950.0,
+   "cond": "VDS 15 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "coss_pF": {
+   "min": 150.0,
+   "typ": 250.0,
+   "cond": "VDS 15 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 135.0,
+   "cond": "VDS 15 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qg_nC": {
+   "min": 10.0,
+   "typ": 13.6,
+   "max": 16.0,
+   "cond": "VDS 15 V, ID 8.8 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgs_nC": {
+   "min": 3.6,
+   "typ": 4.5,
+   "max": 5.4,
+   "cond": "VDS 15 V, ID 8.8 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgd_nC": {
+   "min": 3.8,
+   "typ": 6.4,
+   "max": 9.0,
+   "cond": "VDS 15 V, ID 8.8 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 6.4,
+   "cond": "VDS 15 V, VGS 10 V, ID 1 A, RL 15 ohm, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 17.0,
+   "cond": "VDS 15 V, VGS 10 V, ID 1 A, RL 15 ohm, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 16.8,
+   "cond": "VDS 15 V, VGS 10 V, ID 1 A, RL 15 ohm, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 29.6,
+   "cond": "VDS 15 V, VGS 10 V, ID 1 A, RL 15 ohm, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The figures of this sheet are those of the AO4884 data sheet (RDS(on) reads 11 mohm at VGS 10 V where the table of this part gives 15 typ): left out."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "The figures of this sheet are those of the AO4884 data sheet (RDS(on) reads 11 mohm at VGS 10 V where the table of this part gives 15 typ): left out."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "The figures of this sheet are those of the AO4884 data sheet (RDS(on) reads 11 mohm at VGS 10 V where the table of this part gives 15 typ): left out."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "The figures of this sheet are those of the AO4884 data sheet (RDS(on) reads 11 mohm at VGS 10 V where the table of this part gives 15 typ): left out."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "The figures of this sheet are those of the AO4884 data sheet (RDS(on) reads 11 mohm at VGS 10 V where the table of this part gives 15 typ): left out."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "No Coss curve to integrate."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives no land pattern."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "body_diode_vf_V",
+   "reason": "No body-diode voltage in the table."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "The sheet gives no reverse-recovery charge."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "transfer_25C",
+   "reason": "The transfer figure is left out like the others of this sheet: they are the figures of the AO4884."
+  },
+  {
+   "key": "output",
+   "reason": "The output figure is left out like the others of this sheet: they are the figures of the AO4884."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "pd_W",
+    "theta_ja_K_W"
+   ],
+   "says": "2 W and 90 K/W together mean a rise of 180 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time",
+   "used": "the printed values"
+  }
+ ],
+ "notes": [
+  "Read from a distributor's copy of the sheet (Rev 3.0: Nov. 2023); the maker may have issued a later one.",
+  "Two equal transistors in one package. Every current, resistance, charge and capacitance is for one transistor. The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both."
+ ]
+}

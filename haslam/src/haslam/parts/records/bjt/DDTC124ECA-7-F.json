@@ -1,0 +1,254 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DDTC124ECA-7-F",
+ "manufacturer": "Diodes Incorporated",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "DDTC124ECA-7-F: 50 V 100 mA NPN transistor with built-in 22 k ohm series and 22 k ohm base-emitter resistor in SOT-23; hFE 56 or more (IC 5 mA), VCE(sat) 0.3 V max (IC 10 mA, IB 0.5 mA into the input pin), no SPICE model.",
+ "family": "Diodes Incorporated digital transistors, DDTC124ECA-7: R1 22 k ohm, R2 22 k ohm",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b6987646114747770ef07ec57a9e70f0.pdf?productCode=C260852",
+   "revision": "DS30329 Rev. 13-2, September 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "b71e1c1af45adb44b0229a7e10787a1fdc7f9a3b05c2b407d020290c0ab43ddc"
+  }
+ ],
+ "package": {
+  "name": "SOT-23 (Diodes SOT23)",
+  "body_mm": [
+   2.9,
+   1.3,
+   1.1
+  ],
+  "pins": {
+   "1": "B (input, through R1)",
+   "2": "E",
+   "3": "C"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.95,
+    1.0,
+    0.8,
+    0.9
+   ],
+   [
+    2,
+    0.95,
+    1.0,
+    0.8,
+    0.9
+   ],
+   [
+    3,
+    0,
+    -1.0,
+    0.8,
+    0.9
+   ]
+  ],
+  "loc": "p. 4 suggested pad layout: pads 0.8 x 0.9, rows 2.0 between centres, 2.9 over all, outer edges 1.35 from the middle; same page: outline (body typical, height maximum); p. 1 pin-out top view; the height is the largest value of the outline",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 50.0,
+   "cond": "supply voltage VCC: collector to emitter",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 0.1,
+   "cond": "IC (Max) as printed",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "io_max_A": {
+   "max": 0.03,
+   "cond": "output current of the whole part",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vi_fwd_max_V": {
+   "max": 40.0,
+   "cond": "input, forward: across R1 and the base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vi_rev_max_V": {
+   "max": 10.0,
+   "cond": "input, reverse: across R1 and R2 or the emitter junction",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.2,
+   "cond": "TA 25 C, FR-4 board, minimum recommended pad layout",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 625.0,
+   "cond": "junction to ambient, FR-4 board, minimum recommended pad layout",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating and storage temperature, TJ",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "hfe_ratio": {
+   "min": 56.0,
+   "cond": "IC 5 mA, VCE 5 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.005,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_V": {
+   "typ": 0.1,
+   "max": 0.3,
+   "cond": "IC 10 mA, IB 0.5 mA into the input pin",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.01,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 20.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "computed"
+  },
+  "vi_off_V": {
+   "max": 0.5,
+   "cond": "VCE 5 V, IC 100 uA; the part is off at or below this",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vi_on_V": {
+   "min": 3.0,
+   "cond": "VCE 0.3 V, IC 5 mA; the part is on at or above this",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vi_off_typ_V": {
+   "typ": 1.1,
+   "cond": "VCE 5 V, IC 100 uA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vi_on_typ_V": {
+   "typ": 1.9,
+   "cond": "VCE 0.3 V, IC 5 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ii_mA": {
+   "max": 0.36,
+   "cond": "input current, input 5 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "iceo_nA": {
+   "max": 500.0,
+   "cond": "VCE 50 V, input at 0 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "r1_kohm": {
+   "typ": 22.0,
+   "cond": "built in, from the input pin to the base; nominal, p. 2: -30 to +30 %",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "r2_kohm": {
+   "typ": 22.0,
+   "cond": "built in, from the base to the emitter; nominal",
+   "src": "ds",
+   "loc": "p. 1 Summary"
+  },
+  "ft_MHz": {
+   "typ": 250.0,
+   "cond": "IE 5 mA, VCE 10 V, f 100 MHz; of the built-in transistor",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "vebo_max_V",
+   "reason": "The base is not a pin; the reverse limit of the input is vi_rev_max_V."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "The base is behind R1; the input voltages are vi_off_V and vi_on_V."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The base is behind R1; the input voltage against current is drawn for other types or not taken over."
+  },
+  {
+   "key": "cob_pF",
+   "reason": "Not in the table."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "Not in the table."
+  },
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "hfe_vs_ic",
+   "reason": "The sheet draws them for DDTC143ECA only, some with axes drawn as outlines; not taken over."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The sheet draws them for DDTC143ECA only, some with axes drawn as outlines; not taken over."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The sheet draws them for DDTC143ECA only, some with axes drawn as outlines; not taken over."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "hFE, the saturation voltage and the input voltages are those of the whole part, its resistors included."
+ ]
+}

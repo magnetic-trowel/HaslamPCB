@@ -1,0 +1,768 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BAS70-04 RFG",
+ "manufacturer": "Taiwan Semiconductor",
+ "class": "diode",
+ "status": "research record",
+ "summary": "BAS70-04 RFG: 70 V 70 mA dual series Schottky diode in SOT-23; VF 1 V max (IF 15 mA), IR 0.1 uA max at 25 C, CJ 2 pF, no SPICE model.",
+ "family": "Taiwan Semiconductor BAS70, BAS70-04, BAS70-05, BAS70-06, Schottky barrier diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://services.taiwansemi.com/storage/resources/datasheet/BAS70%20SERIES_G2606.pdf",
+   "revision": "Version G2606",
+   "retrieved": "2026-12-25",
+   "sha256": "7fde91c6dba9b3e03ba399d7b9b632b9db85140a90656c3bec325fd1b20ead99"
+  }
+ ],
+ "package": {
+  "name": "SOT-23 (TO-236, Taiwan Semiconductor)",
+  "body_mm": [
+   3.04,
+   1.4,
+   1.15
+  ],
+  "pins": {
+   "1": "A1 (anode of diode 1)",
+   "2": "K2 (cathode of diode 2)",
+   "3": "K1 A2 (cathode of diode 1, anode of diode 2)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.95,
+    1.0,
+    0.85,
+    0.85
+   ],
+   [
+    2,
+    0.95,
+    1.0,
+    0.85,
+    0.85
+   ],
+   [
+    3,
+    0,
+    -1.0,
+    0.85,
+    0.85
+   ]
+  ],
+  "loc": "p. 5 package outline SOT-23, maxima; suggested pad layout: pads 0.85 x 0.85 mm, rows 2 mm apart, 0.95 mm to the centre line",
+  "note": "Top view, y down, origin at the pattern centre. Two diodes: every rating and curve in this record is for one of them.",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 70.0,
+   "cond": "repetitive peak and DC blocking",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 0.07,
+   "cond": "forward current; no half-wave average rating is given",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 0.1,
+   "cond": "t = 1 s",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.2,
+   "cond": "25 C ambient",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "theta_K_W": {
+   "typ": 625.0,
+   "cond": "junction to ambient; no junction-to-lead value",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 625.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "vf_V": {
+   "max": 1.0,
+   "cond": "IF 15 mA, 25 C, pulse 0.3 ms",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "BAS70 RFG"
+  },
+  "vf_1mA_V": {
+   "max": 0.41,
+   "cond": "IF 1 mA, 25 C, pulse 0.3 ms",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "BAS70 RFG"
+  },
+  "v_br_V": {
+   "min": 70.0,
+   "cond": "IR 10 uA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "VR 50 V, 25 C, pulse 30 ms",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "BAS70 RFG"
+  },
+  "cj_pF": {
+   "max": 2.0,
+   "cond": "VR 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "trr_ns": {
+   "max": 5.0,
+   "cond": "IF = IR = 10 mA, to 1 mA, 100 ohm",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "qc_nC": {
+   "typ": 0.0166,
+   "cond": "junction charge, integral of the typical capacitance curve from 0 to 20 V",
+   "src": "ds",
+   "loc": "p. 4 Fig. 5 Typical Total Capacitance VS. Reverse Voltage",
+   "method": "computed"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.3963,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TA 25 C typical, max residual 21.0 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.0015-0.015 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 32.04,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TA 25 C typical, max residual 21.0 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.0015-0.015 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_125C_V": {
+   "typ": 0.3926,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TA 125 C typical, max residual 70.1 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.0015-0.015 A",
+   "method": "fit"
+  },
+  "rd_fit_125C_ohm": {
+   "typ": 15.53,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TA 125 C typical, max residual 70.1 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.0015-0.015 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if_125C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0001,
+     0.167
+    ],
+    [
+     0.0002676,
+     0.2171
+    ],
+    [
+     0.0004935,
+     0.2544
+    ],
+    [
+     0.001472,
+     0.3438
+    ],
+    [
+     0.00203,
+     0.3844
+    ],
+    [
+     0.002762,
+     0.4252
+    ],
+    [
+     0.003835,
+     0.4711
+    ],
+    [
+     0.005259,
+     0.5048
+    ],
+    [
+     0.007734,
+     0.5401
+    ],
+    [
+     0.01425,
+     0.5934
+    ],
+    [
+     0.02528,
+     0.6423
+    ],
+    [
+     0.04182,
+     0.6849
+    ],
+    [
+     0.1,
+     0.767
+    ]
+   ],
+   "cond": "TA 125 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.3 Typical Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "BAS70 RFG"
+  },
+  "vf_vs_if_75C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0001,
+     0.216
+    ],
+    [
+     0.0002268,
+     0.2531
+    ],
+    [
+     0.0005855,
+     0.3148
+    ],
+    [
+     0.001089,
+     0.3741
+    ],
+    [
+     0.001897,
+     0.4331
+    ],
+    [
+     0.003004,
+     0.4845
+    ],
+    [
+     0.004418,
+     0.5279
+    ],
+    [
+     0.006191,
+     0.5655
+    ],
+    [
+     0.0085,
+     0.6
+    ],
+    [
+     0.01085,
+     0.6247
+    ],
+    [
+     0.01601,
+     0.6605
+    ],
+    [
+     0.02604,
+     0.7094
+    ],
+    [
+     0.06057,
+     0.8438
+    ],
+    [
+     0.07311,
+     0.9202
+    ],
+    [
+     0.08979,
+     1.037
+    ],
+    [
+     0.1,
+     1.1
+    ]
+   ],
+   "cond": "TA 75 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.3 Typical Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "BAS70 RFG"
+  },
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0001,
+     0.29
+    ],
+    [
+     0.0003542,
+     0.3395
+    ],
+    [
+     0.0007672,
+     0.3785
+    ],
+    [
+     0.002469,
+     0.4827
+    ],
+    [
+     0.003331,
+     0.5221
+    ],
+    [
+     0.004865,
+     0.5685
+    ],
+    [
+     0.008748,
+     0.6647
+    ],
+    [
+     0.01123,
+     0.7411
+    ],
+    [
+     0.01372,
+     0.8397
+    ],
+    [
+     0.0187,
+     1.053
+    ],
+    [
+     0.02723,
+     1.346
+    ],
+    [
+     0.03161,
+     1.474
+    ],
+    [
+     0.03649,
+     1.6
+    ]
+   ],
+   "cond": "TA 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.3 Typical Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "BAS70 RFG"
+  },
+  "vf_vs_if_m0C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0001,
+     0.33
+    ],
+    [
+     0.0002164,
+     0.3535
+    ],
+    [
+     0.0004256,
+     0.3742
+    ],
+    [
+     0.001739,
+     0.4619
+    ],
+    [
+     0.0024,
+     0.5
+    ],
+    [
+     0.003235,
+     0.5346
+    ],
+    [
+     0.005308,
+     0.5948
+    ],
+    [
+     0.009998,
+     0.7
+    ],
+    [
+     0.01265,
+     0.7703
+    ],
+    [
+     0.01863,
+     0.9605
+    ],
+    [
+     0.02197,
+     1.057
+    ],
+    [
+     0.02332,
+     1.106
+    ],
+    [
+     0.02488,
+     1.176
+    ],
+    [
+     0.03049,
+     1.4
+    ]
+   ],
+   "cond": "TA 0 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.3 Typical Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "BAS70 RFG"
+  },
+  "vf_vs_if_m40C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0001,
+     0.38
+    ],
+    [
+     0.0004295,
+     0.4181
+    ],
+    [
+     0.0007887,
+     0.4439
+    ],
+    [
+     0.002268,
+     0.5112
+    ],
+    [
+     0.004256,
+     0.5774
+    ],
+    [
+     0.006479,
+     0.6322
+    ],
+    [
+     0.01262,
+     0.75
+    ],
+    [
+     0.019,
+     0.9
+    ],
+    [
+     0.03267,
+     1.15
+    ],
+    [
+     0.05499,
+     1.6
+    ]
+   ],
+   "cond": "TA -40 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.3 Typical Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "BAS70 RFG"
+  },
+  "ir_vs_vr_m40C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     1.999,
+     0.0001
+    ],
+    [
+     2.892,
+     0.0001385
+    ],
+    [
+     3.903,
+     0.0002001
+    ],
+    [
+     4.999,
+     0.0003
+    ],
+    [
+     5.817,
+     0.0004403
+    ],
+    [
+     11.68,
+     0.001248
+    ],
+    [
+     14.05,
+     0.001417
+    ],
+    [
+     18.95,
+     0.001456
+    ],
+    [
+     60.0,
+     0.00142
+    ],
+    [
+     64.91,
+     0.001577
+    ],
+    [
+     70.0,
+     0.002
+    ]
+   ],
+   "cond": "TA -40 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.4 Typical Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "BAS70 RFG"
+  },
+  "ir_vs_vr_m0C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     0.0,
+     0.0002
+    ],
+    [
+     2.488,
+     0.0003693
+    ],
+    [
+     7.322,
+     0.0009719
+    ],
+    [
+     8.823,
+     0.001364
+    ],
+    [
+     10.55,
+     0.001618
+    ],
+    [
+     19.38,
+     0.002107
+    ],
+    [
+     60.0,
+     0.002499
+    ],
+    [
+     70.0,
+     0.002799
+    ]
+   ],
+   "cond": "TA 0 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.4 Typical Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "BAS70 RFG"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     0.9987,
+     0.002799
+    ],
+    [
+     8.289,
+     0.005168
+    ],
+    [
+     35.7,
+     0.009435
+    ],
+    [
+     51.88,
+     0.01276
+    ],
+    [
+     70.0,
+     0.018
+    ]
+   ],
+   "cond": "TA 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.4 Typical Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "BAS70 RFG"
+  },
+  "ir_vs_vr_70C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     0.9987,
+     0.12
+    ],
+    [
+     27.68,
+     0.2084
+    ],
+    [
+     45.87,
+     0.3036
+    ],
+    [
+     70.0,
+     0.5
+    ]
+   ],
+   "cond": "TA 70 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.4 Typical Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "BAS70 RFG"
+  },
+  "ir_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     0.9987,
+     1.46
+    ],
+    [
+     4.999,
+     2.101
+    ],
+    [
+     13.72,
+     2.84
+    ],
+    [
+     30.36,
+     4.725
+    ],
+    [
+     70.0,
+     5.501
+    ]
+   ],
+   "cond": "TA 125 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.4 Typical Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "BAS70 RFG"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     1.92
+    ],
+    [
+     1.563,
+     1.419
+    ],
+    [
+     2.5,
+     1.167
+    ],
+    [
+     3.452,
+     0.9651
+    ],
+    [
+     4.468,
+     0.8632
+    ],
+    [
+     7.556,
+     0.7511
+    ],
+    [
+     11.65,
+     0.6781
+    ],
+    [
+     13.98,
+     0.654
+    ],
+    [
+     17.5,
+     0.6601
+    ],
+    [
+     20.0,
+     0.62
+    ]
+   ],
+   "cond": "TA 25 C, typical, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Fig. 5 Typical Total Capacitance VS. Reverse Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %",
+   "same_as": "BAS70 RFG"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; the maker's model pages were not searched for it."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "Only a recovery time in a small-signal test is published, no charge."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,1414 @@
+# defaults
+trim: yes
+maker: onsemi
+
+# 2N7002DW
+file: onsemi/2n7002dw
+polarity: N
+package: ON_419B_DUAL_B
+pkg_page: 5
+revision: Rev. 5
+family: onsemi 2N7002DW series MOSFET; the sheet names no cell technology
+ambiguity_a: document|pd_W theta_ja_K_W|0.2 W and 415 K/W together mean a rise of 83 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time|the printed values
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'temp': '10/0.5', 'figures': {'output': (2, 0, 'Figure 1. On-Region Characteristics'), 'rds_t': (3, 0, 'Figure 3. On-Resistance Variation with Temperature'), 'rds_v': (3, 1, 'Figure 4. On-Resistance Variation with Gate-Source Voltage'), 'transfer': (3, 2, 'Figure 5. Transfer Characteristics')}, 'rds_t_mohm': True, 'skip': {'cap': 'No capacitance figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.', 'diode': 'The body-diode figure on p. 3 has its current axis in mA, which the reader does not convert; left out.'}, 'rds_v_currents': ('ID 0.05 A', 'ID 0.5 A'), 'vgs_scale': 1000}
+gap_transfer: The transfer figure on p. 3 is not read: the reader tells the temperatures apart at a small current, where these curves lie on each other; higher up they are apart and labelled.
+gap_output: The output figure on p. 2 is not read: its curves could not be matched one to one to the gate voltages printed.
+vds_max_V|1|//60|1|TJ 25 C
+vgs_max_V|1|//±20|1|TJ 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+id_A|1|//115|0.001|continuous, TA 25 C
+id_100C_A|1|//73|0.001|continuous, TA 100 C
+pd_W|1|//200|0.001|TA 25 C
+idm_A|1|//800|0.001|pulsed
+theta_ja_K_W|1|//415|1|junction to ambient, minimum land pattern
+bvdss_V|2|60/78/|1|VGS 0 V, ID 10 uA
+idss_uA|2|/0.001/1.0|1|VDS 60 V, VGS 0 V
+igss_nA|2|/0.2/10|1|VGS 20 V, VDS 0 V
+vgs_th_V|2|1.00/1.76/2.0|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/1.6/7.5|1000|VGS 5 V, ID 0.05 A, TJ 25 C
+rds_on_10V_mohm|2|//2.0|1000|VGS 10 V, ID 0.5 A, TJ 25 C
+gfs_S|2|80.0/356.5/|0.001|VDS 10 V, ID 0.2 A
+ciss_pF|2|/37.8/50|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/12.4/25|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/6.5/7|1|VDS 25 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/5.85/20|1|VDS 30 V, VGS 10 V, ID 0.2 A, RG 25 ohm
+td_off_ns|2|/12.5/20|1|VDS 30 V, VGS 10 V, ID 0.2 A, RG 25 ohm
+
+# 2N7002E
+file: onsemi/2n7002e
+polarity: N
+package: ON_318
+pkg_page: 6
+revision: Rev. 8
+family: onsemi 2N7002E series trench MOSFET
+curves: {'strokes': 0.9, 'temp': '4.5/0.2 10/0.2', 'diode_t': (85, 25), 'figures': {'output': (3, 0, 'Figure 1. On-Region Characteristics'), 'transfer': (3, 1, 'Figure 2. Transfer Characteristics'), 'rds_v': (3, 4, 'Figure 5. On-Resistance vs. Gate-to-Source Voltage'), 'rds_t': (3, 5, 'Figure 6. On-Resistance Variation with Temperature'), 'cap': (4, 0, 'Figure 7. Capacitance Variation'), 'gate': (4, 1, 'Figure 8. Gate-to-Source and Drain-to-Source Voltage vs. Total Charge'), 'diode': (4, 2, 'Figure 9. Diode Forward Voltage vs. Current')}, 'skip': {'rds_t': 'The RDS(on) against temperature figure on p. 3 could not be read curve by curve.'}, 'rds_v_currents': ('ID 0.075 A', 'ID 0.25 A'), 'vgs_scale': 1000}
+channel: {'transfer': (3, 1, 'Figure 2. Transfer Characteristics', 'the figure states no VDS', (-55, 25, 125))}
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+vds_max_V|1|//60|1|TJ 25 C
+vgs_max_V|1|//±20|1|TJ 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+id_A|1|//260|0.001|continuous, TA 25 C
+id_85C_A|1|//190|0.001|continuous, TA 85 C
+id_5s_A|1|//310|0.001|TA 25 C, t at most 5 s
+pd_W|1|//300|0.001|TA 25 C
+pd_5s_W|1|//420|0.001|TA 25 C, t at most 5 s
+idm_A|1|//1.2|1|pulsed
+is_A|1|//300|0.001|continuous body diode current
+theta_ja_K_W|1|//417|1|junction to ambient, 1 square inch pad, steady state
+theta_ja_5s_K_W|1|//300|1|junction to ambient, 1 square inch pad, t at most 5 s
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+idss_125C_uA|2|//500|1|VDS 60 V, VGS 0 V, TJ 125 C
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+vgs_th_V|2|1.0//2.5|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/0.86/2.5|1000|VGS 10 V, ID 0.24 A, TJ 25 C
+rds_on_4V5_mohm|2|/1.1/3.0|1000|VGS 4.5 V, ID 0.05 A, TJ 25 C
+gfs_S|2|/530/|0.001|VDS 5 V, ID 0.2 A
+ciss_pF|2|/26.7/40|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/4.6/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/2.9/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/0.81/|1|VDS 10 V, ID 0.24 A, VGS 5 V
+qgs_nC|2|/0.48/|1|VDS 10 V, ID 0.24 A, VGS 5 V
+qgd_nC|2|/0.08/|1|VDS 10 V, ID 0.24 A, VGS 5 V
+td_on_ns|2|/1.7/|1|VDS 30 V, VGS 10 V, ID 0.2 A, RG 10 ohm
+tr_ns|2|/1.2/|1|VDS 30 V, VGS 10 V, ID 0.2 A, RG 10 ohm
+td_off_ns|2|/4.8/|1|VDS 30 V, VGS 10 V, ID 0.2 A, RG 10 ohm
+tf_ns|2|/3.6/|1|VDS 30 V, VGS 10 V, ID 0.2 A, RG 10 ohm
+body_diode_vf_V|2|/0.79/1.2|1|IS 0.2 A, VGS 0 V, TJ 25 C
+body_diode_vf_85C_V|2|/0.7/|1|IS 0.2 A, VGS 0 V, TJ 85 C
+
+# FDG6301N
+file: onsemi/fdg6301n
+polarity: N
+package: ON_419B_DUAL
+pkg_page: 6
+revision: Rev. 8
+family: onsemi FDG series VDMOS MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'temp': '4.5/0.22', 'vgs_current': 'ID 0.10 A', 'diode_t': (125, 25, -55), 'figures': {'rds_t': (3, 2, 'Figure 3. On-Resistance Variation with Temperature'), 'rds_v': (3, 3, 'Figure 4. On-Resistance Variation with Gate-to-Source Voltage'), 'diode': (3, 5, 'Figure 6. Body Diode Forward Voltage Variation with Source Current and Temperature'), 'gate': (4, 0, 'Figure 7. Gate Charge Characteristics')}, 'gate_at': 'VDS 10 V, ID 0.22 A (the higher of 2 printed drain voltages)', 'skip': {'cap': 'The capacitance figure on p. 4 could not be read curve by curve.'}, 'vgs_scale': 1000, 'vgs_t': (25, 125)}
+channel: {'transfer': (3, 4, 'Figure 5. Transfer Characteristics', 'VDS 5 V', (-55, 25, 125)), 'output': (3, 0, 'Figure 1. On-Region Characteristics', (4.5, 3.5, 3.0, 2.7, 2.5, 2.0))}
+vds_max_V|1|//25|1|TJ 25 C
+vgs_max_V|1|//±8|1|TJ 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+id_A|1|//0.22|1|continuous, TA 25 C
+pd_W|1|//0.3|1|TA 25 C
+idm_A|1|//0.65|1|pulsed
+bvdss_V|2|25//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+idss_55C_uA|2|//10|1|VDS 20 V, VGS 0 V, TJ 55 C
+igss_nA|2|//100|1|VGS 8 V, VDS 0 V
+vgs_th_V|2|0.65/0.85/1.5|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/2.6/4|1000|VGS 4.5 V, ID 0.22 A, TJ 25 C
+rds_on_125C_mohm|2|/5.3/7|1000|VGS 4.5 V, ID 0.22 A, TJ 125 C
+rds_on_2V7_mohm|2|/3.7/5|1000|VGS 2.7 V, ID 0.19 A, TJ 25 C
+gfs_S|2|/0.2/|1|VDS 5 V, ID 0.22 A
+ciss_pF|2|/9.5/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/6/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/4.5/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/5/10|1|VDS 5 V, VGS 4.5 V, ID 0.5 A, RG 50 ohm
+tr_ns|2|/4.5/10|1|VDS 5 V, VGS 4.5 V, ID 0.5 A, RG 50 ohm
+td_off_ns|2|/4/8|1|VDS 5 V, VGS 4.5 V, ID 0.5 A, RG 50 ohm
+tf_ns|2|/3.2/7|1|VDS 5 V, VGS 4.5 V, ID 0.5 A, RG 50 ohm
+qg_nC|2|/0.29/0.4|1|VDS 5 V, ID 0.22 A, VGS 4.5 V
+qgs_nC|2|/0.12/|1|VDS 5 V, ID 0.22 A, VGS 4.5 V
+qgd_nC|2|/0.03/|1|VDS 5 V, ID 0.22 A, VGS 4.5 V
+is_A|2|//0.25|1|continuous body diode current
+body_diode_vf_V|2|/0.8/1.2|1|IS 0.25 A, VGS 0 V, TJ 25 C
+theta_ja_K_W|2|//415|1|junction to ambient, minimum mounting pad
+
+# FDN028N20
+file: onsemi/fdn028n20
+polarity: N
+package: ON_527AG
+pkg_page: 6
+revision: Rev. 2
+family: onsemi FDN series trench MOSFET
+curves: {'ends': {(3, 441.2, 165.6): (('linear', 0.0, 16.0), ('linear', 0.0, 4.5))}, 'temp': '4.5/5.2', 'vgs_current': 'ID 5.2 A', 'vgs_t': (25, 125), 'diode_t': (150, 25, -55), 'figures': {'output': (3, 0, 'Figure 1. On Region Characteristics'), 'rds_t': (3, 2, 'Figure 3. Normalized On-Resistance vs. Junction Temperature'), 'rds_v': (3, 3, 'Figure 4. On-Resistance vs. Gate to Source Voltage'), 'transfer': (3, 4, 'Figure 5. Transfer Characteristics'), 'diode': (3, 5, 'Figure 6. Source to Drain Diode Forward Voltage vs. Source Current'), 'gate': (4, 0, 'Figure 7. Gate Charge Characteristics'), 'cap': (4, 1, 'Figure 8. Capacitance vs. Drain to Source Voltage')}, 'skip': {'gate': 'The gate-charge figure on p. 4 could not be read curve by curve.'}}
+channel: {'transfer': (3, 4, 'Figure 5. Transfer Characteristics', 'VDS 5 V', (-55, 25, 150)), 'output': (3, 0, 'Figure 1. On Region Characteristics', (4.5, 3.0, 2.5, 2.0, 1.8))}
+ambiguity: figure|transfer_m55C transfer_150C|Figure 5 on p. 3 marks the curve that starts to conduct at the lowest VGS with -55 C and the last one with 150 C; the threshold falls with temperature, so the two labels are exchanged in print|the labels exchanged: the first curve is 150 C, the last -55 C
+theta_jc_K_W|1|//75|1|junction to case; the case reference is the solder mounting surface of the drain pins
+theta_ja_K_W|1|//80|1|junction to ambient
+vds_max_V|1|//20|1|TC 25 C
+vgs_max_V|1|//±12|1|TC 25 C
+id_A|1|//6.1|1|continuous, TA 25 C
+eas_J|1|//6|0.001|single pulse
+pd_tc25_W|1|//1.5|1|TC 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 16 V, VGS 0 V
+igss_nA|2|//100|1|VGS 12 V, VDS 0 V
+vgs_th_V|2|0.5/0.9/1.5|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/23/28|1|VGS 4.5 V, ID 5.2 A, TJ 25 C
+rds_on_2V5_mohm|2|/32/45|1|VGS 2.5 V, ID 4.4 A, TJ 25 C
+rds_on_125C_mohm|2|/30/41|1|VGS 4.5 V, ID 5.2 A, TJ 125 C
+gfs_S|2|/28/|1|VDS 5 V, ID 5.2 A
+ciss_pF|2|/399/600|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/91/140|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/87/130|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/5/10|1|VDS 10 V, VGS 10 V, ID 5.2 A, RG 6 ohm
+tr_ns|2|/2/10|1|VDS 10 V, VGS 10 V, ID 5.2 A, RG 6 ohm
+td_off_ns|2|/15/29|1|VDS 10 V, VGS 10 V, ID 5.2 A, RG 6 ohm
+tf_ns|2|/2/10|1|VDS 10 V, VGS 10 V, ID 5.2 A, RG 6 ohm
+qg_nC|2|/4.3/6.0|1|VDS 10 V, ID 5.2 A, VGS 4.5 V
+qg_2V5_nC|2|/2.8/3.9|1|VDS 10 V, ID 5.2 A, VGS 2.5 V
+qgs_nC|2|/0.7/|1|VDS 10 V, ID 5.2 A, VGS 4.5 V
+qgd_nC|2|/1.6/|1|VDS 10 V, ID 5.2 A, VGS 4.5 V
+body_diode_vf_V|2|/0.85/1.2|1|IS 5.2 A, VGS 0 V, TJ 25 C
+trr_ns|2|/13/27|1|IF 5.2 A, di/dt 100 A/us
+qrr_nC|2|/3/10|1|IF 5.2 A, di/dt 100 A/us
+idm_A|1|//52|1|pulsed
+
+# FDN306P
+file: onsemi/fdn306p
+polarity: P
+package: ON_527AG
+pkg_page: 5
+revision: Rev. 4
+family: onsemi FDN series trench MOSFET
+curves: {'temp': '4.5/2.6', 'vgs_current': 'ID 1.3 A', 'vgs_t': (25, 125), 'diode_t': (125, 25, -55), 'gate_at': 'VDS 8 V, ID 2.6 A (the highest of 3 printed drain voltages)', 'figures': {'output': (3, 0, 'Figure 1. On-Region Characteristics'), 'rds_t': (3, 2, 'Figure 3. On-Resistance Variation with Temperature'), 'rds_v': (3, 3, 'Figure 4. On-Resistance Variation with Gate-to-Source Voltage'), 'transfer': (3, 4, 'Figure 5. Transfer Characteristics'), 'diode': (3, 5, 'Figure 6. Body Diode Forward Voltage Variation with Source Current and Temperature'), 'gate': (4, 0, 'Figure 7. Gate Charge Characteristics'), 'cap': (4, 1, 'Figure 8. Capacitance Characteristics')}}
+channel: {'transfer': (3, 4, 'Figure 5. Transfer Characteristics', 'VDS 5 V', (-55, 25, 125)), 'way': {'tol': 0.006, 'crossing': True}, 'output': (3, 0, 'Figure 1. On-Region Characteristics', (4.5, 3.0, 2.5, 2.0, 1.8, 1.5), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.006, 'crossing': True}}
+ambiguity: figure|rds_on_mohm output_4V5 rds_on_2V5_mohm output_2V5|at VGS 4.5 V and 2.6 A the output curve gives 50.2 mohm (its VDS over its ID), the table 30 mohm typical, 40 maximum; at VGS 2.5 V and 2.3 A the output curve gives 56.3 mohm (its VDS over its ID), the table 39 mohm typical, 50 maximum: the output figure on p. 3 and the table disagree|the table counts for RDS(on); the curves are kept as drawn. Neither is corrected.
+theta_ja_K_W|1|//250|1|junction to ambient
+theta_jc_K_W|1|//75|1|junction to case; the case reference is the solder mounting surface of the drain pins
+vds_max_V|1|//12|1|TA 25 C
+vgs_max_V|1|//±8|1|TA 25 C
+id_A|1|//2.6|1|continuous, TA 25 C
+pd_W|1|//0.5|1|TA 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+idm_A|1|//10|1|pulsed
+bvdss_V|2|12//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 10 V, VGS 0 V
+igss_nA|2|//100|1|VGS 8 V, VDS 0 V
+vgs_th_V|2|0.4/0.6/1.5|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/30/40|1|VGS 4.5 V, ID 2.6 A, TJ 25 C
+rds_on_2V5_mohm|2|/39/50|1|VGS 2.5 V, ID 2.3 A, TJ 25 C
+rds_on_1V8_mohm|2|/54/80|1|VGS 1.8 V, ID 1.8 A, TJ 25 C
+rds_on_125C_mohm|2|/40/54|1|VGS 4.5 V, ID 2.6 A, TJ 125 C
+gfs_S|2|/10/|1|VDS 5 V, ID 2.6 A
+ciss_pF|2|/1138/|1|VDS 6 V, VGS 0 V, f 1 MHz
+coss_pF|2|/454/|1|VDS 6 V, VGS 0 V, f 1 MHz
+crss_pF|2|/302/|1|VDS 6 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/11/20|1|VDS 6 V, VGS 4.5 V, ID 1 A, RG 6 ohm
+tr_ns|2|/10/20|1|VDS 6 V, VGS 4.5 V, ID 1 A, RG 6 ohm
+td_off_ns|2|/38/61|1|VDS 6 V, VGS 4.5 V, ID 1 A, RG 6 ohm
+tf_ns|2|/35/56|1|VDS 6 V, VGS 4.5 V, ID 1 A, RG 6 ohm
+qg_nC|2|/12/17|1|VDS 6 V, ID 2.6 A, VGS 4.5 V
+qgs_nC|2|/2/|1|VDS 6 V, ID 2.6 A, VGS 4.5 V
+qgd_nC|2|/3/|1|VDS 6 V, ID 2.6 A, VGS 4.5 V
+is_A|2|//0.42|1|continuous body diode current
+body_diode_vf_V|2|/0.6/1.2|1|IS 0.42 A, VGS 0 V, TJ 25 C
+
+# FDN336P
+file: onsemi/fdn336p
+polarity: P
+package: ON_527AG
+pkg_page: 5
+revision: undated (the sheet prints no revision)
+family: onsemi FDN series trench MOSFET
+curves: {'temp': '4.5/1.3', 'vgs_current': 'ID 0.6 A', 'vgs_t': (25, 125), 'diode_t': (125, 25, -55), 'gate_at': 'VDS 15 V, ID 1.3 A (the highest of 3 printed drain voltages)', 'figures': {'output': (3, 0, 'Figure 1. On-Region Characteristics'), 'rds_t': (3, 2, 'Figure 3. On-Resistance Variation with Temperature'), 'rds_v': (3, 3, 'Figure 4. On-Resistance Variation with Gate-to-Source Voltage'), 'transfer': (3, 4, 'Figure 5. Transfer Characteristics'), 'diode': (3, 5, 'Figure 6. Body Diode Forward Voltage Variation with'), 'gate': (4, 0, 'Figure 7. Gate Charge Characteristics'), 'cap': (4, 1, 'Figure 8. Capacitance Characteristics')}, 'rds_t_mohm': True}
+channel: {'transfer': (3, 4, 'Figure 5. Transfer Characteristics', 'VDS 5 V', (-55, 25, 125)), 'output': (3, 0, 'Figure 1. On-Region Characteristics', (4.5, 3.5, 3.0, 2.5, 2.0))}
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±8|1|TA 25 C
+id_A|1|//1.3|1|continuous, TA 25 C
+pd_W|1|//0.5|1|TA 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+idm_A|1|//10|1|pulsed
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 16 V, VGS 0 V
+idss_55C_uA|2|//10|1|VDS 16 V, VGS 0 V, TJ 55 C
+igss_nA|2|//100|1|VGS 8 V, VDS 0 V
+vgs_th_V|2|0.4/0.9/1.5|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/0.122/0.2|1000|VGS 4.5 V, ID 1.3 A, TJ 25 C
+rds_on_125C_mohm|2|/0.18/0.32|1000|VGS 4.5 V, ID 1.3 A, TJ 125 C
+rds_on_2V5_mohm|2|/0.19/0.27|1000|VGS 2.5 V, ID 1.1 A, TJ 25 C
+gfs_S|2|/4/|1|VDS 4.5 V, ID 2 A
+ciss_pF|2|/330/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/80/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/35/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/7/15|1|VDS 5 V, VGS 4.5 V, ID 0.5 A, RG 6 ohm
+tr_ns|2|/12/22|1|VDS 5 V, VGS 4.5 V, ID 0.5 A, RG 6 ohm
+td_off_ns|2|/16/26|1|VDS 5 V, VGS 4.5 V, ID 0.5 A, RG 6 ohm
+tf_ns|2|/5/12|1|VDS 5 V, VGS 4.5 V, ID 0.5 A, RG 6 ohm
+qg_nC|2|/3.6/5|1|VDS 10 V, ID 2 A, VGS 4.5 V
+qgs_nC|2|/0.8/|1|VDS 10 V, ID 2 A, VGS 4.5 V
+qgd_nC|2|/0.7/|1|VDS 10 V, ID 2 A, VGS 4.5 V
+is_A|2|//0.42|1|continuous body diode current
+body_diode_vf_V|2|/0.7/1.2|1|IS 0.42 A, VGS 0 V, TJ 25 C
+
+# FDN352AP
+file: onsemi/fdn352ap
+polarity: P
+package: ON_527AG
+pkg_page: 6
+revision: Rev. 3
+family: onsemi FDN series trench MOSFET
+curves: {'strokes': 0.9, 'temp': '10/0.9', 'vgs_current': 'ID 0.45 A', 'vgs_t': (25, 125), 'diode_t': (125, 25, -55), 'gate_at': 'VDS 20 V, ID 0.9 A (the highest of 3 printed drain voltages)', 'figures': {'output': (3, 0, 'Figure 1. On-Region Characteristics'), 'rds_t': (3, 2, 'Figure 3. On-Resistance Variation with Temperature'), 'rds_v': (3, 3, 'Figure 4. On-Resistance Variation with Gate-to-Source Voltage'), 'transfer': (3, 4, 'Figure 5. Transfer Characteristics'), 'diode': (3, 5, 'Figure 6. Diode Forward Voltage Variation with Source Current and Temperature'), 'gate': (4, 0, 'Figure 7. Gate Charge Characteristics'), 'cap': (4, 1, 'Figure 8. Capacitance Characteristics')}, 'diode_top': 8}
+gap_transfer: The curves of the transfer figure on p. 3 were not found among the lines of the drawing; not read.
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+theta_ja_K_W|1|//250|1|junction to ambient
+theta_jc_K_W|1|//75|1|junction to case; the case reference is the solder mounting surface of the drain pins
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±25|1|TA 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+idm_A|1|//10|1|pulsed
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 24 V, VGS 0 V
+igss_nA|2|//100|1|VGS 25 V, VDS 0 V
+vgs_th_V|2|0.8/2.0/2.5|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/150/180|1|VGS 10 V, ID 1.3 A, TJ 25 C
+rds_on_4V5_mohm|2|/250/300|1|VGS 4.5 V, ID 1.1 A, TJ 25 C
+rds_on_4V5_125C_mohm|2|/330/400|1|VGS 4.5 V, ID 1.1 A, TJ 125 C
+gfs_S|2|/2.0/|1|VDS 5 V, ID 0.9 A
+ciss_pF|2|/150/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/40/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/20/|1|VDS 15 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/4/8|1|VDS 10 V, VGS 10 V, ID 1 A, RG 6 ohm
+tr_ns|2|/15/28|1|VDS 10 V, VGS 10 V, ID 1 A, RG 6 ohm
+td_off_ns|2|/10/18|1|VDS 10 V, VGS 10 V, ID 1 A, RG 6 ohm
+tf_ns|2|/1/2|1|VDS 10 V, VGS 10 V, ID 1 A, RG 6 ohm
+qg_nC|2|/1.4/1.9|1|VDS 10 V, ID 0.9 A, VGS 4.5 V
+qgs_nC|2|/0.5/|1|VDS 10 V, ID 0.9 A, VGS 4.5 V
+qgd_nC|2|/0.5/|1|VDS 10 V, ID 0.9 A, VGS 4.5 V
+is_A|2|//0.42|1|continuous body diode current
+body_diode_vf_V|2|/0.8/1.2|1|IS 0.42 A, VGS 0 V, TJ 25 C
+trr_ns|2|/17/|1|IF 3.9 A, di/dt 100 A/us
+qrr_nC|2|/7/|1|IF 3.9 A, di/dt 100 A/us
+id_A|1|//1.3|1|continuous, TA 25 C, 0.02 square inch pad
+pd_W|1|//0.5|1|TA 25 C, 0.02 square inch pad
+
+# FDN357N
+file: onsemi/fdn357n
+polarity: N
+package: ON_527AG
+pkg_page: 6
+revision: Rev. 4
+family: onsemi FDN series trench MOSFET
+curves: {'temp': '4.5/1.9', 'vgs_current': 'ID 0.95 A', 'vgs_t': (25, 125), 'diode_t': (125, 25, -55), 'gate_at': 'VDS 15 V, ID 1.9 A (the highest of 3 printed drain voltages)', 'figures': {'output': (3, 0, 'Figure 1. On Region Characteristics'), 'rds_t': (3, 2, 'Figure 3. On-Resistance Variation with Temperature'), 'rds_v': (3, 3, 'Figure 4. On-Resistance Variation with Gate to Source Voltage'), 'transfer': (3, 4, 'Figure 5. Transfer Characteristics'), 'diode': (3, 5, 'Figure 6. Body Diode Forward Voltage Variation with Source Current and Temperature'), 'gate': (4, 0, 'Figure 7. Gate Charge Characteristics'), 'cap': (4, 1, 'Figure 8. Capacitance Characteristics')}}
+channel: {'transfer': (3, 4, 'Figure 5. Transfer Characteristics', 'VDS 10 V', (-55, 25, 125))}
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+theta_ja_K_W|1|//250|1|junction to ambient
+theta_jc_K_W|1|//75|1|junction to case; the case reference is the solder mounting surface of the drain pins
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//1.9|1|continuous, TA 25 C
+pd_W|1|//0.5|1|TA 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+idm_A|1|//10|1|pulsed
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 24 V, VGS 0 V
+idss_55C_uA|2|//10|1|VDS 24 V, VGS 0 V, TJ 55 C
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+vgs_th_V|2|1/1.6/2|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/0.081/0.09|1000|VGS 4.5 V, ID 1.9 A, TJ 25 C
+rds_on_125C_mohm|2|/0.11/0.14|1000|VGS 4.5 V, ID 1.9 A, TJ 125 C
+rds_on_10V_mohm|2|/0.053/0.06|1000|VGS 10 V, ID 2.2 A, TJ 25 C
+gfs_S|2|/5/|1|VDS 5 V, ID 1.9 A
+ciss_pF|2|/235/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/145/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/50/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/5/10|1|VDS 10 V, VGS 10 V, ID 1 A, RG 6 ohm
+tr_ns|2|/12/22|1|VDS 10 V, VGS 10 V, ID 1 A, RG 6 ohm
+td_off_ns|2|/12/22|1|VDS 10 V, VGS 10 V, ID 1 A, RG 6 ohm
+tf_ns|2|/3/8|1|VDS 10 V, VGS 10 V, ID 1 A, RG 6 ohm
+qg_nC|2|/4.2/5.9|1|VDS 10 V, ID 1.9 A, VGS 5 V
+qgs_nC|2|/1.3/|1|VDS 10 V, ID 1.9 A, VGS 5 V
+qgd_nC|2|/1.7/|1|VDS 10 V, ID 1.9 A, VGS 5 V
+is_A|2|//0.42|1|continuous body diode current
+body_diode_vf_V|2|/0.71/1.2|1|IS 0.42 A, VGS 0 V, TJ 25 C
+
+# FDN359AN
+file: onsemi/fdn359an
+polarity: N
+package: ON_527AG
+pkg_page: 5
+revision: Rev. 3
+family: onsemi FDN series trench MOSFET
+curves: {'ends': {(3, 195.3, 158.0): (('linear', 0.0, 2.5), ('linear', 0.0, 12.0)), (3, 199.4, 370.0): (('linear', -50.0, 150.0), ('linear', 0.6, 1.6))}, 'temp': '10/2.7', 'vgs_current': 'ID 1.3 A', 'vgs_t': (25, 125), 'diode_t': (125, 25, -55), 'figures': {'output': (3, 0, 'Figure 1. On-Region Characteristics'), 'rds_t': (3, 2, 'Figure 3. On-Resistance Variation with Temperature'), 'rds_v': (3, 3, 'Figure 4. On-Resistance Variation with Gate-to-Source Voltage'), 'transfer': (3, 4, 'Figure 5. Transfer Characteristics'), 'diode': (3, 5, 'Figure 6. Body Diode Forward Voltage'), 'gate': (4, 0, 'Figure 7. Gate Charge Characteristics'), 'cap': (4, 1, 'Figure 8. Capacitance Characteristics')}, 'skip': {'gate': 'The gate-charge figure has a curve for each drain voltage; the curves were not told apart.'}}
+channel: {'transfer': (3, 4, 'Figure 5. Transfer Characteristics', 'VDS 5 V', (-55, 25, 125)), 'output': (3, 0, 'Figure 1. On-Region Characteristics', (10.0, 6.0, 4.5, 3.5, 3.0, 2.5))}
+ambiguity: figure|transfer_m55C transfer_125C|Figure 5 on p. 3 marks the curve that starts to conduct at the lowest VGS with -55 C and the last one with 125 C; the threshold falls with temperature, so the two labels are exchanged in print|the labels exchanged: the first curve is 125 C, the last -55 C
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//2.7|1|continuous, TA 25 C
+pd_W|1|//0.5|1|TA 25 C
+theta_ja_K_W|1|//250|1|junction to ambient
+theta_jc_K_W|1|//75|1|junction to case; the case reference is the solder mounting surface of the drain pins
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+idm_A|1|//15|1|pulsed
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 24 V, VGS 0 V
+idss_55C_uA|2|//10|1|VDS 24 V, VGS 0 V, TJ 55 C
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+vgs_th_V|2|1/1.6/3|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/0.037/0.046|1000|VGS 10 V, ID 2.7 A, TJ 25 C
+rds_on_125C_mohm|2|/0.055/0.075|1000|VGS 10 V, ID 2.7 A, TJ 125 C
+rds_on_4V5_mohm|2|/0.049/0.06|1000|VGS 4.5 V, ID 2.4 A, TJ 25 C
+gfs_S|2|/9.5/|1|VDS 5 V, ID 2.7 A
+ciss_pF|2|/480/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/120/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/45/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/6/12|1|VDS 5 V, VGS 4.5 V, ID 1 A, RG 6 ohm
+tr_ns|2|/13/24|1|VDS 5 V, VGS 4.5 V, ID 1 A, RG 6 ohm
+td_off_ns|2|/15/27|1|VDS 5 V, VGS 4.5 V, ID 1 A, RG 6 ohm
+tf_ns|2|/4/10|1|VDS 5 V, VGS 4.5 V, ID 1 A, RG 6 ohm
+qg_nC|2|/5/7|1|VDS 10 V, ID 2.7 A, VGS 5 V
+qgs_nC|2|/1.4/|1|VDS 10 V, ID 2.7 A, VGS 5 V
+qgd_nC|2|/1.6/|1|VDS 10 V, ID 2.7 A, VGS 5 V
+is_A|2|//0.42|1|continuous body diode current
+body_diode_vf_V|2|/0.65/1.2|1|IS 0.42 A, VGS 0 V, TJ 25 C
+
+# FDN359BN
+file: onsemi/fdn359bn
+polarity: N
+package: ON_527AG
+pkg_page: 6
+revision: Rev. 2
+family: onsemi FDN series trench MOSFET
+curves: {'strokes': 0.9, 'temp': '10/2.7', 'vgs_current': 'ID 1.35 A', 'vgs_t': (25, 125), 'diode_t': (125, 25, -55), 'gate_at': 'VDS 20 V, ID 2.7 A (the highest of 3 printed drain voltages)', 'figures': {'output': (3, 0, 'Figure 1. On-Region Characteristics'), 'rds_t': (3, 2, 'Figure 3. On-Resistance Variation with Temperature'), 'rds_v': (3, 3, 'Figure 4. On-Resistance Variation with Gate-to-Source Voltage'), 'transfer': (3, 4, 'Figure 5. Transfer Characteristics'), 'diode': (3, 5, 'Figure 6. Body Diode Forward Voltage Variation with Source Current and Temperature'), 'gate': (4, 0, 'Figure 7. Gate Charge Characteristics'), 'cap': (4, 1, 'Figure 8. Capacitance Characteristics')}}
+channel: {'transfer': (3, 4, 'Figure 5. Transfer Characteristics', 'VDS 5 V', (-55, 25, 125)), 'way': {'tol': 0.006, 'crossing': True}, 'output': (3, 0, 'Figure 1. On-Region Characteristics', (10.0, 4.5, 4.0, 3.5, 3.0, 2.5), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.006, 'crossing': True}}
+theta_ja_K_W|1|//250|1|junction to ambient
+theta_jc_K_W|1|//75|1|junction to case; the case reference is the solder mounting surface of the drain pins
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//2.7|1|continuous, TA 25 C
+pd_W|1|//0.5|1|TA 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+idm_A|1|//15|1|pulsed
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 24 V, VGS 0 V
+idss_55C_uA|2|//10|1|VDS 24 V, VGS 0 V, TJ 55 C
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+vgs_th_V|2|1/1.8/3|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/0.026/0.046|1000|VGS 10 V, ID 2.7 A, TJ 25 C
+rds_on_4V5_mohm|2|/0.032/0.060|1000|VGS 4.5 V, ID 2.4 A, TJ 25 C
+rds_on_125C_mohm|2|/0.033/0.075|1000|VGS 10 V, ID 2.7 A, TJ 125 C
+gfs_S|2|/11/|1|VDS 5 V, ID 2.7 A
+ciss_pF|2|/485/650|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/105/140|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/65/100|1|VDS 15 V, VGS 0 V, f 1 MHz
+rg_ohm|2|/1.8/|1|internal gate resistance
+td_on_ns|2|/7/14|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+tr_ns|2|/5/10|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+td_off_ns|2|/20/35|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+tf_ns|2|/2/4|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+qg_nC|2|/5/7|1|VDS 15 V, ID 2.7 A, VGS 5 V
+qgs_nC|2|/1.3/|1|VDS 15 V, ID 2.7 A, VGS 5 V
+qgd_nC|2|/1.8/|1|VDS 15 V, ID 2.7 A, VGS 5 V
+is_A|2|//0.42|1|continuous body diode current
+body_diode_vf_V|2|/0.7/1.2|1|IS 0.42 A, VGS 0 V, TJ 25 C
+trr_ns|2|/12/20|1|IF 2.7 A, di/dt 100 A/us
+qrr_nC|2|/3/5|1|IF 2.7 A, di/dt 100 A/us
+
+# FDN537N
+file: onsemi/fdn537n
+polarity: N
+package: ON_527AG
+pkg_page: 6
+revision: Rev. 2
+family: onsemi FDN series trench MOSFET
+curves: {'ends': {(4, 441.3, 592.8): (('log!', 0.0001, 1000.0), ('log', 0.5, 200.0))}, 'temp': '10/6.5', 'vgs_current': 'ID 6.5 A', 'vgs_t': (25, 125), 'diode_t': (150, 25, -55), 'figures': {'output': (3, 0, 'Figure 1. On Region Characteristics'), 'rds_t': (3, 2, 'Figure 3. Normalized On-Resistance vs Junction Temperature'), 'rds_v': (3, 3, 'Figure 4. On-Resistance vs Gate to Source Voltage'), 'transfer': (3, 4, 'Figure 5. Transfer Characteristics'), 'diode': (3, 5, 'Figure 6. Source to Drain Diode Forward Voltage vs Source Current'), 'gate': (4, 0, 'Figure 7. Gate Charge Characteristics'), 'cap': (4, 1, 'Figure 8. Capacitance vs Drain to Source Voltage')}, 'skip': {'gate': 'The gate-charge figure on p. 4 could not be read curve by curve.'}}
+channel: {'transfer': (3, 4, 'Figure 5. Transfer Characteristics', 'VDS 5 V', (-55, 25, 150)), 'way': {'tol': 0.006, 'crossing': True}, 'output': (3, 0, 'Figure 1. On Region Characteristics', (10.0, 6.0, 4.5, 4.0, 3.5)), 'output_way': {'tol': 0.006, 'crossing': True}}
+theta_ja_K_W|1|//80|1|junction to ambient
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+pd_W|1|//1.5|1|TA 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+idm_A|1|//25|1|pulsed
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 24 V, VGS 0 V
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+vgs_th_V|2|1.2/1.8/3.0|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/19/23|1|VGS 10 V, ID 6.5 A, TJ 25 C
+rds_on_4V5_mohm|2|/25/36|1|VGS 4.5 V, ID 6 A, TJ 25 C
+rds_on_125C_mohm|2|/25/30|1|VGS 10 V, ID 6.5 A, TJ 125 C
+gfs_S|2|/24/|1|VDS 5 V, ID 6.5 A
+ciss_pF|2|/360/465|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/143/180|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/22/35|1|VDS 15 V, VGS 0 V, f 1 MHz
+rg_ohm|2|/1.0/|1|internal gate resistance
+td_on_ns|2|/5/10|1|VDS 15 V, VGS 10 V, ID 6.5 A, RG 6 ohm
+tr_ns|2|/1/10|1|VDS 15 V, VGS 10 V, ID 6.5 A, RG 6 ohm
+td_off_ns|2|/11/19|1|VDS 15 V, VGS 10 V, ID 6.5 A, RG 6 ohm
+tf_ns|2|/1/10|1|VDS 15 V, VGS 10 V, ID 6.5 A, RG 6 ohm
+qg_nC|2|/6.0/8.4|1|VDS 15 V, ID 6.5 A, VGS 10 V
+qg_4V5_nC|2|/3.0/4.2|1|VDS 15 V, ID 6.5 A, VGS 4.5 V
+qgs_nC|2|/1.2/|1|VDS 15 V, ID 6.5 A, VGS 10 V
+qgd_nC|2|/1.1/|1|VDS 15 V, ID 6.5 A, VGS 10 V
+body_diode_vf_V|2|/0.86/1.2|1|IS 6.5 A, VGS 0 V, TJ 25 C
+trr_ns|2|/14/22|1|IF 6.5 A, di/dt 100 A/us
+qrr_nC|2|/3/10|1|IF 6.5 A, di/dt 100 A/us
+id_A|1|//6.5|1|continuous, TA 25 C, 1 square inch pad
+id_package_A|1|//8.0|1|continuous, TC 25 C, package limited
+
+# FDN5618P
+file: onsemi/fdn5618p
+polarity: P
+package: ON_527AG
+pkg_page: 5
+revision: Rev. 4
+family: onsemi FDN series trench MOSFET
+curves: {'ends': {(4, 443.8, 355.0): (('log', 0.001, 1000.0), ('linear', 0.0, 20.0))}, 'temp': '10/1.25', 'diode_t': (125, 25, -55), 'gate_at': 'VDS 40 V, ID 1.25 A (the highest of 3 printed drain voltages)', 'figures': {'output': (3, 0, 'Figure 1. On-Region Characteristics'), 'rds_t': (3, 2, 'Figure 3. On-Resistance Variation with Temperature'), 'transfer': (3, 4, 'Figure 5. Transfer Characteristics'), 'diode': (3, 5, 'Figure 6. Body Diode Forward Voltage Variation with Source Current and Temperature'), 'gate': (4, 0, 'Figure 7. Gate Charge Characteristics'), 'cap': (4, 1, 'Figure 8. Capacitance Characteristics')}, 'skip': {'cap': 'The capacitance figure on p. 4 and the table disagree (coss_pF: figure 75.37, table 52); the curve is left out.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+gap_transfer: The curves of the transfer figure on p. 3 are drawn in pieces that could not be put together; not read.
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+idm_A|1|//10|1|pulsed
+theta_ja_K_W|1|//250|1|junction to ambient
+theta_jc_K_W|1|//75|1|junction to case; the case reference is the solder mounting surface of the drain pins
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//1.25|1|continuous, TA 25 C
+pd_W|1|//0.5|1|TA 25 C
+tj_max_C|1|//150|1|operating junction and storage temperature
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 48 V, VGS 0 V
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+vgs_th_V|2|1/1.6/3|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/0.148/0.170|1000|VGS 10 V, ID 1.25 A, TJ 25 C
+rds_on_4V5_mohm|2|/0.185/0.230|1000|VGS 4.5 V, ID 1 A, TJ 25 C
+gfs_S|2|/4.3/|1|VDS 5 V, ID 1.25 A
+ciss_pF|2|/430/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/52/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/19/|1|VDS 30 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/6.5/13|1|VDS 30 V, VGS 10 V, ID 1 A, RG 6 ohm
+tr_ns|2|/8/16|1|VDS 30 V, VGS 10 V, ID 1 A, RG 6 ohm
+td_off_ns|2|/16.5/30|1|VDS 30 V, VGS 10 V, ID 1 A, RG 6 ohm
+tf_ns|2|/4/8|1|VDS 30 V, VGS 10 V, ID 1 A, RG 6 ohm
+qg_nC|2|/8.6/13.8|1|VDS 30 V, ID 1.25 A, VGS 10 V
+qgs_nC|2|/1.5/|1|VDS 30 V, ID 1.25 A, VGS 10 V
+qgd_nC|2|/1.3/|1|VDS 30 V, ID 1.25 A, VGS 10 V
+is_A|2|//0.42|1|continuous body diode current
+body_diode_vf_V|2|/0.7/1.2|1|IS 0.42 A, VGS 0 V, TJ 25 C
+
+# FDN8601
+file: onsemi/fdn8601
+polarity: N
+package: ON_527AG
+pkg_page: 6
+revision: Rev. 4
+family: onsemi FDN series trench MOSFET
+curves: {'temp': '10/1.5', 'vgs_current': 'ID 1.5 A', 'vgs_t': (25, 125), 'diode_t': (150, 25, -55), 'figures': {'output': (3, 0, 'Figure 1. On-Region Characteristics'), 'rds_t': (3, 2, 'Figure 3. Normalized On-Resistance vs. Junction Temperature'), 'rds_v': (3, 3, 'Figure 4. On-Resistance vs. Gate to Source Voltage'), 'transfer': (3, 4, 'Figure 5. Transfer Characteristics'), 'diode': (3, 5, 'Figure 6. Source to Drain Diode Forward Voltage vs. Source Current'), 'gate': (4, 0, 'Figure 7. Gate Charge Characteristics'), 'cap': (4, 1, 'Figure 8. Capacitance vs. Drain to Source Voltage')}, 'skip': {'gate': 'The gate-charge figure on p. 4 could not be read curve by curve.'}}
+channel: {'transfer': (3, 4, 'Figure 5. Transfer Characteristics', 'VDS 5 V', (-55, 25, 150)), 'output': (3, 0, 'Figure 1. On-Region Characteristics', (10.0, 8.0, 7.0, 6.0, 5.0))}
+theta_jc_K_W|1|//75|1|junction to case; the case reference is the solder mounting surface of the drain pins
+theta_ja_K_W|1|//80|1|junction to ambient
+vds_max_V|1|//100|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//2.7|1|continuous, TA 25 C
+eas_J|1|//13|0.001|single pulse
+pd_W|1|//1.5|1|TA 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+idm_A|1|//12|1|pulsed
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 80 V, VGS 0 V
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+vgs_th_V|2|2.0/3.0/4.0|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/85.4/109|1|VGS 10 V, ID 1.5 A, TJ 25 C
+rds_on_6V_mohm|2|/117/175|1|VGS 6 V, ID 1.2 A, TJ 25 C
+rds_on_125C_mohm|2|/143/183|1|VGS 10 V, ID 1.5 A, TJ 125 C
+gfs_S|2|/8/|1|VDS 10 V, ID 1.5 A
+ciss_pF|2|/156/210|1|VDS 50 V, VGS 0 V, f 1 MHz
+coss_pF|2|/47/65|1|VDS 50 V, VGS 0 V, f 1 MHz
+crss_pF|2|/2.7/5|1|VDS 50 V, VGS 0 V, f 1 MHz
+rg_ohm|2|/1.0/|1|internal gate resistance
+td_on_ns|2|/4.3/10|1|VDS 50 V, VGS 10 V, ID 1.5 A, RG 6 ohm
+tr_ns|2|/1.3/10|1|VDS 50 V, VGS 10 V, ID 1.5 A, RG 6 ohm
+td_off_ns|2|/7.8/16|1|VDS 50 V, VGS 10 V, ID 1.5 A, RG 6 ohm
+tf_ns|2|/3.4/10|1|VDS 50 V, VGS 10 V, ID 1.5 A, RG 6 ohm
+qg_nC|2|/3/5|1|VDS 50 V, ID 1.5 A, VGS 10 V
+qg_5V_nC|2|/1.8/3|1|VDS 50 V, ID 1.5 A, VGS 5 V
+qgs_nC|2|/0.9/|1|VDS 50 V, ID 1.5 A, VGS 10 V
+qgd_nC|2|/0.8/|1|VDS 50 V, ID 1.5 A, VGS 10 V
+body_diode_vf_V|2|/0.81/1.3|1|IS 1.5 A, VGS 0 V, TJ 25 C
+trr_ns|2|/29/46|1|IF 1.5 A, di/dt 100 A/us
+qrr_nC|2|/15/27|1|IF 1.5 A, di/dt 100 A/us
+
+# FDN86501LZ
+file: onsemi/fdn86501lz
+polarity: N
+package: ON_527AG
+pkg_page: 6
+revision: Rev. 2
+family: onsemi FDN series shielded gate trench MOSFET
+curves: {'ends': {(4, 440.3, 369.2): (('linear', 0.0, 36.0), ('log!', 1e-09, 0.1))}, 'temp': '10/2.6', 'vgs_current': 'ID 2.6 A', 'vgs_t': (25, 125), 'diode_t': (150, 25, -55), 'figures': {'output': (3, 0, 'Figure 1. On-Region Characteristics'), 'rds_t': (3, 2, 'Figure 3. Normalized On-Resistance vs. Junction Temperature'), 'rds_v': (3, 3, 'Figure 4. On-Resistance vs. Gate to Source Voltage'), 'transfer': (3, 4, 'Figure 5. Transfer Characteristics'), 'diode': (3, 5, 'Figure 6. Source to Drain Diode Forward Voltage vs. Source Current'), 'gate': (4, 0, 'Figure 7. Gate Charge Characteristics'), 'cap': (4, 1, 'Figure 8. Capacitance vs. Drain to Source Voltage')}, 'skip': {'gate': 'The gate-charge figure on p. 4 could not be read curve by curve.'}}
+channel: {'transfer': (3, 4, 'Figure 5. Transfer Characteristics', 'VDS 5 V', (-55, 25, 150)), 'output': (3, 0, 'Figure 1. On-Region Characteristics', (10.0, 5.5, 4.5, 3.5, 3.0))}
+theta_jc_K_W|1|//75|1|junction to case; the case reference is the solder mounting surface of the drain pins
+theta_ja_K_W|1|//80|1|junction to ambient
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//2.6|1|continuous, TA 25 C
+eas_J|1|//6|0.001|single pulse
+pd_W|1|//1.5|1|TA 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+idm_A|1|//24|1|pulsed
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 48 V, VGS 0 V
+igss_nA|2|//10|1000|VGS 20 V, VDS 0 V
+vgs_th_V|2|1.0/1.9/2.4|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/89/116|1|VGS 10 V, ID 2.6 A, TJ 25 C
+rds_on_4V5_mohm|2|/121/173|1|VGS 4.5 V, ID 2.1 A, TJ 25 C
+rds_on_125C_mohm|2|/152/198|1|VGS 10 V, ID 2.6 A, TJ 125 C
+gfs_S|2|/8/|1|VDS 10 V, ID 2.6 A
+ciss_pF|2|/236/335|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/77/110|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/4.9/10|1|VDS 30 V, VGS 0 V, f 1 MHz
+rg_ohm|2|0.1/0.8/2.0|1|internal gate resistance
+td_on_ns|2|/4.4/10|1|VDS 30 V, VGS 10 V, ID 2.6 A, RG 6 ohm
+tr_ns|2|/1.2/10|1|VDS 30 V, VGS 10 V, ID 2.6 A, RG 6 ohm
+td_off_ns|2|/9.6/20|1|VDS 30 V, VGS 10 V, ID 2.6 A, RG 6 ohm
+tf_ns|2|/1.2/10|1|VDS 30 V, VGS 10 V, ID 2.6 A, RG 6 ohm
+qg_nC|2|/3.8/5.4|1|VDS 30 V, ID 2.6 A, VGS 10 V
+qg_4V5_nC|2|/1.9/2.7|1|VDS 30 V, ID 2.6 A, VGS 4.5 V
+qgs_nC|2|/0.7/|1|VDS 30 V, ID 2.6 A, VGS 10 V
+qgd_nC|2|/0.6/|1|VDS 30 V, ID 2.6 A, VGS 10 V
+body_diode_vf_V|2|/0.9/1.3|1|IS 2.6 A, VGS 0 V, TJ 25 C
+trr_ns|2|/31/50|1|IF 2.6 A, di/dt 100 A/us
+qrr_nC|2|/19/31|1|IF 2.6 A, di/dt 100 A/us
+
+# FDS6898A
+file: onsemi/fds6898a
+polarity: N
+package: ON_751EB_DUAL_B
+pkg_page: 6
+revision: Rev. 4
+family: onsemi FDS series trench MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'temp': '4.5/9.4', 'vgs_current': 'ID 4.7 A', 'vgs_t': (25, 125), 'diode_t': (125, 25, -55), 'gate_at': 'VDS 15 V, ID 9.4 A (the highest of 3 printed drain voltages)', 'figures': {'output': (3, 0, 'Figure 1. On-Region Characteristics'), 'rds_t': (3, 2, 'Figure 3. On-Resistance Variation with Temperature'), 'rds_v': (3, 3, 'Figure 4. On-Resistance Variation with Gate-to-Source Voltage'), 'transfer': (3, 4, 'Figure 5. Transfer Characteristics'), 'diode': (3, 5, 'Figure 6. Body Diode Forward Voltage Variation with Source Current and Temperature'), 'gate': (4, 0, 'Figure 7. Gate Charge Characteristics'), 'cap': (4, 1, 'Figure 8. Capacitance Characteristics')}}
+channel: {'transfer': (3, 4, 'Figure 5. Transfer Characteristics', 'VDS 5 V', (-55, 25, 125)), 'way': {'tol': 0.006, 'crossing': True}, 'output': (3, 0, 'Figure 1. On-Region Characteristics', (4.5, 3.0, 2.5, 2.0), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.006, 'crossing': True}}
+theta_ja_K_W|1|//78|1|junction to ambient
+theta_jc_K_W|1|//40|1|junction to case; the case reference is the solder mounting surface of the drain pins
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±12|1|TA 25 C
+id_A|1|//9.4|1|continuous, TA 25 C
+pd_W|1|//2|1|TA 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+idm_A|1|//38|1|pulsed
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 16 V, VGS 0 V
+igss_nA|2|//100|1|VGS 12 V, VDS 0 V
+vgs_th_V|2|0.5/1/1.5|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/10/14|1|VGS 4.5 V, ID 9.4 A, TJ 25 C
+rds_on_2V5_mohm|2|/13/18|1|VGS 2.5 V, ID 8.3 A, TJ 25 C
+rds_on_125C_mohm|2|/14/21|1|VGS 4.5 V, ID 9.4 A, TJ 125 C
+gfs_S|2|/47/|1|VDS 5 V, ID 9.4 A
+ciss_pF|2|/1821/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/440/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/208/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/10/20|1|VDS 10 V, VGS 4.5 V, ID 1 A, RG 6 ohm
+tr_ns|2|/15/27|1|VDS 10 V, VGS 4.5 V, ID 1 A, RG 6 ohm
+td_off_ns|2|/34/55|1|VDS 10 V, VGS 4.5 V, ID 1 A, RG 6 ohm
+tf_ns|2|/16/29|1|VDS 10 V, VGS 4.5 V, ID 1 A, RG 6 ohm
+qg_nC|2|/16/23|1|VDS 10 V, ID 9.4 A, VGS 4.5 V
+qgs_nC|2|/3/|1|VDS 10 V, ID 9.4 A, VGS 4.5 V
+qgd_nC|2|/4/|1|VDS 10 V, ID 9.4 A, VGS 4.5 V
+is_A|2|//1.3|1|continuous body diode current
+body_diode_vf_V|2|/0.7/1.2|1|IS 1.3 A, VGS 0 V, TJ 25 C
+
+# FDS6912A
+file: onsemi/fds6912a
+polarity: N
+package: ON_751EB_DUAL_B
+pkg_page: 5
+revision: Rev. 5
+family: onsemi FDS series trench MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'temp': '10/6', 'vgs_current': 'ID 3 A', 'vgs_t': (25, 125), 'diode_t': (125, 25, -55), 'gate_at': 'VDS 20 V, ID 6 A (the highest of 3 printed drain voltages)', 'figures': {'output': (3, 0, 'Figure 1. On-Region Characteristics'), 'rds_t': (3, 2, 'Figure 3. On-Resistance Variation with Temperature'), 'rds_v': (3, 3, 'Figure 4. On-Resistance Variation with Gate to Source Voltage'), 'transfer': (3, 4, 'Figure 5. Transfer Characteristics'), 'diode': (3, 5, 'Figure 6. Body Diode Forward Voltage Variation with'), 'gate': (4, 0, 'Figure 7. Gate Charge Characteristics'), 'cap': (4, 1, 'Figure 8. Capacitance Characteristics')}}
+channel: {'transfer': (3, 4, 'Figure 5. Transfer Characteristics', 'VDS 5 V', (-55, 25, 125)), 'output': (3, 0, 'Figure 1. On-Region Characteristics', (10.0, 6.0, 4.5, 4.0, 3.5, 3.0))}
+ambiguity: figure|rds_on_mohm output_10V rds_on_4V5_mohm output_4V5|at VGS 10 V and 6 A the output curve gives 31.8 mohm (its VDS over its ID), the table 19 mohm typical, 28 maximum; at VGS 4.5 V and 5 A the output curve gives 35.6 mohm (its VDS over its ID), the table 24 mohm typical, 35 maximum: the output figure on p. 3 and the table disagree|the table counts for RDS(on); the curves are kept as drawn. Neither is corrected.
+theta_ja_K_W|1|//78|1|junction to ambient
+theta_jc_K_W|1|//40|1|junction to case; the case reference is the solder mounting surface of the drain pins
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//6|1|continuous, TA 25 C
+pd_W|1|//1.6|1|TA 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+idm_A|1|//20|1|pulsed
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 24 V, VGS 0 V
+idss_55C_uA|2|//10|1|VDS 24 V, VGS 0 V, TJ 55 C
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+vgs_th_V|2|1/1.9/3|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/19/28|1|VGS 10 V, ID 6 A, TJ 25 C
+rds_on_4V5_mohm|2|/24/35|1|VGS 4.5 V, ID 5 A, TJ 25 C
+rds_on_125C_mohm|2|/27/44|1|VGS 10 V, ID 6 A, TJ 125 C
+gfs_S|2|/25/|1|VDS 10 V, ID 6 A
+ciss_pF|2|/575/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/145/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/65/|1|VDS 15 V, VGS 0 V, f 1 MHz
+rg_ohm|2|/2.1/|1|internal gate resistance
+td_on_ns|2|/8/16|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+tr_ns|2|/5/10|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+td_off_ns|2|/23/37|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+tf_ns|2|/3/6|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+qg_nC|2|/5.8/8.1|1|VDS 15 V, ID 6 A, VGS 5 V
+qgs_nC|2|/1.7/|1|VDS 15 V, ID 6 A, VGS 5 V
+qgd_nC|2|/2.1/|1|VDS 15 V, ID 6 A, VGS 5 V
+is_A|2|//1.3|1|continuous body diode current
+body_diode_vf_V|2|/0.75/1.2|1|IS 1.3 A, VGS 0 V, TJ 25 C
+trr_ns|2|/20/|1|IF 6 A, di/dt 100 A/us
+qrr_nC|2|/10/|1|IF 6 A, di/dt 100 A/us
+
+# FDS6930B
+file: onsemi/fds6930b
+polarity: N
+package: FSC_SO8_DUAL
+pkg_page: 2
+revision: undated (the sheet prints no revision)
+family: onsemi FDS series trench MOSFET
+ambiguity_a: document|rds_on_mohm|The RDS(on) against VGS figure on p. 4 reads 38.3 mohm at VGS 4.5 V where the table gives 40000 typ|the table value; the curve is left out
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'ribbons': True, 'temp': '10.0/5.5', 'vgs_current': 'ID 2.75 A', 'vgs_t': (25, 125), 'diode_t': (125, 25, -55), 'gate_at': 'VDS 5 V, ID 5.5 A', 'figures': {'output': (4, 0, 'Figure 1. On-Region Characteristics.'), 'rds_t': (4, 2, 'Figure 3. On-Resistance Variation with Temperature'), 'rds_v': (4, 3, 'Figure 4. On-Resistance Variation with Gate-to-Source Voltage.'), 'transfer': (4, 4, 'Figure 5. Transfer Characteristics.'), 'diode': (4, 5, 'Figure 6. Body Diode Forward Voltage Variation with Source Current and Temperature.'), 'gate': (5, 0, 'Figure 7. Gate Charge Characteristics.'), 'cap': (5, 1, 'Figure 8. Capacitance Characteristics.')}, 'skip': {'rds_t': 'The RDS(on) against temperature figure on p. 4 could not be read curve by curve.', 'rds_v': 'The RDS(on) against VGS figure on p. 4 reads 38.3 mohm at VGS 4.5 V where the table gives 40000 typ: the two disagree and the curve is left out.'}, 'tol': 0.012}
+gap_transfer: The curves of the transfer figure on p. 4 are drawn in pieces that could not be put together; not read.
+gap_output: The output figure on p. 4 is not read: its curves could not be matched one to one to the gate voltages printed.
+vds_max_V|2|//30|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+id_A|2|//5.5|1|continuous, TA 25 C
+pd_W|2|//2|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|2|//78|1|junction to ambient
+theta_jc_K_W|2|//40|1|junction to case; the case reference is the solder mounting surface of the drain pins
+bvdss_V|3|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|1/1.9/3|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 20 V, VDS 0 V
+idss_uA|3|/1/|1|VDS 24 V, VGS 0 V
+idss_55C_uA|3|//10|1|VDS 24 V, VGS 0 V, TJ 55 C
+rds_on_mohm|3|/31/38|1000|VGS 10 V, ID 5.5 A, TJ 25 C
+rds_on_4V5_mohm|3|/40/50|1000|VGS 4.5 V, ID 4.8 A, TJ 25 C
+rds_on_125C_mohm|3|/45/62|1000|VGS 10 V, ID 5.5 A, TJ 125 C
+gfs_S|3|/19/|1|VDS 5 V, ID 5.5 A
+body_diode_vf_V|3|/0.8/1.2|1|IS 1.3 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/310/412|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|3|/90/120|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|3|/40/60|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|3|/2.7/3.8|1|VDS 15 V, ID 5.5 A, VGS 5 V
+qgs_nC|3|/1.0/|1|VDS 15 V, ID 5.5 A, VGS 5 V
+qgd_nC|3|/0.7/|1|VDS 15 V, ID 5.5 A, VGS 5 V
+td_on_ns|3|/6/12|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+tr_ns|3|/6/12|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+td_off_ns|3|/16/28|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+tf_ns|3|/2/4|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+trr_ns|3|/16/32|1|IF 5.5 A
+qrr_nC|3|/6/|1|IF 5.5 A
+rg_ohm|3|/1.9/|1|VGS 0.015 V, f 1 MHz
+is_A|3|//1.3|1|continuous body diode current
+
+# FDS8949
+file: onsemi/fds8949
+polarity: N
+package: FSC_SO8_DUAL
+pkg_page: 2
+revision: Rev. 2
+family: onsemi FDS series trench MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'ends': {(5, 430.6, 177.8): (('log', 0.1, 40.0), ('log!', 10.0, 1000.0)), (5, 428.2, 571.5): (('log!', 0.0001, 1000.0), ('log', 0.7, 100.0))}, 'temp': '10/6', 'vgs_current': 'ID 3.5 A', 'diode_t': (125, 25, -55), 'figures': {'output': (4, 0, 'Figure 1. On Region Characteristics'), 'rds_t': (4, 2, 'Figure 3. Normalized On Resistance vs Junction'), 'rds_v': (4, 3, 'Figure 4. On-Resistance vs Gate to Source Voltage'), 'transfer': (4, 4, 'Figure 5. Transfer Characteristics'), 'diode': (4, 5, 'Figure 6. Source to Drain Diode Forward Voltage vs Source Current'), 'gate': (5, 0, 'Figure 7. Gate Charge Characteristics'), 'cap': (5, 1, 'Figure 8. Capacitance vs Drain to Source Voltage')}, 'skip': {'gate': 'The gate-charge figure on p. 5 could not be read curve by curve.'}, 'crossing': 'vertices', 'vgs_t': (25, 125)}
+channel: {'transfer': (4, 4, 'Figure 5. Transfer Characteristics', 'the figure states no VDS', (-55, 25, 125))}
+gap_output: The output figure on p. 4 is not read: its curves could not be matched one to one to the gate voltages printed.
+vds_max_V|2|//40|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+id_A|2|//20|1|continuous, TA 25 C
+eas_J|2|//26|0.001|single pulse
+pd_W|2|//1.6|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|2|//81|1|junction to ambient
+theta_jc_K_W|2|//40|1|junction to case; the case reference is the solder mounting surface of the drain pins
+bvdss_V|3|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|1/1.9/3|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 20 V, VDS 0 V
+idss_uA|3|//1|1|VDS 32 V, VGS 0 V
+idss_55C_uA|3|//10|1|VDS 32 V, VGS 0 V, TJ 55 C
+rds_on_mohm|3|/21/29|1|VGS 10 V, ID 6 A, TJ 25 C
+rds_on_4V5_mohm|3|/26/36|1|VGS 4.5 V, ID 4.5 A, TJ 25 C
+rds_on_125C_mohm|3|/29/43|1|VGS 10 V, ID 6 A, TJ 125 C
+gfs_S|3|/22/|1|VDS 10 V, ID 6 A
+body_diode_vf_V|3|/0.8/1.2|1|IS 6 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/715/955|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|3|/105/140|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|3|/60/90|1|VDS 20 V, VGS 0 V, f 1 MHz
+qg_nC|3|/7.7/11|1|VDS 20 V, ID 6 A, VGS 5 V
+qgs_nC|3|/2.4/|1|VDS 20 V, ID 6 A, VGS 5 V
+qgd_nC|3|/2.8/|1|VDS 20 V, ID 6 A, VGS 5 V
+td_on_ns|3|/9/18|1|VDS 20 V, VGS 10 V, ID 1 A, RG 6 ohm
+tr_ns|3|/5/10|1|VDS 20 V, VGS 10 V, ID 1 A, RG 6 ohm
+td_off_ns|3|/23/37|1|VDS 20 V, VGS 10 V, ID 1 A, RG 6 ohm
+tf_ns|3|/3/6|1|VDS 20 V, VGS 10 V, ID 1 A, RG 6 ohm
+trr_ns|3|/17/26|1|IF 6 A
+qrr_nC|3|/7/11|1|IF 6 A
+rg_ohm|3|/1.1/|1|f 1 MHz
+
+# FDS9933A
+file: onsemi/fds9933a
+polarity: P
+package: ON_751EB_DUAL
+pkg_page: 5
+revision: Rev. 4
+family: onsemi FDS series trench MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'ends': {(3, 447.8, 158.8): (('linear', 0.0, 20.0), ('linear', 0.04, 0.12)), (3, 192.4, 562.7): (('linear', 1.0, 3.0), ('linear', 0.0, 10.0))}, 'temp': '4.5/3.8', 'vgs_current': 'ID 2 A', 'vgs_t': (25, 125), 'diode_t': (125, 25, -55), 'gate_at': 'VDS 15 V, ID 3.8 A (the highest of 3 printed drain voltages)', 'figures': {'output': (3, 0, 'Figure 1. On-Region Characteristics'), 'rds_t': (3, 2, 'Figure 3. On-Resistance Variation with Temperature'), 'rds_v': (3, 3, 'Figure 4. On-Resistance Variation with Gate-to-Source Voltage'), 'transfer': (3, 4, 'Figure 5. Transfer Characteristics'), 'diode': (3, 5, 'Figure 6. Body Diode Forward Voltage Variation with Source Current and Temperature'), 'gate': (4, 0, 'Figure 7. Gate Charge Characteristics'), 'cap': (4, 1, 'Figure 8. Capacitance Characteristics')}}
+channel: {'transfer': (3, 4, 'Figure 5. Transfer Characteristics', 'VDS 5 V', (-55, 25, 125))}
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+theta_ja_K_W|1|//78|1|junction to ambient
+theta_jc_K_W|1|//40|1|junction to case; the case reference is the solder mounting surface of the drain pins
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±8|1|TA 25 C
+id_A|1|//3.8|1|continuous, TA 25 C
+pd_W|1|//2.0|1|TA 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+idm_A|1|//20|1|pulsed
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 16 V, VGS 0 V
+igss_nA|2|//100|1|VGS 8 V, VDS 0 V
+vgs_th_V|2|0.4/0.8/1.5|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/0.058/0.075|1000|VGS 4.5 V, ID 3.8 A, TJ 25 C
+rds_on_2V5_mohm|2|/0.084/0.105|1000|VGS 2.5 V, ID 3.3 A, TJ 25 C
+gfs_S|2|/10/|1|VDS 4.5 V, ID 3.8 A
+ciss_pF|2|/600/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/175/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/80/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/6/12|1|VDS 5 V, VGS 4.5 V, ID 0.5 A, RG 6.0 ohm
+tr_ns|2|/9/18|1|VDS 5 V, VGS 4.5 V, ID 0.5 A, RG 6.0 ohm
+td_off_ns|2|/31/50|1|VDS 5 V, VGS 4.5 V, ID 0.5 A, RG 6.0 ohm
+tf_ns|2|/28/42|1|VDS 5 V, VGS 4.5 V, ID 0.5 A, RG 6.0 ohm
+qg_nC|2|/7/10|1|VDS 10 V, ID 3.8 A, VGS 4.5 V
+qgs_nC|2|/1.3/|1|VDS 10 V, ID 3.8 A, VGS 4.5 V
+qgd_nC|2|/2/|1|VDS 10 V, ID 3.8 A, VGS 4.5 V
+is_A|2|//1.3|1|continuous body diode current
+body_diode_vf_V|2|/0.75/1.2|1|IS 1.3 A, VGS 0 V, TJ 25 C
+
+# FDS9945
+file: onsemi/fds9945
+polarity: N
+package: FSC_SO8_DUAL_B
+pkg_page: 2
+revision: undated (the sheet prints no revision)
+family: onsemi FDS series trench MOSFET
+ambiguity_a: document|pd_W theta_ja_K_W|2 W and 50 K/W together mean a rise of 100 K, not the 150 K up to 175 C: the two were not stated for the same mounting or time|the printed values
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'temp': '10/3.5', 'vgs_current': 'ID 1.75 A', 'diode_t': (None,), 'gate_at': 'VDS 20 V, ID 3.5 A', 'figures': {'output': (4, 0, 'Figure 1. On-Region Characteristics.'), 'rds_t': (4, 2, 'Figure 3. On-Resistance Variation withTemperature.'), 'rds_v': (4, 3, 'Figure 4. On-Resistance Variation with Gate-to-Source Voltage.'), 'transfer': (4, 4, 'Figure 5. Transfer Characteristics.'), 'diode': (4, 5, 'Figure 6. Body Diode Forward Voltage Variation with Source Current and Temperature.'), 'gate': (5, 0, 'Figure 7. Gate Charge Characteristics.'), 'cap': (5, 1, 'Figure 8. Capacitance Characteristics.')}, 'skip': {'rds_v': 'The RDS(on) against VGS figure on p. 4 could not be read curve by curve.'}}
+gap_transfer: The curves of the transfer figure on p. 4 are drawn in pieces that could not be put together; not read.
+gap_output: The output figure on p. 4 is not read: its curves could not be matched one to one to the gate voltages printed.
+vds_max_V|2|//60|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+id_A|2|//3.5|1|continuous, TA 25 C
+pd_W|2|//2|1|TA 25 C
+tj_max_C|2|-55//175|1|operating junction and storage temperature
+theta_ja_K_W|2|//50|1|junction to ambient, steady state
+theta_jc_K_W|2|//40|1|junction to case; the case reference is the solder mounting surface of the drain pins
+bvdss_V|3|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|1/2.5/3|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 20 V, VDS 0 V
+idss_uA|3|/1/|1|VDS 48 V, VGS 0 V
+rds_on_0V_mohm|3|/6/|1|ID 250 uA, TJ 25 C
+rds_on_mohm|3|/74/100|1|VGS 10 V, ID 3.5 A, TJ 25 C
+rds_on_4V5_mohm|3|/103/200|1|VGS 4.5 V, ID 2.5 A, TJ 25 C
+rds_on_125C_mohm|3|/126/170|1|VGS 10 V, ID 3.5 A, TJ 125 C
+gfs_S|3|/8.6/|1|VDS 5 V, ID 3.5 A
+body_diode_vf_V|3|/0.8/1.2|1|IS 2.1 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/420/|1|VDS 30 V, f 1 MHz
+coss_pF|3|/48/|1|VDS 30 V, f 1 MHz
+crss_pF|3|/20/|1|VDS 30 V, f 1 MHz
+qg_nC|3|/8/13|1|VDS 30 V, ID 3.5 A, VGS 5 V
+qgs_nC|3|/4/|1|VDS 30 V, ID 3.5 A, VGS 5 V
+qgd_nC|3|/2.5/|1|VDS 30 V, ID 3.5 A, VGS 5 V
+td_on_ns|3|/7/14|1|VDS 30 V, VGS 10 V, ID 1 A, RG 6 ohm
+tr_ns|3|/4.3/8.6|1|VDS 30 V, VGS 10 V, ID 1 A, RG 6 ohm
+td_off_ns|3|/19/34|1|VDS 30 V, VGS 10 V, ID 1 A, RG 6 ohm
+tf_ns|3|/3/6|1|VDS 30 V, VGS 10 V, ID 1 A, RG 6 ohm
+is_A|3|//2.1|1|continuous body diode current
+
+# NDS351AN
+file: onsemi/nds351an
+polarity: N
+package: FSC_SSOT3
+pkg_page: 2
+revision: Rev. 5
+family: onsemi NDS series trench MOSFET
+curves: {'temp': '10/1.4', 'vgs_current': 'ID 0.7 A', 'crossing': 'vertices', 'figures': {'rds_t': (4, 2, 'Figure 3. On-Resistance Variation with Temperature'), 'rds_v': (4, 3, 'Figure 4. On-Resistance Variation with Gate-to-Source Voltage'), 'cap': (5, 1, 'Figure 8. Capacitance Characteristics')}, 'skip': {'gate': 'The gate-charge figure on p. 5 could not be read curve by curve.', 'diode': 'The axis of the body-diode figure on p. 4 could not be read.'}, 'vgs_t': (25, 125)}
+gap_transfer: The curves of the transfer figure on p. 4 were not found among the lines of the drawing; not read.
+channel: {'output': (4, 0, 'Figure 1. On-Region Characteristics', (10.0, 6.0, 4.5, 3.5, 3.0), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.006, 'crossing': 'vertices'}}
+bvdss_V|3|30//|1|VGS 0 V, ID 250 uA
+igss_nA|3|//100|1|VGS 20 V, VDS 0 V
+vgs_th_V|3|0.8/2.1/3|1|VDS = VGS, ID 250 uA
+rds_on_mohm|3|/92/160|1|VGS 10 V, ID 1.4 A, TJ 25 C
+rds_on_4V5_mohm|3|/120/250|1|VGS 4.5 V, ID 1.2 A, TJ 25 C
+rds_on_125C_mohm|3|/114/214|1|VGS 10 V, ID 1.4 A, TJ 125 C
+gfs_S|3|/4/|1|VDS 5 V, ID 1.4 A
+ciss_pF|3|/145/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|3|/35/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|3|/15/|1|VDS 15 V, VGS 0 V, f 1 MHz
+td_on_ns|3|/3/6|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+tr_ns|3|/8/16|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+td_off_ns|3|/16/29|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+tf_ns|3|/2/4|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+qg_nC|3|/1.3/1.8|1|VDS 15 V, ID 1.4 A, VGS 4.5 V
+qgs_nC|3|/0.5/|1|VDS 15 V, ID 1.4 A, VGS 4.5 V
+qgd_nC|3|/0.5/|1|VDS 15 V, ID 1.4 A, VGS 4.5 V
+body_diode_vf_V|3|/0.8/1.2|1|IS 0.42 A, VGS 0 V, TJ 25 C
+trr_ns|3|/11/|1|IF 1.4 A, di/dt 100 A/us
+qrr_nC|3|/4/|1|IF 1.4 A, di/dt 100 A/us
+idm_A|2|//10|1|pulsed
+idss_uA|3|//1|1|VDS 24 V, VGS 0 V
+rg_ohm|3|/1.6/|1|VGS 15 mV, f 1 MHz
+idss_55C_uA|3|//10|1|VDS 24 V, VGS 0 V, TJ 55 C
+vds_max_V|2|//30|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+id_A|2|//1.4|1|continuous, TA 25 C, 0.02 square inch pad of 2 oz copper
+pd_W|2|//0.5|1|TA 25 C, 0.02 square inch pad of 2 oz copper
+pd_min_pad_W|2|//0.46|1|TA 25 C, minimum pad
+tj_max_C|2|-55//150|1|operating and storage junction temperature
+theta_ja_K_W|2|//250|1|junction to ambient, 0.02 square inch pad of 2 oz copper
+theta_ja_min_pad_K_W|3|//270|1|junction to ambient, minimum pad
+theta_jc_K_W|2|//75|1|junction to case; the case reference is the solder mounting surface of the drain pins
+is_A|3|//0.42|1|continuous body diode current
+
+# NDS9407
+file: onsemi/nds9407
+polarity: P
+package: ON_751EB
+pkg_page: 6
+revision: Rev. 4
+family: onsemi NDS series trench MOSFET
+curves: {'ends': {(4, 445.2, 365.0): (('log', 0.001, 1000.0), ('linear', 0.0, 50.0))}, 'temp': '10/3', 'vgs_current': 'ID 1.5 A', 'vgs_t': (25, 125), 'diode_t': (125, 25, -55), 'gate_at': 'VDS 40 V, ID 3 A (the highest of 3 printed drain voltages)', 'figures': {'output': (3, 0, 'Figure 1. On-Region Characteristics'), 'rds_t': (3, 2, 'Figure 3. On-Resistance Variation with Temperature'), 'rds_v': (3, 3, 'Figure 4. On-Resistance Variation with Gate-to-Source Voltage'), 'transfer': (3, 4, 'Figure 5. Transfer Characteristics'), 'diode': (3, 5, 'Figure 6. Body Diode Forward Voltage'), 'gate': (4, 0, 'Figure 7. Gate Charge Characteristics'), 'cap': (4, 1, 'Figure 8. Capacitance Characteristics')}}
+channel: {'transfer': (3, 4, 'Figure 5. Transfer Characteristics', 'VDS 10 V', (-55, 25, 125)), 'way': {'tol': 0.006, 'crossing': True}, 'output': (3, 0, 'Figure 1. On-Region Characteristics', (10.0, 6.0, 4.5, 4.0, 3.5, 3.0), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.006, 'crossing': True}}
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//3.0|1|continuous, TA 25 C
+pd_W|1|//2.5|1|TA 25 C
+theta_ja_K_W|1|//50|1|junction to ambient
+theta_jc_K_W|1|//25|1|junction to case; the case reference is the solder mounting surface of the drain pins
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+idm_A|1|//12|1|pulsed
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 48 V, VGS 0 V
+idss_55C_uA|2|//10|1|VDS 48 V, VGS 0 V, TJ 55 C
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+vgs_th_V|2|1/1.6/3|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/78/150|1|VGS 10 V, ID 3 A, TJ 25 C
+rds_on_4V5_mohm|2|/99/240|1|VGS 4.5 V, ID 1.6 A, TJ 25 C
+rds_on_125C_mohm|2|/122/250|1|VGS 10 V, ID 3 A, TJ 125 C
+gfs_S|2|/8/|1|VDS 15 V, ID 3 A
+ciss_pF|2|/732/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/86/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/38/|1|VDS 30 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/8/16|1|VDS 30 V, VGS 10 V, ID 1 A, RG 6 ohm
+tr_ns|2|/11/20|1|VDS 30 V, VGS 10 V, ID 1 A, RG 6 ohm
+td_off_ns|2|/10/20|1|VDS 30 V, VGS 10 V, ID 1 A, RG 6 ohm
+tf_ns|2|/10/20|1|VDS 30 V, VGS 10 V, ID 1 A, RG 6 ohm
+qg_nC|2|/16/22|1|VDS 30 V, ID 3 A, VGS 10 V
+qgs_nC|2|/2.2/|1|VDS 30 V, ID 3 A, VGS 10 V
+qgd_nC|2|/3.3/|1|VDS 30 V, ID 3 A, VGS 10 V
+is_A|2|//2.1|1|continuous body diode current
+body_diode_vf_V|2|/0.8/1.2|1|IS 2.1 A, VGS 0 V, TJ 25 C
+trr_ns|2|/24/|1|IF 3 A, di/dt 100 A/us
+qrr_nC|2|/66/|1|IF 3 A, di/dt 100 A/us
+
+# NDS9945
+file: onsemi/nds9945
+polarity: N
+package: ON_751EB_DUAL
+pkg_page: 5
+revision: undated (the sheet prints no revision)
+family: onsemi NDS series VDMOS MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'temp': '10/3.5', 'vgs_current': 'ID 2 A', 'vgs_t': (25, 125), 'diode_t': (125, 25, -55), 'gate_at': 'VDS 40 V, ID 3.5 A (the highest of 3 printed drain voltages)', 'figures': {'output': (3, 0, 'Figure 1. On-Region Characteristics'), 'rds_t': (3, 2, 'Figure 3. On-Resistance Variation with Temperature'), 'rds_v': (3, 3, 'Figure 4. On-Resistance Variation with Gate-to-Source Voltage'), 'transfer': (3, 4, 'Figure 5. Transfer Characteristics'), 'diode': (3, 5, 'Figure 6. Body Diode Forward Voltage Variation with'), 'gate': (4, 0, 'Figure 7. Gate Charge Characteristics'), 'cap': (4, 1, 'Figure 8. Capacitance Characteristics')}}
+channel: {'transfer': (3, 4, 'Figure 5. Transfer Characteristics', 'VDS 5 V', (-55, 25, 125)), 'output': (3, 0, 'Figure 1. On-Region Characteristics', (10.0, 6.0, 5.0, 4.5, 4.0, 3.5, 3.0))}
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//3.5|1|continuous, TA 25 C
+pd_W|1|//2|1|TA 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|1|//78|1|junction to ambient
+theta_jc_K_W|1|//40|1|junction to case; the case reference is the solder mounting surface of the drain pins
+idm_A|1|//10|1|pulsed
+bvdss_V|2|60//|1|VGS 0 V, ID 10 uA
+idss_uA|2|//1|1|VDS 48 V, VGS 0 V
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+vgs_th_V|2|1/1.7/3|1|VDS = VGS, ID 250 uA
+gfs_S|2|/5.3/|1|VDS 10 V, ID 3.5 A
+ciss_pF|2|/345/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/110/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/25/|1|VDS 25 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/5/25|1|VDS 30 V, VGS 10 V, ID 1 A, RG 6 ohm
+tr_ns|2|/7.5/30|1|VDS 30 V, VGS 10 V, ID 1 A, RG 6 ohm
+td_off_ns|2|/20/50|1|VDS 30 V, VGS 10 V, ID 1 A, RG 6 ohm
+tf_ns|2|/7/40|1|VDS 30 V, VGS 10 V, ID 1 A, RG 6 ohm
+qg_nC|2|/12.9/30|1|VDS 30 V, ID 3.5 A, VGS 10 V
+qgs_nC|2|/1.7/|1|VDS 30 V, ID 3.5 A, VGS 10 V
+qgd_nC|2|/3.2/|1|VDS 30 V, ID 3.5 A, VGS 10 V
+is_A|2|//1.3|1|continuous body diode current
+body_diode_vf_V|2|/0.8/1.2|1|IS 1.3 A, VGS 0 V, TJ 25 C
+trr_ns|2|/40/|1|IF 1.3 A, di/dt 100 A/us
+rds_on_mohm|2|/0.076/0.1|1000|VGS 10 V, ID 3.5 A, TJ 25 C
+rds_on_125C_mohm|2|/0.103/0.2|1000|VGS 10 V, ID 3.5 A, TJ 125 C
+rds_on_4V5_mohm|2|/0.124/0.18|1000|VGS 4.5 V, ID 2.5 A, TJ 25 C
+rds_on_4V5_125C_mohm|2|/0.166/0.3|1000|VGS 4.5 V, ID 2.5 A, TJ 125 C
+irrm_A|2|/1.5/|1|IF 1.3 A, di/dt 100 A/us
+
+# NDS9948
+file: onsemi/nds9948
+polarity: P
+package: ON_751EB_DUAL_B
+pkg_page: 7
+revision: Rev. 3
+family: onsemi NDS series trench MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'temp': '10/2.3', 'vgs_current': 'ID 1 A', 'vgs_t': (25, 125), 'diode_t': (125, 25, -55), 'gate_at': 'VDS 40 V, ID 2.3 A (the highest of 3 printed drain voltages)', 'figures': {'output': (4, 0, 'Figure 1. On-Region Characteristics'), 'rds_t': (4, 2, 'Figure 3. On-Resistance Variation with Temperature'), 'rds_v': (4, 3, 'Figure 4. On-Resistance Variation with Gate-to-Source Voltage'), 'transfer': (4, 4, 'Figure 5. Transfer Characteristics'), 'diode': (4, 5, 'Figure 6. Body Diode Forward Voltage Variation with Source Current and Temperature'), 'gate': (5, 0, 'Figure 7. Gate-Charge Characteristics'), 'cap': (5, 1, 'Figure 8. Capacitance Characteristics')}}
+channel: {'transfer': (4, 4, 'Figure 5. Transfer Characteristics', 'VDS 5 V', (-55, 25, 125)), 'way': {'tol': 0.006, 'crossing': True}, 'output': (4, 0, 'Figure 1. On-Region Characteristics', (10.0, 6.0, 4.5, 4.0, 3.5, 3.0), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.006, 'crossing': True}}
+theta_ja_K_W|1|//78|1|junction to ambient
+theta_jc_K_W|1|//40|1|junction to case; the case reference is the solder mounting surface of the drain pins
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//2.3|1|continuous, TA 25 C
+pd_W|1|//2|1|TA 25 C
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+idm_A|1|//10|1|pulsed
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//2|1|VDS 40 V, VGS 0 V
+idss_55C_uA|2|//25|1|VDS 40 V, VGS 0 V, TJ 55 C
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+vgs_th_V|2|1/1.5/3|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/138/250|1|VGS 10 V, ID 2.3 A, TJ 25 C
+rds_on_4V5_mohm|2|/175/500|1|VGS 4.5 V, ID 1.6 A, TJ 25 C
+rds_on_125C_mohm|2|/225/433|1|VGS 10 V, ID 2.3 A, TJ 125 C
+gfs_S|2|/5/|1|VDS 10 V, ID 2.3 A
+ciss_pF|2|/394/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/53/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/23/|1|VDS 30 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/6/12|1|VDS 30 V, VGS 10 V, ID 1 A, RG 6 ohm
+tr_ns|2|/9/18|1|VDS 30 V, VGS 10 V, ID 1 A, RG 6 ohm
+td_off_ns|2|/16/29|1|VDS 30 V, VGS 10 V, ID 1 A, RG 6 ohm
+tf_ns|2|/3/6|1|VDS 30 V, VGS 10 V, ID 1 A, RG 6 ohm
+qg_nC|2|/9/13|1|VDS 30 V, ID 2.3 A, VGS 10 V
+qgs_nC|2|/1.4/|1|VDS 30 V, ID 2.3 A, VGS 10 V
+qgd_nC|2|/1.7/|1|VDS 30 V, ID 2.3 A, VGS 10 V
+is_A|2|//1.7|1|continuous body diode current
+body_diode_vf_V|2|/0.8/1.2|1|IS 1.7 A, VGS 0 V, TJ 25 C
+trr_ns|2|/25/|1|IF 2.3 A, di/dt 100 A/us
+eas_J|2|//15|0.001|single pulse, VDD 54 V
+ias_A|2|//10|1|avalanche current
+
+# NTJD4001N
+file: lcsc/C190019
+polarity: N
+package: ON_419B_DUAL
+pkg_page: 5
+revision: Rev. 7
+family: onsemi NTJD series MOSFET; the sheet names no cell technology
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'temp': '10/0.01', 'diode_t': (25,), 'figures': {'output': (3, 0, 'Figure 1. On-Region Characteristics'), 'transfer': (3, 1, 'Figure 2. Transfer Characteristics'), 'rds_t': (3, 4, 'Figure 5. On-Resistance Variation with Temperature'), 'gate': (4, 1, 'Figure 8. Gate-to-Source Voltage vs. Total Gate Charge'), 'diode': (4, 2, 'Figure 9. Diode Forward Voltage vs. Current')}, 'skip': {'cap': 'No capacitance figure of the sheet could be read.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+channel: {'transfer': (3, 1, 'Figure 2. Transfer Characteristics', 'VDS 5 V', (-55, 25, 125))}
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+vds_max_V|1|//30|1|TJ 25 C
+vgs_max_V|1|//±20|1|TJ 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+id_A|1|//250|0.001|continuous, TA 25 C
+id_85C_A|1|//180|0.001|continuous, TA 85 C
+pd_W|1|//272|0.001|TA 25 C
+idm_A|1|//600|0.001|pulsed
+is_A|1|//250|0.001|continuous body diode current
+theta_ja_K_W|1|//458|1|junction to ambient, minimum pad, steady state
+theta_jl_K_W|1|//252|1|junction to lead, steady state
+bvdss_V|2|30//|1|VGS 0 V, ID 100 uA
+idss_uA|2|//1.0|1|VDS 30 V, VGS 0 V
+igss_nA|2|//1.0|1000|VGS 10 V, VDS 0 V
+vgs_th_V|2|0.8/1.2/1.5|1|VDS = VGS, ID 100 uA
+rds_on_mohm|2|/1.0/1.5|1000|VGS 4.0 V, ID 0.01 A, TJ 25 C
+rds_on_2V5_mohm|2|/1.5/2.5|1000|VGS 2.5 V, ID 0.01 A, TJ 25 C
+gfs_S|2|/80/|0.001|VDS 3.0 V, ID 0.01 A
+ciss_pF|2|/20/33|1|VDS 5.0 V, VGS 0 V, f 1 MHz
+coss_pF|2|/19/32|1|VDS 5.0 V, VGS 0 V, f 1 MHz
+crss_pF|2|/7.25/12|1|VDS 5.0 V, VGS 0 V, f 1 MHz
+qg_nC|2|/0.9/1.3|1|VDS 24 V, ID 0.1 A, VGS 5.0 V
+qgs_nC|2|/0.3/|1|VDS 24 V, ID 0.1 A, VGS 5.0 V
+qgd_nC|2|/0.2/|1|VDS 24 V, ID 0.1 A, VGS 5.0 V
+td_on_ns|2|/17/|1|VDS 5.0 V, VGS 4.5 V, ID 0.01 A, RG 50 ohm
+tr_ns|2|/23/|1|VDS 5.0 V, VGS 4.5 V, ID 0.01 A, RG 50 ohm
+td_off_ns|2|/94/|1|VDS 5.0 V, VGS 4.5 V, ID 0.01 A, RG 50 ohm
+tf_ns|2|/82/|1|VDS 5.0 V, VGS 4.5 V, ID 0.01 A, RG 50 ohm
+body_diode_vf_V|2|/0.65/0.7|1|IS 0.01 A, VGS 0 V, TJ 25 C
+body_diode_vf_125C_V|2|/0.45/|1|IS 0.01 A, VGS 0 V, TJ 125 C
+trr_ns|2|/12.4/|1|IF 0.01 A, di/dt 8 A/us
+
+# NTR2101P
+file: onsemi/ntr2101p
+polarity: P
+package: ON_318
+pkg_page: 6
+revision: Rev. 8
+family: onsemi NTR series trench MOSFET
+curves: {'vgs_current': 'ID 3.7 A', 'temp': '4.5/3.7', 'diode_t': (25,), 'figures': {'output': (3, 0, 'Figure 1. On-Region Characteristics'), 'transfer': (3, 1, 'Figure 2. Transfer Characteristics'), 'rds_v': (3, 2, 'Figure 3. On-Resistance versus Gate-to-Source Voltage'), 'rds_t': (3, 4, 'Figure 5. On-Resistance Variation with Temperature'), 'cap': (4, 0, 'Figure 7. Capacitance Variation'), 'gate': (4, 1, 'Figure 8. Gate-to-Source and Drain-to-Source Voltage versus Total Charge'), 'diode': (4, 3, 'Figure 10. Diode Forward Voltage versus')}, 'vgs_t': (25,)}
+channel: {'transfer': (3, 1, 'Figure 2. Transfer Characteristics', 'the figure states no VDS', (-55, 25, 150))}
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+vds_max_V|1|//8.0|1|TJ 25 C
+vgs_max_V|1|//±8.0|1|TJ 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+id_A|1|//3.7|1|TA 25 C, t at most 5 s
+pd_5s_W|1|//0.96|1|TA 25 C, t at most 5 s
+idm_A|1|//11|1|pulsed
+is_A|1|//1.2|1|continuous body diode current
+theta_ja_K_W|1|//160|1|junction to ambient, 1 square inch pad, steady state
+theta_ja_5s_K_W|1|//130|1|junction to ambient, 1 square inch pad, t at most 5 s
+bvdss_V|2|8.0//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1.0|1|VDS 6.4 V, VGS 0 V
+igss_nA|2|//100|1|VGS 8.0 V, VDS 0 V
+vgs_th_V|2|0.40//1.0|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/39/52|1|VGS 4.5 V, ID 3.5 A, TJ 25 C
+rds_on_2V5_mohm|2|/52/72|1|VGS 2.5 V, ID 3 A, TJ 25 C
+rds_on_1V8_mohm|2|/79/120|1|VGS 1.8 V, ID 2 A, TJ 25 C
+ciss_pF|2|/1173/|1|VDS 4.0 V, VGS 0 V, f 1 MHz
+coss_pF|2|/289/|1|VDS 4.0 V, VGS 0 V, f 1 MHz
+crss_pF|2|/218/|1|VDS 4.0 V, VGS 0 V, f 1 MHz
+qg_nC|2|/12/15|1|VDS 4.0 V, ID 3.5 A, VGS 4.5 V
+qgs_nC|2|/3.8/|1|VDS 4.0 V, ID 3.5 A, VGS 4.5 V
+qgd_nC|2|/2.5/|1|VDS 4.0 V, ID 3.5 A, VGS 4.5 V
+td_on_ns|2|/7.4/15|1|VDS 4.0 V, VGS 4.5 V, ID 1.2 A, RG 6.0 ohm
+tr_ns|2|/15.75/25|1|VDS 4.0 V, VGS 4.5 V, ID 1.2 A, RG 6.0 ohm
+td_off_ns|2|/38/58|1|VDS 4.0 V, VGS 4.5 V, ID 1.2 A, RG 6.0 ohm
+tf_ns|2|/31/51|1|VDS 4.0 V, VGS 4.5 V, ID 1.2 A, RG 6.0 ohm
+body_diode_vf_V|2|/0.73/1.2|1|IS 1.2 A, VGS 0 V, TJ 25 C
+gfs_S|2|/9.0/|1|VGS 5.0 V, ID 3.5 A
+pd_W|1|//0.96|1|TA 25 C, t at most 5 s
+
+# NTR3A30PZ
+file: onsemi/ntr3a30pz
+polarity: P
+package: ON_318
+pkg_page: 6
+revision: Rev. 3
+family: onsemi NTR series MOSFET; the sheet names no cell technology
+ambiguity_a: document|rds_on_mohm|The RDS(on) against VGS figure on p. 3 reads 95.5 mohm at VGS 1.8 V where the table gives 51 typ|the table value; the curve is left out
+curves: {'vgs_current': 'ID 3 A', 'temp': '4.5/3', 'gate_at': 'VDS 15 V, ID 3 A', 'diode_t': (125, 25, -55), 'figures': {'output': (3, 0, 'Figure 1. On-Region Characteristics'), 'transfer': (3, 1, 'Figure 2. Transfer Characteristics'), 'rds_v': (3, 2, 'Figure 3. On-Resistance vs. Gate-to-Source Voltage'), 'rds_t': (3, 4, 'Figure 5. On-Resistance Variation with Temperature'), 'cap': (4, 0, 'Figure 7. Capacitance Variation'), 'gate': (4, 1, 'Figure 8. Gate-to-Source and Drain-to-Source Voltage vs. Total Charge'), 'diode': (4, 3, 'Figure 10. Diode Forward Voltage vs. Current')}, 'skip': {'rds_v': 'The RDS(on) against VGS figure on p. 3 reads 95.5 mohm at VGS 1.8 V where the table gives 51 typ: the two disagree and the curve is left out.'}}
+channel: {'transfer': (3, 1, 'Figure 2. Transfer Characteristics', 'the figure states no VDS', (-55, 25, 125))}
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+vds_max_V|1|//20|1|TJ 25 C
+vgs_max_V|1|//±8|1|TJ 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+id_A|1|//3.0|1|continuous, TA 25 C
+id_85C_A|1|//2.2|1|continuous, TA 85 C
+id_5s_A|1|//5.5|1|TA 25 C, t at most 5 s
+pd_W|1|//0.48|1|TA 25 C
+pd_5s_W|1|//1.58|1|TA 25 C, t at most 5 s
+idm_A|1|//9.1|1|pulsed
+is_A|1|//0.48|1|continuous body diode current
+theta_ja_K_W|1|//260|1|junction to ambient, 1 square inch pad, steady state
+theta_ja_5s_K_W|1|//79|1|junction to ambient, 1 square inch pad, t at most 5 s
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+igss_nA|2|//10|1000|VGS 5 V, VDS 0 V
+vgs_th_V|2|0.4/0.65/1.0|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/31/38|1|VGS 4.5 V, ID 2.5 A, TJ 25 C
+rds_on_2V5_mohm|2|/36/50|1|VGS 2.5 V, ID 2.5 A, TJ 25 C
+rds_on_1V8_mohm|2|/51/73|1|VGS 1.8 V, ID 1.5 A, TJ 25 C
+gfs_S|2|/30/|1|VDS 5 V, ID 3 A
+ciss_pF|2|/1651/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/148/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/129/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/17.6/|1|VDS 15 V, ID 3 A, VGS 4.5 V
+qgs_nC|2|/2.4/|1|VDS 15 V, ID 3 A, VGS 4.5 V
+qgd_nC|2|/4.9/|1|VDS 15 V, ID 3 A, VGS 4.5 V
+td_on_ns|2|/100/|1|VDS 15 V, VGS 4.5 V, ID 3 A, RG 6.0 ohm
+tr_ns|2|/208/|1|VDS 15 V, VGS 4.5 V, ID 3 A, RG 6.0 ohm
+td_off_ns|2|/1043/|1|VDS 15 V, VGS 4.5 V, ID 3 A, RG 6.0 ohm
+tf_ns|2|/552/|1|VDS 15 V, VGS 4.5 V, ID 3 A, RG 6.0 ohm
+body_diode_vf_V|2|/0.65/1.0|1|IS 0.4 A, VGS 0 V, TJ 25 C
+body_diode_vf_125C_V|2|/0.47/|1|IS 0.4 A, VGS 0 V, TJ 125 C
+
+# NTR3C21NZ
+file: onsemi/ntr3c21nz
+polarity: N
+package: ON_318
+pkg_page: 6
+revision: Rev. 3
+family: onsemi NTR series trench MOSFET
+curves: {'vgs_current': 'ID 5 A', 'temp': '4.5/5', 'gate_at': 'VDS 16 V, ID 5 A', 'diode_t': (125, 25, -55), 'figures': {'output': (3, 0, 'Figure 1. On-Region Characteristics'), 'transfer': (3, 1, 'Figure 2. Transfer Characteristics'), 'rds_v': (3, 2, 'Figure 3. On-Resistance vs. Gate-to-Source Voltage'), 'rds_t': (3, 4, 'Figure 5. On-Resistance Variation with Temperature'), 'gate': (4, 1, 'Figure 8. Gate-to-Source vs. Total Charge'), 'diode': (4, 3, 'Figure 10. Diode Forward Voltage vs. Current')}, 'skip': {'cap': 'No capacitance figure of the sheet could be read.'}, 'vgs_t': (25,)}
+channel: {'transfer': (3, 1, 'Figure 2. Transfer Characteristics', 'VDS 10 V', (-55, 25, 125))}
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+theta_ja_K_W|1|//264|1|junction to ambient
+vds_max_V|1|//20|1|TJ 25 C
+vgs_max_V|1|//±8|1|TJ 25 C
+id_A|1|//3.6|1|continuous, TA 25 C
+pd_W|1|//0.47|1|TA 25 C
+idm_A|1|//13.2|1|pulsed
+is_A|1|//2.2|1|continuous body diode current
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1.0|1|VDS 20 V, VGS 0 V
+igss_nA|2|//10|1000|VGS 8 V, VDS 0 V
+vgs_th_V|2|0.45//1.0|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/18/24|1|VGS 4.5 V, ID 5 A, TJ 25 C
+rds_on_3V7_mohm|2|/18.5/26|1|VGS 3.7 V, ID 4 A, TJ 25 C
+rds_on_3V3_mohm|2|/19/29|1|VGS 3.3 V, ID 3 A, TJ 25 C
+rds_on_2V5_mohm|2|/20/33|1|VGS 2.5 V, ID 2 A, TJ 25 C
+rds_on_1V8_mohm|2|/25/55|1|VGS 1.8 V, ID 1 A, TJ 25 C
+gfs_S|2|/20/|1|VDS 5 V, ID 3 A
+ciss_pF|2|/1540/|1|VDS 16 V, VGS 0 V, f 1 MHz
+coss_pF|2|/105/|1|VDS 16 V, VGS 0 V, f 1 MHz
+crss_pF|2|/86/|1|VDS 16 V, VGS 0 V, f 1 MHz
+qg_nC|2|/17.8/|1|VDS 16 V, ID 5 A, VGS 4.5 V
+qgs_nC|2|/3.0/|1|VDS 16 V, ID 5 A, VGS 4.5 V
+qgd_nC|2|/0.8/|1|VDS 16 V, ID 5 A, VGS 4.5 V
+td_on_ns|2|/7.0/|1|VDS 16 V, VGS 4.5 V, ID 5 A, RG 6.0 ohm
+tr_ns|2|/14/|1|VDS 16 V, VGS 4.5 V, ID 5 A, RG 6.0 ohm
+td_off_ns|2|/420/|1|VDS 16 V, VGS 4.5 V, ID 5 A, RG 6.0 ohm
+tf_ns|2|/4670/|1|VDS 16 V, VGS 4.5 V, ID 5 A, RG 6.0 ohm
+body_diode_vf_V|2|/0.7/1.0|1|IS 2 A, VGS 0 V, TJ 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+
+# NTR4170N
+file: onsemi/ntr4170n
+polarity: N
+package: ON_318
+pkg_page: 6
+revision: Rev. 3
+family: onsemi NTR series MOSFET; the sheet names no cell technology
+curves: {'vgs_current': 'ID 3.2 A', 'temp': '10/3.2', 'diode_t': (25,), 'figures': {'output': (3, 0, 'Figure 1. On-Region Characteristics'), 'transfer': (3, 1, 'Figure 2. Transfer Characteristics'), 'rds_v': (3, 2, 'Figure 3. On-Resistance vs. Gate Voltage'), 'rds_t': (3, 4, 'Figure 5. On-Resistance Variation with Temperature'), 'cap': (4, 0, 'Figure 7. Capacitance Variation'), 'gate': (4, 1, 'Figure 8. Gate-to-Source Voltage vs. Total'), 'diode': (4, 3, 'Figure 10. Diode Forward Voltage vs. Current')}, 'vgs_t': (25,)}
+channel: {'transfer': (3, 1, 'Figure 2. Transfer Characteristics', 'the figure states no VDS', (-55, 25, 125)), 'output': (3, 0, 'Figure 1. On-Region Characteristics', (10.0, 4.5, 2.5, 2.0, 1.8, 1.7, 1.6, 1.5, 1.4))}
+cut: {'body_diode_25C': (0.3, 'the first stretch of the line, from 0.0017 V and 0.013 A to 0.516 V, is left out: no diode carries that current at 0 V')}
+vds_max_V|1|//30|1|TJ 25 C
+vgs_max_V|1|//±12|1|TJ 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+id_A|1|//2.4|1|continuous, TA 25 C
+id_85C_A|1|//1.7|1|continuous, TA 85 C
+pd_W|1|//0.48|1|TA 25 C
+idm_A|1|//8.0|1|pulsed
+is_A|1|//0.82|1|continuous body diode current
+theta_ja_K_W|1|//260|1|junction to ambient, 1 square inch pad, steady state
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1.0|1|VDS 24 V, VGS 0 V
+idss_125C_uA|2|//5.0|1|VDS 24 V, VGS 0 V, TJ 125 C
+igss_nA|2|//100|1|VGS 12 V, VDS 0 V
+vgs_th_V|2|0.6/1.0/1.4|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/45/55|1|VGS 10 V, ID 3.2 A, TJ 25 C
+rds_on_4V5_mohm|2|/50/70|1|VGS 4.5 V, ID 2.8 A, TJ 25 C
+rds_on_2V5_mohm|2|/64/110|1|VGS 2.5 V, ID 2 A, TJ 25 C
+gfs_S|2|/8.0/|1|VDS 5.0 V, ID 3.2 A
+ciss_pF|2|/432/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/53.6/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/37.1/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/4.76/|1|VDS 15 V, ID 3.2 A, VGS 4.5 V
+qgs_nC|2|/1.0/|1|VDS 15 V, ID 3.2 A, VGS 4.5 V
+qgd_nC|2|/1.4/|1|VDS 15 V, ID 3.2 A, VGS 4.5 V
+rg_ohm|2|/3.8/|1|internal gate resistance
+td_on_ns|2|/6.4/|1|VDS 15 V, VGS 4.5 V, ID 3.2 A, RG 6.2 ohm
+tr_ns|2|/9.9/|1|VDS 15 V, VGS 4.5 V, ID 3.2 A, RG 6.2 ohm
+td_off_ns|2|/15.1/|1|VDS 15 V, VGS 4.5 V, ID 3.2 A, RG 6.2 ohm
+tf_ns|2|/3.5/|1|VDS 15 V, VGS 4.5 V, ID 3.2 A, RG 6.2 ohm
+body_diode_vf_V|2|/0.75/1.0|1|IS 1 A, VGS 0 V, TJ 25 C
+trr_ns|2|/8.0/|1|IF 1 A, di/dt 100 A/us
+qrr_nC|2|/2.9/|1|IF 1 A, di/dt 100 A/us
+
+# NTR5105P
+file: onsemi/ntr5105p
+polarity: P
+package: ON_318
+pkg_page: 6
+revision: Rev. 3
+family: onsemi NTR series trench MOSFET
+curves: {'ends': {(4, 318.1, 600.2): (('log', 1e-06, 1000.0), ('log', 0.1, 1000.0))}, 'vgs_current': 'ID 0.1 A', 'temp': '10/0.1 4.5/0.1', 'gate_at': 'VDS 25 V, ID 0.1 A', 'diode_t': (85, 25), 'figures': {'output': (3, 0, 'Figure 1. On-Region Characteristics'), 'transfer': (3, 1, 'Figure 2. Transfer Characteristics'), 'rds_v': (3, 2, 'Figure 3. On-Resistance vs. Gate-to-Source Voltage'), 'rds_t': (3, 4, 'Figure 5. On-Resistance Variation with Temperature'), 'cap': (4, 0, 'Figure 7. Capacitance Variation'), 'gate': (4, 1, 'Figure 8. Gate-to-Source and Drain-to-Source Voltage vs. Total Charge'), 'diode': (4, 2, 'Figure 9. Diode Forward Voltage vs. Current')}, 'vgs_t': (25,)}
+gap_transfer: The curves of the transfer figure on p. 3 lie too close together at a small current to say which temperature is which; not read.
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+vds_max_V|1|//60|1|TJ 25 C
+vgs_max_V|1|//±20|1|TJ 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+id_A|1|//196|0.001|continuous, TA 25 C
+id_85C_A|1|//141|0.001|continuous, TA 85 C
+id_5s_A|1|//211|0.001|TA 25 C, t at most 5 s
+pd_W|1|//347|0.001|TA 25 C
+pd_5s_W|1|//403|0.001|TA 25 C, t at most 5 s
+idm_A|1|//784|0.001|pulsed
+is_A|1|//347|0.001|continuous body diode current
+theta_ja_K_W|1|//360|1|junction to ambient, 1 square inch pad, steady state
+theta_ja_5s_K_W|1|//310|1|junction to ambient, 1 square inch pad, t at most 5 s
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1.0|1|VDS 60 V, VGS 0 V
+idss_125C_uA|2|//10|1|VDS 60 V, VGS 0 V, TJ 125 C
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+vgs_th_V|2|1.0//3.0|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/1.6/5.0|1000|VGS 10 V, ID 0.1 A, TJ 25 C
+rds_on_4V5_mohm|2|/2.2/6.0|1000|VGS 4.5 V, ID 0.1 A, TJ 25 C
+gfs_S|2|/227/|0.001|VDS 5.0 V, ID 0.1 A
+ciss_pF|2|/30.3/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/4.7/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/3.2/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/1.0/|1|VDS 25 V, ID 0.1 A, VGS 5 V
+qgs_nC|2|/0.4/|1|VDS 25 V, ID 0.1 A, VGS 5 V
+qgd_nC|2|/0.3/|1|VDS 25 V, ID 0.1 A, VGS 5 V
+td_on_ns|2|/5.8/|1|VDS 48 V, VGS 5 V, ID 0.1 A, RG 1 ohm
+tr_ns|2|/4.0/|1|VDS 48 V, VGS 5 V, ID 0.1 A, RG 1 ohm
+td_off_ns|2|/8.8/|1|VDS 48 V, VGS 5 V, ID 0.1 A, RG 1 ohm
+tf_ns|2|/12.8/|1|VDS 48 V, VGS 5 V, ID 0.1 A, RG 1 ohm
+body_diode_vf_V|2|/0.78/1.0|1|IS 0.1 A, VGS 0 V, TJ 25 C
+body_diode_vf_125C_V|2|/0.59/|1|IS 0.1 A, VGS 0 V, TJ 125 C
+
+# NTS2101P
+file: onsemi/nts2101p
+polarity: P
+package: ON_419
+pkg_page: 6
+revision: Rev. 3
+family: onsemi NTS series trench MOSFET
+curves: {'strokes': 0.9, 'temp': '4.5/1', 'diode_t': (125, 25), 'figures': {'output': (3, 0, 'Figure 1. On-Region Characteristics'), 'transfer': (3, 1, 'Figure 2. Transfer Characteristics'), 'rds_t': (3, 4, 'Figure 5. On-Resistance Variation with Temperature'), 'cap': (3, 5, 'Figure 6. Capacitance Variation'), 'gate': (4, 0, 'Figure 7. Gate-to-Source and Drain-to-Source Voltage vs. Total Gate Charge'), 'diode': (4, 1, 'Figure 8. Diode Forward Voltage vs. Current')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+channel: {'transfer': (3, 1, 'Figure 2. Transfer Characteristics', 'the figure states no VDS', (-55, 25, 125))}
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+vds_max_V|1|//8.0|1|TJ 25 C
+vgs_max_V|1|//±8.0|1|TJ 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+id_A|1|//1.4|1|continuous, TA 25 C
+id_70C_A|1|//1.1|1|continuous, TA 70 C
+id_5s_A|1|//1.5|1|TA 25 C, t at most 5 s
+pd_W|1|//0.29|1|TA 25 C
+pd_5s_W|1|//0.33|1|TA 25 C, t at most 5 s
+idm_A|1|//3.0|1|pulsed
+is_A|1|//0.46|1|continuous body diode current
+theta_ja_K_W|1|//430|1|junction to ambient, 1 square inch pad, steady state
+theta_ja_5s_K_W|1|//375|1|junction to ambient, 1 square inch pad, t at most 5 s
+bvdss_V|2|8.0/20/|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1.0|1|VDS 6.4 V, VGS 0 V
+idss_70C_uA|2|//5.0|1|VDS 6.4 V, VGS 0 V, TJ 70 C
+igss_nA|2|//100|1|VGS 8.0 V, VDS 0 V
+vgs_th_V|2|0.45/0.7/1.0|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/65/100|1|VGS 4.5 V, ID 1 A, TJ 25 C
+rds_on_2V5_mohm|2|/78/140|1|VGS 2.5 V, ID 0.5 A, TJ 25 C
+rds_on_1V8_mohm|2|/117/210|1|VGS 1.8 V, ID 0.3 A, TJ 25 C
+ciss_pF|2|/640/|1|VDS 8.0 V, VGS 0 V, f 1 MHz
+coss_pF|2|/120/|1|VDS 8.0 V, VGS 0 V, f 1 MHz
+crss_pF|2|/82/|1|VDS 8.0 V, VGS 0 V, f 1 MHz
+qg_nC|2|/6.4/|1|VDS 5.0 V, ID 1 A, VGS 5.0 V
+qgs_nC|2|/1.0/|1|VDS 5.0 V, ID 1 A, VGS 5.0 V
+qgd_nC|2|/1.5/|1|VDS 5.0 V, ID 1 A, VGS 5.0 V
+td_on_ns|2|/6.2/|1|VDS 4.0 V, VGS 4.5 V, ID 1 A, RG 6.2 ohm
+tr_ns|2|/15/|1|VDS 4.0 V, VGS 4.5 V, ID 1 A, RG 6.2 ohm
+td_off_ns|2|/26/|1|VDS 4.0 V, VGS 4.5 V, ID 1 A, RG 6.2 ohm
+tf_ns|2|/18/|1|VDS 4.0 V, VGS 4.5 V, ID 1 A, RG 6.2 ohm
+body_diode_vf_V|2|/0.62/1.2|1|IS 0.3 A, VGS 0 V, TJ 25 C
+body_diode_vf_125C_V|2|/0.51/|1|IS 0.3 A, VGS 0 V, TJ 125 C
+trr_ns|2|/23.4/|1|IF 1 A, di/dt 100 A/us
+qrr_nC|2|/9.5/|1|IF 1 A, di/dt 100 A/us
+
+# NTS4001N
+file: onsemi/nts4001n
+polarity: N
+package: ON_419
+pkg_page: 7
+revision: Rev. 7
+family: onsemi NTS series MOSFET; the sheet names no cell technology
+curves: {'temp': '10/0.01', 'diode_t': (25,), 'figures': {'output': (3, 0, 'Figure 1. On-Region Characteristics'), 'transfer': (3, 1, 'Figure 2. Transfer Characteristics'), 'rds_t': (3, 4, 'Figure 5. On-Resistance Variation with Temperature'), 'gate': (4, 1, 'Figure 8. Gate-to-Source Voltage vs. Total Gate Charge'), 'diode': (4, 2, 'Figure 9. Diode Forward Voltage vs. Current')}, 'skip': {'cap': 'No capacitance figure of the sheet could be read.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+channel: {'transfer': (3, 1, 'Figure 2. Transfer Characteristics', 'VDS 5 V', (-55, 25, 125))}
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+vds_max_V|1|//30|1|TJ 25 C
+vgs_max_V|1|//±20|1|TJ 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+id_A|1|//270|0.001|continuous, TA 25 C
+id_85C_A|1|//200|0.001|continuous, TA 85 C
+pd_W|1|//330|0.001|TA 25 C
+idm_A|1|//800|0.001|pulsed
+is_A|1|//270|0.001|continuous body diode current
+bvdss_V|2|30//|1|VGS 0 V, ID 100 uA
+idss_uA|2|//1.0|1|VDS 30 V, VGS 0 V
+igss_nA|2|//1.0|1000|VGS 10 V, VDS 0 V
+vgs_th_V|2|0.8/1.2/1.5|1|VDS = VGS, ID 100 uA
+rds_on_mohm|2|/1.0/1.5|1000|VGS 4.0 V, ID 0.01 A, TJ 25 C
+rds_on_2V5_mohm|2|/1.5/2.0|1000|VGS 2.5 V, ID 0.01 A, TJ 25 C
+gfs_S|2|/80/|0.001|VDS 3.0 V, ID 0.01 A
+ciss_pF|2|/20/33|1|VDS 5.0 V, VGS 0 V, f 1 MHz
+coss_pF|2|/19/32|1|VDS 5.0 V, VGS 0 V, f 1 MHz
+crss_pF|2|/7.25/12|1|VDS 5.0 V, VGS 0 V, f 1 MHz
+qg_nC|2|/0.9/1.3|1|VDS 24 V, ID 0.1 A, VGS 5.0 V
+qgs_nC|2|/0.3/|1|VDS 24 V, ID 0.1 A, VGS 5.0 V
+qgd_nC|2|/0.2/|1|VDS 24 V, ID 0.1 A, VGS 5.0 V
+td_on_ns|2|/17/|1|VDS 5.0 V, VGS 4.5 V, ID 0.01 A, RG 50 ohm
+tr_ns|2|/23/|1|VDS 5.0 V, VGS 4.5 V, ID 0.01 A, RG 50 ohm
+td_off_ns|2|/94/|1|VDS 5.0 V, VGS 4.5 V, ID 0.01 A, RG 50 ohm
+tf_ns|2|/82/|1|VDS 5.0 V, VGS 4.5 V, ID 0.01 A, RG 50 ohm
+body_diode_vf_V|2|/0.65/0.7|1|IS 0.01 A, VGS 0 V, TJ 25 C
+body_diode_vf_125C_V|2|/0.43/|1|IS 0.01 A, VGS 0 V, TJ 125 C
+trr_ns|2|/5.0/|1|IF 0.01 A, di/dt 8 A/us
+
+# 2N7002W
+file: lcsc/C232391
+polarity: N
+package: ON_419
+pkg_page: 5
+revision: Rev. 6
+family: onsemi 2N7002W small-signal MOSFET; the sheet names no cell technology
+curves: {'strokes': 0.9, 'temp': '4.5/0.2 10/0.2', 'diode_t': (85, 25), 'gate_at': 'ID 0.2 A, the figure states no VDS', 'figures': {'output': (3, 0, 'Figure 1. On-Region Characteristics'), 'transfer': (3, 1, 'Figure 2. Transfer Characteristics'), 'rds_v': (3, 4, 'Figure 5. On-Resistance vs. Gate-to-Source Voltage'), 'rds_t': (3, 5, 'Figure 6. On-Resistance Variation with Temperature'), 'cap': (4, 0, 'Figure 7. Capacitance Variation'), 'gate': (4, 1, 'Figure 8. Gate-to-Source and Drain-to-Source Voltage vs. Total Charge'), 'diode': (4, 2, 'Figure 9. Diode Forward Voltage vs. Current')}, 'rds_v_currents': ('ID 0.2 A', 'ID 0.5 A'), 'vgs_scale': 1000, 'skip': {'rds_t': 'The two curves of the RDS(on) against temperature figure are one path up to 25 C and could not be told apart.'}}
+channel: {'transfer': (3, 1, 'Figure 2. Transfer Characteristics', 'the figure states no VDS', (-55, 25, 125))}
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+vds_max_V|1|//60|1|TJ 25 C
+vgs_max_V|1|//±20|1|TJ 25 C
+id_A|1|//310|0.001|continuous, steady state, TA 25 C
+id_85C_A|1|//220|0.001|continuous, steady state, TA 85 C
+id_5s_A|1|//340|0.001|TA 25 C, t < 5 s
+id_5s_85C_A|1|//240|0.001|TA 85 C, t < 5 s
+pd_W|1|//280|0.001|TA 25 C, steady state
+pd_5s_W|1|//330|0.001|TA 25 C, t < 5 s
+idm_A|1|//1.4|1|pulsed, tp 10 us
+is_A|1|//250|0.001|continuous body diode current
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|1|//450|1|junction to ambient, 1 square inch pad, steady state
+theta_ja_5s_K_W|1|//375|1|junction to ambient, 1 square inch pad, t at most 5 s
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1.0|1|VDS 60 V, VGS 0 V
+idss_150C_uA|2|//15|1|VDS 60 V, VGS 0 V, TJ 150 C
+idss_50V_uA|2|//100|0.001|VDS 50 V, VGS 0 V
+igss_nA|2|//±10|1000|VGS 20 V, VDS 0 V
+igss_10V_nA|2|//450|1|VGS 10 V, VDS 0 V
+igss_5V_nA|2|//150|1|VGS 5.0 V, VDS 0 V
+vgs_th_V|2|1.0//2.5|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/1.19/1.6|1000|VGS 10 V, ID 0.5 A, TJ 25 C
+rds_on_4V5_mohm|2|/1.33/2.5|1000|VGS 4.5 V, ID 0.2 A, TJ 25 C
+gfs_S|2|/530/|0.001|VDS 5 V, ID 0.2 A
+ciss_pF|2|/24.5/|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|2|/4.2/|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|2|/2.2/|1|VDS 20 V, VGS 0 V, f 1 MHz
+qg_nC|2|/0.7/|1|VDS 10 V, ID 0.2 A, VGS 4.5 V
+qgs_nC|2|/0.3/|1|VDS 10 V, ID 0.2 A, VGS 4.5 V
+qgd_nC|2|/0.1/|1|VDS 10 V, ID 0.2 A, VGS 4.5 V
+td_on_ns|2|/12.2/|1|VDS 25 V, VGS 10 V, ID 0.5 A, RG 25 ohm
+tr_ns|2|/9.0/|1|VDS 25 V, VGS 10 V, ID 0.5 A, RG 25 ohm
+td_off_ns|2|/55.8/|1|VDS 25 V, VGS 10 V, ID 0.5 A, RG 25 ohm
+tf_ns|2|/29/|1|VDS 25 V, VGS 10 V, ID 0.5 A, RG 25 ohm
+body_diode_vf_V|2|/0.8/1.2|1|IS 0.2 A, VGS 0 V, TJ 25 C
+body_diode_vf_85C_V|2|/0.7/|1|IS 0.2 A, VGS 0 V, TJ 85 C
+
+# NTZD3154N
+file: lcsc/C145189
+polarity: N
+package: ON_463A_DUAL
+pkg_page: 5
+revision: Rev. 3
+family: onsemi NTZD series MOSFET; the sheet names no cell technology
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'strokes': 0.9, 'temp': '4.5/0.54', 'vgs_current': 'ID 0.54 A', 'vgs_t': (25,), 'diode_t': (25,), 'gate_at': 'ID 0.54 A; the VDS curve of the figure starts at 10 V', 'figures': {'output': (3, 0, 'Figure 1. On-Region Characteristics'), 'transfer': (3, 1, 'Figure 2. Transfer Characteristics'), 'rds_v': (3, 2, 'Figure 3. On-Resistance versus Gate-to-Source Voltage'), 'rds_t': (3, 4, 'Figure 5. On-Resistance Variation with Temperature'), 'gate': (4, 1, 'Figure 8. Gate-to-Source and Drain-to-Source Voltage versus Total Charge'), 'diode': (4, 3, 'Figure 10. Diode Forward Voltage versus Current')}, 'vgs_scale': 1000}
+channel: {'transfer': (3, 1, 'Figure 2. Transfer Characteristics', 'VDS at least 10 V', (-55, 25, 100))}
+gap_output: The curves of the output figure on p. 3 rise too steeply on its axis of 10 V to give the voltage at the currents of the table; not read.
+vds_max_V|1|//20|1|TJ 25 C
+vgs_max_V|1|//±7.0|1|TJ 25 C
+id_A|1|//540|0.001|continuous, steady state, TA 25 C
+id_85C_A|1|//390|0.001|continuous, steady state, TA 85 C
+id_5s_A|1|//570|0.001|TA 25 C, t at most 5 s
+id_5s_85C_A|1|//410|0.001|TA 85 C, t at most 5 s
+pd_W|1|//250|0.001|TA 25 C, steady state
+pd_5s_W|1|//280|0.001|TA 25 C, t at most 5 s
+idm_A|1|//1.5|1|pulsed, tp 10 us
+is_A|1|//350|0.001|continuous body diode current
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|1|//500|1|junction to ambient, 1 square inch pad, steady state
+theta_ja_5s_K_W|1|//447|1|junction to ambient, 1 square inch pad, t at most 5 s
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1.0|1|VDS 16 V, VGS 0 V
+idss_125C_uA|2|//5.0|1|VDS 16 V, VGS 0 V, TJ 125 C
+igss_nA|2|//5.0|1000|VGS 4.5 V, VDS 0 V
+vgs_th_V|2|0.45//1.0|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/0.4/0.55|1000|VGS 4.5 V, ID 0.54 A, TJ 25 C
+rds_on_2V5_mohm|2|/0.5/0.7|1000|VGS 2.5 V, ID 0.5 A, TJ 25 C
+rds_on_1V8_mohm|2|/0.7/0.9|1000|VGS 1.8 V, ID 0.35 A, TJ 25 C
+gfs_S|2|/1.0/|1|VDS 10 V, ID 0.54 A
+ciss_pF|2|/80/150|1|VDS 16 V, VGS 0 V, f 1 MHz
+coss_pF|2|/13/25|1|VDS 16 V, VGS 0 V, f 1 MHz
+crss_pF|2|/10/20|1|VDS 16 V, VGS 0 V, f 1 MHz
+qg_nC|2|/1.5/2.5|1|VDS 10 V, ID 0.54 A, VGS 4.5 V
+qgs_nC|2|/0.2/|1|VDS 10 V, ID 0.54 A, VGS 4.5 V
+qgd_nC|2|/0.35/|1|VDS 10 V, ID 0.54 A, VGS 4.5 V
+td_on_ns|2|/6.0/|1|VDS 10 V, VGS 4.5 V, ID 0.54 A, RG 10 ohm
+tr_ns|2|/4.0/|1|VDS 10 V, VGS 4.5 V, ID 0.54 A, RG 10 ohm
+td_off_ns|2|/16/|1|VDS 10 V, VGS 4.5 V, ID 0.54 A, RG 10 ohm
+tf_ns|2|/8.0/|1|VDS 10 V, VGS 4.5 V, ID 0.54 A, RG 10 ohm
+body_diode_vf_V|2|/0.7/1.2|1|IS 0.35 A, VGS 0 V, TJ 25 C
+body_diode_vf_125C_V|2|/0.6/|1|IS 0.35 A, VGS 0 V, TJ 125 C
+trr_ns|2|/6.5/|1|IF 0.35 A, di/dt 100 A/us

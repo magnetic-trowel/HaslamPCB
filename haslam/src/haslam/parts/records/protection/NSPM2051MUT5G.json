@@ -1,0 +1,336 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NSPM2051MUT5G",
+ "manufacturer": "onsemi",
+ "class": "protection",
+ "status": "research record",
+ "summary": "NSPM2051MUT5G: one-line 100 A 5 V surge protection diode in UDFN2; stand-off 5 V, clamps at 10.5 V max at 100 A (8/20 us pulse), 380 pF.",
+ "family": "onsemi NSPM2051, 5 V surge protection diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/nspm2051-d.pdf",
+   "revision": "NSPM2051/D, May 2024, Rev. 7",
+   "retrieved": "2026-12-25",
+   "sha256": "045d17367453988bdf5d514dcf6f2019345260539fb7e0d3eea132343c7286e1"
+  }
+ ],
+ "package": {
+  "name": "UDFN-2 1.6 x 1.0 (onsemi CASE 517CZ)",
+  "body_mm": [
+   1.6,
+   1.0,
+   0.55
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.56,
+    0,
+    0.58,
+    1.0
+   ],
+   [
+    2,
+    0.56,
+    0,
+    0.58,
+    1.0
+   ]
+  ],
+  "loc": "case outline 517CZ \"Recommended soldering footprint\": pads 0.58 x 1.00 mm, 1.70 mm over both; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "K (cathode)",
+   "2": "A (anode)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 5.1,
+   "max": 7.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "max": 380.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 100.0,
+   "cond": "8/20 us, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -65.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_40A_V": {
+   "max": 7.5,
+   "cond": "40 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_80A_V": {
+   "max": 9.5,
+   "cond": "80 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 10.5,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     7.507,
+     6.164
+    ],
+    [
+     13.22,
+     6.225
+    ],
+    [
+     18.81,
+     6.303
+    ],
+    [
+     24.32,
+     6.428
+    ],
+    [
+     29.15,
+     6.506
+    ],
+    [
+     35.82,
+     6.645
+    ],
+    [
+     40.48,
+     6.805
+    ],
+    [
+     43.92,
+     6.87
+    ],
+    [
+     49.32,
+     7.008
+    ],
+    [
+     55.1,
+     7.177
+    ],
+    [
+     61.24,
+     7.324
+    ],
+    [
+     66.64,
+     7.402
+    ],
+    [
+     69.76,
+     7.627
+    ],
+    [
+     74.24,
+     7.809
+    ],
+    [
+     78.13,
+     7.965
+    ],
+    [
+     82.99,
+     8.121
+    ],
+    [
+     87.47,
+     8.302
+    ],
+    [
+     91.63,
+     8.493
+    ],
+    [
+     95.37,
+     8.515
+    ],
+    [
+     97.61,
+     8.77
+    ],
+    [
+     104.7,
+     9.121
+    ],
+    [
+     110.6,
+     9.368
+    ],
+    [
+     113.7,
+     9.406
+    ],
+    [
+     119.1,
+     9.64
+    ],
+    [
+     123.5,
+     9.8
+    ],
+    [
+     129.4,
+     10.18
+    ]
+   ],
+   "cond": "8/20 us pulse, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     328.6
+    ],
+    [
+     0.3053,
+     320.7
+    ],
+    [
+     0.7624,
+     292.4
+    ],
+    [
+     1.144,
+     275.1
+    ],
+    [
+     1.525,
+     261.9
+    ],
+    [
+     1.983,
+     249.5
+    ],
+    [
+     2.593,
+     236.5
+    ],
+    [
+     3.356,
+     224.1
+    ],
+    [
+     4.176,
+     213.8
+    ],
+    [
+     5.006,
+     205.6
+    ]
+   ],
+   "cond": "typical, Figure 5",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returned no file under this part's name."
+  }
+ ],
+ "notes": [
+  "The sheet is stamped DISCONTINUED (not recommended for new design)."
+ ]
+}

@@ -1,0 +1,184 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PD15-22B/TR8",
+ "manufacturer": "Everlight",
+ "class": "photodiode",
+ "status": "research record",
+ "summary": "PD15-22B/TR8: photodiode, silicon PIN, 3.2 x 2.7 mm, black, near infrared, 3227 (3.2 x 2.7 mm), 4 pads.",
+ "family": "Everlight PD15-22B",
+ "variants": [
+  {
+   "mpn": "PD15-22B/TR8",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.everlight.com.cn/wp-content/plugins/ItemRelationship/product_files/pdf/PD15-22B-TR8.pdf",
+   "revision": "DPD-0000195 Rev.4",
+   "retrieved": "2026-12-25",
+   "sha256": "102ca04ba255b590e4057cffb306e1eafe74a212c5d5a80a38967d274a4e21ae"
+  }
+ ],
+ "package": {
+  "name": "3227 (3.2 x 2.7 mm), 4 pads",
+  "body_mm": [
+   3.2,
+   2.7,
+   1.2
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.65,
+    0.7,
+    1.2,
+    1.0
+   ],
+   [
+    2,
+    1.65,
+    0.7,
+    1.2,
+    1.0
+   ],
+   [
+    3,
+    1.65,
+    -0.7,
+    1.2,
+    1.0
+   ],
+   [
+    4,
+    -1.65,
+    -0.7,
+    1.2,
+    1.0
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "K",
+   "2": "A",
+   "3": "A",
+   "4": "K"
+  },
+  "src": "ds",
+  "loc": "p. 2 land pattern four of 1.2 x 1, 2.1 between the columns and 1.4 between the centres of the rows, of a drawing without text; the numbers stand in the view from below mm; nominal body, maximum height"
+ },
+ "params": {
+  "dark_current_nA": {
+   "max": 10.0,
+   "cond": "VR = 10 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vr_max_V": {
+   "max": 32.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "wavelength_peak_nm": {
+   "typ": 940.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "half_angle_deg": {
+   "typ": 65.0,
+   "cond": "from the axis to half the sensitivity: half of the full angle that the sheet prints",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 10.0,
+   "cond": "VR = 5 V, 1 kohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.15,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "photocurrent_uA": {
+   "min": 4.2,
+   "typ": 6.5,
+   "cond": "VR = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "photocurrent_at_mW_cm2": {
+   "typ": 1.0,
+   "cond": "of photocurrent_uA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "photocurrent_at_nm": {
+   "typ": 875.0,
+   "cond": "of photocurrent_uA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 10.0,
+   "cond": "VR = 5 V, 1 kohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "notes": [
+  "Pins 1 and 4 are the cathode at one end, 2 and 3 the anode at the other."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range, no junction temperature."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet prints no thermal resistance."
+  },
+  {
+   "key": "dark_current_vs_temperature",
+   "reason": "The figure reader does not follow the axis of the figure: it was not read."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The figure reader does not follow the axis of the figure: it was not read."
+  },
+  {
+   "key": "cj_pF",
+   "reason": "The sheet gives the capacitance only in a figure that was not read."
+  },
+  {
+   "key": "sensitivity_vs_wavelength",
+   "reason": "The figure of the sheet is a picture: it was not read."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

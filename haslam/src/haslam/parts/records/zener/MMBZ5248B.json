@@ -1,0 +1,243 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MMBZ5248B",
+ "manufacturer": "Panjit",
+ "class": "zener",
+ "status": "research record",
+ "summary": "MMBZ5248B: 18 V, 17.1 to 18.9 V, 410 mW Zener diode, SOT-23, at most 21 ohm at 7 mA.",
+ "family": "Panjit MMBZ52xxB series, planar die construction Zener diode, 410 mW",
+ "variants": [
+  {
+   "mpn": "MMBZ5248B",
+   "note": "this record; the sheet covers the whole series, of which the library holds a few voltages"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.panjit.com.tw/upload/datasheet/MMBZ5221B_SERIES.pdf",
+   "revision": "MMBZ5221B_SERIES-REV.02, March 28, 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "a8a35a33470f3724698854e1b01e4dbb55a21088b49bf81cd41fea4fd30555a2",
+   "note": "data sheet of the series."
+  }
+ ],
+ "params": {
+  "vz_V": {
+   "min": 17.1,
+   "typ": 18.0,
+   "max": 18.9,
+   "cond": "7 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "1N5248B"
+  },
+  "vz_at_mA": {
+   "typ": 7.0,
+   "cond": "test current of vz_V and zz_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "1N5248B"
+  },
+  "zz_ohm": {
+   "max": 21.0,
+   "cond": "7 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "1N5248B"
+  },
+  "zzk_ohm": {
+   "max": 600.0,
+   "cond": "0.25 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "1N5248B"
+  },
+  "zzk_at_mA": {
+   "typ": 0.25,
+   "cond": "test current of zzk_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "1N5248B"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "VR 14 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "1N5248B"
+  },
+  "ir_at_V": {
+   "typ": 14.0,
+   "cond": "test voltage of ir_uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "1N5248B"
+  },
+  "tempco_mV_K": {
+   "typ": 9.18,
+   "cond": "at the test current, typical, read at this nominal voltage",
+   "loc": "p. 4 Fig.2",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "1 % of the axis on linear axes, 3 % of the value on logarithmic ones"
+  },
+  "pd_W": {
+   "max": 0.41,
+   "cond": "TA 25 C, mounted on 100 mm2 of 1 mm copper (note A)",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_mA",
+   "y": "vf_V",
+   "points": [
+    [
+     2,
+     0.6921
+    ],
+    [
+     3,
+     0.7048
+    ],
+    [
+     5,
+     0.7217
+    ],
+    [
+     7,
+     0.7341
+    ],
+    [
+     10,
+     0.7495
+    ],
+    [
+     20,
+     0.7865
+    ],
+    [
+     30,
+     0.8097
+    ],
+    [
+     50,
+     0.8418
+    ],
+    [
+     70,
+     0.8662
+    ],
+    [
+     100,
+     0.898
+    ],
+    [
+     200,
+     0.9879
+    ],
+    [
+     300,
+     1.058
+    ],
+    [
+     400,
+     1.108
+    ]
+   ],
+   "cond": "25 C, typical, one curve for the series",
+   "loc": "p. 4 Fig.4",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "10 mV: half the width of the drawn line and of the labels' fit",
+   "same_as": "BZX84B10LT1G"
+  }
+ },
+ "package": {
+  "name": "SOT-23 (Panjit)",
+  "body_mm": [
+   3.04,
+   1.4,
+   1.1
+  ],
+  "pins": {
+   "1": "anode",
+   "2": "not connected",
+   "3": "cathode"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.0,
+    -0.95,
+    0.9,
+    0.8
+   ],
+   [
+    2,
+    -1.0,
+    0.95,
+    0.9,
+    0.8
+   ],
+   [
+    3,
+    1.0,
+    0.0,
+    0.9,
+    0.8
+   ]
+  ],
+  "note": "Pin numbers assigned here as usual for SOT-23; the sheet draws the diode from the left lead of the pair to the single lead and prints no numbers.",
+  "src": "ds",
+  "loc": "p. 1 package drawing SOT-23, maxima; p. 5 mounting pad layout: pads 0.90 x 0.80 mm, rows 2.00 mm apart, 0.95 mm to the centre line"
+ },
+ "gaps": [
+  {
+   "key": "vf_V",
+   "reason": "the sheet gives forward voltage as typical curves only (Fig. 4)"
+  },
+  {
+   "key": "vf_at_mA",
+   "reason": "no forward voltage limit, so no test current"
+  },
+  {
+   "key": "cj_pF",
+   "reason": "the sheet gives no capacitance"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "the ratings table has no thermal resistance; see pd_W and tj_max_C"
+  },
+  {
+   "key": "zz_vs_iz",
+   "reason": "the sheet gives maxima at two currents and no impedance figure"
+  },
+  {
+   "key": "vz_vs_iz",
+   "reason": "the sheet draws neither impedance nor breakdown curves"
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "the sheet gives no capacitance"
+  },
+  {
+   "key": "spice_model",
+   "reason": "no SPICE model is named in the sheet; the maker's model pages were not searched"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

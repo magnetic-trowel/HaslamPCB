@@ -1,0 +1,250 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SMCJ15A-H",
+ "manufacturer": "Bourns",
+ "class": "protection",
+ "status": "research record",
+ "summary": "SMCJ15A-H: 15 V 1500 W unidirectional TVS diode in SMC; stand-off 15 V, clamps at 24.4 V max at 61.5 A (10/1000 us pulse), 3950 pF.",
+ "family": "Bourns SMCJ, TVS diode, 1500 W 10/1000 us",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/smcj.pdf",
+   "revision": "SMCJ Transient Voltage Suppressor Diode Series, REV. 09/20",
+   "retrieved": "2026-12-25",
+   "sha256": "db54eafbab16c8104ea4523f0e5cfddf9a4099533b7e9d691de7fef71caabfbc"
+  }
+ ],
+ "package": {
+  "name": "SMC (DO-214AB, Bourns)",
+  "body_mm": [
+   7.11,
+   6.22,
+   2.62
+  ],
+  "lands_mm": [
+   [
+    1,
+    -3.105,
+    0,
+    1.52,
+    3.07
+   ],
+   [
+    2,
+    3.105,
+    0,
+    1.52,
+    3.07
+   ]
+  ],
+  "loc": "p. 3 \"Recommended Footprint\": gap 4.69 mm MAX, pads 1.52 mm MIN long, 3.07 mm MIN high; body A, B, G maxima of p. 3",
+  "note": "The footprint gives only limits; the lands are its smallest pads at its largest gap. Pin 1 is the cathode band; bidirectional types have no band.",
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 15.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 16.7,
+   "max": 18.5,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "15 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 61.5,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_8_20us_V": {
+   "max": 31.7,
+   "cond": "307.5 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_8_20us_A": {
+   "max": 307.5,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "min": 1500.0,
+   "cond": "10/1000 us pulse, 25 C; the sheet prints it as the minimum",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 5.0,
+   "cond": "steady state, leads at 75 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating temperature range",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "ifsm_A": {
+   "max": 200.0,
+   "cond": "8.3 ms half sine wave on rated load",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 3.5,
+   "cond": "100 A",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 3950.0,
+   "cond": "0 V, 1 MHz, 25 C, typical of the series at this breakdown voltage",
+   "src": "ds",
+   "loc": "p. 4 typical junction capacitance figure, the unidirectional lines at VBR 17.6 V, the middle of its limits",
+   "method": "digitized",
+   "uncertainty": "line ends read from the PDF vectors, straight in log-log, about 3 %"
+  },
+  "vclamp_V": {
+   "max": 24.4,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 61.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     18.5
+    ],
+    [
+     61.5,
+     24.4
+    ]
+   ],
+   "cond": "10/1000 us pulse, maxima; the first point is the highest VBR at its test current",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_8_20us_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     18.5
+    ],
+    [
+     307.5,
+     31.7
+    ]
+   ],
+   "cond": "8/20 us pulse, maxima; the first point is the highest VBR at its test current",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     3950.0
+    ],
+    [
+     15.0,
+     1210.0
+    ]
+   ],
+   "cond": "1 MHz, 25 C, typical; two points, 0 V and VR, taken as the stand-off voltage",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "line ends read from the PDF vectors, straight in log-log, about 3 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "esd_contact_kV",
+   "reason": "The sheet gives no ESD rating in its tables."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives no thermal resistance."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "The table is for 25 C. The surge ratings are for a single pulse, derated above 25 C by the pulse derating curve.",
+  "-H is the 7 inch reel; the 13 inch reel has no suffix."
+ ]
+}

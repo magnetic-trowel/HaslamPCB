@@ -1,0 +1,294 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SMS05",
+ "manufacturer": "ProTek Devices",
+ "class": "protection",
+ "status": "research record",
+ "summary": "SMS05: four-line 5.0 V, 350 W surge protection array in SOT-23-6, 150 pF; stand-off 5 V, clamps at 9.8 V max at 1 A (8/20 us pulse), 150 pF.",
+ "family": "ProTek SMS05 to SMS24, four-line surge protection arrays with a common anode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://protekdevices.com/wp-content/uploads/datasheets/sms.pdf",
+   "revision": "05132.R9 11/18",
+   "retrieved": "2026-12-25",
+   "sha256": "a35124eeeb607d6108ad4a816b0c204ed3cda17e36b753407c7fbba2a307b93b"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6 (ProTek)",
+  "body_mm": [
+   2.925,
+   1.625,
+   1.3
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.2,
+    -0.95,
+    1.0,
+    0.7
+   ],
+   [
+    2,
+    -1.2,
+    0.0,
+    1.0,
+    0.7
+   ],
+   [
+    3,
+    -1.2,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    4,
+    1.2,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    5,
+    1.2,
+    0.0,
+    1.0,
+    0.7
+   ],
+   [
+    6,
+    1.2,
+    -0.95,
+    1.0,
+    0.7
+   ]
+  ],
+  "loc": "\"Pad layout dimensions\": pads 0.70 x 1.00 mm, pitch 0.95, rows 2.40 mm apart; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "GND",
+   "3": "I/O 2",
+   "4": "I/O 3",
+   "5": "GND",
+   "6": "I/O 4"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ],
+   [
+    "avalanche",
+    "3",
+    "2"
+   ],
+   [
+    "avalanche",
+    "4",
+    "2"
+   ],
+   [
+    "avalanche",
+    "6",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1",
+   "3",
+   "4",
+   "6"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 20.0,
+   "cond": "5.0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 150.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 350.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "printed as operating temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vclamp_V": {
+   "max": 9.8,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     6.0
+    ],
+    [
+     1.0,
+     9.8
+    ]
+   ],
+   "cond": "8/20 us pulse, maxima; the first point is the minimum breakdown voltage at its test current, not a pulse",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     139.5
+    ],
+    [
+     0.2348,
+     131.8
+    ],
+    [
+     0.4702,
+     124.5
+    ],
+    [
+     0.7085,
+     117.8
+    ],
+    [
+     0.9521,
+     111.6
+    ],
+    [
+     1.203,
+     106.1
+    ],
+    [
+     1.464,
+     101.4
+    ],
+    [
+     1.738,
+     97.46
+    ],
+    [
+     2.026,
+     94.5
+    ],
+    [
+     2.451,
+     91.31
+    ],
+    [
+     2.871,
+     88.79
+    ],
+    [
+     3.278,
+     86.9
+    ],
+    [
+     3.669,
+     85.57
+    ],
+    [
+     4.038,
+     84.72
+    ],
+    [
+     4.38,
+     84.31
+    ],
+    [
+     4.689,
+     84.25
+    ],
+    [
+     4.96,
+     84.5
+    ]
+   ],
+   "cond": "typical, Figure 5 of the SMS05",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "esd_contact_kV",
+   "reason": "The features say compatible with the IEC 61000-4-2 levels; the ratings table has no ESD rating."
+  },
+  {
+   "key": "ipp_A",
+   "reason": "No current rating beside the pulse power; the clamping voltage is given at 1 A."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

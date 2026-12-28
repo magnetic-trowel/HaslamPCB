@@ -1,0 +1,169 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD-MBL110SL",
+ "manufacturer": "Bourns",
+ "class": "bridge",
+ "status": "research record",
+ "summary": "CD-MBL110SL: bridge rectifier, 1 A, 1000 V, CD-MBL chip carrier, 4 pads.",
+ "family": "Bourns CD-MBL1xxSL, silicon bridge",
+ "variants": [
+  {
+   "mpn": "CD-MBL106SL",
+   "note": "own record"
+  },
+  {
+   "mpn": "CD-MBL108SL",
+   "note": "own record"
+  },
+  {
+   "mpn": "CD-MBL110SL",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/Product-Datasheets/cd-mbl1xxsl.pdf",
+   "revision": "REV. 08/19",
+   "retrieved": "2026-12-25",
+   "sha256": "eff06db2e75af92eeb98f9e8e399cd9bc8478ca9fd2400c8b1637f1b32667cc8"
+  }
+ ],
+ "package": {
+  "name": "CD-MBL chip carrier, 4 pads",
+  "body_mm": [
+   5.9,
+   5.4,
+   1.16
+  ],
+  "lands_mm": [
+   [
+    "1",
+    2.05,
+    -2.86,
+    1.1,
+    1.5
+   ],
+   [
+    "2",
+    2.05,
+    2.86,
+    1.1,
+    1.5
+   ],
+   [
+    "3",
+    -2.05,
+    2.86,
+    1.1,
+    1.5
+   ],
+   [
+    "4",
+    -2.05,
+    -2.86,
+    1.1,
+    1.5
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre. The long side lies along y.",
+  "pins": {
+   "1": "PLUS",
+   "2": "AC1",
+   "3": "AC2",
+   "4": "MINUS"
+  },
+  "src": "ds",
+  "loc": "p. 3 recommended footprint"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 1000.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "io_avg_A": {
+   "max": 1.0,
+   "cond": "output of the bridge, TA 55 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ifsm_A": {
+   "max": 45.0,
+   "cond": "one half sine wave of 8.3 ms, superimposed on rated load",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_V": {
+   "typ": 0.92,
+   "max": 0.95,
+   "cond": "1 A, 25 C, per diode",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 5.0,
+   "cond": "rated VRRM, 25 C, per diode",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 25.0,
+   "cond": "4 V, 1 MHz, per diode",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 175.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "theta_K_W": {
+   "typ": 95.0,
+   "cond": "junction to ambient, 5 x 5 mm copper pads",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "theta_jl_K_W": {
+   "typ": 20.0,
+   "cond": "junction to lead, 5 x 5 mm copper pads",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "i2t_A2s",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "vf_vs_if",
+   "reason": "The figure on p. 2 could not be read from the page."
+  },
+  {
+   "key": "ir_vs_vr",
+   "reason": "The figure on p. 2 could not be read from the page."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The figure on p. 2 could not be read from the page."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

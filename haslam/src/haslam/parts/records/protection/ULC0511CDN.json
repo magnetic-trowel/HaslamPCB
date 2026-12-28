@@ -1,0 +1,175 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ULC0511CDN",
+ "manufacturer": "Leiditech",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ULC0511CDN: one-line 5 V, 0.35 pF bidirectional ESD protection diode in DFN1006; stand-off 5 V, clamps at 30 V max at 3 A (8/20 us pulse), 0.35 pF.",
+ "family": "Leiditech ULC0511CDN",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/563d433d7d283a0f1bfadb507b042e22.pdf?productCode=C384841",
+   "revision": "ULC0511CDN, Rev : 01.06.2014",
+   "retrieved": "2026-12-25",
+   "sha256": "7b93d6495825bda62bd972a8e79ef3032b13bbbb1cfdf3e3c90d63fec9460bf9"
+  }
+ ],
+ "package": {
+  "name": "DFN1006DN (Leiditech)",
+  "body_mm": [
+   1.0,
+   0.6,
+   0.5
+  ],
+  "loc": "p. 3 outline: body 0.95-1.05 x 0.55-0.65 mm, at most 0.50 mm high; no land pattern is printed",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "typ": 6.0,
+   "cond": "1 mA; the table does not say whether typical or limit",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "5 V, taken as the stand-off voltage",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.35,
+   "cond": "the sheet states neither bias nor frequency",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 3.0,
+   "cond": "8/20 us; the current of the highest clamping voltage",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 80.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating temperature, symbol TJ",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_1A_V": {
+   "max": 15.0,
+   "cond": "1 A, 8/20 us pulse, maximum; the column at 1 A is not marked as typical or maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 30.0,
+   "cond": "8/20 us pulse, maximum; the column at 1 A is not marked as typical or maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 3.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     15.0
+    ],
+    [
+     3.0,
+     30.0
+    ]
+   ],
+   "cond": "8/20 us pulse, maximum; the column at 1 A is not marked as typical or maximum",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no figure of capacitance against voltage."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "P. 3 outline: body 0.95-1.05 x 0.55-0.65 mm, at most 0.50 mm high; no land pattern is printed."
+  }
+ ],
+ "notes": [
+  "The feature list claims 12 A for 8/20 us; the table stops at 3 A."
+ ]
+}

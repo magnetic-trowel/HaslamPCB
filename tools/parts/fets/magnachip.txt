@@ -1,0 +1,3040 @@
+# defaults
+maker: Magnachip
+
+# MDD1051
+file: magnachip/MDD1051
+polarity: N
+package: MC_DPAK
+pkg_page: 5
+revision: Jul. 2021. Version 1.3
+family: Magnachip MDD series trench MOSFET
+curves: {'ends': {(3, 438.4, 167.8): (('linear', 0.0, 50.0), ('linear', 20.0, 60.0)), (3, 174.7, 390.2): (('linear', -50.0, 150.0), ('linear', 0.2, 2.4)), (3, 438.4, 388.4): (('linear', 2.0, 10.0), ('linear', 0.0, 200.0)), (3, 174.7, 625.8): (('linear', 0.0, 7.0), ('linear', 0.0, 50.0)), (4, 172.1, 182.3): (('linear', 0.0, 20.0), ('linear', 0.0, 10.0)), (4, 430.7, 405.8): (('linear', 25.0, 150.0), ('linear', 0.0, 30.0))}, 'temp': '10/10.0'}
+vds_max_V|1|//150|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//28|1|continuous, TC 25 C, silicon limited
+id_tc100_A|1|//18|1|continuous, TC 100 C
+idm_A|1|//110|1|pulsed
+pd_tc25_W|1|//70|1|TC 25 C
+pd_tc100_W|1|//28|1|TC 100 C
+eas_J|1|//50.0|0.001|single pulse
+theta_ja_K_W|1|//50|1|junction to ambient
+theta_jc_K_W|1|//1.8|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|150//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.2/2.2/3.2|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 120 V, VGS 0 V
+rds_on_mohm|2|/37.0/46.0|1|VGS 10 V, ID 20 A, TJ 25 C
+gfs_S|2|/30/|1|VDS 10 V, ID 20 A
+body_diode_vf_V|2|/0.80/1.3|1|IS 20 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1270/|1|VDS 40 V, VGS 0 V, f 1 MHz
+crss_pF|2|/30/|1|VDS 40 V, VGS 0 V, f 1 MHz
+coss_pF|2|/385/|1|VDS 40 V, VGS 0 V, f 1 MHz
+qg_nC|2|/19.6/|1|VDS 75 V, ID 20 A, VGS 10 V
+qgs_nC|2|/5.2/|1|VDS 75 V, ID 20 A, VGS 10 V
+qgd_nC|2|/5.2/|1|VDS 75 V, ID 20 A, VGS 10 V
+td_on_ns|2|/15/|1|VDS 75 V, VGS 10 V, ID 20 A, RG 3 ohm
+tr_ns|2|/10/|1|VDS 75 V, VGS 10 V, ID 20 A, RG 3 ohm
+td_off_ns|2|/20/|1|VDS 75 V, VGS 10 V, ID 20 A, RG 3 ohm
+tf_ns|2|/5/|1|VDS 75 V, VGS 10 V, ID 20 A, RG 3 ohm
+trr_ns|2|/73.0/|1|IF 20 A, di/dt 100 A/us
+qrr_nC|2|/245.0/|1|IF 20 A, di/dt 100 A/us
+
+# MDD1501
+file: magnachip/MDD1501
+polarity: N
+package: MC_DPAK
+pkg_page: 5
+revision: Jul. 2021. Version 1.6
+family: Magnachip MDD series trench MOSFET
+curves: {'ends': {(3, 438.3, 168.1): (('linear', 0.0, 50.0), ('linear', 0.0, 16.0)), (3, 174.7, 388.9): (('linear', -50.0, 150.0), ('linear', 0.6, 1.8)), (3, 437.7, 388.8): (('linear', 2.0, 10.0), ('linear', 0.0, 100.0)), (3, 175.6, 620.7): (('linear', 0.0, 5.0), ('linear', 0.0, 16.0)), (4, 169.6, 183.7): (('linear', 0.0, 24.0), ('linear', 0.0, 10.0)), (4, 434.2, 403.7): (('linear', 25.0, 150.0), ('linear', 0.0, 80.0))}, 'temp': '10/20.0'}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//67.4|1|continuous, TC 25 C
+id_tc70_A|1|//53.9|1|continuous, TC 70 C
+idsm_A|1|//25.1|1|continuous, TA 25 C, t < 10 s
+idsm_70C_A|1|//20.2|1|continuous, TA 70 C, t < 10 s
+idm_A|1|//270|1|pulsed
+pd_tc25_W|1|//44.6|1|TC 25 C
+pd_tc70_W|1|//28.5|1|TC 70 C
+pdsm_W|1|//6.2|1|TA 25 C, t < 10 s
+pdsm_70C_W|1|//4.0|1|TA 70 C, t < 10 s
+eas_J|1|//94|0.001|single pulse
+theta_ja_K_W|1|//20.0|1|junction to ambient
+theta_jc_K_W|1|//2.8|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.55/1.95/2.7|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+idss_55C_uA|2|//5|1|VDS 30 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|2|/4.9/5.6|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_10V_125C_mohm|2|/7.1/8.1|1|VGS 10 V, ID 20 A, TJ 125 C
+rds_on_mohm|2|/7.2/8.6|1|VGS 4.5 V, ID 16 A, TJ 25 C
+gfs_S|2|/35/|1|VDS 5 V, ID 10 A
+body_diode_vf_V|2|/0.8/1.1|1|IS 20 A, VGS 0 V, TJ 25 C
+ciss_pF|2|1013/1350/1688|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|99/132/165|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|195/261/326|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|15.5/20.7/25.9|1|VDS 15 V, ID 20 A, VGS 10 V
+qg_nC|2|7.6/10.1/12.6|1|VDS 15 V, ID 20 A, VGS 4.5 V
+qgs_nC|2|/3.7/|1|VDS 15 V, ID 20 A, VGS 10 V
+qgd_nC|2|/2.9/|1|VDS 15 V, ID 20 A, VGS 10 V
+td_on_ns|2|/8.8/|1|VDS 15 V, VGS 10 V, ID 20 A, RG 3 ohm
+tr_ns|2|/12.2/|1|VDS 15 V, VGS 10 V, ID 20 A, RG 3 ohm
+td_off_ns|2|/29.5/|1|VDS 15 V, VGS 10 V, ID 20 A, RG 3 ohm
+tf_ns|2|/8.6/|1|VDS 15 V, VGS 10 V, ID 20 A, RG 3 ohm
+trr_ns|2|/22.4/33.6|1|IF 20 A, di/dt 100 A/us
+qrr_nC|2|/14.0/21.0|1|IF 20 A, di/dt 100 A/us
+rg_ohm|2|/1.5/2.5|1|f 1 MHz
+
+# MDD1503
+file: magnachip/MDD1503
+polarity: N
+package: MC_DPAK
+pkg_page: 5
+revision: Jul. 2021. Version 1.5
+family: Magnachip MDD series trench MOSFET
+curves: {'ends': {(3, 438.2, 166.9): (('linear', 0.0, 30.0), ('linear', 0.0, 12.0)), (3, 174.7, 390.2): (('linear', -50.0, 150.0), ('linear', 0.6, 1.8)), (3, 437.2, 388.8): (('linear', 2.0, 10.0), ('linear', 0.0, 50.0)), (3, 174.7, 626.0): (('linear', 0.0, 5.0), ('linear', 0.0, 20.0)), (4, 172.1, 182.3): (('linear', 0.0, 30.0), ('linear', 0.0, 10.0)), (4, 433.9, 406.2): (('linear', 25.0, 150.0), ('linear', 0.0, 100.0))}, 'temp': '10/22.0'}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//87.5|1|continuous, TC 25 C
+id_tc70_A|1|//70.0|1|continuous, TC 70 C
+idsm_A|1|//28.2|1|continuous, TA 25 C, t < 10 s
+idm_A|1|//350|1|pulsed
+pd_tc25_W|1|//59.5|1|TC 25 C
+pd_tc70_W|1|//38.0|1|TC 70 C
+pdsm_W|1|//6.2|1|TA 25 C, t < 10 s
+pdsm_70C_W|1|//4.0|1|TA 70 C, t < 10 s
+eas_J|1|//146|0.001|single pulse
+theta_ja_K_W|1|//20.0|1|junction to ambient
+theta_jc_K_W|1|//2.1|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.3/1.9/2.7|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+idss_55C_uA|2|//5|1|VDS 30 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|2|/4.1/4.7|1|VGS 10 V, ID 22 A, TJ 25 C
+rds_on_10V_125C_mohm|2|/5.9/6.8|1|VGS 10 V, ID 22 A, TJ 125 C
+rds_on_mohm|2|/5.7/6.8|1|VGS 4.5 V, ID 18 A, TJ 25 C
+gfs_S|2|/27/|1|VDS 5 V, ID 10 A
+body_diode_vf_V|2|/0.84/1.1|1|IS 22 A, VGS 0 V, TJ 25 C
+ciss_pF|2|1349/1799/2249|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|132/177/221|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|266/354/443|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|21/28/35|1|VDS 15 V, ID 22 A, VGS 10 V
+qg_nC|2|10/13.3/16.6|1|VDS 15 V, ID 22 A, VGS 4.5 V
+qgs_nC|2|/5.9/|1|VDS 15 V, ID 22 A, VGS 10 V
+qgd_nC|2|/4.2/|1|VDS 15 V, ID 22 A, VGS 10 V
+td_on_ns|2|/12/|1|VDS 15 V, VGS 10 V, ID 22 A, RG 3 ohm
+tr_ns|2|/12.7/|1|VDS 15 V, VGS 10 V, ID 22 A, RG 3 ohm
+td_off_ns|2|/30.6/|1|VDS 15 V, VGS 10 V, ID 22 A, RG 3 ohm
+tf_ns|2|/9.2/|1|VDS 15 V, VGS 10 V, ID 22 A, RG 3 ohm
+trr_ns|2|/27.1/40.7|1|IF 22 A, di/dt 100 A/us
+qrr_nC|2|/20.6/30.9|1|IF 22 A, di/dt 100 A/us
+rg_ohm|2|/1.2/2.0|1|f 1 MHz
+
+# MDD1752
+file: magnachip/MDD1752
+polarity: N
+package: MC_DPAK
+pkg_page: 6
+revision: Jun. 2021. Version 1.5
+family: Magnachip MDD series trench MOSFET
+curves: {'ends': {(3, 439.7, 187.0): (('linear', 0.0, 100.0), ('linear', 0.6, 3.0)), (3, 174.2, 402.4): (('linear', -50.0, 150.0), ('linear', 0.6, 1.6)), (3, 439.8, 402.3): (('linear', 2.0, 10.0), ('linear', 5.0, 20.0)), (4, 166.0, 173.0): (('linear', 0.0, 40.0), ('linear', 0.0, 10.0)), (4, 166.8, 624.7): (('linear', 25.0, 150.0), ('linear', 0.0, 70.0))}, 'temp': '10/14'}
+vds_max_V|1|//40|1|TC 25 C
+vgs_max_V|1|//±20|1|TC 25 C
+id_A|1|//50|1|continuous, TC 25 C
+idsm_A|1|//15.2|1|continuous, TA 25 C
+idm_A|1|//100|1|pulsed
+pd_tc25_W|1|//45|1|TC 25 C
+pdsm_W|1|//3.1|1|TA 25 C
+eas_J|1|//153|0.001|single pulse
+theta_ja_K_W|1|//40|1|junction to ambient
+theta_jc_K_W|1|//2.8|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.7/3.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 32 V, VGS 0 V
+rds_on_mohm|2|/6.1/8.0|1|VGS 10 V, ID 14 A, TJ 25 C
+rds_on_4V5_mohm|2|/8.2/10.5|1|VGS 4.5 V, ID 11 A, TJ 25 C
+gfs_S|2|/58/|1|VDS 5 V, ID 14 A
+body_diode_vf_V|2|/0.8/1.2|1|IS 14 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1480/|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|2|/113/|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|2|/243/|1|VDS 20 V, VGS 0 V, f 1 MHz
+qg_nC|2|/26.4/|1|VDS 20 V, ID 14 A, VGS 10 V
+qgs_nC|2|/3.6/|1|VDS 20 V, ID 14 A, VGS 10 V
+qgd_nC|2|/6.8/|1|VDS 20 V, ID 14 A, VGS 10 V
+td_on_ns|2|/9/|1|VDS 20 V, VGS 10 V, ID 1 A, RG 6 ohm
+tr_ns|2|/21/|1|VDS 20 V, VGS 10 V, ID 1 A, RG 6 ohm
+td_off_ns|2|/31/|1|VDS 20 V, VGS 10 V, ID 1 A, RG 6 ohm
+tf_ns|2|/18/|1|VDS 20 V, VGS 10 V, ID 1 A, RG 6 ohm
+trr_ns|2|/26/|1|IF 14 A, di/dt 100 A/us
+qrr_nC|2|/11/|1|IF 14 A, di/dt 100 A/us
+
+# MDD1902
+file: magnachip/MDD1902
+polarity: N
+package: MC_DPAK
+pkg_page: 5
+revision: Jun. 2021. Version 1.2
+family: Magnachip MDD series trench MOSFET
+curves: {'ends': {(3, 172.1, 394.3): (('linear', -50.0, 150.0), ('linear', 0.4, 2.2)), (3, 440.6, 394.5): (('linear', 4.0, 10.0), ('linear', 20.0, 60.0)), (3, 441.3, 634.8): (('linear', 0.0, 1.0), ('log', 1e-06, 10.0)), (4, 163.6, 172.0): (('linear', 0.0, 40.0), ('linear', 0.0, 10.0)), (4, 437.5, 172.7): (('linear', 0.0, 40.0), ('linear', 0.0, 3000.0)), (4, 437.4, 396.4): (('linear', 25.0, 150.0), ('linear', 0.0, 50.0))}, 'temp': '10/20'}
+vds_max_V|1|//100|1|TC 25 C
+vgs_max_V|1|//±20|1|TC 25 C
+id_A|1|//40|1|continuous, TC 25 C
+id_tc100_A|1|//25|1|continuous, TC 100 C
+idm_A|1|//80|1|pulsed
+pd_tc25_W|1|//83|1|TC 25 C
+pd_tc100_W|1|//33|1|TC 100 C
+eas_J|1|//200|0.001|single pulse
+theta_ja_K_W|1|//50|1|junction to ambient
+theta_jc_K_W|1|//1.5|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.0/3.0/4.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 80 V, VGS 0 V
+rds_on_mohm|2|/21/28|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_125C_mohm|2|/32/40|1|VGS 10 V, ID 20 A, TJ 125 C
+rds_on_6V_mohm|2|/23.5/31|1|VGS 6 V, ID 20 A, TJ 25 C
+gfs_S|2|/55/|1|VDS 5 V, ID 20 A
+body_diode_vf_V|2|/0.7/1.2|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/2087/2505|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/82/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/230/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/39.8/48|1|VDS 50 V, ID 20 A, VGS 10 V
+qgs_nC|2|/11/|1|VDS 50 V, ID 20 A, VGS 10 V
+qgd_nC|2|/11.2/|1|VDS 50 V, ID 20 A, VGS 10 V
+td_on_ns|2|/10.5/|1|VDS 50 V, VGS 10 V, RL 3.2 ohm, RG 3.2 ohm
+tr_ns|2|/27.5/|1|VDS 50 V, VGS 10 V, RL 3.2 ohm, RG 3.2 ohm
+td_off_ns|2|/38.5/|1|VDS 50 V, VGS 10 V, RL 3.2 ohm, RG 3.2 ohm
+tf_ns|2|/14/|1|VDS 50 V, VGS 10 V, RL 3.2 ohm, RG 3.2 ohm
+trr_ns|2|/63/76|1|IF 20 A, di/dt 100 A/us
+qrr_nC|2|/145/|1|IF 20 A, di/dt 100 A/us
+rg_ohm|2|/2.1/2.5|1|VGS 0 V, VDS 0 V, f 1 MHz
+
+# MDD1904
+file: magnachip/MDD1904
+polarity: N
+package: MC_DPAK
+pkg_page: 5
+revision: Jun. 2021. Version 1.2
+family: Magnachip MDD series trench MOSFET
+curves: {'ends': {(3, 441.4, 168.2): (('linear', 0.0, 25.0), ('linear', 80.0, 220.0)), (3, 174.7, 390.2): (('linear', -50.0, 150.0), ('linear', 0.2, 2.4)), (3, 438.4, 388.8): (('linear', 2.0, 10.0), ('linear', 0.0, 300.0)), (3, 174.7, 626.0): (('linear', 0.0, 8.0), ('linear', 0.0, 20.0)), (4, 172.0, 179.9): (('linear', 0.0, 8.0), ('linear', 0.0, 10.0)), (4, 430.7, 406.7): (('linear', 25.0, 150.0), ('linear', 0.0, 12.0))}, 'temp': '10/8.0'}
+vds_max_V|1|//100|1|TC 25 C
+vgs_max_V|1|//±20|1|TC 25 C
+id_A|1|//10.8|1|continuous, TC 25 C
+id_tc70_A|1|//8.7|1|continuous, TC 70 C
+idm_A|1|//25|1|pulsed
+pd_tc25_W|1|//35.8|1|TC 25 C
+pd_tc70_W|1|//22.9|1|TC 70 C
+eas_J|1|//12.5|0.001|single pulse
+theta_ja_K_W|1|//52|1|junction to ambient
+theta_jc_K_W|1|//3.5|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/2.0/3.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 80 V, VGS 0 V
+rds_on_mohm|2|/116/140|1|VGS 10 V, ID 8 A, TJ 25 C
+rds_on_6V_mohm|2|/124/150|1|VGS 6 V, ID 8 A, TJ 25 C
+gfs_S|2|/13.5/|1|VDS 10 V, ID 8 A
+body_diode_vf_V|2|/0.75/1.2|1|IS 8 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/355/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/16/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/51/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/6.7/|1|VDS 50 V, ID 8 A, VGS 10 V
+qgs_nC|2|/1.3/|1|VDS 50 V, ID 8 A, VGS 10 V
+qgd_nC|2|/1.8/|1|VDS 50 V, ID 8 A, VGS 10 V
+td_on_ns|2|/6.7/|1|VDS 50 V, VGS 10 V, ID 8 A, RG 3 ohm
+tr_ns|2|/3.6/|1|VDS 50 V, VGS 10 V, ID 8 A, RG 3 ohm
+td_off_ns|2|/13.7/|1|VDS 50 V, VGS 10 V, ID 8 A, RG 3 ohm
+tf_ns|2|/3.3/|1|VDS 50 V, VGS 10 V, ID 8 A, RG 3 ohm
+trr_ns|2|/36.5/|1|IF 8 A, di/dt 100 A/us
+qrr_nC|2|/58.5/|1|IF 8 A, di/dt 100 A/us
+
+# MDD1951RH
+file: magnachip/MDD1951RH
+polarity: N
+package: MC_DPAK_2L
+pkg_page: 5
+revision: Feb. 2024. Version 1.4
+family: Magnachip MDD series trench MOSFET
+curves: {'ends': {(3, 172.8, 396.3): (('linear', -75.0, 175.0), ('linear', 0.6, 2.0)), (4, 438.9, 167.1): (('linear', 0.0, 30.0), ('linear', 0.0, 800.0)), (4, 437.6, 398.1): (('linear', 25.0, 150.0), ('linear', 0.0, 30.0))}, 'temp': '10/4.5 4.5/3.0'}
+vds_max_V|1|//60|1|TC 25 C
+vgs_max_V|1|//±20|1|TC 25 C
+id_A|1|//17.9|1|continuous, TC 25 C
+idsm_A|1|//4.4|1|continuous, TA 25 C
+idm_A|1|//80|1|pulsed
+pd_tc25_W|1|//32.8|1|TC 25 C
+pdsm_W|1|//2.0|1|TA 25 C, t < 10 s
+eas_J|1|//50|0.001|single pulse
+theta_ja_K_W|1|//60|1|junction to ambient, steady state
+theta_jc_K_W|1|//3.8|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/2.0/3.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+rds_on_10V_mohm|2|/36/45|1|VGS 10 V, ID 17 A, TJ 25 C
+rds_on_mohm|2|/44/55|1|VGS 4.5 V, ID 12 A, TJ 25 C
+gfs_S|2|/26/|1|VDS 5 V, ID 17 A
+body_diode_vf_V|2|/0.8/1.2|1|IS 5 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/470/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/32/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/70/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_nC|2|/4.8/|1|VDS 30 V, ID 17 A, VGS 4.5 V
+qgs_nC|2|/1.6/|1|VDS 30 V, ID 17 A, VGS 4.5 V
+qgd_nC|2|/2.2/|1|VDS 30 V, ID 17 A, VGS 4.5 V
+td_on_ns|2|/7.4/|1|VDS 30 V, VGS 10 V, ID 17 A, RG 5 ohm
+tr_ns|2|/15.2/|1|VDS 30 V, VGS 10 V, ID 17 A, RG 5 ohm
+td_off_ns|2|/21.2/|1|VDS 30 V, VGS 10 V, ID 17 A, RG 5 ohm
+tf_ns|2|/7.6/|1|VDS 30 V, VGS 10 V, ID 17 A, RG 5 ohm
+trr_ns|2|/29/|1|IF 17 A, di/dt 100 A/us
+qrr_nC|2|/32/|1|IF 17 A, di/dt 100 A/us
+rg_ohm|2|/2.6/|1|f 1 MHz
+
+# MDD3752
+file: magnachip/MDD3752
+polarity: P
+package: MC_DPAK
+pkg_page: 5
+revision: Jun. 2021. Version 1.2
+family: Magnachip MDD series trench MOSFET
+curves: {'ends': {(3, 440.7, 177.4): (('linear', 0.0, 100.0), ('linear', 0.6, 3.0)), (3, 166.8, 397.7): (('linear', -50.0, 150.0), ('linear', 0.6, 1.8)), (3, 438.3, 405.7): (('linear', 2.0, 10.0), ('linear', 0.0, 120.0)), (3, 168.8, 617.7): (('linear', 1.0, 4.5), ('linear', 0.0, 20.0)), (4, 165.9, 172.9): (('linear', 0.0, 50.0), ('linear', 0.0, 10.0)), (4, 436.8, 397.4): (('linear', 25.0, 150.0), ('linear', 0.0, 50.0))}, 'temp': '10/20'}
+vds_max_V|1|//40|1|TC 25 C
+vgs_max_V|1|//±20|1|TC 25 C
+id_A|1|//43|1|continuous, TC 25 C
+id_tc100_A|1|//27|1|continuous, TC 100 C
+idm_A|1|//90|1|pulsed
+pd_tc25_W|1|//50|1|TC 25 C
+pd_tc100_W|1|//20|1|TC 100 C
+eas_J|1|//128|0.001|single pulse
+theta_ja_K_W|1|//40|1|junction to ambient
+theta_jc_K_W|1|//2.5|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/2.0/3.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 32 V, VGS 0 V
+rds_on_mohm|2|/13/17|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_4V5_mohm|2|/19/25|1|VGS 4.5 V, ID 10 A, TJ 25 C
+gfs_S|2|/40/|1|VDS 10 V, ID 20 A
+body_diode_vf_V|2|//1.2|1|IS 20 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/2088/|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|2|/168/|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|2|/290/|1|VDS 20 V, VGS 0 V, f 1 MHz
+qg_nC|2|/44.1/|1|VDS 20 V, ID 20 A, VGS 10 V
+qgs_nC|2|/8.6/|1|VDS 20 V, ID 20 A, VGS 10 V
+qgd_nC|2|/9.3/|1|VDS 20 V, ID 20 A, VGS 10 V
+td_on_ns|2|/17.6/|1|VDS 20 V, VGS 10 V, ID 1 A, RG 6 ohm
+tr_ns|2|/17.8/|1|VDS 20 V, VGS 10 V, ID 1 A, RG 6 ohm
+td_off_ns|2|/59.0/|1|VDS 20 V, VGS 10 V, ID 1 A, RG 6 ohm
+tf_ns|2|/19.8/|1|VDS 20 V, VGS 10 V, ID 1 A, RG 6 ohm
+trr_ns|2|/40/|1|IF 20 A, di/dt 100 A/us
+qrr_nC|2|/40/|1|IF 20 A, di/dt 100 A/us
+
+# MDD4N20Y
+file: magnachip/MDD4N20Y
+polarity: N
+package: MC_DPAK
+pkg_page: 5
+revision: Aug.2021.Version1.2
+family: Magnachip MDD series high-voltage MOSFET; the sheet names no cell technology
+curves: {'ends': {(3, 179.9, 390.0): (('linear', -50.0, 150.0), ('linear', 0.0, 3.0)), (4, 438.3, 620.2): (('linear', 25.0, 150.0), ('linear', 0.0, 4.0))}, 'temp': '10/1.5'}
+vds_max_V|1|//200|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//3.0|1|continuous, TC 25 C
+id_tc100_A|1|//1.9|1|continuous, TC 100 C
+idm_A|1|//12|1|pulsed
+pd_tc25_W|1|//27|1|TC 25 C
+ias_A|1|//2.7|1|single pulse
+eas_J|1|//52|0.001|single pulse
+theta_ja_K_W|1|//110|1|junction to ambient
+theta_jc_K_W|1|//4.5|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|200//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0//2.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 200 V, VGS 0 V
+rds_on_mohm|2|/1.1/1.35|1000|VGS 10 V, ID 1.5 A, TJ 25 C
+gfs_S|2|/1.3/|1|VDS 30 V, ID 1.5 A
+body_diode_vf_V|2|//1.5|1|IS 4 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/148/195|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/11.3/15|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/42.7/55|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/3.2/4.2|1|VDS 160 V, ID 4 A, VGS 5 V
+qgs_nC|2|/0.64/0.85|1|VDS 160 V, ID 4 A, VGS 5 V
+qgd_nC|2|/1.6/2.1|1|VDS 160 V, ID 4 A, VGS 5 V
+td_on_ns|2|/6/20|1|VDS 100 V, VGS 5 V, ID 4 A, RG 25 ohm
+tr_ns|2|/38/90|1|VDS 100 V, VGS 5 V, ID 4 A, RG 25 ohm
+td_off_ns|2|/11/30|1|VDS 100 V, VGS 5 V, ID 4 A, RG 25 ohm
+tf_ns|2|/13/35|1|VDS 100 V, VGS 5 V, ID 4 A, RG 25 ohm
+trr_ns|2|/90/|1|IF 4 A, di/dt 100 A/us
+qrr_nC|2|/0.24/|1000|IF 4 A, di/dt 100 A/us
+is_A|2|//0.85|1|continuous body diode current
+
+# MDD4N60
+file: magnachip/MDD4N60
+polarity: N
+package: MC_DPAK
+pkg_page: 5
+revision: Aug. 2021 Version 1.3
+family: Magnachip MDD series high-voltage MOSFET; the sheet names no cell technology
+curves: {'ends': {(3, 180.0, 390.0): (('linear', -50.0, 200.0), ('linear', 0.0, 3.0)), (3, 444.2, 390.1): (('linear', -50.0, 200.0), ('linear', 0.8, 1.2)), (4, 434.1, 619.3): (('linear', 25.0, 150.0), ('linear', 0.0, 6.0))}, 'temp': '10/2.3'}
+vds_max_V|1|//600|1|TA 25 C
+vgs_max_V|1|//±30|1|TA 25 C
+id_A|1|//3.5|1|continuous, TC 25 C
+id_tc100_A|1|//2.2|1|continuous, TC 100 C
+idm_A|1|//14|1|pulsed
+pd_tc25_W|1|//67.5|1|TC 25 C
+eas_J|1|//170|0.001|single pulse
+theta_ja_K_W|1|//110|1|junction to ambient
+theta_jc_K_W|1|//1.85|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|600//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|3.0//5.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 30 V, VDS 0 V
+idss_uA|2|//1|1|VDS 600 V, VGS 0 V
+rds_on_mohm|2|/1.7/2.0|1000|VGS 10 V, ID 1.75 A, TJ 25 C
+gfs_S|2|/4/|1|VDS 30 V, ID 1.75 A
+body_diode_vf_V|2|//1.4|1|IS 4 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/506/660|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/2.3/3|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/58/75|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/12.1/|1|VDS 480 V, ID 4 A, VGS 10 V
+qgs_nC|2|/3.5/|1|VDS 480 V, ID 4 A, VGS 10 V
+qgd_nC|2|/4.4/|1|VDS 480 V, ID 4 A, VGS 10 V
+td_on_ns|2|/12/|1|VDS 300 V, VGS 10 V, ID 4 A, RG 25 ohm
+tr_ns|2|/20/|1|VDS 300 V, VGS 10 V, ID 4 A, RG 25 ohm
+td_off_ns|2|/27/|1|VDS 300 V, VGS 10 V, ID 4 A, RG 25 ohm
+tf_ns|2|/20/|1|VDS 300 V, VGS 10 V, ID 4 A, RG 25 ohm
+trr_ns|2|/243/|1|IF 4 A, di/dt 100 A/us
+qrr_nC|2|/1.5/|1000|IF 4 A, di/dt 100 A/us
+is_A|2|/4.6/|1|continuous body diode current
+
+# MDD5N50
+file: magnachip/MDD5N50
+polarity: N
+package: MC_DPAK
+pkg_page: 5
+revision: Aug. 2021 Version 2.5
+family: Magnachip MDD series high-voltage MOSFET; the sheet names no cell technology
+curves: {'ends': {(3, 174.0, 391.1): (('linear', -50.0, 150.0), ('linear', 0.6, 1.8)), (3, 443.3, 389.3): (('linear', -50.0, 200.0), ('linear', 0.8, 1.2)), (4, 436.4, 396.7): (('linear', 25.0, 150.0), ('linear', 0.0, 8.0))}, 'skip': {'rds_t': 'The sheets of MDD5N50, MDF12N50B and MDF18N50 print the same figure, 1.3 times at 150 C and drawn at 5 A for all three; it cannot be of all three parts and is left out.'}}
+vds_max_V|1|//500|1|TA 25 C
+vgs_max_V|1|//±30|1|TA 25 C
+id_A|1|//4.4|1|continuous, TC 25 C
+id_tc100_A|1|//2.8|1|continuous, TC 100 C
+idm_A|1|//17.6|1|pulsed
+pd_tc25_W|1|//70|1|TC 25 C
+eas_J|1|//230|0.001|single pulse
+theta_ja_K_W|1|//62.5|1|junction to ambient
+theta_jc_K_W|1|//1.8|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|500//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|3.0//5.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 30 V, VDS 0 V
+idss_uA|2|//1|1|VDS 500 V, VGS 0 V
+rds_on_mohm|2|/1.15/1.4|1000|VGS 10 V, ID 2.2 A, TJ 25 C
+gfs_S|2|/5/|1|VDS 30 V, ID 2.2 A
+body_diode_vf_V|2|//1.4|1|IS 4.4 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/500/650|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/3/4.0|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/65/85|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/12.2/16|1|VDS 400 V, ID 5 A, VGS 10 V
+qgs_nC|2|/3.6/5|1|VDS 400 V, ID 5 A, VGS 10 V
+qgd_nC|2|/4.7/6.5|1|VDS 400 V, ID 5 A, VGS 10 V
+td_on_ns|2|/12/35|1|VDS 250 V, VGS 10 V, ID 5 A, RG 25 ohm
+tr_ns|2|/24/60|1|VDS 250 V, VGS 10 V, ID 5 A, RG 25 ohm
+td_off_ns|2|/24/60|1|VDS 250 V, VGS 10 V, ID 5 A, RG 25 ohm
+tf_ns|2|/22/55|1|VDS 250 V, VGS 10 V, ID 5 A, RG 25 ohm
+trr_ns|2|/270/|1|IF 5 A, di/dt 100 A/us
+qrr_nC|2|/1.8/|1000|IF 5 A, di/dt 100 A/us
+is_A|2|/4.4/|1|continuous body diode current
+
+# MDD7N20C
+file: magnachip/MDD7N20C
+polarity: N
+package: MC_DPAK
+pkg_page: 5
+revision: Aug.2021.Version1.1
+family: Magnachip MDD series high-voltage MOSFET; the sheet names no cell technology
+curves: {'ends': {(3, 177.2, 401.5): (('linear', -50.0, 150.0), ('linear', 0.0, 3.0)), (4, 434.1, 617.6): (('linear', 25.0, 150.0), ('linear', 0.0, 6.0))}, 'temp': '10/2.5'}
+vds_max_V|1|//200|1|TA 25 C
+vgs_max_V|1|//±30|1|TA 25 C
+id_A|1|//5.0|1|continuous, TC 25 C
+id_tc100_A|1|//3.1|1|continuous, TC 100 C
+idm_A|1|//20|1|pulsed
+pd_tc25_W|1|//38.4|1|TC 25 C
+ias_A|1|//5.0|1|single pulse
+eas_J|1|//62.5|0.001|single pulse
+theta_ja_K_W|1|//110|1|junction to ambient
+theta_jc_K_W|1|//3.25|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|200//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.0//4.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 30 V, VDS 0 V
+idss_uA|2|//1|1|VDS 200 V, VGS 0 V
+rds_on_mohm|2|/0.58/0.69|1000|VGS 10 V, ID 2.5 A, TJ 25 C
+gfs_S|2|/2.7/|1|VDS 30 V, ID 2.5 A
+body_diode_vf_V|2|//1.4|1|IS 7 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/182/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/5.6/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/46.9/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/5.1/|1|VDS 200 V, ID 7 A, VGS 10 V
+qgs_nC|2|/1.5/|1|VDS 200 V, ID 7 A, VGS 10 V
+qgd_nC|2|/2.0/|1|VDS 200 V, ID 7 A, VGS 10 V
+td_on_ns|2|/6.3/|1|VDS 100 V, VGS 10 V, ID 7 A, RG 25 ohm
+tr_ns|2|/23/|1|VDS 100 V, VGS 10 V, ID 7 A, RG 25 ohm
+td_off_ns|2|/10.7/|1|VDS 100 V, VGS 10 V, ID 7 A, RG 25 ohm
+tf_ns|2|/19.5/|1|VDS 100 V, VGS 10 V, ID 7 A, RG 25 ohm
+trr_ns|2|/88/|1|IF 7 A, di/dt 100 A/us
+qrr_nC|2|/0.25/|1000|IF 7 A, di/dt 100 A/us
+is_A|2|/5.0/|1|continuous body diode current
+
+# MDE10N026RH
+file: magnachip/MDE10N026RH
+polarity: N
+package: MC_D2PAK
+pkg_page: 5
+revision: Jun. 2021. Version 1.4
+family: Magnachip MDE series trench MOSFET
+curves: {'ends': {(3, 434.0, 167.4): (('linear', 0.0, 200.0), ('linear', 1.0, 4.0)), (3, 177.4, 381.9): (('linear', -50.0, 175.0), ('linear', 0.0, 2.5)), (3, 434.0, 379.6): (('linear', 3.0, 10.0), ('linear', 0.0, 20.0)), (3, 173.0, 618.6): (('linear', 0.0, 8.0), ('linear', 0.0, 100.0)), (4, 179.7, 173.1): (('linear', 0.0, 160.0), ('linear', 0.0, 10.0)), (4, 441.3, 387.0): (('linear', 25.0, 175.0), ('linear', 0.0, 300.0))}, 'temp': '10/50', 'skip': {'cap': 'A capacitance curve could not be followed to the end of the figure.'}}
+vds_max_V|1|//100|1|TJ 25 C
+vgs_max_V|1|//±20|1|TJ 25 C
+id_silicon_A|1|//283|1|continuous, TC 25 C, silicon limited
+id_A|1|//120|1|continuous, TC 25 C, package limited
+id_tc100_A|1|//200|1|continuous, TC 100 C, silicon limited
+idm_A|1|//480|1|pulsed
+pd_tc25_W|1|//416|1|TC 25 C
+pd_tc100_W|1|//208|1|TC 100 C
+eas_J|1|//512|0.001|single pulse
+theta_ja_K_W|1|//40|1|junction to ambient
+theta_jc_K_W|1|//0.36|1|junction to case
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.0//4.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 100 V, VGS 0 V
+rds_on_mohm|2|/2.3/2.6|1|VGS 10 V, ID 50 A, TJ 25 C
+gfs_S|2|/110/|1|VDS 10 V, ID 50 A
+body_diode_vf_V|2|/0.9/1.2|1|IS 50 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/10,420/|1|VDS 40 V, VGS 0 V, f 1 MHz
+crss_pF|2|/36/|1|VDS 40 V, VGS 0 V, f 1 MHz
+coss_pF|2|/2,050/|1|VDS 40 V, VGS 0 V, f 1 MHz
+qg_nC|2|/147/|1|VDS 50 V, ID 50 A, VGS 10 V
+qgs_nC|2|/42/|1|VDS 50 V, ID 50 A, VGS 10 V
+qgd_nC|2|/28/|1|VDS 50 V, ID 50 A, VGS 10 V
+td_on_ns|2|/33/|1|VDS 50 V, VGS 10 V, ID 50 A, RG 3 ohm
+tr_ns|2|/20/|1|VDS 50 V, VGS 10 V, ID 50 A, RG 3 ohm
+td_off_ns|2|/123/|1|VDS 50 V, VGS 10 V, ID 50 A, RG 3 ohm
+tf_ns|2|/45/|1|VDS 50 V, VGS 10 V, ID 50 A, RG 3 ohm
+trr_ns|2|/98/|1|IF 50 A, di/dt 100 A/us
+qrr_nC|2|/275/|1|IF 50 A, di/dt 100 A/us
+rg_ohm|2|/3.0/|1|f 1 MHz
+
+# MDE1932
+file: magnachip/MDE1932
+polarity: N
+package: MC_D2PAK
+pkg_page: 5
+revision: Jun. 2021. Version 1.3
+family: Magnachip MDE series trench MOSFET
+curves: {'ends': {(3, 438.3, 165.7): (('linear', 0.0, 200.0), ('linear', 2.5, 3.5)), (3, 174.7, 390.2): (('linear', -50.0, 150.0), ('linear', 0.0, 2.5)), (3, 437.2, 388.6): (('linear', 2.0, 10.0), ('linear', 0.0, 20.0)), (3, 176.8, 624.5): (('linear', 0.0, 8.0), ('linear', 0.0, 100.0)), (4, 173.6, 182.0): (('linear', 0.0, 120.0), ('linear', 0.0, 10.0)), (4, 444.0, 401.3): (('linear', 25.0, 150.0), ('linear', 0.0, 200.0))}, 'temp': '10/50'}
+vds_max_V|1|//80|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_silicon_A|1|//175|1|continuous, TC 25 C, silicon limited
+id_A|1|//120|1|continuous, TC 25 C, package limited
+id_tc100_A|1|//110|1|continuous, TC 100 C
+idm_A|1|//480|1|pulsed
+pd_tc25_W|1|//209|1|TC 25 C
+pd_tc100_W|1|//84|1|TC 100 C
+eas_J|1|//312.5|0.001|single pulse
+theta_ja_K_W|1|//62.5|1|junction to ambient
+theta_jc_K_W|1|//0.6|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|80//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.0//4.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 64 V, VGS 0 V
+rds_on_mohm|2|/3.0/3.4|1|VGS 10 V, ID 50 A, TJ 25 C
+gfs_S|2|/90/|1|VDS 10 V, ID 50 A
+body_diode_vf_V|2|/0.9/1.2|1|IS 50 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/7,200/|1|VDS 40 V, VGS 0 V, f 1 MHz
+crss_pF|2|/50/|1|VDS 40 V, VGS 0 V, f 1 MHz
+coss_pF|2|/1,540/|1|VDS 40 V, VGS 0 V, f 1 MHz
+qg_nC|2|/116/|1|VDS 40 V, ID 50 A, VGS 10 V
+qgs_nC|2|/27/|1|VDS 40 V, ID 50 A, VGS 10 V
+qgd_nC|2|/33/|1|VDS 40 V, ID 50 A, VGS 10 V
+td_on_ns|2|/31/|1|VDS 40 V, VGS 10 V, ID 50 A, RG 3 ohm
+tr_ns|2|/27/|1|VDS 40 V, VGS 10 V, ID 50 A, RG 3 ohm
+td_off_ns|2|/91/|1|VDS 40 V, VGS 10 V, ID 50 A, RG 3 ohm
+tf_ns|2|/51/|1|VDS 40 V, VGS 10 V, ID 50 A, RG 3 ohm
+trr_ns|2|/73/|1|IF 50 A, di/dt 100 A/us
+qrr_nC|2|/161/|1|IF 50 A, di/dt 100 A/us
+rg_ohm|2|/3.0/|1|f 1 MHz
+
+# MDF10N65B
+file: magnachip/MDF10N65B
+polarity: N
+package: MC_TO220F
+pkg_page: 5
+revision: Aug.2021Version1.5
+family: Magnachip MDF series high-voltage MOSFET; the sheet names no cell technology
+curves: {'ends': {(3, 184.9, 390.0): (('linear', -50.0, 150.0), ('linear', 0.0, 3.0))}, 'temp': '10/4'}
+vds_max_V|1|//650|1|TA 25 C
+vgs_max_V|1|//±30|1|TA 25 C
+id_A|1|//10.0|1|continuous, TC 25 C
+id_tc100_A|1|//5.0|1|continuous, TC 100 C
+idm_A|1|//40|1|pulsed
+pd_tc25_W|1|//47.7|1|TC 25 C
+eas_J|1|//347|0.001|single pulse
+theta_ja_K_W|1|//62.5|1|junction to ambient
+theta_jc_K_W|1|//2.62|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|650//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.0//4.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 30 V, VDS 0 V
+idss_uA|2|//1|1|VDS 650 V, VGS 0 V
+rds_on_mohm|2|/0.85/1.0|1000|VGS 10 V, ID 4 A, TJ 25 C
+gfs_S|2|/10.6/|1|VDS 30 V, ID 4 A
+body_diode_vf_V|2|//1.4|1|IS 8 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1202/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/7.08/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/128.3/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/29.3/|1|VDS 520 V, ID 8 A, VGS 10 V
+qgs_nC|2|/7.0/|1|VDS 520 V, ID 8 A, VGS 10 V
+qgd_nC|2|/11.2/|1|VDS 520 V, ID 8 A, VGS 10 V
+td_on_ns|2|/19.4/|1|VDS 325 V, VGS 10 V, ID 8 A, RG 25 ohm
+tr_ns|2|/48/|1|VDS 325 V, VGS 10 V, ID 8 A, RG 25 ohm
+td_off_ns|2|/96.5/|1|VDS 325 V, VGS 10 V, ID 8 A, RG 25 ohm
+tf_ns|2|/49/|1|VDS 325 V, VGS 10 V, ID 8 A, RG 25 ohm
+trr_ns|2|/326/|1|IF 8 A, di/dt 100 A/us
+qrr_nC|2|/5.9/|1000|IF 8 A, di/dt 100 A/us
+is_A|2|/8/|1|continuous body diode current
+
+# MDF11N60
+file: magnachip/MDF11N60
+polarity: N
+package: MC_TO220F
+pkg_page: 5
+revision: Aug. 2021 Version 2.4
+family: Magnachip MDF series high-voltage MOSFET; the sheet names no cell technology
+curves: {'ends': {(3, 174.1, 390.8): (('linear', -100.0, 200.0), ('linear', 0.0, 3.0)), (3, 444.2, 390.1): (('linear', -50.0, 200.0), ('linear', 0.8, 1.2)), (4, 435.3, 398.1): (('linear', 25.0, 150.0), ('linear', 0.0, 14.0)), (4, 438.1, 636.5): (('log', 1e-05, 10.0), ('linear', 0.0, 16000.0))}, 'temp': '10/5.5'}
+vds_max_V|1|//600|1|TA 25 C
+vgs_max_V|1|//±30|1|TA 25 C
+id_A|1|//11|1|continuous, TC 25 C
+id_tc100_A|1|//6.9|1|continuous, TC 100 C
+idm_A|1|//44|1|pulsed
+pd_tc25_W|1|//49|1|TC 25 C
+eas_J|1|//720|0.001|single pulse
+theta_ja_K_W|1|//62.5|1|junction to ambient
+theta_jc_K_W|1|//2.55|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|600//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|3.0//5.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 30 V, VDS 0 V
+idss_uA|2|//1|1|VDS 600 V, VGS 0 V
+rds_on_mohm|2|/0.45/0.55|1000|VGS 10 V, ID 5.5 A, TJ 25 C
+gfs_S|2|/13/|1|VDS 30 V, ID 5.5 A
+body_diode_vf_V|2|//1.4|1|IS 11 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1700/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/6.2/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/184/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/38.4/|1|VDS 480 V, ID 11 A, VGS 10 V
+qgs_nC|2|/11.2/|1|VDS 480 V, ID 11 A, VGS 10 V
+qgd_nC|2|/14/|1|VDS 480 V, ID 11 A, VGS 10 V
+td_on_ns|2|/38/|1|VDS 300 V, VGS 10 V, ID 11 A, RG 25 ohm
+tr_ns|2|/50/|1|VDS 300 V, VGS 10 V, ID 11 A, RG 25 ohm
+td_off_ns|2|/76/|1|VDS 300 V, VGS 10 V, ID 11 A, RG 25 ohm
+tf_ns|2|/33/|1|VDS 300 V, VGS 10 V, ID 11 A, RG 25 ohm
+trr_ns|2|/430/|1|IF 11 A, di/dt 100 A/us
+qrr_nC|2|/4.0/|1000|IF 11 A, di/dt 100 A/us
+is_A|2|/11/|1|continuous body diode current
+
+# MDF12N50B
+file: magnachip/MDF12N50B
+polarity: N
+package: MC_TO220F
+pkg_page: 5
+revision: Aug. 2021. Version 0.1
+family: Magnachip MDF series high-voltage MOSFET; the sheet names no cell technology
+curves: {'ends': {(3, 174.0, 391.1): (('linear', -50.0, 150.0), ('linear', 0.6, 1.8)), (3, 443.9, 390.0): (('linear', -50.0, 200.0), ('linear', 0.8, 1.2)), (3, 444.8, 629.6): (('linear', 0.0, 1.6), ('log', 0.1, 100.0)), (4, 435.3, 396.9): (('linear', 25.0, 150.0), ('linear', 0.0, 14.0))}, 'skip': {'rds_t': 'The sheets of MDD5N50, MDF12N50B and MDF18N50 print the same figure, 1.3 times at 150 C and drawn at 5 A for all three; it cannot be of all three parts and is left out.'}}
+vds_max_V|1|//500|1|TA 25 C
+vgs_max_V|1|//±30|1|TA 25 C
+id_A|1|//11.5|1|continuous, TC 25 C
+id_tc100_A|1|//7.0|1|continuous, TC 100 C
+idm_A|1|//46|1|pulsed
+pd_tc25_W|1|//42|1|TC 25 C
+eas_J|1|//460|0.001|single pulse
+theta_ja_K_W|1|//62.5|1|junction to ambient
+theta_jc_K_W|1|//3.0|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|500//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.0//4.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 30 V, VDS 0 V
+idss_uA|2|//1|1|VDS 500 V, VGS 0 V
+rds_on_mohm|2|/0.55/0.65|1000|VGS 10 V, ID 5.75 A, TJ 25 C
+gfs_S|2|/15/|1|VDS 30 V, ID 5.75 A
+body_diode_vf_V|2|//1.4|1|IS 11.5 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1030/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/5/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/121/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/22.7/|1|VDS 400 V, ID 11.5 A, VGS 10 V
+qgs_nC|2|/7.7/|1|VDS 400 V, ID 11.5 A, VGS 10 V
+qgd_nC|2|/8.7/|1|VDS 400 V, ID 11.5 A, VGS 10 V
+td_on_ns|2|/25/|1|VDS 250 V, VGS 10 V, ID 11.5 A, RG 25 ohm
+tr_ns|2|/50/|1|VDS 250 V, VGS 10 V, ID 11.5 A, RG 25 ohm
+td_off_ns|2|/40/|1|VDS 250 V, VGS 10 V, ID 11.5 A, RG 25 ohm
+tf_ns|2|/30/|1|VDS 250 V, VGS 10 V, ID 11.5 A, RG 25 ohm
+trr_ns|2|/310/|1|IF 11.5 A, di/dt 100 A/us
+qrr_nC|2|/2.6/|1000|IF 11.5 A, di/dt 100 A/us
+is_A|2|/11.5/|1|continuous body diode current
+
+# MDF13N65B
+file: magnachip/MDF13N65B
+polarity: N
+package: MC_TO220F
+pkg_page: 5
+revision: Aug. 2021 Version 1.4
+family: Magnachip MDF series high-voltage MOSFET; the sheet names no cell technology
+curves: {'ends': {(3, 174.0, 389.8): (('linear', -100.0, 200.0), ('linear', 0.0, 3.0)), (3, 444.2, 390.1): (('linear', -50.0, 200.0), ('linear', 0.8, 1.2))}, 'temp': '10/7'}
+vds_max_V|1|//650|1|TA 25 C
+vgs_max_V|1|//±30|1|TA 25 C
+id_A|1|//14|1|continuous, TC 25 C
+id_tc100_A|1|//8.8|1|continuous, TC 100 C
+idm_A|1|//56|1|pulsed
+pd_tc25_W|1|//36.7|1|TC 25 C
+eas_J|1|//800|0.001|single pulse
+theta_ja_K_W|1|//62.5|1|junction to ambient
+theta_jc_K_W|1|//3.4|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|650//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.0//4.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 30 V, VDS 0 V
+idss_uA|2|//1|1|VDS 600 V, VGS 0 V
+rds_on_mohm|2|/0.40/0.46|1000|VGS 10 V, ID 7 A, TJ 25 C
+gfs_S|2|/3.7/|1|VDS 30 V, ID 7 A
+body_diode_vf_V|2|//1.4|1|IS 14 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/2400/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/12.8/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/243/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/54/|1|VDS 520 V, ID 14 A, VGS 10 V
+qgs_nC|2|/13/|1|VDS 520 V, ID 14 A, VGS 10 V
+qgd_nC|2|/21/|1|VDS 520 V, ID 14 A, VGS 10 V
+td_on_ns|2|/32/|1|VDS 325 V, VGS 10 V, ID 14 A, RG 25 ohm
+tr_ns|2|/81/|1|VDS 325 V, VGS 10 V, ID 14 A, RG 25 ohm
+td_off_ns|2|/204/|1|VDS 325 V, VGS 10 V, ID 14 A, RG 25 ohm
+tf_ns|2|/76/|1|VDS 325 V, VGS 10 V, ID 14 A, RG 25 ohm
+trr_ns|2|/377/|1|IF 14 A, di/dt 100 A/us
+qrr_nC|2|/8.2/|1000|IF 14 A, di/dt 100 A/us
+is_A|2|/14/|1|continuous body diode current
+
+# MDF1723TH
+file: magnachip/MDF1723TH
+polarity: N
+package: MC_TO220F
+pkg_page: 5
+revision: Jun. 2021. Version 1.2
+family: Magnachip MDF series trench MOSFET
+curves: {'ends': {(3, 433.9, 171.8): (('linear', 0.0, 110.0), ('linear', 0.0, 4.0)), (3, 174.7, 390.2): (('linear', -50.0, 150.0), ('linear', 0.0, 2.5)), (3, 437.2, 388.6): (('linear', 4.0, 10.0), ('linear', 0.0, 20.0)), (4, 175.0, 177.5): (('linear', 0.0, 100.0), ('linear', 0.0, 10.0)), (4, 444.0, 389.7): (('linear', 25.0, 150.0), ('linear', 0.0, 100.0))}, 'temp': '10/40'}
+vds_max_V|1|//40|1|temperature not stated
+vgs_max_V|1|//±20|1|temperature not stated
+id_A|1|//85.0|1|continuous, TC 25 C, silicon limited
+id_tc100_A|1|//56.9|1|continuous, TC 100 C
+idm_A|1|//340|1|pulsed
+pd_tc25_W|1|//34.8|1|TC 25 C
+pd_tc100_W|1|//13.9|1|TC 100 C
+eas_J|1|//162.0|0.001|single pulse
+theta_ja_K_W|1|//62.5|1|junction to ambient
+theta_jc_K_W|1|//3.6|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.0//4.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 32 V, VGS 0 V
+rds_on_mohm|2|/2.2/2.6|1|VGS 10 V, ID 40 A, TJ 25 C
+gfs_S|2|/111/|1|VDS 10 V, ID 40 A
+body_diode_vf_V|2|/0.9/1.2|1|IS 40 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/5755/|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|2|/203/|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|2|/1830/|1|VDS 20 V, VGS 0 V, f 1 MHz
+qg_nC|2|/88.3/|1|VDS 20 V, ID 40 A, VGS 10 V
+qgs_nC|2|/22.9/|1|VDS 20 V, ID 40 A, VGS 10 V
+qgd_nC|2|/16.5/|1|VDS 20 V, ID 40 A, VGS 10 V
+td_on_ns|2|/24.3/|1|VDS 20 V, VGS 10 V, ID 40 A, RG 3 ohm
+tr_ns|2|/14.7/|1|VDS 20 V, VGS 10 V, ID 40 A, RG 3 ohm
+td_off_ns|2|/84.8/|1|VDS 20 V, VGS 10 V, ID 40 A, RG 3 ohm
+tf_ns|2|/42.7/|1|VDS 20 V, VGS 10 V, ID 40 A, RG 3 ohm
+trr_ns|2|/55.7/|1|IF 40 A, di/dt 100 A/us
+qrr_nC|2|/82.0/|1|IF 40 A, di/dt 100 A/us
+rg_ohm|2|/3.0/|1|f 1 MHz
+
+# MDF18N50
+file: magnachip/MDF18N50
+polarity: N
+package: MC_TO220F
+pkg_page: 5
+revision: Aug. 2021 Version 1.5
+family: Magnachip MDF series high-voltage MOSFET; the sheet names no cell technology
+curves: {'ends': {(3, 174.0, 414.1): (('linear', -50.0, 150.0), ('linear', 0.6, 1.8)), (3, 443.3, 412.3): (('linear', -50.0, 200.0), ('linear', 0.8, 1.2)), (4, 435.3, 418.8): (('linear', 25.0, 150.0), ('linear', 0.0, 20.0)), (4, 438.8, 660.6): (('log', 1e-05, 1.0), ('linear', 0.0, 12000.0))}, 'skip': {'rds_t': 'The sheets of MDD5N50, MDF12N50B and MDF18N50 print the same figure, 1.3 times at 150 C and drawn at 5 A for all three; it cannot be of all three parts and is left out.'}}
+vds_max_V|1|//500|1|TA 25 C
+vgs_max_V|1|//±30|1|TA 25 C
+id_A|1|//18|1|continuous, TC 25 C
+id_tc100_A|1|//11|1|continuous, TC 100 C
+idm_A|1|//72|1|pulsed
+pd_tc25_W|1|//37|1|TC 25 C
+eas_J|1|//950|0.001|single pulse
+theta_ja_K_W|1|//62.5|1|junction to ambient
+theta_jc_K_W|1|//3.4|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|500//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|3.0//5.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 30 V, VDS 0 V
+idss_uA|2|//1|1|VDS 500 V, VGS 0 V
+rds_on_mohm|2|/0.22/0.27|1000|VGS 10 V, ID 9 A, TJ 25 C
+gfs_S|2|/13/|1|VDS 40 V, ID 9 A
+body_diode_vf_V|2|//1.4|1|IS 18 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/2430/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/10/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/302/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/48/|1|VDS 400 V, ID 18 A, VGS 10 V
+qgs_nC|2|/12/|1|VDS 400 V, ID 18 A, VGS 10 V
+qgd_nC|2|/15/|1|VDS 400 V, ID 18 A, VGS 10 V
+td_on_ns|2|/58/|1|VDS 250 V, VGS 10 V, ID 18 A, RG 25 ohm
+tr_ns|2|/74/|1|VDS 250 V, VGS 10 V, ID 18 A, RG 25 ohm
+td_off_ns|2|/110/|1|VDS 250 V, VGS 10 V, ID 18 A, RG 25 ohm
+tf_ns|2|/44/|1|VDS 250 V, VGS 10 V, ID 18 A, RG 25 ohm
+trr_ns|2|/375/|1|IF 18 A, di/dt 100 A/us
+qrr_nC|2|/4.2/|1000|IF 18 A, di/dt 100 A/us
+is_A|2|/18/|1|continuous body diode current
+
+# MDF1922
+file: magnachip/MDF1922
+polarity: N
+package: MC_TO220F
+pkg_page: 5
+revision: Jun. 2021. Rev 1.3
+family: Magnachip MDF series trench MOSFET
+curves: {'ends': {(3, 176.8, 168.9): (('linear', 0.0, 8.0), ('linear', 0.0, 200.0)), (3, 438.2, 169.6): (('linear', 0.0, 160.0), ('linear', 7.0, 7.6)), (3, 174.7, 390.2): (('linear', -50.0, 150.0), ('linear', 0.0, 2.5)), (3, 437.2, 389.8): (('linear', 3.0, 10.0), ('linear', 0.0, 50.0)), (3, 436.2, 616.2): (('linear', 0.0, 1.5), ('linear', 0.0, 80.0)), (4, 174.7, 173.1): (('linear', 0.0, 60.0), ('linear', 0.0, 10.0)), (4, 440.8, 392.2): (('linear', 25.0, 150.0), ('linear', 0.0, 50.0))}, 'temp': '10/50'}
+vds_max_V|1|//100|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//40|1|continuous, TC 25 C
+id_tc100_A|1|//26|1|continuous, TC 100 C
+idm_A|1|//160|1|pulsed
+pd_tc25_W|1|//28|1|TC 25 C
+pd_tc100_W|1|//12|1|TC 100 C
+eas_J|1|//400|0.001|single pulse
+theta_ja_K_W|1|//62.5|1|junction to ambient
+theta_jc_K_W|1|//4.5|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.0//4.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 80 V, VGS 0 V
+rds_on_mohm|2|/7.3/8.7|1|VGS 10 V, ID 50 A, TJ 25 C
+gfs_S|2|/60/|1|VDS 10 V, ID 50 A
+body_diode_vf_V|2|/0.9/1.2|1|IS 50 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/3500/|1|VDS 40 V, VGS 0 V, f 1 MHz
+crss_pF|2|/16/|1|VDS 40 V, VGS 0 V, f 1 MHz
+coss_pF|2|/720/|1|VDS 40 V, VGS 0 V, f 1 MHz
+qg_nC|2|/54.5/|1|VDS 50 V, ID 50 A, VGS 10 V
+qgs_nC|2|/16.4/|1|VDS 50 V, ID 50 A, VGS 10 V
+qgd_nC|2|/10.3/|1|VDS 50 V, ID 50 A, VGS 10 V
+td_on_ns|2|/13.8/|1|VDS 50 V, VGS 10 V, ID 50 A, RG 3 ohm
+tr_ns|2|/13.0/|1|VDS 50 V, VGS 10 V, ID 50 A, RG 3 ohm
+td_off_ns|2|/39.0/|1|VDS 50 V, VGS 10 V, ID 50 A, RG 3 ohm
+tf_ns|2|/14.0/|1|VDS 50 V, VGS 10 V, ID 50 A, RG 3 ohm
+trr_ns|2|/62.0/|1|IF 50 A, di/dt 150 A/us
+qrr_nC|2|/197.0/|1|IF 50 A, di/dt 150 A/us
+rg_ohm|2|/2.5/|1|f 1 MHz
+
+# MDF7N60BTH
+file: magnachip/MDF7N60BTH
+polarity: N
+package: MC_TO220F
+pkg_page: 5
+revision: Aug. 2021 Version 1.5
+family: Magnachip MDF series high-voltage MOSFET; the sheet names no cell technology
+curves: {'ends': {(3, 180.0, 390.0): (('linear', -50.0, 200.0), ('linear', 0.0, 3.0)), (3, 444.2, 390.1): (('linear', -50.0, 200.0), ('linear', 0.8, 1.2)), (4, 441.4, 390.8): (('linear', 25.0, 150.0), ('linear', 0.0, 8.0)), (4, 441.7, 626.3): (('log', 1e-05, 10.0), ('linear', 0.0, 14000.0))}, 'temp': '10/3.5'}
+vds_max_V|1|//600|1|TA 25 C
+vgs_max_V|1|//±30|1|TA 25 C
+id_A|1|//7.0|1|continuous, TC 25 C
+id_tc100_A|1|//4.4|1|continuous, TC 100 C
+idm_A|1|//28|1|pulsed
+pd_tc25_W|1|//42|1|TC 25 C
+eas_J|1|//220|0.001|single pulse
+theta_ja_K_W|1|//62.5|1|junction to ambient
+theta_jc_K_W|1|//3.01|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|600//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.0//4.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 30 V, VDS 0 V
+idss_uA|2|//1|1|VDS 600 V, VGS 0 V
+rds_on_mohm|2|/1.0/1.15|1000|VGS 10 V, ID 3.5 A, TJ 25 C
+gfs_S|2|/7.5/|1|VDS 30 V, ID 3.5 A
+body_diode_vf_V|2|//1.4|1|IS 7 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/800/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/5/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/90/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/20.1/|1|VDS 480 V, ID 7 A, VGS 10 V
+qgs_nC|2|/4.5/|1|VDS 480 V, ID 7 A, VGS 10 V
+qgd_nC|2|/7.9/|1|VDS 480 V, ID 7 A, VGS 10 V
+td_on_ns|2|/17/|1|VDS 300 V, VGS 10 V, ID 7 A, RG 25 ohm
+tr_ns|2|/27/|1|VDS 300 V, VGS 10 V, ID 7 A, RG 25 ohm
+td_off_ns|2|/64/|1|VDS 300 V, VGS 10 V, ID 7 A, RG 25 ohm
+tf_ns|2|/33/|1|VDS 300 V, VGS 10 V, ID 7 A, RG 25 ohm
+trr_ns|2|/345/|1|IF 7 A, di/dt 100 A/us
+qrr_nC|2|/3.2/|1000|IF 7 A, di/dt 100 A/us
+is_A|2|/7/|1|continuous body diode current
+
+# MDF9N60B
+file: magnachip/MDF9N60B
+polarity: N
+package: MC_TO220F
+pkg_page: 5
+revision: Aug.2021Version1.1
+family: Magnachip MDF series high-voltage MOSFET; the sheet names no cell technology
+curves: {'ends': {(3, 179.6, 391.6): (('linear', -50.0, 200.0), ('linear', 0.0, 3.0)), (3, 444.2, 391.8): (('linear', -50.0, 200.0), ('linear', 0.8, 1.2)), (4, 430.6, 619.7): (('linear', 25.0, 150.0), ('linear', 0.0, 10.0))}, 'temp': '10/4.5'}
+vds_max_V|1|//600|1|TA 25 C
+vgs_max_V|1|//±30|1|TA 25 C
+id_A|1|//9.0|1|continuous, TC 25 C
+id_tc100_A|1|//5.7|1|continuous, TC 100 C
+idm_A|1|//32|1|pulsed
+pd_tc25_W|1|//48|1|TC 25 C
+eas_J|1|//480|0.001|single pulse
+theta_ja_K_W|1|//62.5|1|junction to ambient
+theta_jc_K_W|1|//2.62|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|600//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.0//4.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 30 V, VDS 0 V
+idss_uA|2|//1|1|VDS 600 V, VGS 0 V
+rds_on_mohm|2|/0.65/0.80|1000|VGS 10 V, ID 4.5 A, TJ 25 C
+gfs_S|2|/7.0/|1|VDS 30 V, ID 4.5 A
+body_diode_vf_V|2|//1.4|1|IS 9 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1226/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/6.2/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/134/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/23.9/|1|VDS 480 V, ID 9 A, VGS 10 V
+qgs_nC|2|/5.1/|1|VDS 480 V, ID 9 A, VGS 10 V
+qgd_nC|2|/8.3/|1|VDS 480 V, ID 9 A, VGS 10 V
+td_on_ns|2|/21.5/|1|VDS 300 V, VGS 10 V, ID 9 A, RG 25 ohm
+tr_ns|2|/33.4/|1|VDS 300 V, VGS 10 V, ID 9 A, RG 25 ohm
+td_off_ns|2|/100.3/|1|VDS 300 V, VGS 10 V, ID 9 A, RG 25 ohm
+tf_ns|2|/41.6/|1|VDS 300 V, VGS 10 V, ID 9 A, RG 25 ohm
+trr_ns|2|/360/|1|IF 9 A, di/dt 100 A/us
+qrr_nC|2|/3.9/|1000|IF 9 A, di/dt 100 A/us
+is_A|2|/9/|1|continuous body diode current
+
+# MDP08N055TH
+file: magnachip/MDP08N055TH
+polarity: N
+package: MC_TO220
+pkg_page: 5
+revision: Apr. 2026. Ver.1.3
+family: Magnachip MDP series trench MOSFET
+curves: {'ends': {(3, 435.4, 166.9): (('linear', 0.0, 100.0), ('linear', 2.0, 7.0)), (3, 174.8, 390.1): (('linear', -50.0, 175.0), ('linear', 0.0, 2.5)), (3, 435.7, 387.5): (('linear', 4.0, 10.0), ('linear', 0.0, 20.0)), (3, 177.5, 625.2): (('linear', 0.0, 10.0), ('linear', 0.0, 100.0)), (4, 187.1, 170.6): (('linear', 0.0, 60.0), ('linear', 0.0, 10.0)), (4, 448.0, 392.9): (('linear', 25.0, 175.0), ('linear', 0.0, 140.0))}, 'temp': '10/50.0', 'skip': {'cap': 'A capacitance curve could not be followed to the end of the figure.'}}
+vds_max_V|1|//80|1|TJ 25 C
+vgs_max_V|1|//±20|1|TJ 25 C
+id_silicon_A|1|//130|1|continuous, TC 25 C, silicon limited
+id_A|1|//120|1|continuous, TC 25 C, package limited
+id_tc100_A|1|//92|1|continuous, TC 100 C, silicon limited
+idsm_A|1|//15|1|continuous, TA 25 C
+idm_A|1|//480|1|pulsed
+pd_tc25_W|1|//188|1|TC 25 C
+pd_tc100_W|1|//94|1|TC 100 C
+pdsm_W|1|//2.4|1|TA 25 C
+eas_J|1|//181|0.001|single pulse
+theta_ja_K_W|1|//62.5|1|junction to ambient
+theta_jc_K_W|1|//0.8|1|junction to case
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+bvdss_V|2|80//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.4//3.8|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 80 V, VGS 0 V
+rds_on_mohm|2|/4.5/5.5|1|VGS 10 V, ID 50 A, TJ 25 C
+gfs_S|2|/81/|1|VDS 10 V, ID 50 A
+body_diode_vf_V|2|/0.9/1.2|1|IS 50 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/4137/|1|VDS 40 V, VGS 0 V, f 1 MHz
+crss_pF|2|/40/|1|VDS 40 V, VGS 0 V, f 1 MHz
+coss_pF|2|/969/|1|VDS 40 V, VGS 0 V, f 1 MHz
+qg_nC|2|/61/|1|VDS 40 V, ID 50 A, VGS 10 V
+qgs_nC|2|/18/|1|VDS 40 V, ID 50 A, VGS 10 V
+qgd_nC|2|/15/|1|VDS 40 V, ID 50 A, VGS 10 V
+td_on_ns|2|/23.5/|1|VDS 40 V, VGS 10 V, ID 50 A, RG 3 ohm
+tr_ns|2|/13.1/|1|VDS 40 V, VGS 10 V, ID 50 A, RG 3 ohm
+td_off_ns|2|/42.9/|1|VDS 40 V, VGS 10 V, ID 50 A, RG 3 ohm
+tf_ns|2|/13.6/|1|VDS 40 V, VGS 10 V, ID 50 A, RG 3 ohm
+trr_ns|2|/86/|1|IF 50 A, di/dt 100 A/us
+qrr_nC|2|/270/|1|IF 50 A, di/dt 100 A/us
+rg_ohm|2|/2.5/|1|f 1 MHz
+
+# MDP10N027TH
+file: magnachip/MDP10N027TH
+polarity: N
+package: MC_TO220
+pkg_page: 5
+revision: Jul. 2021. Version 1.3
+family: Magnachip MDP series trench MOSFET
+curves: {'ends': {(3, 434.0, 167.4): (('linear', 0.0, 200.0), ('linear', 1.0, 4.0)), (3, 177.4, 381.9): (('linear', -50.0, 175.0), ('linear', 0.0, 2.5)), (3, 434.0, 379.6): (('linear', 3.0, 10.0), ('linear', 0.0, 20.0)), (3, 173.0, 618.6): (('linear', 0.0, 8.0), ('linear', 0.0, 100.0)), (4, 179.7, 174.9): (('linear', 0.0, 160.0), ('linear', 0.0, 10.0)), (4, 442.3, 392.4): (('linear', 25.0, 175.0), ('linear', 0.0, 300.0))}, 'temp': '10/50', 'skip': {'cap': 'A capacitance curve could not be followed to the end of the figure.'}}
+vds_max_V|1|//100|1|TJ 25 C
+vgs_max_V|1|//±20|1|TJ 25 C
+id_silicon_A|1|//272|1|continuous, TC 25 C, silicon limited
+id_A|1|//120|1|continuous, TC 25 C, package limited
+id_tc100_A|1|//192|1|continuous, TC 100 C, silicon limited
+idm_A|1|//480|1|pulsed
+pd_tc25_W|1|//416|1|TC 25 C
+pd_tc100_W|1|//208|1|TC 100 C
+eas_J|1|//512|0.001|single pulse
+theta_ja_K_W|1|//62.5|1|junction to ambient
+theta_jc_K_W|1|//0.36|1|junction to case
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.0//4.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 100 V, VGS 0 V
+rds_on_mohm|2|/2.5/2.8|1|VGS 10 V, ID 50 A, TJ 25 C
+gfs_S|2|/110/|1|VDS 10 V, ID 50 A
+body_diode_vf_V|2|/0.9/1.2|1|IS 50 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/10,420/|1|VDS 40 V, VGS 0 V, f 1 MHz
+crss_pF|2|/36/|1|VDS 40 V, VGS 0 V, f 1 MHz
+coss_pF|2|/2,050/|1|VDS 40 V, VGS 0 V, f 1 MHz
+qg_nC|2|/147/|1|VDS 50 V, ID 50 A, VGS 10 V
+qgs_nC|2|/42/|1|VDS 50 V, ID 50 A, VGS 10 V
+qgd_nC|2|/28/|1|VDS 50 V, ID 50 A, VGS 10 V
+td_on_ns|2|/33/|1|VDS 50 V, VGS 10 V, ID 50 A, RG 3 ohm
+tr_ns|2|/20/|1|VDS 50 V, VGS 10 V, ID 50 A, RG 3 ohm
+td_off_ns|2|/123/|1|VDS 50 V, VGS 10 V, ID 50 A, RG 3 ohm
+tf_ns|2|/45/|1|VDS 50 V, VGS 10 V, ID 50 A, RG 3 ohm
+trr_ns|2|/98/|1|IF 50 A, di/dt 100 A/us
+qrr_nC|2|/275/|1|IF 50 A, di/dt 100 A/us
+rg_ohm|2|/3.0/|1|f 1 MHz
+
+# MDP15N075TH
+file: magnachip/MDP15N075TH
+polarity: N
+package: MC_TO220
+pkg_page: 5
+revision: Jul. 2021. Ver. 1.4
+family: Magnachip MDP series trench MOSFET
+curves: {'ends': {(3, 438.7, 171.7): (('linear', 0.0, 150.0), ('linear', 4.0, 8.0)), (3, 179.9, 388.2): (('linear', -50.0, 150.0), ('linear', 0.0, 2.5)), (3, 437.2, 387.9): (('linear', 2.0, 10.0), ('linear', 0.0, 50.0)), (3, 177.3, 624.7): (('linear', 0.0, 8.0), ('linear', 0.0, 100.0)), (4, 179.2, 182.8): (('linear', 0.0, 100.0), ('linear', 0.0, 10.0)), (4, 443.9, 394.6): (('linear', 25.0, 150.0), ('linear', 0.0, 160.0))}, 'temp': '10/120'}
+vds_max_V|1|//150|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_silicon_A|1|//144|1|continuous, TC 25 C, silicon limited
+id_A|1|//120|1|continuous, TC 25 C, package limited
+id_tc100_A|1|//91|1|continuous, TC 100 C
+idm_A|1|//480|1|pulsed
+pd_tc25_W|1|//312|1|TC 25 C
+pd_tc100_W|1|//125|1|TC 100 C
+eas_J|1|//450|0.001|single pulse
+theta_ja_K_W|1|//62.5|1|junction to ambient
+theta_jc_K_W|1|//0.4|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|150//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.1//4.1|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 120 V, VGS 0 V
+rds_on_mohm|2|/6.2/7.5|1|VGS 10 V, ID 50 A, TJ 25 C
+gfs_S|2|/70/|1|VDS 10 V, ID 100 A
+body_diode_vf_V|2|/0.9/1.2|1|IS 50 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/6,220/|1|VDS 40 V, VGS 0 V, f 1 MHz
+coss_pF|2|/2,220/|1|VDS 40 V, VGS 0 V, f 1 MHz
+crss_pF|2|/94/|1|VDS 40 V, VGS 0 V, f 1 MHz
+qg_nC|2|/91/|1|VDS 50 V, ID 50 A, VGS 10 V
+qgs_nC|2|/33/|1|VDS 50 V, ID 50 A, VGS 10 V
+qgd_nC|2|/25/|1|VDS 50 V, ID 50 A, VGS 10 V
+td_on_ns|2|/40/|1|VDS 50 V, VGS 10 V, ID 50 A, RG 3 ohm
+tr_ns|2|/28/|1|VDS 50 V, VGS 10 V, ID 50 A, RG 3 ohm
+td_off_ns|2|/69/|1|VDS 50 V, VGS 10 V, ID 50 A, RG 3 ohm
+tf_ns|2|/20/|1|VDS 50 V, VGS 10 V, ID 50 A, RG 3 ohm
+trr_ns|2|/153/|1|IF 50 A, di/dt 100 A/us
+qrr_nC|2|/655/|1|IF 50 A, di/dt 100 A/us
+rg_ohm|2|/3/|1|f 1 MHz
+
+# MDP1723TH
+file: magnachip/MDP1723TH
+polarity: N
+package: MC_TO220_NONAMES
+pkg_page: 5
+revision: Mar. 2024. Version 1.4
+family: Magnachip MDP series trench MOSFET
+ambiguity: document|pd_tc25_W theta_jc_K_W|p. 1 gives 138.9 W at TC 25 C and 1.3 K/W; 125 K over 1.3 K/W is 96 W|both as printed
+curves: {'ends': {(3, 433.9, 168.4): (('linear', 0.0, 110.0), ('linear', 0.0, 4.0)), (3, 174.7, 390.2): (('linear', -50.0, 150.0), ('linear', 0.0, 2.5)), (3, 437.2, 388.6): (('linear', 4.0, 10.0), ('linear', 0.0, 20.0)), (4, 175.0, 189.0): (('linear', 0.0, 100.0), ('linear', 0.0, 10.0)), (4, 444.0, 401.1): (('linear', 25.0, 150.0), ('linear', 0.0, 200.0))}, 'temp': '10/50'}
+vds_max_V|1|//40|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_silicon_A|1|//191|1|continuous, TC 25 C, silicon limited
+id_A|1|//120|1|continuous, TC 25 C, package limited
+id_tc100_A|1|//120|1|continuous, TC 100 C
+idm_A|1|//480|1|pulsed
+pd_tc25_W|1|//138.9|1|TC 25 C
+pd_tc100_W|1|//55.6|1|TC 100 C
+eas_J|1|//162.0|0.001|single pulse
+theta_ja_K_W|1|//50.0|1|junction to ambient
+theta_jc_K_W|1|//1.3|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.0//4.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 32 V, VGS 0 V
+rds_on_mohm|2|/1.9/2.3|1|VGS 10 V, ID 50 A, TJ 25 C
+gfs_S|2|/111/|1|VDS 10 V, ID 50 A
+body_diode_vf_V|2|/0.9/1.2|1|IS 50 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/5755/|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|2|/203/|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|2|/1830/|1|VDS 20 V, VGS 0 V, f 1 MHz
+qg_nC|2|/88.3/|1|VDS 20 V, ID 50 A, VGS 10 V
+qgs_nC|2|/22.9/|1|VDS 20 V, ID 50 A, VGS 10 V
+qgd_nC|2|/16.5/|1|VDS 20 V, ID 50 A, VGS 10 V
+td_on_ns|2|/24.3/|1|VDS 20 V, VGS 10 V, ID 50 A, RG 3 ohm
+tr_ns|2|/14.7/|1|VDS 20 V, VGS 10 V, ID 50 A, RG 3 ohm
+td_off_ns|2|/84.8/|1|VDS 20 V, VGS 10 V, ID 50 A, RG 3 ohm
+tf_ns|2|/42.7/|1|VDS 20 V, VGS 10 V, ID 50 A, RG 3 ohm
+trr_ns|2|/55.7/|1|IF 50 A, di/dt 100 A/us
+qrr_nC|2|/82.0/|1|IF 50 A, di/dt 100 A/us
+rg_ohm|2|/3.0/|1|f 1 MHz
+
+# MDP1922TH
+file: magnachip/MDP1922TH
+polarity: N
+package: MC_TO220_NONAMES
+pkg_page: 5
+revision: June. 2024. Rev 1.6
+family: Magnachip MDP series trench MOSFET
+curves: {'ends': {(3, 176.8, 168.9): (('linear', 0.0, 8.0), ('linear', 0.0, 200.0)), (3, 438.2, 168.5): (('linear', 0.0, 100.0), ('linear', 6.6, 7.4)), (3, 174.8, 390.2): (('linear', -50.0, 150.0), ('linear', 0.0, 2.5)), (3, 437.1, 388.7): (('linear', 2.0, 10.0), ('linear', 0.0, 20.0)), (3, 436.2, 616.1): (('linear', 0.0, 1.5), ('linear', 0.0, 80.0)), (4, 174.7, 173.2): (('linear', 0.0, 60.0), ('linear', 0.0, 10.0)), (4, 443.9, 390.4): (('linear', 25.0, 150.0), ('linear', 0.0, 120.0))}, 'temp': '10/50'}
+vds_max_V|1|//100|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//97|1|continuous, TC 25 C
+id_tc100_A|1|//61|1|continuous, TC 100 C
+idm_A|1|//384|1|pulsed
+pd_tc25_W|1|//157|1|TC 25 C
+pd_tc100_W|1|//63|1|TC 100 C
+eas_J|1|//180|0.001|single pulse
+theta_ja_K_W|1|//62.5|1|junction to ambient
+theta_jc_K_W|1|//0.8|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.0/2.9/4.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 80 V, VGS 0 V
+rds_on_mohm|2|/7.0/8.4|1|VGS 10 V, ID 50 A, TJ 25 C
+gfs_S|2|/60/|1|VDS 10 V, ID 50 A
+body_diode_vf_V|2|/0.9/1.2|1|IS 50 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/3500/|1|VDS 40 V, VGS 0 V, f 1 MHz
+crss_pF|2|/16/|1|VDS 40 V, VGS 0 V, f 1 MHz
+coss_pF|2|/720/|1|VDS 40 V, VGS 0 V, f 1 MHz
+qg_nC|2|/54.5/|1|VDS 50 V, ID 50 A, VGS 10 V
+qgs_nC|2|/16.4/|1|VDS 50 V, ID 50 A, VGS 10 V
+qgd_nC|2|/10.3/|1|VDS 50 V, ID 50 A, VGS 10 V
+td_on_ns|2|/13.8/|1|VDS 50 V, VGS 10 V, ID 50 A, RG 3 ohm
+tr_ns|2|/13.0/|1|VDS 50 V, VGS 10 V, ID 50 A, RG 3 ohm
+td_off_ns|2|/39.0/|1|VDS 50 V, VGS 10 V, ID 50 A, RG 3 ohm
+tf_ns|2|/14.0/|1|VDS 50 V, VGS 10 V, ID 50 A, RG 3 ohm
+trr_ns|2|/62.0/|1|IF 50 A, di/dt 150 A/us
+qrr_nC|2|/197.0/|1|IF 50 A, di/dt 150 A/us
+rg_ohm|2|/2.5/|1|f 1 MHz
+
+# MDP1930
+file: magnachip/MDP1930
+polarity: N
+package: MC_TO220_NONAMES
+pkg_page: 5
+revision: Jun. 2021. Version 1.3
+family: Magnachip MDP series trench MOSFET
+curves: {'ends': {(3, 176.8, 168.9): (('linear', 0.0, 5.0), ('linear', 0.0, 200.0)), (3, 438.3, 165.7): (('linear', 0.0, 100.0), ('linear', 0.0, 4.0)), (3, 174.7, 390.2): (('linear', -50.0, 150.0), ('linear', 0.0, 2.5)), (3, 437.2, 388.6): (('linear', 4.0, 10.0), ('linear', 0.0, 20.0)), (3, 176.8, 624.7): (('linear', 0.0, 8.0), ('linear', 0.0, 100.0)), (4, 175.0, 189.2): (('linear', 0.0, 200.0), ('linear', 0.0, 10.0)), (4, 444.0, 402.7): (('linear', 25.0, 150.0), ('linear', 0.0, 280.0))}, 'temp': '10/50', 'skip': {'cap': 'A capacitance curve could not be followed to the end of the figure.'}}
+vds_max_V|1|//80|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_silicon_A|1|//250|1|continuous, TC 25 C, silicon limited
+id_A|1|//120|1|continuous, TC 25 C, package limited
+id_silicon_tc100_A|1|//158|1|continuous, TC 100 C, silicon limited
+id_tc100_A|1|//120|1|continuous, TC 100 C, package limited
+idm_A|1|//480|1|pulsed
+pd_tc25_W|1|//312.5|1|TC 25 C
+pd_tc100_W|1|//125|1|TC 100 C
+eas_J|1|//612.5|0.001|single pulse
+theta_ja_K_W|1|//62.5|1|junction to ambient
+theta_jc_K_W|1|//0.4|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|80//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.0//4.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 64 V, VGS 0 V
+rds_on_mohm|2|/2.0/2.5|1|VGS 10 V, ID 50 A, TJ 25 C
+gfs_S|2|/115/|1|VDS 10 V, ID 50 A
+body_diode_vf_V|2|/0.9/1.2|1|IS 50 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/12,222/|1|VDS 40 V, VGS 0 V, f 1 MHz
+crss_pF|2|/51/|1|VDS 40 V, VGS 0 V, f 1 MHz
+coss_pF|2|/2,123/|1|VDS 40 V, VGS 0 V, f 1 MHz
+qg_nC|2|/186.3/|1|VDS 40 V, ID 50 A, VGS 10 V
+qgs_nC|2|/56.3/|1|VDS 40 V, ID 50 A, VGS 10 V
+qgd_nC|2|/38.5/|1|VDS 40 V, ID 50 A, VGS 10 V
+td_on_ns|2|/39.6/|1|VDS 40 V, VGS 10 V, ID 50 A, RG 3 ohm
+tr_ns|2|/24.2/|1|VDS 40 V, VGS 10 V, ID 50 A, RG 3 ohm
+td_off_ns|2|/141/|1|VDS 40 V, VGS 10 V, ID 50 A, RG 3 ohm
+tf_ns|2|/54.2/|1|VDS 40 V, VGS 10 V, ID 50 A, RG 3 ohm
+trr_ns|2|/92.8/|1|IF 50 A, di/dt 100 A/us
+qrr_nC|2|/231.7/|1|IF 50 A, di/dt 100 A/us
+rg_ohm|2|/3.0/|1|f 1 MHz
+
+# MDP9N50F
+file: magnachip/MDP9N50F
+polarity: N
+package: MC_TO220
+pkg_page: 5
+revision: Aug. 2021 Version 1.1
+family: Magnachip MDP series high-voltage MOSFET; the sheet names no cell technology
+curves: {'ends': {(3, 172.5, 411.8): (('linear', -50.0, 150.0), ('linear', 0.0, 3.0)), (4, 431.9, 421.1): (('linear', 25.0, 150.0), ('linear', 0.0, 8.0)), (4, 436.8, 660.0): (('log', 1e-05, 10.0), ('linear', 0.0, 14000.0))}, 'temp': '10/4.0'}
+vds_max_V|1|//500|1|TA 25 C
+vgs_max_V|1|//±30|1|TA 25 C
+id_A|1|//8.0|1|continuous, TC 25 C
+id_tc100_A|1|//4.8|1|continuous, TC 100 C
+idm_A|1|//32|1|pulsed
+pd_tc25_W|1|//119|1|TC 25 C
+eas_J|1|//300|0.001|single pulse
+theta_ja_K_W|1|//62.5|1|junction to ambient
+theta_jc_K_W|1|//1.05|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|500//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.5//4.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 30 V, VDS 0 V
+idss_uA|2|//10|1|VDS 500 V, VGS 0 V
+rds_on_mohm|2|/0.75/0.9|1000|VGS 10 V, ID 4 A, TJ 25 C
+gfs_S|2|/4.2/|1|VDS 30 V, ID 4 A
+body_diode_vf_V|2|//1.4|1|IS 8 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/781/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/1.83/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/96.1/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/16.3/|1|VDS 400 V, ID 8 A, VGS 10 V
+qgs_nC|2|/5.8/|1|VDS 400 V, ID 8 A, VGS 10 V
+qgd_nC|2|/6.1/|1|VDS 400 V, ID 8 A, VGS 10 V
+td_on_ns|2|/20.0/|1|VDS 250 V, VGS 10 V, ID 8 A, RG 25 ohm
+tr_ns|2|/47.5/|1|VDS 250 V, VGS 10 V, ID 8 A, RG 25 ohm
+td_off_ns|2|/28.0/|1|VDS 250 V, VGS 10 V, ID 8 A, RG 25 ohm
+tf_ns|2|/24.0/|1|VDS 250 V, VGS 10 V, ID 8 A, RG 25 ohm
+trr_ns|2|/94.5/|1|IF 8 A, di/dt 100 A/us
+qrr_nC|2|/0.24/|1000|IF 8 A, di/dt 100 A/us
+is_A|2|/8.0/|1|continuous body diode current
+
+# MDS1521
+file: magnachip/MDS1521
+polarity: N
+package: MC_SO8
+pkg_page: 5
+revision: Jul. 2021. Version 1.4
+family: Magnachip MDS series trench MOSFET
+curves: {'ends': {(3, 435.7, 192.2): (('linear', 0.0, 30.0), ('linear', 0.0, 10.0)), (3, 437.5, 405.9): (('linear', 2.0, 10.0), ('linear', 0.0, 40.0)), (3, 172.8, 408.0): (('linear', -50.0, 150.0), ('linear', 0.6, 1.8)), (3, 172.1, 644.3): (('linear', 0.0, 5.0), ('linear', 0.0, 16.0)), (4, 176.6, 187.1): (('linear', 0.0, 50.0), ('linear', 0.0, 10.0)), (4, 428.1, 400.3): (('linear', 25.0, 150.0), ('linear', 0.0, 35.0))}, 'temp': '10/15'}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//28.2|1|continuous, TC 25 C
+id_tc70_A|1|//22.6|1|continuous, TC 70 C
+idsm_A|1|//18.8|1|continuous, TA 25 C
+idsm_70C_A|1|//15.1|1|continuous, TA 70 C, t < 10 s
+idm_A|1|//40|1|pulsed
+pd_tc25_W|1|//5.6|1|TC 25 C
+pd_tc70_W|1|//3.6|1|TC 70 C
+pdsm_W|1|//2.5|1|TA 25 C, t < 10 s
+pdsm_70C_W|1|//1.6|1|TA 70 C, t < 10 s
+eas_J|1|//223|0.001|single pulse
+theta_ja_K_W|1|//50|1|junction to ambient
+theta_jc_K_W|1|//22|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.3/1.9/2.7|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+idss_55C_uA|2|//5|1|VDS 30 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|2|/3.5/4.0|1|VGS 10 V, ID 15 A, TJ 25 C
+rds_on_10V_125C_mohm|2|/5.1/5.8|1|VGS 10 V, ID 15 A, TJ 125 C
+rds_on_mohm|2|/4.5/5.5|1|VGS 4.5 V, ID 12 A, TJ 25 C
+gfs_S|2|/55/|1|VDS 5 V, ID 15 A
+body_diode_vf_V|2|/0.81/1.1|1|IS 15 A, VGS 0 V, TJ 25 C
+ciss_pF|2|1760/2514/3269|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|163/233/304|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|340/486/632|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|26.8/38.3/50.0|1|VDS 15 V, ID 15 A, VGS 10 V
+qg_nC|2|12.7/18.2/23.7|1|VDS 15 V, ID 15 A, VGS 4.5 V
+qgs_nC|2|/7.6/|1|VDS 15 V, ID 15 A, VGS 10 V
+qgd_nC|2|/13.3/|1|VDS 15 V, ID 15 A, VGS 10 V
+td_on_ns|2|/9.3/|1|VDS 15 V, VGS 10 V, ID 15 A, RG 3 ohm
+tr_ns|2|/24.0/|1|VDS 15 V, VGS 10 V, ID 15 A, RG 3 ohm
+td_off_ns|2|/39.2/|1|VDS 15 V, VGS 10 V, ID 15 A, RG 3 ohm
+tf_ns|2|/14.0/|1|VDS 15 V, VGS 10 V, ID 15 A, RG 3 ohm
+trr_ns|2|/28.1/42.2|1|IF 15 A, di/dt 100 A/us
+qrr_nC|2|/19.6/29.3|1|IF 15 A, di/dt 100 A/us
+rg_ohm|2|0.5/0.9/3.0|1|f 1 MHz
+
+# MDS1527
+file: magnachip/MDS1527
+polarity: N
+package: MC_SO8
+pkg_page: 5
+revision: Jul. 2021. Version 1.5
+family: Magnachip MDS series trench MOSFET
+curves: {'ends': {(3, 435.7, 178.9): (('linear', 5.0, 20.0), ('linear', 0.0, 30.0)), (3, 170.8, 397.8): (('linear', -50.0, 150.0), ('linear', 0.6, 1.8)), (3, 437.5, 395.1): (('linear', 2.0, 10.0), ('linear', 0.0, 40.0)), (3, 172.1, 628.0): (('linear', 0.0, 5.0), ('linear', 0.0, 20.0)), (4, 176.6, 172.5): (('linear', 0.0, 10.0), ('linear', 0.0, 10.0)), (4, 435.4, 400.3): (('linear', 25.0, 150.0), ('linear', 0.0, 15.0))}, 'temp': '10/7'}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//13.1|1|continuous, TC 25 C
+id_tc70_A|1|//10.3|1|continuous, TC 70 C
+idsm_A|1|//9.4|1|continuous, TA 25 C, t < 10 s
+idsm_70C_A|1|//7.5|1|continuous, TA 70 C, t < 10 s
+idm_A|1|//40|1|pulsed
+pd_tc25_W|1|//4.8|1|TC 25 C
+pd_tc70_W|1|//3.0|1|TC 70 C
+pdsm_W|1|//2.5|1|TA 25 C, t < 10 s
+pdsm_70C_W|1|//1.6|1|TA 70 C, t < 10 s
+eas_J|1|//23.1|0.001|single pulse
+theta_ja_K_W|1|//50|1|junction to ambient
+theta_jc_K_W|1|//23.2|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.3/1.9/2.7|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+idss_55C_uA|2|//5|1|VDS 30 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|2|/13.8/15.9|1|VGS 10 V, ID 7 A, TJ 25 C
+rds_on_10V_125C_mohm|2|/20.0/23.1|1|VGS 10 V, ID 7 A, TJ 125 C
+rds_on_mohm|2|/19.7/23.7|1|VGS 4.5 V, ID 6 A, TJ 25 C
+gfs_S|2|/20.3/|1|VDS 5 V, ID 7 A
+body_diode_vf_V|2|/0.84/1.1|1|IS 7 A, VGS 0 V, TJ 25 C
+ciss_pF|2|337/481/625|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|33/47/61|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|69/99/128|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|5.5/7.8/10.2|1|VDS 15 V, ID 7 A, VGS 10 V
+qg_nC|2|2.6/3.7/4.9|1|VDS 15 V, ID 7 A, VGS 4.5 V
+qgs_nC|2|/1.7/|1|VDS 15 V, ID 7 A, VGS 10 V
+qgd_nC|2|/1.2/|1|VDS 15 V, ID 7 A, VGS 10 V
+td_on_ns|2|/5.2/|1|VDS 15 V, VGS 10 V, ID 7 A, RG 3 ohm
+tr_ns|2|/10.7/|1|VDS 15 V, VGS 10 V, ID 7 A, RG 3 ohm
+td_off_ns|2|/14.1/|1|VDS 15 V, VGS 10 V, ID 7 A, RG 3 ohm
+tf_ns|2|/4.8/|1|VDS 15 V, VGS 10 V, ID 7 A, RG 3 ohm
+trr_ns|2|/16.3/24.4|1|IF 7 A, di/dt 100 A/us
+qrr_nC|2|/8.2/12.3|1|IF 7 A, di/dt 100 A/us
+rg_ohm|2|1.0/2.9/4.0|1|f 1 MHz
+
+# MDS1903
+file: magnachip/MDS1903
+polarity: N
+package: MC_SO8
+pkg_page: 5
+revision: Jul. 2021. Version 1.2
+family: Magnachip MDS series trench MOSFET
+curves: {'ends': {(3, 441.2, 168.4): (('linear', 0.0, 25.0), ('linear', 70.0, 150.0)), (3, 174.7, 390.2): (('linear', -50.0, 150.0), ('linear', 0.2, 2.4)), (3, 438.4, 389.0): (('linear', 2.0, 10.0), ('linear', 50.0, 200.0)), (3, 174.7, 626.2): (('linear', 0.0, 8.0), ('linear', 0.0, 25.0)), (4, 172.1, 182.3): (('linear', 0.0, 10.0), ('linear', 0.0, 10.0)), (4, 427.7, 406.3): (('linear', 25.0, 150.0), ('linear', 0.0, 4.0))}, 'temp': '10/3.0'}
+vds_max_V|1|//100|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//3.3|1|continuous, TA 25 C
+id_70C_A|1|//2.6|1|continuous, TA 70 C
+idm_A|1|//12|1|pulsed
+pd_W|1|//2.5|1|TA 25 C
+pd_70C_W|1|//1.6|1|TA 70 C
+eas_J|1|//21|0.001|single pulse
+theta_ja_K_W|1|//50|1|junction to ambient
+theta_jc_K_W|1|//25|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/2.0/3.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 80 V, VGS 0 V
+rds_on_mohm|2|/90/110|1|VGS 10 V, ID 3 A, TJ 25 C
+rds_on_6V_mohm|2|/100/120|1|VGS 6 V, ID 3 A, TJ 25 C
+gfs_S|2|/10/|1|VDS 10 V, ID 3 A
+body_diode_vf_V|2|/0.75/1.2|1|IS 3 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/475/800|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/20/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/60/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/8.8/|1|VDS 50 V, ID 3 A, VGS 10 V
+qgs_nC|2|/1.3/|1|VDS 50 V, ID 3 A, VGS 10 V
+qgd_nC|2|/2.1/|1|VDS 50 V, ID 3 A, VGS 10 V
+td_on_ns|2|/6.2/|1|VDS 50 V, VGS 10 V, ID 3 A, RG 3 ohm
+tr_ns|2|/7.1/|1|VDS 50 V, VGS 10 V, ID 3 A, RG 3 ohm
+td_off_ns|2|/17.3/|1|VDS 50 V, VGS 10 V, ID 3 A, RG 3 ohm
+tf_ns|2|/6.1/|1|VDS 50 V, VGS 10 V, ID 3 A, RG 3 ohm
+trr_ns|2|/32.0/|1|IF 3 A, di/dt 100 A/us
+qrr_nC|2|/48.5/|1|IF 3 A, di/dt 100 A/us
+
+# MDS1951
+file: magnachip/MDS1951
+polarity: N
+package: MC_SO8
+pkg_page: 5
+revision: Jun. 2021. Version 1.3
+family: Magnachip MDS series trench MOSFET
+curves: {'ends': {(3, 172.8, 396.3): (('linear', -75.0, 175.0), ('linear', 0.6, 2.0)), (3, 440.4, 394.6): (('linear', 2.0, 10.0), ('linear', 0.0, 160.0)), (4, 437.4, 168.8): (('linear', 0.0, 30.0), ('linear', 0.0, 700.0)), (4, 165.3, 169.9): (('linear', 0.0, 10.0), ('linear', 0.0, 10.0)), (4, 436.1, 399.7): (('linear', 25.0, 150.0), ('linear', 0.0, 7.0))}, 'temp': '10/4.5 4.5/3.0'}
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//6.0|1|continuous, TA 25 C
+id_70C_A|1|//4.8|1|continuous, TA 70 C
+idm_A|1|//30|1|pulsed
+pd_W|1|//2.5|1|TA 25 C, t < 10 s
+pd_70C_W|1|//1.6|1|TA 70 C, t < 10 s
+eas_J|1|//25|0.001|single pulse
+theta_ja_K_W|1|//50|1|junction to ambient, steady state
+theta_jc_K_W|1|//25|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.9/3.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+rds_on_10V_mohm|2|/37/45|1|VGS 10 V, ID 4.5 A, TJ 25 C
+rds_on_mohm|2|/44/55|1|VGS 4.5 V, ID 3 A, TJ 25 C
+gfs_S|2|/11/|1|VDS 10 V, ID 3.3 A
+body_diode_vf_V|2|/0.7/1.1|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/420/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/25/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/50/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/9.0/10.5|1|VDS 30 V, ID 4.5 A, VGS 10 V
+qg_nC|2|/4.4/|1|VDS 30 V, ID 4.5 A, VGS 4.5 V
+qgs_nC|2|/1.5/|1|VDS 30 V, ID 4.5 A, VGS 10 V
+qgd_nC|2|/2.0/|1|VDS 30 V, ID 4.5 A, VGS 10 V
+td_on_ns|2|/4.5/|1|VDS 30 V, VGS 10 V, RL 6.7 ohm, RG 5 ohm
+tr_ns|2|/20/|1|VDS 30 V, VGS 10 V, RL 6.7 ohm, RG 5 ohm
+td_off_ns|2|/15/|1|VDS 30 V, VGS 10 V, RL 6.7 ohm, RG 5 ohm
+tf_ns|2|/9.5/|1|VDS 30 V, VGS 10 V, RL 6.7 ohm, RG 5 ohm
+trr_ns|2|/21/30|1|IF 4.5 A, di/dt 100 A/us
+qrr_nC|2|/25/|1|IF 4.5 A, di/dt 100 A/us
+
+# MDS3604
+file: magnachip/MDS3604
+polarity: P
+package: MC_SO8
+pkg_page: 5
+revision: Jul. 2021. Version 1.4
+family: Magnachip MDS series trench MOSFET
+curves: {'ends': {(3, 181.8, 396.1): (('linear', -50.0, 150.0), ('linear', 0.6, 1.8)), (3, 450.3, 397.6): (('linear', 2.0, 10.0), ('linear', 5.0, 30.0)), (4, 171.3, 171.3): (('linear', 0.0, 40.0), ('linear', 0.0, 10.0)), (4, 443.3, 398.6): (('linear', 25.0, 150.0), ('linear', 0.0, 16.0))}, 'temp': '10/12'}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±25|1|TA 25 C
+id_A|1|//17.1|1|continuous, TC 25 C
+id_tc70_A|1|//13.7|1|continuous, TC 70 C
+idsm_A|1|//12.1|1|continuous, TA 25 C
+idsm_70C_A|1|//9.7|1|continuous, TA 70 C
+idm_A|1|//48.4|1|pulsed
+pd_tc25_W|1|//5.0|1|TC 25 C
+pd_tc70_W|1|//3.2|1|TC 70 C
+pdsm_W|1|//2.5|1|TA 25 C
+pdsm_70C_W|1|//1.6|1|TA 70 C
+eas_J|1|//84.5|0.001|single pulse
+theta_ja_K_W|1|//50|1|junction to ambient
+theta_jc_K_W|1|//25|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.8/3.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 25 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+rds_on_mohm|2|/8.6/10|1|VGS 20 V, ID 12 A, TJ 25 C
+rds_on_10V_mohm|2|/10/12.1|1|VGS 10 V, ID 12 A, TJ 25 C
+rds_on_5V_mohm|2|/14.6/18.3|1|VGS 5 V, ID 10 A, TJ 25 C
+gfs_S|2|/25.5/|1|VDS 5 V, ID 10 A
+body_diode_vf_V|2|/0.73/1.0|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1433/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/212/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/338/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/30.5/|1|VDS 15 V, ID 12 A, VGS 10 V
+qgs_nC|2|/5.2/|1|VDS 15 V, ID 12 A, VGS 10 V
+qgd_nC|2|/7.0/|1|VDS 15 V, ID 12 A, VGS 10 V
+td_on_ns|2|/15.2/|1|VDS 15 V, VGS 10 V, RL 1.25 ohm, RG 3 ohm
+tr_ns|2|/12.9/|1|VDS 15 V, VGS 10 V, RL 1.25 ohm, RG 3 ohm
+td_off_ns|2|/50.6/|1|VDS 15 V, VGS 10 V, RL 1.25 ohm, RG 3 ohm
+tf_ns|2|/34.6/|1|VDS 15 V, VGS 10 V, RL 1.25 ohm, RG 3 ohm
+trr_ns|2|/38.5/|1|IF 12 A, di/dt 100 A/us
+qrr_nC|2|/35.9/|1|IF 12 A, di/dt 100 A/us
+
+# MDS3753E
+file: magnachip/MDS3753E
+polarity: P
+package: MC_SO8
+pkg_page: 5
+revision: Rev 1.3
+family: Magnachip MDS series trench MOSFET
+curves: {'ends': {(3, 174.4, 405.1): (('linear', -50.0, 150.0), ('linear', 0.6, 1.8)), (3, 429.9, 408.5): (('linear', 2.0, 10.0), ('linear', 0.0, 100.0)), (3, 168.9, 619.3): (('linear', 0.0, 5.0), ('linear', 0.0, 20.0)), (4, 166.1, 173.2): (('linear', 0.0, 12.0), ('linear', 0.0, 10.0)), (4, 432.5, 400.4): (('linear', 25.0, 150.0), ('linear', 0.0, 10.0))}, 'temp': '10/3.3'}
+vds_max_V|1|//40|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//7.1|1|continuous, TA 25 C
+idm_A|1|//50|1|pulsed
+pd_W|1|//2.5|1|TA 25 C
+eas_J|1|//98|0.001|single pulse
+theta_ja_K_W|1|//50|1|junction to ambient
+theta_jc_K_W|1|//25|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.8/3.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//10|1000|VGS 16 V, VDS 0 V
+idss_uA|2|//10|1|VDS 40 V, VGS 0 V
+rds_on_mohm|2|/20/30|1|VGS 10 V, ID 3.3 A, TJ 25 C
+rds_on_4V5_mohm|2|/27/37|1|VGS 4.5 V, ID 3.3 A, TJ 25 C
+gfs_S|2|/14/|1|VDS 10 V, ID 3.3 A
+body_diode_vf_V|2|/0.81/1.2|1|IS 4.7 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1423/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/129/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/221/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/32.7/|1|VDS 32 V, ID 4.7 A, VGS 10 V
+qgs_nC|2|/4.1/|1|VDS 32 V, ID 4.7 A, VGS 10 V
+qgd_nC|2|/7.4/|1|VDS 32 V, ID 4.7 A, VGS 10 V
+td_on_ns|2|/14.7/|1|VDS 20 V, VGS 10 V, ID 3.3 A, RG 4.7 ohm
+tr_ns|2|/7.1/|1|VDS 20 V, VGS 10 V, ID 3.3 A, RG 4.7 ohm
+td_off_ns|2|/44.2/|1|VDS 20 V, VGS 10 V, ID 3.3 A, RG 4.7 ohm
+tf_ns|2|/9.0/|1|VDS 20 V, VGS 10 V, ID 3.3 A, RG 4.7 ohm
+trr_ns|2|/34/|1|IF 4.7 A, di/dt 100 A/us
+qrr_nC|2|/36.5/|1|IF 4.7 A, di/dt 100 A/us
+
+# MDS5601
+file: magnachip/MDS5601
+polarity: N
+package: MC_SO8_DUAL
+pkg_page: 5
+revision: Jul. 2021. Version 1.2
+family: Magnachip MDS series trench MOSFET
+ambiguity: document|crss_pF|the table prints a minimum of 98 pF above its typical value of 97 pF|typical and maximum only
+curves: {'ends': {(3, 437.7, 177.9): (('linear', 0.0, 25.0), ('linear', 0.0, 20.0)), (3, 174.3, 404.9): (('linear', -50.0, 150.0), ('linear', 0.6, 1.8)), (3, 436.9, 404.6): (('linear', 2.0, 10.0), ('linear', 0.0, 100.0)), (3, 174.6, 620.1): (('linear', 1.0, 5.0), ('linear', 0.0, 20.0)), (4, 164.5, 173.2): (('linear', 0.0, 20.0), ('linear', 0.0, 10.0)), (4, 433.1, 398.3): (('linear', 25.0, 150.0), ('linear', 0.0, 16.0))}, 'temp': '10/5.8'}
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//12.9|1|continuous, TC 25 C
+id_tc70_A|1|//10.4|1|continuous, TC 70 C
+idsm_A|1|//10.0|1|continuous, TA 25 C, t < 10 s
+idsm_70C_A|1|//8.0|1|continuous, TA 70 C, t < 10 s
+idm_A|1|//40|1|pulsed
+pd_tc25_W|1|//3.13|1|TC 25 C
+pd_tc70_W|1|//2.0|1|TC 70 C
+pdsm_W|1|//2.0|1|TA 25 C, t < 10 s
+pdsm_70C_W|1|//1.28|1|TA 70 C, t < 10 s
+eas_J|1|//32|0.001|single pulse
+theta_ja_K_W|1|//62.5|1|junction to ambient
+theta_jc_K_W|1|//40|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.3/2.0/2.7|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+idss_55C_uA|2|//5|1|VDS 30 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|2|/9.5/10.5|1|VGS 10 V, ID 9 A, TJ 25 C
+rds_on_10V_125C_mohm|2|/14.3/18.8|1|VGS 10 V, ID 9 A, TJ 125 C
+rds_on_mohm|2|/13.1/16.1|1|VGS 4.5 V, ID 7 A, TJ 25 C
+gfs_S|2|/35/|1|VDS 10 V, ID 9 A
+body_diode_vf_V|2|/0.72/1.0|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|682/975/1268|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/97/126|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|143/204/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|11.0/15.7/20.4|1|VDS 15 V, ID 9 A, VGS 10 V
+qg_nC|2|5.4/7.7/10.0|1|VDS 15 V, ID 9 A, VGS 4.5 V
+qgs_nC|2|/3.4/|1|VDS 15 V, ID 9 A, VGS 10 V
+qgd_nC|2|/2.5/|1|VDS 15 V, ID 9 A, VGS 10 V
+td_on_ns|2|/5.9/|1|VDS 15 V, VGS 10 V, RL 1.5 ohm, RG 3 ohm
+tr_ns|2|/21.3/|1|VDS 15 V, VGS 10 V, RL 1.5 ohm, RG 3 ohm
+td_off_ns|2|/21.4/|1|VDS 15 V, VGS 10 V, RL 1.5 ohm, RG 3 ohm
+tf_ns|2|/12.4/|1|VDS 15 V, VGS 10 V, RL 1.5 ohm, RG 3 ohm
+trr_ns|2|/27.2/|1|IF 9 A, di/dt 100 A/us
+qrr_nC|2|/11.5/|1|IF 9 A, di/dt 100 A/us
+rg_ohm|2|/1.6/3.0|1|f 1 MHz
+
+# MDS5951
+file: magnachip/MDS5951
+polarity: N
+package: MC_SO8_DUAL
+pkg_page: 5
+revision: Jun. 2021. Version 2.2
+family: Magnachip MDS series trench MOSFET
+curves: {'ends': {(3, 172.8, 396.3): (('linear', -75.0, 175.0), ('linear', 0.6, 2.0)), (3, 440.4, 394.6): (('linear', 2.0, 10.0), ('linear', 0.0, 160.0)), (4, 437.4, 168.8): (('linear', 0.0, 30.0), ('linear', 0.0, 700.0)), (4, 165.3, 169.9): (('linear', 0.0, 10.0), ('linear', 0.0, 10.0)), (4, 437.7, 399.4): (('linear', 25.0, 150.0), ('linear', 0.0, 5.0))}, 'temp': '10/4.5 4.5/3.0'}
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//4.5|1|continuous, TA 25 C
+id_70C_A|1|//3.6|1|continuous, TA 70 C
+idm_A|1|//20|1|pulsed
+pd_W|1|//2.0|1|TA 25 C
+pd_70C_W|1|//1.28|1|TA 70 C
+theta_ja_K_W|1|//62.5|1|junction to ambient, steady state
+theta_jc_K_W|1|//34.0|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/2.0/3.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+rds_on_10V_mohm|2|/38/50|1|VGS 10 V, ID 4.5 A, TJ 25 C
+rds_on_mohm|2|/46/60|1|VGS 4.5 V, ID 3 A, TJ 25 C
+gfs_S|2|/11/|1|VDS 10 V, ID 3.3 A
+body_diode_vf_V|2|/0.7/1.1|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/420/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/25/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/50/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/9.0/10.5|1|VDS 30 V, ID 4.5 A, VGS 10 V
+qg_nC|2|/4.4/|1|VDS 30 V, ID 4.5 A, VGS 4.5 V
+qgs_nC|2|/1.5/|1|VDS 30 V, ID 4.5 A, VGS 10 V
+qgd_nC|2|/2.0/|1|VDS 30 V, ID 4.5 A, VGS 10 V
+td_on_ns|2|/4.5/|1|VDS 30 V, VGS 10 V, RL 6.7 ohm, RG 5 ohm
+tr_ns|2|/20/|1|VDS 30 V, VGS 10 V, RL 6.7 ohm, RG 5 ohm
+td_off_ns|2|/15/|1|VDS 30 V, VGS 10 V, RL 6.7 ohm, RG 5 ohm
+tf_ns|2|/9.5/|1|VDS 30 V, VGS 10 V, RL 6.7 ohm, RG 5 ohm
+trr_ns|2|/21/30|1|IF 4.5 A, di/dt 100 A/us
+qrr_nC|2|/25/|1|IF 4.5 A, di/dt 100 A/us
+
+# MDU10N070RH
+file: magnachip/MDU10N070RH
+polarity: N
+package: MC_PDFN56
+pkg_page: 5
+revision: Jul. 2021. Ver. 1.4
+family: Magnachip MDU series trench MOSFET
+curves: {'ends': {(3, 435.3, 179.6): (('linear', 10.0, 50.0), ('linear', 4.0, 9.0)), (3, 174.7, 401.7): (('linear', -50.0, 150.0), ('linear', 0.2, 2.4)), (3, 435.6, 401.5): (('linear', 2.0, 10.0), ('linear', 0.0, 30.0)), (3, 177.3, 637.1): (('linear', 0.0, 5.0), ('linear', 0.0, 50.0)), (4, 172.1, 182.0): (('linear', 0.0, 70.0), ('linear', 0.0, 10.0))}, 'temp': '10/20.0', 'skip': {'cap': 'A capacitance curve could not be followed to the end of the figure.'}}
+vds_max_V|1|//100|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_silicon_A|1|//85|1|continuous, TC 25 C, silicon limited
+id_A|1|//53|1|continuous, TC 25 C, package limited
+id_tc100_A|1|//54|1|continuous, TC 100 C, silicon limited
+idsm_A|1|//19|1|continuous, TA 25 C
+idm_A|1|//212|1|pulsed
+pd_tc25_W|1|//119|1|TC 25 C
+pd_tc100_W|1|//47|1|TC 100 C
+pdsm_W|1|//5.5|1|TA 25 C, t < 10 s
+eas_J|1|//84|0.001|single pulse
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.2//2.2|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 100 V, VGS 0 V
+rds_on_mohm|2|/5.9/7.4|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_4V5_mohm|2|/7.0/9.1|1|VGS 4.5 V, ID 15 A, TJ 25 C
+gfs_S|2|/92/|1|VDS 10 V, ID 20 A
+body_diode_vf_V|2|/0.8/1.2|1|IS 20 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/4140/|1|VDS 40 V, VGS 0 V, f 1 MHz
+crss_pF|2|/31/|1|VDS 40 V, VGS 0 V, f 1 MHz
+coss_pF|2|/586/|1|VDS 40 V, VGS 0 V, f 1 MHz
+qg_nC|2|/63/|1|VDS 50 V, ID 20 A, VGS 10 V
+qgs_nC|2|/10/|1|VDS 50 V, ID 20 A, VGS 10 V
+qgd_nC|2|/10/|1|VDS 50 V, ID 20 A, VGS 10 V
+td_on_ns|2|/13.5/|1|VDS 50 V, VGS 10 V, ID 20 A, RG 3 ohm
+tr_ns|2|/12/|1|VDS 50 V, VGS 10 V, ID 20 A, RG 3 ohm
+td_off_ns|2|/61/|1|VDS 50 V, VGS 10 V, ID 20 A, RG 3 ohm
+tf_ns|2|/8.8/|1|VDS 50 V, VGS 10 V, ID 20 A, RG 3 ohm
+trr_ns|2|/70/|1|IF 20 A, di/dt 100 A/us
+qrr_nC|2|/183/|1|IF 20 A, di/dt 100 A/us
+rg_ohm|2|/3.0/|1|f 1 MHz
+is_A|2|//53|1|continuous body diode current
+theta_ja_K_W|1|//50.0|1|junction to ambient, steady state, on a 74.2 x 74.2 mm copper buried FR4 board, 4.5 x 6.0 mm drain paddle
+theta_jc_K_W|1|//1.05|1|junction to case
+
+# MDU1514
+file: magnachip/MDU1514
+polarity: N
+package: MC_PDFN56
+pkg_page: 5
+revision: Jul. 2021. Version 1.4
+family: Magnachip MDU series trench MOSFET
+curves: {'ends': {(3, 438.3, 169.3): (('linear', 0.0, 25.0), ('linear', 0.0, 15.0)), (3, 174.8, 390.1): (('linear', -50.0, 150.0), ('linear', 0.6, 1.8)), (3, 439.9, 389.5): (('linear', 2.0, 10.0), ('linear', 0.0, 100.0)), (3, 170.5, 624.7): (('linear', 0.0, 5.0), ('linear', 0.0, 16.0)), (4, 170.4, 180.1): (('linear', 0.0, 20.0), ('linear', 0.0, 10.0)), (4, 435.4, 401.3): (('linear', 25.0, 150.0), ('linear', 0.0, 80.0))}, 'temp': '10/16.0'}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//66.3|1|continuous, TC 25 C
+id_tc70_A|1|//53.0|1|continuous, TC 70 C
+idsm_A|1|//22.8|1|continuous, TA 25 C, t < 10 s
+idsm_70C_A|1|//18.2|1|continuous, TA 70 C, t < 10 s
+idm_A|1|//100|1|pulsed
+pd_tc25_W|1|//46.2|1|TC 25 C
+pd_tc70_W|1|//29.6|1|TC 70 C
+pdsm_W|1|//5.5|1|TA 25 C, t < 10 s
+pdsm_70C_W|1|//3.5|1|TA 70 C, t < 10 s
+eas_J|1|//79.0|0.001|single pulse
+theta_ja_K_W|1|//22.7|1|junction to ambient
+theta_jc_K_W|1|//2.7|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.3/1.9/2.7|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+idss_55C_uA|2|//5|1|VDS 30 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|2|/5.2/6.0|1|VGS 10 V, ID 18 A, TJ 25 C
+rds_on_10V_125C_mohm|2|/7.5/8.7|1|VGS 10 V, ID 18 A, TJ 125 C
+rds_on_mohm|2|/7.5/9.0|1|VGS 4.5 V, ID 14 A, TJ 25 C
+gfs_S|2|/33/|1|VDS 5 V, ID 10 A
+body_diode_vf_V|2|/0.8/1.1|1|IS 18 A, VGS 0 V, TJ 25 C
+ciss_pF|2|913/1217/1521|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|89/119/149|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|186/248/310|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|14.3/19/23.8|1|VDS 15 V, ID 18 A, VGS 10 V
+qg_nC|2|6.6/8.8/11.0|1|VDS 15 V, ID 18 A, VGS 4.5 V
+qgs_nC|2|/3/|1|VDS 15 V, ID 18 A, VGS 10 V
+qgd_nC|2|/2.8/|1|VDS 15 V, ID 18 A, VGS 10 V
+td_on_ns|2|/7.9/|1|VDS 15 V, VGS 10 V, ID 18 A, RG 3 ohm
+tr_ns|2|/11.5/|1|VDS 15 V, VGS 10 V, ID 18 A, RG 3 ohm
+td_off_ns|2|/27.0/|1|VDS 15 V, VGS 10 V, ID 18 A, RG 3 ohm
+tf_ns|2|/8.3/|1|VDS 15 V, VGS 10 V, ID 18 A, RG 3 ohm
+trr_ns|2|/24.5/36.8|1|IF 18 A, di/dt 100 A/us
+qrr_nC|2|/16.7/25.1|1|IF 18 A, di/dt 100 A/us
+rg_ohm|2|1.0/2.0/2.8|1|f 1 MHz
+
+# MDU1517
+file: magnachip/MDU1517
+polarity: N
+package: MC_PDFN56
+pkg_page: 5
+revision: Jan. 2024. Version 1.6
+family: Magnachip MDU series trench MOSFET
+curves: {'ends': {(3, 435.3, 167.1): (('linear', 0.0, 60.0), ('linear', 0.0, 8.0)), (3, 168.8, 389.3): (('linear', -50.0, 150.0), ('linear', 0.6, 1.8)), (3, 435.5, 391.6): (('linear', 2.0, 10.0), ('linear', 0.0, 100.0)), (3, 168.2, 621.4): (('linear', 0.0, 5.0), ('linear', 0.0, 18.0)), (3, 434.4, 622.8): (('linear', 0.3, 1.0), ('log', 0.1, 100.0)), (4, 169.6, 183.7): (('linear', 0.0, 44.0), ('linear', 0.0, 10.0)), (4, 434.0, 404.1): (('linear', 25.0, 150.0), ('linear', 0.0, 120.0)), (4, 434.0, 403.6): (('linear', 25.0, 150.0), ('linear', 0.0, 120.0))}, 'temp': '10/20.0'}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//100.0|1|continuous, TC 25 C
+id_tc70_A|1|//96.0|1|continuous, TC 70 C
+idsm_A|1|//32.9|1|continuous, TA 25 C, t < 10 s
+idsm_70C_A|1|//26.2|1|continuous, TA 70 C, t < 10 s
+idm_A|1|//400|1|pulsed
+pd_tc25_W|1|//73.5|1|TC 25 C
+pd_tc70_W|1|//47.0|1|TC 70 C
+pdsm_W|1|//5.5|1|TA 25 C, t < 10 s
+pdsm_70C_W|1|//3.5|1|TA 70 C, t < 10 s
+eas_J|1|//187|0.001|single pulse
+theta_ja_K_W|1|//22.7|1|junction to ambient
+theta_jc_K_W|1|//1.7|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.3/1.9/2.7|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+idss_55C_uA|2|//5|1|VDS 30 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|2|/2.5/2.9|1|VGS 10 V, ID 26 A, TJ 25 C
+rds_on_10V_125C_mohm|2|/3.6/4.2|1|VGS 10 V, ID 26 A, TJ 125 C
+rds_on_mohm|2|/3.7/4.4|1|VGS 4.5 V, ID 21 A, TJ 25 C
+gfs_S|2|/46/|1|VDS 5 V, ID 10 A
+body_diode_vf_V|2|/0.8/1.1|1|IS 26 A, VGS 0 V, TJ 25 C
+ciss_pF|2|1891/2521/3151|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|186/248/310|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|398/531/664|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|31.1/41.5/51.9|1|VDS 15 V, ID 26 A, VGS 10 V
+qg_nC|2|14.9/19.8/24.8|1|VDS 15 V, ID 26 A, VGS 4.5 V
+qgs_nC|2|/8.1/|1|VDS 15 V, ID 26 A, VGS 10 V
+qgd_nC|2|/7.9/|1|VDS 15 V, ID 26 A, VGS 10 V
+td_on_ns|2|/12.6/|1|VDS 15 V, VGS 10 V, ID 26 A, RG 3 ohm
+tr_ns|2|/12.1/|1|VDS 15 V, VGS 10 V, ID 26 A, RG 3 ohm
+td_off_ns|2|/42.6/|1|VDS 15 V, VGS 10 V, ID 26 A, RG 3 ohm
+tf_ns|2|/11.2/|1|VDS 15 V, VGS 10 V, ID 26 A, RG 3 ohm
+trr_ns|2|/29.9/44.9|1|IF 26 A, di/dt 100 A/us
+qrr_nC|2|/21.4/32.1|1|IF 26 A, di/dt 100 A/us
+rg_ohm|2|/1.0/2.0|1|f 1 MHz
+
+# MDU1721VRH
+file: magnachip/MDU1721VRH
+polarity: N
+package: MC_PDFN56
+pkg_page: 5
+revision: Mar. 2024. v1.8
+family: Magnachip MDU series trench MOSFET
+curves: {'ends': {(3, 438.2, 166.3): (('linear', 0.0, 100.0), ('linear', 0.5, 1.5)), (3, 174.7, 390.2): (('linear', -50.0, 150.0), ('linear', 0.6, 1.8)), (3, 437.2, 389.7): (('linear', 2.0, 10.0), ('linear', 0.0, 10.0)), (3, 174.0, 623.3): (('linear', 0.0, 5.0), ('linear', 0.0, 16.0)), (4, 174.3, 184.2): (('linear', 0.0, 110.0), ('linear', 0.0, 10.0)), (4, 444.0, 401.3): (('linear', 25.0, 150.0), ('linear', 0.0, 220.0))}, 'temp': '10/50.0'}
+vds_max_V|1|//40|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_silicon_A|1|//204.1|1|continuous, TC 25 C, silicon limited
+id_A|1|//100.0|1|continuous, TC 25 C, package limited
+id_tc100_A|1|//129.1|1|continuous, TC 100 C, silicon limited
+idsm_A|1|//32.9|1|continuous, TA 25 C
+idm_A|1|//400.0|1|pulsed
+pd_tc25_W|1|//96.2|1|TC 25 C
+pd_tc100_W|1|//38.5|1|TC 100 C
+pdsm_W|1|//2.5|1|TA 25 C, t < 10 s
+eas_J|1|//450|0.001|single pulse
+theta_ja_K_W|1|//50|1|junction to ambient
+theta_jc_K_W|1|//1.3|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0//3.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 32 V, VGS 0 V
+rds_on_mohm|2|/1.1/1.4|1|VGS 10 V, ID 50 A, TJ 25 C
+gfs_S|2|/120/|1|VDS 10 V, ID 50 A
+body_diode_vf_V|2|/0.80/1.2|1|IS 50 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/7,450/|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|2|/200/|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|2|/1,850/|1|VDS 20 V, VGS 0 V, f 1 MHz
+qg_nC|2|/113.8/|1|VDS 20 V, ID 50 A, VGS 10 V
+qgs_nC|2|/23.3/|1|VDS 20 V, ID 50 A, VGS 10 V
+qgd_nC|2|/18.6/|1|VDS 20 V, ID 50 A, VGS 10 V
+td_on_ns|2|/24.0/|1|VDS 20 V, VGS 10 V, ID 50 A, RG 3 ohm
+tr_ns|2|/16.1/|1|VDS 20 V, VGS 10 V, ID 50 A, RG 3 ohm
+td_off_ns|2|/92.3/|1|VDS 20 V, VGS 10 V, ID 50 A, RG 3 ohm
+tf_ns|2|/30.0/|1|VDS 20 V, VGS 10 V, ID 50 A, RG 3 ohm
+trr_ns|2|/61.0/|1|IF 50 A, di/dt 100 A/us
+qrr_nC|2|/92.0/|1|IF 50 A, di/dt 100 A/us
+rg_ohm|2|/1.30/|1|f 1 MHz
+
+# MDU1931VRH
+file: magnachip/MDU1931VRH
+polarity: N
+package: MC_PDFN56
+pkg_page: 5
+revision: Feb.2024.Rev.1.7
+family: Magnachip MDU series trench MOSFET
+curves: {'ends': {(3, 438.2, 166.3): (('linear', 0.0, 100.0), ('linear', 2.0, 4.0)), (3, 174.7, 390.2): (('linear', -50.0, 150.0), ('linear', 0.6, 1.8)), (3, 437.2, 389.7): (('linear', 4.0, 10.0), ('linear', 0.0, 10.0)), (3, 174.0, 625.1): (('linear', 0.0, 8.0), ('linear', 0.0, 90.0)), (4, 174.3, 184.2): (('linear', 0.0, 70.0), ('linear', 0.0, 10.0)), (4, 444.0, 402.0): (('linear', 25.0, 150.0), ('linear', 0.0, 140.0))}, 'temp': '10/50.0'}
+vds_max_V|1|//80|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_silicon_A|1|//127.2|1|continuous, TC 25 C, silicon limited
+id_A|1|//100.0|1|continuous, TC 25 C, package limited
+id_tc100_A|1|//80.5|1|continuous, TC 100 C
+idsm_A|1|//20.5|1|continuous, TA 25 C
+idm_A|1|//400.0|1|pulsed
+pd_tc25_W|1|//96.2|1|TC 25 C
+pd_tc100_W|1|//38.5|1|TC 100 C
+pdsm_W|1|//2.5|1|TA 25 C, t < 10 s
+eas_J|1|//242|0.001|single pulse
+theta_ja_K_W|1|//50|1|junction to ambient
+theta_jc_K_W|1|//1.4|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|80//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.0//4.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 72 V, VGS 0 V
+rds_on_mohm|2|/2.9/3.6|1|VGS 10 V, ID 50 A, TJ 25 C
+gfs_S|2|/80.0/|1|VDS 10 V, ID 50 A
+body_diode_vf_V|2|/0.80/1.2|1|IS 50 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/4,630/|1|VDS 40 V, VGS 0 V, f 1 MHz
+crss_pF|2|/40/|1|VDS 40 V, VGS 0 V, f 1 MHz
+coss_pF|2|/1,050/|1|VDS 40 V, VGS 0 V, f 1 MHz
+qg_nC|2|/68.5/|1|VDS 40 V, ID 50 A, VGS 10 V
+qgs_nC|2|/18.2/|1|VDS 40 V, ID 50 A, VGS 10 V
+qgd_nC|2|/15.7/|1|VDS 40 V, ID 50 A, VGS 10 V
+td_on_ns|2|/19.6/|1|VDS 40 V, VGS 10 V, ID 50 A, RG 3 ohm
+tr_ns|2|/41.0/|1|VDS 40 V, VGS 10 V, ID 50 A, RG 3 ohm
+td_off_ns|2|/30.3/|1|VDS 40 V, VGS 10 V, ID 50 A, RG 3 ohm
+tf_ns|2|/18.9/|1|VDS 40 V, VGS 10 V, ID 50 A, RG 3 ohm
+trr_ns|2|/60.0/|1|IF 50 A, di/dt 100 A/us
+qrr_nC|2|/110.0/|1|IF 50 A, di/dt 100 A/us
+rg_ohm|2|/2.0/|1|f 1 MHz
+
+# MDU3603
+file: magnachip/MDU3603
+polarity: P
+package: MC_PDFN56
+pkg_page: 5
+revision: Jul. 2021. Version 1.3
+family: Magnachip MDU series trench MOSFET
+curves: {'ends': {(3, 181.8, 396.1): (('linear', -50.0, 150.0), ('linear', 0.6, 1.8)), (3, 449.5, 397.1): (('linear', 2.0, 10.0), ('linear', 5.0, 30.0)), (4, 171.3, 171.3): (('linear', 0.0, 50.0), ('linear', 0.0, 10.0)), (4, 441.9, 398.3): (('linear', 25.0, 150.0), ('linear', 0.0, 80.0))}, 'temp': '10/12'}
+vds_max_V|1|//30|1|TJ 25 C
+vgs_max_V|1|//±25|1|TJ 25 C
+id_silicon_A|1|//67.0|1|continuous, TC 25 C, silicon limited
+id_A|1|//43.5|1|continuous, TC 25 C, package limited
+id_tc70_A|1|//53.6|1|continuous, TC 70 C
+idsm_A|1|//13.4|1|continuous, TA 25 C
+idsm_70C_A|1|//10.7|1|continuous, TA 70 C
+idm_A|1|//120|1|pulsed
+pd_tc25_W|1|//62.5|1|TC 25 C
+pd_tc70_W|1|//40.0|1|TC 70 C
+pdsm_W|1|//2.5|1|TA 25 C
+pdsm_70C_W|1|//1.6|1|TA 70 C
+eas_J|1|//112.5|0.001|single pulse
+theta_ja_K_W|1|//50|1|junction to ambient
+theta_jc_K_W|1|//2|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.8/3.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 25 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+rds_on_mohm|2|/6.4/7.5|1|VGS 20 V, ID 12 A, TJ 25 C
+rds_on_10V_mohm|2|/7.5/9.1|1|VGS 10 V, ID 12 A, TJ 25 C
+rds_on_5V_mohm|2|/10.8/13.6|1|VGS 5 V, ID 10 A, TJ 25 C
+gfs_S|2|/34/|1|VDS 5 V, ID 10 A
+body_diode_vf_V|2|/0.71/1.0|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1788/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/268/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/445/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/38.4/|1|VDS 15 V, ID 12 A, VGS 10 V
+qgs_nC|2|/5.9/|1|VDS 15 V, ID 12 A, VGS 10 V
+qgd_nC|2|/8.2/|1|VDS 15 V, ID 12 A, VGS 10 V
+td_on_ns|2|/15.3/|1|VDS 15 V, VGS 10 V, RL 1.25 ohm, RG 3 ohm
+tr_ns|2|/13.0/|1|VDS 15 V, VGS 10 V, RL 1.25 ohm, RG 3 ohm
+td_off_ns|2|/61.6/|1|VDS 15 V, VGS 10 V, RL 1.25 ohm, RG 3 ohm
+tf_ns|2|/53.2/|1|VDS 15 V, VGS 10 V, RL 1.25 ohm, RG 3 ohm
+trr_ns|2|/42.3/|1|IF 12 A, di/dt 100 A/us
+qrr_nC|2|/40.7/|1|IF 12 A, di/dt 100 A/us
+
+# MDV10N1K1
+file: magnachip/MDV10N1K1
+polarity: N
+package: MC_PDFN33_OUTLINE
+pkg_page: 5
+revision: Jul. 2021. Version 1.3
+family: Magnachip MDV series trench MOSFET
+curves: {'ends': {(3, 441.3, 166.9): (('linear', 0.0, 12.0), ('linear', 60.0, 120.0)), (3, 174.7, 390.2): (('linear', -50.0, 150.0), ('linear', 0.2, 2.4)), (3, 438.4, 388.8): (('linear', 2.0, 10.0), ('linear', 0.0, 300.0)), (3, 174.7, 626.2): (('linear', 0.0, 8.0), ('linear', 0.0, 25.0)), (4, 172.1, 182.3): (('linear', 0.0, 10.0), ('linear', 0.0, 10.0)), (4, 430.7, 406.2): (('linear', 25.0, 150.0), ('linear', 0.0, 15.0))}, 'temp': '10/10.0'}
+vds_max_V|1|//100|1|TC 25 C
+vgs_max_V|1|//±20|1|TC 25 C
+id_A|1|//12.3|1|continuous, TC 25 C
+id_tc70_A|1|//9.9|1|continuous, TC 70 C
+idm_A|1|//49|1|pulsed
+pd_tc25_W|1|//36.8|1|TC 25 C
+pd_tc70_W|1|//23.5|1|TC 70 C
+eas_J|1|//14|0.001|single pulse
+theta_ja_K_W|1|//36|1|junction to ambient
+theta_jc_K_W|1|//3.4|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/2.0/3.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 80 V, VGS 0 V
+rds_on_mohm|2|/90/110|1|VGS 10 V, ID 10 A, TJ 25 C
+rds_on_6V_mohm|2|/96/116|1|VGS 6 V, ID 10 A, TJ 25 C
+gfs_S|2|/17/|1|VDS 10 V, ID 10 A
+body_diode_vf_V|2|/0.75/1.2|1|IS 10 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/450/|1|VDS 40 V, VGS 0 V, f 1 MHz
+crss_pF|2|/20/|1|VDS 40 V, VGS 0 V, f 1 MHz
+coss_pF|2|/50/|1|VDS 40 V, VGS 0 V, f 1 MHz
+qg_nC|2|/9.0/|1|VDS 50 V, ID 10 A, VGS 10 V
+qgs_nC|2|/2.4/|1|VDS 50 V, ID 10 A, VGS 10 V
+qgd_nC|2|/1.5/|1|VDS 50 V, ID 10 A, VGS 10 V
+td_on_ns|2|/6.6/|1|VDS 50 V, VGS 10 V, ID 10 A, RG 3 ohm
+tr_ns|2|/10.1/|1|VDS 50 V, VGS 10 V, ID 10 A, RG 3 ohm
+td_off_ns|2|/17.0/|1|VDS 50 V, VGS 10 V, ID 10 A, RG 3 ohm
+tf_ns|2|/6.5/|1|VDS 50 V, VGS 10 V, ID 10 A, RG 3 ohm
+trr_ns|2|/42.0/|1|IF 10 A, di/dt 100 A/us
+qrr_nC|2|/69.0/|1|IF 10 A, di/dt 100 A/us
+
+# MDV1522
+file: magnachip/MDV1522
+polarity: N
+package: MC_PDFN33
+pkg_page: 5
+revision: Nov. 2022. Version1.4
+family: Magnachip MDV series trench MOSFET
+curves: {'ends': {(3, 178.2, 397.5): (('linear', -50.0, 150.0), ('linear', 0.6, 1.8)), (3, 437.5, 393.9): (('linear', 2.0, 10.0), ('linear', 0.0, 40.0)), (3, 172.1, 615.4): (('linear', 0.0, 5.0), ('linear', 0.0, 16.0)), (4, 176.6, 181.9): (('linear', 0.0, 35.0), ('linear', 0.0, 10.0)), (4, 439.4, 397.0): (('linear', 25.0, 150.0), ('linear', 0.0, 70.0))}, 'temp': '10/16'}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//34.0|1|continuous, TC 25 C, package limited
+id_silicon_A|1|//59.2|1|continuous, TC 25 C, silicon limited
+id_tc70_A|1|//47.6|1|continuous, TC 70 C
+idsm_A|1|//19.9|1|continuous, TA 25 C, t < 10 s
+idsm_70C_A|1|//16.0|1|continuous, TA 70 C, t < 10 s
+idm_A|1|//136|1|pulsed
+pd_tc25_W|1|//27.7|1|TC 25 C
+pd_tc70_W|1|//17.7|1|TC 70 C
+pdsm_W|1|//3.4|1|TA 25 C, t < 10 s
+pdsm_70C_W|1|//2.2|1|TA 70 C, t < 10 s
+eas_J|1|//136|0.001|single pulse
+theta_ja_K_W|1|//36|1|junction to ambient
+theta_jc_K_W|1|//4.5|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.3/1.9/2.7|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+idss_55C_uA|2|//5|1|VDS 30 V, VGS 0 V, TJ 55 C
+rds_on_mohm|2|/4.3/4.9|1|VGS 10 V, ID 16 A, TJ 25 C
+rds_on_4V5_mohm|2|/5.7/6.8|1|VGS 4.5 V, ID 13 A, TJ 25 C
+rds_on_125C_mohm|2|/6.2/7.1|1|VGS 10 V, ID 16 A, TJ 125 C
+gfs_S|2|/5.7/6.8|1|VDS 5 V, ID 13 A
+body_diode_vf_V|2|/0.80/1.1|1|IS 16 A, VGS 0 V, TJ 25 C
+ciss_pF|2|1295/1850/2404|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|131/188/244|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|260/372/483|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|20.5/29.4/38.2|1|VDS 15 V, ID 16 A, VGS 10 V
+qg_4V5_nC|2|10.0/14.3/18.6|1|VDS 15 V, ID 16 A, VGS 4.5 V
+qgs_nC|2|/5.6/|1|VDS 15 V, ID 16 A, VGS 10 V
+qgd_nC|2|/4.7/|1|VDS 15 V, ID 16 A, VGS 10 V
+td_on_ns|2|/10.5/|1|VDS 15 V, VGS 10 V, ID 16 A, RG 3 ohm
+tr_ns|2|/11.3/|1|VDS 15 V, VGS 10 V, ID 16 A, RG 3 ohm
+td_off_ns|2|/38.2/|1|VDS 15 V, VGS 10 V, ID 16 A, RG 3 ohm
+tf_ns|2|/10.0/|1|VDS 15 V, VGS 10 V, ID 16 A, RG 3 ohm
+trr_ns|2|/29.3/44.0|1|IF 16 A, di/dt 100 A/us
+qrr_nC|2|/20.3/30.4|1|IF 16 A, di/dt 100 A/us
+rg_ohm|2|0.5/0.95/3.0|1|f 1 MHz
+
+# MDV1527
+file: magnachip/MDV1527
+polarity: N
+package: MC_PDFN33
+pkg_page: 5
+revision: Jul. 2021. Version1.4
+family: Magnachip MDV series trench MOSFET
+curves: {'ends': {(3, 438.2, 167.0): (('linear', 5.0, 20.0), ('linear', 5.0, 30.0)), (3, 172.8, 396.3): (('linear', -50.0, 150.0), ('linear', 0.6, 1.8)), (3, 437.5, 394.5): (('linear', 2.0, 10.0), ('linear', 0.0, 40.0)), (3, 172.1, 632.6): (('linear', 0.0, 5.0), ('linear', 0.0, 16.0)), (4, 176.6, 183.4): (('linear', 0.0, 10.0), ('linear', 0.0, 10.0)), (4, 435.4, 400.3): (('linear', 25.0, 150.0), ('linear', 0.0, 40.0))}, 'temp': '10/8'}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_silicon_A|1|//29.0|1|continuous, TC 25 C, silicon limited
+id_A|1|//20|1|continuous, TC 25 C, package limited
+id_tc70_A|1|//20|1|continuous, TC 70 C
+idsm_A|1|//11.0|1|continuous, TA 25 C, t < 10 s
+idsm_70C_A|1|//8.8|1|continuous, TA 70 C, t < 10 s
+idm_A|1|//60|1|pulsed
+pd_tc25_W|1|//23.5|1|TC 25 C
+pd_tc70_W|1|//15.0|1|TC 70 C
+pdsm_W|1|//3.4|1|TA 25 C, t < 10 s
+pdsm_70C_W|1|//2.2|1|TA 70 C, t < 10 s
+eas_J|1|//23|0.001|single pulse
+theta_ja_K_W|1|//36|1|junction to ambient
+theta_jc_K_W|1|//5.3|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.3/1.9/2.7|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+idss_55C_uA|2|//5|1|VDS 30 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|2|/13.8/15.9|1|VGS 10 V, ID 8 A, TJ 25 C
+rds_on_10V_125C_mohm|2|/20.0/23.1|1|VGS 10 V, ID 8 A, TJ 125 C
+rds_on_mohm|2|/19.7/23.7|1|VGS 4.5 V, ID 7 A, TJ 25 C
+gfs_S|2|/13.5/|1|VDS 5 V, ID 8 A
+body_diode_vf_V|2|/0.84/1.1|1|IS 8 A, VGS 0 V, TJ 25 C
+ciss_pF|2|345/493/641|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|33/46/60|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|69/98/128|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|5.6/7.9/10.3|1|VDS 15 V, ID 8 A, VGS 10 V
+qg_nC|2|2.7/3.8/5.0|1|VDS 15 V, ID 8 A, VGS 4.5 V
+qgs_nC|2|/1.6/|1|VDS 15 V, ID 8 A, VGS 10 V
+qgd_nC|2|/1.3/|1|VDS 15 V, ID 8 A, VGS 10 V
+td_on_ns|2|/5.4/|1|VDS 15 V, VGS 10 V, ID 8 A, RG 3 ohm
+tr_ns|2|/3.2/|1|VDS 15 V, VGS 10 V, ID 8 A, RG 3 ohm
+td_off_ns|2|/14.8/|1|VDS 15 V, VGS 10 V, ID 8 A, RG 3 ohm
+tf_ns|2|/3.0/|1|VDS 15 V, VGS 10 V, ID 8 A, RG 3 ohm
+trr_ns|2|/16.8/25.2|1|IF 8 A, di/dt 100 A/us
+qrr_nC|2|/8.4/12.6|1|IF 8 A, di/dt 100 A/us
+rg_ohm|2|1.0/2.8/5.0|1|f 1 MHz
+
+# MDV1951B
+file: magnachip/MDV1951B
+polarity: N
+package: MC_PDFN33
+pkg_page: 5
+revision: Jun. 2021. Version3.2
+family: Magnachip MDV series trench MOSFET
+curves: {'ends': {(3, 174.0, 409.2): (('linear', -75.0, 175.0), ('linear', 0.6, 2.0)), (3, 440.4, 406.4): (('linear', 2.0, 10.0), ('linear', 0.0, 160.0)), (4, 437.4, 168.8): (('linear', 0.0, 30.0), ('linear', 0.0, 700.0)), (4, 165.3, 169.9): (('linear', 0.0, 10.0), ('linear', 0.0, 10.0)), (4, 435.8, 379.0): (('linear', 25.0, 150.0), ('linear', 0.0, 7.0))}, 'temp': '4.5/3.0 10/4.5'}
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_silicon_A|1|//14.6|1|continuous, TC 25 C, silicon limited
+id_A|1|//12.0|1|continuous, TC 25 C, package limited
+id_tc70_A|1|//9.5|1|continuous, TC 70 C
+idsm_A|1|//6.6|1|continuous, TA 25 C, t < 10 s
+idsm_70C_A|1|//5.3|1|continuous, TA 70 C, t < 10 s
+idm_A|1|//48.0|1|pulsed
+pd_tc25_W|1|//24.0|1|TC 25 C
+pd_tc70_W|1|//15.3|1|TC 70 C
+pdsm_W|1|//3.4|1|TA 25 C, t < 10 s
+pdsm_70C_W|1|//2.2|1|TA 70 C, t < 10 s
+eas_J|1|//11.2|0.001|single pulse
+theta_ja_K_W|1|//36|1|junction to ambient
+theta_jc_K_W|1|//5.2|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.9/3.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+rds_on_10V_mohm|2|/37/45|1|VGS 10 V, ID 4.5 A, TJ 25 C
+rds_on_mohm|2|/44/55|1|VGS 4.5 V, ID 3 A, TJ 25 C
+gfs_S|2|/11/|1|VDS 10 V, ID 3.3 A
+body_diode_vf_V|2|/0.7/1.1|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/420/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/25/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/50/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/9.0/10.5|1|VDS 30 V, ID 4.5 A, VGS 10 V
+qg_nC|2|/4.4/|1|VDS 30 V, ID 4.5 A, VGS 4.5 V
+qgs_nC|2|/1.5/|1|VDS 30 V, ID 4.5 A, VGS 10 V
+qgd_nC|2|/2.0/|1|VDS 30 V, ID 4.5 A, VGS 10 V
+td_on_ns|2|/5/|1|VDS 30 V, VGS 10 V, ID 4.4 A, RG 5 ohm
+tr_ns|2|/20/|1|VDS 30 V, VGS 10 V, ID 4.4 A, RG 5 ohm
+td_off_ns|2|/15/|1|VDS 30 V, VGS 10 V, ID 4.4 A, RG 5 ohm
+tf_ns|2|/10/|1|VDS 30 V, VGS 10 V, ID 4.4 A, RG 5 ohm
+trr_ns|2|/21/30|1|IF 4.5 A, di/dt 100 A/us
+qrr_nC|2|/25/|1|IF 4.5 A, di/dt 100 A/us
+rg_ohm|2|/2.5/3.5|1|f 1 MHz
+
+# MDV3604
+file: magnachip/MDV3604
+polarity: P
+package: MC_PDFN33
+pkg_page: 5
+revision: Aug. 2021. Version 1.3
+family: Magnachip MDV series trench MOSFET
+curves: {'ends': {(3, 181.8, 396.1): (('linear', -50.0, 150.0), ('linear', 0.6, 1.8)), (3, 450.3, 397.6): (('linear', 2.0, 10.0), ('linear', 0.0, 30.0)), (4, 171.3, 171.3): (('linear', 0.0, 40.0), ('linear', 0.0, 10.0)), (4, 443.3, 398.6): (('linear', 25.0, 150.0), ('linear', 0.0, 50.0))}, 'temp': '10/12'}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±25|1|TA 25 C
+id_A|1|//20|1|continuous, TC 25 C, package limited
+id_silicon_A|1|//36.1|1|continuous, TC 25 C, silicon limited
+idsm_A|1|//12.6|1|continuous, TA 25 C
+idm_A|1|//32|1|pulsed
+pd_tc25_W|1|//27.7|1|TC 25 C
+pdsm_W|1|//3.4|1|TA 25 C, t < 10 s
+eas_J|1|//84.5|0.001|single pulse
+theta_ja_K_W|1|//36|1|junction to ambient
+theta_jc_K_W|1|//4.5|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.8/3.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 25 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+rds_on_mohm|2|/8.6/10|1|VGS 20 V, ID 12 A, TJ 25 C
+rds_on_10V_mohm|2|/10/12.1|1|VGS 10 V, ID 12 A, TJ 25 C
+rds_on_5V_mohm|2|/14.6/18.3|1|VGS 5 V, ID 10 A, TJ 25 C
+gfs_S|2|/25.5/|1|VDS 5 V, ID 10 A
+body_diode_vf_V|2|/0.71/1.0|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1433/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/212/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/338/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/30.5/|1|VDS 15 V, ID 12 A, VGS 10 V
+qgs_nC|2|/5.2/|1|VDS 15 V, ID 12 A, VGS 10 V
+qgd_nC|2|/7.0/|1|VDS 15 V, ID 12 A, VGS 10 V
+td_on_ns|2|/15.2/|1|VDS 15 V, VGS 10 V, RL 1.25 ohm, RG 3 ohm
+tr_ns|2|/12.9/|1|VDS 15 V, VGS 10 V, RL 1.25 ohm, RG 3 ohm
+td_off_ns|2|/50.6/|1|VDS 15 V, VGS 10 V, RL 1.25 ohm, RG 3 ohm
+tf_ns|2|/34.6/|1|VDS 15 V, VGS 10 V, RL 1.25 ohm, RG 3 ohm
+trr_ns|2|/38.5/|1|IF 12 A, di/dt 100 A/us
+qrr_nC|2|/35.9/|1|IF 12 A, di/dt 100 A/us
+
+# MMD60R360P
+file: magnachip/MMD60R360P
+polarity: N
+package: MC_DPAK
+pkg_page: 8
+revision: May. 2024. Revision 1.4
+family: Magnachip MMD series super junction MOSFET
+vds_max_V|2|//600|1|TC 25 C
+vgs_max_V|2|//±30|1|TC 25 C
+id_A|2|//11|1|continuous, TC 25 C
+id_tc100_A|2|//6.95|1|continuous, TC 100 C
+idm_A|2|//33|1|pulsed
+pd_tc25_W|2|//83|1|TC 25 C
+eas_J|2|//220|0.001|single pulse
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+theta_jc_K_W|2|//1.5|1|junction to case
+theta_ja_K_W|2|//62.5|1|junction to ambient
+bvdss_V|2|600//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2/3/4|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 30 V, VDS 0 V
+idss_uA|2|//1|1|VDS 600 V, VGS 0 V
+rds_on_mohm|2|/0.35/0.38|1000|VGS 10 V, ID 3.8 A, TJ 25 C
+body_diode_vf_V|3|//1.4|1|IS 11 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/890/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/670/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/40/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|3|/28/|1|VDS 480 V, ID 11 A, VGS 10 V
+qgs_nC|3|/7/|1|VDS 480 V, ID 11 A, VGS 10 V
+qgd_nC|3|/10/|1|VDS 480 V, ID 11 A, VGS 10 V
+td_on_ns|3|/18/|1|VDS 300 V, VGS 10 V, ID 11 A, RG 25 ohm
+tr_ns|3|/40/|1|VDS 300 V, VGS 10 V, ID 11 A, RG 25 ohm
+td_off_ns|3|/80/|1|VDS 300 V, VGS 10 V, ID 11 A, RG 25 ohm
+tf_ns|3|/30/|1|VDS 300 V, VGS 10 V, ID 11 A, RG 25 ohm
+trr_ns|3|/375/|1|IF 11 A, di/dt 100 A/us
+qrr_nC|3|/4.1/|1000|IF 11 A, di/dt 100 A/us
+irrm_A|3|/21.8/|1|IF 11 A, di/dt 100 A/us
+rg_ohm|3|/3.5/|1|VGS 0 V, f 1 MHz
+is_A|3|//11|1|continuous body diode current
+
+# MMD60R580P
+file: magnachip/MMD60R580P
+polarity: N
+package: MC_DPAK
+pkg_page: 9
+revision: Jun. 2021. Revision 1.2
+family: Magnachip MMD series super junction MOSFET
+vds_max_V|2|//600|1|TC 25 C
+vgs_max_V|2|//±30|1|TC 25 C
+id_A|2|//8|1|continuous, TC 25 C
+id_tc100_A|2|//5|1|continuous, TC 100 C
+idm_A|2|//24|1|pulsed
+pd_tc25_W|2|//70|1|TC 25 C
+eas_J|2|//170|0.001|single pulse
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+theta_jc_K_W|2|//1.8|1|junction to case
+theta_ja_K_W|2|//62.5|1|junction to ambient
+bvdss_V|3|600//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|2/3/4|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 30 V, VDS 0 V
+idss_uA|3|//1|1|VDS 600 V, VGS 0 V
+rds_on_mohm|3|/0.53/0.58|1000|VGS 10 V, ID 2.5 A, TJ 25 C
+body_diode_vf_V|4|//1.4|1|IS 8 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/575/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/428/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/25/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|3|/18/|1|VDS 480 V, ID 8 A, VGS 10 V
+qgs_nC|3|/5/|1|VDS 480 V, ID 8 A, VGS 10 V
+qgd_nC|3|/7/|1|VDS 480 V, ID 8 A, VGS 10 V
+td_on_ns|3|/14/|1|VDS 300 V, VGS 10 V, ID 8 A, RG 25 ohm
+tr_ns|3|/34/|1|VDS 300 V, VGS 10 V, ID 8 A, RG 25 ohm
+td_off_ns|3|/48/|1|VDS 300 V, VGS 10 V, ID 8 A, RG 25 ohm
+tf_ns|3|/25/|1|VDS 300 V, VGS 10 V, ID 8 A, RG 25 ohm
+trr_ns|4|/303/|1|IF 8 A, di/dt 100 A/us
+qrr_nC|4|/2.4/|1000|IF 8 A, di/dt 100 A/us
+irrm_A|4|/15.6/|1|IF 8 A, di/dt 100 A/us
+rg_ohm|3|/4.3/|1|VGS 0 V, f 1 MHz
+is_A|4|//8|1|continuous body diode current
+
+# MMD65R600QRH
+file: magnachip/MMD65R600QRH
+polarity: N
+package: MC_DPAK
+pkg_page: 9
+revision: May. 2021. Revision 1.2
+family: Magnachip MMD series super junction MOSFET
+vds_max_V|2|//650|1|TC 25 C
+vgs_max_V|2|//±30|1|TC 25 C
+id_A|2|//7.3|1|continuous, TC 25 C
+id_tc100_A|2|//4.6|1|continuous, TC 100 C
+idm_A|2|//21.9|1|pulsed
+pd_tc25_W|2|//62.5|1|TC 25 C
+eas_J|2|//142|0.001|single pulse
+theta_jc_K_W|2|//2.0|1|junction to case
+theta_ja_K_W|2|//62|1|junction to ambient
+bvdss_V|3|650//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|2/3/4|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 30 V, VDS 0 V
+idss_uA|3|//1|1|VDS 650 V, VGS 0 V
+rds_on_mohm|3|/0.54/0.60|1000|VGS 10 V, ID 2.1 A, TJ 25 C
+body_diode_vf_V|4|//1.4|1|IS 7.3 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/545/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/640/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/28.6/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|3|/13.8/|1|VDS 520 V, ID 7.3 A, VGS 10 V
+qgs_nC|3|/3.6/|1|VDS 520 V, ID 7.3 A, VGS 10 V
+qgd_nC|3|/5.6/|1|VDS 520 V, ID 7.3 A, VGS 10 V
+td_on_ns|3|/18/|1|VDS 325 V, VGS 10 V, ID 7.3 A, RG 25 ohm
+tr_ns|3|/33/|1|VDS 325 V, VGS 10 V, ID 7.3 A, RG 25 ohm
+td_off_ns|3|/80/|1|VDS 325 V, VGS 10 V, ID 7.3 A, RG 25 ohm
+tf_ns|3|/28/|1|VDS 325 V, VGS 10 V, ID 7.3 A, RG 25 ohm
+trr_ns|4|/272/|1|IF 7.3 A, di/dt 100 A/us
+qrr_nC|4|/3/|1000|IF 7.3 A, di/dt 100 A/us
+irrm_A|4|/22.2/|1|IF 7.3 A, di/dt 100 A/us
+rg_ohm|3|/20/|1|VGS 0 V, f 1 MHz
+is_A|4|//7.3|1|continuous body diode current
+tj_max_C|2|//150|1|maximum operating junction temperature
+
+# MMD70R600P
+file: magnachip/MMD70R600P
+polarity: N
+package: MC_DPAK
+pkg_page: 9
+revision: May. 2021. Revision 1.4
+family: Magnachip MMD series super junction MOSFET
+vds_max_V|2|//700|1|TC 25 C
+vgs_max_V|2|//±30|1|TC 25 C
+id_A|2|//7.3|1|continuous, TC 25 C
+id_tc100_A|2|//4.6|1|continuous, TC 100 C
+idm_A|2|//21.9|1|pulsed
+pd_tc25_W|2|//71|1|TC 25 C
+eas_J|2|//142|0.001|single pulse
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+theta_jc_K_W|2|//1.75|1|junction to case
+theta_ja_K_W|2|//62.5|1|junction to ambient
+bvdss_V|3|700//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|2/3/4|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 30 V, VDS 0 V
+idss_uA|3|//1|1|VDS 700 V, VGS 0 V
+rds_on_mohm|3|/0.54/0.6|1000|VGS 10 V, ID 2.1 A, TJ 25 C
+body_diode_vf_V|4|//1.4|1|IS 7.3 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/681/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/470/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/34.9/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|3|/23/|1|VDS 560 V, ID 7.3 A, VGS 10 V
+qgs_nC|3|/4.3/|1|VDS 560 V, ID 7.3 A, VGS 10 V
+qgd_nC|3|/13/|1|VDS 560 V, ID 7.3 A, VGS 10 V
+td_on_ns|3|/14.4/|1|VDS 350 V, VGS 10 V, ID 7.3 A, RG 25 ohm
+tr_ns|3|/27.6/|1|VDS 350 V, VGS 10 V, ID 7.3 A, RG 25 ohm
+td_off_ns|3|/68/|1|VDS 350 V, VGS 10 V, ID 7.3 A, RG 25 ohm
+tf_ns|3|/26/|1|VDS 350 V, VGS 10 V, ID 7.3 A, RG 25 ohm
+trr_ns|4|/344/|1|IF 7.3 A, di/dt 100 A/us
+qrr_nC|4|/4.3/|1000|IF 7.3 A, di/dt 100 A/us
+irrm_A|4|/13.4/|1|IF 7.3 A, di/dt 100 A/us
+rg_ohm|3|/3.2/|1|VGS 0 V, f 1 MHz
+is_A|4|//7.3|1|continuous body diode current
+
+# MMD80R900PC
+file: magnachip/MMD80R900PC
+polarity: N
+package: MC_DPAK
+pkg_page: 9
+revision: Jun. 2021. Revision 1.2
+family: Magnachip MMD series super junction MOSFET
+vds_max_V|2|//800|1|TC 25 C
+vgs_max_V|2|//±30|1|TC 25 C
+id_A|2|//6.0|1|continuous, TC 25 C
+id_tc100_A|2|//3.8|1|continuous, TC 100 C
+idm_A|2|//18|1|pulsed
+pd_tc25_W|2|//75.8|1|TC 25 C
+eas_J|2|//230|0.001|single pulse
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+theta_jc_K_W|2|//1.65|1|junction to case
+theta_ja_K_W|2|//62.5|1|junction to ambient
+bvdss_V|3|800//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|2.5/3.0/3.5|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 30 V, VDS 0 V
+idss_uA|3|//1|1|VDS 800 V, VGS 0 V
+rds_on_mohm|3|/0.78/0.9|1000|VGS 10 V, ID 3.8 A, TJ 25 C
+body_diode_vf_V|4|//1.4|1|IS 6 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/574/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/508/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/21/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|3|/17.6/|1|VDS 640 V, ID 6 A, VGS 10 V
+qgs_nC|3|/3.9/|1|VDS 640 V, ID 6 A, VGS 10 V
+qgd_nC|3|/6.7/|1|VDS 640 V, ID 6 A, VGS 10 V
+td_on_ns|3|/12.8/|1|VDS 400 V, VGS 10 V, ID 6 A, RG 25 ohm
+tr_ns|3|/22.4/|1|VDS 400 V, VGS 10 V, ID 6 A, RG 25 ohm
+td_off_ns|3|/54.4/|1|VDS 400 V, VGS 10 V, ID 6 A, RG 25 ohm
+tf_ns|3|/23.6/|1|VDS 400 V, VGS 10 V, ID 6 A, RG 25 ohm
+trr_ns|4|/320/|1|IF 6 A, di/dt 100 A/us
+qrr_nC|4|/2.4/|1000|IF 6 A, di/dt 100 A/us
+irrm_A|4|/14.7/|1|IF 6 A, di/dt 100 A/us
+rg_ohm|3|/2.5/|1|VGS 0 V, f 1 MHz
+is_A|4|//6.0|1|continuous body diode current
+
+# MMD90R1K4PRH
+file: magnachip/MMD90R1K4PRH
+polarity: N
+package: MC_DPAK
+pkg_page: 9
+revision: Jun. 2021. Revision 1.2
+family: Magnachip MMD series super junction MOSFET
+vds_max_V|2|//900|1|TC 25 C
+vgs_max_V|2|//±30|1|TC 25 C
+id_A|2|//5.0|1|continuous, TC 25 C
+id_tc100_A|2|//3.0|1|continuous, TC 100 C
+idm_A|2|//15|1|pulsed
+pd_tc25_W|2|//83|1|TC 25 C
+eas_J|2|//68|0.001|single pulse
+theta_jc_K_W|2|//1.5|1|junction to case
+theta_ja_K_W|2|//62.5|1|junction to ambient
+bvdss_V|3|900//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|2/3/4|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 30 V, VDS 0 V
+idss_uA|3|//1|1|VDS 900 V, VGS 0 V
+rds_on_mohm|3|/1.26/1.49|1000|VGS 10 V, ID 2.5 A, TJ 25 C
+body_diode_vf_V|4|//1.4|1|IS 5 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/474/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/438/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/14/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|3|/13.6/|1|VDS 720 V, ID 5 A, VGS 10 V
+qgs_nC|3|/3.4/|1|VDS 720 V, ID 5 A, VGS 10 V
+qgd_nC|3|/5.8/|1|VDS 720 V, ID 5 A, VGS 10 V
+td_on_ns|3|/14/|1|VDS 450 V, VGS 10 V, ID 5 A, RG 25 ohm
+tr_ns|3|/23/|1|VDS 450 V, VGS 10 V, ID 5 A, RG 25 ohm
+td_off_ns|3|/44/|1|VDS 450 V, VGS 10 V, ID 5 A, RG 25 ohm
+tf_ns|3|/21/|1|VDS 450 V, VGS 10 V, ID 5 A, RG 25 ohm
+trr_ns|4|/486/|1|IF 5 A, di/dt 100 A/us
+qrr_nC|4|/2.5/|1000|IF 5 A, di/dt 100 A/us
+irrm_A|4|/10.2/|1|IF 5 A, di/dt 100 A/us
+rg_ohm|3|/2.3/|1|VGS 0 V, f 1 MHz
+is_A|4|//5|1|continuous body diode current
+tj_max_C|2|//150|1|maximum operating junction temperature
+
+# MME80R290P
+file: magnachip/MME80R290P
+polarity: N
+package: MC_D2PAK
+pkg_page: 9
+revision: Jun. 2021 Revision 1.2
+family: Magnachip MME series super junction MOSFET
+vds_max_V|2|//800|1|TC 25 C
+vgs_max_V|2|//±30|1|TC 25 C
+id_A|2|//17|1|continuous, TC 25 C
+id_tc100_A|2|//10.8|1|continuous, TC 100 C
+idm_A|2|//51|1|pulsed
+pd_tc25_W|2|//181|1|TC 25 C
+eas_J|2|//670|0.001|single pulse
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+theta_jc_K_W|2|//0.69|1|junction to case
+theta_ja_K_W|2|//62.5|1|junction to ambient
+bvdss_V|3|800//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|2.0/3.0/4.0|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 30 V, VDS 0 V
+idss_uA|3|//1|1|VDS 800 V, VGS 0 V
+rds_on_mohm|3|/0.25/0.29|1000|VGS 10 V, ID 11 A, TJ 25 C
+body_diode_vf_V|4|//1.4|1|IS 17 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/1830/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/1510/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/53.2/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|3|/56/|1|VDS 640 V, ID 17 A, VGS 10 V
+qgs_nC|3|/10.4/|1|VDS 640 V, ID 17 A, VGS 10 V
+qgd_nC|3|/22/|1|VDS 640 V, ID 17 A, VGS 10 V
+td_on_ns|3|/32/|1|VDS 400 V, VGS 10 V, ID 17 A, RG 25 ohm
+tr_ns|3|/56.5/|1|VDS 400 V, VGS 10 V, ID 17 A, RG 25 ohm
+td_off_ns|3|/160/|1|VDS 400 V, VGS 10 V, ID 17 A, RG 25 ohm
+tf_ns|3|/49/|1|VDS 400 V, VGS 10 V, ID 17 A, RG 25 ohm
+trr_ns|4|/565/|1|IF 17 A, di/dt 100 A/us
+qrr_nC|4|/9.6/|1000|IF 17 A, di/dt 100 A/us
+irrm_A|4|/34.1/|1|IF 17 A, di/dt 100 A/us
+rg_ohm|3|/2.05/|1|VGS 0 V, f 1 MHz
+is_A|4|//17|1|continuous body diode current
+
+# MMF60R190P
+file: magnachip/MMF60R190P
+polarity: N
+package: MC_TO220F
+pkg_page: 9
+revision: Jun. 2021. Version 1.5
+family: Magnachip MMF series super junction MOSFET
+vds_max_V|2|//600|1|TC 25 C
+vgs_max_V|2|//±30|1|TC 25 C
+id_A|2|//20|1|continuous, TC 25 C
+id_tc100_A|2|//12.7|1|continuous, TC 100 C
+idm_A|2|//60|1|pulsed
+pd_tc25_W|2|//34|1|TC 25 C
+eas_J|2|//420|0.001|single pulse
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+theta_jc_K_W|2|//3.7|1|junction to case
+theta_ja_K_W|2|//62.5|1|junction to ambient
+bvdss_V|3|600//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|2/3/4|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 30 V, VDS 0 V
+idss_uA|3|//1|1|VDS 600 V, VGS 0 V
+rds_on_mohm|3|/0.17/0.19|1000|VGS 10 V, ID 9.5 A, TJ 25 C
+body_diode_vf_V|4|//1.4|1|IS 20 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/1630/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/1250/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/74/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|3|/51/|1|VDS 480 V, ID 20 A, VGS 10 V
+qgs_nC|3|/12/|1|VDS 480 V, ID 20 A, VGS 10 V
+qgd_nC|3|/19/|1|VDS 480 V, ID 20 A, VGS 10 V
+td_on_ns|3|/32/|1|VDS 300 V, VGS 10 V, ID 20 A, RG 25 ohm
+tr_ns|3|/73/|1|VDS 300 V, VGS 10 V, ID 20 A, RG 25 ohm
+td_off_ns|3|/146/|1|VDS 300 V, VGS 10 V, ID 20 A, RG 25 ohm
+tf_ns|3|/47/|1|VDS 300 V, VGS 10 V, ID 20 A, RG 25 ohm
+trr_ns|4|/483/|1|IF 20 A, di/dt 100 A/us
+qrr_nC|4|/7.6/|1000|IF 20 A, di/dt 100 A/us
+irrm_A|4|/31.5/|1|IF 20 A, di/dt 100 A/us
+rg_ohm|3|/3.0/|1|VGS 0 V, f 1 MHz
+is_A|4|//20|1|continuous body diode current
+
+# MMF60R280QTH
+file: magnachip/MMF60R280QTH
+polarity: N
+package: MC_TO220F
+pkg_page: 9
+revision: Jun. 2021. Revision 1.2
+family: Magnachip MMF series super junction MOSFET
+vds_max_V|2|//600|1|TC 25 C
+vgs_max_V|2|//±30|1|TC 25 C
+id_A|2|//13.8|1|continuous, TC 25 C
+id_tc100_A|2|//8.7|1|continuous, TC 100 C
+idm_A|2|//41.4|1|pulsed
+pd_tc25_W|2|//31|1|TC 25 C
+eas_J|2|//290|0.001|single pulse
+theta_jc_K_W|2|//4.05|1|junction to case
+theta_ja_K_W|2|//75|1|junction to ambient
+bvdss_V|3|600//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|2/3/4|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 30 V, VDS 0 V
+idss_uA|3|//1|1|VDS 600 V, VGS 0 V
+rds_on_mohm|3|/0.25/0.28|1000|VGS 10 V, ID 6.5 A, TJ 25 C
+body_diode_vf_V|4|//1.4|1|IS 13.8 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/941/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/927/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/42/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|3|/25/|1|VDS 480 V, ID 13.8 A, VGS 10 V
+qgs_nC|3|/7/|1|VDS 480 V, ID 13.8 A, VGS 10 V
+qgd_nC|3|/9/|1|VDS 480 V, ID 13.8 A, VGS 10 V
+td_on_ns|3|/20/|1|VDS 300 V, VGS 10 V, ID 13.8 A, RG 25 ohm
+tr_ns|3|/43/|1|VDS 300 V, VGS 10 V, ID 13.8 A, RG 25 ohm
+td_off_ns|3|/91/|1|VDS 300 V, VGS 10 V, ID 13.8 A, RG 25 ohm
+tf_ns|3|/42/|1|VDS 300 V, VGS 10 V, ID 13.8 A, RG 25 ohm
+trr_ns|4|/364/|1|IF 13.8 A, di/dt 100 A/us
+qrr_nC|4|/4.7/|1000|IF 13.8 A, di/dt 100 A/us
+irrm_A|4|/26/|1|IF 13.8 A, di/dt 100 A/us
+rg_ohm|3|/7/|1|VGS 0 V, f 1 MHz
+is_A|4|//13.8|1|continuous body diode current
+tj_max_C|2|//150|1|maximum operating junction temperature
+
+# MMF60R360P
+file: magnachip/MMF60R360P
+polarity: N
+package: MC_TO220F
+pkg_page: 8
+revision: Jun. 2021 Revision 1.2
+family: Magnachip MMF series super junction MOSFET
+vds_max_V|2|//600|1|TC 25 C
+vgs_max_V|2|//±30|1|TC 25 C
+id_A|2|//11|1|continuous, TC 25 C
+id_tc100_A|2|//6.95|1|continuous, TC 100 C
+idm_A|2|//33|1|pulsed
+pd_tc25_W|2|//31|1|TC 25 C
+eas_J|2|//220|0.001|single pulse
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+theta_jc_K_W|2|//4|1|junction to case
+theta_ja_K_W|2|//62.5|1|junction to ambient
+bvdss_V|2|600//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2/3/4|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 30 V, VDS 0 V
+idss_uA|2|//1|1|VDS 600 V, VGS 0 V
+rds_on_mohm|2|/0.32/0.36|1000|VGS 10 V, ID 3.8 A, TJ 25 C
+body_diode_vf_V|3|//1.4|1|IS 11 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/890/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/670/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/40/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|3|/28/|1|VDS 480 V, ID 11 A, VGS 10 V
+qgs_nC|3|/7/|1|VDS 480 V, ID 11 A, VGS 10 V
+qgd_nC|3|/10/|1|VDS 480 V, ID 11 A, VGS 10 V
+td_on_ns|3|/18/|1|VDS 300 V, VGS 10 V, ID 11 A, RG 25 ohm
+tr_ns|3|/40/|1|VDS 300 V, VGS 10 V, ID 11 A, RG 25 ohm
+td_off_ns|3|/80/|1|VDS 300 V, VGS 10 V, ID 11 A, RG 25 ohm
+tf_ns|3|/30/|1|VDS 300 V, VGS 10 V, ID 11 A, RG 25 ohm
+trr_ns|3|/375/|1|IF 11 A, di/dt 100 A/us
+qrr_nC|3|/4.1/|1000|IF 11 A, di/dt 100 A/us
+irrm_A|3|/21.8/|1|IF 11 A, di/dt 100 A/us
+rg_ohm|3|/3.5/|1|VGS 0 V, f 1 MHz
+is_A|3|//11|1|continuous body diode current
+
+# MMF65R380QTH
+file: magnachip/MMF65R380QTH
+polarity: N
+package: MC_TO220F
+pkg_page: 9
+revision: May. 2021. Revision 1.3
+family: Magnachip MMF series super junction MOSFET
+vds_max_V|2|//650|1|TC 25 C
+vgs_max_V|2|//±30|1|TC 25 C
+id_A|2|//10.6|1|continuous, TC 25 C
+id_tc100_A|2|//6.7|1|continuous, TC 100 C
+idm_A|2|//31.8|1|pulsed
+pd_tc25_W|2|//30.5|1|TC 25 C
+eas_J|2|//215|0.001|single pulse
+theta_jc_K_W|2|//4.1|1|junction to case
+theta_ja_K_W|2|//75|1|junction to ambient
+bvdss_V|3|650//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|2/3/4|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 30 V, VDS 0 V
+idss_uA|3|//1|1|VDS 650 V, VGS 0 V
+rds_on_mohm|3|/0.34/0.38|1000|VGS 10 V, ID 3.2 A, TJ 25 C
+body_diode_vf_V|4|//1.4|1|IS 10.6 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/763/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/896/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/38.7/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|3|/20.6/|1|VDS 520 V, ID 10.6 A, VGS 10 V
+qgs_nC|3|/5.3/|1|VDS 520 V, ID 10.6 A, VGS 10 V
+qgd_nC|3|/7.5/|1|VDS 520 V, ID 10.6 A, VGS 10 V
+td_on_ns|3|/19/|1|VDS 325 V, VGS 10 V, ID 10.6 A, RG 25 ohm
+tr_ns|3|/38/|1|VDS 325 V, VGS 10 V, ID 10.6 A, RG 25 ohm
+td_off_ns|3|/108/|1|VDS 325 V, VGS 10 V, ID 10.6 A, RG 25 ohm
+tf_ns|3|/36/|1|VDS 325 V, VGS 10 V, ID 10.6 A, RG 25 ohm
+trr_ns|4|/324/|1|IF 10.6 A, di/dt 100 A/us
+qrr_nC|4|/3.8/|1000|IF 10.6 A, di/dt 100 A/us
+irrm_A|4|/23.2/|1|IF 10.6 A, di/dt 100 A/us
+rg_ohm|3|/19/|1|VGS 0 V, f 1 MHz
+is_A|4|//10.6|1|continuous body diode current
+tj_max_C|2|//150|1|maximum operating junction temperature
+
+# MMF70R900P
+file: magnachip/MMF70R900P
+polarity: N
+package: MC_TO220F
+pkg_page: 9
+revision: Jun. 2021. Revision 1.2
+family: Magnachip MMF series super junction MOSFET
+vds_max_V|2|//700|1|TC 25 C
+vgs_max_V|2|//±30|1|TC 25 C
+id_A|2|//5|1|continuous, TC 25 C
+id_tc100_A|2|//3|1|continuous, TC 100 C
+idm_A|2|//15|1|pulsed
+pd_tc25_W|2|//22|1|TC 25 C
+eas_J|2|//50|0.001|single pulse
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+theta_jc_K_W|2|//5.5|1|junction to case
+theta_ja_K_W|2|//62.5|1|junction to ambient
+bvdss_V|3|700//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|2/3/4|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 30 V, VDS 0 V
+idss_uA|3|//1|1|VDS 700 V, VGS 0 V
+rds_on_mohm|3|/0.81/0.9|1000|VGS 10 V, ID 1.5 A, TJ 25 C
+body_diode_vf_V|4|//1.4|1|IS 5 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/430/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/330/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/19/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|3|/15/|1|VDS 560 V, ID 5 A, VGS 10 V
+qgs_nC|3|/3/|1|VDS 560 V, ID 5 A, VGS 10 V
+qgd_nC|3|/6/|1|VDS 560 V, ID 5 A, VGS 10 V
+td_on_ns|3|/11/|1|VDS 350 V, VGS 10 V, ID 5 A, RG 25 ohm
+tr_ns|3|/25/|1|VDS 350 V, VGS 10 V, ID 5 A, RG 25 ohm
+td_off_ns|3|/37/|1|VDS 350 V, VGS 10 V, ID 5 A, RG 25 ohm
+tf_ns|3|/21/|1|VDS 350 V, VGS 10 V, ID 5 A, RG 25 ohm
+trr_ns|4|/315/|1|IF 5 A, di/dt 100 A/us
+qrr_nC|4|/2.0/|1000|IF 5 A, di/dt 100 A/us
+irrm_A|4|/12.5/|1|IF 5 A, di/dt 100 A/us
+rg_ohm|3|/5/|1|VGS 0 V, f 1 MHz
+is_A|4|//5.0|1|continuous body diode current
+
+# MMF80R450P
+file: magnachip/MMF80R450P
+polarity: N
+package: MC_TO220F
+pkg_page: 9
+revision: Jun. 2021. Revision 1.2
+family: Magnachip MMF series super junction MOSFET
+vds_max_V|2|//800|1|TC 25 C
+vgs_max_V|2|//±30|1|TC 25 C
+id_A|2|//11|1|continuous, TC 25 C
+id_tc100_A|2|//7.0|1|continuous, TC 100 C
+idm_A|2|//33|1|pulsed
+pd_tc25_W|2|//33.6|1|TC 25 C
+eas_J|2|//470|0.001|single pulse
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+theta_jc_K_W|2|//3.72|1|junction to case
+theta_ja_K_W|2|//62.5|1|junction to ambient
+bvdss_V|3|800//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|2.0/3.0/4.0|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 30 V, VDS 0 V
+idss_uA|3|//1|1|VDS 800 V, VGS 0 V
+rds_on_mohm|3|/0.39/0.45|1000|VGS 10 V, ID 7.1 A, TJ 25 C
+body_diode_vf_V|4|//1.4|1|IS 11 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/1260/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/989/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/39/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|3|/37.6/|1|VDS 640 V, ID 11 A, VGS 10 V
+qgs_nC|3|/7.3/|1|VDS 640 V, ID 11 A, VGS 10 V
+qgd_nC|3|/15.3/|1|VDS 640 V, ID 11 A, VGS 10 V
+td_on_ns|3|/22/|1|VDS 400 V, VGS 10 V, ID 11 A, RG 25 ohm
+tr_ns|3|/44/|1|VDS 400 V, VGS 10 V, ID 11 A, RG 25 ohm
+td_off_ns|3|/118/|1|VDS 400 V, VGS 10 V, ID 11 A, RG 25 ohm
+tf_ns|3|/43/|1|VDS 400 V, VGS 10 V, ID 11 A, RG 25 ohm
+trr_ns|4|/356/|1|IF 11 A, di/dt 100 A/us
+qrr_nC|4|/4.7/|1000|IF 11 A, di/dt 100 A/us
+irrm_A|4|/26/|1|IF 11 A, di/dt 100 A/us
+rg_ohm|3|/2.25/|1|VGS 0 V, f 1 MHz
+is_A|4|//11|1|continuous body diode current
+
+# MMF80R650QZTH
+file: magnachip/MMF80R650QZTH
+polarity: N
+package: MC_TO220F
+pkg_page: 9
+revision: Jun. 2023. Revision 1.3
+family: Magnachip MMF series super junction MOSFET
+vds_max_V|2|//800|1|TC 25 C
+vgs_max_V|2|//±20|1|TC 25 C
+id_A|2|//8|1|continuous, TC 25 C
+id_tc100_A|2|//5.05|1|continuous, TC 100 C
+idm_A|2|//24|1|pulsed
+pd_tc25_W|2|//29|1|TC 25 C
+eas_J|2|//340|0.001|single pulse
+theta_jc_K_W|2|//4.3|1|junction to case
+theta_ja_K_W|2|//75|1|junction to ambient
+bvdss_V|3|800//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|2.5/3.5/4.5|1|VDS = VGS, ID 250 uA
+igss_nA|3|//10|1000|VGS 20 V, VDS 0 V
+idss_uA|3|//1|1|VDS 800 V, VGS 0 V
+rds_on_mohm|3|/0.56/0.65|1000|VGS 10 V, ID 5.1 A, TJ 25 C
+body_diode_vf_V|4|//1.4|1|IS 8 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/615/|1|VDS 100 V, VGS 0 V, f 0.4 MHz
+coss_pF|3|/28/|1|VDS 100 V, VGS 0 V, f 0.4 MHz
+crss_pF|3|/1.1/|1|VDS 100 V, VGS 0 V, f 0.4 MHz
+qg_nC|3|/18/|1|VDS 640 V, ID 8 A, VGS 10 V
+qgs_nC|3|/5.5/|1|VDS 640 V, ID 8 A, VGS 10 V
+qgd_nC|3|/6.7/|1|VDS 640 V, ID 8 A, VGS 10 V
+td_on_ns|3|/19/|1|VDS 400 V, VGS 10 V, ID 8 A, RG 25 ohm
+tr_ns|3|/34/|1|VDS 400 V, VGS 10 V, ID 8 A, RG 25 ohm
+td_off_ns|3|/121/|1|VDS 400 V, VGS 10 V, ID 8 A, RG 25 ohm
+tf_ns|3|/20/|1|VDS 400 V, VGS 10 V, ID 8 A, RG 25 ohm
+trr_ns|4|/403/|1|IF 8 A, di/dt 100 A/us
+qrr_nC|4|/3.8/|1000|IF 8 A, di/dt 100 A/us
+irrm_A|4|/19/|1|IF 8 A, di/dt 100 A/us
+rg_ohm|3|/28/|1|VGS 0 V, f 1 MHz
+is_A|4|//8|1|continuous body diode current
+tj_max_C|2|//150|1|maximum operating junction temperature
+
+# MMFT65R090RTH
+file: magnachip/MMFT65R090RTH
+polarity: N
+package: MC_TO220FT
+pkg_page: 9
+revision: Aug. 2024. Revision 1.4
+family: Magnachip MMFT series super junction MOSFET
+vds_max_V|2|//650|1|TC 25 C
+vgs_max_V|2|//±30|1|TC 25 C
+id_A|2|//35|1|continuous, TC 25 C
+id_tc100_A|2|//22|1|continuous, TC 100 C
+idm_A|2|//105|1|pulsed
+pd_tc25_W|2|//38.9|1|TC 25 C
+eas_J|2|//900|0.001|single pulse
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+theta_jc_K_W|2|//3.21|1|junction to case
+theta_ja_K_W|2|//73.7|1|junction to ambient
+bvdss_V|3|650//|1|VGS 0 V, ID 1 mA
+vgs_th_V|3|2.0/3.0/4.0|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 30 V, VDS 0 V
+idss_uA|3|//1.0|1|VDS 650 V, VGS 0 V
+rds_on_mohm|3|/0.079/0.090|1000|VGS 10 V, ID 17.5 A, TJ 25 C
+body_diode_vf_V|4|//1.4|1|IS 35 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/2857/|1|VDS 400 V, VGS 0 V, f 0.4 MHz
+coss_pF|3|/71/|1|VDS 400 V, VGS 0 V, f 0.4 MHz
+crss_pF|3|/9.6/|1|VDS 400 V, VGS 0 V, f 0.4 MHz
+qg_nC|3|/78.9/|1|VDS 520 V, ID 35 A, VGS 10 V
+qgs_nC|3|/12.7/|1|VDS 520 V, ID 35 A, VGS 10 V
+qgd_nC|3|/34.2/|1|VDS 520 V, ID 35 A, VGS 10 V
+td_on_ns|3|/44/|1|VDS 325 V, VGS 10 V, ID 35 A, RG 25 ohm
+tr_ns|3|/84/|1|VDS 325 V, VGS 10 V, ID 35 A, RG 25 ohm
+td_off_ns|3|/252/|1|VDS 325 V, VGS 10 V, ID 35 A, RG 25 ohm
+tf_ns|3|/61/|1|VDS 325 V, VGS 10 V, ID 35 A, RG 25 ohm
+trr_ns|4|/573/|1|IF 35 A, di/dt 100 A/us
+qrr_nC|4|/12/|1000|IF 35 A, di/dt 100 A/us
+irrm_A|4|/41.9/|1|IF 35 A, di/dt 100 A/us
+rg_ohm|3|/5.4/|1|VGS 0 V, f 1 MHz
+is_A|4|//35|1|continuous body diode current
+
+# MMIS70R1K4P
+file: magnachip/MMIS70R1K4P
+polarity: N
+package: MC_IPAK
+pkg_page: 8
+revision: Jun. 2021 Revision 2.1
+family: Magnachip MMIS series super junction MOSFET
+vds_max_V|2|//700|1|TC 25 C
+vgs_max_V|2|//±30|1|TC 25 C
+id_A|2|//3.2|1|continuous, TC 25 C
+id_tc100_A|2|//2|1|continuous, TC 100 C
+idm_A|2|//9.6|1|pulsed
+pd_tc25_W|2|//33|1|TC 25 C
+eas_J|2|//26|0.001|single pulse
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+theta_jc_K_W|2|//3.8|1|junction to case
+theta_ja_K_W|2|//62.5|1|junction to ambient
+bvdss_V|3|700//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|2/3/4|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 30 V, VDS 0 V
+idss_uA|3|//1|1|VDS 700 V, VGS 0 V
+rds_on_mohm|3|/1.26/1.4|1000|VGS 10 V, ID 1 A, TJ 25 C
+body_diode_vf_V|4|//1.4|1|IS 3.2 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/312/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/240/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/15.4/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|3|/11/|1|VDS 560 V, ID 3.2 A, VGS 10 V
+qgs_nC|3|/2.2/|1|VDS 560 V, ID 3.2 A, VGS 10 V
+qgd_nC|3|/5.1/|1|VDS 560 V, ID 3.2 A, VGS 10 V
+td_on_ns|3|/9/|1|VDS 350 V, VGS 10 V, ID 3.2 A, RG 25 ohm
+tr_ns|3|/20/|1|VDS 350 V, VGS 10 V, ID 3.2 A, RG 25 ohm
+td_off_ns|3|/33/|1|VDS 350 V, VGS 10 V, ID 3.2 A, RG 25 ohm
+tf_ns|3|/21/|1|VDS 350 V, VGS 10 V, ID 3.2 A, RG 25 ohm
+trr_ns|4|/240/|1|IF 3.2 A, di/dt 100 A/us
+qrr_nC|4|/1.2/|1000|IF 3.2 A, di/dt 100 A/us
+irrm_A|4|/9.6/|1|IF 3.2 A, di/dt 100 A/us
+rg_ohm|3|/7.6/|1|VGS 0 V, f 1 MHz
+is_A|4|//3.2|1|continuous body diode current
+
+# MMP60R180S6ZTH
+file: magnachip/MMP60R180S6ZTH
+polarity: N
+package: MC_TO220
+pkg_page: 9
+revision: Mar. 2026. Revision 1.0
+family: Magnachip MMP series high-voltage MOSFET; the sheet names no cell technology
+vds_max_V|2|//600|1|TC 25 C
+vgs_max_V|2|//±25|1|TC 25 C
+id_A|2|//18|1|continuous, TC 25 C
+id_tc100_A|2|//11.4|1|continuous, TC 100 C
+idm_A|2|//54|1|pulsed
+pd_tc25_W|2|//72|1|TC 25 C
+eas_J|2|//56|0.001|single pulse
+is_A|2|//18|1|continuous body diode current
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+theta_jc_K_W|2|//1.73|1|junction to case
+theta_ja_K_W|2|//40.6|1|junction to ambient
+bvdss_V|3|600//|1|VGS 0 V, ID 1 mA
+vgs_th_V|3|2.5/3.5/4.5|1|VDS = VGS, ID 250 uA
+igss_nA|3|//10|1000|VGS 25 V, VDS 0 V
+idss_uA|3|//1|1|VDS 600 V, VGS 0 V
+rds_on_mohm|3|/0.160/0.180|1000|VGS 10 V, ID 5.6 A, TJ 25 C
+body_diode_vf_V|4|//1.4|1|IS 5.6 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/1324/|1|VDS 400 V, VGS 0 V, f 0.25 MHz
+coss_pF|3|/28/|1|VDS 400 V, VGS 0 V, f 0.25 MHz
+crss_pF|3|/5.5/|1|VDS 400 V, VGS 0 V, f 0.25 MHz
+qg_nC|3|/32.5/|1|VDS 400 V, ID 5.6 A, VGS 10 V
+qgs_nC|3|/7.0/|1|VDS 400 V, ID 5.6 A, VGS 10 V
+qgd_nC|3|/14.1/|1|VDS 400 V, ID 5.6 A, VGS 10 V
+td_on_ns|3|/29/|1|VDS 300 V, VGS 10 V, ID 18 A, RG 25 ohm
+tr_ns|3|/62/|1|VDS 300 V, VGS 10 V, ID 18 A, RG 25 ohm
+td_off_ns|3|/104/|1|VDS 300 V, VGS 10 V, ID 18 A, RG 25 ohm
+tf_ns|3|/35/|1|VDS 300 V, VGS 10 V, ID 18 A, RG 25 ohm
+trr_ns|4|/234/|1|IF 5.6 A, di/dt 100 A/us
+qrr_nC|4|/2.2/|1000|IF 5.6 A, di/dt 100 A/us
+irrm_A|4|/19.2/|1|IF 5.6 A, di/dt 100 A/us
+rg_ohm|3|/11.5/|1|VGS 0 V, f 1 MHz
+
+# MMP65R190P
+file: magnachip/MMP65R190P
+polarity: N
+package: MC_TO220
+pkg_page: 9
+revision: May. 2021. Revision 1.2
+family: Magnachip MMP series super junction MOSFET
+vds_max_V|2|//650|1|TC 25 C
+vgs_max_V|2|//±30|1|TC 25 C
+id_A|2|//20|1|continuous, TC 25 C
+id_tc100_A|2|//12.7|1|continuous, TC 100 C
+idm_A|2|//60|1|pulsed
+pd_tc25_W|2|//154|1|TC 25 C
+eas_J|2|//485|0.001|single pulse
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+theta_jc_K_W|2|//0.81|1|junction to case
+theta_ja_K_W|2|//62.5|1|junction to ambient
+bvdss_V|3|650//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|2/3/4|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 30 V, VDS 0 V
+idss_uA|3|//1|1|VDS 700 V, VGS 0 V
+rds_on_mohm|3|/0.17/0.19|1000|VGS 10 V, ID 10 A, TJ 25 C
+body_diode_vf_V|4|//1.4|1|IS 20 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/1860/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/1425/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/76/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|3|/53/|1|VDS 560 V, ID 20 A, VGS 10 V
+qgs_nC|3|/13/|1|VDS 560 V, ID 20 A, VGS 10 V
+qgd_nC|3|/20/|1|VDS 560 V, ID 20 A, VGS 10 V
+td_on_ns|3|/40/|1|VDS 350 V, VGS 10 V, ID 20 A, RG 25 ohm
+tr_ns|3|/75/|1|VDS 350 V, VGS 10 V, ID 20 A, RG 25 ohm
+td_off_ns|3|/172/|1|VDS 350 V, VGS 10 V, ID 20 A, RG 25 ohm
+tf_ns|3|/54/|1|VDS 350 V, VGS 10 V, ID 20 A, RG 25 ohm
+trr_ns|4|/524/|1|IF 20 A, di/dt 100 A/us
+qrr_nC|4|/9.4/|1000|IF 20 A, di/dt 100 A/us
+irrm_A|4|/35.7/|1|IF 20 A, di/dt 100 A/us
+rg_ohm|3|/3.0/|1|VGS 0 V, f 1 MHz
+is_A|4|//20|1|continuous body diode current
+
+# MDD08N067RH
+file: magnachip/MDD08N067RH
+polarity: N
+package: MC_DPAK
+pkg_page: 6
+revision: Jun. 2021. Rev. 1.2
+family: Magnachip MDD series trench MOSFET
+curves: {'crossing': 'vertices', 'ends': {(4, 428, 632.5): (('linear', 0, 1.5), ('log!', 1, 80)), (5, 429, 181.5): (('linear', 0, 80), ('log!', 10, 10000.0))}, 'temp': '10/35', 'diode_t': (175, 25, -55), 'vgs_t': (-55, 25, 175), 'vgs_current': 'ID 35 A'}
+vds_max_V|2|//78|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+id_silicon_A|2|//101|1|continuous, TC 25 C, silicon limited
+id_A|2|//70|1|continuous, TC 25 C, package limited
+id_tc100_A|2|//71|1|continuous, TC 100 C, silicon limited
+idm_A|2|//280|1|pulsed, TC 25 C, pulse width limited by the junction temperature
+pd_tc25_W|2|//138|1|TC 25 C
+pd_tc100_W|2|//69|1|TC 100 C
+eas_J|2|//128|0.001|single pulse, starting TJ 25 C, L 1.0 mH, IAS 16.5 A, VDD 50 V, VGS 10 V
+tj_max_C|2|-55//175|1|operating junction and storage temperature
+theta_jc_K_W|2|//1.1|1|junction to case
+theta_ja_K_W|2|//30|1|junction to ambient, on an FR-4 board of JESD51-7
+bvdss_V|3|78//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|2.3/3.0/3.7|1|VDS = VGS, ID 250 uA
+idss_uA|3|//1|1|VDS 78 V, VGS 0 V
+igss_nA|3|//100|1|VGS 20 V, VDS 0 V
+rds_on_mohm|3|/5.6/6.7|1|VGS 10 V, ID 35 A, TJ 25 C
+rg_ohm|3|/2.5/|1|f 1 MHz
+gfs_S|3|/60/|1|VDS 10 V, ID 35 A
+ciss_pF|3|/2911/|1|VDS 39 V, VGS 0 V, f 1 MHz
+coss_pF|3|/630/|1|VDS 39 V, VGS 0 V, f 1 MHz
+crss_pF|3|/37/|1|VDS 39 V, VGS 0 V, f 1 MHz
+td_on_ns|3|/17/|1|VDS 39 V, VGS 10 V, ID 35 A, RG 3 ohm
+tr_ns|3|/11/|1|VDS 39 V, VGS 10 V, ID 35 A, RG 3 ohm
+td_off_ns|3|/38/|1|VDS 39 V, VGS 10 V, ID 35 A, RG 3 ohm
+tf_ns|3|/14/|1|VDS 39 V, VGS 10 V, ID 35 A, RG 3 ohm
+qgs_nC|3|/11.3/|1|VDS 39 V, ID 35 A, VGS 10 V
+qgd_nC|3|/11.6/|1|VDS 39 V, ID 35 A, VGS 10 V
+qsw_nC|3|/14.7/|1|VDS 39 V, ID 35 A, VGS 10 V
+qg_nC|3|/43.3/|1|VDS 39 V, ID 35 A, VGS 10 V
+vgs_plateau_V|3|/4.3/|1|VDS 39 V, ID 35 A
+is_A|3|//70|1|continuous body diode current
+ism_A|3|//280|1|pulsed body diode current, tp <= 10 us
+body_diode_vf_V|3|/0.9/1.2|1|IS 35 A, VGS 0 V, TJ 25 C
+trr_ns|3|/80/|1|IF 35 A, di/dt 100 A/us
+qrr_nC|3|/167/|1|IF 35 A, di/dt 100 A/us
+
+# MDU04N027RH
+file: magnachip/MDU04N027RH
+polarity: N
+package: MC_PDFN56
+pkg_page: 6
+revision: Feb. 2024. Rev. 1.3
+family: Magnachip MDU series trench MOSFET
+curves: {'crossing': 'vertices', 'ends': {(4, 424, 654): (('linear', 0, 1.4), ('log!', 1, 50)), (5, 424.5, 206.5): (('linear', 0, 40), ('log!', 10, 10000.0))}, 'temp': '10/?', 'diode_t': (25,), 'vgs_t': (25,), 'vgs_current': 'ID 27 A'}
+vds_max_V|2|//40|1|TC 25 C
+vgs_max_V|2|//±20|1|TC 25 C
+id_silicon_A|2|//127|1|continuous, TC 25 C, silicon limited
+id_A|2|//70|1|continuous, TC 25 C, package limited
+id_tc100_A|2|//80|1|continuous, TC 100 C, silicon limited
+idm_A|2|//280|1|pulsed, TC 25 C, pulse width limited by the junction temperature
+pd_tc25_W|2|//74|1|TC 25 C
+pd_tc100_W|2|//29|1|TC 100 C
+eas_J|2|//162|0.001|single pulse, starting TJ 25 C, L 1.0 mH, IAS 18 A, VDD 20 V, VGS 10 V
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+theta_jc_K_W|2|//1.7|1|junction to case
+theta_ja_K_W|2|//50|1|junction to ambient, on an FR-4 board of JESD51-7
+bvdss_V|3|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|1.0/1.8/3.0|1|VDS = VGS, ID 250 uA
+idss_uA|3|//1|1|VDS 32 V, VGS 0 V
+igss_nA|3|//100|1|VGS 20 V, VDS 0 V
+rds_on_mohm|3|/2.2/2.7|1|VGS 10 V, ID 27 A, TJ 25 C
+rg_ohm|3|/1.8/|1|f 1 MHz
+gfs_S|3|/60/|1|VDS 10 V, ID 27 A
+ciss_pF|3|/4360/|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|3|/1140/|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|3|/110/|1|VDS 20 V, VGS 0 V, f 1 MHz
+td_on_ns|3|/16/|1|VDS 20 V, VGS 10 V, ID 27 A, RG 3 ohm
+tr_ns|3|/14/|1|VDS 20 V, VGS 10 V, ID 27 A, RG 3 ohm
+td_off_ns|3|/67/|1|VDS 20 V, VGS 10 V, ID 27 A, RG 3 ohm
+tf_ns|3|/22/|1|VDS 20 V, VGS 10 V, ID 27 A, RG 3 ohm
+qgs_nC|3|/11/|1|VDS 20 V, ID 27 A, VGS 10 V
+qgd_nC|3|/15/|1|VDS 20 V, ID 27 A, VGS 10 V
+qsw_nC|3|/18/|1|VDS 20 V, ID 27 A, VGS 10 V
+qg_nC|3|/78/|1|VDS 20 V, ID 27 A, VGS 10 V
+vgs_plateau_V|3|/2.9/|1|VDS 20 V, ID 27 A
+is_A|3|//70|1|continuous body diode current
+ism_A|3|//280|1|pulsed body diode current, tp <= 10 us
+body_diode_vf_V|3|/1.0/1.2|1|IS 50 A, VGS 0 V, TJ 25 C
+trr_ns|3|/47.5/|1|IF 27 A, di/dt 100 A/us
+qrr_nC|3|/52/|1|IF 27 A, di/dt 100 A/us
+
+# MDU1051RH
+file: magnachip/MDU1051RH
+polarity: N
+package: MC_PDFN56
+pkg_page: 6
+revision: Dec. 2021. ver. 1.0
+family: Magnachip MDU series trench MOSFET
+curves: {'crossing': 'vertices', 'ends': {(4, 424, 654): (('linear', 0.3, 1.2), ('log!', 1, 16.7)), (5, 424.5, 206.5): (('linear', 0, 150), ('log!', 1, 10000.0))}, 'temp': '10/?', 'diode_t': (150, 25, -55), 'vgs_t': (25,), 'vgs_current': 'ID 20 A'}
+vds_max_V|2|//150|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+id_A|2|//27|1|continuous, TC 25 C
+id_tc100_A|2|//17|1|continuous, TC 100 C
+idm_A|2|//108|1|pulsed, TC 25 C, pulse width limited by the junction temperature
+pd_tc25_W|2|//66|1|TC 25 C
+pd_tc100_W|2|//26|1|TC 100 C
+eas_J|2|//50|0.001|single pulse, starting TJ 25 C, L 1 mH, IAS 10 A, VDD 50 V, VGS 10 V
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+theta_jc_K_W|2|//1.9|1|junction to case
+theta_ja_K_W|2|//50|1|junction to ambient, on an FR-4 board of JESD51-7
+bvdss_V|3|150//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|1.2/2.2/3.2|1|VDS = VGS, ID 250 uA
+idss_uA|3|//1|1|VDS 120 V, VGS 0 V
+igss_nA|3|//100|1|VGS 20 V, VDS 0 V
+rds_on_mohm|3|/38/47|1|VGS 10 V, ID 20 A, TJ 25 C
+rg_ohm|3|/1.4/|1|f 1 MHz
+gfs_S|3|/30/|1|VDS 10 V, ID 20 A
+ciss_pF|3|/1,321/|1|VDS 75 V, VGS 0 V, f 1 MHz
+coss_pF|3|/130/|1|VDS 75 V, VGS 0 V, f 1 MHz
+crss_pF|3|/13/|1|VDS 75 V, VGS 0 V, f 1 MHz
+td_on_ns|3|/15/|1|VDS 75 V, VGS 10 V, ID 20 A, RG 3 ohm
+tr_ns|3|/4/|1|VDS 75 V, VGS 10 V, ID 20 A, RG 3 ohm
+td_off_ns|3|/33/|1|VDS 75 V, VGS 10 V, ID 20 A, RG 3 ohm
+tf_ns|3|/6/|1|VDS 75 V, VGS 10 V, ID 20 A, RG 3 ohm
+qgs_nC|3|/4.7/|1|VDS 75 V, ID 20 A, VGS 10 V
+qgd_nC|3|/5.3/|1|VDS 75 V, ID 20 A, VGS 10 V
+qsw_nC|3|/7.4/|1|VDS 75 V, ID 20 A, VGS 10 V
+qg_nC|3|/20.9/|1|VDS 75 V, ID 20 A, VGS 10 V
+vgs_plateau_V|3|/3.64/|1|VDS 75 V, ID 20 A
+is_A|3|//27|1|continuous body diode current
+ism_A|3|//108|1|pulsed body diode current, tp <= 10 us
+body_diode_vf_V|3|/0.9/1.3|1|IS 20 A, VGS 0 V, TJ 25 C
+trr_ns|3|/97/|1|IF 20 A, di/dt 100 A/us
+qrr_nC|3|/282/|1|IF 20 A, di/dt 100 A/us
+
+# MDP20N116PTTH
+file: magnachip/MDP20N116PTTH
+polarity: N
+package: MC_TO220
+pkg_page: 7
+revision: May. 2022. ver. 1.0
+family: Magnachip MDP series trench MOSFET
+curves: {'crossing': 'vertices', 'ends': {(4, 424.5, 651.5): (('linear', 0, 1.5), ('log!', 1, 100)), (5, 426, 207): (('linear', 0, 200), ('log!', 1, 100000.0))}, 'temp': '10/50', 'diode_t': (175, 25, -55), 'vgs_t': (-55, 25, 175), 'vgs_current': 'ID 50 A'}
+vds_max_V|2|//200|1|TJ 25 C
+vgs_max_V|2|//±20|1|TJ 25 C
+id_A|2|//95|1|continuous, TC 25 C
+id_tc100_A|2|//67|1|continuous, TC 100 C
+idm_A|2|//380|1|pulsed, TC 25 C, pulse width limited by the junction temperature
+pd_tc25_W|2|//300|1|TC 25 C
+pd_tc100_W|2|//150|1|TC 100 C
+eas_J|2|//365|0.001|single pulse, starting TJ 25 C, L 1 mH, IAS 27 A, VDD 50 V, VGS 10 V
+tj_max_C|2|-55//175|1|operating junction and storage temperature
+theta_jc_K_W|2|//0.5|1|junction to case
+theta_ja_K_W|2|//62.5|1|junction to ambient, on an FR-4 board of JESD51-7
+bvdss_V|3|200//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|3.00/3.75/4.50|1|VDS = VGS, ID 250 uA
+idss_uA|3|//1|1|VDS 200 V, VGS 0 V
+igss_nA|3|//100|1|VGS 20 V, VDS 0 V
+rds_on_mohm|3|/10.6/11.6|1|VGS 10 V, ID 50 A, TJ 25 C
+rg_ohm|3|/3.0/|1|f 1 MHz
+gfs_S|3|/90/|1|VDS 10 V, ID 50 A
+ciss_pF|3|/6869/|1|VDS 100 V, VGS 0 V, f 1 MHz
+coss_pF|3|/402/|1|VDS 100 V, VGS 0 V, f 1 MHz
+crss_pF|3|/8/|1|VDS 100 V, VGS 0 V, f 1 MHz
+td_on_ns|3|/37/|1|VDS 100 V, VGS 10 V, ID 50 A, RG 3 ohm
+tr_ns|3|/12/|1|VDS 100 V, VGS 10 V, ID 50 A, RG 3 ohm
+td_off_ns|3|/62/|1|VDS 100 V, VGS 10 V, ID 50 A, RG 3 ohm
+tf_ns|3|/8/|1|VDS 100 V, VGS 10 V, ID 50 A, RG 3 ohm
+qgs_nC|3|/39/|1|VDS 100 V, ID 50 A, VGS 10 V
+qgd_nC|3|/12/|1|VDS 100 V, ID 50 A, VGS 10 V
+qsw_nC|3|/29/|1|VDS 100 V, ID 50 A, VGS 10 V
+qg_nC|3|/83/|1|VDS 100 V, ID 50 A, VGS 10 V
+vgs_plateau_V|3|/5.9/|1|VDS 100 V, ID 50 A
+is_A|3|//95|1|continuous body diode current
+ism_A|3|//380|1|pulsed body diode current, tp <= 10 us
+body_diode_vf_V|3|/0.9/1.2|1|IS 50 A, VGS 0 V, TJ 25 C
+trr_ns|3|/167/|1|IF 50 A, di/dt 100 A/us
+qrr_nC|3|/1010/|1|IF 50 A, di/dt 100 A/us
+
+# MDU040N010PSVRH
+file: magnachip/MDU040N010PSVRH
+polarity: N
+package: MC_PDFN56_M
+pkg_page: 7
+revision: Feb. 2026, Rev. 1.0
+family: Magnachip MDU series trench MOSFET
+curves: {'crossing': 'vertices', 'ends': {(4, 429.5, 666.5): (('linear', 0, 1.4), ('log!', 1, 100)), (5, 430, 207): (('linear', 0, 40), ('log!', 10, 10000.0))}, 'temp': '10/50', 'diode_t': (175, 25, -55), 'vgs_t': (-55, 25, 175), 'vgs_current': 'ID 50 A'}
+vds_max_V|2|//40|1|TC 25 C
+vgs_max_V|2|//±20|1|TC 25 C
+id_A|2|//297|1|continuous, TC 25 C
+id_tc100_A|2|//210|1|continuous, TC 100 C
+idm_A|2|//1188|1|pulsed, TC 25 C, tp <= 100 us
+pd_tc25_W|2|//150|1|TC 25 C
+pd_tc100_W|2|//75|1|TC 100 C
+eas_J|2|//421|0.001|single pulse, starting TJ 25 C, L 1 mH, IAS 29 A, VDD 36 V, VGS 10 V
+tj_max_C|2|-55//175|1|operating junction and storage temperature
+theta_jc_K_W|2|//1|1|junction to case
+theta_ja_K_W|2|//50|1|junction to ambient, on an FR-4 board of JESD51-7
+bvdss_V|3|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|2.25//3.75|1|VDS = VGS, ID 431 uA
+idss_uA|3|//1|1|VDS 40 V, VGS 0 V
+igss_nA|3|//100|1|VGS 20 V, VDS 0 V
+rds_on_mohm|3|/0.80/1.00|1|VGS 10 V, ID 50 A, TJ 25 C
+rds_on_8V_mohm|3|/0.90/1.40|1|VGS 8 V, ID 50 A, TJ 25 C
+rg_ohm|3|/1.1/|1|f 1 MHz
+gfs_S|3|/115/|1|VDS 10 V, ID 50 A
+ciss_pF|3|/5503/|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|3|/1492/|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|3|/58/|1|VDS 20 V, VGS 0 V, f 1 MHz
+td_on_ns|3|/28/|1|VDS 20 V, VGS 10 V, ID 50 A, RG 1.6 ohm
+tr_ns|3|/8/|1|VDS 20 V, VGS 10 V, ID 50 A, RG 1.6 ohm
+td_off_ns|3|/50/|1|VDS 20 V, VGS 10 V, ID 50 A, RG 1.6 ohm
+tf_ns|3|/13/|1|VDS 20 V, VGS 10 V, ID 50 A, RG 1.6 ohm
+qgs_nC|3|/20/|1|VDS 20 V, ID 50 A, VGS 10 V
+qgd_nC|3|/13/|1|VDS 20 V, ID 50 A, VGS 10 V
+qsw_nC|3|/20/|1|VDS 20 V, ID 50 A, VGS 10 V
+qg_nC|3|/73/|1|VDS 20 V, ID 50 A, VGS 10 V
+vgs_plateau_V|3|/4.6/|1|VDS 20 V, ID 50 A
+is_A|3|//190|1|continuous body diode current
+ism_A|3|//1165|1|pulsed body diode current, tp <= 100 us
+body_diode_vf_V|3|/0.8/1.1|1|IS 50 A, VGS 0 V, TJ 25 C
+trr_ns|3|/53/|1|IF 50 A, di/dt 100 A/us
+qrr_nC|3|/56/|1|IF 50 A, di/dt 100 A/us
+
+# MDU060N010PSVRH
+file: magnachip/MDU060N010PSVRH
+polarity: N
+package: MC_PDFN56_M
+pkg_page: 7
+revision: May. 2026, Rev. 1.0
+family: Magnachip MDU series trench MOSFET
+curves: {'vgs_current': 'the figure states no ID', 'accept': {'rds_on_vs_vgs_m55C': 'the line is drawn with small waves above 8 V', 'rds_on_vs_vgs_25C': 'the line is drawn with small waves above 8 V, one of them between 13.7 and 14.2 V'}, 'crossing': 'vertices', 'ends': {(4, 429, 650.5): (('linear', 0, 1.4), ('log!', 1, 100)), (5, 432.5, 210): (('linear', 0, 60), ('log!', 10, 20000.0))}, 'temp': '10/100', 'diode_t': (175, 25, -55), 'vgs_t': (-55, 25, 175), 'figures': {'rds_t': (4, 2, 'Fig. 3. On-Resistance vs. Junction Temperature'), 'rds_v': (4, 3, 'Fig. 4. On-Resistance vs. Gate to Source Voltage'), 'diode': (4, 5, 'Fig. 6. Forward Characteristics of Reverse Diode'), 'gate': (5, 0, 'Fig. 7. Typ. Gate Charge'), 'cap': (5, 1, 'Fig. 8. Typ. Capacitances')}}
+vds_max_V|2|//60|1|TC 25 C
+vgs_max_V|2|//±20|1|TC 25 C
+id_A|2|//297|1|continuous, TC 25 C
+id_tc100_A|2|//210|1|continuous, TC 100 C
+idm_A|2|//1188|1|pulsed, TC 25 C, pulse width limited by the junction temperature
+pd_tc25_W|2|//176|1|TC 25 C
+pd_tc100_W|2|//88|1|TC 100 C
+eas_J|2|//392|0.001|single pulse, starting TJ 25 C, L 1 mH, IAS 28 A, VDD 50 V, VGS 10 V
+tj_max_C|2|-55//175|1|operating junction and storage temperature
+theta_jc_K_W|2|//0.85|1|junction to case
+theta_ja_K_W|2|//50|1|junction to ambient, on an FR-4 board of JESD51-7
+bvdss_V|3|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|2.25//3.75|1|VDS = VGS, ID 632 uA
+idss_uA|3|//1|1|VDS 60 V, VGS 0 V
+igss_nA|3|//100|1|VGS 20 V, VDS 0 V
+rds_on_mohm|3|/0.88/1.05|1|VGS 10 V, ID 100 A, TJ 25 C
+rg_ohm|3|/1.5/|1|f 1 MHz
+gfs_S|3|/90/|1|VDS 10 V, ID 50 A
+ciss_pF|3|/7711/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|3|/2826/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|3|/69/|1|VDS 30 V, VGS 0 V, f 1 MHz
+td_on_ns|3|/31/|1|VDS 30 V, VGS 10 V, ID 50 A, RG 1.6 ohm
+tr_ns|3|/17/|1|VDS 30 V, VGS 10 V, ID 50 A, RG 1.6 ohm
+td_off_ns|3|/73/|1|VDS 30 V, VGS 10 V, ID 50 A, RG 1.6 ohm
+tf_ns|3|/21/|1|VDS 30 V, VGS 10 V, ID 50 A, RG 1.6 ohm
+qgs_nC|3|/28/|1|VDS 30 V, ID 50 A, VGS 10 V
+qgd_nC|3|/36/|1|VDS 30 V, ID 50 A, VGS 10 V
+qsw_nC|3|/45/|1|VDS 30 V, ID 50 A, VGS 10 V
+qg_nC|3|/122/|1|VDS 30 V, ID 50 A, VGS 10 V
+vgs_plateau_V|3|/5/|1|VDS 30 V, ID 50 A
+is_A|3|//190|1|continuous body diode current
+ism_A|3|//1188|1|pulsed body diode current, tp <= 100 us
+body_diode_vf_V|3|/1.0/1.3|1|IS 50 A, VGS 0 V, TJ 25 C
+trr_ns|3|/61/|1|IF 50 A, di/dt 100 A/us
+qrr_nC|3|/79/|1|IF 50 A, di/dt 100 A/us

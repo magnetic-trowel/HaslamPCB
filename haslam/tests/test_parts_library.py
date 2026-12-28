@@ -302,6 +302,17 @@ class PartLib(unittest.TestCase):
             checked += 1
         self.assertGreater(checked,100)
 
+    def test_a_bridge_cannot_be_read_as_a_diode(self):
+        r = partlib.load(partlib.ROOT/'bridge'/'MB6S.json')
+        self.assertEqual(partlib.check(r),[])
+        for change,says in ((lambda x:x['params'].update(if_avg_A=x['params']['io_avg_A']),'if_avg_A is the current of one diode'),
+                            (lambda x:x['params']['vf_V'].update(cond='0.5 A, 25 C'),'per diode'),
+                            (lambda x:x['package']['pins'].update({'1':'K'}),'AC1, AC2, PLUS and MINUS'),
+                            (lambda x:x.update({'class':'diode'}),'io_avg_A is the output of a bridge')):
+            x = deepcopy(r)
+            change(x)
+            self.assertTrue(any(says in b for b in partlib.check(x)),says)
+
     def foreign(self,record,says,keys):
         """Each of these names of another class is refused in the record."""
         for key in keys:
@@ -309,11 +320,52 @@ class PartLib(unittest.TestCase):
             x['params'][key] = dict(typ=1.,cond='25 C',src='ds',loc='p. 1',method='table')
             self.assertTrue(any(f'params.{key}: {says}' in b for b in partlib.check(x)),key)
 
+    def test_an_igbt_cannot_be_read_as_a_mosfet(self):
+        r = partlib.load(partlib.ROOT/'igbt'/'FGH60N60SMD.json')
+        self.assertEqual(partlib.check(r),[])
+        for change,says in ((lambda x:x['params'].update(vds_max_V=x['params']['vces_max_V']),'an IGBT states vces_max_V'),
+                            (lambda x:x['params']['ic_max_A'].update(cond='TC 25 C'),'the one at 25 C is ic_25C_A'),
+                            (lambda x:x['package']['pins'].update({'2':'D'}),'G, C and E')):
+            x = deepcopy(r)
+            change(x)
+            self.assertTrue(any(says in b for b in partlib.check(x)),says)
+        self.foreign(r,'an IGBT states',['id_A','rds_on_10V_mohm','rds_on_4V5_mohm','qgd_nC','vf_V','if_avg_A','hfe_ratio','vebo_max_V'])
+
+    def test_a_jfet_cannot_be_read_as_a_mosfet(self):
+        r = partlib.load(partlib.ROOT/'jfet'/'BF862.json')
+        self.assertEqual(partlib.check(r),[])
+        for change,says in ((lambda x:x['params'].update(vgs_th_V=x['params']['vgs_off_V']),'it conducts at VGS 0'),
+                            (lambda x:x['params']['vgs_off_V'].update(min=-1.2),'magnitudes'),
+                            (lambda x:x.pop('polarity'),'channel type'),
+                            (lambda x:x['package']['pins'].update({'3':'B'}),'G, D and S')):
+            x = deepcopy(r)
+            change(x)
+            self.assertTrue(any(says in b for b in partlib.check(x)),says)
+        self.foreign(r,'a JFET states',['rds_on_4V5_mohm','vds_max_V','coss_pF','qg_nC','id_A','vceo_max_V'])
+
     def test_repository_records(self):
         for path,rec in partlib.records().items():
             with self.subTest(path=path.name):
                 self.assertEqual(partlib.check(rec,path),[])
                 self.assertEqual(partlib.missing(rec),[])
+
+    def test_an_led_is_no_rectifier(self):
+        r = partlib.load(partlib.ROOT/'led'/'APT1608SGC.json')
+        self.assertEqual(partlib.check(r)+partlib.missing(r),[])
+        for key,word in (('vrrm_V','vr_max_V'),('if_avg_A','if_max_mA'),('ifsm_A','ifp_max_mA'),('vz_V','no such fact'),('red_vf_V','several chips')):
+            bad = json.loads(json.dumps(r))
+            bad['params'][key] = dict(bad['params']['vf_V'])
+            self.assertTrue(any(word in x for x in partlib.check(bad)),key)
+        for change,word in ((lambda x:x.pop('chips'),'chips'),(lambda x:x['chips'].update(green=['1','2']),'start with A and K'),(lambda x:x['chips'].update(pink=['2','1']),'colour one of'),
+                            (lambda x:x['params']['vf_tempco_mV_K'].update(typ=2.),'falls as it warms'),(lambda x:x['curves']['vf_vs_if'].update(x='if_mA'),'vf_V over if_A'),
+                            (lambda x:x.update({'class':'diode'}),'chips belongs')):
+            bad = json.loads(json.dumps(r))
+            change(bad)
+            self.assertTrue(any(word in x for x in partlib.check(bad)),word)
+        bad = json.loads(json.dumps(r))
+        for key in ('intensity_mcd','wavelength_nm','wavelength_peak_nm'):
+            del bad['params'][key]
+        self.assertEqual(partlib.missing(bad),['intensity_mcd','wavelength_nm'])
 
     def test_leds_of_several_chips(self):
         part = lambda chips,pins,**params:{'class':'led','chips':chips,'package':{'pins':pins},'params':{k:{'typ':2.} for k in params}}
@@ -327,6 +379,29 @@ class PartLib(unittest.TestCase):
         rgbw = part({'red':['1','2'],'white':['3','2']},{'1':'A','2':'K','3':'A'})
         self.assertEqual(partlib.led_missing(rgbw,lit|{'white_cct_K','red_wavelength_nm'}),[])
         self.assertEqual(partlib.led_missing(rgbw,lit|{'red_wavelength_nm'}),['wavelength_nm'])
+
+    def test_a_photodiode_is_no_rectifier(self):
+        r = partlib.load(partlib.ROOT/'photodiode'/'BPW34.json')
+        self.assertEqual(partlib.check(r)+partlib.missing(r),[])
+        for change,word in ((lambda x:x['params'].update(vrrm_V={'max':60.}),'vr_max_V'),(lambda x:x['params'].update(ir_uA={'max':1.}),'dark_current_nA'),
+                            (lambda x:x['params'].pop('photocurrent_at_nm'),'missing beside'),(lambda x:x['params'].pop('photocurrent_visible_uA'),'missing beside'),
+                            (lambda x:x['package']['pins'].update({'1':'COLLECTOR'}),'A, K')):
+            bad = json.loads(json.dumps(r))
+            change(bad)
+            self.assertTrue(any(word in x for x in partlib.check(bad)),word)
+        bad = json.loads(json.dumps(r))
+        for key in [k for k in bad['params'] if k.startswith('photocurrent')]:
+            del bad['params'][key]
+        self.assertEqual(partlib.missing(bad),['photocurrent_uA'])
+
+    def test_no_diode_record_is_an_led(self):
+        """Nothing but the class tells a reader what a record is: no part number is in the class led and in one of the diode classes too."""
+        plain = lambda kind:{p.stem for p in (partlib.ROOT/kind).glob('*.json')}
+        leds = plain('led')
+        self.assertTrue(leds)
+        for kind in ('diode','zener','protection'):
+            self.assertFalse(leds & plain(kind),kind)
+
 
 def test_a_marked_model_file_gives_no_values():
     """A model file with a proprietary notice is linked, never a source of values."""

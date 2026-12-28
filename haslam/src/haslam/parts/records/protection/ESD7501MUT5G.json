@@ -1,0 +1,341 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESD7501MUT5G",
+ "manufacturer": "onsemi",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESD7501MUT5G: one-line 0.45 pF 5 V bidirectional ESD protector in 0201; stand-off 5 V, clamps at 9.588 V typical at 5 A (100 ns transmission line pulse), 0.45 pF.",
+ "family": "onsemi ESD7501, bidirectional low capacitance ESD protection diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/esd7501-d.pdf",
+   "revision": "ESD7501/D, May 2024, Rev. 2",
+   "retrieved": "2026-12-25",
+   "sha256": "e9101d8536b64228abac5e77e1a3c65fbb904b4490d3eb1c5ec366148ddba275"
+  }
+ ],
+ "package": {
+  "name": "X3DFN-2 (onsemi CASE 152AF)",
+  "body_mm": [
+   0.62,
+   0.32,
+   0.33
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.215,
+    0,
+    0.31,
+    0.3
+   ],
+   [
+    2,
+    0.215,
+    0,
+    0.31,
+    0.3
+   ]
+  ],
+  "loc": "case outline 152AF \"Recommended mounting footprint\": pads 0.31 x 0.30 mm, 0.74 mm over both; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (pin 1)",
+   "2": "I/O or GND (pin 2)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "either polarity",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 5.5,
+   "cond": "1 mA, either polarity",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.28,
+   "cond": "pin 1 to pin 2, TLP",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rdyn_negative_ohm": {
+   "typ": 0.42,
+   "cond": "pin 2 to pin 1, TLP",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_8_20us_0p5A_V": {
+   "typ": 8.4,
+   "max": 8.9,
+   "cond": "0.5 A, 8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_8_20us_1A_V": {
+   "typ": 9.0,
+   "max": 9.5,
+   "cond": "1.0 A, 8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_8_20us_V": {
+   "max": 11.5,
+   "cond": "2 A, 8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.45,
+   "max": 0.75,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.25,
+   "cond": "FR-5 board 1.0 x 0.75 in, 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 400.0,
+   "cond": "FR-5 board 1.0 x 0.75 in",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 16.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 16.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction temperature, maximum ratings",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_V": {
+   "typ": 9.588,
+   "cond": "100 ns transmission line pulse, pin 1 to pin 2, typical",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "method": "digitized",
+   "note": "Read from the figure; the table prints 8.4 V typical (0.5 A, 8/20 us); 9 V typical (1.0 A, 8/20 us); 11.5 V maximum (2 A, 8/20 us)."
+  },
+  "vclamp_at_A": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 figure"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     8.169
+    ],
+    [
+     1,
+     8.334
+    ],
+    [
+     2,
+     8.702
+    ],
+    [
+     3,
+     8.997
+    ],
+    [
+     4,
+     9.318
+    ],
+    [
+     5,
+     9.588
+    ],
+    [
+     6,
+     9.882
+    ],
+    [
+     8,
+     10.42
+    ],
+    [
+     10,
+     11.01
+    ],
+    [
+     12,
+     11.52
+    ],
+    [
+     14,
+     12.04
+    ],
+    [
+     16,
+     12.57
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, pin 1 to pin 2, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     -5.002,
+     0.3393
+    ],
+    [
+     -3.57,
+     0.3479
+    ],
+    [
+     -3.36,
+     0.344
+    ],
+    [
+     -2.94,
+     0.3518
+    ],
+    [
+     -1.96,
+     0.3558
+    ],
+    [
+     -1.75,
+     0.3629
+    ],
+    [
+     -1.61,
+     0.3589
+    ],
+    [
+     -0.6295,
+     0.3809
+    ],
+    [
+     -0.1408,
+     0.4093
+    ],
+    [
+     0.2098,
+     0.403
+    ],
+    [
+     0.5603,
+     0.3794
+    ],
+    [
+     0.9802,
+     0.4046
+    ],
+    [
+     1.541,
+     0.4533
+    ],
+    [
+     2.38,
+     0.5037
+    ],
+    [
+     3.57,
+     0.5494
+    ],
+    [
+     3.779,
+     0.5517
+    ],
+    [
+     5.014,
+     0.6155
+    ]
+   ],
+   "cond": "typical, Figure 4",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "ipp_A",
+   "reason": "No surge rating; the clamping voltage is given up to 2 A."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returned no file under this part's name."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "notes": [
+  "The sheet is stamped DISCONTINUED (not recommended for new design).",
+  "The clamping curve is that of pin 1 to pin 2; the other direction has a dynamic resistance of 0.42 ohm instead of 0.28 ohm (Figure 8)."
+ ]
+}

@@ -1,0 +1,283 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESDALC6V1-1U2",
+ "manufacturer": "ST",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESDALC6V1-1U2: one-line 3 V, 12 pF unidirectional ESD protection diode in 0201; stand-off 3 V, clamps at 12.2 V typical at 4 A (2.5 us rectangular pulse), 12 pF.",
+ "family": "ST ESDALC6V1-1U2",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1f5c12c710e5eae0e3cf16ef6897b3a3.pdf?productCode=C1974498",
+   "revision": "ESDALC6V1-1U2, Doc ID 15089 Rev 3, September 2011",
+   "retrieved": "2026-12-25",
+   "sha256": "0d26e8b00fed103209a83e2d21d5e0153e41cf9174e71a7a34d84887ba3ef7e2"
+  }
+ ],
+ "package": {
+  "name": "ST0201 (ST)",
+  "body_mm": [
+   0.6,
+   0.3,
+   0.33
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.3125,
+    0,
+    0.425,
+    0.3
+   ],
+   [
+    2,
+    0.3125,
+    0,
+    0.425,
+    0.3
+   ]
+  ],
+  "loc": "p. 6 Figure 12 footprint: pads 0.425 x 0.30 mm, 0.20 mm between them, 1.05 mm over both; body typical, height maximum",
+  "note": "The bar indicates pin 1.",
+  "pins": {
+   "1": "K (cathode)",
+   "2": "A (anode)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 3.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.1,
+   "max": 8.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "3 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 1.3,
+   "cond": "1 A, 2.5 us square pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 12.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 2.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 20.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 8.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vclamp_V": {
+   "typ": 12.2,
+   "cond": "2.5 us rectangular pulse, 25 C, typical",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "method": "digitized",
+   "note": "Read from the figure; the table has no value."
+  },
+  "vclamp_at_A": {
+   "typ": 4.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 figure"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.1,
+     7.03
+    ],
+    [
+     1.0,
+     8.2
+    ],
+    [
+     2.0,
+     9.75
+    ],
+    [
+     4.0,
+     12.2
+    ]
+   ],
+   "cond": "2.5 us rectangular pulse, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "read by eye from the rendered page, current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     10.94
+    ],
+    [
+     0.02592,
+     10.8
+    ],
+    [
+     0.04716,
+     10.63
+    ],
+    [
+     0.1225,
+     10.26
+    ],
+    [
+     0.1775,
+     10.06
+    ],
+    [
+     0.1978,
+     9.944
+    ],
+    [
+     0.2529,
+     9.77
+    ],
+    [
+     0.2732,
+     9.656
+    ],
+    [
+     0.4731,
+     9.028
+    ],
+    [
+     0.5754,
+     8.772
+    ],
+    [
+     0.791,
+     8.32
+    ],
+    [
+     1.057,
+     7.856
+    ],
+    [
+     1.298,
+     7.524
+    ],
+    [
+     1.73,
+     7.028
+    ],
+    [
+     1.861,
+     6.941
+    ],
+    [
+     1.882,
+     6.885
+    ],
+    [
+     1.991,
+     6.83
+    ],
+    [
+     2.156,
+     6.657
+    ],
+    [
+     3.118,
+     6.057
+    ],
+    [
+     4.074,
+     5.627
+    ],
+    [
+     5.001,
+     5.315
+    ]
+   ],
+   "cond": "1 MHz, 30 mV rms, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "vf_V",
+   "reason": "The sheet gives no forward voltage."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "The sheet prints no clamping voltage in the table; the curve is Figure 5, up to 4 A in 2.5 us."
+ ]
+}

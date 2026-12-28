@@ -1,0 +1,232 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "GT50JR22",
+ "manufacturer": "Toshiba",
+ "class": "igbt",
+ "status": "research record",
+ "summary": "GT50JR22: reverse conducting IGBT for current resonance, 600 V, 44 A, TO-3P-3 (TO-3P(N), 2-16C1S).",
+ "family": "Toshiba GT50JR22, reverse conducting IGBT for current resonance",
+ "variants": [
+  {
+   "mpn": "GT50JR22",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/551491e2391a50283dbf2442ccf05a84.pdf?productCode=C2880445",
+   "revision": "Rev.2.0",
+   "retrieved": "2026-12-25",
+   "sha256": "11a25fada6c5c28e22fa954079ba087e09178bf8df178b43b45be0bef3d8ddd9",
+   "note": "copy of the maker's sheet kept by LCSC under C2880445"
+  }
+ ],
+ "package": {
+  "name": "TO-3P-3 (TO-3P(N), 2-16C1S)",
+  "body_mm": [
+   15.5,
+   4.5,
+   20
+  ],
+  "pins": {
+   "1": "G",
+   "2": "C",
+   "3": "E"
+  },
+  "src": "ds",
+  "loc": "p. 6 package outline"
+ },
+ "params": {
+  "switches_count": {
+   "typ": 1,
+   "cond": "counted in the circuit diagram",
+   "src": "ds",
+   "loc": "p. 1 circuit diagram",
+   "method": "computed"
+  },
+  "vces_max_V": {
+   "max": 600.0,
+   "cond": "absolute maximum, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vge_max_V": {
+   "max": 25.0,
+   "cond": "absolute maximum, ±",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vge_th_V": {
+   "min": 4.5,
+   "max": 7.5,
+   "cond": "cut-off voltage at 50 mA, VCE 5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ic_max_A": {
+   "max": 44.0,
+   "cond": "TC 100 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "icm_A": {
+   "max": 100.0,
+   "cond": "1 ms",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vce_sat_V": {
+   "typ": 1.55,
+   "max": 2.2,
+   "cond": "VGE 15 V, 50 A, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 50.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cies_pF": {
+   "typ": 2700.0,
+   "cond": "10 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "diode_vf_V": {
+   "typ": 2.1,
+   "cond": "15 A, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "diode_vf_at_A": {
+   "typ": 15.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "diode_trr_ns": {
+   "typ": 350.0,
+   "cond": "15 A, 20 A/µs, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 175.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_jc_K_W": {
+   "max": 0.65,
+   "cond": "junction to case, IGBT; face not stated",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "ic_25C_A": {
+   "max": 50.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "if_25C_A": {
+   "max": 40.0,
+   "cond": "DC, TC not stated",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 230.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_100C_W": {
+   "max": 115.0,
+   "cond": "TC 100 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "eon_mJ",
+   "reason": "The sheet gives no switching energy: the part is meant for resonant circuits; its switching times hold for a resistive load."
+  },
+  {
+   "key": "eoff_mJ",
+   "reason": "The sheet gives no switching energy: the part is meant for resonant circuits; its switching times hold for a resistive load."
+  },
+  {
+   "key": "eon_vs_ic",
+   "reason": "The sheet gives no switching energy: the part is meant for resonant circuits; its switching times hold for a resistive load."
+  },
+  {
+   "key": "eoff_vs_ic",
+   "reason": "The sheet gives no switching energy: the part is meant for resonant circuits; its switching times hold for a resistive load."
+  },
+  {
+   "key": "switching_at_A",
+   "reason": "The sheet gives no switching energy: the part is meant for resonant circuits; its switching times hold for a resistive load."
+  },
+  {
+   "key": "switching_at_V",
+   "reason": "The sheet gives no switching energy: the part is meant for resonant circuits; its switching times hold for a resistive load."
+  },
+  {
+   "key": "rg_test_ohm",
+   "reason": "The sheet gives no switching energy: the part is meant for resonant circuits; its switching times hold for a resistive load."
+  },
+  {
+   "key": "qg_nC",
+   "reason": "Only in a figure."
+  },
+  {
+   "key": "coes_pF",
+   "reason": "Only in a figure."
+  },
+  {
+   "key": "cres_pF",
+   "reason": "Only in a figure."
+  },
+  {
+   "key": "short_circuit_us",
+   "reason": "The sheet gives no short-circuit withstand time."
+  },
+  {
+   "key": "diode_qrr_nC",
+   "reason": "The sheet gives no recovery charge."
+  },
+  {
+   "key": "diode_theta_jc_K_W",
+   "reason": "The sheet gives one thermal resistance, for the collector dissipation."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The curves could not be read from the page."
+  },
+  {
+   "key": "diode_vf_vs_if",
+   "reason": "The curves could not be read from the page."
+  },
+  {
+   "key": "diode_erec_mJ",
+   "reason": "The sheet gives no recovery energy of the diode."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Through hole: the sheet gives no hole pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,1540 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STD2N105K5",
+ "manufacturer": "STMicroelectronics",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "1050 V N-channel MOSFET in TO-252; 6 / 8 ohm typ/max at VGS 10 V, Qg 10 nC at 10 V, VGS max 30 V, 1.5 A continuous.",
+ "family": "STMicroelectronics STD series MDmesh K5 Power MOSFET",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e1c1009607a7f8528cc3bfb9078a6d43.pdf?productCode=C2688624",
+   "revision": "DocID026321 Rev 3, November 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "cd97c74c67bd09c21fedc61c051afedc7e6a641ecaf04ba51908533be08185cb"
+  }
+ ],
+ "package": {
+  "name": "TO-252 (DPAK, STMicroelectronics)",
+  "body_mm": [
+   6.5,
+   6.1,
+   2.4
+  ],
+  "pins": {
+   "1": "G",
+   "2": "D",
+   "3": "S",
+   "4": "D (tab)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.286,
+    4.15,
+    1.5,
+    2.9
+   ],
+   [
+    3,
+    2.286,
+    4.15,
+    1.5,
+    2.9
+   ],
+   [
+    4,
+    0,
+    -2.35,
+    6.3,
+    6.5
+   ]
+  ],
+  "loc": "p. 13 recommended footprint: tab 6.3 x 6.5 mm, leads 1.5 x 2.9 mm, 4.572 apart, 1.8 (minimum) from the tab, 11.2 over all. Body: middles of E 6.40-6.60, D 6.00-6.20, A 2.20-2.40 mm; leads 2.28 apart. Lead 2 is cut short and has no land; origin at the pattern centre, y down. The height in body_mm, 2.4 mm, is the maximum",
+  "src": "ds"
+ },
+ "params": {
+  "vgs_max_V": {
+   "max": 30.0,
+   "min": -30.0,
+   "cond": "temperature not stated",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "id_A": {
+   "max": 1.5,
+   "cond": "continuous, TC 25 C",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "id_tc100_A": {
+   "max": 0.95,
+   "cond": "continuous, TC 100 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "idm_A": {
+   "max": 6.0,
+   "cond": "pulsed",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "pd_tc25_W": {
+   "max": 60.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ias_A": {
+   "max": 0.5,
+   "cond": "single pulse",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "eas_J": {
+   "max": 0.09,
+   "cond": "single pulse",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "theta_jc_K_W": {
+   "max": 2.08,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "bvdss_V": {
+   "min": 1050.0,
+   "cond": "VGS 0 V, ID 1 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 3.0,
+   "typ": 4.0,
+   "max": 5.0,
+   "cond": "VDS = VGS, ID 100 uA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 10000.0,
+   "cond": "VGS 20 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS 1050 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "idss_125C_uA": {
+   "max": 50.0,
+   "cond": "VDS 1050 V, VGS 0 V, TJ 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 6000.0,
+   "max": 8000.0,
+   "cond": "VGS 10 V, ID 0.75 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "max": 1.5,
+   "cond": "IS 1.5 A, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 115.0,
+   "cond": "VDS 100 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 15.0,
+   "cond": "VDS 100 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 0.5,
+   "cond": "VDS 100 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 10.0,
+   "cond": "VDS 840 V, ID 1.5 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 1.5,
+   "cond": "VDS 840 V, ID 1.5 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 8.0,
+   "cond": "VDS 840 V, ID 1.5 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 14.5,
+   "cond": "VDS 525 V, VGS 10 V, ID 0.75 A, RG 4.7 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 8.5,
+   "cond": "VDS 525 V, VGS 10 V, ID 0.75 A, RG 4.7 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 35.0,
+   "cond": "VDS 525 V, VGS 10 V, ID 0.75 A, RG 4.7 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 38.5,
+   "cond": "VDS 525 V, VGS 10 V, ID 0.75 A, RG 4.7 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "trr_ns": {
+   "typ": 326.0,
+   "cond": "IF 1.5 A, di/dt 100 A/us, VDD 60 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "qrr_nC": {
+   "typ": 1190.0,
+   "cond": "IF 1.5 A, di/dt 100 A/us, VDD 60 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "irrm_A": {
+   "typ": 7.3,
+   "cond": "IF 1.5 A, di/dt 100 A/us, VDD 60 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rg_ohm": {
+   "typ": 20.0,
+   "cond": "f 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "is_A": {
+   "max": 1.5,
+   "cond": "continuous body diode current",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vds_max_V": {
+   "max": 1050.0,
+   "cond": "temperature not stated",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 62.5,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "co_tr_pF": {
+   "typ": 17.0,
+   "cond": "constant capacitance with the same charging time, VGS 0 V, VDS 0 V to 840 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "co_er_pF": {
+   "typ": 6.0,
+   "cond": "constant capacitance with the same energy, VGS 0 V, VDS 0 V to 840 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ism_A": {
+   "max": 6.0,
+   "cond": "pulsed body diode current",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "qoss_nC": {
+   "typ": 18.6,
+   "cond": "VDS 100 V, VGS 0 V; not tabulated",
+   "method": "computed",
+   "src": "ds",
+   "loc": "integral of the Coss curve (p. 7) from 0 to 100 V; the curve starts at 0.098 V and is held constant below"
+  },
+  "eoss_nJ": {
+   "typ": 371.0,
+   "cond": "VDS 100 V, VGS 0 V",
+   "method": "computed",
+   "src": "ds",
+   "loc": "integral of Coss*V over the same curve; the curve starts at 0.098 V and is held constant below"
+  },
+  "vgs_plateau_V": {
+   "typ": 6.88,
+   "cond": "VDS 840 V, ID 1.5 A; VGS at Qgs + Qgd/2 = 5.5 nC",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7, \"Gate Charge\""
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_normalized_ratio",
+   "points": [
+    [
+     -50.61,
+     0.5063
+    ],
+    [
+     -26.23,
+     0.6231
+    ],
+    [
+     -4.613,
+     0.7609
+    ],
+    [
+     20.32,
+     0.9588
+    ],
+    [
+     49.78,
+     1.238
+    ],
+    [
+     70.46,
+     1.46
+    ],
+    [
+     92.93,
+     1.732
+    ],
+    [
+     150.6,
+     2.545
+    ]
+   ],
+   "cond": "VGS 10 V, ID 0.75 A; normalized to 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7, \"On-Resistance vs. Temperature (Figure 13)\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "ciss_vs_vds": {
+   "x": "vds_V",
+   "y": "ciss_pF",
+   "points": [
+    [
+     0.09833,
+     186.2
+    ],
+    [
+     0.5778,
+     183.2
+    ],
+    [
+     1.224,
+     178.0
+    ],
+    [
+     1.782,
+     173.3
+    ],
+    [
+     2.592,
+     166.8
+    ],
+    [
+     3.006,
+     163.6
+    ],
+    [
+     4.301,
+     156.1
+    ],
+    [
+     6.671,
+     147.0
+    ],
+    [
+     8.461,
+     142.0
+    ],
+    [
+     9.541,
+     139.3
+    ],
+    [
+     13.1,
+     131.9
+    ],
+    [
+     14.75,
+     129.1
+    ],
+    [
+     17.98,
+     124.0
+    ],
+    [
+     24.61,
+     115.5
+    ],
+    [
+     26.21,
+     114.2
+    ],
+    [
+     26.75,
+     114.1
+    ],
+    [
+     417.1,
+     113.3
+    ],
+    [
+     657.9,
+     112.0
+    ],
+    [
+     1069.0,
+     109.4
+    ]
+   ],
+   "cond": "Ciss, VGS 0 V, f 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7, \"Capacitance (Figure 10)\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; read to 0.0% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 100 V reads 114 against 115 typ in the table"
+  },
+  "capacitance_vs_vds": {
+   "x": "vds_V",
+   "y": "coss_pF",
+   "points": [
+    [
+     0.09833,
+     1392.0
+    ],
+    [
+     0.1802,
+     1328.0
+    ],
+    [
+     0.2099,
+     1307.0
+    ],
+    [
+     0.2745,
+     1269.0
+    ],
+    [
+     0.3077,
+     1250.0
+    ],
+    [
+     0.417,
+     1199.0
+    ],
+    [
+     0.505,
+     1161.0
+    ],
+    [
+     0.6335,
+     1118.0
+    ],
+    [
+     0.7666,
+     1075.0
+    ],
+    [
+     0.9598,
+     1027.0
+    ],
+    [
+     1.078,
+     999.0
+    ],
+    [
+     1.347,
+     946.7
+    ],
+    [
+     1.458,
+     928.6
+    ],
+    [
+     1.753,
+     881.3
+    ],
+    [
+     2.186,
+     827.8
+    ],
+    [
+     2.452,
+     797.0
+    ],
+    [
+     2.836,
+     759.7
+    ],
+    [
+     3.164,
+     732.8
+    ],
+    [
+     3.298,
+     722.7
+    ],
+    [
+     4.031,
+     673.0
+    ],
+    [
+     4.765,
+     633.8
+    ],
+    [
+     5.453,
+     603.5
+    ],
+    [
+     5.632,
+     596.3
+    ],
+    [
+     6.656,
+     560.4
+    ],
+    [
+     7.566,
+     533.9
+    ],
+    [
+     8.646,
+     506.7
+    ],
+    [
+     8.926,
+     500.4
+    ],
+    [
+     9.725,
+     483.4
+    ],
+    [
+     11.93,
+     444.0
+    ],
+    [
+     12.5,
+     435.3
+    ],
+    [
+     13.52,
+     420.4
+    ],
+    [
+     14.95,
+     401.9
+    ],
+    [
+     16.85,
+     380.7
+    ],
+    [
+     18.49,
+     363.8
+    ],
+    [
+     20.72,
+     340.6
+    ],
+    [
+     22.41,
+     323.7
+    ],
+    [
+     24.51,
+     304.7
+    ],
+    [
+     25.73,
+     295.0
+    ],
+    [
+     26.09,
+     292.5
+    ],
+    [
+     28.81,
+     276.3
+    ],
+    [
+     30.43,
+     267.8
+    ],
+    [
+     30.55,
+     267.4
+    ],
+    [
+     31.02,
+     266.3
+    ],
+    [
+     33.19,
+     265.6
+    ],
+    [
+     35.2,
+     263.4
+    ],
+    [
+     35.88,
+     261.2
+    ],
+    [
+     36.14,
+     259.9
+    ],
+    [
+     36.92,
+     255.4
+    ],
+    [
+     37.68,
+     249.4
+    ],
+    [
+     37.71,
+     249.2
+    ],
+    [
+     38.36,
+     242.1
+    ],
+    [
+     38.49,
+     240.5
+    ],
+    [
+     38.92,
+     234.6
+    ],
+    [
+     39.18,
+     230.6
+    ],
+    [
+     39.94,
+     212.8
+    ],
+    [
+     40.29,
+     204.7
+    ],
+    [
+     40.88,
+     188.4
+    ],
+    [
+     41.53,
+     166.1
+    ],
+    [
+     41.97,
+     152.8
+    ],
+    [
+     42.06,
+     149.6
+    ],
+    [
+     42.49,
+     131.9
+    ],
+    [
+     42.79,
+     121.3
+    ],
+    [
+     43.18,
+     108.8
+    ],
+    [
+     43.67,
+     92.9
+    ],
+    [
+     44.19,
+     80.86
+    ],
+    [
+     44.7,
+     70.47
+    ],
+    [
+     44.87,
+     67.31
+    ],
+    [
+     45.05,
+     64.75
+    ],
+    [
+     45.56,
+     59.24
+    ],
+    [
+     46.08,
+     54.2
+    ],
+    [
+     46.4,
+     52.05
+    ],
+    [
+     47.37,
+     46.08
+    ],
+    [
+     48.01,
+     43.29
+    ],
+    [
+     49.87,
+     37.98
+    ],
+    [
+     51.19,
+     34.75
+    ],
+    [
+     53.13,
+     32.24
+    ],
+    [
+     56.19,
+     28.82
+    ],
+    [
+     57.39,
+     27.78
+    ],
+    [
+     60.03,
+     26.0
+    ],
+    [
+     62.96,
+     24.48
+    ],
+    [
+     67.27,
+     22.76
+    ],
+    [
+     71.87,
+     21.18
+    ],
+    [
+     79.26,
+     19.09
+    ],
+    [
+     87.63,
+     17.22
+    ],
+    [
+     90.59,
+     16.64
+    ],
+    [
+     96.79,
+     15.58
+    ],
+    [
+     106.7,
+     14.15
+    ],
+    [
+     114.9,
+     13.19
+    ],
+    [
+     119.2,
+     12.74
+    ],
+    [
+     122.1,
+     12.46
+    ],
+    [
+     131.9,
+     11.6
+    ],
+    [
+     140.0,
+     10.99
+    ],
+    [
+     153.4,
+     10.14
+    ],
+    [
+     161.2,
+     9.712
+    ],
+    [
+     166.3,
+     9.459
+    ],
+    [
+     182.5,
+     8.739
+    ],
+    [
+     186.6,
+     8.583
+    ],
+    [
+     194.9,
+     8.305
+    ],
+    [
+     201.2,
+     8.121
+    ],
+    [
+     207.4,
+     7.976
+    ],
+    [
+     213.7,
+     7.859
+    ],
+    [
+     218.4,
+     7.792
+    ],
+    [
+     246.6,
+     7.432
+    ],
+    [
+     292.7,
+     6.731
+    ],
+    [
+     328.7,
+     6.321
+    ],
+    [
+     351.4,
+     6.146
+    ],
+    [
+     361.8,
+     6.082
+    ],
+    [
+     415.4,
+     5.805
+    ],
+    [
+     450.3,
+     5.605
+    ],
+    [
+     474.5,
+     5.444
+    ],
+    [
+     528.2,
+     5.067
+    ],
+    [
+     535.6,
+     5.021
+    ],
+    [
+     548.5,
+     4.956
+    ],
+    [
+     552.8,
+     4.938
+    ],
+    [
+     658.8,
+     4.665
+    ],
+    [
+     711.3,
+     4.551
+    ],
+    [
+     756.4,
+     4.472
+    ],
+    [
+     800.2,
+     4.412
+    ],
+    [
+     858.3,
+     4.359
+    ],
+    [
+     929.2,
+     4.322
+    ],
+    [
+     930.5,
+     4.321
+    ],
+    [
+     1069.0,
+     4.3
+    ]
+   ],
+   "cond": "Coss, VGS 0 V, f 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7, \"Capacitance (Figure 10)\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; read to 0.0% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 100 V reads 15.1 against 15 typ in the table"
+  },
+  "crss_vs_vds": {
+   "x": "vds_V",
+   "y": "crss_pF",
+   "points": [
+    [
+     0.09833,
+     88.71
+    ],
+    [
+     0.1939,
+     87.54
+    ],
+    [
+     0.442,
+     85.87
+    ],
+    [
+     0.675,
+     83.92
+    ],
+    [
+     1.067,
+     80.23
+    ],
+    [
+     1.624,
+     74.96
+    ],
+    [
+     2.011,
+     71.22
+    ],
+    [
+     2.444,
+     67.79
+    ],
+    [
+     2.834,
+     64.41
+    ],
+    [
+     3.285,
+     61.2
+    ],
+    [
+     3.626,
+     59.08
+    ],
+    [
+     4.037,
+     56.68
+    ],
+    [
+     4.606,
+     53.72
+    ],
+    [
+     4.971,
+     52.03
+    ],
+    [
+     5.493,
+     49.73
+    ],
+    [
+     6.106,
+     47.27
+    ],
+    [
+     6.311,
+     46.5
+    ],
+    [
+     7.486,
+     42.39
+    ],
+    [
+     7.734,
+     41.57
+    ],
+    [
+     8.844,
+     38.26
+    ],
+    [
+     9.403,
+     36.7
+    ],
+    [
+     10.39,
+     34.19
+    ],
+    [
+     11.0,
+     32.68
+    ],
+    [
+     12.13,
+     30.19
+    ],
+    [
+     12.45,
+     29.48
+    ],
+    [
+     13.14,
+     28.1
+    ],
+    [
+     13.59,
+     27.2
+    ],
+    [
+     15.12,
+     24.41
+    ],
+    [
+     15.44,
+     23.86
+    ],
+    [
+     16.41,
+     22.34
+    ],
+    [
+     17.39,
+     20.81
+    ],
+    [
+     18.48,
+     18.98
+    ],
+    [
+     19.03,
+     17.91
+    ],
+    [
+     19.58,
+     16.64
+    ],
+    [
+     20.14,
+     15.46
+    ],
+    [
+     20.31,
+     15.03
+    ],
+    [
+     20.92,
+     13.36
+    ],
+    [
+     21.33,
+     12.35
+    ],
+    [
+     21.42,
+     12.12
+    ],
+    [
+     21.72,
+     11.23
+    ],
+    [
+     22.03,
+     10.4
+    ],
+    [
+     22.42,
+     9.438
+    ],
+    [
+     22.57,
+     9.049
+    ],
+    [
+     23.05,
+     7.974
+    ],
+    [
+     23.33,
+     7.466
+    ],
+    [
+     23.7,
+     6.867
+    ],
+    [
+     24.08,
+     6.316
+    ],
+    [
+     24.32,
+     6.04
+    ],
+    [
+     24.91,
+     5.522
+    ],
+    [
+     25.52,
+     5.049
+    ],
+    [
+     25.64,
+     4.979
+    ],
+    [
+     26.6,
+     4.58
+    ],
+    [
+     27.59,
+     4.213
+    ],
+    [
+     30.19,
+     3.683
+    ],
+    [
+     30.78,
+     3.587
+    ],
+    [
+     31.23,
+     3.526
+    ],
+    [
+     31.83,
+     3.458
+    ],
+    [
+     34.95,
+     3.157
+    ],
+    [
+     35.67,
+     3.082
+    ],
+    [
+     36.26,
+     3.019
+    ],
+    [
+     37.41,
+     2.884
+    ],
+    [
+     38.39,
+     2.747
+    ],
+    [
+     38.98,
+     2.652
+    ],
+    [
+     39.94,
+     2.467
+    ],
+    [
+     40.53,
+     2.327
+    ],
+    [
+     40.96,
+     2.208
+    ],
+    [
+     41.26,
+     2.114
+    ],
+    [
+     41.81,
+     1.934
+    ],
+    [
+     41.89,
+     1.905
+    ],
+    [
+     42.62,
+     1.645
+    ],
+    [
+     42.96,
+     1.524
+    ],
+    [
+     43.64,
+     1.314
+    ],
+    [
+     44.22,
+     1.173
+    ],
+    [
+     44.43,
+     1.128
+    ],
+    [
+     44.55,
+     1.105
+    ],
+    [
+     45.17,
+     1.008
+    ],
+    [
+     45.74,
+     0.9394
+    ],
+    [
+     46.14,
+     0.9013
+    ],
+    [
+     47.47,
+     0.8081
+    ],
+    [
+     49.33,
+     0.7314
+    ],
+    [
+     49.52,
+     0.7252
+    ],
+    [
+     50.55,
+     0.7018
+    ],
+    [
+     51.25,
+     0.6891
+    ],
+    [
+     52.04,
+     0.678
+    ],
+    [
+     53.12,
+     0.6657
+    ],
+    [
+     55.31,
+     0.6451
+    ],
+    [
+     55.34,
+     0.6449
+    ],
+    [
+     59.44,
+     0.6232
+    ],
+    [
+     59.52,
+     0.6229
+    ],
+    [
+     64.31,
+     0.6101
+    ],
+    [
+     69.81,
+     0.6037
+    ],
+    [
+     95.64,
+     0.5995
+    ],
+    [
+     106.7,
+     0.5902
+    ],
+    [
+     117.2,
+     0.5853
+    ],
+    [
+     155.7,
+     0.5821
+    ],
+    [
+     187.6,
+     0.5756
+    ],
+    [
+     206.4,
+     0.575
+    ],
+    [
+     206.6,
+     0.5751
+    ],
+    [
+     241.5,
+     0.5812
+    ],
+    [
+     327.8,
+     0.6078
+    ],
+    [
+     420.9,
+     0.6226
+    ],
+    [
+     428.0,
+     0.6249
+    ],
+    [
+     436.8,
+     0.6291
+    ],
+    [
+     439.1,
+     0.6306
+    ],
+    [
+     448.8,
+     0.6402
+    ],
+    [
+     458.4,
+     0.656
+    ],
+    [
+     460.0,
+     0.6591
+    ],
+    [
+     469.2,
+     0.6813
+    ],
+    [
+     495.3,
+     0.7583
+    ],
+    [
+     518.1,
+     0.8195
+    ],
+    [
+     520.2,
+     0.8249
+    ],
+    [
+     533.8,
+     0.8596
+    ],
+    [
+     551.4,
+     0.8942
+    ],
+    [
+     575.6,
+     0.9205
+    ],
+    [
+     638.6,
+     0.9752
+    ],
+    [
+     681.8,
+     1.022
+    ],
+    [
+     791.2,
+     1.122
+    ],
+    [
+     821.7,
+     1.146
+    ],
+    [
+     888.4,
+     1.19
+    ],
+    [
+     996.7,
+     1.241
+    ],
+    [
+     1025.0,
+     1.274
+    ],
+    [
+     1051.0,
+     1.315
+    ],
+    [
+     1069.0,
+     1.322
+    ]
+   ],
+   "cond": "Crss, VGS 0 V, f 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7, \"Capacitance (Figure 10)\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; read to 0.0% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 100 V reads 0.596 against 0.5 typ in the table (+19%: the figure and the table disagree)"
+  },
+  "gate_charge": {
+   "x": "gate_charge_nC",
+   "y": "vgs_V",
+   "points": [
+    [
+     -0.02551,
+     0.06177
+    ],
+    [
+     0.7472,
+     3.44
+    ],
+    [
+     1.216,
+     5.477
+    ],
+    [
+     1.376,
+     6.151
+    ],
+    [
+     1.53,
+     6.838
+    ],
+    [
+     1.546,
+     6.874
+    ],
+    [
+     1.559,
+     6.88
+    ],
+    [
+     9.493,
+     6.88
+    ],
+    [
+     10.11,
+     10.04
+    ],
+    [
+     10.52,
+     12.03
+    ],
+    [
+     10.53,
+     12.07
+    ],
+    [
+     10.55,
+     12.08
+    ],
+    [
+     10.56,
+     12.08
+    ],
+    [
+     10.58,
+     12.05
+    ]
+   ],
+   "cond": "VDS 840 V, ID 1.5 A",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7, \"Gate Charge\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.0% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 10 V reads 10.1 against 10 typ in the table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "The sheet has no RDS(on) against VGS figure."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "The body-diode figure draws the voltage against the current for each temperature and was not digitized."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "crss_vs_vds"
+   ],
+   "says": "crss_vs_vds: at 100 V reads 0.596 against 0.5 typ in the table (+19%: the figure and the table disagree)",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "Read from a distributor's copy of the sheet (DocID026321 Rev 3, November 2014); the maker may have issued a later one."
+ ]
+}

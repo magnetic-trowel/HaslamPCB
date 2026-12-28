@@ -1,0 +1,264 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NSQA12VAW5T2G",
+ "manufacturer": "onsemi",
+ "class": "protection",
+ "status": "research record",
+ "summary": "NSQA12VAW5T2G: four-line 9 V unidirectional ESD protection array in SC-88A; stand-off 9 V, clamps at 23 V max at 0.9 A (8/20 us pulse), 15 pF.",
+ "family": "onsemi NSQA6V8AW5T2 series, four unidirectional ESD protection diodes",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ef5b1557f8f26678cd70e05dfd01d8b6.pdf?productCode=C233419",
+   "revision": "NSQA6V8AW5T2/D, April, 2020 - Rev. 7",
+   "retrieved": "2026-12-25",
+   "sha256": "278a2825bfccf5e3991757e1a6aaca4fffc4e800e9cdd919fc8af428450ae129"
+  }
+ ],
+ "package": {
+  "name": "SC-88A (SOT-353, onsemi CASE 419A)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.95,
+    -0.65,
+    0.5,
+    0.4
+   ],
+   [
+    2,
+    -0.95,
+    0,
+    0.5,
+    0.4
+   ],
+   [
+    3,
+    -0.95,
+    0.65,
+    0.5,
+    0.4
+   ],
+   [
+    4,
+    0.95,
+    0.65,
+    0.5,
+    0.4
+   ],
+   [
+    5,
+    0.95,
+    -0.65,
+    0.5,
+    0.4
+   ]
+  ],
+  "loc": "p. 6 \"Recommended Mounting Footprint\": pads 0.50 x 0.40 mm, pitch 0.65, rows 1.90 mm apart; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "GND",
+   "3": "I/O 2",
+   "4": "I/O 3",
+   "5": "I/O 4"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ],
+   [
+    "avalanche",
+    "3",
+    "2"
+   ],
+   [
+    "avalanche",
+    "4",
+    "2"
+   ],
+   [
+    "avalanche",
+    "5",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1",
+   "3",
+   "4",
+   "5"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 9.0,
+   "cond": "the reverse voltage of the leakage row",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 11.4,
+   "typ": 12.0,
+   "max": 12.7,
+   "cond": "5 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.05,
+   "cond": "9.0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "max": 15.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 0.9,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 20.0,
+   "cond": "8/20 us, double exponential",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 327.0,
+   "cond": "one diode under power, FR-4 board, minimum pad",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 8.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_V": {
+   "max": 23.0,
+   "cond": "8/20 us pulse, maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 0.9,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.005,
+     12.0
+    ],
+    [
+     0.9,
+     23.0
+    ]
+   ],
+   "cond": "8/20 us pulse, maximum; the first point is the typical breakdown voltage at its test current, not a pulse",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     6.5
+    ],
+    [
+     0.5,
+     5.25
+    ],
+    [
+     1.0,
+     4.4
+    ],
+    [
+     1.5,
+     4.0
+    ],
+    [
+     2.5,
+     3.6
+    ],
+    [
+     4.0,
+     3.05
+    ],
+    [
+     6.0,
+     2.45
+    ]
+   ],
+   "cond": "1 MHz, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 figure",
+   "uncertainty": "read by eye from the rendered page, about 2 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "vf_V",
+   "reason": "The sheet gives the forward voltage only as a figure."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returned no file under this part's name."
+  }
+ ],
+ "notes": [
+  "The title calls the part a single-line CAN/LIN protector; the circuit drawing has four diodes with a common anode at pin 2."
+ ]
+}

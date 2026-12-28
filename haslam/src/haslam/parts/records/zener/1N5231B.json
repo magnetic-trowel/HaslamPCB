@@ -1,0 +1,149 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "1N5231B",
+ "manufacturer": "onsemi",
+ "class": "zener",
+ "status": "research record",
+ "summary": "1N5231B: 5.1 V, 4.845 to 5.355 V, 500 mW Zener diode, DO-35 axial, at most 17 ohm at 20 mA.",
+ "family": "onsemi 1N52xxB series, Zener diode, 500 mW",
+ "variants": [
+  {
+   "mpn": "1N5231B",
+   "note": "this record; the sheet covers the whole series, of which the library holds a few voltages"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/1n5221b-d.pdf",
+   "revision": "1N5221B/D, November 2023, Rev. 5",
+   "retrieved": "2026-12-25",
+   "sha256": "123b18889cdc6579f2a42df45c58c37c908ac4633fc87ca6dff5b99e75fe54fb",
+   "note": "data sheet of the series."
+  }
+ ],
+ "params": {
+  "vz_V": {
+   "min": 4.845,
+   "typ": 5.1,
+   "max": 5.355,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vz_at_mA": {
+   "typ": 20.0,
+   "cond": "test current of vz_V and zz_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zz_ohm": {
+   "max": 17.0,
+   "cond": "20 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zzk_ohm": {
+   "max": 1600.0,
+   "cond": "0.25 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zzk_at_mA": {
+   "typ": 0.25,
+   "cond": "test current of zzk_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 5.0,
+   "cond": "VR 2 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_at_V": {
+   "typ": 2.0,
+   "cond": "test voltage of ir_uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tempco_mV_K": {
+   "min": -1.53,
+   "max": 1.53,
+   "cond": "at 20 mA; the sheet prints +-0.03 %/C, times the nominal voltage",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 1.2,
+   "cond": "200 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "max": 200.0,
+   "cond": "test current of vf_V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.5,
+   "cond": "derate 4.0 mW/K above 50 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "tj_max_C": {
+   "min": -65.0,
+   "max": 200.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  }
+ },
+ "package": {
+  "name": "DO-35 axial (onsemi CASE 017AG)",
+  "body_mm": [
+   4.56,
+   1.91,
+   1.91
+  ],
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "loc": "p. 5 case outline 017AG, maxima",
+  "note": "Axial leads: no land pattern is given; the hole spacing is the designer's choice. Lead diameter 0.460-0.533 mm. body_mm is length x diameter x diameter, maxima.",
+  "src": "ds"
+ },
+ "gaps": [
+  {
+   "key": "cj_pF",
+   "reason": "the sheet has tables only, no figures of impedance, breakdown or capacitance"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "the ratings table gives a derating of 4.0 mW/K above 50 C and no thermal resistance"
+  },
+  {
+   "key": "zz_vs_iz",
+   "reason": "the sheet has tables only, no figures of impedance, breakdown or capacitance"
+  },
+  {
+   "key": "vz_vs_iz",
+   "reason": "the sheet has tables only, no figures of impedance, breakdown or capacitance"
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "the sheet has tables only, no figures of impedance, breakdown or capacitance"
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library was not searched for this series"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

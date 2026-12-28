@@ -1,0 +1,387 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPD1E04U04DPLR",
+ "manufacturer": "TI",
+ "class": "protection",
+ "status": "research record",
+ "summary": "TPD1E04U04DPLR: one-line 0.5 pF unidirectional ESD protector in 0201; stand-off 3.6 V, clamps at 8.9 V typical at 16 A (100 ns transmission line pulse), 0.5 pF.",
+ "family": "TI TPD1E04U04, unidirectional snapback ESD protection diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpd1e04u04.pdf",
+   "revision": "SLVSDG4B, March 2016, revised August 2016",
+   "retrieved": "2026-12-24",
+   "sha256": "c68600a3e19e72273eabb2742eeb582f32c2a1b995e5f2aeeaccd600ed9c76ea"
+  }
+ ],
+ "package": {
+  "name": "X2SON-2 (DPL)",
+  "body_mm": [
+   0.6,
+   0.3,
+   0.3
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.22,
+    0,
+    0.28,
+    0.25
+   ],
+   [
+    2,
+    0.22,
+    0,
+    0.28,
+    0.25
+   ]
+  ],
+  "loc": "land pattern data DPL (R-PX2SON-N2), drawing 4217903: pads 0.28 x 0.25 mm, centres 0.44 mm apart, 0.72 mm over both; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O",
+   "2": "GND"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 3.6,
+   "cond": "leakage below 10 nA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 4.5,
+   "typ": 6.2,
+   "max": 7.5,
+   "cond": "the highest voltage before the snapback, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vhold_V": {
+   "typ": 5.3,
+   "cond": "1 mA, after the snapback",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vf_V": {
+   "typ": 0.8,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 0.001,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.0001,
+   "max": 0.01,
+   "cond": "2.5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.25,
+   "cond": "I/O to GND",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rdyn_negative_ohm": {
+   "typ": 0.18,
+   "cond": "GND to I/O",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.5,
+   "max": 0.65,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 574.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "ipp_A": {
+   "max": 2.5,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 16.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 16.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 16.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vclamp_1A_V": {
+   "typ": 5.3,
+   "cond": "1 A, 100 ns transmission line pulse, I/O to GND",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 8.9,
+   "cond": "100 ns transmission line pulse, I/O to GND",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 16.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     5.323
+    ],
+    [
+     1,
+     5.318
+    ],
+    [
+     2,
+     5.424
+    ],
+    [
+     3,
+     5.562
+    ],
+    [
+     4,
+     5.775
+    ],
+    [
+     5,
+     6.005
+    ],
+    [
+     6,
+     6.206
+    ],
+    [
+     8,
+     6.629
+    ],
+    [
+     10,
+     7.122
+    ],
+    [
+     12,
+     7.553
+    ],
+    [
+     14,
+     7.982
+    ],
+    [
+     16,
+     8.443
+    ],
+    [
+     18,
+     8.929
+    ],
+    [
+     20,
+     9.426
+    ],
+    [
+     24,
+     10.55
+    ],
+    [
+     28,
+     11.67
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, I/O to GND, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "vclamp_negative_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     1.167
+    ],
+    [
+     1,
+     1.342
+    ],
+    [
+     2,
+     1.646
+    ],
+    [
+     3,
+     1.885
+    ],
+    [
+     4,
+     2.124
+    ],
+    [
+     5,
+     2.338
+    ],
+    [
+     6,
+     2.593
+    ],
+    [
+     8,
+     3.098
+    ],
+    [
+     10,
+     3.637
+    ],
+    [
+     12,
+     4.065
+    ],
+    [
+     14,
+     4.392
+    ],
+    [
+     16,
+     4.767
+    ],
+    [
+     18,
+     5.205
+    ],
+    [
+     20,
+     5.6
+    ],
+    [
+     24,
+     6.387
+    ],
+    [
+     28,
+     7.196
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, GND to I/O, typical, magnitudes",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     0.5168
+    ],
+    [
+     0.9001,
+     0.5089
+    ],
+    [
+     1.8,
+     0.5109
+    ],
+    [
+     2.7,
+     0.5181
+    ],
+    [
+     3.59,
+     0.5308
+    ]
+   ],
+   "cond": "I/O to GND, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient temperature range is given (-40 to 125 C)."
+  },
+  {
+   "key": "vbr_at_mA",
+   "reason": "VBR is defined as the voltage before the snapback, without a current."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No model was looked up: TI offers IBIS or S-parameter files for some of these parts on the product pages."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "vbr_V"
+   ],
+   "says": "The features (p. 1) and section 7.3.7 give a breakdown voltage of 5 V at least; the table (p. 5) gives 4.5 V at least, and the revision history says that it was changed from 5 V to 4.5 V.",
+   "used": "4.5 V, the table."
+  }
+ ],
+ "notes": [
+  "The part snaps back from VBR to about 5.3 V once it triggers: do not put it on a line held above 5.3 V."
+ ]
+}

@@ -1,0 +1,200 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MMBFJ108",
+ "manufacturer": "onsemi",
+ "class": "jfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "MMBFJ108: N-channel JFET switch, 25 V, 8 ohm, SOT-23-3 (SuperSOT-3, Fairchild MA03B).",
+ "family": "onsemi MMBFJ108 and J109, N-channel JFET switch",
+ "variants": [
+  {
+   "mpn": "MMBFJ108",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/058ce0f4d59737ff9ca29c08b3d62a42.pdf?productCode=C464218",
+   "revision": "October-2017, Rev. 3",
+   "retrieved": "2026-12-25",
+   "sha256": "4b3e443322e54c5becda1f40c99e9f3aa4bbaac82815cc235918de20dabe1355",
+   "note": "copy of the maker's sheet kept by LCSC under C464218"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-3 (SuperSOT-3, Fairchild MA03B)",
+  "body_mm": [
+   2.92,
+   1.4,
+   1.12
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.95,
+    1.1,
+    1.0,
+    1.4
+   ],
+   [
+    2,
+    0.95,
+    1.1,
+    1.0,
+    1.4
+   ],
+   [
+    3,
+    0,
+    -1.1,
+    1.0,
+    1.4
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "D",
+   "2": "S",
+   "3": "G"
+  },
+  "src": "ds",
+  "loc": "p. 7 Figure 17 land pattern: pads 1.00 x 1.40 mm, 1.90 between the outer two, rows 2.20 apart. Body nominal, height maximum"
+ },
+ "params": {
+  "vgd_max_V": {
+   "max": 25.0,
+   "cond": "absolute maximum, gate to drain and source, reverse",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ig_max_mA": {
+   "max": 10.0,
+   "cond": "absolute maximum, forward gate current",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vgs_off_V": {
+   "min": 3.0,
+   "max": 10.0,
+   "cond": "VDS 15 V, ID 10 nA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_mA": {
+   "min": 80.0,
+   "cond": "VDS 15 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 3.0,
+   "cond": "VGS 15 V reverse, VDS 0",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_ohm": {
+   "max": 8.0,
+   "cond": "VGS 0, VDS up to 0.1 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "crss_pF": {
+   "max": 15.0,
+   "cond": "drain-gate off capacitance, VDS 0, VGS -10 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.35,
+   "cond": "ambient 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating junction and storage temperature, printed in the absolute maximum table",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 357.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  }
+ },
+ "curves": {
+  "id_vs_vds": {
+   "x": "vds_V",
+   "y": "id_mA",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.1107,
+     17.55
+    ],
+    [
+     0.1992,
+     30.0
+    ],
+    [
+     0.3424,
+     50.78
+    ],
+    [
+     0.3993,
+     60.01
+    ],
+    [
+     0.4632,
+     69.03
+    ],
+    [
+     0.5887,
+     87.71
+    ],
+    [
+     0.6764,
+     99.63
+    ]
+   ],
+   "cond": "VGS 0, 25 C, a part with VGS(off) 5.0 V; the frame ends at 100 mA",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 3",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "gaps": [
+  {
+   "key": "gfs_S",
+   "reason": "The sheet gives the transconductance only in a figure."
+  },
+  {
+   "key": "ciss_pF",
+   "reason": "The sheet gives the drain-gate and source-gate capacitances, 85 pF together on and 15 pF each off, all maxima."
+  },
+  {
+   "key": "noise_nV_rtHz",
+   "reason": "Only in Figure 8."
+  },
+  {
+   "key": "id_vs_vgs",
+   "reason": "The sheet has no such figure."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,1282 @@
+# defaults
+maker: Toshiba
+
+# SSM3J328R
+file: lcsc/C396016
+polarity: P
+package: TB_SOT23F
+pkg_page: 1
+revision: 2014-03-01
+family: Toshiba SSM3J series, silicon P-channel MOS (U-MOS)
+curves: {'ends': {(3, 436.1, 655.0): (('linear', -50.0, 150.0), ('linear', 0.0, 140.0)), (4, 431.1, 645.9): (('linear', 0.0, 1.2), ('log', 0.001, 100.0)), (4, 430, 650): (('linear!', 0, 1.2), ('log!', 0.001, 100)), (3, 430, 650): (('linear!', -50, 150), ('linear!', 0, 140)), (4, 180, 400): (('log!', 0.1, 100), ('log!', 10, 10000))}, 'vgs_current': 'ID 2.5 A', 'diode_t': (100, 25, -25), 'temp': '1.5/0.5 1.8/1.5 2.5/2.5 4.5/3.0', 'rds_t_mohm': True, 'vgs_scale': 1, 'vgs_t': (-25, 25, 100), 'gate_at': 'VDS 16 V, ID 4.0 A', 'figures': {'rds_v': (3, 3, 'RDS(ON) - VGS, ID -2.5 A'), 'rds_t': (3, 5, 'On-Resistance vs. Temperature'), 'cap': (4, 2, 'Capacitance'), 'gate': (4, 3, 'Gate Charge'), 'diode': (4, 5, 'Source-Drain Diode Forward Voltage')}}
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//8|1|TA 25 C
+id_A|1|//6.0|1|continuous, TA 25 C
+idm_A|1|//24.0|1|pulse up to 10 us, duty up to 1 %
+pd_W|1|//1|1|FR-4 board 25.4 x 25.4 x 1.6 mm, 645 mm2 Cu
+pd_10s_W|1|//2|1|the same board, t up to 10 s
+tj_abs_max_C|1|//150|1|channel temperature, under "Absolute Maximum Ratings"
+bvdss_V|2|20//|1|VGS 0 V, ID 1 mA
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+igss_nA|2|//1|1000|VGS 8 V, VDS 0 V
+vgs_th_V|2|0.3//1.0|1|VDS 3 V, ID 1 mA
+gfs_S|2|4.5/9.1/|1|VDS 3 V, ID 1.0 A
+rds_on_mohm|2|/24.9/29.8|1|VGS 4.5 V, ID 3.0 A, TA 25 C
+rds_on_2V5_mohm|2|/31.1/39.7|1|VGS 2.5 V, ID 2.5 A, TA 25 C
+rds_on_1V8_mohm|2|/38.8/56.0|1|VGS 1.8 V, ID 1.5 A, TA 25 C
+rds_on_1V5_mohm|2|/47.4/88.4|1|VGS 1.5 V, ID 0.5 A, TA 25 C
+ciss_pF|2|/840/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/118/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/99/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|2|/12.8/|1|VDS 10 V, ID 4.0 A, VGS 4.5 V
+qgs_nC|2|/1.4/|1|VDS 10 V, ID 4.0 A, VGS 4.5 V
+qgd_nC|2|/3.0/|1|VDS 10 V, ID 4.0 A, VGS 4.5 V
+t_on_ns|2|/32/|1|VDD 10 V, ID 2.0 A, VGS 0 to 2.5 V, RG 4.7 ohm
+t_off_ns|2|/107/|1|VDD 10 V, ID 2.0 A, VGS 0 to 2.5 V, RG 4.7 ohm
+body_diode_vf_V|2|/0.87/1.2|1|IS 6.0 A, VGS 0 V
+
+# SSM3J356R
+file: lcsc/C3034012
+polarity: P
+package: TB_SOT23F
+pkg_page: 8
+revision: 2021-01-15
+family: Toshiba SSM3J series, silicon P-channel MOS (U-MOS)
+curves: {'raster': 'The figures of this sheet are pictures and were not read.'}
+vds_max_V|2|//60|1|TA 25 C
+id_A|2|//2|1|continuous, TA 25 C
+idm_A|2|//6|1|pulsed
+pd_W|2|//1|1|FR-4 board 25.4 x 25.4 x 1.6 mm, 645 mm2 Cu
+pd_10s_W|2|//2|1|the same board, t up to 10 s
+tj_abs_max_C|2|//150|1|channel temperature, under "Absolute Maximum Ratings"
+igss_nA|3|//10|1000|VGS 16 V, VDS 0 V, or 10 V the other way round
+idss_uA|3|//10|1|VDS 60 V, VGS 0 V
+bvdss_V|3|60//|1|VGS 0 V, ID 1 mA
+vgs_th_V|3|0.8//2.0|1|VDS 10 V, ID 1 mA
+rds_on_4V_mohm|3|/280/400|1|VGS 4.0 V, ID 1.0 A, TA 25 C
+rds_on_4V5_mohm|3|/270/360|1|VGS 4.5 V, ID 1.0 A, TA 25 C
+rds_on_mohm|3|/240/300|1|VGS 10 V, ID 1.0 A, TA 25 C
+gfs_S|3|/4.7/|1|VDS 10 V, ID 1 A
+ciss_pF|3|/330/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|3|/25/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|3|/40/|1|VDS 10 V, VGS 0 V, f 1 MHz
+t_on_ns|3|/29/|1|VDD 30 V, ID 1.0 A, VGS 0 to 4.5 V, RG 10 ohm
+t_off_ns|3|/48/|1|VDD 30 V, ID 1.0 A, VGS 0 to 4.5 V, RG 10 ohm
+qg_nC|3|/8.3/|1|VDS 48 V, ID 2.0 A, VGS 10 V
+qgs_nC|3|/0.8/|1|VDS 48 V, ID 2.0 A, VGS 10 V
+qgd_nC|3|/1.7/|1|VDS 48 V, ID 2.0 A, VGS 10 V
+body_diode_vf_V|4|/0.9/1.2|1|IS 2.0 A, VGS 0 V
+vgs_max_V|2|-10//20|1|TA 25 C; the sheet prints -20/+10 V
+
+# SSM3K09FU
+file: lcsc/C5331527
+polarity: N
+package: TB_USM
+pkg_page: 1
+revision: 2014-03-01
+family: Toshiba SSM3K series, silicon N-channel MOS
+curves: {'ends': {(3, 176.5, 656.4): (('linear', -25.0, 150.0), ('linear', 0.0, 2.0)), (4, 420, 170): (('linear!', 0, 1.4), ('linear!', 0, 1))}, 'vgs_current': 'ID 0.2 A', 'temp': '3.3/0.2 4/0.2 10/0.2', 'diode_t': (25,), 'rds_t_mohm': True, 'vgs_scale': 1000, 'vgs_t': (-25, 25, 100), 'skip': {'gate': 'The sheet has no gate charge, in the table or as a figure.'}, 'figures': {'rds_v': (3, 3, 'On-Resistance vs. Gate-to-Source Voltage'), 'rds_t': (3, 5, 'On-Resistance vs. Temperature'), 'diode': (4, 1, 'Source-Drain Diode Forward Voltage'), 'cap': (4, 2, 'Capacitance')}}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//20|1|TA 25 C
+id_A|1|//400|0.001|continuous, TA 25 C
+idm_A|1|//800|0.001|pulsed
+pd_W|1|//150|0.001|FR-4 board 25.4 x 25.4 x 1.6 mm, 3 pads of 0.6 mm2 Cu
+tj_abs_max_C|1|//150|1|channel temperature, under "Absolute Maximum Ratings"
+igss_nA|2|//1|1000|VGS 16 V, VDS 0 V
+bvdss_V|2|30//|1|VGS 0 V, ID 1 mA
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+vgs_th_V|2|1.1//1.8|1|VDS 5 V, ID 0.1 mA
+gfs_S|2|270//|0.001|VDS 5 V, ID 0.2 A
+rds_on_mohm|2|/0.5/0.7|1000|VGS 10 V, ID 0.2 A, TA 25 C
+rds_on_4V_mohm|2|/0.8/1.2|1000|VGS 4 V, ID 0.2 A, TA 25 C
+rds_on_3V3_mohm|2|/1.0/1.7|1000|VGS 3.3 V, ID 0.2 A, TA 25 C
+ciss_pF|2|/20/|1|VDS 5 V, VGS 0 V, f 1 MHz
+crss_pF|2|/7/|1|VDS 5 V, VGS 0 V, f 1 MHz
+coss_pF|2|/16/|1|VDS 5 V, VGS 0 V, f 1 MHz
+t_on_ns|2|/72/|1|VDD 5 V, ID 0.2 A, VGS 0 to 4 V
+t_off_ns|2|/68/|1|VDD 5 V, ID 0.2 A, VGS 0 to 4 V
+
+# SSM3K318R
+file: lcsc/C146333
+polarity: N
+package: TB_SOT23F
+pkg_page: 8
+revision: 2016-08-23
+family: Toshiba SSM3K series, silicon N-channel MOS
+curves: {'raster': 'The figures of this sheet are pictures and were not read.'}
+vds_max_V|2|//60|1|TA 25 C
+vgs_max_V|2|//20|1|TA 25 C
+id_A|2|//2.5|1|continuous, TA 25 C
+idm_A|2|//5|1|pulsed
+pd_W|2|//1|1|FR-4 board 25.4 x 25.4 x 1.6 mm, 645 mm2 Cu
+pd_10s_W|2|//2|1|the same board, t up to 10 s
+tj_abs_max_C|2|//150|1|channel temperature, under "Absolute Maximum Ratings"
+igss_nA|3|//1|1000|VGS 16 V, VDS 0 V
+idss_uA|3|//1|1|VDS 60 V, VGS 0 V
+bvdss_V|3|60//|1|VGS 0 V, ID 10 mA
+vgs_th_V|3|1.8//2.8|1|VDS 5 V, ID 1 mA
+rds_on_mohm|3|/83.5/107|1|VGS 10 V, ID 2.0 A, TA 25 C
+rds_on_4V5_mohm|3|/101/145|1|VGS 4.5 V, ID 1.0 A, TA 25 C
+gfs_S|3|3.7/7.4/|1|VDS 5 V, ID 2 A
+ciss_pF|3|/235/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|3|/23/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|3|/31/|1|VDS 30 V, VGS 0 V, f 1 MHz
+t_on_ns|3|/14/|1|VDD 30 V, ID 1 A, VGS 0 to 4.5 V, RG 10 ohm
+t_off_ns|3|/9.5/|1|VDD 30 V, ID 1 A, VGS 0 to 4.5 V, RG 10 ohm
+qg_nC|3|/7/|1|VDS 30 V, ID 2.5 A, VGS 10 V
+qgs_nC|3|/4.8/|1|VDS 30 V, ID 2.5 A, VGS 10 V
+qgd_nC|3|/2.2/|1|VDS 30 V, ID 2.5 A, VGS 10 V
+body_diode_vf_V|4|/0.83/1.2|1|IS 2.5 A, VGS 0 V
+
+# SSM3K329R
+file: lcsc/C150127
+polarity: N
+package: TB_SOT23F
+pkg_page: 1
+revision: 2014-03-01
+family: Toshiba SSM3K series, silicon N-channel MOS
+curves: {'ends': {(5, 184.5, 411.8): (('log', 0.1, 100.0), ('log', 1.0, 1000.0)), (5, 440, 170): (('linear!', 0, 1.5), ('log!', 0.001, 10))}, 'vgs_current': 'ID 1.0 A', 'temp': '1.8/0.5 2.5/0.8 4.0/1.0', 'diode_t': (100, 25, -25), 'rds_t_mohm': True, 'vgs_scale': 1, 'vgs_t': (-25, 25, 100), 'gate_at': 'VDS 24 V, ID 2.0 A', 'figures': {'rds_v': (4, 2, 'On-Resistance vs. Gate-to-Source Voltage'), 'rds_t': (4, 4, 'On-Resistance vs. Temperature'), 'diode': (5, 1, 'Source-Drain Diode Forward Voltage'), 'cap': (5, 2, 'Capacitance'), 'gate': (5, 4, 'Gate Charge')}}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//12|1|TA 25 C
+id_A|1|//3.5|1|continuous, TA 25 C
+idm_A|1|//7.0|1|pulsed
+pd_W|1|//1|1|FR-4 board 25.4 x 25.4 x 1.6 mm, 645 mm2 Cu
+pd_10s_W|1|//2|1|the same board, t up to 10 s
+tj_abs_max_C|1|//150|1|channel temperature, under "Absolute Maximum Ratings"
+bvdss_V|2|30//|1|VGS 0 V, ID 1 mA
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+igss_nA|2|//1|1000|VGS 12 V, VDS 0 V
+vgs_th_V|2|0.4//1.0|1|VDS 3 V, ID 1 mA
+gfs_S|2|2.1/4.2/|1|VDS 3 V, ID 1.0 A
+rds_on_mohm|2|/96/126|1|VGS 4.0 V, ID 1.0 A, TA 25 C
+rds_on_2V5_mohm|2|/118/170|1|VGS 2.5 V, ID 0.8 A, TA 25 C
+rds_on_1V8_mohm|2|/158/289|1|VGS 1.8 V, ID 0.5 A, TA 25 C
+ciss_pF|2|/123/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/43/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/18/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/1.5/|1|VDS 15 V, ID 2.0 A, VGS 4 V
+qgs_nC|2|/0.3/|1|VDS 15 V, ID 2.0 A, VGS 4 V
+qgd_nC|2|/0.6/|1|VDS 15 V, ID 2.0 A, VGS 4 V
+t_on_ns|2|/9.2/|1|VDD 15 V, ID 1.0 A, VGS 0 to 2.5 V, RG 4.7 ohm
+t_off_ns|2|/6.4/|1|VDD 15 V, ID 1.0 A, VGS 0 to 2.5 V, RG 4.7 ohm
+body_diode_vf_V|2|/0.90/1.2|1|IS 3.5 A, VGS 0 V
+
+# SSM3K333R
+file: lcsc/C395454
+polarity: N
+package: TB_SOT23F
+pkg_page: 1
+revision: 2014-03-01
+family: Toshiba SSM3K series, silicon N-channel MOS (U-MOS)
+curves: {'ends': {(4, 174.6, 659.0): (('log', 0.001, 1000.0), ('log', 1.0, 1000.0)), (4, 180, 170): (('linear!', 0, 1.2), ('log!', 0.001, 100))}, 'vgs_current': 'ID 3.0 A', 'temp': '4.5/3.0 10/5.0', 'diode_t': (100, 25, -25), 'rds_t_mohm': True, 'vgs_scale': 1, 'vgs_t': (-25, 25, 100), 'gate_at': 'VDS 24 V, ID 6.0 A', 'figures': {'rds_v': (3, 2, 'On-Resistance vs. Gate-to-Source Voltage'), 'rds_t': (3, 4, 'On-Resistance vs. Temperature'), 'diode': (4, 0, 'Source-Drain Diode Forward Voltage'), 'cap': (4, 1, 'Capacitance'), 'gate': (4, 3, 'Gate Charge')}}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//20|1|TA 25 C
+id_A|1|//6|1|continuous, TA 25 C
+idm_A|1|//12|1|pulsed
+bvdss_V|2|30//|1|VGS 0 V, ID 10 mA
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+vgs_th_V|2|1.3//2.5|1|VDS 10 V, ID 0.1 mA
+gfs_S|2|12/24/|1|VDS 10 V, ID 5 A
+rds_on_mohm|2|/25.7/42|1|VGS 4.5 V, ID 3.0 A, TA 25 C
+rds_on_10V_mohm|2|/18.7/28|1|VGS 10 V, ID 5.0 A, TA 25 C
+ciss_pF|2|/436/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/77/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/28/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/3.4/|1|VDS 15 V, ID 6.0 A, VGS 4.5 V
+qgs_nC|2|/1.8/|1|VDS 15 V, ID 6.0 A, VGS 4.5 V
+qgd_nC|2|/1.0/|1|VDS 15 V, ID 6.0 A, VGS 4.5 V
+t_on_ns|2|/12/|1|VDD 15 V, ID 3.0 A, VGS 0 to 4.5 V, RG 10 ohm
+t_off_ns|2|/9/|1|VDD 15 V, ID 3.0 A, VGS 0 to 4.5 V, RG 10 ohm
+body_diode_vf_V|2|/0.85/1.2|1|IS 6.0 A, VGS 0 V
+pd_W|1|//1|1|FR-4 board 25.4 x 25.4 x 1.6 mm, 645 mm2 Cu
+pd_10s_W|1|//2|1|the same board, t up to 10 s
+tj_abs_max_C|1|//150|1|channel temperature, under "Absolute Maximum Ratings"
+
+# SSM3K339R
+file: lcsc/C7320719
+polarity: N
+package: TB_SOT23F
+pkg_page: 8
+revision: 2014-02-21
+family: Toshiba SSM3K series, silicon N-channel MOS
+curves: {'raster': 'The figures of this sheet are pictures and were not read.'}
+vds_max_V|2|//40|1|TA 25 C
+vgs_max_V|2|//12|1|TA 25 C
+id_A|2|//2.0|1|continuous, TA 25 C
+idm_A|2|//4.0|1|pulse up to 10 ms, duty up to 1 %
+pd_W|2|//1|1|FR-4 board 25.4 x 25.4 x 1.6 mm, 645 mm2 Cu
+pd_10s_W|2|//2|1|the same board, t up to 10 s
+tj_abs_max_C|2|//150|1|channel temperature, under "Absolute Maximum Ratings"
+bvdss_V|3|40//|1|VGS 0 V, ID 1 mA
+idss_uA|3|//1|1|VDS 40 V, VGS 0 V
+igss_nA|3|//10|1000|VGS 10 V, VDS 0 V
+vgs_th_V|3|/0.85/1.2|1|VDS 3 V, ID 1 mA
+rds_on_8V_mohm|3|/145/185|1|VGS 8.0 V, ID 1.0 A, TA 25 C
+rds_on_4V2_mohm|3|/156/201|1|VGS 4.2 V, ID 1.0 A, TA 25 C
+rds_on_mohm|3|/155/198|1|VGS 4.5 V, ID 1.0 A, TA 25 C
+rds_on_3V6_mohm|3|/160/208|1|VGS 3.6 V, ID 1.0 A, TA 25 C
+rds_on_2V5_mohm|3|/180/238|1|VGS 2.5 V, ID 0.5 A, TA 25 C
+rds_on_1V8_mohm|3|/220/390|1|VGS 1.8 V, ID 0.2 A, TA 25 C
+gfs_S|3|/2/|1|VDS 3 V, ID 0.2 A
+ciss_pF|3|/130/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|3|/7.5/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|3|/26/|1|VDS 10 V, VGS 0 V, f 1 MHz
+t_on_ns|3|/13/|1|VDS 10 V, ID 0.5 A, VGS 0 to 2.5 V, RG 4.7 ohm
+t_off_ns|3|/8/|1|VDS 10 V, ID 0.5 A, VGS 0 to 2.5 V, RG 4.7 ohm
+qg_nC|3|/1.1/|1|VDS 10 V, ID 1.8 A, VGS 4.2 V
+qgs_nC|3|/0.18/|1|VDS 10 V, ID 1.8 A, VGS 4.2 V
+qgd_nC|3|/0.5/|1|VDS 10 V, ID 1.8 A, VGS 4.2 V
+body_diode_vf_V|4|/0.85/1.2|1|IS 2 A, VGS 0 V
+
+# SSM3K35CTC
+file: lcsc/C7320723
+polarity: N
+package: TB_CST3C
+pkg_page: 8
+revision: 2017-12-04
+family: Toshiba SSM3K series, silicon N-channel MOS
+curves: {'raster': 'The figures of this sheet are pictures and were not read.'}
+vds_max_V|2|//20|1|TA 25 C
+vgs_max_V|2|//10|1|TA 25 C
+id_A|2|//250|0.001|continuous, TA 25 C
+idm_A|2|//600|0.001|pulsed
+pd_W|2|//500|0.001|FR-4 board 25.4 x 25.4 x 1.6 mm, 645 mm2 Cu
+tj_abs_max_C|2|//150|1|channel temperature, under "Absolute Maximum Ratings"
+igss_nA|3|//1|1000|VGS 10 V, VDS 0 V
+idss_uA|3|//1|1|VDS 20 V, VGS 0 V
+bvdss_V|3|20//|1|VGS 0 V, ID 1 mA
+vgs_th_V|3|0.35//1.0|1|VDS 10 V, ID 100 uA
+rds_on_mohm|3|/0.75/1.1|1000|VGS 4.5 V, ID 0.15 A, TA 25 C
+rds_on_2V5_mohm|3|/1.1/1.6|1000|VGS 2.5 V, ID 0.15 A, TA 25 C
+rds_on_1V8_mohm|3|/1.4/2.4|1000|VGS 1.8 V, ID 0.15 A, TA 25 C
+rds_on_1V5_mohm|3|/1.7/3.1|1000|VGS 1.5 V, ID 0.02 A, TA 25 C
+rds_on_1V2_mohm|3|/2.4/9.0|1000|VGS 1.2 V, ID 0.01 A, TA 25 C
+rds_on_125C_mohm|3|/1.25/2.5|1000|VGS 4.5 V, ID 0.15 A, TJ 125 C
+gfs_S|3|/0.5/|1|VDS 10 V, ID 0.15 A
+ism_A|3|//600|0.001|pulsed body diode current
+ciss_pF|3|/18/36|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|3|/5/10|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|3|/6/12|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|3|/2/|1|VDD 10 V, ID 0.075 A, VGS 0 to 4.5 V, RG 10 ohm
+tr_ns|3|/2/|1|VDD 10 V, ID 0.075 A, VGS 0 to 4.5 V, RG 10 ohm
+td_off_ns|3|/6.5/|1|VDD 10 V, ID 0.075 A, VGS 0 to 4.5 V, RG 10 ohm
+tf_ns|3|/5.5/|1|VDD 10 V, ID 0.075 A, VGS 0 to 4.5 V, RG 10 ohm
+qg_nC|4|/0.34/|1|VDS 10 V, ID 0.2 A, VGS 4.5 V
+qgs_nC|4|/0.09/|1|VDS 10 V, ID 0.2 A, VGS 4.5 V
+qgd_nC|4|/0.16/|1|VDS 10 V, ID 0.2 A, VGS 4.5 V
+body_diode_vf_V|4|/0.8/1.2|1|IS 0.15 A, VGS 0 V
+
+# SSM3K361R
+file: lcsc/C5444678
+polarity: N
+package: TB_SOT23F
+pkg_page: 8
+revision: 2022-10-07
+family: Toshiba SSM3K series, silicon N-channel MOS (U-MOS)
+curves: {'raster': 'The figures of this sheet are pictures and were not read.'}
+vds_max_V|2|//100|1|TA 25 C
+vgs_max_V|2|//20|1|TA 25 C
+id_A|2|//3.5|1|continuous, TA 25 C
+idm_A|2|//14|1|pulse up to 10 ms, duty up to 1 %
+pd_W|2|//1.2|1|FR-4 board 25.4 x 25.4 x 1.6 mm, 645 mm2 Cu
+pd_10s_W|2|//2.4|1|the same board, t up to 10 s
+eas_J|2|//9.1|0.001|single pulse, VDD 25 V, L 1 mH, RG 25 ohm, TJ 25 C at the start
+ias_A|2|//3.5|1|single pulse, VDD 25 V, L 1 mH, RG 25 ohm, TJ 25 C at the start
+tj_abs_max_C|2|//175|1|channel temperature, under "Absolute Maximum Ratings"
+igss_nA|3|//10|1000|VGS 16 V, VDS 0 V
+idss_uA|3|//10|1|VDS 100 V, VGS 0 V
+bvdss_V|3|100//|1|VGS 0 V, ID 10 mA
+vgs_th_V|3|1.5//2.5|1|VDS 10 V, ID 0.1 mA
+rds_on_mohm|3|/65/92|1|VGS 4.5 V, ID 1 A, TA 25 C
+rds_on_10V_mohm|3|/51/69|1|VGS 10 V, ID 2 A, TA 25 C
+ciss_pF|3|/430/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|3|/22/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|3|/160/|1|VDS 15 V, VGS 0 V, f 1 MHz
+tr_ns|3|/9/|1|VDD 30 V, ID 1.0 A, VGS 0 to 4.5 V, RG 50 ohm
+t_on_ns|3|/21/|1|VDD 30 V, ID 1.0 A, VGS 0 to 4.5 V, RG 50 ohm
+tf_ns|3|/7/|1|VDD 30 V, ID 1.0 A, VGS 0 to 4.5 V, RG 50 ohm
+t_off_ns|3|/16/|1|VDD 30 V, ID 1.0 A, VGS 0 to 4.5 V, RG 50 ohm
+qg_nC|3|/3.2/|1|VDS 50 V, ID 2.0 A, VGS 4.5 V
+qgs_nC|3|/1.1/|1|VDS 50 V, ID 2.0 A, VGS 4.5 V
+qgd_nC|3|/1.5/|1|VDS 50 V, ID 2.0 A, VGS 4.5 V
+body_diode_vf_V|4|/0.9/1.5|1|IS 3.5 A, VGS 0 V
+
+# SSM3K36MFV
+file: lcsc/C396061
+polarity: N
+package: TB_VESM
+pkg_page: 1
+revision: 2014-03-01
+family: Toshiba SSM3K series, silicon N-channel MOS
+curves: {'ends': {(4, 421.1, 653.4): (('linear', -40.0, 160.0), ('linear', 0.0, 250.0)), (4, 420, 170): (('linear!', 0, 1.5), ('log!', 0.0001, 1))}, 'vgs_current': 'ID 0.2 A', 'temp': '1.5/0.05 1.8/0.1 2.5/0.2 4.5/0.2 5.0/0.2', 'diode_t': (100, 25, -25), 'rds_t_mohm': True, 'vgs_scale': 1000, 'vgs_t': (-25, 25, 100), 'gate_at': 'VDS 16 V, ID 0.5 A', 'figures': {'rds_v': (3, 2, 'On-Resistance vs. Gate-to-Source Voltage'), 'rds_t': (3, 4, 'On-Resistance vs. Temperature'), 'diode': (4, 1, 'Source-Drain Diode Forward Voltage'), 'cap': (4, 2, 'Capacitance'), 'gate': (4, 4, 'Gate Charge')}}
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//10|1|TA 25 C
+id_A|1|//500|0.001|continuous, TA 25 C
+idm_A|1|//1000|0.001|pulsed
+pd_W|1|//150|0.001|FR-4 board 25.4 x 25.4 x 1.6 mm, 0.585 mm2 Cu
+tj_abs_max_C|1|//150|1|channel temperature, under "Absolute Maximum Ratings"
+bvdss_V|2|20//|1|VGS 0 V, ID 1 mA
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+igss_nA|2|//1|1000|VGS 10 V, VDS 0 V
+vgs_th_V|2|0.35//1.0|1|VDS 3 V, ID 1 mA
+gfs_S|2|420/840/|0.001|VDS 3 V, ID 0.2 A
+rds_on_5V_mohm|2|/0.46/0.63|1000|VGS 5.0 V, ID 0.2 A, TA 25 C
+rds_on_mohm|2|/0.51/0.66|1000|VGS 4.5 V, ID 0.2 A, TA 25 C
+rds_on_2V5_mohm|2|/0.66/0.85|1000|VGS 2.5 V, ID 0.2 A, TA 25 C
+rds_on_1V8_mohm|2|/0.81/1.14|1000|VGS 1.8 V, ID 0.1 A, TA 25 C
+rds_on_1V5_mohm|2|/0.95/1.52|1000|VGS 1.5 V, ID 0.05 A, TA 25 C
+ciss_pF|2|/46/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/10.8/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/7.3/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|2|/1.23/|1|VDS 10 V, ID 0.5 A, VGS 4.0 V
+qgs_nC|2|/0.60/|1|VDS 10 V, ID 0.5 A, VGS 4.0 V
+qgd_nC|2|/0.63/|1|VDS 10 V, ID 0.5 A, VGS 4.0 V
+t_on_ns|2|/30/|1|VDD 10 V, ID 0.2 A, VGS 0 to 2.5 V, RG 50 ohm
+t_off_ns|2|/75/|1|VDD 10 V, ID 0.2 A, VGS 0 to 2.5 V, RG 50 ohm
+body_diode_vf_V|2|/0.88/1.2|1|IS 0.5 A, VGS 0 V
+
+# SSM3K7002KFU
+file: lcsc/C6685663
+polarity: N
+package: TB_USM
+pkg_page: 7
+revision: 2021-05-28
+family: Toshiba SSM3K series, silicon N-channel MOS
+curves: {'raster': 'The figures of this sheet are pictures and were not read.'}
+vds_max_V|2|//60|1|TA 25 C
+vgs_max_V|2|//20|1|TA 25 C
+id_A|2|//400|0.001|continuous, TA 25 C
+idm_A|2|//1200|0.001|pulse up to 10 us, duty up to 1 %
+pd_W|2|//150|0.001|FR-4 board 25.4 x 25.4 x 1.6 mm, 3 pads of 0.6 mm2 Cu
+tj_abs_max_C|2|//150|1|channel temperature, under "Absolute Maximum Ratings"
+igss_nA|3|//10|1000|VGS 16 V, VDS 0 V
+idss_uA|3|//1|1|VDS 60 V, VGS 0 V
+bvdss_V|3|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|1.1//2.1|1|VDS = VGS, ID 250 uA
+rds_on_mohm|3|/1.2/1.75|1000|VGS 4.5 V, ID 0.1 A, TA 25 C
+rds_on_5V_mohm|3|/1.15/1.65|1000|VGS 5.0 V, ID 0.1 A, TA 25 C
+rds_on_10V_mohm|3|/1.05/1.5|1000|VGS 10 V, ID 0.1 A, TA 25 C
+gfs_S|3|/1/|1|VDS 10 V, ID 0.2 A
+ciss_pF|3|/26/40|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|3|/1.3/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|3|/5.5/|1|VDS 10 V, VGS 0 V, f 1 MHz
+tr_ns|3|/3.6/|1|VDD 30 V, ID 0.2 A, VGS 0 to 10 V, RG 50 ohm
+td_on_ns|3|/5.5/11|1|VDD 30 V, ID 0.2 A, VGS 0 to 10 V, RG 50 ohm
+tf_ns|3|/17/|1|VDD 30 V, ID 0.2 A, VGS 0 to 10 V, RG 50 ohm
+td_off_ns|3|/38/90|1|VDD 30 V, ID 0.2 A, VGS 0 to 10 V, RG 50 ohm
+qg_nC|3|/0.39/0.6|1|VDS 30 V, ID 0.2 A, VGS 4.5 V
+qgs_nC|3|/0.2/|1|VDS 30 V, ID 0.2 A, VGS 4.5 V
+qgd_nC|3|/0.11/|1|VDS 30 V, ID 0.2 A, VGS 4.5 V
+body_diode_vf_V|4|/0.79/1.1|1|IS 0.115 A, VGS 0 V
+pd_board_W|2|//700|0.001|FR-4 board 25.4 x 25.4 x 1.6 mm, 645 mm2 Cu
+
+# SSM6N15AFE
+file: lcsc/C3034752
+polarity: N
+package: TB_ES6_DUAL
+pkg_page: 1
+revision: 2014-03-01
+family: Toshiba SSM6N series, silicon N-channel MOS (U-MOS)
+dual: The power dissipation is for both together.
+curves: {'ends': {(4, 430.1, 404.1): (('log', 1.0, 1000.0), ('log', 1.0, 1000.0)), (4, 430, 170): (('linear!', 0, 1.5), ('log!', 0.0001, 1))}, 'vgs_current': 'ID 0.01 A', 'temp': '2.5/0.01 4.0/0.01', 'diode_t': (100, 25, -25), 'rds_t_mohm': True, 'vgs_scale': 1000, 'vgs_t': (-25, 25, 100), 'skip': {'gate': 'The sheet has no gate charge, in the table or as a figure.'}, 'figures': {'rds_v': (3, 3, 'On-Resistance vs. Gate-to-Source Voltage'), 'rds_t': (3, 4, 'On-Resistance vs. Temperature'), 'diode': (4, 1, 'Source-Drain Diode Forward Voltage'), 'cap': (4, 2, 'Capacitance')}}
+vds_max_V|1|//30|1|TA 25 C
+id_A|1|//100|0.001|continuous, TA 25 C
+idm_A|1|//400|0.001|pulsed
+pd_W|1|//150|0.001|both transistors, FR-4 board 25.4 x 25.4 x 1.6 mm, 6 pads of 0.135 mm2 Cu
+tj_abs_max_C|1|//150|1|channel temperature, under "Absolute Maximum Ratings"
+bvdss_V|2|30//|1|VGS 0 V, ID 0.1 mA
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+igss_nA|2|//1|1000|VGS 16 V, VDS 0 V
+vgs_th_V|2|0.8//1.5|1|VDS 3 V, ID 0.1 mA
+gfs_S|2|35//|0.001|VDS 3 V, ID 0.01 A
+rds_on_mohm|2|/2.3/3.6|1000|VGS 4 V, ID 0.01 A, TA 25 C
+rds_on_2V5_mohm|2|/3.5/6.0|1000|VGS 2.5 V, ID 0.01 A, TA 25 C
+ciss_pF|2|/13.5/|1|VDS 3 V, VGS 0 V, f 1 MHz
+coss_pF|2|/8.0/|1|VDS 3 V, VGS 0 V, f 1 MHz
+crss_pF|2|/6.5/|1|VDS 3 V, VGS 0 V, f 1 MHz
+t_on_ns|2|/5.5/|1|VDD 5 V, ID 0.01 A, VGS 0 to 5 V, RG 50 ohm
+t_off_ns|2|/35/|1|VDD 5 V, ID 0.01 A, VGS 0 to 5 V, RG 50 ohm
+body_diode_vf_V|2|/0.85/1.2|1|IS 0.1 A, VGS 0 V
+vgs_max_V|1|//20|1|TA 25 C
+
+# SSM6N16FU
+file: lcsc/C17461074
+polarity: N
+package: TB_US6_DUAL
+pkg_page: 1
+revision: 2014-03-01
+family: Toshiba SSM6N series, silicon N-channel MOS
+dual: The power dissipation is for both together.
+curves: {'ends': {(3, 176.5, 656.4): (('linear', -25.0, 150.0), ('linear', 0.0, 8.0)), (3, 416.2, 656.4): (('linear', -25.0, 150.0), ('linear', 0.0, 2.0)), (4, 420, 170): (('linear!', 0, 1.4), ('linear!', 0, 0.25)), (3, 180, 650): (('linear!', -25, 150), ('linear!', 0, 8))}, 'vgs_current': 'ID 0.01 A', 'temp': '1.5/0.001 2.5/0.01 4/0.01', 'diode_t': (25,), 'rds_t_mohm': True, 'vgs_scale': 1000, 'vgs_t': (-25, 25, 100), 'skip': {'cap': 'The Ciss and Coss curves of the figure cross near the voltage of the table and were not told apart.', 'gate': 'The sheet has no gate charge, in the table or as a figure.'}, 'figures': {'rds_v': (3, 3, 'On-Resistance vs. Gate-to-Source Voltage'), 'rds_t': (3, 4, 'On-Resistance vs. Temperature'), 'diode': (4, 1, 'Source-Drain Diode Forward Voltage')}, 'accept': {'body_diode_25C': 'the first points, below 2 mA, lie within the width of the drawn line'}}
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//10|1|TA 25 C
+id_A|1|//100|0.001|continuous, TA 25 C
+idm_A|1|//200|0.001|pulsed
+pd_W|1|//200|0.001|both transistors
+tj_abs_max_C|1|//150|1|channel temperature, under "Absolute Maximum Ratings"
+igss_nA|2|//1|1000|VGS 10 V, VDS 0 V
+bvdss_V|2|20//|1|VGS 0 V, ID 0.1 mA
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+vgs_th_V|2|0.6//1.1|1|VDS 3 V, ID 0.1 mA
+gfs_S|2|40//|0.001|VDS 3 V, ID 0.01 A
+rds_on_mohm|2|/1.5/3.0|1000|VGS 4 V, ID 0.01 A, TA 25 C
+rds_on_2V5_mohm|2|/2.2/4.0|1000|VGS 2.5 V, ID 0.01 A, TA 25 C
+rds_on_1V5_mohm|2|/5.2/15|1000|VGS 1.5 V, ID 0.001 A, TA 25 C
+ciss_pF|2|/9.3/|1|VDS 3 V, VGS 0 V, f 1 MHz
+crss_pF|2|/4.5/|1|VDS 3 V, VGS 0 V, f 1 MHz
+coss_pF|2|/9.8/|1|VDS 3 V, VGS 0 V, f 1 MHz
+t_on_ns|2|/70/|1|VDD 3 V, ID 0.01 A, VGS 0 to 2.5 V
+t_off_ns|2|/125/|1|VDD 3 V, ID 0.01 A, VGS 0 to 2.5 V
+
+# SSM6N35AFU
+file: lcsc/C17542295
+polarity: N
+package: TB_US6_DUAL
+pkg_page: 8
+revision: 2016-11-21
+family: Toshiba SSM6N series, silicon N-channel MOS
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'raster': 'The figures of this sheet are pictures and were not read.'}
+vds_max_V|2|//20|1|TA 25 C
+vgs_max_V|2|//10|1|TA 25 C
+id_A|2|//250|0.001|continuous, TA 25 C
+idm_A|2|//600|0.001|pulsed
+pd_W|2|//285|0.001|FR-4 board 25.4 x 25.4 x 1.6 mm, 645 mm2 Cu
+tj_abs_max_C|2|//150|1|channel temperature, under "Absolute Maximum Ratings"
+igss_nA|3|//1|1000|VGS 10 V, VDS 0 V
+idss_uA|3|//1|1|VDS 20 V, VGS 0 V
+bvdss_V|3|20//|1|VGS 0 V, ID 1 mA
+vgs_th_V|3|0.35//1.0|1|VDS 10 V, ID 100 uA
+rds_on_mohm|3|/0.75/1.1|1000|VGS 4.5 V, ID 0.15 A, TA 25 C
+rds_on_2V5_mohm|3|/1.1/1.6|1000|VGS 2.5 V, ID 0.15 A, TA 25 C
+rds_on_1V8_mohm|3|/1.4/2.4|1000|VGS 1.8 V, ID 0.15 A, TA 25 C
+rds_on_1V5_mohm|3|/1.7/3.1|1000|VGS 1.5 V, ID 0.02 A, TA 25 C
+rds_on_1V2_mohm|3|/2.4/9.0|1000|VGS 1.2 V, ID 0.01 A, TA 25 C
+rds_on_125C_mohm|3|/1.25/2.5|1000|VGS 4.5 V, ID 0.15 A, TJ 125 C
+gfs_S|3|/0.5/|1|VDS 10 V, ID 0.15 A
+ism_A|3|//600|0.001|pulsed body diode current
+ciss_pF|3|/18/36|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|3|/5/10|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|3|/6/12|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|3|/2/|1|VDD 10 V, ID 0.075 A, VGS 0 to 4.5 V, RG 10 ohm
+tr_ns|3|/2/|1|VDD 10 V, ID 0.075 A, VGS 0 to 4.5 V, RG 10 ohm
+td_off_ns|3|/6.5/|1|VDD 10 V, ID 0.075 A, VGS 0 to 4.5 V, RG 10 ohm
+tf_ns|3|/5.5/|1|VDD 10 V, ID 0.075 A, VGS 0 to 4.5 V, RG 10 ohm
+qg_nC|4|/0.34/|1|VDS 10 V, ID 0.2 A, VGS 4.5 V
+qgs_nC|4|/0.09/|1|VDS 10 V, ID 0.2 A, VGS 4.5 V
+qgd_nC|4|/0.16/|1|VDS 10 V, ID 0.2 A, VGS 4.5 V
+body_diode_vf_V|4|/0.8/1.2|1|IS 0.15 A, VGS 0 V
+
+# SSM6N36TU
+file: lcsc/C17493932
+polarity: N
+package: TB_UF6_DUAL
+pkg_page: 1
+revision: 2014-03-01
+family: Toshiba SSM6N series, silicon N-channel MOS
+dual: The power dissipation is for both together.
+curves: {'ends': {(4, 421.1, 647.6): (('linear', -40.0, 160.0), ('linear', 0.0, 1000.0)), (4, 420, 170): (('linear!', 0, 1.5), ('log!', 0.0001, 1))}, 'vgs_current': 'ID 0.2 A', 'temp': '1.5/0.05 1.8/0.1 2.5/0.2 4.5/0.2 5.0/0.2', 'diode_t': (100, 25, -25), 'rds_t_mohm': True, 'vgs_scale': 1000, 'vgs_t': (-25, 25, 100), 'gate_at': 'VDS 16 V, ID 0.5 A', 'figures': {'rds_v': (3, 2, 'On-Resistance vs. Gate-to-Source Voltage'), 'rds_t': (3, 4, 'On-Resistance vs. Temperature'), 'diode': (4, 1, 'Source-Drain Diode Forward Voltage'), 'cap': (4, 2, 'Capacitance'), 'gate': (4, 4, 'Gate Charge')}}
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//10|1|TA 25 C
+id_A|1|//500|0.001|continuous, TA 25 C
+idm_A|1|//1000|0.001|pulsed
+pd_W|1|//500|0.001|both transistors, FR-4 board 25.4 x 25.4 x 1.6 mm, 645 mm2 Cu
+tj_abs_max_C|1|//150|1|channel temperature, under "Absolute Maximum Ratings"
+bvdss_V|2|20//|1|VGS 0 V, ID 1 mA
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+igss_nA|2|//1|1000|VGS 10 V, VDS 0 V
+vgs_th_V|2|0.35//1.0|1|VDS 3 V, ID 1 mA
+gfs_S|2|420/840/|0.001|VDS 3 V, ID 0.2 A
+rds_on_5V_mohm|2|/0.46/0.63|1000|VGS 5.0 V, ID 0.2 A, TA 25 C
+rds_on_mohm|2|/0.51/0.66|1000|VGS 4.5 V, ID 0.2 A, TA 25 C
+rds_on_2V5_mohm|2|/0.66/0.85|1000|VGS 2.5 V, ID 0.2 A, TA 25 C
+rds_on_1V8_mohm|2|/0.81/1.14|1000|VGS 1.8 V, ID 0.1 A, TA 25 C
+rds_on_1V5_mohm|2|/0.95/1.52|1000|VGS 1.5 V, ID 0.05 A, TA 25 C
+ciss_pF|2|/46/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/10.8/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/7.3/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|2|/1.23/|1|VDS 10 V, ID 0.5 A, VGS 4.0 V
+qgs_nC|2|/0.60/|1|VDS 10 V, ID 0.5 A, VGS 4.0 V
+qgd_nC|2|/0.63/|1|VDS 10 V, ID 0.5 A, VGS 4.0 V
+t_on_ns|2|/30/|1|VDD 10 V, ID 0.2 A, VGS 0 to 2.5 V, RG 50 ohm
+t_off_ns|2|/75/|1|VDD 10 V, ID 0.2 A, VGS 0 to 2.5 V, RG 50 ohm
+body_diode_vf_V|2|/0.88/1.2|1|IS 0.5 A, VGS 0 V
+
+# SSM6N40TU
+file: lcsc/C17418366
+polarity: N
+package: TB_UF6_DUAL
+pkg_page: 1
+revision: 2014-03-01
+family: Toshiba SSM6N series, silicon N-channel MOS
+dual: The power dissipation is for both together.
+curves: {'ends': {(5, 430, 170): (('linear!', 0, 1.5), ('log!', 0.001, 10))}, 'vgs_current': 'ID 1.0 A', 'temp': '4.0/0.5 10/1.0', 'diode_t': (100, 25, -25), 'rds_t_mohm': True, 'vgs_scale': 1, 'vgs_t': (-25, 25, 100), 'gate_at': 'VDS 24 V, ID 1.6 A', 'figures': {'rds_v': (4, 2, 'On-Resistance vs. Gate-to-Source Voltage'), 'rds_t': (4, 4, 'On-Resistance vs. Temperature'), 'diode': (5, 1, 'Source-Drain Diode Forward Voltage'), 'cap': (5, 2, 'Capacitance'), 'gate': (5, 4, 'Gate Charge')}}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//20|1|TA 25 C
+id_A|1|//1.6|1|continuous, TA 25 C
+idm_A|1|//3.2|1|pulsed
+pd_W|1|//500|0.001|both transistors, FR-4 board 25.4 x 25.4 x 1.6 mm, 645 mm2 Cu
+tj_abs_max_C|1|//150|1|channel temperature, under "Absolute Maximum Ratings"
+bvdss_V|2|30//|1|VGS 0 V, ID 1 mA
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+igss_nA|2|//1|1000|VGS 16 V, VDS 0 V
+vgs_th_V|2|1.0//2.6|1|VDS 5 V, ID 1 mA
+gfs_S|2|1.9/3.7/|1|VDS 5 V, ID 1 A
+rds_on_mohm|2|/96/122|1|VGS 10 V, ID 1 A, TA 25 C
+rds_on_4V_mohm|2|/130/182|1|VGS 4 V, ID 0.5 A, TA 25 C
+ciss_pF|2|/180/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/34/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/27/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/5.1/|1|VDS 15 V, ID 1.6 A, VGS 10 V
+qgs_nC|2|/3.9/|1|VDS 15 V, ID 1.6 A, VGS 10 V
+qgd_nC|2|/1.2/|1|VDS 15 V, ID 1.6 A, VGS 10 V
+t_on_ns|2|/9.5/|1|VDD 15 V, ID 0.5 A, VGS 0 to 4 V, RG 10 ohm
+t_off_ns|2|/9.0/|1|VDD 15 V, ID 0.5 A, VGS 0 to 4 V, RG 10 ohm
+body_diode_vf_V|2|/0.8/1.2|1|IS 1.6 A, VGS 0 V
+
+# SSM6N44FE
+file: lcsc/C5274704
+polarity: N
+package: TB_ES6_DUAL
+pkg_page: 1
+revision: 2014-03-01
+family: Toshiba SSM6N series, silicon N-channel MOS
+dual: The power dissipation is for both together.
+curves: {'ends': {(3, 176.5, 656.4): (('linear', -25.0, 150.0), ('linear', 0.0, 8.0)), (3, 416.2, 656.4): (('linear', -25.0, 150.0), ('linear', 0.0, 2.0)), (4, 420, 170): (('linear!', 0, 1.4), ('linear!', 0, 0.25)), (3, 180, 650): (('linear!', -25, 150), ('linear!', 0, 8))}, 'vgs_current': 'ID 0.01 A', 'temp': '2.5/0.01 4/0.01', 'diode_t': (25,), 'rds_t_mohm': True, 'vgs_scale': 1000, 'vgs_t': (-25, 25, 100), 'skip': {'cap': 'The Ciss and Coss curves of the figure cross near the voltage of the table and were not told apart.', 'gate': 'The sheet has no gate charge, in the table or as a figure.'}, 'figures': {'rds_v': (3, 3, 'On-Resistance vs. Gate-to-Source Voltage'), 'rds_t': (3, 4, 'On-Resistance vs. Temperature'), 'diode': (4, 1, 'Source-Drain Diode Forward Voltage')}}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//20|1|TA 25 C
+id_A|1|//100|0.001|continuous, TA 25 C
+idm_A|1|//200|0.001|pulsed
+pd_W|1|//150|0.001|both transistors, FR-4 board 25.4 x 25.4 x 1.6 mm, 6 pads of 0.135 mm2 Cu
+tj_abs_max_C|1|//150|1|channel temperature, under "Absolute Maximum Ratings"
+igss_nA|2|//1|1000|VGS 14 V, VDS 0 V
+bvdss_V|2|30//|1|VGS 0 V, ID 0.1 mA
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+vgs_th_V|2|0.8//1.5|1|VDS 3 V, ID 0.1 mA
+gfs_S|2|25//|0.001|VDS 3 V, ID 0.01 A
+rds_on_mohm|2|/2.2/4.0|1000|VGS 4 V, ID 0.01 A, TA 25 C
+rds_on_2V5_mohm|2|/4.0/7.0|1000|VGS 2.5 V, ID 0.01 A, TA 25 C
+ciss_pF|2|/8.5/|1|VDS 3 V, VGS 0 V, f 1 MHz
+crss_pF|2|/5.3/|1|VDS 3 V, VGS 0 V, f 1 MHz
+coss_pF|2|/9.4/|1|VDS 3 V, VGS 0 V, f 1 MHz
+t_on_ns|2|/50/|1|VDD 5 V, ID 0.01 A, VGS 0 to 5 V
+t_off_ns|2|/200/|1|VDD 5 V, ID 0.01 A, VGS 0 to 5 V
+
+# SSM6N55NU
+file: lcsc/C7088776
+polarity: N
+package: TB_UDFN6_DUAL
+pkg_page: 8
+revision: 2014-04-04
+family: Toshiba SSM6N series, silicon N-channel MOS
+dual: The power dissipation is for both together.
+curves: {'raster': 'The figures of this sheet are pictures and were not read.'}
+vds_max_V|2|//30|1|TA 25 C
+vgs_max_V|2|//20|1|TA 25 C
+id_A|2|//4.0|1|continuous, TA 25 C
+idm_A|2|//10|1|pulse up to 10 ms, duty up to 1 %
+pd_W|2|//1|1|both transistors, FR-4 board 25.4 x 25.4 x 1.6 mm, 25.4 x 25.4 mm Cu
+pd_10s_W|2|//2|1|the same board, t up to 10 s
+tj_abs_max_C|2|//150|1|channel temperature, under "Absolute Maximum Ratings"
+igss_nA|3|//10|1000|VGS 20 V, VDS 0 V
+idss_uA|3|//1|1|VDS 30 V, VGS 0 V
+bvdss_V|3|30//|1|VGS 0 V, ID 10 mA
+vgs_th_V|3|1.3//2.5|1|VDS 10 V, ID 0.1 mA
+rds_on_10V_mohm|3|/33/46|1|VGS 10 V, ID 4.0 A, TA 25 C
+rds_on_mohm|3|/48/64|1|VGS 4.5 V, ID 2.0 A, TA 25 C
+gfs_S|3|3.4/6.8/|1|VDS 10 V, ID 1.0 A
+ciss_pF|3|/280/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|3|/20/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|3|/53/|1|VDS 15 V, VGS 0 V, f 1 MHz
+t_on_ns|3|/15/|1|VDD 15 V, ID 0.5 A, VGS 0 to 4.5 V, RG 10 ohm
+t_off_ns|3|/12/|1|VDD 15 V, ID 0.5 A, VGS 0 to 4.5 V, RG 10 ohm
+qg_nC|3|/2.5/|1|VDS 15 V, ID 4.0 A, VGS 4.5 V
+qgs_nC|3|/1.6/|1|VDS 15 V, ID 4.0 A, VGS 4.5 V
+qgd_nC|3|/0.5/|1|VDS 15 V, ID 4.0 A, VGS 4.5 V
+body_diode_vf_V|4|/0.85/1.2|1|IS 4.0 A, VGS 0 V
+
+# SSM6N56FE
+file: lcsc/C146449
+polarity: N
+package: TB_ES6_DUAL
+pkg_page: 7
+revision: 2014-04-10
+family: Toshiba SSM6N series, silicon N-channel MOS
+dual: The power dissipation is for both together.
+curves: {'raster': 'The figures of this sheet are pictures and were not read.'}
+vds_max_V|2|//20|1|TA 25 C
+vgs_max_V|2|//8|1|TA 25 C
+id_A|2|//800|0.001|continuous, TA 25 C
+idm_A|2|//1600|0.001|pulsed
+pd_W|2|//150|0.001|both transistors, FR-4 board 25.4 x 25.4 x 1.6 mm, 6 pads of 0.135 mm2 Cu
+tj_abs_max_C|2|//150|1|channel temperature, under "Absolute Maximum Ratings"
+igss_nA|3|//1|1000|VGS 6 V, VDS 0 V
+idss_uA|3|//1|1|VDS 16 V, VGS 0 V
+bvdss_V|3|20//|1|VGS 0 V, ID 1 mA
+vgs_th_V|3|0.4//1.0|1|VDS 3 V, ID 1 mA
+rds_on_1V5_mohm|3|/360/840|1|VGS 1.5 V, ID 0.05 A, TA 25 C
+rds_on_1V8_mohm|3|/290/480|1|VGS 1.8 V, ID 0.2 A, TA 25 C
+rds_on_2V5_mohm|3|/230/300|1|VGS 2.5 V, ID 0.6 A, TA 25 C
+rds_on_mohm|3|/186/235|1|VGS 4.5 V, ID 0.8 A, TA 25 C
+gfs_S|3|/1.4/|1|VDS 3 V, ID 0.2 A
+ciss_pF|3|/55/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|3|/6/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|3|/16/|1|VDS 10 V, VGS 0 V, f 1 MHz
+t_on_ns|3|/5.5/|1|VDS 10 V, ID 0.2 A, VGS 0 to 2.5 V, RG 50 ohm
+t_off_ns|3|/8.5/|1|VDS 10 V, ID 0.2 A, VGS 0 to 2.5 V, RG 50 ohm
+qg_nC|3|/1.0/|1|VDS 10 V, ID 0.8 A, VGS 4.5 V
+qgs_nC|3|/0.12/|1|VDS 10 V, ID 0.8 A, VGS 4.5 V
+qgd_nC|3|/0.4/|1|VDS 10 V, ID 0.8 A, VGS 4.5 V
+body_diode_vf_V|4|/0.82/1.2|1|IS 0.8 A, VGS 0 V
+pd_board_W|2|//250|0.001|both transistors, FR-4 board 25.4 x 25.4 x 1.6 mm, 645 mm2 Cu
+
+# SSM6N62TU
+file: lcsc/C5189038
+polarity: N
+package: TB_UF6_DUAL
+pkg_page: 7
+revision: 2021-05-28
+family: Toshiba SSM6N series, silicon N-channel MOS
+note: The sheet prints the limit of the pulse width for the pulsed current as 10 s; it is not repeated here.
+dual: The power dissipation is for both together.
+curves: {'raster': 'The figures of this sheet are pictures and were not read.'}
+vds_max_V|2|//20|1|TA 25 C
+vgs_max_V|2|//8|1|TA 25 C
+id_A|2|//0.8|1|continuous, TA 25 C
+idm_A|2|//1.6|1|pulsed
+pd_W|2|//500|0.001|both transistors, FR-4 board 25.4 x 25.4 x 1.6 mm, 645 mm2 Cu
+tj_abs_max_C|2|//150|1|channel temperature, under "Absolute Maximum Ratings"
+igss_nA|3|//10|1000|VGS 8 V, VDS 0 V
+idss_uA|3|//1|1|VDS 10 V, VGS 0 V
+bvdss_V|3|20//|1|VGS 0 V, ID 1 mA
+vgs_th_V|3|0.4/0.6/1.0|1|VDS 3 V, ID 1 mA
+rds_on_1V2_mohm|3|/121/456|1|VGS 1.2 V, ID 0.1 A, TA 25 C
+rds_on_1V5_mohm|3|/94/173|1|VGS 1.5 V, ID 0.2 A, TA 25 C
+rds_on_1V8_mohm|3|/84/120|1|VGS 1.8 V, ID 0.6 A, TA 25 C
+rds_on_2V5_mohm|3|/74/98|1|VGS 2.5 V, ID 0.8 A, TA 25 C
+rds_on_mohm|3|/67/85|1|VGS 4.5 V, ID 0.8 A, TA 25 C
+gfs_S|3|/3.0/|1|VDS 3 V, ID 0.2 A
+ciss_pF|3|/177/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|3|/17/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|3|/52/|1|VDS 10 V, VGS 0 V, f 1 MHz
+t_on_ns|3|/332/|1|VDD 10 V, ID 0.8 A, VGS 0 to 4.5 V, RG 50 ohm
+t_off_ns|3|/2653/|1|VDD 10 V, ID 0.8 A, VGS 0 to 4.5 V, RG 50 ohm
+qg_nC|4|/2.0/|1|VDS 10 V, ID 0.8 A, VGS 4.5 V
+qgs_nC|4|/1.3/|1|VDS 10 V, ID 0.8 A, VGS 4.5 V
+qgd_nC|4|/0.6/|1|VDS 10 V, ID 0.8 A, VGS 4.5 V
+body_diode_vf_V|4|/0.6/1.2|1|IS 0.8 A, VGS 0 V
+
+# SSM6N67NU
+file: lcsc/C17271097
+polarity: N
+package: TB_UDFN6_DUAL
+pkg_page: 8
+revision: 2017-12-18
+family: Toshiba SSM6N series, silicon N-channel MOS
+dual: The power dissipation is for both together.
+curves: {'raster': 'The figures of this sheet are pictures and were not read.'}
+vds_max_V|2|//30|1|TA 25 C
+id_A|2|//4|1|continuous, TA 25 C
+idm_A|2|//10|1|pulse up to 10 ms, duty up to 1 %
+pd_W|2|//1|1|both transistors, FR-4 board 25.4 x 25.4 x 1.6 mm, 645 mm2 Cu
+pd_10s_W|2|//2|1|the same board, t up to 10 s
+tj_abs_max_C|2|//150|1|channel temperature, under "Absolute Maximum Ratings"
+igss_nA|3|//10|1000|VGS 10 V or -8 V, VDS 0 V
+idss_uA|3|//1|1|VDS 24 V, VGS 0 V
+bvdss_V|3|30//|1|VGS 0 V, ID 1 mA
+vgs_th_V|3|0.40//1.00|1|VDS 3 V, ID 1 mA
+rds_on_mohm|3|/30/39.1|1|VGS 4.5 V, ID 2.0 A, TA 25 C
+rds_on_2V5_mohm|3|/37/53|1|VGS 2.5 V, ID 1.0 A, TA 25 C
+rds_on_1V8_mohm|3|/46/82|1|VGS 1.8 V, ID 0.5 A, TA 25 C
+gfs_S|3|6.0/12.0/|1|VDS 3 V, ID 2.0 A
+ciss_pF|3|/310/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|3|/20/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|3|/52/|1|VDS 15 V, VGS 0 V, f 1 MHz
+t_on_ns|3|/26/|1|VDD 15 V, ID 1.0 A, VGS 0 to 2.5 V, RG 4.7 ohm
+t_off_ns|3|/17/|1|VDD 15 V, ID 1.0 A, VGS 0 to 2.5 V, RG 4.7 ohm
+qg_nC|3|/3.2/|1|VDS 15 V, ID 4.0 A, VGS 4.5 V
+qgs_nC|3|/0.5/|1|VDS 15 V, ID 4.0 A, VGS 4.5 V
+qgd_nC|3|/0.7/|1|VDS 15 V, ID 4.0 A, VGS 4.5 V
+body_diode_vf_V|4|/0.8/1.2|1|IS 4.0 A, VGS 0 V
+vgs_max_V|2|-8//12|1|TA 25 C
+
+# SSM6N7002CFU
+file: lcsc/C262138
+polarity: N
+package: TB_US6_DUAL
+pkg_page: 7
+revision: 2015-04-13
+family: Toshiba SSM6N series, silicon N-channel MOS
+dual: The power dissipation is for both together.
+curves: {'raster': 'The figures of this sheet are pictures and were not read.'}
+vds_max_V|2|//60|1|TA 25 C
+vgs_max_V|2|//20|1|TA 25 C
+id_A|2|//170|0.001|continuous, TA 25 C
+idm_A|2|//680|0.001|pulse up to 10 us, duty up to 1 %
+pd_W|2|//285|0.001|both transistors, FR-4 board 25.4 x 25.4 x 1.6 mm, 645 mm2 Cu
+tj_abs_max_C|2|//150|1|channel temperature, under "Absolute Maximum Ratings"
+igss_nA|3|//2|1000|VGS 16 V, VDS 0 V
+idss_uA|3|//1|1|VDS 60 V, VGS 0 V
+bvdss_V|3|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|1.1//2.1|1|VDS = VGS, ID 250 uA
+rds_on_10V_mohm|3|/2.8/3.9|1000|VGS 10 V, ID 0.1 A, TA 25 C
+rds_on_10V_150C_mohm|3|/5.4/8.1|1000|VGS 10 V, ID 0.1 A, TJ 150 C
+rds_on_5V_mohm|3|/3.1/4.4|1000|VGS 5 V, ID 0.1 A, TA 25 C
+rds_on_mohm|3|/3.2/4.7|1000|VGS 4.5 V, ID 0.1 A, TA 25 C
+gfs_S|3|/450/|0.001|VDS 10 V, ID 0.2 A
+ciss_pF|3|/11/17|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|3|/0.7/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|3|/3/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|3|/2/4|1|VDD 40 V, ID 0.16 A, VGS 0 to 10 V, RG 50 ohm
+tr_ns|3|/3/|1|VDD 40 V, ID 0.16 A, VGS 0 to 10 V, RG 50 ohm
+td_off_ns|3|/7/14|1|VDD 40 V, ID 0.16 A, VGS 0 to 10 V, RG 50 ohm
+tf_ns|3|/24/|1|VDD 40 V, ID 0.16 A, VGS 0 to 10 V, RG 50 ohm
+qg_nC|4|/0.27/0.35|1|VDS 30 V, ID 0.2 A, VGS 4.5 V
+qgs_nC|4|/0.08/|1|VDS 30 V, ID 0.2 A, VGS 4.5 V
+qgd_nC|4|/0.08/|1|VDS 30 V, ID 0.2 A, VGS 4.5 V
+body_diode_vf_V|4|/0.87/1.2|1|IS 0.115 A, VGS 0 V
+idss_150C_uA|3|//200|1|VDS 60 V, VGS 0 V, TJ 150 C
+
+# SSM6N7002KFU
+file: lcsc/C6916295
+polarity: N
+package: TB_US6_DUAL
+pkg_page: 7
+revision: 2021-05-28
+family: Toshiba SSM6N series, silicon N-channel MOS (U-MOS)
+dual: The power dissipation is for both together.
+curves: {'raster': 'The figures of this sheet are pictures and were not read.'}
+vds_max_V|2|//60|1|TA 25 C
+vgs_max_V|2|//20|1|TA 25 C
+id_A|2|//300|0.001|continuous, solder point at 25 C
+idm_A|2|//1200|0.001|pulse up to 10 us, duty up to 1 %
+pd_W|2|//285|0.001|both transistors, FR-4 board 25.4 x 25.4 x 1.6 mm, 645 mm2 Cu
+tj_abs_max_C|2|//150|1|channel temperature, under "Absolute Maximum Ratings"
+igss_nA|3|//10|1000|VGS 16 V, VDS 0 V
+idss_uA|3|//1|1|VDS 60 V, VGS 0 V
+bvdss_V|3|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|1.1//2.1|1|VDS = VGS, ID 250 uA
+rds_on_10V_mohm|3|/1.05/1.5|1000|VGS 10 V, ID 0.1 A, TA 25 C
+rds_on_5V_mohm|3|/1.15/1.65|1000|VGS 5.0 V, ID 0.1 A, TA 25 C
+rds_on_mohm|3|/1.2/1.75|1000|VGS 4.5 V, ID 0.1 A, TA 25 C
+gfs_S|3|/1.0/|1|VDS 10 V, ID 0.2 A
+ciss_pF|3|/26/40|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|3|/1.3/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|3|/5.5/|1|VDS 10 V, VGS 0 V, f 1 MHz
+tr_ns|3|/3.6/|1|VDD 30 V, ID 0.2 A, VGS 0 to 10 V, RG 50 ohm
+td_on_ns|3|/5.5/11|1|VDD 30 V, ID 0.2 A, VGS 0 to 10 V, RG 50 ohm
+tf_ns|3|/17/|1|VDD 30 V, ID 0.2 A, VGS 0 to 10 V, RG 50 ohm
+td_off_ns|3|/38/90|1|VDD 30 V, ID 0.2 A, VGS 0 to 10 V, RG 50 ohm
+qg_nC|3|/0.39/0.6|1|VDS 30 V, ID 0.2 A, VGS 4.5 V
+qgs_nC|3|/0.2/|1|VDS 30 V, ID 0.2 A, VGS 4.5 V
+qgd_nC|3|/0.11/|1|VDS 30 V, ID 0.2 A, VGS 4.5 V
+body_diode_vf_V|4|/0.79/1.1|1|IS 0.115 A, VGS 0 V
+pd_tsp25_W|2|//500|0.001|both transistors, solder point at 25 C
+
+# SSM6N813R
+file: lcsc/C5157936
+polarity: N
+package: TB_TSOP6F_DUAL
+pkg_page: 8
+revision: 2021-06-03
+family: Toshiba SSM6N series, silicon N-channel MOS
+dual: The power dissipation is for both together.
+curves: {'raster': 'The figures of this sheet are pictures and were not read.'}
+vds_max_V|2|//100|1|TA 25 C
+vgs_max_V|2|//20|1|TA 25 C
+id_A|2|//3.5|1|continuous, TA 25 C
+idm_A|2|//7|1|pulse up to 10 us, duty up to 1 %
+pd_W|2|//1.5|1|both transistors, FR-4 board 25.4 x 25.4 x 1.6 mm, 645 mm2 Cu
+eas_J|2|//7.6|0.001|single pulse, VDD 24 V, L 1 mH, RG 25 ohm, TJ 25 C at the start
+ias_A|2|//3.5|1|single pulse, VDD 24 V, L 1 mH, RG 25 ohm, TJ 25 C at the start
+tj_abs_max_C|2|//175|1|channel temperature, under "Absolute Maximum Ratings"
+igss_nA|3|//10|1000|VGS 16 V, VDS 0 V
+idss_uA|3|//1|1|VDS 100 V, VGS 0 V
+bvdss_V|3|100//|1|VGS 0 V, ID 10 mA
+vgs_th_V|3|1.5//2.5|1|VDS 10 V, ID 0.1 mA
+rds_on_mohm|3|/110/154|1|VGS 4.5 V, ID 2 A, TA 25 C
+rds_on_10V_mohm|3|/88/112|1|VGS 10 V, ID 3.5 A, TA 25 C
+ciss_pF|3|/242/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|3|/7/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|3|/106/|1|VDS 15 V, VGS 0 V, f 1 MHz
+t_on_ns|3|/360/|1|VDD 15 V, ID 1.0 A, VGS 0 to 10 V, RG 10 ohm
+t_off_ns|3|/670/|1|VDD 15 V, ID 1.0 A, VGS 0 to 10 V, RG 10 ohm
+qg_nC|3|/3.6/|1|VDS 50 V, ID 2.0 A, VGS 4.5 V
+qgs_nC|3|/1.8/|1|VDS 50 V, ID 2.0 A, VGS 4.5 V
+qgd_nC|3|/0.9/|1|VDS 50 V, ID 2.0 A, VGS 4.5 V
+body_diode_vf_V|4|/0.9/1.5|1|IS 3.5 A, VGS 0 V
+pd_1s_W|2|//2.5|1|the same board, t up to 1 s
+
+# SSM6J507NU
+file: lcsc/C146318
+polarity: P
+package: TB_UDFN6B
+pkg_page: 8
+revision: 2015-11-10
+family: Toshiba SSM6J series, silicon P-channel MOS (U-MOSVI)
+curves: {'raster': 'The figures of this sheet are pictures and were not read.'}
+vds_max_V|2|//30|1|TA 25 C
+vgs_max_V|2|-20//25|1|TA 25 C; the sheet prints -25/+20 V
+id_A|2|//10|1|continuous, TA 25 C
+idm_A|2|//30|1|pulse width limited by the channel temperature
+pd_W|2|//1.25|1|FR-4 board 25.4 x 25.4 x 1.6 mm, 645 mm2 Cu
+pd_10s_W|2|//2.5|1|the same board, t up to 10 s
+tj_abs_max_C|2|//150|1|channel temperature, under "Absolute Maximum Ratings"
+igss_nA|3|//1|1000|VGS 16 V, VDS 0 V
+idss_uA|3|//1|1|VDS 30 V, VGS 0 V
+bvdss_V|3|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|1.0//2.2|1|VDS = VGS, ID 250 uA
+rds_on_10V_mohm|3|/14/20|1|VGS 10 V, ID 4.0 A, TA 25 C
+rds_on_mohm|3|/19/28|1|VGS 4.5 V, ID 4.0 A, TA 25 C
+rds_on_4V_mohm|3|/21/32|1|VGS 4.0 V, ID 4.0 A, TA 25 C
+gfs_S|3|/14/|1|VDS 10 V, ID 2.0 A
+ciss_pF|3|/1150/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|3|/185/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|3|/210/|1|VDS 15 V, VGS 0 V, f 1 MHz
+t_on_ns|3|/55/|1|VDD 15 V, ID 2.0 A, VGS 0 to 4.5 V, RG 10 ohm
+t_off_ns|3|/170/|1|VDD 15 V, ID 2.0 A, VGS 0 to 4.5 V, RG 10 ohm
+qg_nC|3|/13.6/20.4|1|VDS 15 V, ID 10 A, VGS 4.5 V
+qgs_nC|3|/2.6/|1|VDS 15 V, ID 10 A, VGS 4.5 V
+qgd_nC|3|/5.8/|1|VDS 15 V, ID 10 A, VGS 4.5 V
+body_diode_vf_V|4|/0.78/1.0|1|IS 4 A, VGS 0 V
+
+# SSM6P49NU
+file: lcsc/C17618408
+polarity: P
+package: TB_UDFN6_DUAL
+pkg_page: 8
+revision: 2021-09-17
+family: Toshiba SSM6P series, silicon P-channel MOS
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'raster': 'The figures of this sheet are pictures and were not read.'}
+vds_max_V|2|//20|1|TA 25 C
+vgs_max_V|2|//12|1|TA 25 C
+id_A|2|//4|1|continuous, TA 25 C
+idm_A|2|//16|1|pulse up to 100 us, duty up to 1 %
+pd_W|2|//1|1|FR-4 board 25.4 x 25.4 x 1.6 mm, 645 mm2 Cu
+pd_10s_W|2|//2|1|the same board, t up to 10 s
+tj_abs_max_C|2|//150|1|channel temperature, under "Absolute Maximum Ratings"
+igss_nA|3|//1|1000|VGS 10 V, VDS 0 V
+idss_uA|3|//1|1|VDS 20 V, VGS 0 V
+bvdss_V|3|20//|1|VGS 0 V, ID 1 mA
+vgs_th_V|3|0.5//1.2|1|VDS 3 V, ID 1 mA
+rds_on_1V8_mohm|3|/83/157|1|VGS 1.8 V, ID 0.5 A, TA 25 C
+rds_on_2V5_mohm|3|/60/76|1|VGS 2.5 V, ID 2.0 A, TA 25 C
+rds_on_mohm|3|/44/56|1|VGS 4.5 V, ID 3.0 A, TA 25 C
+rds_on_10V_mohm|3|/36/45|1|VGS 10 V, ID 3.5 A, TA 25 C
+gfs_S|3|4.7/9.5/|1|VDS 3 V, ID 2.0 A
+ciss_pF|3|/480/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|3|/76/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|3|/90/|1|VDS 10 V, VGS 0 V, f 1 MHz
+t_on_ns|3|/21/|1|VDD 10 V, ID 0.5 A, VGS 0 to 2.5 V, RG 4.7 ohm
+t_off_ns|3|/54/|1|VDD 10 V, ID 0.5 A, VGS 0 to 2.5 V, RG 4.7 ohm
+qg_nC|4|/6.74/|1|VDS 10 V, ID 4.0 A, VGS 4.5 V
+qgs_nC|4|/0.95/|1|VDS 10 V, ID 4.0 A, VGS 4.5 V
+qgd_nC|4|/1.50/|1|VDS 10 V, ID 4.0 A, VGS 4.5 V
+body_diode_vf_V|4|/0.87/1.2|1|IS 4.0 A, VGS 0 V
+
+# T2N7002AK
+file: lcsc/C516175
+polarity: N
+package: TB_SOT23_A
+pkg_page: 6
+revision: 2015-04-01
+family: Toshiba T2N series, silicon N-channel MOS
+curves: {'ends': {(5, 440, 170): (('linear!', 0, 1.2), ('linear!', 0, 0.2))}, 'vgs_current': 'ID 0.2 A', 'temp': '4.5/0.1 5.0/0.1 10/0.1', 'diode_t': (150, 100, 25, -25), 'rds_t_mohm': True, 'vgs_scale': 1000, 'vgs_t': (-25, 25, 100, 150), 'gate_at': 'VDS 30 V, ID 0.2 A', 'figures': {'rds_v': (4, 3, 'On-Resistance vs. Gate-to-Source Voltage'), 'rds_t': (4, 4, 'On-Resistance vs. Temperature'), 'cap': (5, 0, 'Capacitance'), 'diode': (5, 1, 'Source-Drain Diode Forward Voltage'), 'gate': (5, 2, 'Gate Charge')}}
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+igss_nA|2|//2|1000|VGS 16 V, VDS 0 V
+vgs_th_V|2|1.1//2.1|1|VDS = VGS, ID 250 uA
+gfs_S|2|/450/|0.001|VDS 10 V, ID 0.2 A
+rds_on_10V_mohm|2|/2.8/3.9|1000|VGS 10 V, ID 0.1 A, TA 25 C
+rds_on_10V_150C_mohm|2|/5.4/8.1|1000|VGS 10 V, ID 0.1 A, TJ 150 C
+rds_on_5V_mohm|2|/3.1/4.4|1000|VGS 5 V, ID 0.1 A, TA 25 C
+rds_on_mohm|2|/3.2/4.7|1000|VGS 4.5 V, ID 0.1 A, TA 25 C
+qg_nC|2|/0.27/0.35|1|VDS 30 V, ID 0.2 A, VGS 4.5 V
+qgs_nC|2|/0.08/|1|VDS 30 V, ID 0.2 A, VGS 4.5 V
+qgd_nC|2|/0.08/|1|VDS 30 V, ID 0.2 A, VGS 4.5 V
+ciss_pF|2|/11/17|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/3/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/0.7/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/2/4|1|VDD 40 V, ID 0.16 A, VGS 0 to 10 V, RG 50 ohm
+tr_ns|2|/3/|1|VDD 40 V, ID 0.16 A, VGS 0 to 10 V, RG 50 ohm
+td_off_ns|2|/7/14|1|VDD 40 V, ID 0.16 A, VGS 0 to 10 V, RG 50 ohm
+tf_ns|2|/24/|1|VDD 40 V, ID 0.16 A, VGS 0 to 10 V, RG 50 ohm
+body_diode_vf_V|2|/0.87/1.2|1|IS 0.115 A, VGS 0 V
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//20|1|TA 25 C
+id_A|1|//200|0.001|continuous, TA 25 C
+idm_A|1|//760|0.001|pulse up to 10 us, duty up to 1 %
+pd_W|1|//320|0.001|FR-4 board 25.4 x 25.4 x 1.6 mm, 3 pads of 0.42 mm2 Cu
+pd_board_W|1|//1000|0.001|FR-4 board 25.4 x 25.4 x 1.6 mm, 645 mm2 Cu
+tj_abs_max_C|1|//150|1|channel temperature, under "Absolute Maximum Ratings"
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+idss_150C_uA|2|//200|1|VDS 60 V, VGS 0 V, TJ 150 C
+
+# T2N7002BK
+file: lcsc/C146372
+polarity: N
+package: TB_SOT23
+pkg_page: 7
+revision: 2017-11-30
+family: Toshiba T2N series, silicon N-channel MOS
+curves: {'raster': 'The figures of this sheet are pictures and were not read.'}
+vds_max_V|2|//60|1|TA 25 C
+vgs_max_V|2|//20|1|TA 25 C
+id_A|2|//400|0.001|continuous, TA 25 C
+idm_A|2|//1200|0.001|pulse up to 10 us, duty up to 1 %
+pd_W|2|//320|0.001|FR-4 board 25.4 x 25.4 x 1.6 mm, 3 pads of 0.42 mm2 Cu
+tj_abs_max_C|2|//150|1|channel temperature, under "Absolute Maximum Ratings"
+igss_nA|3|//10|1000|VGS 16 V, VDS 0 V
+idss_uA|3|//1|1|VDS 60 V, VGS 0 V
+bvdss_V|3|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|1.1//2.1|1|VDS = VGS, ID 250 uA
+rds_on_10V_mohm|3|/1.05/1.5|1000|VGS 10 V, ID 0.1 A, TA 25 C
+rds_on_5V_mohm|3|/1.15/1.65|1000|VGS 5.0 V, ID 0.1 A, TA 25 C
+rds_on_mohm|3|/1.2/1.75|1000|VGS 4.5 V, ID 0.1 A, TA 25 C
+gfs_S|3|/1.0/|1|VDS 10 V, ID 0.2 A
+ciss_pF|3|/26/40|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|3|/1.3/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|3|/5.5/|1|VDS 10 V, VGS 0 V, f 1 MHz
+tr_ns|3|/3.6/|1|VDD 30 V, ID 0.2 A, VGS 0 to 10 V, RG 50 ohm
+td_on_ns|3|/5.5/11|1|VDD 30 V, ID 0.2 A, VGS 0 to 10 V, RG 50 ohm
+tf_ns|3|/17/|1|VDD 30 V, ID 0.2 A, VGS 0 to 10 V, RG 50 ohm
+td_off_ns|3|/38/90|1|VDD 30 V, ID 0.2 A, VGS 0 to 10 V, RG 50 ohm
+qg_nC|3|/0.39/0.6|1|VDS 30 V, ID 0.2 A, VGS 4.5 V
+qgs_nC|3|/0.2/|1|VDS 30 V, ID 0.2 A, VGS 4.5 V
+qgd_nC|3|/0.11/|1|VDS 30 V, ID 0.2 A, VGS 4.5 V
+body_diode_vf_V|4|/0.79/1.1|1|IS 0.115 A, VGS 0 V
+pd_board_W|2|//1000|0.001|FR-4 board 25.4 x 25.4 x 1.6 mm, 645 mm2 Cu
+
+# TK10A80E
+file: lcsc/C5379814
+polarity: N
+package: TB_TO220SIS
+pkg_page: 8
+revision: 2014-03-04
+family: Toshiba TK series, silicon N-channel MOS (pi-MOS)
+curves: {'raster': 'The figures of this sheet are pictures and were not read.'}
+vds_max_V|2|//800|1|TA 25 C
+vgs_max_V|2|//30|1|TA 25 C
+id_A|2|//10|1|continuous, TC 25 C
+idm_A|2|//30|1|pulsed
+pd_tc25_W|2|//50|1|TC 25 C
+eas_J|2|//454|0.001|single pulse, VDD 90 V, L 8.3 mH, RG 25 ohm, TJ 25 C at the start
+ias_A|2|//10|1|single pulse, VDD 90 V, L 8.3 mH, RG 25 ohm, TJ 25 C at the start
+is_A|2|//10|1|continuous body diode current
+ism_A|2|//30|1|pulsed body diode current
+tj_abs_max_C|2|//150|1|channel temperature, under "Absolute Maximum Ratings"
+theta_jc_K_W|2|//2.5|1|maximum
+theta_ja_K_W|2|//62.5|1|maximum
+igss_nA|3|//1|1000|VGS 30 V, VDS 0 V
+idss_uA|3|//10|1|VDS 640 V, VGS 0 V
+bvdss_V|3|800//|1|VGS 0 V, ID 10 mA
+vgs_th_V|3|2.5//4.0|1|VDS 10 V, ID 1 mA
+rds_on_mohm|3|/0.7/1.0|1000|VGS 10 V, ID 5 A, TA 25 C
+ciss_pF|3|/2000/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/15/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/150/|1|VDS 25 V, VGS 0 V, f 1 MHz
+rg_ohm|3|/3.5/|1|gate resistance
+tr_ns|3|/40/|1|VDD 400 V, ID 5 A, VGS 0 to 10 V, RG 25 ohm, RL 80 ohm
+t_on_ns|3|/80/|1|VDD 400 V, ID 5 A, VGS 0 to 10 V, RG 25 ohm, RL 80 ohm
+tf_ns|3|/35/|1|VDD 400 V, ID 5 A, VGS 0 to 10 V, RG 25 ohm, RL 80 ohm
+t_off_ns|3|/140/|1|VDD 400 V, ID 5 A, VGS 0 to 10 V, RG 25 ohm, RL 80 ohm
+qg_nC|3|/46/|1|VDS 400 V, ID 10 A, VGS 10 V
+qgs_nC|3|/13/|1|VDS 400 V, ID 10 A, VGS 10 V
+qgd_nC|3|/18/|1|VDS 400 V, ID 10 A, VGS 10 V
+body_diode_vf_V|3|//1.7|1|IS 10 A, VGS 0 V
+trr_ns|3|/1200/|1|IF 10 A, VGS 0 V, di/dt 100 A/us
+qrr_nC|3|/12/|1000|IF 10 A, VGS 0 V, di/dt 100 A/us
+irrm_A|3|/24/|1|IF 10 A
+
+# TK5A90E
+file: lcsc/C5360505
+polarity: N
+package: TB_TO220SIS
+pkg_page: 8
+revision: 2015-11-19
+family: Toshiba TK series, silicon N-channel MOS (pi-MOS)
+curves: {'raster': 'The figures of this sheet are pictures and were not read.'}
+vds_max_V|1|//900|1|TA 25 C
+vgs_max_V|1|//30|1|TA 25 C
+id_A|1|//4.5|1|continuous, TC 25 C
+idm_A|1|//13.5|1|pulsed
+pd_tc25_W|1|//40|1|TC 25 C
+eas_J|1|//202|0.001|single pulse, VDD 90 V, L 18.3 mH, RG 25 ohm, TJ 25 C at the start
+ias_A|1|//4.5|1|single pulse, VDD 90 V, L 18.3 mH, RG 25 ohm, TJ 25 C at the start
+is_A|1|//4.5|1|continuous body diode current
+ism_A|1|//13.5|1|pulsed body diode current
+tj_abs_max_C|1|//150|1|channel temperature, under "Absolute Maximum Ratings"
+theta_jc_K_W|2|//3.125|1|maximum
+theta_ja_K_W|2|//62.5|1|maximum
+igss_nA|3|//1|1000|VGS 30 V, VDS 0 V
+idss_uA|3|//10|1|VDS 720 V, VGS 0 V
+bvdss_V|3|900//|1|VGS 0 V, ID 10 mA
+vgs_th_V|3|2.5//4.0|1|VDS 10 V, ID 0.45 mA
+rds_on_mohm|3|/2.5/3.1|1000|VGS 10 V, ID 2.3 A, TA 25 C
+ciss_pF|3|/950/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/8/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/75/|1|VDS 25 V, VGS 0 V, f 1 MHz
+rg_ohm|3|/4.0/|1|gate resistance
+tr_ns|3|/25/|1|VDD 400 V, ID 2.3 A, VGS 0 to 10 V, RG 25 ohm, RL 174 ohm
+t_on_ns|3|/55/|1|VDD 400 V, ID 2.3 A, VGS 0 to 10 V, RG 25 ohm, RL 174 ohm
+tf_ns|3|/15/|1|VDD 400 V, ID 2.3 A, VGS 0 to 10 V, RG 25 ohm, RL 174 ohm
+t_off_ns|3|/80/|1|VDD 400 V, ID 2.3 A, VGS 0 to 10 V, RG 25 ohm, RL 174 ohm
+qg_nC|3|/20/|1|VDS 400 V, ID 4.5 A, VGS 10 V
+qgs_nC|3|/7/|1|VDS 400 V, ID 4.5 A, VGS 10 V
+qgd_nC|3|/10/|1|VDS 400 V, ID 4.5 A, VGS 10 V
+body_diode_vf_V|3|//1.7|1|IS 4.5 A, VGS 0 V
+trr_ns|3|/1000/|1|IF 4.5 A, VGS 0 V, di/dt 100 A/us
+qrr_nC|3|/6.5/|1000|IF 4.5 A, VGS 0 V, di/dt 100 A/us
+irrm_A|3|/18/|1|IF 4.5 A
+
+# TK6A80E
+file: lcsc/C556305
+polarity: N
+package: TB_TO220SIS
+pkg_page: 8
+revision: 2014-03-04
+family: Toshiba TK series, silicon N-channel MOS (pi-MOS)
+curves: {'raster': 'The figures of this sheet are pictures and were not read.'}
+vds_max_V|2|//800|1|TA 25 C
+vgs_max_V|2|//30|1|TA 25 C
+id_A|2|//6|1|continuous, TC 25 C
+idm_A|2|//18|1|pulsed
+pd_tc25_W|2|//45|1|TC 25 C
+eas_J|2|//308|0.001|single pulse, VDD 90 V, L 15.5 mH, RG 25 ohm, TJ 25 C at the start
+ias_A|2|//6|1|single pulse, VDD 90 V, L 15.5 mH, RG 25 ohm, TJ 25 C at the start
+is_A|2|//6|1|continuous body diode current
+ism_A|2|//18|1|pulsed body diode current
+tj_abs_max_C|2|//150|1|channel temperature, under "Absolute Maximum Ratings"
+theta_jc_K_W|2|//2.78|1|maximum
+theta_ja_K_W|2|//62.5|1|maximum
+igss_nA|3|//1|1000|VGS 30 V, VDS 0 V
+idss_uA|3|//10|1|VDS 640 V, VGS 0 V
+bvdss_V|3|800//|1|VGS 0 V, ID 10 mA
+vgs_th_V|3|2.5//4.0|1|VDS 10 V, ID 0.6 mA
+rds_on_mohm|3|/1.35/1.7|1000|VGS 10 V, ID 3 A, TA 25 C
+ciss_pF|3|/1350/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/10/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/110/|1|VDS 25 V, VGS 0 V, f 1 MHz
+rg_ohm|3|/4.0/|1|gate resistance
+tr_ns|3|/20/|1|VDD 400 V, ID 3.0 A, VGS 0 to 10 V, RG 25 ohm, RL 133 ohm
+t_on_ns|3|/55/|1|VDD 400 V, ID 3.0 A, VGS 0 to 10 V, RG 25 ohm, RL 133 ohm
+tf_ns|3|/15/|1|VDD 400 V, ID 3.0 A, VGS 0 to 10 V, RG 25 ohm, RL 133 ohm
+t_off_ns|3|/85/|1|VDD 400 V, ID 3.0 A, VGS 0 to 10 V, RG 25 ohm, RL 133 ohm
+qg_nC|3|/32/|1|VDS 400 V, ID 6 A, VGS 10 V
+qgs_nC|3|/10/|1|VDS 400 V, ID 6 A, VGS 10 V
+qgd_nC|3|/12/|1|VDS 400 V, ID 6 A, VGS 10 V
+body_diode_vf_V|3|//1.7|1|IS 6 A, VGS 0 V
+trr_ns|3|/1100/|1|IF 6 A, VGS 0 V, di/dt 100 A/us
+qrr_nC|3|/8/|1000|IF 6 A, VGS 0 V, di/dt 100 A/us
+irrm_A|3|/18/|1|IF 6 A
+
+# TK7A90E
+file: lcsc/C5331584
+polarity: N
+package: TB_TO220SIS
+pkg_page: 8
+revision: 2014-03-04
+family: Toshiba TK series, silicon N-channel MOS (pi-MOS)
+curves: {'raster': 'The figures of this sheet are pictures and were not read.'}
+vds_max_V|2|//900|1|TA 25 C
+vgs_max_V|2|//30|1|TA 25 C
+id_A|2|//7|1|continuous, TC 25 C
+idm_A|2|//21|1|pulsed
+pd_tc25_W|2|//45|1|TC 25 C
+eas_J|2|//235|0.001|single pulse, VDD 90 V, L 8.8 mH, RG 25 ohm, TJ 25 C at the start
+ias_A|2|//7|1|single pulse, VDD 90 V, L 8.8 mH, RG 25 ohm, TJ 25 C at the start
+is_A|2|//7|1|continuous body diode current
+ism_A|2|//21|1|pulsed body diode current
+tj_abs_max_C|2|//150|1|channel temperature, under "Absolute Maximum Ratings"
+theta_jc_K_W|2|//2.78|1|maximum
+theta_ja_K_W|2|//62.5|1|maximum
+igss_nA|3|//1|1000|VGS 30 V, VDS 0 V
+idss_uA|3|//10|1|VDS 720 V, VGS 0 V
+bvdss_V|3|900//|1|VGS 0 V, ID 10 mA
+vgs_th_V|3|2.5//4.0|1|VDS 10 V, ID 0.7 mA
+rds_on_mohm|3|/1.6/2.0|1000|VGS 10 V, ID 3.5 A, TA 25 C
+ciss_pF|3|/1350/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/10/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/110/|1|VDS 25 V, VGS 0 V, f 1 MHz
+rg_ohm|3|/4.0/|1|gate resistance
+tr_ns|3|/20/|1|VDD 400 V, ID 3.5 A, VGS 0 to 10 V, RG 25 ohm, RL 114 ohm
+t_on_ns|3|/55/|1|VDD 400 V, ID 3.5 A, VGS 0 to 10 V, RG 25 ohm, RL 114 ohm
+tf_ns|3|/15/|1|VDD 400 V, ID 3.5 A, VGS 0 to 10 V, RG 25 ohm, RL 114 ohm
+t_off_ns|3|/85/|1|VDD 400 V, ID 3.5 A, VGS 0 to 10 V, RG 25 ohm, RL 114 ohm
+qg_nC|3|/32/|1|VDS 400 V, ID 7 A, VGS 10 V
+qgs_nC|3|/10/|1|VDS 400 V, ID 7 A, VGS 10 V
+qgd_nC|3|/12/|1|VDS 400 V, ID 7 A, VGS 10 V
+body_diode_vf_V|3|//1.7|1|IS 7 A, VGS 0 V
+trr_ns|3|/1100/|1|IF 7 A, VGS 0 V, di/dt 100 A/us
+qrr_nC|3|/8/|1000|IF 7 A, VGS 0 V, di/dt 100 A/us
+irrm_A|3|/18/|1|IF 7 A
+
+# TPH2R608NH
+file: lcsc/C5379811
+polarity: N
+package: TB_SOPADV
+pkg_page: 8
+revision: 2019-10-18
+family: Toshiba TPH series, silicon N-channel MOS (U-MOS)
+curves: {'raster': 'The figures of this sheet are pictures and were not read.'}
+vds_max_V|1|//75|1|TA 25 C
+vgs_max_V|1|//20|1|TA 25 C
+id_A|1|//150|1|continuous, TC 25 C, limited by the package
+id_silicon_A|1|//168|1|continuous, TC 25 C, silicon limited
+idm_A|1|//500|1|pulsed, t 100 us
+pd_tc25_W|1|//142|1|TC 25 C
+pd_board_W|1|//2.5|1|glass-epoxy board (a) of the sheet, FR-4 25.4 x 25.4 x 1.6 mm, 2 oz, large copper area
+pd_W|1|//0.8|1|glass-epoxy board (b) of the sheet, FR-4 25.4 x 25.4 x 1.6 mm, 2 oz, small copper area
+eas_J|1|//149|0.001|single pulse, VDD 60 V, L 0.008 mH, TJ 25 C at the start
+ias_A|1|//120|1|single pulse, VDD 60 V, L 0.008 mH, TJ 25 C at the start
+tj_abs_max_C|1|//150|1|channel temperature, under "Absolute Maximum Ratings"
+theta_jc_K_W|2|//0.88|1|maximum
+theta_ja_board_K_W|2|//50|1|glass-epoxy board (a) of the sheet, FR-4 25.4 x 25.4 x 1.6 mm, 2 oz, large copper area
+theta_ja_K_W|2|//156|1|glass-epoxy board (b) of the sheet, FR-4 25.4 x 25.4 x 1.6 mm, 2 oz, small copper area
+igss_nA|3|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|3|//10|1|VDS 75 V, VGS 0 V
+bvdss_V|3|75//|1|VGS 0 V, ID 10 mA
+vgs_th_V|3|2.0//4.0|1|VDS 10 V, ID 1.0 mA
+rds_on_mohm|3|/2.1/2.6|1|VGS 10 V, ID 50 A, TA 25 C
+ciss_pF|3|/4600/6000|1|VDS 37.5 V, VGS 0 V, f 1 MHz
+crss_pF|3|/50/95|1|VDS 37.5 V, VGS 0 V, f 1 MHz
+coss_pF|3|/1100/|1|VDS 37.5 V, VGS 0 V, f 1 MHz
+rg_ohm|3|/1.0/1.5|1|gate resistance
+tr_ns|3|/11/|1|VDD 37.5 V, ID 50 A, VGS 0 to 10 V, RL 0.75 ohm, RGG 4.7 ohm, RGS 4.7 ohm
+t_on_ns|3|/30/|1|VDD 37.5 V, ID 50 A, VGS 0 to 10 V, RL 0.75 ohm, RGG 4.7 ohm, RGS 4.7 ohm
+tf_ns|3|/15/|1|VDD 37.5 V, ID 50 A, VGS 0 to 10 V, RL 0.75 ohm, RGG 4.7 ohm, RGS 4.7 ohm
+t_off_ns|3|/56/|1|VDD 37.5 V, ID 50 A, VGS 0 to 10 V, RL 0.75 ohm, RGG 4.7 ohm, RGS 4.7 ohm
+qg_nC|3|/72/|1|VDS 37.5 V, ID 50 A, VGS 10 V
+qgs_nC|3|/24/|1|VDS 37.5 V, ID 50 A, VGS 10 V
+qgd_nC|3|/18/|1|VDS 37.5 V, ID 50 A, VGS 10 V
+qsw_nC|3|/28/|1|VDS 37.5 V, ID 50 A, VGS 10 V
+ism_A|3|//500|1|pulsed body diode current
+body_diode_vf_V|3|//1.2|1|IS 150 A, VGS 0 V
+
+# TPHR8504PL
+file: lcsc/C22388172
+polarity: N
+package: TB_SOPADV_2
+pkg_page: 8
+revision: 2019-10-24
+family: Toshiba TPH series, silicon N-channel MOS (U-MOS)
+note: The recovery values are trr1 and Qrr1, which the sheet defines in its Fig. 6.4.1: Qrr1 = Irr x trr1 / 2.
+curves: {'raster': 'The figures of this sheet are pictures and were not read.'}
+vds_max_V|2|//40|1|TA 25 C
+vgs_max_V|2|//20|1|TA 25 C
+id_A|2|//150|1|continuous, TC 25 C, limited by the package
+id_silicon_A|2|//340|1|continuous, TC 25 C, silicon limited
+idm_A|2|//500|1|pulsed, t 100 us
+pd_tc25_W|2|//170|1|TC 25 C
+pd_board_W|2|//3.0|1|glass-epoxy board (a) of the sheet, FR-4 25.4 x 25.4 x 1.6 mm, 2 oz, large copper area
+pd_W|2|//1.0|1|glass-epoxy board (b) of the sheet, FR-4 25.4 x 25.4 x 1.6 mm, 2 oz, small copper area
+eas_J|2|//336|0.001|single pulse, VDD 32 V, L 18 uH, TJ 25 C at the start
+ias_A|2|//120|1|single pulse, VDD 32 V, L 18 uH, TJ 25 C at the start
+tj_abs_max_C|2|//175|1|channel temperature, under "Absolute Maximum Ratings"
+theta_jc_K_W|2|//0.88|1|maximum
+theta_ja_board_K_W|2|//50|1|glass-epoxy board (a) of the sheet, FR-4 25.4 x 25.4 x 1.6 mm, 2 oz, large copper area
+theta_ja_K_W|2|//142|1|glass-epoxy board (b) of the sheet, FR-4 25.4 x 25.4 x 1.6 mm, 2 oz, small copper area
+igss_nA|3|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|3|//10|1|VDS 40 V, VGS 0 V
+bvdss_V|3|40//|1|VGS 0 V, ID 10 mA
+vgs_th_V|3|1.4//2.4|1|VDS 10 V, ID 1.0 mA
+rds_on_mohm|3|/1.0/1.4|1|VGS 4.5 V, ID 50 A, TA 25 C
+rds_on_10V_mohm|3|/0.7/0.85|1|VGS 10 V, ID 50 A, TA 25 C
+ciss_pF|3|/7370/9600|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|3|/58/|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|3|/1930/|1|VDS 20 V, VGS 0 V, f 1 MHz
+rg_ohm|3|/0.6/1.1|1|gate resistance
+tr_ns|3|/13/|1|VDD 20 V, ID 50 A, VGS 0 to 10 V, RL 0.4 ohm, RGG 4.7 ohm, RGS 4.7 ohm
+t_on_ns|3|/26/|1|VDD 20 V, ID 50 A, VGS 0 to 10 V, RL 0.4 ohm, RGG 4.7 ohm, RGS 4.7 ohm
+tf_ns|3|/14/|1|VDD 20 V, ID 50 A, VGS 0 to 10 V, RL 0.4 ohm, RGG 4.7 ohm, RGS 4.7 ohm
+t_off_ns|3|/63/|1|VDD 20 V, ID 50 A, VGS 0 to 10 V, RL 0.4 ohm, RGG 4.7 ohm, RGS 4.7 ohm
+qg_10V_nC|3|/103/|1|VDS 20 V, ID 50 A, VGS 10 V
+qg_nC|3|/49/|1|VDS 20 V, ID 50 A, VGS 4.5 V
+qgs_nC|3|/25/|1|VDS 20 V, ID 50 A, VGS 10 V
+qgd_nC|3|/12.4/|1|VDS 20 V, ID 50 A, VGS 10 V
+qsw_nC|3|/23/|1|VDS 20 V, ID 50 A, VGS 10 V
+qoss_nC|3|/85.4/|1|VDS 20 V, VGS 0 V
+ism_A|4|//500|1|pulsed body diode current
+body_diode_vf_V|4|//1.2|1|IS 150 A, VGS 0 V
+trr_ns|4|/49/|1|IF 37.5 A, di/dt 100 A/us, VR 20 V
+qrr_nC|4|/93/|1|IF 37.5 A, di/dt 100 A/us, VR 20 V
+
+# TPN2R304PL
+file: lcsc/C5802634
+polarity: N
+package: TB_TSONADV
+pkg_page: 9
+revision: 2019-10-18
+family: Toshiba TPN series, silicon N-channel MOS (U-MOS)
+curves: {'raster': 'The figures of this sheet are pictures and were not read.'}
+vds_max_V|2|//40|1|TA 25 C
+vgs_max_V|2|//20|1|TA 25 C
+id_A|2|//80|1|continuous, TC 25 C, limited by the package
+id_silicon_A|2|//100|1|continuous, TC 25 C, silicon limited
+idm_A|2|//200|1|pulsed, t 100 us
+pd_tc25_W|2|//104|1|TC 25 C
+pd_board_W|2|//2.67|1|glass-epoxy board (a) of the sheet, FR-4 25.4 x 25.4 x 1.6 mm, 2 oz, large copper area
+pd_W|2|//0.63|1|glass-epoxy board (b) of the sheet, FR-4 25.4 x 25.4 x 1.6 mm, 2 oz, small copper area
+eas_J|2|//39|0.001|single pulse, VDD 32 V, L 4.7 uH, TJ 25 C at the start
+ias_A|2|//80|1|single pulse, VDD 32 V, L 4.7 uH, TJ 25 C at the start
+tj_abs_max_C|2|//175|1|channel temperature, under "Absolute Maximum Ratings"
+theta_jc_K_W|2|//1.43|1|maximum
+theta_ja_board_K_W|2|//56|1|glass-epoxy board (a) of the sheet, FR-4 25.4 x 25.4 x 1.6 mm, 2 oz, large copper area
+theta_ja_K_W|2|//235|1|glass-epoxy board (b) of the sheet, FR-4 25.4 x 25.4 x 1.6 mm, 2 oz, small copper area
+igss_nA|3|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|3|//10|1|VDS 40 V, VGS 0 V
+bvdss_V|3|40//|1|VGS 0 V, ID 10 mA
+vgs_th_V|3|1.4//2.4|1|VDS 10 V, ID 0.3 mA
+rds_on_mohm|3|/2.8/4.0|1|VGS 4.5 V, ID 15 A, TA 25 C
+rds_on_10V_mohm|3|/1.8/2.3|1|VGS 10 V, ID 40 A, TA 25 C
+ciss_pF|3|/2750/3600|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|3|/66/122|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|3|/650/|1|VDS 20 V, VGS 0 V, f 1 MHz
+rg_ohm|3|/0.5/1.0|1|gate resistance
+tr_ns|3|/7.8/|1|VDD 20 V, ID 40 A, VGS 0 to 10 V, RL 0.5 ohm, RGG 4.7 ohm, RGS 4.7 ohm
+t_on_ns|3|/17.5/|1|VDD 20 V, ID 40 A, VGS 0 to 10 V, RL 0.5 ohm, RGG 4.7 ohm, RGS 4.7 ohm
+tf_ns|3|/12.2/|1|VDD 20 V, ID 40 A, VGS 0 to 10 V, RL 0.5 ohm, RGG 4.7 ohm, RGS 4.7 ohm
+t_off_ns|3|/37/|1|VDD 20 V, ID 40 A, VGS 0 to 10 V, RL 0.5 ohm, RGG 4.7 ohm, RGS 4.7 ohm
+qg_10V_nC|3|/41/|1|VDS 20 V, ID 40 A, VGS 10 V
+qg_nC|3|/19.4/|1|VDS 20 V, ID 40 A, VGS 4.5 V
+qgs_nC|3|/9.6/|1|VDS 20 V, ID 40 A, VGS 10 V
+qgd_nC|3|/6.2/|1|VDS 20 V, ID 40 A, VGS 10 V
+qsw_nC|3|/10.8/|1|VDS 20 V, ID 40 A, VGS 10 V
+qoss_nC|3|/27/|1|VDS 20 V, VGS 0 V
+ism_A|3|//200|1|pulsed body diode current
+body_diode_vf_V|3|//1.2|1|IS 80 A, VGS 0 V
+trr_ns|3|/35/|1|IF 20 A, di/dt 100 A/us, VR 20 V
+qrr_nC|3|/30/|1|IF 20 A, di/dt 100 A/us, VR 20 V
+
+# SSM3K336R
+file: lcsc/C5331528
+polarity: N
+package: TB_SOT23F
+pkg_page: 8
+revision: 2021-09-16
+family: Toshiba SSM3K series, silicon N-channel MOS
+curves: {'raster': 'The figures of this sheet are pictures and were not read.'}
+vds_max_V|2|//30|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+id_A|2|//3|1|continuous, TA 25 C
+idm_A|2|//8|1|pulsed, 10 ms or shorter, duty 1 % or less
+pd_W|2|//1|1|FR-4 board 25.4 x 25.4 x 1.6 mm, 645 mm2 Cu
+pd_10s_W|2|//2|1|the same board, t up to 10 s
+tj_abs_max_C|2|//150|1|channel temperature, under "Absolute Maximum Ratings"
+igss_nA|3|//10|1000|VGS 20 V, VDS 0 V
+idss_uA|3|//1|1|VDS 30 V, VGS 0 V
+bvdss_V|3|30//|1|VGS 0 V, ID 10 mA
+vgs_th_V|3|1.3//2.5|1|VDS 10 V, ID 0.1 mA
+rds_on_mohm|3|/67/95|1|VGS 10 V, ID 2.0 A, TA 25 C
+rds_on_4V5_mohm|3|/100/140|1|VGS 4.5 V, ID 1.0 A, TA 25 C
+gfs_S|3|2.5/5/|1|VDS 10 V, ID 1.0 A
+ciss_pF|3|/126/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|3|/8/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|3|/26/|1|VDS 15 V, VGS 0 V, f 1 MHz
+t_on_ns|3|/7/|1|VDD 15 V, ID 0.5 A, VGS 0 to 4.5 V, RG 10 ohm
+t_off_ns|3|/8/|1|VDD 15 V, ID 0.5 A, VGS 0 to 4.5 V, RG 10 ohm
+qg_nC|3|/1.7/|1|VDS 15 V, ID 3.0 A, VGS 4.5 V
+qgs_nC|3|/0.8/|1|VDS 15 V, ID 3.0 A, VGS 4.5 V
+qgd_nC|3|/0.7/|1|VDS 15 V, ID 3.0 A, VGS 4.5 V
+body_diode_vf_V|4|/0.89/1.2|1|IS 3.0 A, VGS 0 V

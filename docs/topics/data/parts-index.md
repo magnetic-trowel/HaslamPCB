@@ -3371,19 +3371,22 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `CGA5L1X7R1H106K160AC` | TDK | 1206 | ceramic | 9/10/11 | ≤50 |  |  |  | 1.51 |  | extended C2167742 | 5/8 | 1 |
 | `0805B475K250CT` | Walsin Technology | 0805 | ceramic | 4.23/4.7/5.17 | ≤25 |  |  |  |  |  | extended C2443252 | 3/8 | 0 |
 
-### MOSFETs (227)
+### MOSFETs (1567)
 
 | MPN | Maker | Package | ch | VDS V | Rds mΩ | Rds 10 V mΩ | Qg nC | Qgd nC | Qoss nC | Qrr nC | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `AO3400A` | Alpha & Omega Semiconductor | SOT23 | N | ≤30 | –/19/32 | –/18/26.5 | –/6/7 | 1.8 | 1.86 | 2.6 | basic C20917 | 13/15 | 1 |
 | `AO3401A` | Alpha & Omega Semiconductor | SOT23 | P | ≤30 | –/47/60 | –/41/50 | 7 | 2.5 | 2.1 | 3.5 |  | 13/15 | 0 |
 | `AO3402` | Alpha & Omega Semiconductor | SOT23 | N | ≤30 | –/47/65 | –/43/52 | 4.7 | 1.6 | 0.809 | –/2.6/3.5 |  | 13/15 | 0 |
+| `AO3403` | Alpha & Omega Semiconductor | SOT23 | P | ≤30 | –/88/115 |  | –/5.9/7.2 | 1 | 0.918 | 4.5 |  | 14/15 | 0 |
 | `AO3404A` | Alpha & Omega Semiconductor | SOT23 | N | ≤30 | –/24.5/35 | –/18.4/25 | 3.3 | 1.7 | 1.57 | 4.5 |  | 12/15 | 0 |
 | `AO3406` | Alpha & Omega Semiconductor | SOT23 | N | ≤30 | –/48/70 | –/36/50 | –/2/6 | 1 | 0.807 | 2.5 |  | 13/15 | 0 |
+| `AO3407` | Alpha & Omega Semiconductor | SOT23 | P | ≤30 | –/54/87 | –/34/52 | –/4.6/6 | 2.2 | 2.23 | 5.3 |  | 13/15 | 0 |
 | `AO3407A` | Alpha & Omega Semiconductor | SOT23 | P | ≤30 | –/54/78 | –/34/48 | –/4.6/6 | 2.2 | 2.23 | 5.3 |  | 13/15 | 0 |
 | `AO3409` | Alpha & Omega Semiconductor | SOT23 | P | ≤30 | –/125/180 | –/77/110 | –/2.2/3 | 1.1 | 0.98 | 4.4 |  | 13/15 | 0 |
 | `AO3413` | Alpha & Omega Semiconductor | SOT23 | P | ≤20 | –/56/80 |  | –/8.5/11 | 2.1 | 1.72 | 27 |  | 13/15 | 0 |
 | `AO3414` | Alpha & Omega Semiconductor | SOT23 | N | ≤20 | –/51/62 |  | –/2.9/3.8 | 0.6 | 0.721 | 3.8 |  | 13/15 | 0 |
+| `AO3415` | Alpha & Omega Semiconductor | SOT23 | P | ≤20 | –/34/41 |  | 7.4/9.3/11 | 1.3/2.2/3.1 | 2.09 | 40/51/62 |  | 13/15 | 0 |
 | `AO3415A` | Alpha & Omega Semiconductor | SOT23 | P | ≤20 | –/34/41 |  | 7.4/9.3/11 | 1.3/2.2/3.1 | 2.07 | 40/51/62 |  | 13/15 | 0 |
 | `AO3416` | Alpha & Omega Semiconductor | SOT23 | N | ≤20 | –/16/22 |  | 10 | 2.6 | 2.44 | 6.8 |  | 13/15 | 0 |
 | `AO3418` | Alpha & Omega Semiconductor | SOT23 | N | ≤30 | –/47/65 | –/43/55 | 4.7 | 1.6 | 0.809 | –/2.6/3.5 |  | 13/15 | 0 |
@@ -3393,86 +3396,416 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `AO3422` | Alpha & Omega Semiconductor | SOT23 | N | ≤55 | –/125/160 |  | –/2.6/3.3 | 0.8 | 0.989 | 17 |  | 13/15 | 0 |
 | `AO3423` | Alpha & Omega Semiconductor | SOT23 | P | ≤20 | –/94/118 | –/76/92 | –/3.2/4.5 | 0.9 | 0.974 | 1.4 |  | 13/15 | 0 |
 | `AO3434A` | Alpha & Omega Semiconductor | SOT23 | N | ≤30 | –/47/60 | –/42/52 | –/2.6/5 | 1 | 0.825 | 7.5 |  | 13/15 | 0 |
+| `AO3442` | Alpha & Omega Semiconductor | SOT23 | N | ≤100 | –/554/720 | –/514/630 | –/1.5/3 | 0.8 | 0.977 | 60 |  | 13/15 | 0 |
+| `AO4264E` | Alpha & Omega Semiconductor | SO-8 | N | ≤60 | –/10.5/13.5 | –/8/9.8 | –/7/13 | 3.5 | 15.2 | 59 |  | 13/15 | 0 |
+| `AO4292` | Alpha & Omega Semiconductor | SO-8 | N | ≤100 | –/24/33 | –/18/23 | –/7/12 | 2.5 | 14.6 | 90 |  | 13/15 | 0 |
+| `AO4294` | Alpha & Omega Semiconductor | SO-8 | N | ≤100 | –/12.5/15.5 | –/10/12 | –/15/25 | 4 | 26.3 | 110 |  | 13/15 | 0 |
+| `AO4296` | Alpha & Omega Semiconductor | SO-8 | N | ≤100 | –/8/10.6 | –/6.8/8.3 | –/18.5/28 | 4.5 | 37.3 | 130 |  | 13/15 | 0 |
 | `AO4403` | Alpha & Omega Semiconductor | SO-8 | P | ≤30 | –/45/57 | –/40/48 | 7 | 2.5 | 2.1 | 3.5 |  | 13/15 | 0 |
 | `AO4404B` | Alpha & Omega Semiconductor | SO-8 | N | ≤30 | –/19/30 | –/17.7/24 | –/6/7 | 1.8 | 1.86 | 2.6 |  | 13/15 | 0 |
+| `AO4406A` | Alpha & Omega Semiconductor | SO-8 | N | ≤30 | –/12.5/15.5 | –/9.5/11.5 | 5/6.6/8 | 1.8/3/4.2 | 2.79 | 6.4/8/9.6 |  | 13/15 | 0 |
 | `AO4407A` | Alpha & Omega Semiconductor | SO-8 | P | ≤30 | –/10/13 |  | –/30/39 | 10 | 8.87 | 22 |  | 12/15 | 0 |
+| `AO4407C` | Alpha & Omega Semiconductor | SO-8 | P | ≤30 | –/9.5/11.5 |  | –/40/60 | 10 | 7.46 | 25 |  | 14/15 | 0 |
 | `AO4409` | Alpha & Omega Semiconductor | SO-8 | P | ≤30 | –/9.5/12 | –/6.2/7.5 | 51.5 | 23 |  | 28 |  | 10/15 | 0 |
 | `AO4419` | Alpha & Omega Semiconductor | SO-8 | P | ≤30 | –/26/35 | –/16.5/20 | 9.6 | 4.6 | 4.55 | 25 |  | 13/15 | 0 |
 | `AO4421` | Alpha & Omega Semiconductor | SO-8 | P | ≤60 | –/40/50 | –/32/40 | 22.7 | 9.2 | 8.88 | 47 |  | 13/15 | 0 |
+| `AO4430` | Alpha & Omega Semiconductor | SO-8 | N | ≤30 | –/6.2/7.5 | –/4.7/5.5 | 37/48/58 | 15 | 13.6 | –/22/30 |  | 13/15 | 0 |
 | `AO4435` | Alpha & Omega Semiconductor | SO-8 | P | ≤30 | –/15/18 |  | –/18/24 | 3.3 | 5.3 | 12 |  | 13/15 | 0 |
+| `AO4447A` | Alpha & Omega Semiconductor | SO-8 | P | ≤30 | –/6.3/8.2 | –/4.7/5.8 | 46 | 21 | 18.7 | 53 |  | 13/15 | 0 |
+| `AO4453` | Alpha & Omega Semiconductor | SO-8 | P | ≤12 | –/15/19 |  | –/12.7/18 | 3.4 | 3.25 | 5.2 |  | 13/15 | 0 |
+| `AO4466` | Alpha & Omega Semiconductor | SO-8 | N | ≤30 | –/23.7/35 | –/16.7/23 | 2.7/3.5/4.2 | 1.6 | 1.57 | 3.6/4.5/5.4 |  | 13/15 | 0 |
 | `AO4468` | Alpha & Omega Semiconductor | SO-8 | N | ≤30 | –/18/23 | –/14/17 | 7.5 | 3 | 2.88 | –/9/12 |  | 13/15 | 0 |
+| `AO4480` | Alpha & Omega Semiconductor | SO-8 | N | ≤40 | –/12/15.5 | –/9/11.5 | 10.5 | 4.8 | 10.5 | 33 |  | 13/15 | 0 |
 | `AO4484` | Alpha & Omega Semiconductor | SO-8 | N | ≤40 | –/10/12.5 | –/8.2/10 | –/13.6/18 | 6.4 | 7.13 | 19 |  | 13/15 | 0 |
+| `AO4485` | Alpha & Omega Semiconductor | SO-8 | P | ≤40 | –/16/20 | –/12.5/15 | 18.6 | 8.6 | 8.58 | 47 |  | 13/15 | 0 |
+| `AO4486` | Alpha & Omega Semiconductor | SO-8 | N | ≤100 | –/68.5/90 | –/62.5/79 | 6.4/8.1/10 | 2.4/4.1/5.8 | 5.03 | 65/94/123 |  | 13/15 | 0 |
+| `AO4800` | Alpha & Omega Semiconductor | SO-8 | N | ≤30 | –/22.6/27 |  | –/9.6/12 | 3 | 2.39 | –/7.9/12 |  | 13/15 | 0 |
+| `AO4801A` | Alpha & Omega Semiconductor | SO-8 | P | ≤30 | –/40/48 |  | 5/7/9 | 2.5 | 2.11 | –/3.5/5 |  | 14/15 | 0 |
+| `AO4803A` | Alpha & Omega Semiconductor | SO-8 | P | ≤30 | –/32/46 |  | –/9.2/11 | 2.2 | 2.23 | 5.3 |  | 14/15 | 0 |
+| `AO4805` | Alpha & Omega Semiconductor | SO-8 | P | ≤30 | –/12/18 |  | –/30/39 | 10 | 8.87 | 22 |  | 14/15 | 0 |
+| `AO4807` | Alpha & Omega Semiconductor | SO-8 | P | ≤30 | –/21/35 |  | –/13.6/16 | 3.2 | 3.23 | 9.7 |  | 14/15 | 0 |
+| `AO4812` | Alpha & Omega Semiconductor | SO-8 | N | ≤30 | –/25/30 |  | –/5.2/6.3 | 1.3 | 1.17 | 2.2 |  | 14/15 | 0 |
+| `AO4822A` | Alpha & Omega Semiconductor | SO-8 | N | ≤30 | –/15.5/19 |  | 12/15/18 | 2/3/5 | 2.89 | 14/18/22 |  | 13/15 | 0 |
+| `AO4828` | Alpha & Omega Semiconductor | SO-8 | N | ≤60 | –/46/56 |  | –/8.5/10.5 | 2.2 | 3.14 | 32 |  | 14/15 | 0 |
+| `AO4838` | Alpha & Omega Semiconductor | SO-8 | N | ≤30 | –/8/9.6 |  | 14/18/22 | 3 | 3.98 | 10/13/16 |  | 14/15 | 0 |
+| `AO4842` | Alpha & Omega Semiconductor | SO-8 | N | ≤30 | –/16.8/21 |  | –/7.2/11 | 1.7 | 1.57 | 4.5 |  | 14/15 | 0 |
+| `AO4882` | Alpha & Omega Semiconductor | SO-8 | N | ≤40 | –/15.4/19 |  | –/6.5/12 | 1.1 | 4.07 | 3.5 |  | 14/15 | 0 |
+| `AO4884` | Alpha & Omega Semiconductor | SO-8 | N | ≤40 | –/11/13 |  | 22/27.2/33 | 3.8/6.4/9 | 7.12 | 25/35/45 |  | 14/15 | 0 |
+| `AO6400` | Alpha & Omega Semiconductor | TSOP-6 | N | ≤30 | –/18/28 |  | –/6/7 | 1.8 | 1.85 | 2.6 |  | 14/15 | 0 |
 | `AO6401A` | Alpha & Omega Semiconductor | TSOP-6 | P | ≤30 | –/45/64 | –/39/47 | –/7/8.5 | 2.5 | 2.1 | 3.5 |  | 13/15 | 0 |
+| `AO6402A` | Alpha & Omega Semiconductor | TSOP-6 | N | ≤30 | –/17.3/24 |  | –/7.2/11 | 1.7 | 1.57 | –/4.5/5.4 |  | 14/15 | 0 |
+| `AO6405` | Alpha & Omega Semiconductor | TSOP-6 | P | ≤30 | –/34/52 |  | –/9.2/11 | 2.2 | 2.23 | 5.3 |  | 14/15 | 0 |
+| `AO6409` | Alpha & Omega Semiconductor | TSOP-6 | P | ≤20 | –/34/41 |  | 7.4/9.3/11 | 1.3/2.2/3.1 | 2.07 | 40/51/62 |  | 14/15 | 0 |
+| `AO6800` | Alpha & Omega Semiconductor | TSOP-6 | N | ≤30 | –/46/60 |  | 10 | 1.6 | 0.809 | 2.55 |  | 13/15 | 0 |
+| `AO6802` | Alpha & Omega Semiconductor | TSOP-6 | N | ≤30 | –/40/50 |  | –/4.05/5 | 1 | 0.808 | 2.5 |  | 14/15 | 0 |
+| `AO7400` | Alpha & Omega Semiconductor | SC-70 | N | ≤30 | –/45/55 |  | –/10/12 | 1.6 | 0.809 | –/2.6/3.5 |  | 14/15 | 0 |
+| `AO8810` | Alpha & Omega Semiconductor | TSSOP-8 | N | ≤20 | –/16/20 |  | –/10/14 | 2.6 | 2.43 | 6.8 |  | 13/15 | 0 |
+| `AO8820` | Alpha & Omega Semiconductor | TSSOP-8 | N | ≤20 | 13/17.2/21 |  | –/6/9 | 1 | 1.56 | 10 |  | 12/15 | 0 |
+| `AO9926B` | Alpha & Omega Semiconductor | SO-8 | N | ≤20 | –/16.5/23 |  | 12.5 | 2 | 2.15 | 6 |  | 14/15 | 0 |
+| `AOD256` | Alpha & Omega Semiconductor | TO-252 | N | ≤150 | –/78/100 | –/70/85 | –/7/10 | 1.2 | 9.12 | 265 |  | 14/15 | 0 |
 | `AOD2922` | Alpha & Omega Semiconductor | TO-252 | N | ≤100 | –/140/176 | –/117/140 | –/1.8/6 | 0.8 | 2.69 | 52 |  | 14/15 | 0 |
+| `AOD294A` | Alpha & Omega Semiconductor | TO-252 | N | ≤100 | –/12/15.5 | –/10/12 | –/15.5/25 | 5 | 30.5 | 160 |  | 14/15 | 0 |
+| `AOD296A` | Alpha & Omega Semiconductor | TO-252 | N | ≤100 | –/8/10.6 | –/6.8/8.3 | –/18.5/28 | 4.5 | 37.4 | 150 |  | 14/15 | 0 |
+| `AOD403` | Alpha & Omega Semiconductor | TO-252 | P | ≤30 | –/6.2/8 |  | 40/51/61 | 10/16/22 | 13.5 | 9/11/13 |  | 15/15 | 0 |
 | `AOD407` | Alpha & Omega Semiconductor | TO-252 | P | ≤60 | –/114/150 | –/91/115 | –/7.4/12 | 3.5 | 4.06 | 30 |  | 14/15 | 0 |
 | `AOD409` | Alpha & Omega Semiconductor | TO-252 | P | ≤60 | –/43/55 | –/32/40 | –/22.2/28 | 10 | 8.74 | 59 |  | 14/15 | 0 |
+| `AOD4126` | Alpha & Omega Semiconductor | TO-252 | N | ≤100 | –/19/24 |  | 14/28/42 | 6/10/14 | 14.6 | 60/82/110 |  | 14/15 | 0 |
+| `AOD4130` | Alpha & Omega Semiconductor | TO-252 | N | ≤60 | –/24/30 | –/19.5/24 | 11/13.4/16 | 4.3/7.2/10 | 5.51 | 53/76/100 |  | 14/15 | 0 |
+| `AOD4132` | Alpha & Omega Semiconductor | TO-252 | N | ≤30 | –/4.4/6 | –/2.8/4 | –/33/40 | 17.6 | 17.8 | 30 |  | 14/15 | 0 |
+| `AOD413A` | Alpha & Omega Semiconductor | TO-252 | P | ≤40 | –/52/66 | –/36/44 | –/7.2/9.4 | 3.5 | 3.19 | 13.8 |  | 14/15 | 0 |
+| `AOD417` | Alpha & Omega Semiconductor | TO-252 | P | ≤30 | –/27/34 |  | 16.2 | 3.6 | 3.23 | 14 |  | 15/15 | 0 |
 | `AOD4184A` | Alpha & Omega Semiconductor | TO-252 | N | ≤40 | –/7.6/9.5 | –/5.8/7 | 10/14/17 | 3/6/9 | 7.46 | 18/26/34 |  | 14/15 | 0 |
+| `AOD4185` | Alpha & Omega Semiconductor | TO-252 | P | ≤40 | –/16/20 | –/12.5/15 | 18.6 | 8.6 | 9.07 | 47 |  | 14/15 | 0 |
 | `AOD4186` | Alpha & Omega Semiconductor | TO-252 | N | ≤40 | –/14.5/19 | –/12.4/15 | 7/9/11 | 2.7/4.5/6.3 | 4.26 | 24/31/38 |  | 14/15 | 0 |
 | `AOD442` | Alpha & Omega Semiconductor | TO-252 | N | ≤60 | –/20/25 | –/16/20 | 20/24.2/30 | 8.5/14.4/20 | 8.62 | 46 |  | 14/15 | 0 |
 | `AOD444` | Alpha & Omega Semiconductor | TO-252 | N | ≤60 | –/67/85 | –/47/60 | –/3.8/5 | 1.9 | 3.02 | 30 |  | 14/15 | 0 |
+| `AOD478` | Alpha & Omega Semiconductor | TO-252 | N | ≤100 | –/121/152 | –/116/140 | 4/5.1/6.5 | 2.4 | 2.73 | 68/97/126 |  | 14/15 | 0 |
 | `AOD482` | Alpha & Omega Semiconductor | TO-252 | N | ≤100 | –/32/42 | –/30/37 | 14/18/22 | 5/9/13 | 9.86 | 140/200/260 |  | 14/15 | 0 |
+| `AOD66923` | Alpha & Omega Semiconductor | TO-252 | N | ≤100 | –/11.7/15 | –/9.2/11 | –/12.5/18 | 3.5 | 30 | 156 |  | 14/15 | 0 |
+| `AON6226` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | N | ≤100 | –/7.6/10.2 | –/6.4/7.9 | –/18.5/28 | 4.5 | 37.4 | 150 |  | 14/15 | 0 |
 | `AON6236` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | N | ≤40 | –/8/10.5 | –/5.6/7 | –/8.2/12 | 2.5 | 11.8 | 32.5 |  | 14/15 | 0 |
 | `AON6240` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | N | ≤40 | –/1.8/2.4 | –/1.3/1.6 | 24/31/44 | 10.8 | 51.9 | 59/84.6/110 |  | 14/15 | 0 |
+| `AON6242` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | N | ≤60 | –/3.6/4.5 | –/3/3.6 | 18/23/28 | 3 | 38.7 | 87/125/163 |  | 14/15 | 0 |
+| `AON6246` | Alpha & Omega Semiconductor | DFN 5x6 mm | N | ≤60 | –/6.3/8 | –/5.3/6.4 | 11/14/20 | 4 | 18.6 | 50/72/95 |  | 14/15 | 0 |
+| `AON6250` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | N | ≤150 | –/13.5/16.5 |  | –/30.5/43 | 4.5 | 66.7 | 560 |  | 14/15 | 0 |
 | `AON6260` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | N | ≤60 | –/2.8/3.5 | –/1.95/2.4 | –/37/52 | 12 | 76.1 | 130 |  | 14/15 | 0 |
+| `AON6264E` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | N | ≤60 | –/10.3/13.3 | –/7.7/9.5 | –/7/13 | 3.5 | 15.2 | 65 |  | 14/15 | 0 |
+| `AON6266E` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | N | ≤60 | –/14/17.7 | –/10.7/13.2 | –/6.5/10 | 3 | 11 | 54 |  | 14/15 | 0 |
+| `AON6276` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | N | ≤80 | –/2.2/2.6 |  | –/68/100 | 14 | 81.7 | 168 |  | 14/15 | 0 |
+| `AON6278` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | N | ≤80 | –/2.75/3.3 |  | –/61.5/86 | 9.5 | 66.8 | 174 |  | 14/15 | 0 |
+| `AON6280` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | N | ≤80 | –/3.4/4.1 |  | –/58/82 | 14 | 62.4 | 153 |  | 14/15 | 0 |
+| `AON6284` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | N | ≤80 | –/5.9/7.1 |  | –/28/40 | 4.5 | 33.5 | 118 |  | 14/15 | 0 |
 | `AON6290` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | N | ≤100 | –/3.8/4.6 |  | –/63/90 | 10 | 66.7 | 230 |  | 14/15 | 0 |
+| `AON6292` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | N | ≤100 | –/4.8/6 |  | –/45/63 | 7 | 50.3 | 225 |  | 14/15 | 0 |
+| `AON6294` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | N | ≤100 | –/8.4/10 |  | –/28/40 | 4 | 30.9 | 195 |  | 14/15 | 0 |
+| `AON6298` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | N | ≤100 | –/13.7/16.5 |  | –/16/23 | 3 | 20.1 | 132 |  | 14/15 | 0 |
 | `AON6354` | Alpha & Omega Semiconductor | DFN5x6-8L EP | N | ≤30 | –/4/5.2 | –/2.75/3.3 | –/10/18 | 3.5 | 9.48 | 17 | extended C404363 | 14/15 | 1 |
+| `AON6360` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | N | ≤30 | –/4/5 | –/2.5/3 | 11.5 | 5.8 | 16.9 | 31 |  | 14/15 | 0 |
+| `AON6362` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | N | ≤30 | –/6.8/8.6 | –/4.3/5.2 | 6.1 | 2.4 | 8.23 | 19 |  | 14/15 | 0 |
+| `AON6380` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | N | ≤30 | –/8.2/10.5 | –/5.6/6.8 | –/6.2/12 | 2.6 | 8.26 | 17 |  | 14/15 | 0 |
+| `AON6382` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | N | ≤30 | –/2/2.5 | –/1.5/1.85 | –/20/30 | 6 | 23.8 | 36 |  | 14/15 | 0 |
+| `AON6384` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | N | ≤30 | –/4/5.2 | –/2.75/3.3 | –/10/18 | 3.5 | 9.48 | 17 |  | 14/15 | 0 |
 | `AON6403` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | P | ≤30 | –/3.5/4.3 | –/2.6/3.1 | 63/79/95 | 20/33/46 | 31.2 | 63/78/94 |  | 14/15 | 0 |
 | `AON6407` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | P | ≤30 | –/3.3/4.5 |  | –/75/105 | 23 | 21.1 | 75 |  | 14/15 | 0 |
 | `AON6411` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | P | ≤20 | –/2/2.5 | –/1.7/2.1 | –/100/140 | 36 | 30.8 | 178 |  | 14/15 | 0 |
 | `AON6413` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | P | ≤30 | –/12.9/17 | –/6.9/8.5 | –/18.5/27 | 6 |  | 44.5 |  | 11/15 | 0 |
+| `AON6500` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | N | ≤30 | –/1/1.3 | –/0.75/0.95 | –/49.7/68 | 21.4 | 71.5 | 106 |  | 14/15 | 0 |
+| `AON6504` | Alpha & Omega Semiconductor | DFN 5x6 mm | N | ≤30 | –/2.4/3.2 | –/1.75/2.1 | –/21/28 | 7 | 28.7 | 42.7 |  | 14/15 | 0 |
 | `AON6508` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | N | ≤30 | –/3.6/5 | –/2.6/3.2 | –/17/23 | 8 |  | 20.3 |  | 11/15 | 0 |
+| `AON6510` | Alpha & Omega Semiconductor | DFN 5x6 mm | N | ≤30 | –/4.7/5.9 | –/3.6/4.4 | –/14/20 | 6.3 | 21.5 | 34.2 |  | 14/15 | 0 |
+| `AON6512` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | N | ≤30 | –/1.9/2.4 | –/1.4/1.7 | –/25/30 | 10.3 | 33.5 | 58 |  | 14/15 | 0 |
 | `AON6516` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | N | ≤30 | –/6.4/8 | –/4/5 | –/12/17 | 5.5 | 12.5 | 15.2 |  | 14/15 | 0 |
+| `AON6520` | Alpha & Omega Semiconductor | DFN 5x6 mm | N | ≤30 | –/8.5/11 | –/7/8.5 | 7.6/9.5/11.4 | 3/5/7 | 3.92 | 11/13.5/16 |  | 14/15 | 0 |
+| `AON6522` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | N | ≤25 | –/1/1.3 | –/0.75/0.95 | –/49.7/68 | 21.4 | 71.5 | 106 |  | 14/15 | 0 |
+| `AON6532` | Alpha & Omega Semiconductor | DFN 5x6 mm | N | ≤30 | –/7.1/9 | –/4.1/5 | –/8.1/12 | 4 | 10.4 | 16.8 |  | 14/15 | 0 |
+| `AON6536` | Alpha & Omega Semiconductor | DFN 5x6 mm | N | ≤30 | –/7.8/10 | –/5.6/7 | –/9/15 | 3.5 | 4.74 | 13 |  | 14/15 | 0 |
+| `AON6552` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | N | ≤30 | –/6.7/8.5 | –/4.1/5 | –/6.8/10 | 3.6 | 10.6 | 17.2 |  | 14/15 | 0 |
 | `AON7232` | Alpha & Omega Semiconductor | DFN 3.3 x 3.3 mm | N | ≤100 | –/13/16.5 | –/11/13.5 | –/12/20 | 4.5 |  | 96 |  | 11/15 | 0 |
+| `AON7240` | Alpha & Omega Semiconductor | DFN 3 x 3 mm | N | ≤40 | –/5.6/7 | –/4.2/5.1 | 10/12.8/15 | 2/6/10 | 19.7 | 28/40/52 |  | 14/15 | 0 |
+| `AON7244` | Alpha & Omega Semiconductor | DFN 3.3x3.3 mm | N | ≤60 | –/9/12 | –/7/8.5 | 9/11.5/14 | 2.5 | 14.2 | 45/68/90 |  | 14/15 | 0 |
 | `AON7246` | Alpha & Omega Semiconductor | DFN 3x3 mm | N | ≤60 | –/15/19 | –/12/15 | 7/9/11 | 2.6 |  | 38.5/55.5/72.5 |  | 11/15 | 0 |
 | `AON7254` | Alpha & Omega Semiconductor | DFN 3.3 x 3.3 mm | N | ≤150 | –/52.5/66 | –/45/54 | –/5.5/10 | 2.5 | 24 | 210 |  | 14/15 | 0 |
+| `AON7262E` | Alpha & Omega Semiconductor | DFN 3 x 3 mm | N | ≤60 | –/6.2/8.5 | –/4.8/6.2 | –/15/25 | 6.5 | 24.7 | 60 |  | 14/15 | 0 |
 | `AON7264E` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤60 | –/10.3/13.3 | –/7.7/9.5 | –/7/13 | 3.5 | 9.42 | 65 | extended C431191 | 14/15 | 1 |
+| `AON7280` | Alpha & Omega Semiconductor | DFN 3.3 x 3.3 mm | N | ≤80 | –/6.8/8.5 |  | –/26.5/38 | 4 | 30.7 | 162 |  | 14/15 | 0 |
+| `AON7290` | Alpha & Omega Semiconductor | DFN 3.3 x 3.3 mm | N | ≤100 | –/10.5/12.6 |  | –/26.5/38 | 4 | 27.8 | 185 |  | 14/15 | 0 |
+| `AON7292` | Alpha & Omega Semiconductor | DFN 3.3 x 3.3 mm | N | ≤100 | –/25.5/32 | –/20/24 | –/8/15 | 3.5 | 14.1 | 110 |  | 14/15 | 0 |
 | `AON7296` | Alpha & Omega Semiconductor | DFN 3 x 3 mm | N | ≤100 | –/72/90 | –/54/66 | –/3/6 | 1.5 | 4.8 | 44 |  | 14/15 | 0 |
+| `AON7318` | Alpha & Omega Semiconductor | DFN 3.3 x 3.3 mm | N | ≤30 | –/2.45/3.1 | –/1.55/1.95 | –/16.5/24 | 4 | 19.7 | 36.5 |  | 14/15 | 0 |
+| `AON7380` | Alpha & Omega Semiconductor | DFN 3 x 3 mm | N | ≤30 | –/8.2/10.5 | –/5.6/6.8 | –/6.2/12 | 2.6 | 8.26 | 17 |  | 14/15 | 0 |
 | `AON7400A` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤30 | –/8.4/10.5 | –/6.2/7.5 | 7.6/9.5/11.4 | 3/5/7 | 3.93 | 11/13.5/16 | extended C85734 | 14/15 | 1 |
+| `AON7400B` | Alpha & Omega Semiconductor | DFN 3x3 mm | N | ≤30 | –/8.4/10.5 | –/6.2/7.5 | 4/8.5/15 | 2/4/10 | 4.15 | 9/15.5/22 |  | 14/15 | 0 |
 | `AON7401` | Alpha & Omega Semiconductor | DFN 3 x 3 mm | P | ≤30 | –/11/14 |  | –/30/39 | 10 | 8.91 | 35 |  | 13/15 | 0 |
 | `AON7403` | Alpha & Omega Semiconductor | DFN 3 x 3 mm | P | ≤30 | –/14/18 |  | –/18/24 | 3.3 | 5.3 | 26 |  | 14/15 | 0 |
+| `AON7404G` | Alpha & Omega Semiconductor | DFN 3 x 3 mm | N | ≤20 | –/4.4/5.3 |  | –/31/45 | 8 | 7.55 | 30 |  | 14/15 | 0 |
 | `AON7405` | Alpha & Omega Semiconductor | DFN 3.3 x 3.3 mm | P | ≤30 | –/5.1/6.2 |  | 33/42/51 | 7/12/17 |  | 37/47/57 |  | 11/15 | 0 |
 | `AON7407` | Alpha & Omega Semiconductor | DFN 3 x 3 mm | P | ≤20 | –/7.6/9.5 |  | 35/44/53 | 11 | 9.52 | 80/100/120 |  | 14/15 | 0 |
 | `AON7408` | Alpha & Omega Semiconductor | DFN 3 x 3 mm | N | ≤30 | –/22.7/32 | –/15.3/20 | –/3.5/6 | 1.6 | 1.57 | 4.5 |  | 14/15 | 0 |
+| `AON7409` | Alpha & Omega Semiconductor | DFN 3 x 3 mm | P | ≤30 | –/12.8/17 | –/6.8/8.5 | –/18.5/27 | 6 | 11.2 | 44.5 |  | 14/15 | 0 |
 | `AON7410` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤30 | –/21/26 | –/16/20 | 3.6/4.6/5.5 | 1.3/2.2/3 | 2.6 | 12/15/18 | extended C269266 | 14/15 | 1 |
 | `AON7418` | Alpha & Omega Semiconductor | DFN 3.3 x 3.3 mm | N | ≤30 | –/2.2/2.8 | –/1.4/1.7 | –/23/31 | 10 | 31.2 | 46 |  | 14/15 | 0 |
 | `AON7421` | Alpha & Omega Semiconductor | DFN 3.3 x 3.3 mm | P | ≤20 | –/4.5/5.8 | –/3.7/4.6 | –/44/62 | 14 | 13.2 | 75 |  | 14/15 | 0 |
+| `AON7422E` | Alpha & Omega Semiconductor | DFN 3 x 3 mm | N | ≤30 | –/4.5/6 | –/3.5/4.3 | 15/19/24 | 6.6 | 9.24 | –/31/40 |  | 14/15 | 0 |
 | `AON7423` | Alpha & Omega Semiconductor | DFN 3.3 x 3.3 mm | P | ≤20 | –/3.95/5 |  | –/70/100 | 18.4 | 16.6 | 495 |  | 14/15 | 0 |
 | `AON7430` | Alpha & Omega Semiconductor | DFN 3 x 3 mm | N | ≤30 | –/13/16 | –/10/12 | 5/6.6/8 | 1.8/3/4.2 | 2.79 | 6.4/8/9.6 |  | 14/15 | 0 |
+| `AON7502` | Alpha & Omega Semiconductor | DFN 3 x 3 mm | N | ≤30 | –/3.9/4.7 |  | –/15.6/22 | 3.5 | 13.8 | 20 |  | 14/15 | 0 |
 | `AON7506` | Alpha & Omega Semiconductor | DFN 3 x 3 mm | N | ≤30 | 10.2/13/15.8 | 6.2/8/9.8 | –/4.3/5.8 | 1.7 | 5.86 | 11.5 |  | 14/15 | 0 |
+| `AON7508` | Alpha & Omega Semiconductor | DFN 3 x 3 mm | N | ≤30 | –/3.5/4.6 | –/2.4/3 | –/13.6/19 | 5.3 | 22.3 | 36.7 |  | 14/15 | 0 |
+| `AON7516` | Alpha & Omega Semiconductor | DFN 3 x 3 mm | N | ≤30 | –/5.3/6.8 | –/3.7/4.5 | –/12/17 | 5.5 | 12.5 | 15.2 |  | 14/15 | 0 |
+| `AON7522E` | Alpha & Omega Semiconductor | DFN 3 x 3 mm | N | ≤30 | –/5.3/6.8 | –/3.2/4 | –/19.7/27 | 15 | 12.3 | 22.2 |  | 14/15 | 0 |
 | `AON7524` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤30 | –/3/4 | –/2.6/3.3 | –/16/22 | 5.2 | 20.21 | 23 | extended C431195 | 14/15 | 1 |
 | `AON7528` | Alpha & Omega Semiconductor | DFN 3.3 x 3.3 mm | N | ≤30 | –/2.6/3.4 | –/1.6/2 | –/21.3/29 | 9 | 34.3 | 54 |  | 14/15 | 0 |
 | `AON7534` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤30 | –/6.7/8.5 | –/4.1/5 | –/6.8/10 | 3.6 | 10.62 | 17.2 | extended C115844 | 14/15 | 1 |
+| `AON7544` | Alpha & Omega Semiconductor | DFN 3 x 3 mm | N | ≤30 | –/4.1/5 |  | –/15.7/22.5 | 3.2 | 9.19 | 13.6 |  | 15/15 | 0 |
+| `AON7548` | Alpha & Omega Semiconductor | DFN 3x3 mm | N | ≤30 | –/11.2/14 | –/7.3/8.8 | –/6.9/9.7 | 1.8 | 11.3 | 11.5 |  | 14/15 | 0 |
+| `AON7752` | Alpha & Omega Semiconductor | DFN 3 x 3 mm | N | ≤30 | –/11.6/14.5 | –/6.8/8.2 | –/5.5/8 | 2.6 | 7.07 | 12.5 |  | 14/15 | 0 |
 | `AONR21307` | Alpha & Omega Semiconductor | DFN 3 x 3 mm | P | ≤30 | –/14.7/18.5 | –/9.2/11 | –/17/25 | 8.8 | 6.66 | 20 |  | 14/15 | 0 |
+| `AONR21357` | Alpha & Omega Semiconductor | DFN 3 x 3 mm | P | ≤30 | –/6.3/7.8 |  | –/50/70 | 12 | 9.39 | 32 |  | 15/15 | 0 |
 | `AONR36366` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤30 | –/4.1/5.2 | –/2.8/3.5 | –/11/17 | 2.2 | 13.34 | 24 | extended C541715 | 14/15 | 1 |
 | `AONR66406` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤40 | –/7.4/9.4 | –/5/6.1 | –/8.5/14 | 3 | 8.51 | 21 | extended C541716 | 14/15 | 1 |
 | `AONS66406` | Alpha & Omega Semiconductor | DFN5x6-8L EP | N | ≤40 | –/7.4/9.4 | –/5/6.1 | –/8.5/14 | 3 | 8.51 | 21 | extended C541717 | 14/15 | 1 |
+| `AOSD62666E` | Alpha & Omega Semiconductor | SO-8 | N | ≤60 | –/12/14.5 |  | –/13.5/20 | 3 | 11 | 45 |  | 14/15 | 0 |
+| `AOSP36326C` | Alpha & Omega Semiconductor | SO-8 | N | ≤30 | –/9/11 |  | –/9/15 | 1.7 | 5.86 | 11.5 |  | 14/15 | 0 |
+| `CRSD082N10L2` | CR Micro | TO-252 | N | ≤100 | –/7.2/8.6 |  | 44.5 | 6.8 | 64.9 | 101 |  | 14/15 | 0 |
+| `CRSM034N06L2` | CR Micro | DFN56-8 | N | ≤60 | –/2.8/3.4 |  | 54.2 | 7.8 | 69.2 | 100 |  | 14/15 | 0 |
+| `CRTD030N04L` | CR Micro | TO-252 | N | ≤40 | –/2.5/3.3 |  | 114 | 25 | 22.7 | 24 |  | 15/15 | 0 |
+| `CRTM030N04L` | CR Micro | DFN56-8 | N | ≤40 | –/2.1/2.5 |  | 126 | 31 | 23 | 28 |  | 15/15 | 0 |
+| `CRTM105N06L` | CR Micro | DFN56-8 | N | ≤60 | –/8/10.5 |  | 46 | 13 | 11.2 | 19 |  | 15/15 | 0 |
+| `2N7002DW-7-F` | Diodes Incorporated | SOT363 | N | ≤60 | –/3200/7500 |  |  |  |  |  |  | 8/15 | 0 |
+| `2N7002W-7-F` | Diodes Incorporated | SOT323 | N | ≤60 | –/1800/7500 |  |  |  |  |  |  | 5/15 | 0 |
+| `BSS127S-7` | Diodes Incorporated | SOT23 | N | ≤600 | –/80000/160000 |  | 1.08 | 0.5 |  | 32 |  | 10/15 | 0 |
 | `BSS138-7-F` | Diodes Incorporated | SOT23 | N | ≤50 | –/1400/3500 |  |  |  | 0.13 |  |  | 9/15 | 0 |
+| `BSS138DW-7-F` | Diodes Incorporated | SOT363 | N | ≤50 | –/1400/3500 |  |  |  | 0.124 |  |  | 7/15 | 0 |
 | `BSS138W-7-F` | Diodes Incorporated | SOT323 | N | ≤50 | –/1400/3500 |  |  |  | 0.129 |  |  | 9/15 | 0 |
+| `BSS84-7-F` | Diodes Incorporated | SOT23 | P | ≤50 | –/3200/10000 |  | 0.28 | 0.08 | 0.16 |  |  | 11/15 | 0 |
+| `BSS84DW-7-F` | Diodes Incorporated | SOT363 | P | ≤50 | –/6000/10000 |  |  |  |  |  |  | 5/15 | 0 |
+| `BSS84W-7-F` | Diodes Incorporated | SOT323 | P | ≤50 | –/6000/10000 |  |  |  |  |  |  | 5/15 | 0 |
 | `DMG1012T-7` | Diodes Incorporated | SOT523 | N | ≤20 | –/300/400 |  | 0.7366 | 0.1166 | 0.212 |  |  | 12/15 | 0 |
+| `DMG1012UW-7` | Diodes Incorporated | SOT323 | N | ≤20 | –/300/450 |  | 0.7366 | 0.1166 | 0.212 |  |  | 12/15 | 0 |
+| `DMG1013T-7` | Diodes Incorporated | SOT523 | P | ≤20 | –/500/700 |  | 0.58 | 0.125 | 0.213 |  |  | 12/15 | 0 |
 | `DMG2301L-7` | Diodes Incorporated | SOT23 | P | ≤20 | –/83/120 |  | 5.5 | 1.8 | 0.924 |  |  | 12/15 | 0 |
+| `DMG2302U-7` | Diodes Incorporated | SOT23 | N | ≤20 | ≤90 |  | 7 | 1.4 | 1.01 |  |  | 13/15 | 0 |
+| `DMG2302UK-7` | Diodes Incorporated | SOT23 | N | ≤20 | –/61/90 |  | 1.4 | 0.5 | 0.374 | 0.5 |  | 14/15 | 0 |
 | `DMG2305UX-7` | Diodes Incorporated | SOT23 | P | ≤20 | –/40/52 |  | 10.2 | 2.2 |  |  |  | 12/15 | 0 |
 | `DMG2307L-7` | Diodes Incorporated | SOT23 | P | ≤30 | –/105/134 | –/70/90 | 8.2 | 1.2 | 1.15 |  |  | 13/15 | 0 |
 | `DMG3402L-7` | Diodes Incorporated | SOT23 | N | ≤30 | ≤65 | ≤52 | 5.5 | 1.8 | 1.28 |  |  | 13/15 | 0 |
+| `DMG3406L-7` | Diodes Incorporated | SOT23 | N | ≤30 | –/31/70 | –/25/50 | 5.3 | 1.9 | 1.29 |  |  | 13/15 | 0 |
 | `DMG3414U-7` | Diodes Incorporated | SOT23 | N | ≤20 | –/19/25 |  | 9.6 | 3.5 |  |  |  | 10/15 | 0 |
 | `DMG3415U-7` | Diodes Incorporated | SOT23 | P | ≤20 | –/31/42.5 |  | 9.1 | 1.7 |  |  |  | 12/15 | 0 |
 | `DMG3418L-7` | Diodes Incorporated | SOT23 | N | ≤30 | –/30/70 | –/25/60 | 5.5 | 1.8 | 1.27 |  |  | 12/15 | 0 |
+| `DMG4800LSD-13` | Diodes Incorporated | SO-8 | N | ≤30 | –/12/16 |  | 8.56 | 2.5 |  |  |  | 12/15 | 0 |
+| `DMG4822SSD-13` | Diodes Incorporated | SO-8 | N | ≤30 | –/19.5/31 | –/13.4/20 | 5 | 1.6 | 2.06 |  |  | 13/15 | 0 |
+| `DMG7430LFG-7` | Diodes Incorporated | PowerDI3333-8 | N | ≤30 | –/11/15 | –/7/11 | 12.5 | 4.4 | 3.85 | 7 |  | 15/15 | 0 |
+| `DMN1019USN-7` | Diodes Incorporated | SC-59 | N | ≤12 | –/7/10 |  | 27.3 | 5.2 | 5.81 |  |  | 14/15 | 0 |
+| `DMN2004DWK-7` | Diodes Incorporated | SOT363 | N | ≤20 | –/400/550 |  | 0.53 | 0.07 | 0.12 |  |  | 12/15 | 0 |
+| `DMN2005DLP4K-7` | Diodes Incorporated | X2-DFN1310-6 | N | ≤20 | –/350/1500 |  |  |  | 0.0905 |  |  | 8/15 | 0 |
+| `DMN2050L-7` | Diodes Incorporated | SOT23 | N | ≤20 | –/24/29 |  | 6.7 | 3 | 2.4 |  |  | 13/15 | 0 |
+| `DMN26D0UT-7` | Diodes Incorporated | SOT523 | N | ≤20 | –/1800/3000 |  |  |  | 0.06 |  |  | 9/15 | 0 |
+| `DMN3008SFG-7` | Diodes Incorporated | PowerDI3333-8 | N | ≤30 | –/4.6/5.5 | –/3.9/4.4 | 41 | 18.6 | 8.74 | 10.7 |  | 14/15 | 0 |
+| `DMN3023L-7` | Diodes Incorporated | SOT23 | N | ≤30 | ≤28 | ≤25 | 8.3 | 2.5 | 2.56 |  |  | 14/15 | 0 |
+| `DMN3190LDW-7` | Diodes Incorporated | SOT363 | N | ≤30 | –/181/335 | –/122/190 | 0.9 | 0.3 |  |  |  | 12/15 | 0 |
 | `DMN3404L-7` | Diodes Incorporated | SOT23 | N | ≤30 | –/33/42 | –/24/28 | –/5.3/7.5 | 2.1 | 1.33 |  | extended C155257 | 13/15 | 1 |
+| `DMN6040SSDQ-13` | Diodes Incorporated | SO-8 | N | ≤60 | –/35/55 | –/30/40 | 10.4 | 3 |  | 11.9 |  | 12/15 | 0 |
 | `DMN6075S-7` | Diodes Incorporated | SOT23 | N | ≤60 | –/75/120 | –/69/85 | 5.6 | 1.9 | 1.35 |  | extended C155242 | 13/15 | 1 |
+| `DMN6140L-7` | Diodes Incorporated | SOT23 | N | ≤60 | –/92/140 |  | 8.6 | 1.7 |  | 9 |  | 13/15 | 0 |
+| `DMN63D8LDW-7` | Diodes Incorporated | SOT363 | N | ≤30 | ≤4200 | ≤2800 | 0.43 | 0.11 |  |  |  | 11/15 | 0 |
+| `DMP2035U-7` | Diodes Incorporated | SOT23 | P | ≤20 | –/23/35 |  | 15.4 | 3.3 |  |  |  | 11/15 | 0 |
+| `DMP2045U-7` | Diodes Incorporated | SOT23 | P | ≤20 | –/32/45 |  | 6.8 | 1.6 | 1.45 | 1.8 |  | 14/15 | 0 |
+| `DMP2165UW-7` | Diodes Incorporated | SOT323 | P | ≤20 | –/63/90 |  | 3.5 | 1.1 | 1.78 | 1.5 |  | 13/15 | 0 |
+| `DMP2240UDM-7` | Diodes Incorporated | SOT-26 | P | ≤20 | –/92/150 |  |  |  |  |  |  | 6/15 | 0 |
+| `DMP3013SFV-7` | Diodes Incorporated | PowerDI3333-8 | P | ≤30 | –/8/9.5 |  | 33.7 | 6.7 | 6.9 | 25.5 |  | 15/15 | 0 |
+| `DMP3036SSD-13` | Diodes Incorporated | SO-8 | P | ≤30 | –/16/20 |  | 16.5 | 3.6 | 5.31 |  |  | 13/15 | 0 |
+| `DMP3056L-7` | Diodes Incorporated | SOT23 | P | ≤30 | –/50/70 | –/35/50 | 5.8 | 2.4 | 2.6 |  |  | 13/15 | 0 |
+| `DMP3068L-7` | Diodes Incorporated | SOT23 | P | ≤30 | –/64/85 | –/57/72 | 7.3 | 1.7 |  |  |  | 11/15 | 0 |
+| `DMP3085LSD-13` | Diodes Incorporated | SO-8 | P | ≤30 | –/75/95 | –/50/70 | 5.2 | 1.9 | 1.93 |  |  | 13/15 | 0 |
 | `DMP3098L-7` | Diodes Incorporated | SOT23 | P | ≤30 | –/98/120 | –/56/70 | 7.8 | 2.5 | 2.86 |  |  | 13/15 | 0 |
 | `DMP3099L-7` | Diodes Incorporated | SOT23 | P | ≤30 | ≤99 | ≤65 | 11 | 1.9 | 1.92 |  |  | 13/15 | 0 |
+| `DMP4025LSD-13` | Diodes Incorporated | SO-8 | P | ≤40 | –/30/45 | –/18/25 | 14 | 7.3 |  |  |  | 11/15 | 0 |
+| `DMP6110SSD-13` | Diodes Incorporated | SO-8 | P | ≤60 | ≤130 | ≤105 | 8.2 | 3.1 | 2.69 | 6.18 |  | 15/15 | 0 |
+| `DMPH6050SSDQ-13` | Diodes Incorporated | SO-8 | P | ≤60 | –/44/60 | –/34/48 | 14.5 | 5.2 | 4.45 | 9.3 |  | 15/15 | 0 |
 | `DMT3009LDT-7` | Diodes Incorporated | V-DFN3030-8 | N | ≤30 | –/10.5/13.8 | –/7.2/11.1 | –/6.4/9 | –/2.2/5 | 9.18 | –/7.7/15 | extended C155503 | 15/15 | 0 |
+| `DMT3020LFDB-7` | Diodes Incorporated | U-DFN2020-6 | N | ≤30 | ≤32 | ≤20 | 3.6 | 1.5 | 3.72 | 2.6 |  | 13/15 | 0 |
+| `EPC2001C` | Efficient Power Conversion | LGA die 4.11 x 1.64 mm | N | ≤100 | –/5.6/7 |  | –/7.5/9 | –/1.2/2 | –/31/45 | 0 |  | 15/15 | 0 |
+| `EPC2007C` | Efficient Power Conversion | LGA die 1.70 x 1.09 mm | N | ≤100 | –/24/30 |  | –/1.6/2.2 | –/0.3/0.6 | –/8.3/12.5 | 0 |  | 15/15 | 0 |
+| `EPC2012C` | Efficient Power Conversion | LGA die 1.71 x 0.92 mm | N | ≤200 | –/70/100 |  | –/1/1.3 | –/0.2/0.35 | –/10/13 | 0 |  | 15/15 | 0 |
+| `EPC2014C` | Efficient Power Conversion | LGA die 1.70 x 1.09 mm | N | ≤40 | –/12/16 |  | –/2/2.5 | –/0.3/0.5 | –/4/6 | 0 |  | 15/15 | 0 |
+| `EPC2015C` | Efficient Power Conversion | LGA die 4.11 x 1.64 mm | N | ≤40 | –/3.2/4 |  | –/8.7/11.2 | 1.2 | –/19/29 | 0 |  | 15/15 | 0 |
+| `EPC2016C` | Efficient Power Conversion | LGA die 2.11 x 1.63 mm | N | ≤100 | –/12/16 |  | –/3.4/4.5 | –/0.55/1 | –/16/24 | 0 |  | 15/15 | 0 |
+| `EPC2019` | Efficient Power Conversion | LGA die 2.77 x 0.95 mm | N | ≤200 | –/22/42 |  | –/2.4/2.9 | 0.6 | –/20/24 | 0 |  | 15/15 | 0 |
+| `EPC2021` | Efficient Power Conversion | LGA die 6.05 x 2.30 mm | N | ≤80 | –/1.8/2.2 |  | –/15/19 | 3 | –/72/108 | 0 |  | 15/15 | 0 |
+| `EPC2022` | Efficient Power Conversion | LGA die 6.05 x 2.30 mm | N | ≤100 | –/2.4/3.2 |  | –/13/16 | 2.4 | –/71/107 | 0 |  | 15/15 | 0 |
+| `EPC2023` | Efficient Power Conversion | LGA die 6.05 x 2.30 mm | N | ≤30 | –/1.15/1.45 |  | –/19/25 | 3.2 | –/30/45 | 0 |  | 15/15 | 0 |
+| `EPC2024` | Efficient Power Conversion | LGA die 6.05 x 2.30 mm | N | ≤40 | –/1.2/1.5 |  | –/18/24 | 2.4 | –/45/68 | 0 |  | 15/15 | 0 |
+| `EPC2029` | Efficient Power Conversion | LGA die 4.60 x 2.60 mm | N | ≤80 | –/2.5/3.2 |  | –/13/16 | 1.9 | –/53/80 | 0 |  | 15/15 | 0 |
+| `EPC2030` | Efficient Power Conversion | LGA die 4.60 x 2.60 mm | N | ≤40 | –/1.8/2.4 |  | –/17/22 | 3.4 | –/32/48 | 0 |  | 15/15 | 0 |
+| `EPC2031` | Efficient Power Conversion | LGA die 4.60 x 2.60 mm | N | ≤60 | –/2/2.6 |  | –/16/21 | 3.2 | –/48/72 | 0 |  | 15/15 | 0 |
+| `EPC2032` | Efficient Power Conversion | LGA die 4.60 x 2.60 mm | N | ≤100 | –/3/4 |  | –/12/15 | 2 | –/66/100 | 0 |  | 14/15 | 0 |
+| `EPC2033` | Efficient Power Conversion | LGA die 4.60 x 2.60 mm | N | ≤150 | –/5/7 |  | –/12/15 | 3.2 | –/90/135 | 0 |  | 15/15 | 0 |
+| `EPC2034C` | Efficient Power Conversion | LGA die 4.60 x 2.60 mm | N | ≤200 | –/6/8 |  | –/11.1/13.8 | 2 | –/96/144 | 0 |  | 15/15 | 0 |
+| `EPC2036` | Efficient Power Conversion | LGA die 0.90 x 0.90 mm | N | ≤100 | –/62/73 |  | –/0.7/0.91 | –/0.14/0.24 | –/3.9/5.9 | 0 |  | 15/15 | 0 |
+| `EPC2039` | Efficient Power Conversion | LGA die 1.35 x 1.35 mm | N | ≤80 | –/20/25 |  | –/1.91/2.37 | 0.42 | –/7.64/11.5 | 0 |  | 15/15 | 0 |
+| `EPC2040` | Efficient Power Conversion | LGA die 0.85 x 1.20 mm | N | ≤15 | –/24/30 |  | –/0.745/0.925 | 0.14 | –/0.42/0.63 | 0 |  | 15/15 | 0 |
+| `EPC2045` | Efficient Power Conversion | LGA die 2.50 x 1.50 mm | N | ≤100 | –/5.6/7 |  | –/6/7.8 | 0.8 | –/25/38 | 0 |  | 15/15 | 0 |
+| `EPC2050` | Efficient Power Conversion | LGA die 1.95 x 1.95 mm | N | ≤350 | –/55/80 |  | –/2.9/4 | 0.3 | –/35/53 | 0 |  | 15/15 | 0 |
+| `EPC2051` | Efficient Power Conversion | LGA die 1.30 x 0.85 mm | N | ≤100 | –/20/25 |  | –/1.8/2.3 | 0.3 | –/7.3/11 | 0 |  | 15/15 | 0 |
+| `EPC2053` | Efficient Power Conversion | LGA die 3.50 x 1.95 mm | N | ≤100 | –/3.1/3.8 |  | –/11.4/14.8 | 1.5 | –/45/68 | 0 |  | 15/15 | 0 |
+| `EPC2054` | Efficient Power Conversion | LGA die 1.30 x 1.30 mm | N | ≤200 | –/32/43 |  | –/2.9/4.3 | 0.3 | –/15/23 | 0 |  | 15/15 | 0 |
+| `EPC2055` | Efficient Power Conversion | LGA die 2.50 x 1.50 mm | N | ≤40 | –/3/4.2 |  | –/6.6/8.5 | 0.7 | –/13/20 | 0 |  | 15/15 | 0 |
+| `EPC2059` | Efficient Power Conversion | LGA die 2.80 x 1.40 mm | N | ≤170 | –/6.8/9 |  | –/5.7/7.4 | 0.9 | –/35/53 | 0 |  | 14/15 | 0 |
+| `EPC2065` | Efficient Power Conversion | LGA die 3.50 x 1.95 mm | N | ≤80 | –/2.7/3.6 |  | –/9.4/12.2 | 1.7 | –/33/50 | 0 |  | 15/15 | 0 |
+| `EPC2067` | Efficient Power Conversion | LGA die 2.85 x 3.25 mm | N | ≤40 | –/1.3/1.55 |  | –/17.1/22.3 | 2 | –/37/56 | 0 |  | 15/15 | 0 |
+| `EPC2069` | Efficient Power Conversion | LGA die 3.25 x 3.25 mm | N | ≤40 | –/1.6/2.25 |  | –/12.5/16.2 | 2.4 | –/32/48 | 0 |  | 15/15 | 0 |
+| `EPC2070` | Efficient Power Conversion | LGA die 1.30 x 0.85 mm | N | ≤100 | –/18/23 |  | –/1.9/2.5 | 0.2 | –/6/9 | 0 |  | 14/15 | 0 |
+| `EPC2088` | Efficient Power Conversion | LGA die 3.50 x 1.95 mm | N | ≤100 | –/2.4/3.2 |  | –/12.5/17.8 | 1.4 | –/47/55 | 0 |  | 15/15 | 0 |
+| `EPC2204` | Efficient Power Conversion | LGA die 2.50 x 1.50 mm | N | ≤100 | –/4.4/6 |  | –/5.7/7.4 | 0.8 | –/25/38 | 0 |  | 15/15 | 0 |
+| `EPC2206` | Efficient Power Conversion | LGA die 6.05 x 2.30 mm | N | ≤80 | –/1.8/2.2 |  | –/15/19 | 3 | –/72/108 | 0 |  | 15/15 | 0 |
+| `EPC2207` | Efficient Power Conversion | LGA die 2.80 x 0.93 mm | N | ≤200 | –/15/22 |  | –/4.5/5.9 | 0.7 | –/23/35 | 0 |  | 15/15 | 0 |
+| `EPC2215` | Efficient Power Conversion | LGA die 4.60 x 1.60 mm | N | ≤200 | –/6/8 |  | –/13.6/17.7 | 2.1 | –/69/104 | 0 |  | 15/15 | 0 |
+| `EPC2218` | Efficient Power Conversion | LGA die 3.50 x 1.95 mm | N | ≤100 | –/2.4/3.2 |  | –/10.5/13.6 | 1.5 | –/46/69 | 0 |  | 15/15 | 0 |
+| `EPC2302` | Efficient Power Conversion | QFN 3x5 mm | N | ≤100 | –/1.4/1.8 |  | –/23/29 | 2.3 | –/85/94 | 0 |  | 15/15 | 0 |
+| `EPC2304` | Efficient Power Conversion | QFN 3x5 mm | N | ≤200 | –/3.5/5 |  | –/21/26 | 2 | –/120/145 | 0 |  | 15/15 | 0 |
+| `EPC2305` | Efficient Power Conversion | QFN 3x5 mm | N | ≤150 | –/2.2/3 |  | –/22/28.6 | 2.1 | –/103/116 | 0 |  | 15/15 | 0 |
+| `EPC2306` | Efficient Power Conversion | QFN 3x5 mm | N | ≤100 | –/2.5/3.1 |  | –/12.3/16.2 | 1.1 | –/44/57 | 0 |  | 15/15 | 0 |
+| `EPC2307` | Efficient Power Conversion | QFN 3x5 mm | N | ≤200 | –/7.2/10 |  | –/10.1/12.6 | 1.2 | –/58/72 | 0 |  | 15/15 | 0 |
+| `EPC2308` | Efficient Power Conversion | QFN 3x5 mm | N | ≤150 | –/4.5/6 |  | –/11.7/16 | 1 | –/50/61 | 0 |  | 15/15 | 0 |
+| `EPC8009` | Efficient Power Conversion | LGA die 2.05 x 0.85 mm | N | ≤65 | –/90/130 |  | –/0.37/0.45 | –/0.055/0.094 | –/0.94/1.4 | 0 |  | 14/15 | 0 |
+| `FS8205` | Fortune Semiconductor | SOT-23-6 | N | ≤20 | –/23/28 |  |  |  |  |  |  | 6/15 | 0 |
+| `FS8205A` | Fuxin Semiconductor | SOT-23-6L | N | ≤20 | –/18/25 |  | 11 | 2.5 |  |  |  | 8/15 | 0 |
+| `GS66504B` | GaN Systems | GaNPX bottom-side cooled 5.0 | N | ≤650 | –/100/130 |  | 3.3 | 1.4 | 30 | 0 |  | 12/15 | 0 |
+| `GS66516T` | GaN Systems | GaNPX top-side cooled 9.0 x  | N | ≤650 | –/25/32 |  | 14.2 | 5.4 | 134 | 0 |  | 12/15 | 0 |
+| `G2R1000MT17D` | GeneSiC | TO-247-3 | N | ≤1700 | –/1000/1590 |  | 11 | 7 | 23 | 27 |  | 13/15 | 0 |
+| `G2R1000MT17J` | GeneSiC | TO-263-7 | N | ≤1700 | –/1000/1450 |  | 11 | 7 | 23 | 27 |  | 13/15 | 0 |
+| `G2R120MT33J` | GeneSiC | TO-263-7 | N | ≤3300 | –/120/156 |  | 130 | 43 | 108 | 340 |  | 13/15 | 0 |
+| `G2R50MT33K` | GeneSiC | TO-247-4 | N | ≤3300 | 50 |  | 340 | 100 | 255 | 740 |  | 13/15 | 0 |
+| `G3R12MT12K` | GeneSiC | TO-247-4 | N | ≤1200 | 12 |  | 288 | 112 | 412 | 405 |  | 13/15 | 0 |
+| `G3R160MT12D` | GeneSiC | TO-247-3 | N | ≤1200 | 160 |  | 23 | 7 | 32 | 30 |  | 13/15 | 0 |
+| `G3R160MT12J` | GeneSiC | TO-263-7 | N | ≤1200 | 160 |  | 23 | 7 | 32 | 30 |  | 13/15 | 0 |
+| `G3R160MT17D` | GeneSiC | TO-247-3 | N | ≤1700 | –/160/224 |  | 29 | 9 | 46 | 81 |  | 13/15 | 0 |
+| `G3R20MT12K` | GeneSiC | TO-247-4 | N | ≤1200 | 20 |  | 180 | 70 | 257 | 240 |  | 13/15 | 0 |
+| `G3R20MT17K` | GeneSiC | TO-247-4 | N | ≤1700 | –/20/28 |  | 256 | 90 | 410 | 752 |  | 13/15 | 0 |
+| `G3R30MT12K` | GeneSiC | TO-247-4 | N | ≤1200 | 30 |  | 118 | 51 | 171 | 159 |  | 13/15 | 0 |
+| `G3R350MT12J` | GeneSiC | TO-263-7 | N | ≤1200 | 350 |  | 10 | 3 | 15 | 14 |  | 13/15 | 0 |
+| `G3R40MT12K` | GeneSiC | TO-247-4 | N | ≤1200 | 40 |  | 104 | 28 | 128 | 120 |  | 13/15 | 0 |
+| `G3R450MT17J` | GeneSiC | TO-263-7 | N | ≤1700 | –/450/630 |  | 13 | 4 | 17 | 31 |  | 13/15 | 0 |
+| `G3R45MT17D` | GeneSiC | TO-247-3 | N | ≤1700 | –/45/62 |  | 106 | 37 | 172 | 305 |  | 13/15 | 0 |
+| `G3R60MT07J` | GeneSiC | TO-263-7 | N | ≤750 | –/60/78 |  | 47 | 16 | 59 | 102 |  | 13/15 | 0 |
+| `G3R75MT12J` | GeneSiC | TO-263-7 | N | ≤1200 | 75 |  | 47 | 16 | 68 | 64 |  | 13/15 | 0 |
+| `G3R75MT12K` | GeneSiC | TO-247-4 | N | ≤1200 | 75 |  | 47 | 16 | 68 | 64 |  | 13/15 | 0 |
+| `G01N20LE` | Goford | SOT-23 | N | ≤200 | –/560/850 |  | 12 | 3.8 |  |  |  | 9/15 | 0 |
+| `G08N06S` | Goford | SO-8 | N | ≤60 | –/26/30 |  | 50 | 16 | 3.11 | 43 |  | 12/15 | 0 |
+| `G12P04K` | Goford | TO-252 | P | ≤40 | –/27/35 |  | 25 | 7 |  | 31 |  | 11/15 | 0 |
+| `G1K6P15K` | Goford | TO-252 | P | ≤150 | –/132/160 |  | 22 | 4 | 11 | 314 |  | 13/15 | 0 |
+| `G30N03D3-L` | Goford | DFN33-8 | N | ≤30 | –/5.7/7 |  | 18 | 4 | 4.49 | 11 |  | 13/15 | 0 |
+| `G36N03K` | Goford | TO-252 | N | ≤30 | –/7/8.5 |  | 14 | 2.5 | 3.78 | 20 |  | 13/15 | 0 |
+| `G3K8N15KE` | Goford | TO-252 | N | ≤150 | –/310/370 |  | 20 | 5 | 2.1 | 266 |  | 13/15 | 0 |
+| `G500P03IE` | Goford | SOT-23 | P | ≤30 | –/42/55 |  | 13 | 2.7 | 1.9 | 11 |  | 12/15 | 0 |
+| `G50N03K` | Goford | TO-252 | N | ≤30 | –/5.5/7 |  | 16.6 | 3 |  |  |  | 10/15 | 0 |
+| `G6N02L-B` | Goford | SOT-23 | N | ≤20 | –/13/15 |  | 12.5 | 2.7 | 2.91 |  |  | 11/15 | 0 |
+| `G70P02K` | Goford | TO-252 | P | ≤15 | –/5/8.5 |  | 110 | 30 | 16 | 106 |  | 13/15 | 0 |
+| `G75P04M` | Goford | TO-263 | P | ≤40 | –/5.3/6.5 |  | 106 | 27 | 20.1 | 50 |  | 13/15 | 0 |
+| `GT011N03D5E` | Goford | DFN56-8 | N | ≤30 | –/0.78/0.95 |  | 98 | 11 | 64.9 | 112 |  | 13/15 | 0 |
+| `GT080N10M` | Goford | TO-263 | N | ≤100 | –/6/8 |  | 35 | 5 | 62.7 | 170 |  | 13/15 | 0 |
+| `GT105N10K` | Goford | TO-252 | N | ≤100 | –/8.5/10.5 |  | 16 | 3 | 51.9 | 132 |  | 13/15 | 0 |
+| `GT750P08K` | Goford | TO-252 | P | ≤80 | –/52/70 |  | 36 | 8 | 10.3 | 45 |  | 13/15 | 0 |
+| `GT750P10D5` | Goford | DFN56-8 | P | ≤100 | –/50/60 |  | 40 | 8.6 | 13 | 280 |  | 13/15 | 0 |
+| `2N7002DW(Hottech)` | Hottech | SOT-363 | N | ≤60 | –/1900/3000 |  | 0.65 | 0.21 |  |  |  | 9/15 | 0 |
+| `2N7002K(Hottech)` | Hottech | SOT-23 | N | ≤60 | –/900/5000 |  |  |  |  | 30 |  | 7/15 | 0 |
+| `4953(Hottech)` | Hottech | SO-8 | P | ≤30 | –/43/55 |  | 11 | 3 |  |  |  | 9/15 | 0 |
+| `AO3400(Hottech)` | Hottech | SOT-23 | N | ≤30 | –/19/33 | –/18/28 | –/6/7 | 1.8 |  | 2.6 |  | 11/15 | 0 |
+| `HKTD120N04` | Hottech | TO-252 | N | ≤40 | –/1.7/2.6 |  | 100 | 22 |  |  |  | 9/15 | 0 |
+| `HKTG150N03` | Hottech | PDFN56-8 | N | ≤30 | –/2/3 |  |  |  |  |  |  | 5/15 | 0 |
+| `HKTG48N10` | Hottech | PDFN56-8 | N | ≤100 | –/6.8/8 |  |  |  |  |  |  | 5/15 | 0 |
+| `HKTG90N03` | Hottech | PDFN56-8 | N | ≤30 | –/3.8/5 |  |  |  |  |  |  | 5/15 | 0 |
+| `IRLML0040(Hottech)` | Hottech | SOT-23 | N | ≤40 | –/62/78 | –/44/56 | –/2.6/3.9 | 1.4 | 1.88 | 9.3 |  | 14/15 | 0 |
+| `IRLML2502(Hottech)` | Hottech | SOT-23 | N | ≤20 | –/35/45 |  | –/8/12 | –/1.7/2.6 |  |  |  | 9/15 | 0 |
+| `IRLML6244(Hottech)` | Hottech | SOT-23 | N | ≤20 | –/16/21 |  | 8.9 | 4.4 | 3.52 | –/5.1/7.7 |  | 14/15 | 0 |
+| `IRLML6344(Hottech)` | Hottech | SOT-23 | N | ≤30 | –/22/29 |  | 6.8 | 2.4 | 2.75 | –/3.8/5.7 |  | 14/15 | 0 |
+| `IRLML6401(Hottech)` | Hottech | SOT-23 | P | ≤30 | –/53/75 | –/44/52 | 7 | 2.5 |  | 3.5 |  | 11/15 | 0 |
+| `S8205A(Hottech)` | Hottech | SOT-23-6 | N | ≤20 | –/22/25 |  | 11 | 2.5 |  |  |  | 9/15 | 0 |
+| `SI2301(Hottech)` | Hottech | SOT-23 | P | ≤20 | –/66/85 |  | –/5.5/10 | 1.3 | 1.34 | –/25/50 |  | 14/15 | 0 |
+| `SI2302(Hottech)` | Hottech | SOT-23 | N | ≤20 | –/40/55 |  | 2.7 | 0.8 |  |  |  | 9/15 | 0 |
 | `HYG025N06LS1C2` | Huayi Microelectronics Co., Ltd | PDFN8L | N | ≤60 | –/3.2/3.8 | –/2.1/2.5 | 28.2 | 9.6 | 36.04 | 55.3 | extended C2827231 | 14/15 | 1 |
+| `BSC030N08NS5` | Infineon | SON 5 x 6 mm | N | ≤80 | –/2.6/3 |  | –/61/76 | –/13/19.5 | –/73/97 | –/94/188 |  | 13/15 | 0 |
+| `BSC0909NS` | Infineon | SON 5 x 6 mm | N | ≤34 | –/9.4/11.8 | –/7.7/9.2 | –/7.2/9.6 | –/1.8/2.3 | –/10/13 | ≤10 |  | 13/15 | 0 |
+| `BSD235N` | Infineon | SOT-363 | N | ≤20 | –/266/350 |  | 0.32 | 0.07 |  | 0.97 |  | 11/15 | 0 |
+| `BSD840N` | Infineon | SOT-363 | N | ≤20 | –/270/400 |  | 0.26 | 0.1 |  | 0.82 |  | 10/15 | 0 |
+| `BSL308PE` | Infineon | TSOP-6 | P | ≤30 | –/62/80 |  | 5 | 0.6 |  | 5.9 |  | 11/15 | 0 |
+| `BSO033N03MS G` | Infineon | SO-8 | N | ≤30 | –/3/3.8 | –/2.8/3.3 | –/45/60 | 9.6 | –/51/68 | ≤20 |  | 12/15 | 0 |
+| `BSO220N03MD G` | Infineon | SO-8 | N | ≤30 | –/21.6/27 | –/18.3/22 | –/3.8/5 | 0.9 | –/6.1/8.1 | ≤10 |  | 12/15 | 0 |
+| `BSS138N` | Infineon | SOT-23 | N | ≤60 | –/2200/3500 |  | –/1/1.4 | –/0.3/0.4 |  | –/3.3/5 |  | 10/15 | 0 |
+| `BSS138W` | Infineon | SOT-323 | N | ≤60 | –/2100/3500 |  | –/1/1.5 | –/0.3/0.4 |  | –/3.3/5 |  | 11/15 | 0 |
 | `BSS214NW` | Infineon | PG-SOT323 | N | ≤20 | –/106/140 |  | 0.8 | 0.2 | 0.632 | 1.7 |  | 13/15 | 0 |
+| `BSS306N` | Infineon | SOT-23 | N | ≤30 | –/44/57 |  | 1.5 | 0.45 |  | 2.9 |  | 10/15 | 0 |
+| `BSS308PE` | Infineon | SOT-23 | P | ≤30 | –/62/80 |  | 5 | 0.6 |  | 5.9 |  | 11/15 | 0 |
+| `BSS315P` | Infineon | SOT-23 | P | ≤30 | –/113/150 |  | 2.3 | 1.2 |  | 2.1 |  | 10/15 | 0 |
+| `BSS316N` | Infineon | SOT-23 | N | ≤30 | –/119/160 |  | 0.6 | 0.2 |  | 2.6 |  | 10/15 | 0 |
+| `BSS806N` | Infineon | SOT-23 | N | ≤20 | –/41/57 |  | 1.7 | 0.58 |  | 3.3 |  | 10/15 | 0 |
+| `BSS806NE` | Infineon | SOT-23 | N | ≤20 | –/41/57 |  | 1.7 | 0.58 |  | 3.3 |  | 10/15 | 0 |
+| `BSZ160N10NS3 G` | Infineon | SON 3.3 x 3.3 mm | N | ≤100 | –/14/16 |  | –/19/25 | 3.4 | –/25/33 | 52 |  | 13/15 | 0 |
+| `BSZ900N15NS3 G` | Infineon | SON 3.3 x 3.3 mm | N | ≤150 | –/74/90 |  | –/5/7 | 0.9 | –/12/17 | 123 |  | 13/15 | 0 |
+| `IGB110S101` | Infineon | VSON-4 3 x 3 mm | N | ≤100 | –/9.4/11 |  | –/3.4/4.4 | 0.9 | –/14/15 | 0 |  | 14/15 | 0 |
+| `IGC019S06S1` | Infineon | TSON-6 3 x 5 mm | N | ≤60 | –/1.3/1.9 |  | –/13/17 | 3.6 | –/37/41 | 0 |  | 14/15 | 0 |
+| `IGC033S10S1` | Infineon | TSON-6 3 x 5 mm | N | ≤100 | –/2.4/3.3 |  | –/11/14 | 2.6 | –/43/47 | 0 |  | 14/15 | 0 |
+| `IGL65R080D2` | Infineon | TSON-8 8 x 8 mm | N | ≤650 | –/80/100 |  | 3.3 |  | 25 | 0 |  | 13/15 | 0 |
+| `IGLD60R070D1` | Infineon | LSON-8 8 x 8 mm | N | ≤600 | –/55/70 |  | 5.8 |  | 41 | 0 |  | 13/15 | 0 |
+| `IGLD60R190D1` | Infineon | LSON-8 8 x 8 mm | N | ≤600 | –/140/190 |  | 3.2 |  | 16 | 0 |  | 13/15 | 0 |
+| `IGLD65R140D2` | Infineon | LSON-8 8 x 8 mm | N | ≤650 | –/140/170 |  | 1.8 |  | 14 | 0 |  | 13/15 | 0 |
+| `IGLR60R190D1` | Infineon | TSON-8 5 x 6 mm | N | ≤600 | –/140/190 |  | 3.2 |  | 16 | 0 |  | 13/15 | 0 |
+| `IGLR60R260D1` | Infineon | TSON-8 5 x 6 mm | N | ≤600 | –/200/260 |  | 1.5 |  | 11.5 | 0 |  | 13/15 | 0 |
+| `IGLR60R340D1` | Infineon | TSON-8 5 x 6 mm | N | ≤600 | –/270/340 |  | 1.2 |  | 8.8 | 0 |  | 13/15 | 0 |
+| `IGLT65R055D2` | Infineon | HDSOP-16 | N | ≤650 | –/55/66 |  | 4.7 |  | 35 | 0 |  | 13/15 | 0 |
+| `IGO60R070D1` | Infineon | DSO-20 | N | ≤600 | –/55/70 |  | 5.8 |  | 41 | 0 |  | 13/15 | 0 |
+| `IGOT60R070D1` | Infineon | DSO-20 | N | ≤600 | –/55/70 |  | 5.8 |  | 41 | 0 |  | 13/15 | 0 |
+| `IGT60R070D1` | Infineon | HSOF-8 | N | ≤600 | –/55/70 |  | 5.8 |  | 41 | 0 |  | 13/15 | 0 |
+| `IGT65R055D2` | Infineon | HSOF-8 | N | ≤650 | –/55/66 |  | 4.7 |  | 35 | 0 |  | 13/15 | 0 |
+| `IMBF170R1K0M1` | Infineon | TO-263-7 | N | ≤1700 | 1000 |  | 5 | 1.6 | 15.5 | 45.1 |  | 15/15 | 0 |
+| `IMBF170R450M1` | Infineon | TO-263-7 | N | ≤1700 | 450 |  | 11 | 5.9 | 32.7 | 62.4 |  | 15/15 | 0 |
+| `IMBF170R650M1` | Infineon | TO-263-7 | N | ≤1700 | 650 |  | 8 | 3.3 | 23 | 64.7 |  | 15/15 | 0 |
+| `IMBG120R030M1H` | Infineon | TO-263-7 | N | ≤1200 | –/30/41 |  | 63 | 15 | 147 | 300 |  | 15/15 | 0 |
+| `IMBG120R045M1H` | Infineon | TO-263-7 | N | ≤1200 | –/45/63 |  | 46 | 9.7 | 97.6 | 200 |  | 15/15 | 0 |
+| `IMBG120R090M1H` | Infineon | TO-263-7 | N | ≤1200 | –/90/125 |  | 23 | 4.8 | 48.9 | 127 |  | 15/15 | 0 |
+| `IMBG120R220M1H` | Infineon | TO-263-7 | N | ≤1200 | –/220/294 |  | 9.4 | 2 | 19.7 | 75 |  | 15/15 | 0 |
+| `IMBG120R350M1H` | Infineon | TO-263-7 | N | ≤1200 | –/350/468 |  | 5.9 | 1.2 | 12.6 | 62 |  | 15/15 | 0 |
+| `IMBG65R022M1H` | Infineon | TO-263-7 | N | ≤650 | –/22/30 |  | 67 | 15 | –/158/205 | 166 |  | 15/15 | 0 |
+| `IMBG65R040M2H` | Infineon | TO-263-7 | N | ≤650 | –/40/49 |  | 28 | 5.3 | –/53/69 | 56 |  | 15/15 | 0 |
+| `IMBG65R048M1H` | Infineon | TO-263-7 | N | ≤650 | –/48/64 |  | 33 | 7 | –/78/101 | 82 |  | 15/15 | 0 |
+| `IMBG65R107M1H` | Infineon | TO-263-7 | N | ≤650 | –/107/141 |  | 15 | 3 | –/35/46 | 47 |  | 15/15 | 0 |
+| `IMT65R033M2H` | Infineon | HSOF-8 | N | ≤650 | –/33/41 |  | 34 | 6.4 | –/65/84 | 67 |  | 15/15 | 0 |
+| `IMT65R048M1H` | Infineon | HSOF-8 | N | ≤650 | –/48/64 |  | 33 | 7 | –/78/101 | 82 |  | 15/15 | 0 |
+| `IMW120R030M1H` | Infineon | TO-247-3 | N | ≤1200 | –/30/42 |  | 63 | 15 | 160 | 320 |  | 15/15 | 0 |
+| `IMW120R060M1H` | Infineon | TO-247-3 | N | ≤1200 | –/60/83 |  | 31 | 7 | 78.9 | 180 |  | 15/15 | 0 |
+| `IMW120R090M1H` | Infineon | TO-247-3 | N | ≤1200 | –/90/125 |  | 21 | 5 | 52.4 | 133.5 |  | 15/15 | 0 |
+| `IMW120R140M1H` | Infineon | TO-247-3 | N | ≤1200 | –/140/189 |  | 13 | 3 | 34 | 100 |  | 15/15 | 0 |
+| `IMW120R220M1H` | Infineon | TO-247-3 | N | ≤1200 | –/220/294 |  | 8.5 | 2 | 21.8 | 78 |  | 15/15 | 0 |
+| `IMW120R350M1H` | Infineon | TO-247-3 | N | ≤1200 | –/350/468 |  | 5.3 | 1.2 | 13.6 | 64 |  | 15/15 | 0 |
+| `IMW65R027M1H` | Infineon | TO-247-3 | N | ≤650 | –/27/34 |  | 62 | 14 | –/147/191 | 239 |  | 15/15 | 0 |
+| `IMW65R107M1H` | Infineon | TO-247-3 | N | ≤650 | –/107/142 |  | 15 | 4 | –/35/46 | 76 |  | 15/15 | 0 |
+| `IMZA65R048M1H` | Infineon | TO-247-4 | N | ≤650 | –/48/64 |  | 33 | 8 | –/78/101 | 125 |  | 15/15 | 0 |
 | `IRF3205PBF` | Infineon | TO-220AB | N | ≤55 | ≤8 |  | ≤146 | ≤54 |  | –/143/215 |  | 11/15 | 0 |
+| `IRF3710PBF` | Infineon | TO-220AB | N | ≤100 | ≤23 |  | ≤130 | ≤43 | 21.5 | –/670/1010 |  | 14/15 | 0 |
 | `IRF4905PBF` | Infineon | TO-220AB | P | ≤55 | ≤20 |  | ≤180 | ≤86 |  | –/230/350 |  | 11/15 | 0 |
+| `IRF5210STRLPBF` | Infineon | TO-263 | P | ≤100 | ≤60 |  | –/150/230 | –/81/120 | 39.1 | –/1180/1770 |  | 13/15 | 0 |
 | `IRF5305PBF` | Infineon | TO-220AB | P | ≤55 | ≤60 |  | ≤63 | ≤29 |  | –/170/250 |  | 11/15 | 0 |
+| `IRF530NPBF` | Infineon | TO-220AB | N | ≤100 | ≤90 |  | ≤37 | ≤11 | 7.38 | –/320/480 |  | 14/15 | 0 |
 | `IRF540NPBF` | Infineon | TO-220AB | N | ≤100 | ≤44 |  | ≤71 | ≤21 |  | –/505/760 |  | 11/15 | 0 |
+| `IRF640NPBF` | Infineon | TO-220AB | N | ≤200 | ≤150 |  | ≤67 | ≤33 | 12.9 | –/929/1394 |  | 14/15 | 0 |
+| `IRF7103TRPBF` | Infineon | SO-8 | N | ≤50 | –/110/130 |  | –/12/30 | 3.5 |  | –/110/170 |  | 10/15 | 0 |
+| `IRF7306TRPBF` | Infineon | SO-8 | P | ≤30 | ≤100 |  | ≤25 | ≤9 |  | –/66/99 |  | 10/15 | 0 |
+| `IRF7313TRPBF` | Infineon | SO-8 | N | ≤30 | –/23/29 |  | –/22/33 | –/6.4/9.6 |  | –/58/87 |  | 11/15 | 0 |
+| `IRF7316TRPBF` | Infineon | SO-8 | P | ≤30 | –/42/58 |  | –/23/34 | –/5.9/8.9 |  | –/42/63 |  | 11/15 | 0 |
+| `IRF7324TRPBF` | Infineon | SO-8 | P | ≤20 | –/13.7/18 |  | –/42/63 | –/12/18 | 12.2 | –/300/450 |  | 13/15 | 0 |
+| `IRF7341PBF` | Infineon | SO-8 | N | ≤55 | –/43/50 |  | –/24/36 | –/7/10 | 8 | –/120/170 |  | 13/15 | 0 |
+| `IRF7342TRPBF` | Infineon | SO-8 | P | ≤55 | –/95/105 |  | –/26/38 | –/8.4/13 | 8.79 | –/85/130 |  | 13/15 | 0 |
+| `IRF7351TRPBF` | Infineon | SO-8 | N | ≤60 | –/13.7/17.8 |  | –/24/36 | 7.2 | 7.5 | –/61/92 |  | 13/15 | 0 |
+| `IRF7380PBF` | Infineon | SO-8 | N | ≤80 | –/61/73 |  | –/15/23 | 4.5 | 5.39 | 110 |  | 13/15 | 0 |
+| `IRF7404TRPBF` | Infineon | SO-8 | P | ≤20 | ≤40 |  | ≤50 | ≤21 |  | –/71/110 |  | 9/15 | 0 |
+| `IRF7416PBF` | Infineon | SO-8 | P | ≤30 | ≤20 |  | –/61/92 | –/22/32 |  | –/99/150 |  | 10/15 | 0 |
+| `IRF7424PBF` | Infineon | SO-8 | P | ≤30 | –/12.7/13.5 |  | –/75/110 | –/12/18 | 18.7 | –/47/71 |  | 13/15 | 0 |
 | `IRF7458PBF` | Infineon | SO-8 | N | ≤30 | –/7/9 |  | –/39/59 | –/8.7/13 | –/29/44 | –/87/130 |  | 12/15 | 0 |
+| `IRF7493PBF` | Infineon | SO-8 | N | ≤80 | –/11.5/15 |  | –/35/53 | 12 | 11.7 | –/52/78 |  | 13/15 | 0 |
+| `IRF7855PBF` | Infineon | SO-8 | N | ≤60 | –/7.4/9.4 |  | –/26/39 | 9.6 | 19.9 | –/38/57 |  | 13/15 | 0 |
+| `IRF8313PBF` | Infineon | SO-8 | N | ≤30 | –/18.6/21.6 | –/12.5/15.5 | –/6/9 | 2.2 | 3.8 | –/10/15 |  | 14/15 | 0 |
 | `IRF8721PBF` | Infineon | SO-8 | N | ≤30 | –/6.9/8.5 |  | –/8.3/12 | 3.2 | 5 | –/15/23 |  | 14/15 | 0 |
+| `IRF8736PBF` | Infineon | SO-8 | N | ≤30 | –/5.5/6.8 | –/3.9/4.8 | –/17/26 | 5.8 | 7.1 | –/19/29 |  | 14/15 | 0 |
+| `IRF8788PBF` | Infineon | SO-8 | N | ≤30 | –/3.04/3.8 | –/2.3/2.8 | –/44/66 | 14 | 22 | –/33/50 |  | 14/15 | 0 |
 | `IRF9540NPBF` | Infineon | TO-220AB | P | ≤100 | ≤117 |  | ≤97 | ≤51 |  | –/830/1200 |  | 11/15 | 0 |
+| `IRFB4110PBF` | Infineon | TO-220AB | N | ≤100 | –/3.7/4.5 |  | –/150/210 | 43 | 63.4 | –/94/140 |  | 14/15 | 0 |
+| `IRFH5006TRPBF` | Infineon | PQFN 5 x 6 mm | N | ≤60 | –/3.5/4.1 |  | –/69/104 | 20 | 23 | –/130/195 |  | 15/15 | 0 |
+| `IRFH5010TRPBF` | Infineon | PQFN 5 x 6 mm | N | ≤100 | –/7.5/9 |  | –/67/101 | 18 | 18 | –/256/384 |  | 15/15 | 0 |
+| `IRFH5015TRPBF` | Infineon | PQFN 5 x 6 mm | N | ≤150 | –/25.5/31 |  | –/36/54 | 11 | 14 | –/550/825 |  | 15/15 | 0 |
+| `IRFH5300TRPBF` | Infineon | PQFN 5 x 6 mm | N | ≤30 | –/1.7/2.1 | –/1.1/1.4 | –/50/75 | 16 | 30 | –/68/100 |  | 13/15 | 0 |
+| `IRFH8318TRPBF` | Infineon | PQFN 5 x 6 mm | N | ≤30 | –/3.6/4.6 | –/2.5/3.1 | 19 | 4.4 | 18 | –/35/53 |  | 15/15 | 0 |
+| `IRFH8324TRPBF` | Infineon | PQFN 5 x 6 mm | N | ≤30 | –/5/6.3 | –/3.3/4.1 | 14 | 3.5 | 13 | –/25/38 |  | 15/15 | 0 |
+| `IRFHS8342TRPBF` | Infineon | PQFN 2 x 2 mm | N | ≤30 | –/20/25 | –/13/16 | 4.2 | 1.3 | 3 | –/13/20 |  | 15/15 | 0 |
+| `IRFHS9301TRPBF` | Infineon | PQFN 2 x 2 mm | P | ≤30 | –/52/65 | –/30/37 | 6.9 | 3.9 | 4.78 | –/110/170 |  | 15/15 | 0 |
+| `IRFR5305TRPBF` | Infineon | TO-252 | P | ≤55 | ≤65 |  | ≤63 | ≤29 |  | –/170/250 |  | 11/15 | 0 |
 | `IRFZ44NPBF` | Infineon | TO-220AB | N | ≤55 | ≤17.5 |  | ≤63 | ≤23 |  | –/170/260 |  | 11/15 | 0 |
 | `IRLB8721PBF` | Infineon | TO-220AB | N | ≤30 | –/6.5/8.7 |  | –/7.6/13 | 3.4 | 7.43 | –/14/21 |  | 15/15 | 0 |
+| `IRLHS2242TRPBF` | Infineon | PQFN 2 x 2 mm | P | ≤20 | –/25/31 |  | 9.6 | 3.7 | 6.8 | –/20/30 |  | 15/15 | 0 |
+| `IRLHS6242TRPBF` | Infineon | PQFN 2 x 2 mm | N | ≤20 | –/9.4/11.7 |  | 14 | 6.3 | 4.05 | –/12/18 |  | 15/15 | 0 |
+| `IRLHS6342TRPBF` | Infineon | PQFN 2 x 2 mm | N | ≤30 | –/12/15.5 |  | 11 | 4.6 | 4.16 | –/13/20 |  | 15/15 | 0 |
 | `IRLML0030TRPBF` | Infineon | Micro3 | N | ≤30 | –/33/40 | –/22/27 | 2.6 | 1.1 | 1.78 | –/4/6 |  | 13/15 | 0 |
+| `IRLML0060TRPBF` | Infineon | SOT-23 | N | ≤60 | –/98/116 | –/78/92 | 2.5 | 1.3 | 1.68 | –/13/20 |  | 14/15 | 0 |
 | `IRLML0100TRPBF` | Infineon | Micro3 | N | ≤100 | –/178/220 |  | 2.5 | 1.2 | 1.22 | –/13/20 |  | 13/15 | 0 |
 | `IRLML2060TRPBF` | Infineon | Micro3 | N | ≤60 | –/356/480 |  | 0.67 | 0.4 | 0.47 | –/8.3/12 |  | 13/15 | 0 |
 | `IRLML2244TRPBF` | Infineon | Micro3 | P | ≤20 | –/42/54 |  | 6.9 | 2.9 | 3.67 | –/9/14 |  | 13/15 | 0 |
@@ -3483,61 +3816,903 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `IRLML6346TRPBF` | Infineon | Micro3 | N | ≤30 | –/46/63 |  | 2.9 | 1.1 | 1.33 | –/2.7/4.1 |  | 13/15 | 0 |
 | `IRLML6401TRPBF` | Infineon | Micro3 | P | ≤12 | –/36.5/50 |  | –/10/15 | –/2.6/3.9 | 2.5 | –/8/12 |  | 12/15 | 0 |
 | `IRLML6402TRPBF` | Infineon | Micro3 | P | ≤20 | –/50/65 |  | –/8/12 | –/2.8/4.2 | 1.78 | –/11/17 |  | 12/15 | 0 |
+| `IRLR2905PBF` | Infineon | TO-252 | N | ≤55 | ≤30 | ≤27 | ≤48 | ≤25 |  | –/210/320 |  | 11/15 | 0 |
+| `IRLR3110ZPBF` | Infineon | TO-252 | N | ≤100 | –/12/16 | –/11/14 | –/34/48 | 15 | 13.4 | –/42/63 |  | 13/15 | 0 |
+| `IRLR7843PBF` | Infineon | TO-252 | N | ≤30 | –/3.2/4 | –/2.6/3.3 | –/34/50 | 12 | 21 | –/36/54 |  | 14/15 | 0 |
+| `IRLR8726PBF` | Infineon | TO-252 | N | ≤30 | –/5.8/8 | –/4/5.8 | –/15/23 | 5.7 | 10 | –/52/78 |  | 15/15 | 0 |
+| `IRLR8743PBF` | Infineon | TO-252 | N | ≤30 | –/3/3.9 | –/2.4/3.1 | –/39/59 | 13 | 21 | –/32/48 |  | 14/15 | 0 |
 | `IRLZ34NPBF` | Infineon | TO-220AB | N | ≤55 | ≤35 |  | ≤25 | ≤14 |  | –/190/290 |  | 11/15 | 0 |
 | `IRLZ44NPBF` | Infineon | TO-220AB | N | ≤55 | ≤22 |  | ≤48 | ≤25 |  | –/210/320 |  | 11/15 | 0 |
 | `BSC010N04LS` | Infineon Technologies | PG-TDSON-8 fused leads | N | ≤40 | –/1/1.3 | –/0.85/1 | –/49/69 | –/15/21 | –/84/118 | 50 | extended C501508 | 15/15 | 1 |
+| `BSC010N04LS6` | Infineon Technologies | SON 5 x 6 mm | N | ≤40 | –/1.1/1.4 | –/0.89/1 | 32 | –/8.1/12 | –/73/97 | –/97/194 |  | 15/15 | 1 |
+| `BSC014N06NS` | Infineon Technologies | SON 5 x 6 mm | N | ≤60 | –/1.2/1.45 |  | –/89/104 | –/16/21 | –/100/125 | 139 |  | 15/15 | 1 |
+| `BSC016N06NS` | Infineon Technologies | SON 5 x 6 mm | N | ≤60 | –/1.4/1.6 |  | 58/71/95 | 8.8/13/20 | 60/81/102 | 39/78/156 |  | 15/15 | 1 |
+| `BSC019N04LS` | Infineon Technologies | SON 5 x 6 mm | N | ≤40 | –/1.9/2.7 | –/1.5/1.9 | –/21/29 | –/6.7/9.4 | –/37/52 | 27 |  | 15/15 | 1 |
+| `BSC022N04LS` | Infineon Technologies | SON 5 x 6 mm | N | ≤40 | –/2.3/3.2 | –/1.8/2.2 | –/19/27 | –/6/8.4 | –/33/46 | 36 |  | 15/15 | 1 |
+| `BSC026N04LS` | Infineon Technologies | SON 5 x 6 mm | N | ≤40 | –/2.6/3.6 | –/2.1/2.6 | –/16/22 | –/5.2/7.3 | –/28/39 | 57 |  | 15/15 | 1 |
+| `BSC027N06LS5` | Infineon Technologies | SON 5 x 6 mm | N | ≤60 | –/3.1/3.9 | –/2.3/2.7 | –/24/30 | –/8/11 | –/43/58 | –/36/72 |  | 15/15 | 1 |
+| `BSC028N06NS` | Infineon Technologies | SON 5 x 6 mm | N | ≤60 | –/2.3/2.8 |  | 31/37/49 | 5/7/10.3 | 32/43/54 | 14/29/58 |  | 15/15 | 1 |
+| `BSC034N06NS` | Infineon Technologies | SON 5 x 6 mm | N | ≤60 | –/2.8/3.4 |  | –/33/41 | –/6.5/9.2 | –/37/47 | 65 |  | 15/15 | 1 |
+| `BSC035N10NS5` | Infineon Technologies | SON 5 x 6 mm | N | ≤100 | –/2.9/3.5 |  | –/70/87 | –/14/21 | –/91/121 | –/122/244 |  | 15/15 | 1 |
+| `BSC040N08NS5` | Infineon Technologies | SON 5 x 6 mm | N | ≤80 | –/3.4/4 |  | –/43/54 | –/9.3/14 | –/52/69 | –/43/86 |  | 15/15 | 1 |
+| `BSC040N10NS5` | Infineon Technologies | SON 5 x 6 mm | N | ≤100 | –/3.4/4 |  | –/58/72 | –/12/18 | –/75/100 | –/90/180 |  | 15/15 | 1 |
+| `BSC052N08NS5` | Infineon Technologies | SON 5 x 6 mm | N | ≤80 | –/4.4/5.2 |  | –/32/40 | –/7.1/11 | –/39/52 | –/35/70 |  | 15/15 | 1 |
+| `BSC061N08NS5` | Infineon Technologies | SON 5 x 6 mm | N | ≤80 | –/5.2/6.1 |  | –/27/33 | –/6/9 | –/33/44 | –/37/74 |  | 15/15 | 1 |
+| `BSC070N10NS5` | Infineon Technologies | SON 5 x 6 mm | N | ≤100 | –/6/7 |  | –/30/38 | –/6/10 | –/41/55 | –/89/179 |  | 15/15 | 1 |
+| `BSC072N08NS5` | Infineon Technologies | SON 5 x 6 mm | N | ≤80 | –/6.2/7.2 |  | –/24/29 | –/5/8 | –/29/39 | –/37/73 |  | 15/15 | 1 |
 | `BSC0902NS` | Infineon Technologies | PG-TDSON-8 | N | ≤30 | –/2.8/3.5 | –/2.2/2.6 | –/13/17 | –/4/5.2 | –/16/21 | 15 | extended C153230 | 15/15 | 1 |
+| `BSC093N15NS5` | Infineon Technologies | SON 5 x 6 mm | N | ≤150 | –/7.9/9.3 |  | –/33/40.7 | –/6.8/10.2 | –/91/121 | –/58/116 |  | 15/15 | 1 |
+| `BSC098N10NS5` | Infineon Technologies | SON 5 x 6 mm | N | ≤100 | –/8.2/9.8 |  | –/22/28 | –/4.7/7.1 | –/30/40 | –/73/146 |  | 15/15 | 1 |
+| `BSC110N15NS5` | Infineon Technologies | SON 5 x 6 mm | N | ≤150 | –/9/11 |  | –/28/35 | –/5.8/9 | –/78/103 | –/46/92 |  | 15/15 | 1 |
+| `BSC117N08NS5` | Infineon Technologies | SON 5 x 6 mm | N | ≤80 | –/9.6/11.7 |  | –/15/18 | –/3/5 | –/19/25 | –/45/90 |  | 15/15 | 1 |
+| `BSZ018N04LS6` | Infineon Technologies | SON 3.3 x 3.3 mm | N | ≤40 | –/2.1/2.7 | –/1.6/1.8 | 15 | 3.8 | 34 | 55 |  | 15/15 | 1 |
 | `BSZ019N03LS` | Infineon Technologies | PG-TSDSON-8 FL | N | ≤30 | –/2/2.5 | –/1.6/1.9 | –/22/29 | –/6.5/8.5 | –/25/33 | 20 | extended C152374 | 15/15 | 1 |
+| `BSZ028N04LS` | Infineon Technologies | SON 3.3 x 3.3 mm | N | ≤40 | –/2.7/3.8 | –/2.2/2.8 | –/16/22 | –/5.1/7.1 | –/28/39 | 57 |  | 15/15 | 1 |
+| `BSZ039N06NS` | Infineon Technologies | SON 3.3 x 3.3 mm | N | ≤60 | –/3.2/3.9 |  | –/27/34 | –/4.9/7.4 | –/32/40 | 33 |  | 15/15 | 1 |
+| `BSZ040N04LS G` | Infineon Technologies | SON 3.3 x 3.3 mm | N | ≤40 | –/4.5/5.6 | –/3.3/4 | –/23/31 | 4.9 | 31 | 26 |  | 15/15 | 1 |
+| `BSZ040N06LS5` | Infineon Technologies | SON 3.3 x 3.3 mm | N | ≤60 | –/4.4/5.6 | –/3.3/4 | –/18/22 | –/5.3/8 | –/32/42 | –/11/22 |  | 15/15 | 1 |
+| `BSZ042N06NS` | Infineon Technologies | SON 3.3 x 3.3 mm | N | ≤60 | –/3.4/4.2 |  | –/27/32 | –/5/7 | –/32/40 | 33 |  | 15/15 | 1 |
 | `BSZ050N03LSGATMA1` | Infineon Technologies | PG-TSDSON-8 | N | ≤30 | –/6.2/7.8 | –/4.2/5 | –/13/17 | –/2.9/4.8 | –/20/27 | ≤15 | extended C5581620 | 15/15 | 1 |
+| `BSZ065N03LS` | Infineon Technologies | SON 3.3 x 3.3 mm | N | ≤30 | –/6.9/8.6 | –/5.4/6.5 | –/5.2/7 | –/1.7/2.2 | –/6.9/9.2 | 10 |  | 15/15 | 1 |
+| `BSZ068N06NS` | Infineon Technologies | SON 3.3 x 3.3 mm | N | ≤60 | –/5.6/6.8 |  | –/17/21 | –/3.4/5.1 | –/19/26 | 52 |  | 15/15 | 1 |
+| `BSZ075N08NS5` | Infineon Technologies | SON 3.3 x 3.3 mm | N | ≤80 | –/6.2/7.5 |  | –/24/29.5 | –/5.2/7.8 | –/29/38.6 | –/39/78 |  | 15/15 | 1 |
+| `BSZ086P03NS3 G` | Infineon Technologies | SON 3.3 x 3.3 mm | P | ≤30 | –/6.5/8.6 |  | –/43.2/57.5 | –/7.4/11.1 | –/34.9/46.4 | 34 |  | 15/15 | 1 |
+| `BSZ0901NS` | Infineon Technologies | SON 3.3 x 3.3 mm | N | ≤30 | –/2.2/2.6 | –/1.7/2 | –/23/31 | –/7/9.1 | –/25/33 | 20 |  | 15/15 | 1 |
+| `BSZ0902NS` | Infineon Technologies | SON 3.3 x 3.3 mm | N | ≤30 | –/2.8/3.5 | –/2.2/2.6 | –/13/17 | –/4/5.2 | –/16/21 | 15 |  | 15/15 | 1 |
+| `BSZ096N10LS5` | Infineon Technologies | SON 3.3 x 3.3 mm | N | ≤100 | –/10.5/13.5 | –/8.2/9.6 | –/12/15 | –/4.1/6.1 | –/30/40 | –/29/58 |  | 15/15 | 1 |
+| `BSZ099N06LS5` | Infineon Technologies | SON 3.3 x 3.3 mm | N | ≤60 | –/11.3/14 | –/8.3/9.9 | –/6.9/8.6 | –/2/3 | –/13/17.6 | –/6/12 |  | 15/15 | 1 |
+| `BSZ440N10NS3 G` | Infineon Technologies | SON 3.3 x 3.3 mm | N | ≤100 | –/38/44 |  | –/6.8/9.1 | 1.3 | –/9/12 | 61 |  | 15/15 | 1 |
+| `IPA60R120P7` | Infineon Technologies | TO-220 FullPAK | N | ≤600 | –/100/120 |  | 36 | 11 | 210 | 1900 |  | 15/15 | 1 |
+| `IPB60R099C7` | Infineon Technologies | TO-263 | N | ≤600 | –/85/99 |  | 42 | 14 | 256 | 4400 |  | 15/15 | 1 |
+| `IPD60R180P7` | Infineon Technologies | TO-252 | N | ≤600 | –/145/180 |  | 25 | 8 | 152 | 1300 |  | 15/15 | 1 |
+| `IPD60R280P7` | Infineon Technologies | TO-252 | N | ≤600 | –/214/280 |  | 18 | 5 | 112 | 1100 |  | 15/15 | 1 |
+| `IPD60R360P7` | Infineon Technologies | TO-252 | N | ≤600 | –/300/360 |  | 13 | 4 | 85.6 | 740 |  | 15/15 | 1 |
+| `IPD60R600P7` | Infineon Technologies | TO-252 | N | ≤600 | –/490/600 |  | 9 | 3 | 59.6 | 710 |  | 15/15 | 1 |
+| `IPL60R075CFD7` | Infineon Technologies | VSON-4 8 x 8 mm | N | ≤600 | –/66/75 |  | 67 | 23 | 396 | –/570/1140 |  | 15/15 | 1 |
+| `IPL60R104C7` | Infineon Technologies | VSON-4 8 x 8 mm | N | ≤600 | –/90/104 |  | 42 | 14 | 256 | 4400 |  | 15/15 | 1 |
+| `IPL60R185P7` | Infineon Technologies | VSON-4 8 x 8 mm | N | ≤600 | –/149/185 |  | 25 | 8 | 152 | 1300 |  | 15/15 | 1 |
+| `IPP60R099C7` | Infineon Technologies | TO-220 | N | ≤600 | –/85/99 |  | 42 | 14 | 256 | 4400 |  | 15/15 | 1 |
+| `IPP60R180P7` | Infineon Technologies | TO-220 | N | ≤600 | –/145/180 |  | 25 | 8 | 152 | 1300 |  | 15/15 | 1 |
+| `IPP65R045C7` | Infineon Technologies | TO-220 | N | ≤650 | –/40/45 |  | 93 | 30 | 652 | 13000 |  | 15/15 | 1 |
+| `IPP65R190CFD7` | Infineon Technologies | TO-220 | N | ≤650 | –/161/190 |  | 23 | 7 | 170 | –/400/800 |  | 15/15 | 1 |
+| `IPW60R070CFD7` | Infineon Technologies | TO-247 | N | ≤600 | –/57/70 |  | 67 | 24 | 396 | –/570/1140 |  | 15/15 | 1 |
 | `IRLML6344TRPBF` | Infineon Technologies | Micro3 | N | ≤30 | –/22/29 |  | 6.8 | 2.4 | 2.13 | –/3.8/5.7 | extended C53550 | 13/15 | 1 |
+| `IXFH160N15T2` | IXYS | TO-247 | N | ≤150 | –/7.7/9 |  | 253 | 73 | 47.9 | 320 |  | 13/15 | 0 |
+| `IXFH22N65X2W` | IXYS | TO-247 | N | ≤650 | ≤145 |  | 37 | 14 | 110 | 890 |  | 14/15 | 0 |
+| `IXFH44N50Q3` | IXYS | TO-247 | N | ≤500 | ≤140 |  | 93 | 44 | 54.1 | 1400 |  | 14/15 | 0 |
+| `IXFH60N65X2` | IXYS | TO-247 | N | ≤650 | ≤52 |  | 108 | 34 | 307 | 1400 |  | 14/15 | 0 |
+| `IXFH80N65X2` | IXYS | TO-247 | N | ≤650 | ≤38 |  | 140 | 40 | 393 | 1700 |  | 14/15 | 0 |
+| `IXFK50N85X` | IXYS | TO-264 | N | ≤850 | ≤105 |  | 152 | 88 |  | 1850 |  | 11/15 | 0 |
+| `IXFN170N65X2` | IXYS | SOT-227B | N | ≤650 | ≤13 |  | 434 | 137 | 1410 | 3100 |  | 13/15 | 0 |
+| `IXFN38N100Q2` | IXYS | SOT-227B | N | ≤1000 | ≤250 |  | 250 | 105 |  | 1400 |  | 11/15 | 0 |
+| `IXFP72N30X3` | IXYS | TO-220 | N | ≤300 | –/15/19 |  | 82 | 25 | 220 | 750 |  | 13/15 | 0 |
+| `IXFP7N100P` | IXYS | TO-220 | N | ≤1000 | ≤1900 |  | 47 | 21 | 15.9 | 400 |  | 14/15 | 0 |
+| `IXFX24N100Q3` | IXYS | PLUS247 | N | ≤1000 | ≤440 |  | 140 | 60 | 53.9 | 1900 |  | 14/15 | 0 |
+| `IXFX94N50P2` | IXYS | PLUS247 | N | ≤500 | ≤55 |  | 228 | 80 | 133 | 1500 |  | 14/15 | 0 |
+| `IXTA02N250HV` | IXYS | TO-263 | N | ≤2500 | ≤450000 |  | 7.4 | 5.3 | 0.956 |  |  | 12/15 | 0 |
+| `IXTA24N65X2` | IXYS | TO-263 | N | ≤650 | ≤145 |  | 36 | 13 | 111 | 3300 |  | 14/15 | 0 |
+| `IXTA52P10P` | IXYS | TO-263 | P | ≤100 | ≤50 |  | 60 | 23 | 44.5 | 530 |  | 13/15 | 0 |
+| `IXTH102N15T` | IXYS | TO-247 | N | ≤150 | ≤18 |  | 87 | 31 | 28.5 | 409 |  | 13/15 | 0 |
+| `IXTH10P50P` | IXYS | TO-247 | P | ≤500 | ≤1000 |  | 50 | 18 | 26 | 5900 |  | 13/15 | 0 |
+| `IXTH1N200P3` | IXYS | TO-247 | N | ≤2000 | ≤40000 |  | 23.5 | 13.3 | 3.89 |  |  | 12/15 | 0 |
+| `IXTH2N150` | IXYS | TO-247 | N | ≤1500 | ≤9200 |  | 28 | 16 | 6.41 | 1700 |  | 14/15 | 0 |
+| `IXTK82N25P` | IXYS | TO-264 | N | ≤250 | ≤38 |  | 142 | 74 | 59.2 | 2000 |  | 12/15 | 0 |
+| `IXTQ170N10P` | IXYS | TO-3P | N | ≤100 | ≤9 |  | 198 | 107 | 119 | 2000 |  | 13/15 | 0 |
+| `IXTQ36P15P` | IXYS | TO-3P | P | ≤150 | ≤110 |  | 55 | 18 | 31.3 | 2000 |  | 13/15 | 0 |
+| `IXTQ50N25T` | IXYS | TO-3P | N | ≤250 | ≤60 |  | 78 | 22 |  | 1900 |  | 11/15 | 0 |
+| `IXTQ96N20P` | IXYS | TO-3P | N | ≤200 | ≤24 |  | 145 | 80 | 68 | 3000 |  | 12/15 | 0 |
+| `JMSH0401AGQ` | Jiangsu JieJie Microelectronics | PDFN56-8 | N | ≤40 | –/1.3/1.7 |  | 42 | 8 | 61.2 | 44 |  | 15/15 | 0 |
+| `JMSH0606AGQ` | Jiangsu JieJie Microelectronics | PDFN56-8 | N | ≤60 | –/3.7/4.7 |  | 34 | 5 | 33.4 | 25 |  | 15/15 | 0 |
+| `JMSH1004BGQ` | Jiangsu JieJie Microelectronics | PDFN56-8 | N | ≤100 | –/3.3/4.3 |  | 57 | 16.1 | 108 | 62 |  | 15/15 | 0 |
+| `JMSL0302AG` | Jiangsu JieJie Microelectronics | PDFN56-8 | N | ≤30 | –/2/2.9 | –/1.3/1.6 | 19 | 5 | 56.3 | 57 |  | 15/15 | 0 |
+| `JMSL0302AU` | Jiangsu JieJie Microelectronics | PDFN33-8 | N | ≤30 | –/2/2.5 | –/1.2/1.5 | 19 | 5 | 56.3 | 57 |  | 15/15 | 0 |
+| `JMSL0303AG` | Jiangsu JieJie Microelectronics | PDFN56-8 | N | ≤30 | –/2.4/3.2 | –/1.7/2.2 | 15.4 | 5.1 | 33.1 | 35 |  | 15/15 | 0 |
+| `JMSL0406AG` | Jiangsu JieJie Microelectronics | PDFN56-8 | N | ≤40 | –/5.8/7.6 | –/4.2/5.2 | 9.7 | 4 | 17.5 | 42 |  | 15/15 | 0 |
+| `JMSL0603BGQ` | Jiangsu JieJie Microelectronics | PDFN56-8 | N | ≤60 | –/3.4/4.4 | –/2.4/3 | 25 | 9.5 | 62.4 | 52 |  | 15/15 | 0 |
+| `JMSL0606AG` | Jiangsu JieJie Microelectronics | PDFN56-8 | N | ≤60 | –/5.2/6.5 | –/4/5 | 14.9 | 4.9 | 40.4 | 45 |  | 15/15 | 0 |
+| `JMSL0606AGQ` | Jiangsu JieJie Microelectronics | PDFN56-8 | N | ≤60 | –/5.2/6.5 | –/4/5 | 14.9 | 4.9 | 40.5 | 45 |  | 15/15 | 0 |
+| `JMSL1006AG` | Jiangsu JieJie Microelectronics | PDFN56-8 | N | ≤100 | –/5.9/7.7 | –/4.7/5.9 | 28 | 9.7 | 76.9 | 44 |  | 15/15 | 0 |
+| `JMSL1010PG` | Jiangsu JieJie Microelectronics | PDFN56-8 | N | ≤100 | –/9.2/11 | –/6.4/7.7 | 18.2 | 8.8 | 53.4 | 41 |  | 15/15 | 0 |
+| `JMTG130P04A` | Jiangsu JieJie Microelectronics | PDFN56-8 | P | ≤40 | –/9.4/12.5 |  | 68 | 14 |  | 13 |  | 11/15 | 0 |
+| `JMTP4407A` | Jiangsu JieJie Microelectronics | SO-8 | P | ≤30 | –/7.6/10 |  | 41 | 10 | 7.13 | 6 |  | 13/15 | 0 |
+| `JMTQ130P04A` | Jiangsu JieJie Microelectronics | PDFN33-8 | P | ≤40 | –/10.3/13 |  | 68 | 14 |  | 13 |  | 12/15 | 0 |
+| `2N7002K` | JSCJ | SOT-23 | N | ≤60 | –/900/2500 |  |  |  |  | 30 |  | 7/15 | 0 |
+| `2N7002KDW` | JSCJ | SOT-363 | N | ≤60 | –/900/2500 |  |  |  |  | 30 |  | 6/15 | 0 |
+| `2SK3018` | JSCJ | SOT-323 | N | ≤30 | –/5000/8000 |  |  |  |  |  |  | 6/15 | 0 |
+| `CJ1012` | JSCJ | SOT-523 | N | ≤20 | –/250/700 |  | 0.75 | 0.225 |  |  |  | 10/15 | 0 |
+| `CJ2301` | JSCJ | SOT-23 | P | ≤20 | –/65/112 |  | –/5.5/10 | 1.3 |  |  |  | 10/15 | 0 |
+| `CJ2302` | JSCJ | SOT-23 | N | ≤20 | –/35/60 |  | –/4/10 | 1.5 |  |  |  | 9/15 | 0 |
+| `CJ2304` | JSCJ | SOT-23 | N | ≤30 | –/57/75 | –/37/60 | –/2.1/3.2 | 0.65 |  |  |  | 10/15 | 0 |
+| `CJ2305` | JSCJ | SOT-23 | P | ≤12 | –/30/45 |  | –/7.8/15 | 1.6 |  |  |  | 10/15 | 0 |
+| `CJ2306` | JSCJ | SOT-23 | N | ≤30 | –/38/47 |  | –/6/9 | 0.6 |  |  |  | 10/15 | 0 |
+| `CJ2307` | JSCJ | SOT-23 | P | ≤30 | –/110/138 | –/73/88 | –/4.1/6.2 | 1.8 |  |  |  | 10/15 | 0 |
+| `CJ2312` | JSCJ | SOT-23 | N | ≤20 | –/18/31.8 |  |  |  |  |  |  | 7/15 | 0 |
+| `CJ2321` | JSCJ | SOT-23 | P | ≤20 | –/35/57 |  | ≤13 | 2.2 |  |  |  | 9/15 | 0 |
+| `CJ2324` | JSCJ | SOT-23 | N | ≤100 | –/208/278 | –/195/234 | ≤5.8 | 1.4 |  |  |  | 10/15 | 0 |
+| `CJ2333` | JSCJ | SOT-23 | P | ≤12 | –/22/28 |  | –/14/21 | 3.6 |  | –/8/16 |  | 11/15 | 0 |
+| `CJ3134K` | JSCJ | SOT-723 | N | ≤20 | –/270/380 |  |  |  |  |  |  | 6/15 | 0 |
+| `CJ3134KDW` | JSCJ | SOT-363 | N | ≤20 | –/270/380 |  | 0.75 | 0.225 |  |  |  | 9/15 | 0 |
+| `CJ3139K` | JSCJ | SOT-723 | P | ≤20 | –/430/520 |  |  |  |  |  |  | 6/15 | 0 |
+| `CJ3400` | JSCJ | SOT-23 | N | ≤30 | –/25/35 |  | 9.5 | 3 |  |  |  | 10/15 | 0 |
+| `CJ3401` | JSCJ | SOT-23 | P | ≤30 | –/50/65 |  |  |  |  |  |  | 6/15 | 0 |
+| `CJ3407` | JSCJ | SOT-23 | P | ≤30 | –/50/60 |  |  |  |  |  |  | 6/15 | 0 |
+| `CJ3415` | JSCJ | SOT-23 | P | ≤20 | –/37/50 |  | 17.2 | 4.5 |  |  |  | 10/15 | 0 |
+| `CJ502K` | JSCJ | SOT-23 | P | ≤50 | –/4100/8000 |  |  |  |  |  |  | 6/15 | 0 |
+| `CJA03N10S` | JSCJ | SOT-89 | N | ≤100 | –/113/140 |  | 13.7 | 4.5 |  |  |  | 8/15 | 0 |
+| `CJAB30SN10H` | JSCJ | PDFN33-8 | N | ≤100 | –/14/17.5 |  | 17.3 | 5.9 | 23.7 | 44 |  | 15/15 | 0 |
+| `CJAB35N03` | JSCJ | PDFN33-8 | N | ≤30 | –/5.5/7 |  | –/40/80 | –/9.1/18.2 |  |  |  | 11/15 | 0 |
+| `CJAB35P03` | JSCJ | PDFN33-8 | P | ≤30 | –/9/15 |  | 38 | 9 |  |  |  | 10/15 | 0 |
+| `CJAB55N03S` | JSCJ | PDFN33-8 | N | ≤30 | –/3.8/5.5 |  | 50 | 11 |  |  |  | 12/15 | 0 |
+| `CJAC13TH06` | JSCJ | PDFN56-8 | N | ≤60 | –/2.2/3 |  | 63.7 | 11.4 |  |  |  | 10/15 | 0 |
+| `CJAC4R5SN06AL` | JSCJ | PDFN56-8 | N | ≤60 | –/5.1/6.8 | –/3.2/4.5 | 12.7 | 5.5 | 42 | 63 |  | 14/15 | 0 |
+| `CJAC5R5SN10MS` | JSCJ | PDFN56-8 | N | ≤100 | –/5.6/7.7 | –/4/5.5 | 32.3 | 9.7 | 69.8 | 127 |  | 14/15 | 0 |
+| `CJAC70P06` | JSCJ | PDFN56-8 | P | ≤60 | –/7.6/8.6 |  | –/140/210 | –/28/43 |  |  |  | 11/15 | 0 |
+| `CJAC80N03` | JSCJ | PDFN56-8 | N | ≤30 | –/3/4 |  | –/62/124 | –/20/40 | 11.6 |  |  | 13/15 | 0 |
+| `CJAC90N04` | JSCJ | PDFN56-8 | N | ≤40 | –/5.6/7 | –/4.1/5.5 | –/25.5/52 | –/12.8/25 |  |  |  | 11/15 | 0 |
+| `CJB4R9SN10MS` | JSCJ | TO-263 | N | ≤100 | –/4.5/4.9 |  | 69.7 | 19.3 | 75.7 | 148 |  | 15/15 | 0 |
+| `CJBA3134K` | JSCJ | DFN1006-3 | N | ≤20 | –/250/500 |  |  |  |  |  |  | 6/15 | 0 |
+| `CJK3400A` | JSCJ | SOT-23 | N | ≤30 | –/29/32 |  |  |  |  |  |  | 7/15 | 0 |
+| `CJL3407` | JSCJ | SOT-23-6 | P | ≤30 | –/50/60 |  |  |  |  |  |  | 6/15 | 0 |
+| `CJMN3010` | JSCJ | DFN2020-6 | N | ≤30 | 6/9.4/12 |  | –/12.5/25 | –/3/6 | 3.01 |  |  | 13/15 | 0 |
+| `CJP035SN20MK` | JSCJ | TO-220 | N | ≤200 | –/28.5/35 |  | 18.7 | 2.6 | 71 | 390 |  | 15/15 | 0 |
+| `CJP03N90M1` | JSCJ | TO-220 | N | ≤900 | –/4800/5500 |  | 12 | 4 | 5.36 | 1885 |  | 15/15 | 0 |
+| `CJP07N50M1` | JSCJ | TO-220 | N | ≤500 | –/600/800 |  | 23 | 7 | 12.3 | 1820 |  | 15/15 | 0 |
+| `CJPF07N80M1` | JSCJ | TO-220F | N | ≤800 | –/1200/1800 |  | 34 | 13 |  | 4518 |  | 13/15 | 0 |
+| `CJPF10N65` | JSCJ | TO-220F | N | ≤650 | –/750/1000 |  | –/44/57 | 18.5 |  |  |  | 10/15 | 0 |
+| `CJQ014SN06AL` | JSCJ | SO-8 | N | ≤60 | –/9.4/11.5 |  | 18.2 | 4.6 |  | 17.1 |  | 11/15 | 0 |
+| `CJQ4406A` | JSCJ | SO-8 | N | ≤30 | –/10.8/15 | –/8.3/10.8 | 10.7 | 4.1 |  |  |  | 11/15 | 0 |
+| `CJQ4410` | JSCJ | SO-8 | N | ≤30 | –/5.6/13.5 |  | –/31/62 | –/8.9/17.7 |  |  |  | 10/15 | 0 |
+| `CJQ4435A` | JSCJ | SO-8 | P | ≤30 | –/17/24 | –/13/17 | 14 | 5.8 |  |  |  | 11/15 | 0 |
+| `CJQ4953` | JSCJ | SO-8 | P | ≤30 | –/41/60 |  |  |  |  |  |  | 6/15 | 0 |
+| `CJQ9926` | JSCJ | SO-8 | N | ≤20 | –/20/30 |  | ≤20 | 3.3 |  |  |  | 8/15 | 0 |
+| `CJT03P10` | JSCJ | SOT-223 | P | ≤100 | –/166/210 | –/153/190 | –/20/40 | –/4.6/9 |  |  |  | 10/15 | 0 |
+| `CJU04N65` | JSCJ | TO-252 | N | ≤650 | –/2300/3000 |  | –/5/10 | 2 |  |  |  | 10/15 | 0 |
+| `CJU10N10` | JSCJ | TO-252 | N | ≤100 | –/110/140 |  | 15.5 | 4.7 |  |  |  | 10/15 | 0 |
+| `CJU12P10` | JSCJ | TO-252 | P | ≤100 | –/220/280 | –/195/250 | 15.5 | 7.4 | 4.25 | 98 |  | 14/15 | 0 |
+| `CJU50P06` | JSCJ | TO-252 | P | ≤60 | –/25/30 |  | –/72/130 | –/17/32 |  |  |  | 11/15 | 0 |
+| `CJWT022SN25MK` | JSCJ | TO-247 | N | ≤250 | –/17/22 |  | 66.5 | 9.7 |  | 1286 |  | 13/15 | 0 |
+| `L2N7002DW1T1G` | LRC | SC-88 | N | ≤60 | ≤7500 |  |  |  | 0.272 |  |  | 9/15 | 0 |
+| `L2N7002KLT1G` | LRC | SOT-23 | N | ≤60 | ≤2300 |  | 0.71 | 0.16 |  |  |  | 9/15 | 0 |
+| `L2N7002LT1G` | LRC | SOT-23 | N | ≤60 | –/1400/7500 |  |  |  | 0.272 |  |  | 9/15 | 0 |
+| `L2N7002SLT1G` | LRC | SOT-23 | N | ≤60 | –/1850/2800 |  | 0.44 | 0.1 | 0.0868 |  |  | 12/15 | 0 |
+| `L2SK3018WT1G` | LRC | SC-70 | N | ≤30 | –/5000/8000 |  |  |  | 0.0773 |  |  | 9/15 | 0 |
+| `LBSS123LT1G` | LRC | SOT-23 | N | ≤100 | –/5000/6000 |  |  |  |  |  |  | 6/15 | 0 |
+| `LBSS138DW1T1G` | LRC | SC-88 | N | ≤50 | ≤3500 |  |  |  | 0.486 |  |  | 9/15 | 0 |
+| `LBSS138LT1G` | LRC | SOT-23 | N | ≤50 | ≤3500 |  |  |  | 0.541 |  |  | 9/15 | 0 |
+| `LBSS138WT1G` | LRC | SC-70 | N | ≤50 | ≤3500 |  |  |  | 0.486 |  |  | 9/15 | 0 |
+| `LBSS84LT1G` | LRC | SOT-23 | P | ≤50 | –/5000/10000 |  |  |  |  |  |  | 7/15 | 0 |
+| `LN2302LT1G` | LRC | SOT-23 | N | ≤20 | –/40/60 |  | 3.69 | 1.06 |  |  |  | 10/15 | 0 |
+| `LN2306LT1G` | LRC | SOT-23 | N | ≤30 | –/31/38 |  |  |  |  |  |  | 6/15 | 0 |
+| `LN237N3T5G` | LRC | SOT-883 | N | ≤30 | –/213/460 |  | 0.75 | 0.29 |  |  |  | 11/15 | 0 |
+| `LP0404N3T5G` | LRC | SOT-883 | P | ≤20 | ≤480 |  | 2.8 | 0.5 |  |  |  | 8/15 | 0 |
+| `LP137N3T5G` | LRC | SOT-883 | P | ≤20 | –/250/310 |  | 1.4 | 0.5 | 0.258 | 9.5 |  | 14/15 | 0 |
+| `LP2309LT1G` | LRC | SOT-23 | P | ≤60 | –/170/215 |  | 6.3 | 1.8 | 1.2 |  |  | 13/15 | 0 |
+| `LP2371LT1G` | LRC | SOT-23 | P | ≤100 | ≤1500 | –/513/1400 | 4 | 1.2 | 0.453 |  |  | 12/15 | 0 |
+| `LP3401LT1G` | LRC | SOT-23 | P | ≤30 | ≤80 | ≤70 | 9.4 | 3 |  | 11.2 |  | 12/15 | 0 |
+| `LP3407LT1G` | LRC | SOT-23 | P | ≤30 | ≤100 | ≤70 | 3.7/4.6/6 | 1.3/2.2/3.1 | 2.22 | 4/5.3/6.4 |  | 14/15 | 0 |
+| `LSI1012XT1G` | LRC | SC-89 | N | ≤20 | –/410/700 |  | 0.75 | 0.225 | 0.186 |  |  | 12/15 | 0 |
+| `MDD08N067RH` | Magnachip | TO-252 | N | ≤78 | –/5.6/6.7 |  | 43.3 | 11.6 | 51.1 | 167 |  | 15/15 | 0 |
+| `MDD1051` | Magnachip | TO-252 | N | ≤150 | –/37/46 |  | 19.6 | 5.2 | 18.4 | 245 |  | 13/15 | 0 |
+| `MDD1501` | Magnachip | TO-252 | N | ≤30 | –/7.2/8.6 | –/4.9/5.6 | 7.6/10.1/12.6 | 2.9 | 5.57 | –/14/21 |  | 14/15 | 0 |
+| `MDD1503` | Magnachip | TO-252 | N | ≤30 | –/5.7/6.8 | –/4.1/4.7 | 10/13.3/16.6 | 4.2 | 7.42 | –/20.6/30.9 |  | 14/15 | 0 |
+| `MDD1752` | Magnachip | TO-252 | N | ≤40 | –/6.1/8 |  | 26.4 | 6.8 |  | 11 |  | 11/15 | 0 |
+| `MDD1902` | Magnachip | TO-252 | N | ≤100 | –/21/28 |  | –/39.8/48 | 11.2 |  | 145 |  | 12/15 | 0 |
+| `MDD1904` | Magnachip | TO-252 | N | ≤100 | –/116/140 |  | 6.7 | 1.8 | 2.1 | 58.5 |  | 13/15 | 0 |
+| `MDD1951RH` | Magnachip | TO-252 | N | ≤60 | –/44/55 | –/36/45 | 4.8 | 2.2 |  | 32 |  | 12/15 | 0 |
+| `MDD3752` | Magnachip | TO-252 | P | ≤40 | –/13/17 |  | 44.1 | 9.3 |  | 40 |  | 11/15 | 0 |
+| `MDD4N20Y` | Magnachip | TO-252 | N | ≤200 | –/1100/1350 |  | –/3.2/4.2 | –/1.6/2.1 |  | 240 |  | 11/15 | 0 |
+| `MDD4N60` | Magnachip | TO-252 | N | ≤600 | –/1700/2000 |  | 12.1 | 4.4 |  | 1500 |  | 11/15 | 0 |
+| `MDD5N50` | Magnachip | TO-252 | N | ≤500 | –/1150/1400 |  | –/12.2/16 | –/4.7/6.5 |  | 1800 |  | 11/15 | 0 |
+| `MDD7N20C` | Magnachip | TO-252 | N | ≤200 | –/580/690 |  | 5.1 | 2 |  | 250 |  | 11/15 | 0 |
+| `MDE10N026RH` | Magnachip | TO-263 | N | ≤100 | –/2.3/2.6 |  | 147 | 28 |  | 275 |  | 12/15 | 0 |
+| `MDE1932` | Magnachip | TO-263 | N | ≤80 | –/3/3.4 |  | 116 | 33 | 136 | 161 |  | 14/15 | 0 |
+| `MDF10N65B` | Magnachip | TO-220F | N | ≤650 | –/850/1000 |  | 29.3 | 11.2 |  | 5900 |  | 11/15 | 0 |
+| `MDF11N60` | Magnachip | TO-220F | N | ≤600 | –/450/550 |  | 38.4 | 14 |  | 4000 |  | 11/15 | 0 |
+| `MDF12N50B` | Magnachip | TO-220F | N | ≤500 | –/550/650 |  | 22.7 | 8.7 |  | 2600 |  | 11/15 | 0 |
+| `MDF13N65B` | Magnachip | TO-220F | N | ≤650 | –/400/460 |  | 54 | 21 |  | 8200 |  | 11/15 | 0 |
+| `MDF1723TH` | Magnachip | TO-220F | N | ≤40 | –/2.2/2.6 |  | 88.3 | 16.5 | 70.9 | 82 |  | 14/15 | 0 |
+| `MDF18N50` | Magnachip | TO-220F | N | ≤500 | –/220/270 |  | 48 | 15 |  | 4200 |  | 11/15 | 0 |
+| `MDF1922` | Magnachip | TO-220F | N | ≤100 | –/7.3/8.7 |  | 54.5 | 10.3 | 57.6 | 197 |  | 14/15 | 0 |
+| `MDF7N60BTH` | Magnachip | TO-220F | N | ≤600 | –/1000/1150 |  | 20.1 | 7.9 |  | 3200 |  | 11/15 | 0 |
+| `MDF9N60B` | Magnachip | TO-220F | N | ≤600 | –/650/800 |  | 23.9 | 8.3 |  | 3900 |  | 11/15 | 0 |
+| `MDP08N055TH` | Magnachip | TO-220 | N | ≤80 | –/4.5/5.5 |  | 61 | 15 |  | 270 |  | 12/15 | 0 |
+| `MDP10N027TH` | Magnachip | TO-220 | N | ≤100 | –/2.5/2.8 |  | 147 | 28 |  | 275 |  | 12/15 | 0 |
+| `MDP15N075TH` | Magnachip | TO-220 | N | ≤150 | –/6.2/7.5 |  | 91 | 25 | 135 | 655 |  | 14/15 | 0 |
+| `MDP1723TH` | Magnachip | TO-220 | N | ≤40 | –/1.9/2.3 |  | 88.3 | 16.5 | 70.9 | 82 |  | 14/15 | 0 |
+| `MDP1922TH` | Magnachip | TO-220 | N | ≤100 | –/7/8.4 |  | 54.5 | 10.3 | 57.7 | 197 |  | 14/15 | 0 |
+| `MDP1930` | Magnachip | TO-220 | N | ≤80 | –/2/2.5 |  | 186.3 | 38.5 |  | 231.7 |  | 12/15 | 0 |
+| `MDP20N116PTTH` | Magnachip | TO-220 | N | ≤200 | –/10.6/11.6 |  | 83 | 12 | 163 | 1010 |  | 15/15 | 0 |
+| `MDP9N50F` | Magnachip | TO-220 | N | ≤500 | –/750/900 |  | 16.3 | 6.1 |  | 240 |  | 11/15 | 0 |
+| `MDS1521` | Magnachip | SOIC-8 | N | ≤30 | –/4.5/5.5 | –/3.5/4 | 12.7/18.2/23.7 | 13.3 | 10.2 | –/19.6/29.3 |  | 14/15 | 0 |
+| `MDS1527` | Magnachip | SOIC-8 | N | ≤30 | –/19.7/23.7 | –/13.8/15.9 | 2.6/3.7/4.9 | 1.2 | 2.07 | –/8.2/12.3 |  | 14/15 | 0 |
+| `MDS1903` | Magnachip | SOIC-8 | N | ≤100 | –/90/110 |  | 8.8 | 2.1 | 2.49 | 48.5 |  | 13/15 | 0 |
+| `MDS1951` | Magnachip | SOIC-8 | N | ≤60 | –/44/55 | –/37/45 | 4.4 | 2 |  | 25 |  | 11/15 | 0 |
+| `MDS3604` | Magnachip | SOIC-8 | P | ≤30 | –/8.6/10 | –/10/12.1 | 30.5 | 7 |  | 35.9 |  | 11/15 | 0 |
+| `MDS3753E` | Magnachip | SOIC-8 | P | ≤40 | –/20/30 |  | 32.7 | 7.4 |  | 36.5 |  | 11/15 | 0 |
+| `MDS5601` | Magnachip | SOIC-8 | N | ≤30 | –/13.1/16.1 | –/9.5/10.5 | 5.4/7.7/10 | 2.5 |  | 11.5 |  | 12/15 | 0 |
+| `MDS5951` | Magnachip | SOIC-8 | N | ≤60 | –/46/60 | –/38/50 | 4.4 | 2 |  | 25 |  | 11/15 | 0 |
+| `MDU040N010PSVRH` | Magnachip | PDFN56-8 | N | ≤40 | –/0.8/1 |  | 73 | 13 | 70.6 | 56 |  | 15/15 | 0 |
+| `MDU04N027RH` | Magnachip | PDFN56-8 | N | ≤40 | –/2.2/2.7 |  | 78 | 15 | 44.2 | 52 |  | 15/15 | 0 |
+| `MDU060N010PSVRH` | Magnachip | PDFN56-8 | N | ≤60 | –/0.88/1.05 |  | 122 | 36 | 162 | 79 |  | 15/15 | 0 |
+| `MDU1051RH` | Magnachip | PDFN56-8 | N | ≤150 | –/38/47 |  | 20.9 | 5.3 | 27.3 | 282 |  | 15/15 | 0 |
+| `MDU10N070RH` | Magnachip | PDFN56-8 | N | ≤100 | –/5.9/7.4 |  | 63 | 10 |  | 183 |  | 12/15 | 0 |
+| `MDU1514` | Magnachip | PDFN56-8 | N | ≤30 | –/7.5/9 | –/5.2/6 | 6.6/8.8/11 | 2.8 | 4.78 | –/16.7/25.1 |  | 14/15 | 0 |
+| `MDU1517` | Magnachip | PDFN56-8 | N | ≤30 | –/3.7/4.4 | –/2.5/2.9 | 14.9/19.8/24.8 | 7.9 | 10.9 | –/21.4/32.1 |  | 14/15 | 0 |
+| `MDU1721VRH` | Magnachip | PDFN56-8 | N | ≤40 | –/1.1/1.4 |  | 113.8 | 18.6 | 54.7 | 92 |  | 14/15 | 0 |
+| `MDU1931VRH` | Magnachip | PDFN56-8 | N | ≤80 | –/2.9/3.6 |  | 68.5 | 15.7 | 85.3 | 110 |  | 14/15 | 0 |
+| `MDU3603` | Magnachip | PDFN56-8 | P | ≤30 | –/6.4/7.5 | –/7.5/9.1 | 38.4 | 8.2 |  | 40.7 |  | 11/15 | 0 |
+| `MDV10N1K1` | Magnachip | PDFN33-8 | N | ≤100 | –/90/110 |  | 9 | 1.5 | 3.28 | 69 |  | 13/15 | 0 |
+| `MDV1522` | Magnachip | PDFN33-8 | N | ≤30 | –/4.3/4.9 |  | 20.5/29.4/38.2 | 4.7 | 7.9 | –/20.3/30.4 |  | 14/15 | 0 |
+| `MDV1527` | Magnachip | PDFN33-8 | N | ≤30 | –/19.7/23.7 | –/13.8/15.9 | 2.7/3.8/5 | 1.3 | 1.86 | –/8.4/12.6 |  | 14/15 | 0 |
+| `MDV1951B` | Magnachip | PDFN33-8 | N | ≤60 | –/44/55 | –/37/45 | 4.4 | 2 |  | 25 |  | 12/15 | 0 |
+| `MDV3604` | Magnachip | PDFN33-8 | P | ≤30 | –/8.6/10 | –/10/12.1 | 30.5 | 7 |  | 35.9 |  | 11/15 | 0 |
+| `MMD60R360P` | Magnachip | TO-252 | N | ≤600 | –/350/380 |  | 28 | 10 |  | 4100 |  | 12/15 | 0 |
+| `MMD60R580P` | Magnachip | TO-252 | N | ≤600 | –/530/580 |  | 18 | 7 |  | 2400 |  | 12/15 | 0 |
+| `MMD65R600QRH` | Magnachip | TO-252 | N | ≤650 | –/540/600 |  | 13.8 | 5.6 |  | 3000 |  | 12/15 | 0 |
+| `MMD70R600P` | Magnachip | TO-252 | N | ≤700 | –/540/600 |  | 23 | 13 |  | 4300 |  | 12/15 | 0 |
+| `MMD80R900PC` | Magnachip | TO-252 | N | ≤800 | –/780/900 |  | 17.6 | 6.7 |  | 2400 |  | 12/15 | 0 |
+| `MMD90R1K4PRH` | Magnachip | TO-252 | N | ≤900 | –/1260/1490 |  | 13.6 | 5.8 |  | 2500 |  | 12/15 | 0 |
+| `MME80R290P` | Magnachip | TO-263 | N | ≤800 | –/250/290 |  | 56 | 22 |  | 9600 |  | 12/15 | 0 |
+| `MMF60R190P` | Magnachip | TO-220F | N | ≤600 | –/170/190 |  | 51 | 19 |  | 7600 |  | 12/15 | 0 |
+| `MMF60R280QTH` | Magnachip | TO-220F | N | ≤600 | –/250/280 |  | 25 | 9 |  | 4700 |  | 12/15 | 0 |
+| `MMF60R360P` | Magnachip | TO-220F | N | ≤600 | –/320/360 |  | 28 | 10 |  | 4100 |  | 12/15 | 0 |
+| `MMF65R380QTH` | Magnachip | TO-220F | N | ≤650 | –/340/380 |  | 20.6 | 7.5 |  | 3800 |  | 12/15 | 0 |
+| `MMF70R900P` | Magnachip | TO-220F | N | ≤700 | –/810/900 |  | 15 | 6 |  | 2000 |  | 12/15 | 0 |
+| `MMF80R450P` | Magnachip | TO-220F | N | ≤800 | –/390/450 |  | 37.6 | 15.3 |  | 4700 |  | 12/15 | 0 |
+| `MMF80R650QZTH` | Magnachip | TO-220F | N | ≤800 | –/560/650 |  | 18 | 6.7 |  | 3800 |  | 12/15 | 0 |
+| `MMFT65R090RTH` | Magnachip | TO-220FT | N | ≤650 | –/79/90 |  | 78.9 | 34.2 |  | 12000 |  | 12/15 | 0 |
+| `MMIS70R1K4P` | Magnachip | TO-251 | N | ≤700 | –/1260/1400 |  | 11 | 5.1 |  | 1200 |  | 12/15 | 0 |
+| `MMP60R180S6ZTH` | Magnachip | TO-220 | N | ≤600 | –/160/180 |  | 32.5 | 14.1 |  | 2200 |  | 12/15 | 0 |
+| `MMP65R190P` | Magnachip | TO-220 | N | ≤650 | –/170/190 |  | 53 | 20 |  | 9400 |  | 12/15 | 0 |
+| `2N7002K(MDD)` | MDD | SOT-23 | N | ≤60 | –/1900/2500 |  | –/1.22/2.4 | 0.18 |  |  |  | 9/15 | 0 |
+| `BSS123(MDD)` | MDD | SOT-23 | N | ≤100 | –/3000/5000 |  | 1.61 |  |  |  |  | 7/15 | 0 |
+| `BSS138(MDD)` | MDD | SOT-23 | N | ≤50 | –/1100/2500 |  | 1.7 | 0.24 |  |  |  | 10/15 | 0 |
+| `BSS138W(MDD)` | MDD | SOT-323 | N | ≤60 | –/2000/3000 | –/1800/2200 | 1.8 | 0.3 |  |  |  | 10/15 | 0 |
+| `BSS84K` | MDD | SOT-23 | P | ≤60 | –/3700/4700 |  | 1.8 | 0.18 |  |  |  | 9/15 | 0 |
+| `MDD100N03D` | MDD | TO-252 | N | ≤30 | –/2.8/3.6 |  | 60 | 13 |  | 7 |  | 11/15 | 0 |
+| `MDD2301` | MDD | SOT-23 | P | ≤20 | –/33/45 |  | 6.6 | 1.4 |  |  |  | 9/15 | 0 |
+| `MDD2302` | MDD | SOT-23 | N | ≤20 | –/25/30 |  | 5.4 | 1.6 |  |  |  | 9/15 | 0 |
+| `MDD2303` | MDD | SOT-23 | P | ≤30 | –/72/92 |  | 5.8 | 1.5 |  |  |  | 9/15 | 0 |
+| `MDD30N06D` | MDD | TO-252 | N | ≤60 | –/25/31 |  | 28 | 5 |  | 28 |  | 11/15 | 0 |
+| `MDD3134KM` | MDD | SOT-723 | N | ≤20 | –/110/180 |  | 1 | 0.2 |  |  |  | 10/15 | 0 |
+| `MDD3400` | MDD | SOT-23 | N | ≤30 | –/22/35 | –/20/32 | 10.5 | 2.7 |  |  |  | 9/15 | 0 |
+| `MDD3401` | MDD | SOT-23 | P | ≤30 | –/50/65 | –/45/55 | 8.5 | 2.7 |  |  |  | 9/15 | 0 |
+| `MDD3407` | MDD | SOT-23 | P | ≤30 | –/43/55 |  | 8.2 | 2.7 |  |  |  | 9/15 | 0 |
+| `MDD3415` | MDD | SOT-23 | P | ≤20 | –/37/45 |  | 14.2 | 5.8 |  |  |  | 10/15 | 0 |
+| `MDD4N65D` | MDD | TO-252 | N | ≤650 | –/2500/2800 |  | 12 | 5.1 |  | 1400 |  | 11/15 | 0 |
+| `MDD50N03D` | MDD | TO-252 | N | ≤30 | –/6.5/9 |  | 23.6 | 7 |  | 0.2 |  | 11/15 | 0 |
+| `MDD50N06D` | MDD | TO-252 | N | ≤60 | –/12/17 |  | 40 | 8.3 | 5.99 | 21 |  | 14/15 | 0 |
+| `MDDG03R01G` | MDD | PDFN56-8 | N | ≤30 | –/0.75/1 |  | 61 | 4 |  | 73 |  | 10/15 | 0 |
+| `MDDG03R04Q` | MDD | PDFN33-8 | N | ≤30 | –/3.5/4.3 |  | 70 | 20 |  | 10 |  | 10/15 | 0 |
+| `MDDG04R06Q` | MDD | PDFN33-8 | N | ≤40 | –/4.5/5.5 |  | 17 | 2 |  | 9.6 |  | 11/15 | 0 |
+| `MDDG04R1P9G` | MDD | PDFN56-8 | N | ≤40 | –/2.3/2.8 |  | 40 | 7 |  | 31 |  | 10/15 | 0 |
+| `MDDG06R02G` | MDD | PDFN56-8 | N | ≤60 | –/2/2.5 |  | 101 | 22 |  | 60 |  | 10/15 | 0 |
+| `2N7002DW-TP` | Micro Commercial | SOT-363 | N | ≤60 | –/1100/2500 |  | 1.1 | 0.25 | 0.137 | 3.1 |  | 14/15 | 0 |
+| `BSS138AKDW-TP` | Micro Commercial | SOT-363 | N | ≤50 | –/1900/3000 |  |  |  |  |  |  | 6/15 | 0 |
+| `MCAC100N08Y-TP` | Micro Commercial | DFN5060-8 | N | ≤80 | –/3.6/4.5 |  | 75 | 15 | 84.4 | 75 |  | 15/15 | 0 |
+| `MCAC25P10YHE3-TP` | Micro Commercial | DFN5060-8 | P | ≤100 | –/42/55 |  | 40 | 9 |  | 280 |  | 12/15 | 0 |
+| `MCAC60N10Y-TP` | Micro Commercial | DFN5060-8 | N | ≤100 | –/7.2/8.6 |  | 31 | 4.2 | 70.3 | 84 |  | 15/15 | 0 |
+| `MCAC80N10Y-TP` | Micro Commercial | DFN5060-8 | N | ≤100 | –/3.7/4.3 |  | 70 | 25 | 96.8 | 230 |  | 15/15 | 0 |
+| `MCAC80P06YHE3-TP` | Micro Commercial | DFN5060-8 | P | ≤60 | –/6.1/8 |  | 81 | 18 | 79.3 | 82 |  | 15/15 | 0 |
+| `MCAC95N06Y-TP` | Micro Commercial | DFN5060-8 | N | ≤60 | –/2.1/2.5 |  | 93 | 14 | 76.1 | 73 |  | 13/15 | 0 |
+| `MCACD20N10Y-TP` | Micro Commercial | DFN5060-8 dual | N | ≤100 | –/17.6/22 |  | 15 | 2.5 | 21.6 | 32 |  | 15/15 | 0 |
+| `MCG50P03-TP` | Micro Commercial | DFN3333-8 | P | ≤30 | –/5/6.2 |  | 111.7 | 22.9 | 16.9 | 8.5 |  | 14/15 | 0 |
+| `MCG60N06YHE3-TP` | Micro Commercial | DFN3333-8 | N | ≤60 | –/4.6/6 |  | 34.5 | 9.2 | 34 | 32 |  | 15/15 | 0 |
+| `MCM2301-TP` | Micro Commercial | DFN2020-6 | P | ≤20 | –/44/55 |  | 5.8 | 1.2 | 0.757 | 12 |  | 14/15 | 0 |
+| `MCQ05P10Y-TP` | Micro Commercial | SOP-8 | P | ≤100 | –/83/110 |  | 19 | 3.5 | 14.3 | 80 |  | 14/15 | 0 |
+| `MCQ07P06Y-TP` | Micro Commercial | SOP-8 | P | ≤60 | –/35/47 |  | 18 | 2.8 | 15.7 | 16.7 |  | 14/15 | 0 |
+| `MCQ12N06-TP` | Micro Commercial | SOP-8 | N | ≤60 | –/8.2/9 |  | 31 | 5 |  | 58 |  | 12/15 | 0 |
+| `MCQ4953-TP` | Micro Commercial | SOP-8 | P | ≤30 | –/50/60 |  | ≤25 | 2 |  |  |  | 9/15 | 0 |
+| `MCQD09P04-TP` | Micro Commercial | SOP-8 | P | ≤40 | –/17/23 |  | 75 | 15 | 11.2 | 41 |  | 14/15 | 0 |
+| `MCU05N60A-TP` | Micro Commercial | TO-252 | N | ≤600 | –/1800/2500 |  | 14 | 5.3 | 5.14 | 1313 |  | 15/15 | 0 |
+| `MCU18P10Y-TP` | Micro Commercial | TO-252 | P | ≤100 | –/90/110 |  | 20 | 4.3 | 20.6 | 140 |  | 14/15 | 0 |
+| `MCU80N06AHE3-TP` | Micro Commercial | TO-252 | N | ≤60 | –/5.5/7.5 |  | 31 | 5 | 30.7 | 18 |  | 15/15 | 0 |
+| `MCU80P06Y-TP` | Micro Commercial | TO-252 | P | ≤60 | –/7/8.4 |  | 82 | 17 | 81.4 | 153 |  | 15/15 | 0 |
+| `MSJU11N65A-TP` | Micro Commercial | TO-252 | N | ≤650 | –/330/380 |  | 23 | 11.7 |  | 4400 |  | 13/15 | 0 |
+| `SI01P10-TP` | Micro Commercial | SOT-23 | P | ≤100 | –/560/800 |  | 7.8 | 0.98 | 1.35 | 40 |  | 14/15 | 0 |
+| `SI2129DW-TP` | Micro Commercial | SOT-363 | P | ≤20 | –/119/140 |  | 4.5 | 1.4 | 0.914 |  |  | 12/15 | 0 |
+| `SI2302A-TP` | Micro Commercial | SOT-23 | N | ≤20 | –/55/72 |  | –/6/10 | 1.8 | 1.46 |  |  | 12/15 | 0 |
+| `SI2310AHE3-TP` | Micro Commercial | SOT-23 | N | ≤60 | ≤100 |  | 10.27 | 2.11 | 0.915 | 6.99 |  | 13/15 | 0 |
+| `SI2310B-TP` | Micro Commercial | SOT-23 | N | ≤60 | ≤125 | ≤105 | 6 | 1.3 |  |  |  | 9/15 | 0 |
+| `SI3401AHE3-TP` | Micro Commercial | SOT-23 | P | ≤30 | –/41/60 |  |  |  |  |  |  | 6/15 | 0 |
+| `SI3407-TP` | Micro Commercial | SOT-23 | P | ≤30 | –/50/60 |  |  |  |  |  |  | 6/15 | 0 |
+| `SI3420A-TP` | Micro Commercial | SOT-23 | N | ≤20 | –/20/28 |  | 12 | 2 |  |  |  | 10/15 | 0 |
+| `MSC025SMA120B` | Microchip | TO-247-3 | N | ≤1200 | –/25/31 |  | 232 | 50 |  | 550 |  | 12/15 | 0 |
+| `2N7002,215` | Nexperia | SOT23 | N | ≤60 | –/2800/5000 |  |  |  | 0.104 | 30 |  | 9/15 | 0 |
+| `2N7002BK,215` | Nexperia | SOT23 | N | ≤60 | –/1000/1600 |  | –/0.5/0.6 | 0.1 | 0.0993 |  |  | 11/15 | 0 |
+| `2N7002BKS,115` | Nexperia | SOT363 | N | ≤60 | –/1000/1600 |  | –/0.5/0.6 | 0.1 | 0.0993 |  |  | 11/15 | 0 |
+| `2N7002BKV,115` | Nexperia | SOT-666 | N | ≤60 | –/1000/1600 |  | –/0.5/0.6 | 0.1 |  |  |  | 9/15 | 0 |
+| `2N7002NXAKR` | Nexperia | SOT23 | N | ≤60 | –/3000/4500 |  | –/0.33/0.43 | 0.09 |  |  |  | 9/15 | 0 |
+| `2N7002P,215` | Nexperia | SOT23 | N | ≤60 | –/1000/1600 |  | –/0.6/0.8 | 0.2 | 0.095 |  |  | 11/15 | 0 |
+| `2N7002PW,115` | Nexperia | SOT323 | N | ≤60 | –/1000/1600 |  | –/0.6/0.8 | 0.2 | 0.0951 |  |  | 11/15 | 0 |
 | `BSH103,215` | Nexperia | SOT23 | N | ≤30 | ≤400 |  | 2.1 | 0.67 |  |  |  | 9/15 | 0 |
+| `BSH205G2R` | Nexperia | SOT23 | P | ≤20 | –/120/170 |  | –/3.7/6.5 | 0.8 | 0.664 |  |  | 11/15 | 0 |
+| `BSN20BKR` | Nexperia | SOT23 | N | ≤60 | –/2100/2800 |  | 0.49 | 0.12 | 0.144 |  |  | 10/15 | 0 |
+| `BSS138P,215` | Nexperia | SOT23 | N | ≤60 | –/900/1600 |  | –/0.72/0.8 | 0.24 | 0.0944 |  |  | 11/15 | 0 |
+| `BSS138PS,115` | Nexperia | SOT363 | N | ≤60 | –/900/1600 |  | –/0.72/0.8 | 0.24 | 0.0944 |  |  | 11/15 | 0 |
+| `BSS138PW,115` | Nexperia | SOT323 | N | ≤60 | –/900/1600 |  | –/0.72/0.8 | 0.24 | 0.0944 |  |  | 11/15 | 0 |
+| `BSS84AK,215` | Nexperia | SOT23 | P | ≤50 | –/4500/7500 |  | –/0.26/0.35 | 0.09 | 0.152 |  |  | 11/15 | 0 |
+| `BUK9Y12-40E,115` | Nexperia | LFPAK56 | N | ≤40 | –/8.8/10 |  | 9.8 | 3.4 | 6.27 | 6 |  | 13/15 | 0 |
+| `BUK9Y22-100E,115` | Nexperia | LFPAK56 | N | ≤100 | –/16.8/21.5 |  | 35.8 | 13.3 |  | 52 |  | 11/15 | 0 |
+| `BUK9Y25-80E,115` | Nexperia | LFPAK56 | N | ≤80 | –/20.5/25 |  | 17.1 | 5.8 |  | 27 |  | 11/15 | 0 |
+| `BUK9Y59-60E,115` | Nexperia | LFPAK56 | N | ≤60 | –/44/52 |  | 6.1 | 2.5 | 2.33 | 13 |  | 13/15 | 0 |
+| `GAN140-650FBE` | Nexperia | DFN-8 5 x 6 mm | N | ≤650 | –/106/140 |  | 3.5 | 1.2 | 33 |  |  | 13/15 | 0 |
+| `NX138AKSX` | Nexperia | SOT363 | N | ≤60 | –/3000/4500 |  | –/0.9/1.4 | 0.2 | 0.106 |  |  | 11/15 | 0 |
+| `NX138BKMYL` | Nexperia | SOT883 | N | ≤60 | –/1800/2300 |  | –/0.5/0.7 | 0.1 | 0.142 |  |  | 11/15 | 0 |
+| `NX2301P,215` | Nexperia | SOT23 | P | ≤20 | –/100/120 |  | –/4.5/6 | 0.9 | 1.25 |  |  | 11/15 | 0 |
+| `NX3008NBK,215` | Nexperia | SOT23 | N | ≤30 | –/1000/1400 |  | –/0.52/0.68 | 0.08 | 0.13 |  |  | 11/15 | 0 |
+| `NX3008NBKS,115` | Nexperia | SOT363 | N | ≤30 | –/1000/1400 |  | –/0.52/0.68 | 0.08 | 0.13 |  |  | 11/15 | 0 |
+| `NX3008PBK,215` | Nexperia | SOT23 | P | ≤30 | –/2800/4100 |  | –/0.55/0.72 | 0.09 | 0.135 |  |  | 11/15 | 0 |
+| `NX7002AK,215` | Nexperia | SOT23 | N | ≤60 | –/3000/4500 |  | –/0.33/0.43 | 0.09 |  |  |  | 9/15 | 0 |
+| `NX7002AKS,115` | Nexperia | SOT363 | N | ≤60 | –/3000/4500 |  | –/0.33/0.43 | 0.09 | 0.0534 |  |  | 11/15 | 0 |
+| `PMDPB30XN,115` | Nexperia | SOT1118 | N | ≤20 | –/32/40 |  | –/14.4/21.7 | 1.5 | 1.24 |  |  | 11/15 | 0 |
+| `PMDPB80XP,115` | Nexperia | SOT1118 | P | ≤20 | –/80/102 |  | –/5.7/8.6 | 0.96 | 0.984 |  |  | 11/15 | 0 |
+| `PMDPB95XNE2X` | Nexperia | SOT1118 | N | ≤30 | –/77/99 |  | –/2.9/4.5 | 0.8 | 0.735 |  |  | 12/15 | 0 |
+| `PMDXB290UNEZ` | Nexperia | SOT1216 | N | ≤20 | –/270/320 |  | –/0.6/0.9 | 0.2 | 0.151 |  |  | 11/15 | 0 |
+| `PMDXB600UNELZ` | Nexperia | SOT1216 | N | ≤20 | –/470/620 |  | –/0.4/0.7 | 0.1 | 0.0752 |  |  | 11/15 | 0 |
+| `PMDXB600UNEZ` | Nexperia | SOT1216 | N | ≤20 | –/470/620 |  | –/0.4/0.7 | 0.1 | 0.0752 |  |  | 11/15 | 0 |
 | `PMGD280UN` | Nexperia | SOT363 | N | ≤20 | –/280/340 |  | 0.89 | 0.18 | 0.323 |  |  | 11/15 | 0 |
+| `PMV130ENEAR` | Nexperia | SOT23 | N | ≤40 | –/95/120 |  | –/2.4/3.6 | 0.4 | 0.75 | 2 |  | 13/15 | 0 |
 | `PMV16XNR` | Nexperia | TO-236AB | N | ≤20 | –/16/20 |  | –/13.4/20.2 | 2.6 | 2.12 |  | extended C110920 | 13/15 | 0 |
+| `PMV20ENR` | Nexperia | SOT23 | N | ≤30 | –/17/21 |  | –/7.2/10.8 | 0.7 | 2.36 |  |  | 12/15 | 0 |
 | `PMV20XNER` | Nexperia | TO-236AB | N | ≤30 | –/19/23 |  | –/12.4/18.6 | 2.1 | 2.21 |  | extended C553085 | 13/15 | 0 |
+| `PMV250EPEAR` | Nexperia | SOT23 | P | ≤40 | –/180/240 |  | –/4.7/6 | 0.7 | 0.952 |  |  | 12/15 | 0 |
+| `PMV28XPEAR` | Nexperia | SOT23 | P | ≤20 | –/30/38 |  | –/10.6/16 | 3.6 | 2.43 | 5 |  | 13/15 | 0 |
+| `PMV30UN2R` | Nexperia | SOT23 | N | ≤20 | –/24/32 |  | –/6.2/11 | 1.4 | 1.11 |  |  | 12/15 | 0 |
+| `PMV40UN2R` | Nexperia | SOT23 | N | ≤30 | –/36/44 |  | –/7/12 | 1.7 | 1.06 |  |  | 12/15 | 0 |
 | `PMV48XP,215` | Nexperia | SOT23 | P | ≤20 | –/48/55 |  | –/8.5/11 | 1.8 | 1.77 |  |  | 11/15 | 0 |
+| `PMV50EPEAR` | Nexperia | SOT23 | P | ≤30 | –/35/45 |  | –/12.8/19.2 | 2.2 | 2.76 |  |  | 12/15 | 0 |
+| `PMV65XP,215` | Nexperia | SOT23 | P | ≤20 | –/58/74 |  | 7.7 | 1.65 | 2.03 |  |  | 11/15 | 0 |
+| `PMV65XPEAR` | Nexperia | SOT23 | P | ≤20 | –/67/78 |  | –/5/9 | 1.1 | 1.14 |  |  | 12/15 | 0 |
+| `PMXB40UNEZ` | Nexperia | DFN1010D-3 | N | ≤12 | –/34/45 |  | –/6.6/11.6 | 1.7 | 1.67 |  |  | 12/15 | 0 |
+| `PMZ130UNEYL` | Nexperia | SOT883 | N | ≤20 | –/120/150 |  | 1.6 | 0.44 | 0.319 |  |  | 11/15 | 0 |
+| `PMZ550UNEYL` | Nexperia | SOT883 | N | ≤30 | –/550/670 |  | –/0.6/1.1 | 0.1 | 0.128 |  |  | 11/15 | 0 |
 | `PMZB200UNEYL` | Nexperia | DFN1006B-3 | N | ≤30 | –/210/250 |  | –/1.6/2.7 | 0.4 | 0.279 |  |  | 11/15 | 0 |
+| `PMZB600UNEYL` | Nexperia | SOT883B | N | ≤20 | –/470/620 |  | –/0.4/0.7 | 0.1 | 0.0752 |  |  | 12/15 | 0 |
+| `PSMN014-40HLDX` | Nexperia | LFPAK56D | N | ≤40 | 7.9/11.4/13.6 |  | –/13/19.4 | –/1.8/4.2 | 10.5 | 16.2 |  | 13/15 | 0 |
+| `PSMN1R0-30YLC,115` | Nexperia | LFPAK56 | N | ≤30 | –/1.1/1.4 | –/0.85/1.15 | –/50/70 | –/14.6/26 | 35.2 | 67 |  | 12/15 | 0 |
 | `PSMN2R4-30YLDX` | Nexperia | LFPAK56; Power-SO8 | N | ≤30 | –/2.7/3.1 | –/2/2.4 | 16.2 | 4.3 | 24.8 | 20 | extended C478163 | 14/15 | 0 |
+| `PSMN4R0-40YS,115` | Nexperia | LFPAK56 | N | ≤40 | –/3.2/4.2 |  | 38 | 7 | 15.7 | 45 |  | 14/15 | 0 |
+| `PSMN6R1-40HLX` | Nexperia | LFPAK56D | N | ≤40 | –/5/6.1 |  | 22.2 | 6.8 |  | 18 |  | 11/15 | 0 |
+| `PSMN9R3-60HSX` | Nexperia | LFPAK56D | N | ≤60 | –/7.64/9.3 |  | 34.2 | 11 |  | 24 |  | 11/15 | 0 |
 | `2N7000` | onsemi | TO-92-3 | N | ≤60 | –/1200/5000 |  | 1.72 | 0.526 | 0.453 |  |  | 12/15 | 0 |
 | `2N7002` | onsemi | SOT-23-3 | N | ≤60 | –/1200/7500 |  | 1.72 | 0.526 | 0.453 |  |  | 12/15 | 1 |
+| `2N7002DW` | onsemi | SOT-363 | N | ≤60 | –/1600/7500 | ≤2000 |  |  |  |  |  | 6/15 | 0 |
+| `2N7002E` | onsemi | SOT-23 | N | ≤60 | –/860/2500 |  | 0.81 | 0.08 | 0.141 |  |  | 11/15 | 0 |
 | `2N7002KT1G` | onsemi | SOT-23-3 | N | ≤60 | –/1330/2500 | –/1190/1600 | 0.7 | 0.1 | 0.122 |  |  | 12/15 | 0 |
+| `2N7002W` | onsemi | SOT-323 | N | ≤60 | –/1190/1600 |  | 0.7 | 0.1 | 0.122 |  |  | 11/15 | 0 |
 | `BS170` | onsemi | TO-92-3 | N | ≤60 | –/1200/5000 |  |  |  |  |  |  | 5/15 | 0 |
 | `BSS123` | onsemi | SOT-23-3 | N | ≤100 | –/1200/6000 |  | –/1.8/2.5 | 0.3 | 0.262 | 3 |  | 14/15 | 0 |
 | `BSS138` | onsemi | SOT-23-3 | N | ≤50 | –/700/3500 |  | –/1.7/2.4 | 0.4 | 0.546 |  |  | 13/15 | 1 |
 | `BSS84` | onsemi | SOT-23-3 | P | ≤50 | –/1200/10000 |  | –/0.9/1.3 | 0.3 | 0.391 | 3 |  | 14/15 | 0 |
+| `FCB070N65S3` | onsemi | TO-263 | N | ≤650 | –/62/70 |  | 78 | 30 | 286 | 9200 |  | 15/15 | 0 |
+| `FCP099N65S3` | onsemi | TO-220-3 | N | ≤650 | –/79/99 |  | 61 | 25 | 218 | 8400 |  | 15/15 | 0 |
+| `FCP125N65S3` | onsemi | TO-220-3 | N | ≤650 | –/105/125 |  | 46 | 19 |  | 5700 |  | 13/15 | 0 |
+| `FCP190N65S3` | onsemi | TO-220-3 | N | ≤650 | –/159/190 |  | 33 | 14 | 120 | 4900 |  | 15/15 | 0 |
+| `FDC2512` | onsemi | TSOT-23-6 | N | ≤150 | –/319/425 |  | –/8/11 | 2.3 | 2.95 | 119 |  | 15/15 | 1 |
+| `FDC3612` | onsemi | TSOT-23-6 | N | ≤100 | –/86/125 |  | –/14/20 | 3.6 | 4.27 | 56 |  | 15/15 | 0 |
+| `FDC5612` | onsemi | TSOT-23-6 | N | ≤60 | –/42/55 |  | –/12.5/18 | 2.6 | 3.53 |  |  | 13/15 | 0 |
+| `FDC5614P` | onsemi | TSOT-23-6 | P | ≤60 | –/105/135 | –/82/105 | –/15/24 | 3 | 4.3 |  |  | 13/15 | 0 |
+| `FDC5661N` | onsemi | TSOT-23-6 | N | ≤60 | –/46/60 | –/38/47 | –/14.5/19 | 2.9 | 2.88 | –/10/13 |  | 15/15 | 1 |
+| `FDC606P` | onsemi | TSOT-23-6 | P | ≤12 | –/21/26 |  | –/18/25 | 4.2 | 5.93 |  |  | 13/15 | 0 |
+| `FDC637AN` | onsemi | TSOT-23-6 | N | ≤20 | –/19/24 |  | –/10.5/16 | 2.2 | 4.23 |  |  | 13/15 | 0 |
 | `FDC638P` | onsemi | TSOT-23-6 | P | ≤20 | –/39/48 |  | –/10/14 | 1.5 | 2.88 |  |  | 13/15 | 0 |
+| `FDC640P` | onsemi | TSOT-23-6 | P | ≤20 | –/39/53 |  | –/9/13 | 3 | 3.55 |  |  | 13/15 | 0 |
+| `FDC654P` | onsemi | TSOT-23-6 | P | ≤30 | –/100/125 | –/63/75 | –/6.2/9 | 1.2 | 1.82 |  |  | 13/15 | 0 |
+| `FDC655BN` | onsemi | TSOT-23-6 | N | ≤30 | –/26/33 | –/21/25 | –/9/13 | 1.6 | 2.09 | –/4/10 |  | 14/15 | 1 |
+| `FDC658AP` | onsemi | TSOT-23-6 | P | ≤30 | –/67/75 | –/44/50 | –/6/8.1 | 2 | 2.8 |  |  | 13/15 | 1 |
+| `FDC86244` | onsemi | TSOT-23-6 | N | ≤150 | –/113/144 |  | –/4.2/6 | 1 | 7.07 | –/33/53 |  | 14/15 | 1 |
+| `FDD4141` | onsemi | TO-252 | P | ≤40 | –/14.5/18 | –/10.1/12.3 | –/36/50 | 8 | 10.4 | –/26/40 |  | 14/15 | 1 |
+| `FDD4243` | onsemi | TO-252 | P | ≤40 | –/48/64 | –/36/44 | –/21/29 | 4 | 4.95 | –/30/44 |  | 15/15 | 1 |
+| `FDD5614P` | onsemi | TO-252 | P | ≤60 | –/99/130 | –/76/100 | –/15/24 | 3 | 4.11 |  |  | 13/15 | 0 |
+| `FDD6685` | onsemi | TO-252 | P | ≤30 | –/21/30 | –/14/20 | –/17/24 | 4 | 9.58 | 13 |  | 15/15 | 1 |
+| `FDG327N` | onsemi | SC-88 | N | ≤20 | –/57/90 |  | –/4.5/6.3 | 0.95 | 1.32 |  |  | 12/15 | 0 |
+| `FDG328P` | onsemi | SC-88 | P | ≤20 | –/120/145 |  | –/3.7/6 | 1.3 | 1.31 |  |  | 12/15 | 0 |
+| `FDG6301N` | onsemi | SOT-363 | N | ≤25 | –/2600/4000 |  | –/0.29/0.4 | 0.03 |  |  |  | 10/15 | 0 |
+| `FDMA410NZ` | onsemi | WDFN6 2 x 2 mm | N | ≤20 | –/17/23 |  | –/10/14 | 2 | 1.8 | –/2.6/10 |  | 14/15 | 1 |
+| `FDMA86108LZ` | onsemi | WDFN6 2 x 2 mm | N | ≤100 | –/275/366 | –/188/243 | –/1.1/1.6 | 0.5 | 2.51 | –/20/32 |  | 14/15 | 0 |
+| `FDMA8878` | onsemi | WDFN6 2 x 2 mm | N | ≤30 | –/16/19 | –/13/16 | –/4.1/5.8 | 1.2 | 4.22 | –/4/10 |  | 14/15 | 1 |
+| `FDMA905P` | onsemi | WDFN6 2 x 2 mm | P | ≤12 | –/14/16 |  | –/21/29 | 4.2 | 3.69 | –/6.1/12 |  | 14/15 | 1 |
+| `FDMA908PZ` | onsemi | DFN6 2 x 2 mm | P | ≤12 | –/10/12.5 |  | –/24/34 | 5.3 | 4.63 | –/8.5/17 |  | 13/15 | 1 |
+| `FDMA910PZ` | onsemi | WDFN6 2 x 2 mm | P | ≤20 | –/16/20 |  | –/21/29 | 6 | 5.74 | –/6.3/13 |  | 13/15 | 1 |
+| `FDMC4435BZ` | onsemi | WDFN8 3.3 x 3.3 mm | P | ≤30 | –/21/37 | –/14/20 | –/20/28 | 11 | 7.1 | –/12/20 |  | 15/15 | 1 |
+| `FDMC510P` | onsemi | WDFN8 3.3 x 3.3 mm | P | ≤20 | –/6.4/8 |  | –/83/116 | 20.4 | 14.7 | –/20/32 |  | 14/15 | 1 |
+| `FDMC6679AZ` | onsemi | WDFN8 3.3 x 3.3 mm | P | ≤30 | –/12/18 | –/8.6/10 | –/65/91 | 17 | 13.5 | –/16/28 |  | 14/15 | 1 |
+| `FDMC7660` | onsemi | PQFN8 3.3 x 3.3 mm | N | ≤30 | –/2.6/3.3 | –/1.8/2.2 | –/24/38 | 5.6 | 31.5 | –/25/35 |  | 15/15 | 1 |
+| `FDMC7680` | onsemi | WDFN8 3.3 x 3.3 mm | N | ≤30 | –/7.3/9.5 | –/5.8/7.2 | –/14/19 | 4 | 17.9 | –/15/24 |  | 15/15 | 1 |
+| `FDMC8010` | onsemi | WDFN8 3.3 x 3.3 mm | N | ≤30 | –/1.3/1.8 | –/0.9/1.3 | –/32/45 | 9.5 | 38.4 | –/29/46 |  | 15/15 | 1 |
+| `FDMC8327L` | onsemi | WDFN8 3.3 x 3.3 mm | N | ≤40 | –/9.4/12.5 | –/7.4/9.7 | –/18.5/26 | 2.6 | 12.7 | –/10/20 |  | 15/15 | 1 |
+| `FDMC86102L` | onsemi | WDFN8 3.3 x 3.3 mm | N | ≤100 | –/24.9/34 | –/18.9/23 | –/7.3/11 | 2.3 | 19.4 | –/45/72 |  | 15/15 | 1 |
+| `FDMC86102LZ` | onsemi | WDFN8 3.3 x 3.3 mm | N | ≤100 | –/25/35 | –/19/24 | –/7.6/11 | 2.5 | 19.7 | –/27/43 |  | 15/15 | 1 |
+| `FDMC86116LZ` | onsemi | WDFN8 3.3 x 3.3 mm | N | ≤100 | –/105/153 | –/79/103 | –/2/3 | 0.7 | 4.82 | –/23/38 |  | 15/15 | 1 |
+| `FDMC86139P` | onsemi | WDFN8 3.3 x 3.3 mm | P | ≤100 | –/56/67 |  | –/16/22 | 3.2 | 18.7 | –/141/225 |  | 15/15 | 1 |
+| `FDMC86160` | onsemi | WDFN8 3.3 x 3.3 mm | N | ≤100 | –/11.2/14 |  | –/15/22 | 3.5 | 26.6 | –/45/73 |  | 15/15 | 1 |
+| `FDMC86184` | onsemi | WDFN8 3.3 x 3.3 mm | N | ≤100 | –/6.4/8.5 |  | –/21/30 | 4.6 | 61 | –/46/74 |  | 13/15 | 0 |
+| `FDMC86320` | onsemi | WDFN8 3.3 x 3.3 mm | N | ≤80 | –/9.7/11.7 |  | –/29/41 | 6.9 | 30.6 | –/27/43 |  | 15/15 | 1 |
+| `FDMC86340` | onsemi | WDFN8 3.3 x 3.3 mm | N | ≤80 | –/5/6.5 |  | –/38/53 | 8 | 42 | –/25/40 |  | 15/15 | 0 |
+| `FDMC86520L` | onsemi | WDFN8 3.3 x 3.3 mm | N | ≤60 | –/9.1/11.7 | –/6.5/7.9 | –/21/30 | 4.9 | 34.7 | –/21/34 |  | 15/15 | 1 |
+| `FDME510PZT` | onsemi | UDFN6 1.6 x 1.6 mm | P | ≤20 | –/31/37 |  | –/16/22 | 4 | 2.71 | –/16/29 |  | 13/15 | 1 |
+| `FDMS6681Z` | onsemi | PQFN8 5 x 6 mm | P | ≤30 | –/4/5 | –/2.7/3.2 | –/172/241 | 46 | 36.4 | –/39/63 |  | 14/15 | 1 |
+| `FDMS7670` | onsemi | PQFN8 5 x 6 mm | N | ≤30 | –/4.1/5 | –/2.9/3.8 | –/17/24 | 4.4 | 24 | –/19/34 |  | 15/15 | 1 |
+| `FDMS86101` | onsemi | PQFN8 5 x 6 mm | N | ≤100 | –/6.3/8 |  | –/39/55 | 10.8 | 50 | –/61/98 |  | 15/15 | 1 |
+| `FDMS86101A` | onsemi | PQFN8 5 x 6 mm | N | ≤100 | –/6.3/8 |  | –/42/58 | 6.2 | 50.5 | –/102/164 |  | 15/15 | 1 |
+| `FDMS86181` | onsemi | PQFN8 5 x 6 mm | N | ≤100 | –/3.3/4.2 |  | –/42/59 | 9.3 | 111 | –/57/92 |  | 15/15 | 0 |
+| `FDMS86182` | onsemi | PQFN8 5 x 6 mm | N | ≤100 | –/5.9/7.2 |  | –/26/37 | 5.1 | 73 | –/52/84 |  | 15/15 | 0 |
+| `FDMS86183` | onsemi | PQFN8 5 x 6 mm | N | ≤100 | –/9.9/12.8 |  | –/15/21 | 3.4 | 43 | –/36/58 |  | 15/15 | 0 |
+| `FDMS86200` | onsemi | PQFN8 5 x 6 mm | N | ≤150 | –/15/18 |  | –/33/46 | 7.7 | 47 | –/113/181 |  | 15/15 | 1 |
+| `FDMS8622` | onsemi | PQFN8 5 x 6 mm | N | ≤100 | –/45/56 |  | –/5/7 | –/1.3/2.6 |  | –/30/48 |  | 13/15 | 1 |
+| `FDMS86255` | onsemi | PQFN8 5 x 6 mm | N | ≤150 | –/9.5/12.4 |  | –/45/63 | 8.8 |  | –/165/264 |  | 12/15 | 1 |
+| `FDMS86300` | onsemi | PQFN8 5 x 6 mm | N | ≤80 | –/3.2/3.9 |  | –/72/86 | 14.9 | 85.8 | –/50/80 |  | 15/15 | 1 |
+| `FDMS86350` | onsemi | PQFN8 5 x 6 mm | N | ≤80 | –/2/2.4 |  | –/110/155 | 23 | 122 | –/62/100 |  | 15/15 | 1 |
+| `FDMS86500L` | onsemi | PQFN8 5 x 6 mm | N | ≤60 | –/2.9/3.7 | –/2.1/2.5 | –/54/108 | 11.5 | 78.1 | –/42/67 |  | 15/15 | 1 |
+| `FDMS86520L` | onsemi | PQFN8 5 x 6 mm | N | ≤60 | –/9.1/11.7 | –/6.7/8.2 | –/21/30 | 4.7 | 32 | –/21/34 |  | 15/15 | 1 |
+| `FDN028N20` | onsemi | SOT-23 | N | ≤20 | –/23/28 |  | –/4.3/6 | 1.6 | 1.29 | –/3/10 |  | 14/15 | 0 |
 | `FDN302P` | onsemi | SOT-23 / SuperSOT-3 | P | ≤20 | –/44/55 |  | –/9/14 | 3 | 3.09 |  |  | 13/15 | 0 |
 | `FDN304P` | onsemi | SOT-23 / SuperSOT-3 | P | ≤20 | –/36/52 |  | –/12/20 | 2 | 3.6 |  |  | 13/15 | 0 |
+| `FDN306P` | onsemi | SOT-23 | P | ≤12 | –/30/40 |  | –/12/17 | 3 | 4.03 |  |  | 13/15 | 0 |
 | `FDN308P` | onsemi | SOT-23 / SuperSOT-3 | P | ≤20 | –/86/125 |  | –/3.8/5.4 | 1 | 1.23 |  |  | 13/15 | 0 |
 | `FDN327N` | onsemi | SOT-23 / SuperSOT-3 | N | ≤20 | –/40/70 |  | –/4.5/6.3 | 0.95 | 1.32 |  |  | 13/15 | 0 |
 | `FDN335N` | onsemi | SOT-23 / SuperSOT-3 | N | ≤20 | –/55/70 |  | –/3.5/5 | 0.95 | 1.12 |  |  | 13/15 | 0 |
+| `FDN336P` | onsemi | SOT-23 | P | ≤20 | –/122/200 |  | –/3.6/5 | 0.7 | 1.17 |  |  | 12/15 | 0 |
 | `FDN337N` | onsemi | SOT-23 / SuperSOT-3 | N | ≤30 | –/54/65 |  | –/7/9 | 1.9 | 2.43 |  |  | 13/15 | 1 |
 | `FDN338P` | onsemi | SOT-23 / SuperSOT-3 | P | ≤20 | –/88/115 |  | –/4.4/6.2 | 0.7 | 1.15 |  |  | 13/15 | 0 |
 | `FDN340P` | onsemi | SOT-23 / SuperSOT-3 | P | ≤20 | –/60/70 |  | –/7.2/10 | 1.5 | 1.82 |  |  | 13/15 | 0 |
+| `FDN352AP` | onsemi | SOT-23 | P | ≤30 | –/150/180 |  | –/1.4/1.9 | 0.5 | 0.885 | 7 |  | 14/15 | 0 |
+| `FDN357N` | onsemi | SOT-23 | N | ≤30 | –/81/90 | –/53/60 | –/4.2/5.9 | 1.7 | 2.27 |  |  | 13/15 | 0 |
 | `FDN358P` | onsemi | SOT-23 / SuperSOT-3 | P | ≤30 | –/105/125 |  | –/4/5.6 | 0.8 | 1.23 |  |  | 13/15 | 1 |
+| `FDN359AN` | onsemi | SOT-23 | N | ≤30 | –/37/46 |  | –/5/7 | 1.6 | 1.76 |  |  | 13/15 | 0 |
+| `FDN359BN` | onsemi | SOT-23 | N | ≤30 | –/26/46 |  | –/5/7 | 1.8 | 2.24 | –/3/5 |  | 15/15 | 0 |
 | `FDN360P` | onsemi | SOT-23 / SuperSOT-3 | P | ≤30 | –/63/80 |  | –/6.2/9 | 1.2 | 1.82 |  |  | 13/15 | 0 |
+| `FDN537N` | onsemi | SOT-23 | N | ≤30 | –/19/23 |  | –/6/8.4 | 1.1 | 3.03 | –/3/10 |  | 14/15 | 0 |
+| `FDN5618P` | onsemi | SOT-23 | P | ≤60 | –/148/170 |  | –/8.6/13.8 | 1.3 |  |  |  | 11/15 | 0 |
 | `FDN5630` | onsemi | SOT-23 / SuperSOT-3 | N | ≤60 | –/73/100 |  | –/7/10 | 1.2 |  |  |  | 11/15 | 0 |
+| `FDN8601` | onsemi | SOT-23 | N | ≤100 | –/85.4/109 |  | –/3/5 | 0.8 | 4.87 | –/15/27 |  | 15/15 | 0 |
 | `FDN86246` | onsemi | SOT-23 / SuperSOT-3 | N | ≤150 | –/195/261 |  | –/2.9/5 | 0.8 | 4.74 | –/29/47 |  | 15/15 | 0 |
+| `FDN86501LZ` | onsemi | SOT-23 | N | ≤60 | –/89/116 |  | –/3.8/5.4 | 0.6 | 3.63 | –/19/31 |  | 15/15 | 0 |
+| `FDS2582` | onsemi | SO-8 | N | ≤150 | –/57/66 |  | –/19/25 | 4.4 |  | ≤116 |  | 11/15 | 0 |
+| `FDS2672` | onsemi | SO-8 | N | ≤200 | –/58/70 |  | –/33/46 | 7 | 18.8 | –/179/269 |  | 15/15 | 1 |
+| `FDS3580` | onsemi | SO-8 | N | ≤80 | –/22/29 |  | –/34/46 | 6.9 | 7.71 |  |  | 13/15 | 0 |
+| `FDS3672` | onsemi | SO-8 | N | ≤100 | –/19/23 |  | –/28/37 | 6 |  | ≤90 |  | 11/15 | 0 |
+| `FDS3692` | onsemi | SO-8 | N | ≤100 | –/50/60 |  | –/11/15 | 2.8 |  | ≤64 |  | 11/15 | 0 |
+| `FDS4141` | onsemi | SO-8 | P | ≤40 | –/15.2/19 | –/11/13 | –/35/49 | 7 | 10.1 | –/14/26 |  | 15/15 | 1 |
 | `FDS4435BZ` | onsemi | SOIC-8 | P | ≤30 | –/26/35 | –/16/20 | –/16/23 | 7.4 | 6.46 | –/23/35 |  | 15/15 | 1 |
+| `FDS4465` | onsemi | SO-8 | P | ≤20 | –/6.7/8.5 |  | –/86/120 | 11 | 22.9 |  |  | 14/15 | 0 |
+| `FDS5680` | onsemi | SO-8 | N | ≤60 | –/17/20 |  | –/30/42 | 5.5 | 6.79 |  |  | 13/15 | 0 |
+| `FDS6675BZ` | onsemi | SO-8 | P | ≤30 | –/17.4/21.8 | –/10.8/13 | –/44/62 | 11.4 | 7.78 | ≤30 |  | 13/15 | 1 |
+| `FDS6681Z` | onsemi | SO-8 | P | ≤30 | –/5.2/6.5 | –/3.8/4.6 | –/185/260 | 47 | 33.2 | 94 |  | 14/15 | 1 |
+| `FDS6898A` | onsemi | SO-8 | N | ≤20 | –/10/14 |  | –/16/23 | 4 | 6.44 |  |  | 13/15 | 0 |
+| `FDS6912A` | onsemi | SO-8 | N | ≤30 | –/19/28 |  | –/5.8/8.1 | 2.1 | 3.14 | 10 |  | 15/15 | 0 |
+| `FDS6930B` | onsemi | SO-8 | N | ≤30 | –/31000/38000 |  | –/2.7/3.8 | 0.7 | 1.82 | 6 |  | 14/15 | 0 |
 | `FDS8449` | onsemi | SOIC-8 | N | ≤40 | –/26/36 | –/21/29 | –/7.7/11 | 2.8 | 3.03 | 7 |  | 15/15 | 1 |
+| `FDS86140` | onsemi | SO-8 | N | ≤100 | –/8.1/9.8 |  | –/29/41 | 6.5 | 47 | –/59/94 |  | 15/15 | 1 |
+| `FDS86141` | onsemi | SO-8 | N | ≤100 | –/19/23 |  | –/11.8/16.5 | 3.1 | 20.3 | –/39/62 |  | 14/15 | 0 |
+| `FDS86240` | onsemi | SO-8 | N | ≤150 | –/17.3/19.8 |  | –/28/40 | 5.3 | 43.6 | –/109/175 |  | 15/15 | 0 |
+| `FDS86242` | onsemi | SO-8 | N | ≤150 | –/56.3/67 |  | –/8.9/13 | 2 | 14 | –/71/114 |  | 15/15 | 1 |
+| `FDS86252` | onsemi | SO-8 | N | ≤150 | –/45/55 |  | –/10.6/15 | 2.3 | 17.2 | –/74/118 |  | 15/15 | 1 |
+| `FDS8638` | onsemi | SO-8 | N | ≤40 | –/4/5.4 | –/3.3/4.3 | –/27/39 | 7.2 | 34.5 | –/30/49 |  | 15/15 | 1 |
+| `FDS8878` | onsemi | SO-8 | N | ≤30 | –/13.8/17 | –/11/14 | –/17/26 | 3.3 |  | ≤9.5 |  | 12/15 | 1 |
+| `FDS8884` | onsemi | SO-8 | N | ≤30 | –/23/30 | –/19/23 | –/9.2/13 | 2 |  | ≤20 |  | 12/15 | 1 |
+| `FDS8896` | onsemi | SO-8 | N | ≤30 | –/5.8/7.3 | –/4.9/6 | –/50/67 | 11 |  | ≤15 |  | 12/15 | 1 |
+| `FDS8949` | onsemi | SO-8 | N | ≤40 | –/21/29 |  | –/7.7/11 | 2.8 | 3.01 | –/7/11 |  | 15/15 | 0 |
 | `FDS9926A` | onsemi | SOIC-8 | N | ≤20 | –/25/30 |  | –/6.2/9 | 1.7 | 2.11 | 5 |  | 15/15 | 0 |
+| `FDS9933A` | onsemi | SO-8 | P | ≤20 | –/58/75 |  | –/7/10 | 2 | 2.58 |  |  | 13/15 | 0 |
+| `FDS9945` | onsemi | SO-8 | N | ≤60 | –/74/100 |  | –/8/13 | 2.5 | 1.71 |  |  | 13/15 | 0 |
+| `FDT439N` | onsemi | SOT-223 | N | ≤30 | –/38/45 |  | –/10.7/15 | 3.7 | 4.68 |  |  | 13/15 | 0 |
+| `FDT458P` | onsemi | SOT-223 | P | ≤30 | –/157/200 | –/105/130 | –/2.5/3.5 | 1 | 1.2 |  |  | 13/15 | 0 |
 | `FDV301N` | onsemi | SOT-23-3 | N | ≤25 | –/3100/4000 |  | –/0.49/0.7 | 0.07 | 0.0866 |  |  | 12/15 | 0 |
+| `FDV302P` | onsemi | SOT-23-3 | P | ≤25 | –/7900/10000 |  | –/0.22/0.31 | 0.04 |  |  |  | 10/15 | 0 |
 | `FDV303N` | onsemi | SOT-23-3 | N | ≤25 | –/330/450 |  | –/1.64/2.3 | 0.45 |  |  |  | 10/15 | 0 |
+| `FDV304P` | onsemi | SOT-23-3 | P | ≤25 | –/870/1100 |  | –/1.1/1.5 | 0.25 | 0.503 |  |  | 12/15 | 0 |
 | `FQP27P06` | onsemi | TO-220-3 | P | ≤60 | –/55/70 |  | –/33/43 | 18 |  | 410 |  | 12/15 | 1 |
 | `FQP30N06L` | onsemi | TO-220 | N | ≤60 | –/27/35 |  | –/15/20 | 8.5 |  | 90 |  | 11/15 | 1 |
 | `MMBF170` | onsemi | SOT-23-3 | N | ≤60 | –/1200/5000 |  |  |  |  |  |  | 5/15 | 0 |
+| `NDS0605` | onsemi | SOT-23-3 | P | ≤60 | –/1300/7500 | –/1000/5000 | –/1.8/2.5 | 0.4 | 0.382 | 15 |  | 14/15 | 0 |
+| `NDS0610` | onsemi | SOT-23-3 | P | ≤60 | –/1300/20000 | –/1000/10000 | –/1.8/2.5 | 0.4 | 0.382 | 15 |  | 14/15 | 0 |
 | `NDS331N` | onsemi | SOT-23 / SuperSOT-3 | N | ≤20 | –/150/210 |  | –/3.5/5 | 1 | 1.36 |  |  | 13/15 | 0 |
+| `NDS332P` | onsemi | SOT-23-3 | P | ≤20 | –/260/300 |  | –/3.7/5 | 0.9 | 1.53 |  |  | 13/15 | 0 |
+| `NDS351AN` | onsemi | SOT-23 | N | ≤30 | –/92/160 |  | –/1.3/1.8 | 0.5 | 0.746 | 4 |  | 15/15 | 0 |
+| `NDS352AP` | onsemi | SOT-23-3 | P | ≤30 | –/450/500 | –/250/300 | –/2/3 | 1 | 1.94 |  |  | 13/15 | 0 |
+| `NDS355AN` | onsemi | SOT-23-3 | N | ≤30 | –/105/125 | –/65/85 | –/3.5/5 | 1.7 | 2.7 |  |  | 13/15 | 0 |
 | `NDS7002A` | onsemi | SOT-23-3 | N | ≤60 | –/1200/2000 |  | 1.72 | 0.526 | 0.453 |  |  | 12/15 | 0 |
+| `NDS9407` | onsemi | SO-8 | P | ≤60 | –/78/150 |  | –/16/22 | 3.3 | 4.19 | 66 |  | 14/15 | 0 |
+| `NDS9945` | onsemi | SO-8 | N | ≤60 | –/76/100 |  | –/12.9/30 | 3.2 | 4.54 |  |  | 13/15 | 0 |
+| `NDS9948` | onsemi | SO-8 | P | ≤60 | –/138/250 |  | –/9/13 | 1.7 | 2.58 |  |  | 13/15 | 0 |
+| `NDT2955` | onsemi | SOT-223 | P | ≤60 | –/163/500 | –/95/300 | –/11/15 | 2.7 |  | 40 |  | 12/15 | 0 |
+| `NDT3055L` | onsemi | SOT-223 | N | ≤60 | –/103/120 | –/70/100 | –/13/20 | 3.2 | 4.52 |  |  | 13/15 | 1 |
+| `NTA4001NT1G` | onsemi | SC-75 | N | ≤20 | –/1500/3000 |  |  |  |  |  |  | 7/15 | 0 |
+| `NTA4151PT1G` | onsemi | SC-75 | P | ≤20 | –/260/360 |  | 2.1 | 0.5 | 0.228 |  |  | 11/15 | 1 |
+| `NTA4153NT1G` | onsemi | SC-75 | N | ≤20 | –/127/230 |  | 1.82 | 0.42 | 0.39 |  |  | 11/15 | 0 |
+| `NTB110N65S3HF` | onsemi | TO-263 | N | ≤650 | –/98/110 |  | 62 | 25 | 209 | 371 |  | 15/15 | 0 |
+| `NTBG045N065SC1` | onsemi | TO-263-7 | N | ≤650 | –/31/50 |  | 105 | 30 | 100 | 100 |  | 15/15 | 0 |
+| `NTBG060N090SC1` | onsemi | TO-263-7 | N | ≤900 | –/60/84 |  | 88 | 28 |  | 80 |  | 12/15 | 0 |
+| `NTBG080N120SC1` | onsemi | TO-263-7 | N | ≤1200 | –/80/110 |  | 56 | 11 | 110 | 61.6 |  | 15/15 | 0 |
+| `NTBG160N120SC1` | onsemi | TO-263-7 | N | ≤1200 | –/160/224 |  | 33.8 | 9.6 | 62.6 | 47 |  | 15/15 | 0 |
+| `NTD20N06T4G` | onsemi | TO-252 | N | ≤60 | –/37.5/46 |  | –/21.2/30 | 7.3 |  | 84 |  | 12/15 | 1 |
+| `NTD24N06LT4G` | onsemi | TO-252 | N | ≤60 | –/36/45 |  | –/16/32 | 11 |  | 84 |  | 12/15 | 1 |
+| `NTD2955T4G` | onsemi | TO-252 | P | ≤60 | –/155/180 |  | –/15/30 | 7 |  | 100 |  | 11/15 | 1 |
+| `NTD3055-094T4G` | onsemi | TO-252 | N | ≤60 | –/84/94 |  | –/10.9/20 | 4.2 |  | 47 |  | 12/15 | 1 |
+| `NTD3055L104T4G` | onsemi | TO-252 | N | ≤60 | –/89/104 |  | –/7.4/20 | 4 |  | 40 |  | 12/15 | 0 |
+| `NTD5865NLT4G` | onsemi | TO-252 | N | ≤60 | –/16/19 | –/13/16 | 15 | 8 | 5.56 | 13 |  | 15/15 | 1 |
 | `NTD5867NLT4G` | onsemi | DPAK-3 | N | ≤60 | –/33/50 | –/26/39 | 7.6 | 4.3 | 2.71 | 12 |  | 15/15 | 1 |
+| `NTD6416ANT4G` | onsemi | TO-252 | N | ≤100 | –/73/81 |  | 20 | 10 |  | 135 |  | 13/15 | 1 |
+| `NTGS4111PT1G` | onsemi | TSOP-6 | P | ≤30 | –/68/110 | –/38/60 | –/15.25/32 | 3.4 |  | 8 |  | 11/15 | 0 |
+| `NTH4L015N065SC1` | onsemi | TO-247-4 | N | ≤650 | –/12/18 |  | 283 | 64 | 261 | 234 |  | 15/15 | 0 |
+| `NTH4L022N120M3S` | onsemi | TO-247-4 | N | ≤1200 | –/22/30 |  | 137 | 34 | 202 | 138 |  | 15/15 | 0 |
+| `NTH4L030N120M3S` | onsemi | TO-247-4 | N | ≤1200 | –/29/39 |  | 107 | 28 | 149 | 114 |  | 15/15 | 0 |
+| `NTH4L040N120M3S` | onsemi | TO-247-4 | N | ≤1200 | –/40/54 |  | 75 | 22 | 106 | 82 |  | 15/15 | 0 |
+| `NTH4L040N120SC1` | onsemi | TO-247-4 | N | ≤1200 | –/40/56 |  | 106 | 26 | 195 | 124.8 |  | 15/15 | 0 |
+| `NTH4L045N065SC1` | onsemi | TO-247-4 | N | ≤650 | –/33/50 |  | 105 | 30 | 99.9 | 108 |  | 15/15 | 0 |
+| `NTHL015N065SC1` | onsemi | TO-247-3 | N | ≤650 | –/12/18 |  | 283 | 64 | 261 | 261 |  | 15/15 | 0 |
+| `NTHL020N090SC1` | onsemi | TO-247-3 | N | ≤900 | –/20/28 |  | 196 | 55 | 255 | 199 |  | 15/15 | 0 |
+| `NTHL020N120SC1` | onsemi | TO-247-3 | N | ≤1200 | –/20/28 |  | 203 | 47 | 359 | 240 |  | 15/15 | 0 |
+| `NTHL025N065SC1` | onsemi | TO-247-3 | N | ≤650 | –/19/28.5 |  | 164 | 48 | 175 | 165 |  | 15/15 | 0 |
+| `NTHL040N120SC1` | onsemi | TO-247-3 | N | ≤1200 | –/39/56 |  | 106 | 26 | 196 | 125 |  | 15/15 | 0 |
+| `NTHL040N65S3HF` | onsemi | TO-247-3 | N | ≤650 | –/32/40 |  | 159 | 64 | 547 | 874 |  | 15/15 | 0 |
+| `NTHL045N065SC1` | onsemi | TO-247-3 | N | ≤650 | –/32/50 |  | 105 | 30 | 99.9 | 99 |  | 15/15 | 0 |
+| `NTHL060N065SC1` | onsemi | TO-247-3 | N | ≤650 | –/44/70 |  | 74 | 23 | 83.3 | 85 |  | 15/15 | 0 |
+| `NTHL060N090SC1` | onsemi | TO-247-3 | N | ≤900 | –/60/84 |  | 87 | 26 |  | 84 |  | 12/15 | 0 |
+| `NTHL075N065SC1` | onsemi | TO-247-3 | N | ≤650 | –/57/85 |  | 61 | 18 | 68.8 | 85 |  | 15/15 | 0 |
+| `NTHL080N120SC1A` | onsemi | TO-247-3 | N | ≤1200 | –/80/110 |  | 56 | 12 |  | 62 |  | 12/15 | 0 |
+| `NTHL160N120SC1` | onsemi | TO-247-3 | N | ≤1200 | –/162/224 |  | 34 | 9.6 | 62.7 | 45 |  | 15/15 | 0 |
+| `NTJD4001N` | onsemi | SOT-363 | N | ≤30 | –/1000/1500 |  | –/0.9/1.3 | 0.2 |  |  |  | 10/15 | 0 |
+| `NTJS3151PT1G` | onsemi | SC-88 | P | ≤12 | –/45/60 |  | 8.6 | 2.2 | 2.99 |  |  | 13/15 | 0 |
+| `NTK3134NT1G` | onsemi | SOT-723 | N | ≤20 | –/200/350 |  |  |  | 0.326 | 3 |  | 10/15 | 1 |
+| `NTK3139PT1G` | onsemi | SOT-723 | P | ≤20 | –/380/480 |  |  |  | 0.312 | 5 |  | 11/15 | 1 |
+| `NTLJS3113PT1G` | onsemi | WDFN6 2 x 2 mm | P | ≤20 | –/32/40 |  | –/13/15.7 | 2.9 |  | 44 |  | 12/15 | 1 |
+| `NTLUS3A18PZ` | onsemi | UDFN6 2 x 2 mm | P | ≤20 | –/14.6/18 |  | 28 | 8.8 | 6.71 | 12 |  | 12/15 | 0 |
+| `NTLUS4C12N` | onsemi | UDFN6 2 x 2 mm | N | ≤30 | –/9.3/12 | –/7.2/9 | 8.4 | 2.2 | 13.1 | 20 |  | 13/15 | 1 |
+| `NTMFS10N3D2C` | onsemi | PQFN8 5 x 6 mm | N | ≤100 | –/2.4/3.2 |  | –/60/100 | 12 | 175 | –/109/207 |  | 15/15 | 0 |
+| `NTMFS4C024NT1G` | onsemi | DFN5 5 x 6 mm | N | ≤30 | –/3.3/4 | –/2.3/2.8 | 14 | 5 | 25.9 | 30.2 |  | 15/15 | 0 |
+| `NTMFS4C05NT1G` | onsemi | DFN5 5 x 6 mm | N | ≤30 | –/4/5 | –/2.7/3.4 | 14 | 5 | 25.9 | 30.2 |  | 15/15 | 0 |
+| `NTMFS4C06NT1G` | onsemi | DFN5 5 x 6 mm | N | ≤30 | –/4.8/6 | –/3.2/4 | 11.6 | 4 | 18.1 | 22 |  | 15/15 | 0 |
+| `NTMFS4C08NT1G` | onsemi | DFN5 5 x 6 mm | N | ≤30 | –/6.8/8.5 | –/4.6/5.8 | 8.4 | 3.3 | 14.9 | 15.3 |  | 15/15 | 1 |
+| `NTMFS4C09NT1G` | onsemi | DFN5 5 x 6 mm | N | ≤30 | –/6.8/8.5 | –/4.6/5.8 | 10.9 | 5.4 | 13 | 15 |  | 15/15 | 1 |
+| `NTMFS4C10NT1G` | onsemi | DFN5 5 x 6 mm | N | ≤30 | –/8.9/10.8 | –/5.8/6.95 | 9.7 | 4.8 | 12.1 | 13.7 |  | 15/15 | 1 |
+| `NTMFS4C13NT1G` | onsemi | DFN5 5 x 6 mm | N | ≤30 | –/11.4/13.8 | –/7.3/9.1 | 7.8 | 3.7 | 9.73 | 9.7 |  | 15/15 | 1 |
+| `NTMFS4C302NT1G` | onsemi | DFN5 5 x 6 mm | N | ≤30 | –/1.35/1.7 | –/0.95/1.15 | 37 | 7 | 56.1 | 69 |  | 15/15 | 0 |
+| `NTMFS5C404NLT1G` | onsemi | DFN5 5 x 6 mm | N | ≤40 | –/0.75/1 | –/0.52/0.67 | 81 | 23.8 |  | 190 |  | 12/15 | 0 |
+| `NTMFS5C410NLT1G` | onsemi | DFN5 5 x 6 mm | N | ≤40 | –/0.95/1.2 | –/0.65/0.82 | 66 | 22 |  | 126 |  | 12/15 | 0 |
 | `NTMFS5C430NLT1G` | onsemi | DFN5 5 × 6 | N | ≤40 | –/1.7/2.2 | –/1.2/1.4 | –/32/45 | –/9/16 | 50.7 | –/80/92 | extended C194661 | 14/15 | 0 |
+| `NTMFS5C442NLT1G` | onsemi | DFN5 5 x 6 mm | N | ≤40 | –/2.9/3.7 | –/2/2.5 | 23 | 6.7 | 43.6 | 40 |  | 14/15 | 0 |
+| `NTMFS5C450NLT1G` | onsemi | DFN5 5 x 6 mm | N | ≤40 | –/3.5/4.4 | –/2.3/2.8 | 16 | 5 | 31.2 | 30 |  | 14/15 | 0 |
+| `NTMFS5C460NLT1G` | onsemi | DFN5 5 x 6 mm | N | ≤40 | –/5.8/7.2 | –/3.7/4.5 | 11 | 3 | 18.2 | 12 |  | 14/15 | 0 |
+| `NTMFS5C468NLT1G` | onsemi | DFN5 5 x 6 mm | N | ≤40 | –/14.5/17.6 | –/8.6/10.3 | 3.4 | 1 |  | 6 |  | 12/15 | 0 |
+| `NTMFS5C604NLT1G` | onsemi | DFN5 5 x 6 mm | N | ≤60 | –/1.25/1.7 | –/0.93/1.2 | 52 | 12.7 | 158 | 190 |  | 15/15 | 0 |
+| `NTMFS5C612NLT1G` | onsemi | DFN5 5 x 6 mm | N | ≤60 | –/1.65/2.3 | –/1.2/1.5 | 41 | 10.9 | 112 | 105 |  | 15/15 | 0 |
+| `NTMFS5C628NLT1G` | onsemi | DFN5 5 x 6 mm | N | ≤60 | –/2.6/3.3 | –/2/2.4 | 24 | 4.5 | 60.5 | 60 |  | 14/15 | 0 |
+| `NTMFS5C645NLT1G` | onsemi | DFN5 5 x 6 mm | N | ≤60 | –/4.6/5.7 | –/3.3/4 | 16 | 5.1 |  | 32 |  | 12/15 | 0 |
+| `NTMFS5C646NLT1G` | onsemi | DFN5 5 x 6 mm | N | ≤60 | –/5/6.3 | –/3.8/4.7 | 15.7 | 5.1 | 34.5 | 32 |  | 14/15 | 0 |
 | `NTMFS5C670NLT1G` | onsemi | DFN5 5 × 6 | N | ≤60 | –/7/8.8 | –/5.1/6.1 | 9 | 2 | 16.7 | 19 | extended C179626 | 14/15 | 0 |
+| `NTMFS5C673NLT1G` | onsemi | DFN5 5 x 6 mm | N | ≤60 | –/11/13 | –/7.7/9.2 | 4.5 | 0.8 | 15.9 | 18 |  | 14/15 | 0 |
+| `NTMFS5C677NLT1G` | onsemi | DFN5 5 x 6 mm | N | ≤60 | –/17.9/21.5 | –/12.5/15 | 4.5 | 1 |  | 11.6 |  | 12/15 | 0 |
+| `NTMFS6B03NT1G` | onsemi | DFN5 5 x 6 mm | N | ≤100 | –/3.8/4.8 |  | 58 | 17 | 102 | 120 |  | 15/15 | 0 |
+| `NTMFS6B05NT1G` | onsemi | DFN5 5 x 6 mm | N | ≤100 | –/6.5/8 |  | 44 | 12 | 71.2 | 83 |  | 15/15 | 0 |
+| `NTMFS6B14NT1G` | onsemi | DFN5 5 x 6 mm | N | ≤100 | –/12.2/15 |  | 20 | 6.5 | 32.3 | 50 |  | 15/15 | 0 |
+| `NTMFS6H801NT1G` | onsemi | DFN5 5 x 6 mm | N | ≤80 | –/2.3/2.8 |  | 64 | 13 | 87 | 98 |  | 12/15 | 0 |
+| `NTMFS6H824NT1G` | onsemi | DFN5 5 x 6 mm | N | ≤80 | –/3.7/4.5 |  | 38 | 7 | 50.3 | 67 |  | 14/15 | 0 |
+| `NTMFS6H836NT1G` | onsemi | DFN5 5 x 6 mm | N | ≤80 | –/5.6/6.7 |  | 25 | 4.3 | 33 | 54 |  | 14/15 | 0 |
+| `NTMFS6H848NT1G` | onsemi | DFN5 5 x 6 mm | N | ≤80 | –/8.1/9.4 |  | 16 | 2.8 | 24.3 | 41 |  | 14/15 | 0 |
+| `NTNS3164NZT5G` | onsemi | SOT-883 | N | ≤20 | –/500/700 |  | 0.8 | 0.1 | 0.0699 |  |  | 12/15 | 0 |
+| `NTP082N65S3F` | onsemi | TO-220-3 | N | ≤650 | –/70/82 |  | 81 | 32 | 289 | 410 |  | 15/15 | 0 |
+| `NTR0202PLT1G` | onsemi | SOT-23-3 | P | ≤20 | –/800/1100 | –/550/800 | 2.18 | 0.4 |  | 7 |  | 10/15 | 0 |
+| `NTR2101P` | onsemi | SOT-23 | P | ≤8 | –/39/52 |  | –/12/15 | 2.5 | 1.66 |  |  | 12/15 | 0 |
+| `NTR3A30PZ` | onsemi | SOT-23 | P | ≤20 | –/31/38 |  | 17.6 | 4.9 | 3.32 |  |  | 12/15 | 0 |
+| `NTR3C21NZ` | onsemi | SOT-23 | N | ≤20 | –/18/24 |  | 17.8 | 0.8 |  |  |  | 10/15 | 0 |
+| `NTR4003NT1G` | onsemi | SOT-23-3 | N | ≤30 | –/1500/2000 |  | 1.15 | 0.23 | 0.122 |  |  | 11/15 | 1 |
 | `NTR4101P` | onsemi | SOT-23-3 | P | ≤20 | –/70/85 |  | –/7.5/8.5 | 2.2 | 1.61 |  |  | 13/15 | 0 |
+| `NTR4170N` | onsemi | SOT-23 | N | ≤30 | –/45/55 |  | 4.76 | 1.4 | 1.14 | 2.9 |  | 14/15 | 0 |
 | `NTR4171P` | onsemi | SOT-23-3 | P | ≤30 | –/50/75 |  | 15.6 | 2.6 | 2.15 | 8 |  | 14/15 | 1 |
 | `NTR4501N` | onsemi | SOT-23-3 | N | ≤20 | –/70/80 |  | –/2.4/6 | 0.6 | 1.08 | 3 |  | 13/15 | 0 |
+| `NTR4502PT1G` | onsemi | SOT-23-3 | P | ≤30 | –/240/350 | –/155/200 | –/6/10 | 1.7 |  |  |  | 10/15 | 0 |
+| `NTR5103NT1G` | onsemi | SOT-23-3 | N | ≤60 | –/1400/3000 | –/1000/2500 | 0.81 | 0.08 | 0.141 |  |  | 12/15 | 0 |
+| `NTR5105P` | onsemi | SOT-23 | P | ≤60 | –/1600/5000 |  | 1 | 0.3 | 0.176 |  |  | 12/15 | 0 |
+| `NTR5198NLT1G` | onsemi | SOT-23-3 | N | ≤60 | –/142/205 | –/107/155 | 2.8 | 1.5 | 0.991 | 6 |  | 14/15 | 1 |
+| `NTS2101P` | onsemi | SOT-323 | P | ≤8 | –/65/100 |  | 6.4 | 1.5 | 1.46 | 9.5 |  | 13/15 | 0 |
+| `NTS4001N` | onsemi | SOT-323 | N | ≤30 | –/1000/1500 |  | –/0.9/1.3 | 0.2 |  |  |  | 10/15 | 0 |
 | `NTTFS4C06NTAG` | onsemi | WDFN8 3.3x3.3 | N | ≤30 | –/4.9/6.1 | –/3.4/4.2 | –/11.6/16.2 | –/4/5.6 | 18.1 | 22 | extended C900350 | 15/15 | 0 |
+| `NTTFS4C08N` | onsemi | WDFN8 3.3 x 3.3 mm | N | ≤30 | –/7.2/9 | –/4.7/5.9 | –/8.4/15 | –/3.3/6 | 14.9 | 15.3 |  | 15/15 | 0 |
+| `NTTFS4C10N` | onsemi | WDFN8 3.3 x 3.3 mm | N | ≤30 | –/8.8/11 | –/5.9/7.4 | 9.7 | 4.8 | 12.1 | 8.3 |  | 15/15 | 1 |
+| `NTTFS4C13N` | onsemi | WDFN8 3.3 x 3.3 mm | N | ≤30 | –/11.2/14 | –/7.5/9.4 | 7.8 | 3.7 | 9.72 | 9.7 |  | 15/15 | 0 |
+| `NTTFS5116PL` | onsemi | WDFN8 3.3 x 3.3 mm | P | ≤60 | –/51/72 | –/37/52 | 25 | 7 | 6.12 | 19 |  | 15/15 | 1 |
+| `NTTFS5820NL` | onsemi | WDFN8 3.3 x 3.3 mm | N | ≤60 | –/13/15 | –/10.1/11.5 | 28 | 8 | 5.83 | 15 |  | 15/15 | 1 |
+| `NTTFS5C454NL` | onsemi | WDFN8 3.3 x 3.3 mm | N | ≤40 | –/4.8/6 | –/3.2/3.8 | 8.2 | 2.1 | 21 | 20 |  | 15/15 | 0 |
+| `NTTFS5C466NL` | onsemi | WDFN8 3.3 x 3.3 mm | N | ≤40 | –/9.7/12 | –/6.1/7.3 | 7 | 2.5 | 13.4 | 6 |  | 15/15 | 0 |
+| `NTTFS5C670NL` | onsemi | WDFN8 3.3 x 3.3 mm | N | ≤60 | –/7.3/9.1 | –/5.4/6.5 | 9 | 2 | 24.4 | 19 |  | 14/15 | 0 |
+| `NTTFS5C673NL` | onsemi | WDFN8 3.3 x 3.3 mm | N | ≤60 | –/11/13.3 | –/8/9.3 | 4.5 | 0.8 | 15.9 | 18 |  | 14/15 | 0 |
+| `NTTFS5C680NL` | onsemi | WDFN8 3.3 x 3.3 mm | N | ≤60 | –/34/42.5 | –/22/26.5 | 2.9 | 0.8 | 5.54 | 7 |  | 14/15 | 0 |
+| `NTTFS6H850N` | onsemi | WDFN8 3.3 x 3.3 mm | N | ≤80 | –/8.5/9.5 |  | 19 | 3.7 | 25 | 40 |  | 14/15 | 0 |
+| `NTTFS6H860N` | onsemi | WDFN8 3.3 x 3.3 mm | N | ≤80 | –/17.3/21.1 |  | 8.7 | 1.6 | 10.8 | 24 |  | 14/15 | 0 |
+| `NTZD3154N` | onsemi | SOT-563 | N | ≤20 | –/400/550 |  | –/1.5/2.5 | 0.35 |  |  |  | 10/15 | 0 |
+| `SI4435DY` | onsemi | SO-8 | P | ≤30 | –/22/35 | –/15/20 | –/17/24 | 6 | 8.87 |  |  | 13/15 | 0 |
+| `UF3C065030K4S` | onsemi | TO-247-4 | N | ≤650 | –/27/35 |  | 43 | 11 | 137 | 425 |  | 15/15 | 0 |
+| `UF3C065040B3` | onsemi | TO-263 | N | ≤650 | –/42/52 |  | 51 | 11 | 88.3 | 138 |  | 15/15 | 0 |
+| `UF3C065080B7S` | onsemi | TO-263-7 | N | ≤650 | –/85/105 |  | 23 | 5 | 39.1 | 69 |  | 15/15 | 0 |
+| `UF3C065080K3S` | onsemi | TO-247-3 | N | ≤650 | –/80/100 |  | 51 | 11 | 47.5 | 119 |  | 15/15 | 0 |
+| `UF3C120040K4S` | onsemi | TO-247-4 | N | ≤1200 | –/35/45 |  | 43 | 11 | 139 | 358 |  | 15/15 | 0 |
+| `UF3C120080K3S` | onsemi | TO-247-3 | N | ≤1200 | –/80/100 |  | 51 | 11 | 65.4 | 212 |  | 15/15 | 0 |
+| `UF3C120150B7S` | onsemi | TO-263-7 | N | ≤1200 | –/150/180 |  | 25.7 | 6 | 29 | 67 |  | 15/15 | 0 |
+| `UF3C170400B7S` | onsemi | TO-263-7 | N | ≤1700 | –/410/515 |  | 23.1 | 6.5 | 33.1 | 70 |  | 15/15 | 0 |
+| `UF3C170400K3S` | onsemi | TO-247-3 | N | ≤1700 | –/410/515 |  | 27.5 | 6.5 | 14.6 | 70 |  | 15/15 | 0 |
+| `UF3SC065007K4S` | onsemi | TO-247-4 | N | ≤650 | –/6.7/9 |  | 214 | 28 | 464 | 856 |  | 15/15 | 0 |
+| `UF3SC120009K4S` | onsemi | TO-247-4 | N | ≤1200 | –/8.6/11 |  | 234 | 40 | 392 | 1373 |  | 15/15 | 0 |
+| `UJ3C065030K3S` | onsemi | TO-247-3 | N | ≤650 | –/27/35 |  | 51 | 11 | 137 | 400 |  | 15/15 | 0 |
+| `UJ3C065080B3` | onsemi | TO-263 | N | ≤650 | –/80/100 |  | 51 | 11 | 47.2 | 111 |  | 15/15 | 0 |
+| `UJ3C065080K3S` | onsemi | TO-247-3 | N | ≤650 | –/80/100 |  | 51 | 11 | 47.2 | 111 |  | 15/15 | 0 |
+| `UJ3C120040K3S` | onsemi | TO-247-3 | N | ≤1200 | –/35/45 |  | 51 | 11 | 138 | 482 |  | 15/15 | 0 |
+| `UJ3C120080K3S` | onsemi | TO-247-3 | N | ≤1200 | –/80/100 |  | 51 | 11 | 64.7 | 180 |  | 15/15 | 0 |
+| `UJ3C120150K3S` | onsemi | TO-247-3 | N | ≤1200 | –/150/180 |  | 30 | 6 | 29.2 | 63 |  | 15/15 | 0 |
+| `UJ4C075018K4S` | onsemi | TO-247-4 | N | ≤750 | –/18/23 |  | 37.8 | 8 | 112 | 102 |  | 15/15 | 0 |
+| `UJ4C075023B7S` | onsemi | TO-263-7 | N | ≤750 | –/23/29 |  | 37.8 | 8 | 92.3 | 80 |  | 15/15 | 0 |
+| `UJ4C075023K3S` | onsemi | TO-247-3 | N | ≤750 | –/23/29 |  | 37.8 | 8 | 91.3 | 84 |  | 15/15 | 0 |
+| `UJ4C075033B7S` | onsemi | TO-263-7 | N | ≤750 | –/33/41 |  | 37.8 | 8 | 64.2 | 62 |  | 15/15 | 0 |
+| `UJ4C075033K3S` | onsemi | TO-247-3 | N | ≤750 | –/33/41 |  | 37.8 | 8 | 64 | 71 |  | 15/15 | 0 |
+| `UJ4C075044K3S` | onsemi | TO-247-3 | N | ≤750 | –/44/56 |  | 37.8 | 8 | 52.3 | 67 |  | 15/15 | 0 |
+| `UJ4C075060K3S` | onsemi | TO-247-3 | N | ≤750 | –/58/74 |  | 37.8 | 8 | 22.7 | 52 |  | 15/15 | 0 |
+| `UJ4SC075006K4S` | onsemi | TO-247-4 | N | ≤750 | –/5.9/7.4 |  | 164 | 24 | 379 | 440 |  | 15/15 | 0 |
+| `UJ4SC075009K4S` | onsemi | TO-247-4 | N | ≤750 | –/9/11.5 |  | 75 | 13 | 242 | 322 |  | 15/15 | 0 |
+| `UJ4SC075011K4S` | onsemi | TO-247-4 | N | ≤750 | –/11/14.2 |  | 75 | 13 | 188 | 288 |  | 15/15 | 0 |
+| `PJA3400` | Panjit | SOT-23 | N | ≤30 | –/28/38 |  | 5.7 | 1.5 |  |  |  | 9/15 | 0 |
+| `PJA3404` | Panjit | SOT-23 | N | ≤30 | –/27/30 |  | 7.8 | 1.5 |  |  |  | 9/15 | 0 |
+| `PJA3406` | Panjit | SOT-23 | N | ≤30 | –/35/48 |  | 5.8 | 1 |  |  |  | 9/15 | 0 |
+| `PJA3407` | Panjit | SOT-23 | P | ≤30 | –/52/65 |  | 12 | 2.3 |  |  |  | 9/15 | 0 |
+| `PJA3411` | Panjit | SOT-23 | P | ≤20 | –/84/100 |  | 5.4 | 1.3 |  |  |  | 9/15 | 0 |
+| `PJA3412` | Panjit | SOT-23 | N | ≤20 | –/41/56 |  | 4.6 | 1 |  |  |  | 9/15 | 0 |
+| `PJA3415A` | Panjit | SOT-23 | P | ≤20 | –/38/46 |  | 10 | 2.4 |  |  |  | 9/15 | 0 |
+| `PJA3416` | Panjit | SOT-23 | N | ≤20 | –/23/27 |  | 6.7 | 2 |  |  |  | 9/15 | 0 |
+| `PJA3432` | Panjit | SOT-23 | N | ≤30 | –/145/200 |  | 1.5 | 0.3 |  |  |  | 9/15 | 0 |
+| `PJA3436` | Panjit | SOT-23 | N | ≤20 | –/310/380 |  | 0.9 | 0.2 |  |  |  | 9/15 | 0 |
+| `PJA3438` | Panjit | SOT-23 | N | ≤50 | –/1300/1950 | –/1200/1450 | 0.95 | 0.32 |  |  |  | 9/15 | 0 |
+| `PJA3440` | Panjit | SOT-23 | N | ≤40 | –/44/51 | –/35/42 | 4.8 | 1.8 |  | 5.5 |  | 10/15 | 0 |
+| `PJA3441` | Panjit | SOT-23 | P | ≤40 | –/88/108 | –/74/88 | 6 | 2.3 |  | 8.7 |  | 10/15 | 0 |
+| `PJA3460` | Panjit | SOT-23 | N | ≤60 | –/55/75 |  | 9.3 | 1.9 |  |  |  | 9/15 | 0 |
+| `PJA3461` | Panjit | SOT-23 | P | ≤60 | –/140/190 |  | 8.3 | 1.6 |  |  |  | 9/15 | 0 |
+| `PJD25N06A` | Panjit | TO-252AA | N | ≤60 | –/28/34 |  | 20 | 3.9 |  |  |  | 10/15 | 0 |
+| `PJD35P03` | Panjit | TO-252AA | P | ≤30 | –/24/30 | –/15/19 | 11 | 3.9 |  |  |  | 10/15 | 0 |
+| `PJD60N04` | Panjit | TO-252AA | N | ≤40 | –/7/9 | –/5.5/6.5 | 17 | 6.4 |  |  |  | 10/15 | 0 |
+| `PJE138K` | Panjit | SOT-523 | N | ≤50 | –/1250/2500 | –/960/1600 | –/0.63/1 | 0.23 |  |  |  | 9/15 | 0 |
+| `PJE8408` | Panjit | SOT-523 | N | ≤20 | –/310/400 |  | 1.4 | 0.21 |  |  |  | 9/15 | 0 |
+| `PJL9420` | Panjit | SOP-8 | N | ≤40 | –/5.3/7.5 | –/4.2/5.5 | 25 | 10 |  |  |  | 9/15 | 0 |
+| `PJMD580N60E1` | Panjit | TO-252AA | N | ≤600 | –/530/580 |  | 15 | 8 |  | 2800 |  | 12/15 | 0 |
+| `PJMF190N60E1` | Panjit | TO-220F | N | ≤600 | –/157/190 |  | 40 | 17 |  | 6500 |  | 12/15 | 0 |
+| `PJQ2409` | Panjit | DFN2020B-6L | P | ≤30 | –/36/45 | –/26/30 | 7.8 | 2.8 |  |  |  | 9/15 | 0 |
+| `PJQ2460` | Panjit | DFN2020B-6L | N | ≤60 | –/53/75 |  | 9.3 | 1.9 |  |  |  | 9/15 | 0 |
+| `PJQ4401P` | Panjit | DFN3333-8 | P | ≤30 | –/10/14 | –/7.1/8.5 | 27 | 8.7 |  |  |  | 10/15 | 0 |
+| `PJQ4464AP` | Panjit | DFN3333-8 | N | ≤60 | –/16/20 | –/13/17 | 13.5 | 4.9 |  |  |  | 10/15 | 0 |
+| `PJQ5446` | Panjit | DFN5060-8 | N | ≤40 | –/8/9.5 |  | 22 | 4 |  |  |  | 10/15 | 0 |
+| `PJQ5463A` | Panjit | DFN5060-8 | P | ≤60 | –/55/68 |  | 17 | 3.6 |  |  |  | 10/15 | 0 |
+| `PJQ5476AL` | Panjit | DFN5060-8 | N | ≤100 | –/20/25 |  | 31 | 7.3 |  |  |  | 10/15 | 0 |
+| `PJQ5846` | Panjit | DFN5060-8 dual | N | ≤40 | –/9/10.5 |  | 22 | 4 |  |  |  | 10/15 | 0 |
+| `PJS6414` | Panjit | SOT-23-6 | N | ≤20 | –/29/36 |  | 4.1 | 0.7 |  |  |  | 9/15 | 0 |
+| `PJT7838` | Panjit | SOT-363 | N | ≤50 | –/1300/1950 | –/1200/1450 | 0.95 | 0.32 |  |  |  | 9/15 | 0 |
+| `PJW4P06A` | Panjit | SOT-223 | P | ≤60 | –/87/110 |  | 10 | 3 |  |  |  | 9/15 | 0 |
+| `PJW5N10` | Panjit | SOT-223 | N | ≤100 | –/110/130 |  | 12 | 2.2 |  |  |  | 10/15 | 0 |
+| `PJX138K` | Panjit | SOT-563 | N | ≤50 | –/1250/2500 | –/960/1600 | –/0.63/1 | 0.23 |  |  |  | 9/15 | 0 |
+| `PJX8838` | Panjit | SOT-563 | N | ≤50 | –/1300/1950 | –/1200/1450 | 0.95 | 0.32 |  |  |  | 9/15 | 0 |
+| `2SK2225` | Renesas | TO-3PFM | N | ≤1500 | –/9000/12000 |  |  |  | 3.43 |  |  | 8/15 | 0 |
+| `NP100P04PLG` | Renesas | TO-263 | P | ≤40 | –/2.8/3.7 |  | 320 | 85 |  | 123 |  | 10/15 | 0 |
+| `NP100P06PDG` | Renesas | TO-263 | P | ≤60 | –/4.4/6 |  | 300 | 85 |  | 135 |  | 10/15 | 0 |
+| `NP20P06YLG` | Renesas | HSON-8 | P | ≤60 | –/37/47 |  | –/34/51 | 9 | 5.82 | 50 |  | 13/15 | 0 |
+| `NP50N04YUK` | Renesas | HSON-8 | N | ≤40 | –/3.8/4.8 |  | –/38/57 | 10 | 17.3 | 35 |  | 13/15 | 0 |
+| `NP50P06SDG` | Renesas | TO-252 | P | ≤60 | –/13.2/16.5 |  | 100 | 30 |  | 72 |  | 10/15 | 0 |
+| `NP75P04YLG` | Renesas | HSON-8 | P | ≤40 | –/7.7/9.7 |  | –/91/140 | 26 | 17.6 | 57 |  | 13/15 | 0 |
+| `RBA250N10CHPF-4UA02` | Renesas | TO-263-7 | N | ≤100 | –/1.9/2.4 |  | 190 | 50 |  | 85 |  | 10/15 | 0 |
+| `RJK0305DPB-02` | Renesas | LFPAK | N | ≤30 | –/6.7/8 |  | 8 | 1.5 | 7.36 |  |  | 13/15 | 0 |
+| `RJK0651DPB` | Renesas | LFPAK | N | ≤60 | –/11/14 |  | 15 | 3.7 | 3.86 |  |  | 12/15 | 0 |
+| `RJK0654DPB` | Renesas | LFPAK | N | ≤60 | –/6.5/8.3 |  | 27 | 4.5 | 7.62 |  |  | 13/15 | 0 |
+| `RJK0655DPB` | Renesas | LFPAK | N | ≤60 | –/5.3/6.7 |  | 35 | 6.5 | 9.16 |  |  | 13/15 | 0 |
+| `RJK1054DPB` | Renesas | LFPAK | N | ≤100 | –/17/22 |  | 27 | 4.5 | 5.86 |  |  | 13/15 | 0 |
+| `TP65H015G5WS` | Renesas | TO-247-3 | N | ≤650 | –/15/18 |  | 74 | 21 | 430 |  |  | 11/15 | 0 |
+| `TP65H030G4PRS` | Renesas | TOLT-16 | N | ≤650 | –/30/37 |  | 24.5 | 6.6 | 135 |  |  | 11/15 | 0 |
+| `TP65H030G4PWS` | Renesas | TO-247-3 | N | ≤650 | –/30/37 |  | 24.5 | 6.6 | 135 |  |  | 11/15 | 0 |
+| `TP65H035G4QS` | Renesas | TOLL | N | ≤650 | –/35/41 |  | 22 | 6.6 | 150 | 0 |  | 12/15 | 0 |
+| `TP65H035G4WS` | Renesas | TO-247-3 | N | ≤650 | –/35/41 |  | 22 | 6.6 | 150 | 0 |  | 12/15 | 0 |
+| `TP65H050G4BS` | Renesas | TO-263 | N | ≤650 | –/50/60 |  | 15.3 | 5 | 120 |  |  | 11/15 | 0 |
+| `TP65H050G4WS` | Renesas | TO-247-3 | N | ≤650 | –/50/60 |  | 15.3 | 5 | 120 |  |  | 11/15 | 0 |
+| `TP65H070G4LSGB` | Renesas | PQFN 8 x 8 mm | N | ≤650 | –/72/85 |  | 8.4 | 2.3 | 78 | 0 |  | 12/15 | 0 |
+| `TP65H070G4PS` | Renesas | TO-220-3 | N | ≤650 | –/72/85 |  | 9 | 2.4 | 78 |  |  | 11/15 | 0 |
+| `TP65H070G4RS` | Renesas | TOLT-16 | N | ≤650 | –/72/85 |  | 9 | 2.4 | 78 |  |  | 11/15 | 0 |
+| `TP65H100G4PS` | Renesas | TO-220-3 | N | ≤650 | –/92/110 |  | 14.4 | 5.2 | 56 |  |  | 11/15 | 0 |
+| `TP65H150G4LSG` | Renesas | PQFN 8 x 8 mm | N | ≤650 | –/150/180 |  | 8 | 2 | 34 | 0 |  | 12/15 | 0 |
+| `TP65H150G4PS` | Renesas | TO-220-3 | N | ≤650 | –/150/180 |  | 8 | 2 | 34 |  |  | 11/15 | 0 |
+| `TP65H300G4LSG` | Renesas | PQFN 8 x 8 mm | N | ≤650 | –/240/312 |  | 9.6 | 2.6 | 19 |  |  | 11/15 | 0 |
+| `R6011KNX` | ROHM | TO-220FM | N | ≤600 | –/340/390 |  | 22 | 10 |  | 3800 |  | 12/15 | 0 |
+| `R6020ENX` | ROHM | TO-220FM | N | ≤600 | –/170/196 |  | 60 | 33 |  | 10400 |  | 12/15 | 0 |
+| `RD3G500GN` | ROHM | TO-252 | N | ≤40 | –/4.7/6.3 | –/3.9/4.9 | 16 | 4.5 |  |  |  | 11/15 | 0 |
+| `RD3S100CN` | ROHM | TO-252 | N | ≤190 | –/130/182 |  | 52 | 11 |  | 255 |  | 12/15 | 0 |
+| `RE1C002UN` | ROHM | SOT-416FL | N | ≤20 | –/800/1200 |  |  |  |  |  |  | 6/15 | 0 |
+| `RH6P040BH` | ROHM | HSMT8 | N | ≤100 | –/12/15.6 |  | 16.7 | 4.4 |  | 109 |  | 12/15 | 0 |
+| `RQ1E075XN` | ROHM | TSMT8 | N | ≤30 | –/12/17 |  | 6.8 | 2.6 |  |  |  | 10/15 | 0 |
+| `RQ3E100BN` | ROHM | HSMT8 | N | ≤30 | –/11/15.3 | –/7.7/10.4 | 10.5 | 4.2 |  |  |  | 11/15 | 0 |
+| `RQ3E120AT` | ROHM | HSMT8 | P | ≤30 | –/8.7/11.3 | –/6.1/8 | 33 | 12 |  |  |  | 11/15 | 0 |
 | `RQ3E130MNTB1` | ROHM | HSMT8 | N | ≤30 | –/8.3/11.6 | –/5.8/8.1 | 6.6 | 2.4 | 6.72 | 24.3 | extended C308745 | 13/15 | 0 |
+| `RQ3G100GN` | ROHM | HSMT8 | N | ≤40 | –/14.1/18.3 | –/11/14.3 | 4.3 | 1.2 |  | 12 |  | 12/15 | 0 |
+| `RQ3L050GN` | ROHM | HSMT8 | N | ≤60 | –/61/86 | –/43/61 | 2.8 | 1 |  | 21 |  | 12/15 | 0 |
+| `RQ3P300BH` | ROHM | HSMT8 | N | ≤100 | –/11.9/15.5 |  | 18 | 5.2 |  | 31 |  | 12/15 | 0 |
+| `RQ6E045BN` | ROHM | SOT-457T | N | ≤30 | –/35/49 | –/21/30 | 4.7 | 1.6 |  |  |  | 9/15 | 0 |
+| `RRH100P03` | ROHM | SOP-8 | P | ≤30 | –/9/12.6 |  | 68 | 13.5 |  |  |  | 10/15 | 0 |
+| `RS1E240BN` | ROHM | HSOP8 | N | ≤30 | –/3.3/4.6 | –/2.3/3.2 | 35 | 14 |  |  |  | 11/15 | 0 |
+| `RS1G120MN` | ROHM | HSOP8 | N | ≤40 | –/15.6/20.7 | –/11.6/16.2 | 4.4 | 1.1 |  |  |  | 11/15 | 0 |
+| `RS1L145GN` | ROHM | HSOP8 | N | ≤60 | –/9.6/14.1 | –/6.7/9.7 | 19.5 | 7.1 |  | 40 |  | 12/15 | 0 |
+| `RS6P100BH` | ROHM | HSOP8 | N | ≤100 | –/4.5/5.9 |  | 45 | 11.7 |  | 118 |  | 12/15 | 0 |
+| `RSQ015N06` | ROHM | SOT-457T | N | ≤60 | –/210/290 |  | 2 | 0.5 |  |  |  | 10/15 | 0 |
+| `RTR025N03` | ROHM | SOT-346T | N | ≤30 | –/66/92 |  | –/3.3/4.6 | 1 |  |  |  | 10/15 | 0 |
+| `RU1C002ZP` | ROHM | SOT-323FL | P | ≤20 | –/800/1200 |  | 1.4 | 0.3 |  |  |  | 9/15 | 0 |
+| `RUF025N02` | ROHM | SOT-323T | N | ≤20 | –/39/54 |  | 5 | 0.8 |  |  |  | 10/15 | 0 |
+| `RUR040N02` | ROHM | SOT-346T | N | ≤20 | –/25/35 |  | 8 | 1.3 |  |  |  | 10/15 | 0 |
+| `SCT2080KE` | ROHM | TO-247-3 | N | ≤1200 | –/80/117 |  | 106 | 31 | 104 | 44 |  | 14/15 | 0 |
+| `SCT2160KE` | ROHM | TO-247-3 | N | ≤1200 | –/160/208 |  | 62 | 20 | 64.1 | 39 |  | 14/15 | 0 |
+| `SCT2280KE` | ROHM | TO-247-3 | N | ≤1200 | –/280/364 |  | 36 | 12 | 37.2 | 21 |  | 14/15 | 0 |
+| `SCT2450KE` | ROHM | TO-247-3 | N | ≤1200 | –/450/585 |  | 27 | 9 | 28 | 13 |  | 14/15 | 0 |
+| `SCT2H12NZ` | ROHM | TO-3PFM | N | ≤1700 | –/1150/1500 |  | 14 | 5 | 16.1 | 13 |  | 14/15 | 0 |
+| `SCT3017AL` | ROHM | TO-247-3 | N | ≤650 | –/17/22.1 |  | 172 | 91 | 216 | 206 |  | 14/15 | 0 |
+| `SCT3022AL` | ROHM | TO-247-3 | N | ≤650 | –/22/28.6 |  | 133 | 69 | 167 | 146 |  | 14/15 | 0 |
+| `SCT3022KL` | ROHM | TO-247-3 | N | ≤1200 | –/22/28.6 |  | 178 | 97 | 226 | 175 |  | 14/15 | 0 |
+| `SCT3030AL` | ROHM | TO-247-3 | N | ≤650 | –/30/39 |  | 104 | 55 | 126 | 130 |  | 14/15 | 0 |
+| `SCT3030KL` | ROHM | TO-247-3 | N | ≤1200 | –/30/39 |  | 131 | 69 | 161 | 135 |  | 14/15 | 0 |
+| `SCT3040KL` | ROHM | TO-247-3 | N | ≤1200 | –/40/52 |  | 107 | 56 | 124 | 115 |  | 14/15 | 0 |
+| `SCT3040KR` | ROHM | TO-247-4 | N | ≤1200 | –/40/52 |  | 107 | 56 | 124 | 535 |  | 14/15 | 0 |
+| `SCT3060AL` | ROHM | TO-247-3 | N | ≤650 | –/60/78 |  | 58 | 31 | 68.6 | 55 |  | 14/15 | 0 |
+| `SCT3060AR` | ROHM | TO-247-4 | N | ≤650 | –/60/78 |  | 58 | 31 | 68.6 | 294 |  | 14/15 | 0 |
+| `SCT3080AL` | ROHM | TO-247-3 | N | ≤650 | –/80/104 |  | 48 | 25 | 53.8 | 53 |  | 14/15 | 0 |
+| `SCT3080AR` | ROHM | TO-247-4 | N | ≤650 | –/80/104 |  | 48 | 25 | 53.8 | 254 |  | 14/15 | 0 |
+| `SCT3080AW7` | ROHM | TO-263-7 | N | ≤650 | –/80/104 |  | 48 | 25 | 53.8 | 254 |  | 14/15 | 0 |
+| `SCT3080KL` | ROHM | TO-247-3 | N | ≤1200 | –/80/104 |  | 60 | 31 | 75.7 | 50 |  | 14/15 | 0 |
+| `SCT3080KR` | ROHM | TO-247-4 | N | ≤1200 | –/80/104 |  | 60 | 31 | 75.7 | 261 |  | 14/15 | 0 |
+| `SCT3105KL` | ROHM | TO-247-3 | N | ≤1200 | –/105/137 |  | 51 | 25 | 60.9 | 53 |  | 14/15 | 0 |
+| `SCT3105KR` | ROHM | TO-247-4 | N | ≤1200 | –/105/137 |  | 51 | 25 | 60.9 | 175 |  | 14/15 | 0 |
+| `SCT3120AL` | ROHM | TO-247-3 | N | ≤650 | –/120/156 |  | 38 | 18 | 37.9 | 35 |  | 14/15 | 0 |
+| `SCT3120AW7` | ROHM | TO-263-7 | N | ≤650 | –/120/156 |  | 38 | 18 | 37.9 | 133 |  | 14/15 | 0 |
+| `SCT3160KL` | ROHM | TO-247-3 | N | ≤1200 | –/160/208 |  | 42 | 22 | 44.1 | 26 |  | 14/15 | 0 |
+| `SCT3160KW7` | ROHM | TO-263-7 | N | ≤1200 | –/160/208 |  | 42 | 22 | 44.1 | 108 |  | 14/15 | 0 |
+| `SCT4013DR` | ROHM | TO-247-4 | N | ≤750 | –/13/16.9 |  | 170 | 42 | 196 | 290 |  | 14/15 | 0 |
+| `SCT4018KE` | ROHM | TO-247-3 | N | ≤1200 | –/18/23.4 |  | 170 | 52 | 198 | 320 |  | 14/15 | 0 |
+| `SCT4018KR` | ROHM | TO-247-4 | N | ≤1200 | –/18/23.4 |  | 170 | 52 | 198 | 252 |  | 14/15 | 0 |
+| `SCT4026DE` | ROHM | TO-247-3 | N | ≤750 | –/26/34 |  | 94 | 23 | 104 | 100 |  | 14/15 | 0 |
+| `SCT4026DR` | ROHM | TO-247-4 | N | ≤750 | –/26/34 |  | 94 | 23 | 104 | 141 |  | 14/15 | 0 |
+| `SCT4026DW7` | ROHM | TO-263-7 | N | ≤750 | –/26/34 |  | 94 | 23 | 104 | 141 |  | 14/15 | 0 |
+| `SCT4036KE` | ROHM | TO-247-3 | N | ≤1200 | –/36/47 |  | 91 | 24 | 107 | 130 |  | 14/15 | 0 |
+| `SCT4036KR` | ROHM | TO-247-4 | N | ≤1200 | –/36/47 |  | 91 | 24 | 107 | 140 |  | 14/15 | 0 |
+| `SCT4045DE` | ROHM | TO-247-3 | N | ≤750 | –/45/59 |  | 63 | 19 | 65.6 | 86 |  | 14/15 | 0 |
+| `SCT4045DR` | ROHM | TO-247-4 | N | ≤750 | –/45/59 |  | 63 | 19 | 65.6 | 89 |  | 14/15 | 0 |
+| `SCT4045DW7` | ROHM | TO-263-7 | N | ≤750 | –/45/59 |  | 63 | 19 | 65.6 | 89 |  | 14/15 | 0 |
+| `SCT4062KE` | ROHM | TO-247-3 | N | ≤1200 | –/62/81 |  | 64 | 17 | 66.8 | 82 |  | 14/15 | 0 |
+| `SCT4062KR` | ROHM | TO-247-4 | N | ≤1200 | –/62/81 |  | 64 | 17 | 66.8 | 105 |  | 14/15 | 0 |
+| `SCT4062KW7` | ROHM | TO-263-7 | N | ≤1200 | –/62/81 |  | 64 | 17 | 66.8 | 105 |  | 14/15 | 0 |
+| `BSN20` | Slkor | SOT-23 | N | ≤50 | –/1300/2500 |  | –/1.7/2.4 |  |  |  |  | 7/15 | 0 |
+| `BSS83` | Slkor | SOT-23 | P | ≤60 | –/2000/3000 | –/1400/2000 | 1.77 | 0.18 | 0.594 |  |  | 11/15 | 0 |
+| `SL05P10A` | Slkor | SOT-23 | P | ≤100 | –/155/200 |  | 26.5 | 4 | 3.51 |  |  | 11/15 | 0 |
+| `SL0C100A` | Slkor | PDFN56-8 | N | ≤25 | –/3.8/4.6 |  | 33 | 11 | 3.69 |  |  | 12/15 | 0 |
+| `SL0G150AG` | Slkor | PDFN56-8 | N | ≤60 | –/2.2/2.8 |  | 71 | 11 | 72.4 |  |  | 11/15 | 0 |
+| `SL100N03D` | Slkor | TO-252 | N | ≤30 | –/3.2/4 |  | 62 | 3.2 |  | 10 |  | 11/15 | 0 |
+| `SL10N06A` | Slkor | SOT-223 | N | ≤60 | –/30/35 |  | 26 | 6.5 |  | 11.7 |  | 10/15 | 0 |
+| `SL10N10A` | Slkor | SOT-223 | N | ≤100 | –/80/95 |  | 26 | 5.8 |  |  |  | 9/15 | 0 |
+| `SL15N65CD` | Slkor | TO-252 | N | ≤650 | –/238/280 |  | 19.6 | 9.7 | 92.2 | 2200 |  | 15/15 | 0 |
+| `SL2301T` | Slkor | SOT-523 | P | ≤20 | –/90/130 |  | 3.8 | 0.9 |  |  |  | 9/15 | 0 |
+| `SL2310` | Slkor | SOT-23 | N | ≤60 | –/78/105 |  | 6 | 1.3 |  |  |  | 9/15 | 0 |
+| `SL25N10` | Slkor | TO-252 | N | ≤100 | –/35/45 |  | 26 | 5.8 |  | 30.1 |  | 11/15 | 0 |
+| `SL2P10A` | Slkor | SOT-23 | P | ≤100 | –/630/700 | –/560/650 | 4.5 | 1.5 | 0.629 |  |  | 12/15 | 0 |
+| `SL403` | Slkor | TO-252 | P | ≤30 | –/5.1/6.2 | –/6.2/8 | 40/51/61 | 10/16/22 | 13.5 | 9/11/13 |  | 14/15 | 0 |
+| `SL4407A` | Slkor | SO-8 | P | ≤30 | –/9/11 | –/10.2/13 | 40.1 | 8.6 |  | 7.8 |  | 10/15 | 0 |
+| `SL4459A` | Slkor | SO-8 | P | ≤30 | –/33/46 |  | 9.2 | 2.2 |  |  |  | 9/15 | 0 |
+| `SL50P06D` | Slkor | TO-252 | P | ≤60 | –/16.5/20 |  | 114 | 49 |  | 420 |  | 11/15 | 0 |
+| `SL8N65CD` | Slkor | TO-252 | N | ≤650 | –/550/600 |  | 10.1 | 4.9 | 48.6 | 1100 |  | 15/15 | 0 |
+| `SLE0D50AP` | Slkor | PDFN33-8 | P | ≤30 | –/6.5/8 |  | 45 | 13.5 | 11.6 |  |  | 12/15 | 0 |
+| `SLMN830V40CP` | Slkor | DFN3030-8 | P | ≤30 | –/12/14.5 |  | 22 | 3.5 |  |  |  | 10/15 | 0 |
+| `SLT075P02N2S` | Slkor | PDFN33-8 | P | ≤20 | –/5.7/7.4 |  | 52 | 9 |  |  |  | 10/15 | 0 |
+| `SCT015W120G3-4AG` | STMicroelectronics | TO-247-4 | N | ≤1200 | –/15/20 |  | 167 | 59 | 321 | 250 |  | 15/15 | 0 |
+| `STB75NF75T4` | STMicroelectronics | TO-263 | N | ≤75 | –/9.5/11 |  | –/117/160 | 47 | 35.2 | 660 |  | 14/15 | 0 |
+| `STD13N60M2` | STMicroelectronics | TO-252 | N | ≤600 | –/350/380 |  | 17 | 9 | 32.8 | 2800 |  | 15/15 | 0 |
+| `STD1NK60T4` | STMicroelectronics | TO-252 | N | ≤600 | –/7300/8500 |  | 7 | 3.7 |  | 240 |  | 11/15 | 0 |
+| `STD2N105K5` | STMicroelectronics | TO-252 | N | ≤1050 | –/6000/8000 |  | 10 | 8 | 18.6 | 1190 |  | 15/15 | 0 |
+| `STD2N95K5` | STMicroelectronics | TO-252 | N | ≤950 | –/4200/5000 |  | 10 | 8 | 15.6 | 1150 |  | 15/15 | 0 |
+| `STD3NK80ZT4` | STMicroelectronics | TO-252 | N | ≤800 | –/3800/4500 |  | 19 | 10.8 |  | 1600 |  | 12/15 | 0 |
+| `STD5N20LT4` | STMicroelectronics | TO-252 | N | ≤200 | –/650/700 |  | –/5/6 | 3 | 2.52 | 237 |  | 14/15 | 0 |
+| `STD60NF06T4` | STMicroelectronics | TO-252 | N | ≤60 | –/14/16 |  | –/49/66 | 14 |  | 182 |  | 12/15 | 0 |
+| `STD6N95K5` | STMicroelectronics | TO-252 | N | ≤950 | –/1000/1250 |  | 13 | 7 | 42.7 | 4000 |  | 15/15 | 0 |
+| `STF13N60M2` | STMicroelectronics | TO-220F | N | ≤600 | –/350/380 |  | 17 | 9 | 32.8 | 2800 |  | 15/15 | 0 |
+| `STFW3N150` | STMicroelectronics | TO-3PF | N | ≤1500 | –/6000/9000 |  | 29.3 | 17 | 8.71 | 2400 |  | 15/15 | 0 |
+| `STL110N10F7` | STMicroelectronics | PowerFLAT 5x6 | N | ≤100 | –/5/6 |  | 72 | 17 |  | 150 |  | 12/15 | 0 |
+| `STL15DN4F5` | STMicroelectronics | PowerFLAT 5x6 dual | N | ≤40 | –/8/9 |  | 25 | 5.5 |  | 35 |  | 11/15 | 0 |
+| `STL220N6F7` | STMicroelectronics | PowerFLAT 5x6 | N | ≤60 | –/1.2/1.4 |  | 98 | 28 | 117 | 103 |  | 14/15 | 0 |
+| `STL36DN6F7` | STMicroelectronics | PowerFLAT 5x6 dual | N | ≤60 | –/23/27 |  | 8 | 2.1 | 9.48 | 6.67 |  | 14/15 | 0 |
+| `STL38DN6F7AG` | STMicroelectronics | PowerFLAT 5x6 dual | N | ≤60 | –/24/27 |  | 7.9 | 2.4 | 10.6 | 8.5 |  | 14/15 | 0 |
+| `STL40DN3LLH5` | STMicroelectronics | PowerFLAT 5x6 dual | N | ≤30 | –/20/25 | –/16/18 | 4.5 | 1.9 | 5.13 | 8.1 |  | 14/15 | 0 |
+| `STL50DN6F7` | STMicroelectronics | PowerFLAT 5x6 dual | N | ≤60 | –/9/11 |  | 17 | 5.7 | 20.9 | 14.2 |  | 14/15 | 0 |
+| `STL52DN4LF7AG` | STMicroelectronics | PowerFLAT 5x6 dual | N | ≤40 | –/9/16 |  | 9.4 | 2 | 6.86 | 7.5 |  | 14/15 | 0 |
+| `STL56N3LLH5` | STMicroelectronics | PowerFLAT 5x6 | N | ≤30 | –/9.9/11.2 | –/7.6/9 | –/6.5/10 | 2.4 |  | –/10/18 |  | 12/15 | 0 |
+| `STL64DN4F7AG` | STMicroelectronics | PowerFLAT 5x6 dual | N | ≤40 | –/7/8.5 |  | 9.8 | 3.1 | 11.9 | 17.3 |  | 14/15 | 0 |
+| `STL76DN4LF7AG` | STMicroelectronics | PowerFLAT 5x6 dual | N | ≤40 | –/5/6 |  | 17 | 4.3 | 13.3 | 19.5 |  | 14/15 | 0 |
+| `STL7DN6LF3` | STMicroelectronics | PowerFLAT 5x6 dual | N | ≤60 | –/35/43 |  | 8.7 | 1.9 | 5.11 | 23.3 |  | 15/15 | 0 |
+| `STL8DN10LF3` | STMicroelectronics | PowerFLAT 5x6 dual | N | ≤100 | –/25/35 |  | 20.5 | 5 |  | 87 |  | 13/15 | 0 |
+| `STL8DN6LF3` | STMicroelectronics | PowerFLAT 5x6 dual | N | ≤60 | –/22.5/30 |  | 13 | 3 | 8.58 | 35 |  | 15/15 | 0 |
+| `STL8DN6LF6AG` | STMicroelectronics | PowerFLAT 5x6 dual | N | ≤60 | –/21/27 |  | 27 | 4.3 | 3.93 | 22.2 |  | 14/15 | 0 |
+| `STN1HNK60` | STMicroelectronics | SOT-223 | N | ≤600 | –/8000/8500 |  | –/7/10 | 3.7 | 1.61 | 240 |  | 13/15 | 0 |
+| `STN1NK80Z` | STMicroelectronics | SOT-223 | N | ≤800 | –/13000/16000 |  | 7.7 | 4.5 | 2.17 | 802 |  | 13/15 | 0 |
+| `STN3P6F6` | STMicroelectronics | SOT-223 | P | ≤60 | –/130/160 |  | 6.4 | 1.7 | 3.12 | 17.8 |  | 13/15 | 0 |
+| `STN4NF20L` | STMicroelectronics | SOT-223 | N | ≤200 | –/1100/1500 |  | 6.9 | 2.6 | 1.44 | 90 |  | 14/15 | 0 |
+| `STP55NF06` | STMicroelectronics | TO-220 | N | ≤60 | –/15/18 |  | –/44.5/60 | 17.5 | 14.4 | 170 |  | 14/15 | 0 |
+| `STP55NF06L` | STMicroelectronics | TO-220 | N | ≤60 | –/16/20 | –/14/18 | –/27/37 | 10 | 14.3 | 200 |  | 13/15 | 0 |
+| `STP75NF75` | STMicroelectronics | TO-220 | N | ≤75 | –/9.5/11 |  | –/117/160 | 47 | 35.2 | 660 |  | 14/15 | 0 |
+| `STS10DN3LH5` | STMicroelectronics | SO-8 | N | ≤30 | –/19/21 |  | 4.6 | 1.9 | 5.15 | 7.8 |  | 15/15 | 0 |
+| `STS1DNC45` | STMicroelectronics | SO-8 | N | ≤450 | –/4100/4500 |  | –/7/10 | 3.2 | 1.75 | 530 |  | 13/15 | 0 |
+| `STS2DNF30L` | STMicroelectronics | SO-8 | N | ≤30 | –/90/110 |  | 4.5 | 0.9 | 1.91 | 8.1 |  | 13/15 | 0 |
+| `STS4DNF60L` | STMicroelectronics | SO-8 | N | ≤60 | –/50/65 | –/45/55 | 15 | 4 | 6.75 | 85 |  | 13/15 | 0 |
+| `STS5DNF60L` | STMicroelectronics | SO-8 | N | ≤60 | –/45/55 | –/35/45 | 15 | 4 | 6.76 | 85 |  | 13/15 | 0 |
+| `STS8DN3LLH5` | STMicroelectronics | SO-8 | N | ≤30 | –/20/22 | –/15.5/19 | 5.4 | 2.1 | 7.01 | 10.5 |  | 14/15 | 0 |
+| `STS8DN6LF6AG` | STMicroelectronics | SO-8 | N | ≤60 | –/21/24 |  | 27 | 4.3 | 3.91 | 22.2 |  | 13/15 | 0 |
+| `STS8DNF3LL` | STMicroelectronics | SO-8 | N | ≤30 | –/20/24 | –/17/20 | –/12.5/17 | 4.5 | 11.5 | 17 |  | 13/15 | 0 |
+| `STW11NK100Z` | STMicroelectronics | TO-247 | N | ≤1000 | –/1100/1380 |  | –/113/162 | 60 | 20.5 | 4480 |  | 14/15 | 0 |
+| `STW20N95K5` | STMicroelectronics | TO-247 | N | ≤950 | –/275/330 |  | 48 | 32.5 | 185 | 12000 |  | 15/15 | 0 |
+| `STW70N60DM2` | STMicroelectronics | TO-247 | N | ≤600 | –/37/42 |  | 121 | 61 | 297 | 750 |  | 15/15 | 0 |
+| `BSS138 RFG` | Taiwan Semiconductor | SOT-23 | N | ≤50 | –/1200/3000 | –/1100/2500 | 1 | 0.3 | 0.3 | 4 |  | 13/15 | 0 |
+| `TQM019NH04CR` | Taiwan Semiconductor | PDFN56 | N | ≤40 | –/1.3/1.9 |  | –/89/134 | –/16/32 | 69.3 | 98 |  | 15/15 | 0 |
+| `TQM025NH04LCR` | Taiwan Semiconductor | PDFN56 | N | ≤40 | –/2.3/3.5 | –/1.8/2.5 | –/29.5/44 | –/8.7/17 | 45.3 | 57.8 |  | 15/15 | 0 |
+| `TSM080NB03CR` | Taiwan Semiconductor | PDFN56 | N | ≤30 | –/10/15 | –/5.8/8 | 10 | 5 | 4.18 | 8 |  | 15/15 | 0 |
+| `TSM130NB06CR` | Taiwan Semiconductor | PDFN56 | N | ≤60 | –/11/13 |  | 36 | 8 | 7.25 | 18 |  | 15/15 | 0 |
+| `TSM150P04LCS` | Taiwan Semiconductor | SOP-8 | P | ≤40 | –/15/21 | –/11/15 | 23 | 8.5 | 8.04 | 11 |  | 15/15 | 0 |
+| `TSM160N10LCR` | Taiwan Semiconductor | PDFN56 | N | ≤100 | –/16/20 | –/14/16 | 36 | 15 | 13.8 | 40 |  | 15/15 | 0 |
+| `TSM160P02CS` | Taiwan Semiconductor | SOP-8 | P | ≤20 | –/13/16 |  | 24 | 4 | 5.08 |  |  | 13/15 | 0 |
+| `TSM170N06CH` | Taiwan Semiconductor | TO-251 | N | ≤60 | –/17.5/20 | –/15/17 | 15 | 5 |  | 10 |  | 12/15 | 0 |
+| `TSM170N06PQ56` | Taiwan Semiconductor | PDFN56 | N | ≤60 | –/14/20 | –/12/17 | 14 | 7 | 5.33 | 9.4 |  | 15/15 | 0 |
+| `TSM180P03CS` | Taiwan Semiconductor | SOP-8 | P | ≤30 | –/14/18 |  | 14.6 | 6.3 |  |  |  | 9/15 | 0 |
+| `TSM2301ACX` | Taiwan Semiconductor | SOT-23 | P | ≤20 | –/90/130 |  | 7.2 | 1.2 |  |  |  | 10/15 | 0 |
+| `TSM2309CX` | Taiwan Semiconductor | SOT-23 | N | ≤60 | –/160/190 |  | 8.2 | 1.5 | 1.37 |  |  | 13/15 | 0 |
+| `TSM240N03CX` | Taiwan Semiconductor | SOT-23 | N | ≤30 | –/17/24 |  | 4.1 | 2.1 |  |  |  | 9/15 | 0 |
+| `TSM2N7002KCX` | Taiwan Semiconductor | SOT-23 | N | ≤60 | –/2000/4000 | –/1200/2000 | –/0.4/0.6 |  |  | 39 |  | 9/15 | 0 |
+| `TSM2NB60CH` | Taiwan Semiconductor | TO-251 | N | ≤600 | –/3900/4400 |  | 9.9 | 4.7 | 2.49 |  |  | 14/15 | 0 |
+| `TSM300NB06DCR` | Taiwan Semiconductor | PDFN56 dual | N | ≤60 | –/25/30 |  | 17 | 4 | 3.34 | 13 |  | 15/15 | 0 |
+| `TSM4800N15CX6` | Taiwan Semiconductor | SOT-26 | N | ≤150 | –/392/480 |  | 8 | 2.7 |  | 59 |  | 13/15 | 0 |
+| `TSM60NB1R4CH` | Taiwan Semiconductor | TO-251 | N | ≤600 | –/1000/1400 |  | 7.12 | 1.62 |  | 637 |  | 12/15 | 0 |
+| `TSM650P03CX` | Taiwan Semiconductor | SOT-23 | P | ≤30 | –/55/65 |  | 8 | 1.4 |  |  |  | 9/15 | 0 |
+| `TSM900N06CP` | Taiwan Semiconductor | TO-252 | N | ≤60 | –/76/90 |  | 9.3 | 1.8 |  | 14.3 |  | 12/15 | 0 |
+| `TSM900N10CP` | Taiwan Semiconductor | TO-252 | N | ≤100 | –/72/90 |  | 9.3 | 1.8 |  |  |  | 11/15 | 0 |
+| `TSM9409CS` | Taiwan Semiconductor | SOP-8 | P | ≤60 | –/125/155 |  | 6 | 1.5 |  |  |  | 10/15 | 0 |
+| `TSM9434CS` | Taiwan Semiconductor | SOP-8 | P | ≤20 | –/31/40 |  | –/12/19 | 3.3 |  | 2.84 |  | 12/15 | 0 |
+| `TSM9435CS` | Taiwan Semiconductor | SOP-8 | P | ≤30 | –/50/60 |  | 9.52 | 1.71 |  |  |  | 10/15 | 0 |
+| `TSM950N10CW` | Taiwan Semiconductor | SOT-223 | N | ≤100 | –/80/95 |  | 9.3 | 1.8 |  |  |  | 12/15 | 0 |
 | `CSD16321Q5` | Texas Instruments | Q5 | N | ≤25 | –/2.1/2.6 |  | –/14/19 | 2.5 | 36 | 33 |  | 15/15 | 1 |
+| `CSD16322Q5` | Texas Instruments | SON 5 x 6 mm | N | ≤25 | –/4.6/5.8 |  | –/6.8/9.7 | 1.3 | 17 | 19 |  | 15/15 | 1 |
+| `CSD16325Q5` | Texas Instruments | SON 5 x 6 mm | N | ≤25 | –/1.7/2.2 |  | –/18/25 | 3.5 | 43 | 63 |  | 15/15 | 1 |
+| `CSD16401Q5` | Texas Instruments | SON 5 x 6 mm | N | ≤25 | –/1.8/2.3 | –/1.3/1.6 | –/21/29 | 5.2 | 55 | 72 |  | 15/15 | 2 |
+| `CSD16403Q5A` | Texas Instruments | SON 5 x 6 mm | N | ≤25 | –/2.9/3.7 | –/2.2/2.8 | –/13.3/18 | 3.5 | 33 | 47 |  | 15/15 | 1 |
+| `CSD16404Q5A` | Texas Instruments | SON 5 x 6 mm | N | ≤25 | –/5.7/7.2 | –/4.1/5.1 | –/6.5/8.5 | 1.7 | 16 | 20 |  | 15/15 | 1 |
+| `CSD16406Q3` | Texas Instruments | SON 3.3 x 3.3 mm | N | ≤25 | –/5.9/7.4 | –/4.2/5.3 | –/5.8/8.1 | 1.5 | 13.9 | 18 |  | 15/15 | 1 |
+| `CSD16407Q5` | Texas Instruments | SON 5 x 6 mm | N | ≤25 | –/2.5/3.3 | –/1.8/2.4 | –/13.3/18 | 3.5 | 33 | 41 |  | 15/15 | 2 |
+| `CSD16409Q3` | Texas Instruments | SON 3.3 x 3.3 mm | N | ≤25 | –/9.5/12.4 | –/6.2/8.2 | –/4/5.6 | 1 | 9.1 | 13.8 |  | 15/15 | 2 |
+| `CSD16410Q5A` | Texas Instruments | SON 5 x 6 mm | N | ≤25 | –/9.6/12 | –/6.8/8.5 | –/3.9/5 | 1.1 | 10 | 14 |  | 15/15 | 1 |
+| `CSD16411Q3` | Texas Instruments | SON 3.3 x 3.3 mm | N | ≤25 | –/12/15 | –/8/10 | –/2.9/3.8 | 0.7 | 6.5 | 11.7 |  | 15/15 | 1 |
+| `CSD16412Q5A` | Texas Instruments | SON 5 x 6 mm | N | ≤25 | –/13/16 | –/9/11 | –/2.9/3.8 | 0.7 | 7 | 12 |  | 15/15 | 1 |
+| `CSD16413Q5A` | Texas Instruments | SON 5 x 6 mm | N | ≤25 | –/4.1/5.6 | –/3.1/3.9 | –/9/11.7 | 2.5 | 21 | 32 |  | 15/15 | 2 |
+| `CSD16415Q5` | Texas Instruments | SON 5 x 6 mm | N | ≤25 | –/1.5/1.8 | –/0.99/1.15 | –/21/29 | 5.2 | 55 | 72 |  | 15/15 | 1 |
+| `CSD16556Q5B` | Texas Instruments | SON 5 x 6 mm | N | ≤25 | –/1.2/1.5 | –/0.9/1.07 | –/36/47 | 12 | 45 | 84 |  | 15/15 | 1 |
 | `CSD16570Q5B` | Texas Instruments | Q5B | N | ≤25 | –/0.68/0.82 | –/0.49/0.59 | –/95/124 | 31 | 35 | 34 |  | 15/15 | 2 |
+| `CSD17302Q5A` | Texas Instruments | SON 5 x 6 mm | N | ≤30 | –/7.3/9 |  | –/5.4/7 | 1.2 | 9.5 | 15.4 |  | 15/15 | 1 |
+| `CSD17303Q5` | Texas Instruments | SON 5 x 6 mm | N | ≤30 | –/2/2.6 |  | –/18/23 | 4 | 34 | 50 |  | 15/15 | 1 |
+| `CSD17304Q3` | Texas Instruments | SON 3.3 x 3.3 mm | N | ≤30 | –/6.9/8.8 |  | –/5.1/6.6 | 1.1 | 9.9 | 14.5 |  | 15/15 | 2 |
+| `CSD17306Q5A` | Texas Instruments | SON 5 x 6 mm | N | ≤30 | –/3.3/4.2 |  | –/11.8/15.3 | 2.4 | 23 | 27 |  | 15/15 | 1 |
+| `CSD17307Q5A` | Texas Instruments | SON 5 x 6 mm | N | ≤30 | –/9.7/12.1 |  | –/4/5.2 | 1 | 7.3 | 13 |  | 15/15 | 2 |
+| `CSD17309Q3` | Texas Instruments | SON 3.3 x 3.3 mm | N | ≤30 | –/4.9/6.3 |  | –/7.5/10 | 1.7 | 15 | 30 |  | 15/15 | 1 |
+| `CSD17310Q5A` | Texas Instruments | SON 5 x 6 mm | N | ≤30 | –/4.5/5.9 |  | –/8.9/11.6 | 2.1 | 15.9 | 21 |  | 15/15 | 1 |
+| `CSD17311Q5` | Texas Instruments | SON 5 x 6 mm | N | ≤30 | –/1.8/2.3 |  | –/24/31 | 5.2 | 47 | 74 |  | 15/15 | 2 |
+| `CSD17312Q5` | Texas Instruments | SON 5 x 6 mm | N | ≤30 | –/1.4/1.7 |  | –/28/36 | 6 | 57 | 88 |  | 15/15 | 1 |
 | `CSD17313Q2` | Texas Instruments | Q2 | N | ≤30 | –/26/32 |  | –/2.1/2.7 | 0.4 | 3.8 | 6.4 |  | 15/15 | 2 |
+| `CSD17322Q5A` | Texas Instruments | SON 5 x 6 mm | N | ≤30 | –/10/12.4 |  | –/3.6/4.3 | 1.1 | 8.6 | 19.6 |  | 15/15 | 2 |
+| `CSD17327Q5A` | Texas Instruments | SON 5 x 6 mm | N | ≤30 | –/12.5/15.5 |  | –/2.8/3.4 | 0.8 | 6.8 | 10.5 |  | 15/15 | 1 |
+| `CSD17501Q5A` | Texas Instruments | SON 5 x 6 mm | N | ≤30 | –/3/3.7 | –/2.4/2.9 | –/13.2/17 | 3.5 | 35 | 46 |  | 15/15 | 2 |
+| `CSD17505Q5A` | Texas Instruments | SON 5 x 6 mm | N | ≤30 | –/3.7/4.6 | –/2.9/3.5 | –/10/13 | 2.7 | 26 | 30 |  | 15/15 | 1 |
+| `CSD17506Q5A` | Texas Instruments | SON 5 x 6 mm | N | ≤30 | –/4.2/5.3 | –/3.2/4 | –/8.3/11 | 2.3 | 23 | 33 |  | 15/15 | 1 |
+| `CSD17507Q5A` | Texas Instruments | SON 5 x 6 mm | N | ≤30 | –/11.8/16.1 | –/9/10.8 | –/2.8/3.6 | 0.7 | 7.2 | 11 |  | 15/15 | 2 |
+| `CSD17510Q5A` | Texas Instruments | SON 5 x 6 mm | N | ≤30 | –/5.4/7.3 | –/4.1/5.2 | –/6.4/8.3 | 1.9 | 16 | 25 |  | 15/15 | 1 |
+| `CSD17522Q5A` | Texas Instruments | SON 5 x 6 mm | N | ≤30 | –/10/12.4 | –/6.7/8.1 | –/3.6/4.3 | 1.1 | 8.6 | 19.6 |  | 15/15 | 1 |
+| `CSD17527Q5A` | Texas Instruments | SON 5 x 6 mm | N | ≤30 | –/12.5/15.5 | –/9.3/10.8 | –/2.8/3.4 | 0.8 | 6.8 | 10.5 |  | 15/15 | 1 |
+| `CSD17551Q3A` | Texas Instruments | SON 3.3 x 3.3 mm | N | ≤30 | –/9.6/11.8 | –/7.8/9 | –/6/7.8 | 1.5 | 7.4 | 13 |  | 15/15 | 2 |
+| `CSD17551Q5A` | Texas Instruments | SON 5 x 6 mm | N | ≤30 | –/9/11 | –/7/8.8 | –/6/7.2 | 1.4 | 7.2 | 8.7 |  | 15/15 | 2 |
+| `CSD17552Q3A` | Texas Instruments | SON 3.3 x 3.3 mm | N | ≤30 | –/6.5/8.1 | –/5.5/6 | –/9/12 | 2.3 | 11 | 17 |  | 15/15 | 2 |
+| `CSD17552Q5A` | Texas Instruments | SON 5 x 6 mm | N | ≤30 | –/6.1/7.5 | –/5.1/6.2 | –/9/12 | 2 | 11 | 20 |  | 15/15 | 1 |
+| `CSD17553Q5A` | Texas Instruments | SON 5 x 6 mm | N | ≤30 | –/3.5/4 | –/2.7/3.1 | –/17.5/21.5 | 4.7 | 19.6 | 23.8 |  | 15/15 | 1 |
+| `CSD17555Q5A` | Texas Instruments | SON 5 x 6 mm | N | ≤30 | –/2.8/3.4 | –/2.3/2.7 | –/23/28 | 5 | 25 | 31 |  | 15/15 | 1 |
+| `CSD17556Q5B` | Texas Instruments | SON 5 x 6 mm | N | ≤30 | –/1.5/1.8 | –/1.2/1.4 | –/30/39 | 7.5 | 48 | 68 |  | 15/15 | 1 |
+| `CSD17559Q5` | Texas Instruments | SON 5 x 6 mm | N | ≤30 | –/1.15/1.5 | –/0.95/1.15 | –/39/51 | 9.3 | 50 | 80 |  | 15/15 | 1 |
 | `CSD17570Q5B` | Texas Instruments | Q5B | N | ≤30 | –/0.74/0.92 | –/0.56/0.69 | –/93/121 | 34 | 40 | 34 |  | 15/15 | 2 |
 | `CSD17571Q2` | Texas Instruments | Q2 | N | ≤30 | –/24/29 | –/20/24 | –/2.4/3.1 | 0.6 | 3.4 | 2.3 |  | 15/15 | 1 |
 | `CSD17573Q5B` | Texas Instruments | Q5B | N | ≤30 | –/1.19/1.45 | –/0.84/1 | –/49/64 | 11.9 | 21 | 29 |  | 15/15 | 2 |
@@ -3546,56 +4721,221 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `CSD17577Q3AT` | Texas Instruments | Q3A | N | ≤30 | –/5.3/6.4 |  | –/13/17 | 2.8 | 6 | 8.2 | extended C2876538 | 15/15 | 2 |
 | `CSD17577Q5A` | Texas Instruments | Q5A | N | ≤30 | –/4.8/5.8 | –/3.5/4.2 | –/13/17 | 2.8 | 6 | 8.2 |  | 15/15 | 2 |
 | `CSD17578Q3A` | Texas Instruments | Q3A | N | ≤30 | –/8.2/9.4 | –/6.3/7.3 | –/7.9/10.3 | 1.7 | 4.2 | 4.4 |  | 15/15 | 2 |
+| `CSD17578Q5A` | Texas Instruments | SON 5 x 6 mm | N | ≤30 | –/7.9/9.3 | –/5.9/6.9 | –/7.9/10.3 | 2 | 4.2 | 6.5 |  | 15/15 | 1 |
 | `CSD17579Q3A` | Texas Instruments | Q3A | N | ≤30 | –/11.8/14.2 | –/8.7/10.2 | –/5.3/6.9 | 1.2 | 3 | 3.4 |  | 15/15 | 2 |
 | `CSD17579Q5A` | Texas Instruments | Q5A | N | ≤30 | –/11.6/13.3 | –/8.4/9.7 | –/5.4/7 | 1.2 | 2.9 | 4.2 |  | 15/15 | 1 |
 | `CSD17581Q3A` | Texas Instruments | Q3A | N | ≤30 | –/3.9/4.7 | –/3.2/3.8 | –/20/25 | 4 | 11.7 | 10.2 |  | 15/15 | 1 |
 | `CSD17581Q5A` | Texas Instruments | Q5A | N | ≤30 | –/3.5/4.2 | –/2.9/3.4 | –/20/25 | 4 | 11.7 | 13 |  | 15/15 | 1 |
+| `CSD18501Q5A` | Texas Instruments | SON 5 x 6 mm | N | ≤40 | –/3.3/4.3 | –/2.5/3.2 | –/20/24 | 5.9 | 48 | 70 |  | 15/15 | 1 |
+| `CSD18502KCS` | Texas Instruments | TO-220 | N | ≤40 | –/3.3/4.3 | –/2.4/2.9 | –/25/30 | 8.4 | 52 | 105 |  | 15/15 | 1 |
 | `CSD18502Q5B` | Texas Instruments | Q5B | N | ≤40 | –/2.5/3.3 | –/1.8/2.3 | –/25/33 | 8.4 | 59 | 88 |  | 15/15 | 1 |
+| `CSD18503KCS` | Texas Instruments | TO-220 | N | ≤40 | –/5.4/6.8 | –/3.6/4.5 | –/15/18 | 4.6 | 30 | 60 |  | 15/15 | 1 |
+| `CSD18503Q5A` | Texas Instruments | SON 5 x 6 mm | N | ≤40 | –/4.7/6.2 | –/3.4/4.3 | –/13/16 | 4.3 | 30 | 52 |  | 15/15 | 1 |
+| `CSD18504KCS` | Texas Instruments | TO-220 | N | ≤40 | –/8/10 | –/5.5/7 | –/9.2/12 | 3.5 | 19 | 46 |  | 15/15 | 1 |
 | `CSD18504Q5A` | Texas Instruments | Q5A | N | ≤40 | –/7.5/9.8 | –/5.3/6.6 | –/7.7/9.2 | 2.4 | 21 | 39 |  | 15/15 | 2 |
 | `CSD18509Q5B` | Texas Instruments | Q5B | N | ≤40 | –/1.3/1.7 | –/1/1.2 | –/70/91 | 17 | 39 | 40 |  | 15/15 | 2 |
+| `CSD18510KCS` | Texas Instruments | TO-220 | N | ≤40 | –/2/2.6 | –/1.4/1.7 | –/58/75 | 21 | 35 | 70 |  | 15/15 | 1 |
 | `CSD18510Q5B` | Texas Instruments | Q5B | N | ≤40 | –/1.2/1.6 | –/0.79/0.96 | –/58/75 | 21 | 35 | 31 |  | 15/15 | 2 |
+| `CSD18511KCS` | Texas Instruments | TO-220 | N | ≤40 | –/3.2/4.2 | –/2.1/2.6 | 31 | 9.7 | 20.7 | 62 |  | 15/15 | 1 |
 | `CSD18511Q5A` | Texas Instruments | Q5A | N | ≤40 | –/2.7/3.5 | –/1.9/2.3 | –/63/82 | 11.2 | 20 | 17 |  | 15/15 | 1 |
 | `CSD18512Q5B` | Texas Instruments | Q5B | N | ≤40 | –/1.8/2.3 | –/1.3/1.6 | –/37/48 | 13.3 | 23 | 22 |  | 15/15 | 1 |
 | `CSD18513Q5A` | Texas Instruments | Q5A | N | ≤40 | –/4.1/5.3 | –/2.8/3.4 | –/23/30 | 8.8 | 15 | 12 |  | 15/15 | 1 |
 | `CSD18514Q5A` | Texas Instruments | Q5A | N | ≤40 | –/6/7.9 | –/4.1/4.9 | –/14/18 | 5 | 9.2 | 8.5 |  | 15/15 | 1 |
 | `CSD18531Q5A` | Texas Instruments | Q5A | N | ≤60 | –/4.4/5.8 | –/3.5/4.6 | –/18/22 | 5.9 | 32 | 100 |  | 15/15 | 2 |
+| `CSD18532KCS` | Texas Instruments | TO-220 | N | ≤60 | –/4.2/5.3 | –/3.3/4.2 | –/21/25 | 6.9 | 52 | 127 |  | 15/15 | 1 |
 | `CSD18532Q5B` | Texas Instruments | Q5B | N | ≤60 | –/3.3/4.3 | –/2.5/3.2 | –/44/58 | 6.9 | 52 | 111 |  | 15/15 | 2 |
+| `CSD18533KCS` | Texas Instruments | TO-220 | N | ≤60 | –/6.9/9 | –/5/6.3 | –/14/17 | 3.9 | 31 | 97 |  | 15/15 | 2 |
 | `CSD18533Q5A` | Texas Instruments | Q5A | N | ≤60 | –/6.5/8.5 | –/4.7/5.9 | –/14/18 | 5.4 | 31 | 68 |  | 15/15 | 2 |
+| `CSD18534KCS` | Texas Instruments | TO-220 | N | ≤60 | –/10.2/13.3 | –/7.6/9.5 | –/9.3/12 | 3.1 | 18 | 68 |  | 15/15 | 2 |
 | `CSD18534Q5A` | Texas Instruments | Q5A | N | ≤60 | –/9.9/12.4 | –/7.8/9.8 | –/8.5/11.1 | 3.5 | 19 | 54 |  | 15/15 | 2 |
+| `CSD18535KCS` | Texas Instruments | TO-220 | N | ≤60 | –/2.3/2.9 | –/1.6/2 | –/63/81 | 10.4 | 140 | 214 |  | 15/15 | 0 |
+| `CSD18536KCS` | Texas Instruments | TO-220 | N | ≤60 | –/1.7/2.2 | –/1.3/1.6 | –/108/140 | 14 | 230 | 323 |  | 15/15 | 1 |
+| `CSD18537NKCS` | Texas Instruments | TO-220 | N | ≤60 | –/14/18 | –/11/14 | –/14/18 | 2.3 | 25 | 77 |  | 15/15 | 2 |
 | `CSD18537NQ5A` | Texas Instruments | Q5A | N | ≤60 | –/13/17 | –/10/13 | –/14/18 | 2.3 | 25 | 54 |  | 15/15 | 2 |
 | `CSD18540Q5B` | Texas Instruments | Q5B | N | ≤60 | –/2.6/3.3 | –/1.8/2.2 | –/20/26 | 6.7 | 83 | 145 |  | 15/15 | 2 |
+| `CSD18542KTT` | Texas Instruments | TO-263 | N | ≤60 | –/4/5.1 | –/3.3/4 | –/21/27 | 6.9 | 63 | 148 |  | 15/15 | 1 |
 | `CSD18543Q3A` | Texas Instruments | Q3A | N | ≤60 | –/12/15.6 | –/8.1/9.9 | –/5.6/7.3 | 1.7 | 24 | 37 |  | 15/15 | 2 |
 | `CSD18563Q5A` | Texas Instruments | Q5A | N | ≤60 | –/8.6/10.8 | –/5.7/6.8 | –/7.3/9.5 | 2.9 | 36 | 63 |  | 15/15 | 1 |
+| `CSD19501KCS` | Texas Instruments | TO-220 | N | ≤80 | –/6.2/7.9 | –/5.5/6.6 | –/38/50 | 5.8 | 98 | 230 |  | 15/15 | 1 |
 | `CSD19502Q5B` | Texas Instruments | Q5B | N | ≤80 | –/3.8/4.8 | –/3.4/4.1 | –/48/62 | 8.6 | 130 | 275 |  | 15/15 | 2 |
+| `CSD19503KCS` | Texas Instruments | TO-220 | N | ≤80 | –/8.8/10.9 | –/7.6/9.2 | –/28/36 | 5.4 | 71 | 119 |  | 15/15 | 1 |
 | `CSD19531Q5A` | Texas Instruments | Q5A | N | ≤100 | –/6/7.8 | –/5.3/6.4 | –/37/48 | 6.6 | 97 | 226 |  | 15/15 | 2 |
 | `CSD19532Q5B` | Texas Instruments | Q5B | N | ≤100 | –/4.6/5.7 | –/4/4.9 | –/48/62 | 8.7 | 128 | 249 |  | 15/15 | 2 |
 | `CSD19533Q5A` | Texas Instruments | Q5A | N | ≤100 | –/8.7/11.1 | –/7.8/9.4 | –/27/35 | 4.9 | 75 | 163 |  | 15/15 | 2 |
 | `CSD19534Q5A` | Texas Instruments | Q5A | N | ≤100 | –/14.1/17.6 | –/12.6/15.1 | –/17/22 | 3.2 | 44 | 134 |  | 15/15 | 2 |
+| `CSD19535KTT` | Texas Instruments | TO-263 | N | ≤100 | –/3.2/4.1 | –/2.8/3.4 | –/75/98 | 11 | 210 | 435 |  | 15/15 | 2 |
+| `CSD19536KTT` | Texas Instruments | TO-263 | N | ≤100 | –/2.2/2.8 | –/2/2.4 | –/118/153 | 17 | 335 | 548 |  | 15/15 | 2 |
 | `CSD19537Q3` | Texas Instruments | Q3 | N | ≤100 | –/13.8/16.6 | –/12.1/14.5 | –/16/21 | 2.9 | 44 | 134 |  | 15/15 | 2 |
 | `CSD19538Q3A` | Texas Instruments | Q3A | N | ≤100 | –/58/72 | –/49/59 | 4.3 | 0.8 | 12.3 | 94 |  | 15/15 | 1 |
 | `CSD25310Q2` | Texas Instruments | Q2 | P | ≤20 | –/19.9/23.9 |  | –/3.6/4.7 | 0.5 | 5 | 9.2 |  | 15/15 | 1 |
 | `CSD25402Q3A` | Texas Instruments | Q3A | P | ≤20 | –/7.7/8.9 |  | –/7.5/9.7 | 1.1 | 7.6 | 10.3 |  | 15/15 | 1 |
 | `CSD25404Q3` | Texas Instruments | Q3 | P | ≤20 | –/5.5/6.5 |  | –/10.8/14.1 | 2.2 | 9 | 20.5 |  | 15/15 | 2 |
+| `CSD85301Q2` | Texas Instruments | SON 2 x 2 mm | N | ≤20 | –/23/27 |  | –/4.2/5.4 | 1 | 1.3 | 7.2 |  | 14/15 | 1 |
+| `CSD87502Q2` | Texas Instruments | SON 2 x 2 mm | N | ≤30 | –/35.5/42 | –/27/32.4 | –/2.2/2.9 | 0.5 | 1.4 | 4 |  | 14/15 | 1 |
+| `CSD88537ND` | Texas Instruments | SO-8 | N | ≤60 | –/15/19 | –/12.5/15 | –/14/18 | 2.3 | 25 | 50 |  | 14/15 | 0 |
+| `CSD88539ND` | Texas Instruments | SO-8 | N | ≤60 | –/27/34 | –/23/28 | –/7.2/9.4 | 1.1 | 9.6 | 37 |  | 14/15 | 0 |
+| `SSM3J328R` | Toshiba | SOT-23F | P | ≤20 | –/24.9/29.8 |  | 12.8 | 3 | 1.95 |  |  | 11/15 | 0 |
 | `SSM3J332R,LF` | Toshiba | SOT-23F | P | ≤30 | –/42.5/50 | –/36/42 | 8.2 | 2.2 | 2.03 |  |  | 11/15 | 0 |
 | `SSM3J334R,LF` | Toshiba | SOT-23F | P | ≤30 | –/80/105 | –/54/71 | 5.9 | 1.2 | 1.22 |  |  | 11/15 | 0 |
+| `SSM3J356R` | Toshiba | SOT-23F | P | ≤60 | –/240/300 |  | 8.3 | 1.7 |  |  |  | 8/15 | 0 |
 | `SSM3J358R,LF` | Toshiba | SOT-23F | P | ≤20 | –/19.3/25.3 |  | 38.5 | 3.6 |  |  |  | 8/15 | 0 |
+| `SSM3K09FU` | Toshiba | SC-70 | N | ≤30 | –/500/700 |  |  |  | 0.121 |  |  | 8/15 | 0 |
+| `SSM3K318R` | Toshiba | SOT-23F | N | ≤60 | –/83.5/107 |  | 7 | 2.2 |  |  |  | 8/15 | 0 |
+| `SSM3K329R` | Toshiba | SOT-23F | N | ≤30 | –/96/126 |  | 1.5 | 0.6 | 0.917 |  |  | 11/15 | 0 |
+| `SSM3K333R` | Toshiba | SOT-23F | N | ≤30 | –/25.7/42 | –/18.7/28 | 3.4 | 1 | 1.88 |  |  | 11/15 | 0 |
+| `SSM3K336R` | Toshiba | SOT-23F | N | ≤30 | –/67/95 |  | 1.7 | 0.7 |  |  |  | 8/15 | 0 |
+| `SSM3K339R` | Toshiba | SOT-23F | N | ≤40 | –/155/198 |  | 1.1 | 0.5 |  |  |  | 8/15 | 0 |
+| `SSM3K35CTC` | Toshiba | CST3C | N | ≤20 | –/750/1100 |  | 0.34 | 0.16 |  |  |  | 8/15 | 0 |
+| `SSM3K361R` | Toshiba | SOT-23F | N | ≤100 | –/65/92 | –/51/69 | 3.2 | 1.5 |  |  |  | 8/15 | 0 |
+| `SSM3K36MFV` | Toshiba | VESM | N | ≤20 | –/510/660 |  | 1.23 | 0.63 | 0.178 |  |  | 11/15 | 0 |
+| `SSM3K7002KFU` | Toshiba | SC-70 | N | ≤60 | –/1200/1750 | –/1050/1500 | –/0.39/0.6 | 0.11 |  |  |  | 8/15 | 0 |
+| `SSM6J507NU` | Toshiba | UDFN6 | P | ≤30 | –/19/28 | –/14/20 | –/13.6/20.4 | 5.8 |  |  |  | 8/15 | 0 |
+| `SSM6N15AFE` | Toshiba | ES6 dual | N | ≤30 | –/2300/3600 |  |  |  | 0.0336 |  |  | 8/15 | 0 |
+| `SSM6N16FU` | Toshiba | US6 dual | N | ≤20 | –/1500/3000 |  |  |  |  |  |  | 6/15 | 0 |
+| `SSM6N35AFU` | Toshiba | US6 dual | N | ≤20 | –/750/1100 |  | 0.34 | 0.16 |  |  |  | 8/15 | 0 |
+| `SSM6N36TU` | Toshiba | UF6 dual | N | ≤20 | –/510/660 |  | 1.23 | 0.63 | 0.178 |  |  | 11/15 | 0 |
+| `SSM6N40TU` | Toshiba | UF6 dual | N | ≤30 | –/96/122 |  | 5.1 | 1.2 | 0.849 |  |  | 11/15 | 0 |
+| `SSM6N44FE` | Toshiba | ES6 dual | N | ≤30 | –/2200/4000 |  |  |  |  |  |  | 6/15 | 0 |
+| `SSM6N55NU` | Toshiba | UDFN6 dual | N | ≤30 | –/48/64 | –/33/46 | 2.5 | 0.5 |  |  |  | 8/15 | 0 |
+| `SSM6N56FE` | Toshiba | ES6 dual | N | ≤20 | –/186/235 |  | 1 | 0.4 |  |  |  | 8/15 | 0 |
 | `SSM6N58NU,LF` | Toshiba | UDFN6 | N | ≤30 | –/67/84 |  | 1.8 | 0.8 |  |  |  | 8/15 | 0 |
+| `SSM6N62TU` | Toshiba | UF6 dual | N | ≤20 | –/67/85 |  | 2 | 0.6 |  |  |  | 8/15 | 0 |
+| `SSM6N67NU` | Toshiba | UDFN6 dual | N | ≤30 | –/30/39.1 |  | 3.2 | 0.7 |  |  |  | 8/15 | 0 |
+| `SSM6N7002CFU` | Toshiba | US6 dual | N | ≤60 | –/3200/4700 | –/2800/3900 | –/0.27/0.35 | 0.08 |  |  |  | 8/15 | 0 |
+| `SSM6N7002KFU` | Toshiba | US6 dual | N | ≤60 | –/1200/1750 | –/1050/1500 | –/0.39/0.6 | 0.11 |  |  |  | 8/15 | 0 |
+| `SSM6N813R` | Toshiba | TSOP6F dual | N | ≤100 | –/110/154 | –/88/112 | 3.6 | 0.9 |  |  |  | 8/15 | 0 |
+| `SSM6P49NU` | Toshiba | UDFN6 dual | P | ≤20 | –/44/56 | –/36/45 | 6.74 | 1.5 |  |  |  | 8/15 | 0 |
+| `T2N7002AK` | Toshiba | SOT-23 | N | ≤60 | –/3200/4700 | –/2800/3900 | –/0.27/0.35 | 0.08 | 0.0497 |  |  | 11/15 | 0 |
+| `T2N7002BK` | Toshiba | SOT-23 | N | ≤60 | –/1200/1750 | –/1050/1500 | –/0.39/0.6 | 0.11 |  |  |  | 8/15 | 0 |
+| `TK10A80E` | Toshiba | TO-220SIS | N | ≤800 | –/700/1000 |  | 46 | 18 |  | 12000 |  | 11/15 | 0 |
+| `TK5A90E` | Toshiba | TO-220SIS | N | ≤900 | –/2500/3100 |  | 20 | 10 |  | 6500 |  | 11/15 | 0 |
+| `TK6A80E` | Toshiba | TO-220SIS | N | ≤800 | –/1350/1700 |  | 32 | 12 |  | 8000 |  | 11/15 | 0 |
+| `TK7A90E` | Toshiba | TO-220SIS | N | ≤900 | –/1600/2000 |  | 32 | 12 |  | 8000 |  | 11/15 | 0 |
+| `TPH2R608NH` | Toshiba | SOP-8 Advance | N | ≤75 | –/2.1/2.6 |  | 72 | 18 |  |  |  | 10/15 | 0 |
+| `TPHR8504PL` | Toshiba | SOP-8 Advance | N | ≤40 | –/1/1.4 | –/0.7/0.85 | 49 | 12.4 | 85.4 | 93 |  | 12/15 | 0 |
+| `TPN2R304PL` | Toshiba | TSON8 Advance | N | ≤40 | –/2.8/4 | –/1.8/2.3 | 19.4 | 6.2 | 27 | 30 |  | 12/15 | 0 |
 | `TPH1R403NL` | Toshiba Electronic Devices & Storage | SOP Advance | N | ≤30 | –/1.7/2.1 | –/1.2/1.4 | 20 | 4.3 | 50.1 |  | extended C83440 | 13/15 | 0 |
 | `TPN2R703NL` | Toshiba Electronic Devices & Storage | TSON Advance | N | ≤30 | –/3.3/4.1 | –/2.2/2.7 | 9.5 | 2.3 | 23.7 |  | extended C5307666 | 13/15 | 0 |
+| `100N03A(UMW)` | UMW | TO-252 | N | ≤30 | –/3.8/4.9 |  | 41 | 11 |  | 7.2 |  | 12/15 | 0 |
+| `15N10(UMW)` | UMW | TO-252 | N | ≤100 | –/95/110 |  | 19.2 | 6.1 |  |  |  | 10/15 | 0 |
+| `20N06(UMW)` | UMW | TO-252 | N | ≤60 | –/23/35 |  | 25 | 6.5 |  | 45 |  | 11/15 | 0 |
+| `30N06(UMW)` | UMW | TO-252 | N | ≤60 | –/23/29 |  | 25 | 6.5 |  | 45 |  | 11/15 | 0 |
+| `50N06(UMW)` | UMW | TO-252 | N | ≤60 | –/12/17 |  | 50 | 15 |  | 42 |  | 11/15 | 0 |
+| `AO3400A(UMW)` | UMW | SOT-23 | N | ≤30 | –/20/31 | –/17/27 | –/9.7/12 | 3.1 | 2.35 | –/8.9/12 |  | 15/15 | 0 |
+| `AO3401A(UMW)` | UMW | SOT-23 | P | ≤30 | ≤65 | ≤50 | 9.4 | 3 | 2.33 | 11.2 |  | 15/15 | 0 |
+| `AO3404A(UMW)` | UMW | SOT-23 | N | ≤30 | –/18/25 |  | –/6.78/8.1 | 3.12 |  | –/7.4/10 |  | 12/15 | 0 |
+| `AO3407A(UMW)` | UMW | SOT-23 | P | ≤30 | –/52/65 | –/37/48 | 14.3 | 3.1 | 2.45 | 15 |  | 13/15 | 0 |
+| `AO4407A(UMW)` | UMW | SO-8 | P | ≤30 | –/14.7/18.5 | –/9.5/11.5 | –/20/30 | 10 | 7.46 | 25 |  | 14/15 | 0 |
+| `AO4435(UMW)` | UMW | SO-8 | P | ≤30 | –/25/32 | –/15/20 | –/18/29 | 10 | 7.5 | 18 |  | 13/15 | 0 |
+| `AO4485(UMW)` | UMW | SO-8 | P | ≤40 | –/16/20 | –/12.5/15 | 18.6 | 8.6 | 8.56 | 47 |  | 14/15 | 0 |
+| `AO4828(UMW)` | UMW | SO-8 | N | ≤60 | –/30/36 |  | 50 | 16 |  | 43 |  | 10/15 | 0 |
+| `BSS138(UMW)` | UMW | SOT-23 | N | ≤50 | ≤2500 |  |  |  |  |  |  | 6/15 | 0 |
+| `FDN304P(UMW)` | UMW | SOT-23 | P | ≤20 | –/36/52 |  | 12 | 2 |  |  |  | 11/15 | 0 |
+| `FDN340P(UMW)` | UMW | SOT-23 | P | ≤20 | –/52/70 |  | 8 | 2.2 |  |  |  | 10/15 | 0 |
+| `IRLML6401TR(UMW)` | UMW | SOT-23 | P | ≤12 | ≤50 |  | –/10/15 | –/2.6/3.9 | 2.5 | –/8/12 |  | 13/15 | 0 |
+| `IRLR7843TR(UMW)` | UMW | TO-252 | N | ≤30 | –/3.2/4 | –/2.6/3.3 | –/34/50 | 12 | 21 | –/36/54 |  | 14/15 | 0 |
+| `SI2308A(UMW)` | UMW | SOT-23 | N | ≤60 | –/65/80 |  | –/4.8/10 | 1 | 2.08 |  |  | 13/15 | 0 |
+| `SI2309A(UMW)` | UMW | SOT-23 | P | ≤60 | ≤340 |  | –/5.4/12 | 0.92 |  |  |  | 11/15 | 0 |
+| `SI2310A(UMW)` | UMW | SOT-23 | N | ≤60 | –/77/95 | –/67/80 | –/6/10 | 3 |  | 26 |  | 10/15 | 0 |
+| `SI2318A(UMW)` | UMW | SOT-23 | N | ≤40 | ≤36 |  | –/5.8/9 | 0.9 | 1.85 | –/7/14 |  | 13/15 | 0 |
+| `SI2319A(UMW)` | UMW | SOT-23 | P | ≤40 | ≤50 |  | –/11.5/17 | 3.3 |  |  |  | 10/15 | 0 |
+| `IRF510PBF` | Vishay | TO-220AB | N | ≤100 | ≤540 |  | ≤8.3 | ≤3.8 | 3.32 | –/440/880 |  | 14/15 | 0 |
+| `IRF740PBF` | Vishay | TO-220AB | N | ≤400 | ≤550 |  | ≤63 | ≤32 |  | –/3800/8200 |  | 12/15 | 0 |
+| `SI7232DN-T1-GE3` | Vishay | PowerPAK 1212-8 dual | N | ≤20 | –/13.5/16.4 |  | –/12/18 | 1.3 | 2.69 | –/15/25 |  | 15/15 | 0 |
+| `SQJB90EP-T1_GE3` | Vishay | PowerPAK SO-8L dual | N | ≤80 | –/17.9/21.5 |  | –/14/25 | 3 | 15.6 |  |  | 14/15 | 0 |
 | `SQS401EN-T1_BE3` | Vishay | PowerPAK 1212-8 | P | ≤40 | –/20/29 |  | –/17.7/21.2 | –/8.1/9.7 | 8.2 |  |  | 14/15 | 0 |
+| `SUD50P04-08-GE3` | Vishay | TO-252 | P | ≤40 | –/9.7/11.7 | –/6.7/8.1 | –/60/90 | 27 | 20.3 | –/33/50 |  | 15/15 | 0 |
+| `SUD50P06-15-GE3` | Vishay | TO-252 | P | ≤60 | –/12/15 |  | –/110/165 | 28 | 22.7 |  |  | 13/15 | 0 |
+| `Si1024X-T1-GE3` | Vishay | SOT-563 | N | ≤20 | –/410/700 |  | 0.75 | 0.225 | 0.219 |  |  | 12/15 | 0 |
 | `Si1308EDL-T1-GE3` | Vishay | SOT-323 | N | ≤30 | –/120/144 | –/110/132 | –/1.4/2.1 | 0.5 |  | –/3/6 |  | 12/15 | 0 |
+| `Si1922EDH-T1-GE3` | Vishay | SOT-363 | N | ≤20 | –/165/198 |  | –/0.9/1.8 | 0.2 |  | –/2/4 |  | 11/15 | 0 |
+| `Si2300DS-T1-GE3` | Vishay | SOT-23 | N | ≤30 | –/55/68 |  | –/3/4.5 | 0.5 | 1.02 | –/5/10 |  | 14/15 | 0 |
 | `Si2301CDS-T1-GE3` | Vishay | SOT-23 | P | ≤20 | –/90/112 |  | –/5.5/10 | 1.3 | 1.34 | –/25/50 |  | 14/15 | 0 |
 | `Si2302CDS-T1-GE3` | Vishay | SOT-23 | N | ≤20 | –/45/57 |  | –/3.5/5.5 | 0.45 | 0.744 | –/2/4 |  | 14/15 | 0 |
 | `Si2302DDS-T1-GE3` | Vishay | SOT-23 | N | ≤20 | –/45/57 |  | –/3.5/5.5 | 0.45 | 0.744 | –/2/4 |  | 14/15 | 0 |
 | `Si2305CDS-T1-GE3` | Vishay | SOT-23 | P | ≤8 | –/28/35 |  | –/12/18 | 3.1 | 2.12 | –/14/25 |  | 14/15 | 0 |
+| `Si2306BDS-T1-GE3` | Vishay | SOT-23 | N | ≤30 | –/38/47 |  | –/6/9 | 0.6 | 1.43 | –/6/10 |  | 14/15 | 0 |
+| `Si2308CDS-T1-GE3` | Vishay | SOT-23 | N | ≤60 | –/160/200 | –/120/144 | –/1.05/2.1 | 0.17 | 2.25 | –/53/80 |  | 14/15 | 0 |
+| `Si2312CDS-T1-GE3` | Vishay | SOT-23 | N | ≤20 | –/26.5/31.8 |  | –/8.8/14 | 0.7 | 1.55 | –/5/10 |  | 14/15 | 0 |
+| `Si2315BDS-T1-E3` | Vishay | SOT-23 | P | ≤12 | –/40/50 |  | –/8/15 | 2.3 | 2.46 |  |  | 12/15 | 0 |
+| `Si2318CDS-T1-GE3` | Vishay | SOT-23 | N | ≤40 | –/41/51 | –/35/42 | –/2.9/6 | 0.9 | 1.85 | –/7/14 |  | 14/15 | 0 |
 | `Si2319CDS-T1-GE3` | Vishay | SOT-23 | P | ≤40 | –/64/77 |  | –/13.6/21 | 3.2 | 2.56 | –/9/18 |  | 14/15 | 0 |
 | `Si2323DS-T1-GE3` | Vishay | SOT-23 | P | ≤20 | –/31/39 |  | –/12.5/19 | 3.3 | 3.09 |  |  | 12/15 | 0 |
+| `Si2325DS-T1-GE3` | Vishay | SOT-23 | P | ≤150 | –/1000/1200 |  | –/7.7/12 | 2.5 | 1.28 | –/90/135 |  | 14/15 | 0 |
+| `Si2333CDS-T1-GE3` | Vishay | SOT-23 | P | ≤12 | –/28.5/35 |  | –/15/25 | 3.8 | 3.31 | –/20/40 |  | 14/15 | 0 |
+| `Si2333DDS-T1-GE3` | Vishay | SOT-23 | P | ≤12 | –/23/28 |  | –/14/21 | 3.6 |  | –/8/16 |  | 11/15 | 0 |
+| `Si2333DS-T1-E3` | Vishay | SOT-23 | P | ≤12 | –/25/32 |  | –/11.5/18 | 3.2 | 3.72 |  |  | 12/15 | 0 |
+| `Si2347DS-T1-GE3` | Vishay | SOT-23 | P | ≤30 | –/50/68 | –/33/42 | –/6.9/10.4 | 2.1 | 1.95 | –/5/10 |  | 13/15 | 0 |
+| `Si4202DY-T1-GE3` | Vishay | SO-8 | N | ≤30 | –/13.8/17 | –/11.5/14 | –/5.4/8 | 1.6 | 3.55 | –/5.5/11 |  | 13/15 | 0 |
+| `Si4401FDY-T1-GE3` | Vishay | SO-8 | P | ≤40 | –/15/18.3 | –/11.8/14.2 | –/31/47 | 10 | 7.89 | –/16/32 |  | 14/15 | 0 |
 | `Si4425DDY-T1-GE3` | Vishay | SO-8 | P | ≤30 | –/13.7/16.5 | –/8.1/9.8 | –/53/80 | 13 | 10.9 | –/10/20 |  | 14/15 | 0 |
+| `Si4925DDY-T1-GE3` | Vishay | SO-8 | P | ≤30 | –/33/41 | –/24/29 | –/15/25 | 7.5 | 5.57 | –/22/40 |  | 14/15 | 0 |
+| `Si4948BEY-T1-GE3` | Vishay | SO-8 | P | ≤60 | –/100/120 |  | –/14.5/22 | 3.7 | 3.53 |  |  | 13/15 | 0 |
+| `Si5935CDC-T1-GE3` | Vishay | 1206-8 ChipFET | P | ≤20 | –/83/100 |  | –/6.2/9.3 | 1.75 | 1.52 | –/13/20 |  | 14/15 | 0 |
+| `Si7137DP-T1-GE3` | Vishay | PowerPAK SO-8 | P | ≤20 | –/2/2.5 | –/1.6/1.95 | –/188/282 | 46 | 37.3 | –/105/160 |  | 15/15 | 0 |
+| `Si7234DP-T1-GE3` | Vishay | PowerPAK SO-8 dual | N | ≤12 | –/2.8/3.4 |  | –/37/56 | 7.2 | 11.8 | –/30/45 |  | 15/15 | 0 |
+| `Si7272DP-T1-GE3` | Vishay | PowerPAK SO-8 dual | N | ≤30 | –/10.3/12.4 | –/7.6/9.3 | –/8.2/13 | 2.7 | 4.62 | –/15/25 |  | 15/15 | 0 |
+| `Si7461DP-T1-GE3` | Vishay | PowerPAK SO-8 | P | ≤60 | –/11.5/14.5 |  | –/121/190 | 32 | 26.8 |  |  | 14/15 | 0 |
 | `Si7613DN-T1-GE3` | Vishay | PowerPAK 1212-8 | P | ≤20 | –/11/14 | –/7.2/8.7 | –/58/87 | 7.6 | 8.24 | –/20/30 |  | 15/15 | 0 |
+| `Si7617DN-T1-GE3` | Vishay | PowerPAK 1212-8 | P | ≤30 | –/18.5/22.2 | –/10.3/12.3 | –/20.5/31 | 11 | 8.97 | –/30/45 |  | 15/15 | 0 |
+| `Si9407BDY-T1-GE3` | Vishay | SO-8 | P | ≤60 | –/126/150 | –/100/120 | –/8/12 | 3.7 | 3.5 | –/35/60 |  | 14/15 | 0 |
+| `SiA415DJ-T1-GE3` | Vishay | PowerPAK SC-70-6L | P | ≤20 | –/29/35 |  | –/15/23 | 5 | 3.83 | –/21/35 |  | 15/15 | 0 |
+| `SiA436DJ-T1-GE3` | Vishay | PowerPAK SC-70-6L | N | ≤8 | –/7.8/9.4 |  | –/15/23 | 0.9 | 3.06 | –/1/4 |  | 15/15 | 0 |
+| `SiA441DJ-T1-GE3` | Vishay | PowerPAK SC-70-6L | P | ≤40 | –/53/65 | –/39/47 | –/11/17 | 5.2 | 3.88 | –/22/50 |  | 15/15 | 0 |
+| `SiA906EDJ-T1-GE3` | Vishay | PowerPAK SC-70-6L dual | N | ≤20 | –/37/46 |  | –/3.5/5.5 | 0.75 | 0.946 | –/8/20 |  | 15/15 | 0 |
+| `SiA931DJ-T1-GE3` | Vishay | PowerPAK SC-70-6L dual | P | ≤30 | –/77/100 | –/52/65 | –/4.1/6.2 | 1.5 | 1.17 | –/8/20 |  | 15/15 | 0 |
+| `SiHF15N60E-GE3` | Vishay | TO-220F | N | ≤600 | –/230/280 |  | –/39/78 | 17 | 69.1 | –/4000/8000 |  | 15/15 | 0 |
+| `SiHG22N60AE-GE3` | Vishay | TO-247 | N | ≤600 | –/156/180 |  | –/48/96 | 25 | 108 | –/4900/9800 |  | 15/15 | 0 |
+| `SiHP065N60E-GE3` | Vishay | TO-220AB | N | ≤600 | –/57/65 |  | –/49/74 | 15 | 257 | –/7100/14200 |  | 15/15 | 0 |
+| `SiR626DP-T1-RE3` | Vishay | PowerPAK SO-8 | N | ≤60 | –/1.4/1.7 |  | –/68/102 | 8.2 | 68 | –/64/128 |  | 15/15 | 0 |
+| `SiR680LDP-T1-RE3` | Vishay | PowerPAK SO-8 | N | ≤80 | –/2.92/3.55 | –/2.33/2.8 | –/40.5/62 | 8.8 | 73 | –/77/154 |  | 15/15 | 0 |
+| `SiR882ADP-T1-GE3` | Vishay | PowerPAK SO-8 | N | ≤100 | –/7.2/8.7 |  | –/39.5/60 | 8.3 | –/61/92 | –/54/105 |  | 15/15 | 0 |
+| `SiS412DN-T1-GE3` | Vishay | PowerPAK 1212-8 | N | ≤30 | –/24/30 | –/20/24 | –/3.8/6 | 1.1 | 2.3 | –/7/12 |  | 15/15 | 0 |
+| `SiSS23DN-T1-GE3` | Vishay | PowerPAK 1212-8S | P | ≤20 | –/3.5/4.5 |  | –/93/140 | 21 | 20 | –/15/30 |  | 15/15 | 0 |
+| `TP0610K-T1-GE3` | Vishay | SOT-23 | P | ≤60 | ≤6000 |  | 1.7 | 0.46 | 0.288 |  |  | 12/15 | 0 |
 | `SiRA04DP-T1-GE3` | Vishay Siliconix | PowerPAK SO-8 single | N | ≤30 | –/2.5/3.1 | –/1.8/2.15 | –/22.5/34 | 4 | 30.5 | –/24/48 | extended C469519 | 15/15 | 2 |
 | `SiSA04DN-T1-GE3` | Vishay Siliconix | PowerPAK 1212-8 Single | N | ≤30 | –/2.5/3.1 | –/1.8/2.15 | –/22.5/34 | 4 | 30.5 | –/24/48 | extended C142571 | 15/15 | 0 |
+| `WNM2021` | Will Semiconductor | SOT-323 | N | ≤20 | –/220/310 |  | 1.15 | 0.23 | 0.212 |  |  | 13/15 | 0 |
+| `WNM2046C` | Will Semiconductor | DFN1006-3 | N | ≤20 | –/420/600 |  | 1.07 | 0.14 | 0.124 |  |  | 13/15 | 0 |
+| `WNM3003` | Will Semiconductor | SOT-23 | N | ≤30 | –/33/47 |  | 11.6 | 3 | 1.8 |  |  | 13/15 | 0 |
+| `WNM3040` | Will Semiconductor | PDFN 3.3 x 3.3 mm | N | ≤30 | –/12/15 |  | 10.6 | 2.1 | 2.14 |  |  | 14/15 | 0 |
+| `WNM3057` | Will Semiconductor | PDFN 3.3 x 3.3 mm | N | ≤30 | –/3.1/4 |  | 32.5 | 5.3 | 7.44 |  |  | 14/15 | 0 |
+| `WNM6001` | Will Semiconductor | SOT-23 | N | ≤60 | –/1400/2000 |  | 1.2 | 0.12 | 0.244 |  |  | 13/15 | 0 |
+| `WNM6002` | Will Semiconductor | SOT-323 | N | ≤60 | –/1400/2000 |  | 1.2 | 0.12 | 0.244 |  |  | 13/15 | 0 |
+| `WNM6006` | Will Semiconductor | PDFN 5x6 mm | N | ≤60 | –/2.5/3.4 |  | 42 | 7.5 | 75.5 |  |  | 14/15 | 0 |
+| `WPM2341` | Will Semiconductor | SOT-23-3 | P | ≤20 | –/52/61 |  | –/8/13 | 2.2 | 1.12 |  |  | 12/15 | 0 |
+| `WPM3021` | Will Semiconductor | SO-8 | P | ≤30 | –/11/15 |  | 38 | 6.5 | 7.32 |  |  | 12/15 | 0 |
+| `WPM3028` | Will Semiconductor | DFN 3x3 mm | P | ≤30 | –/11/15 |  | 38 | 6.5 |  |  |  | 12/15 | 0 |
+| `WPM3033` | Will Semiconductor | PDFN 3x3 mm | P | ≤30 | –/5.7/7.5 |  | 58.2 | 11.5 | 11.3 | 28 |  | 15/15 | 0 |
+| `WPM3407` | Will Semiconductor | SOT-23-3 | P | ≤30 | –/36/46 |  | 13/18/23 | 3/3.8/4.5 | 2.83 | 14 |  | 14/15 | 0 |
+| `WSD045N10DN56` | Winsok | DFN 5x6 mm | N | ≤100 | –/3.5/4.5 |  | 98 | 28 |  | 85 |  | 12/15 | 0 |
+| `WSD20L70DN33` | Winsok | DFN 3.3 x 3.3 mm | P | ≤20 | –/6.7/7.9 |  | –/70/100 | 18.4 |  | 495 |  | 12/15 | 0 |
+| `WSD3042DN56` | Winsok | DFN 5x6 mm | N | ≤30 | –/9.6/12 | –/9/10.8 | –/11/12 | 3.4 | 2.87 | 5.6 |  | 15/15 | 0 |
+| `WSD30L120DN56` | Winsok | DFN 5x6 mm | P | ≤30 | –/2.9/3.6 |  | 135 | 36 |  | 16 |  | 12/15 | 0 |
+| `WSD4062DN56` | Winsok | DFN 5x6 mm | N | ≤40 | –/7/10.5 |  | –/76/91 | –/15.5/18.6 | 4.58 |  |  | 14/15 | 0 |
+| `WSD40L60DN56` | Winsok | DFN 5x6 mm | P | ≤40 | –/14/21 | –/10/14 | 35 | 13 |  | 24 |  | 13/15 | 0 |
+| `WSD40P10DN56` | Winsok | DFN 5x6 mm | P | ≤100 | –/78/95 |  | 44 | 6 |  |  |  | 11/15 | 0 |
+| `WSD6040DN56` | Winsok | DFN 5x6 mm | N | ≤60 | –/14/17.5 |  | 42 | 9.6 | 7.55 | 33 |  | 15/15 | 0 |
+| `WSD70N06GDN33` | Winsok | DFN 3.3 x 3.3 mm | N | ≤60 | –/7.5/10 |  | 17 | 3.3 |  | 35 |  | 12/15 | 0 |
+| `WSD75N12GDN56` | Winsok | DFN 5x6 mm | N | ≤120 | –/6/6.8 |  | 61.4 | 14.1 |  | 250 |  | 12/15 | 0 |
+| `WSF15P10` | Winsok | TO-252 | P | ≤100 | –/150/190 |  | 13.7 | 3.8 | 1.7 |  |  | 13/15 | 0 |
+| `WSP4882` | Winsok | SO-8 | N | ≤30 | –/28/32 | –/20/26 | –/6/8.4 | 2.5 | 1.91 | 3.5 |  | 15/15 | 0 |
+| `WSP4984` | Winsok | SO-8 | N | ≤40 | –/17.7/21 | –/15/20 | 10/13.6/16 | 3.8/6.4/9 |  |  |  | 9/15 | 0 |
+| `WST03P06` | Winsok | SOT-23 | P | ≤60 | –/110/150 | –/88/110 | 6.3 | 1.8 |  |  |  | 10/15 | 0 |
+| `WST3052` | Winsok | SOT-323 | N | ≤30 | –/50/60 |  | –/4/8.4 | –/1.5/2.9 | 1.09 | 3.7 |  | 15/15 | 0 |
+| `WST4040` | Winsok | SOT-23 | N | ≤40 | –/50/60 | –/35/50 | –/6.5/12.5 | –/1.65/4.2 | 1.06 | 70 |  | 15/15 | 0 |
+| `WST4041` | Winsok | SOT-23 | P | ≤40 | –/30/40 |  | 9.5 | 2 |  |  |  | 12/15 | 0 |
 | `WSD3075DN56` | Winsok Semiconductor | DFN5X6-8 | N | ≤30 | –/11/14 | –/6.5/8.5 | –/12.6/17.6 | –/5.1/7.1 | 3.82 | 2 | extended C2758430 | 15/15 | 1 |
 | `WSD4070DN33` | Winsok Semiconductor | DFN3X3-8L | N | ≤40 | –/5.3/7.6 | –/4.5/5.5 | 12.9 | 6 | 16.83 |  | extended C719095 | 14/15 | 1 |
+| `C2M0080120D` | Wolfspeed | TO-247-3 | N | ≤1200 | –/80/98 |  | 71 | 29 | 131 | 152 |  | 15/15 | 0 |
+| `C3M0021120K` | Wolfspeed | TO-247-4 | N | ≤1200 | –/21/28.8 |  | 162 | 50 | 286 | 928 |  | 15/15 | 0 |
+| `C3M0040120K` | Wolfspeed | TO-247-4 | N | ≤1200 | –/40/53.5 |  | 99 | 28 | 169 | 850 |  | 15/15 | 0 |
+| `C3M0060065D` | Wolfspeed | TO-247-3 | N | ≤650 | 42/60/79 |  | 46 | 14 | 69.9 | 190 |  | 15/15 | 0 |
+| `C3M0065090J` | Wolfspeed | TO-263-7 | N | ≤900 | –/65/78 |  | 30 | 9 | 79.1 | 215 |  | 15/15 | 0 |
+| `C3M0065100K` | Wolfspeed | TO-247-4 | N | ≤1000 | –/65/78 |  | 37 | 16 | 77.6 | 251 |  | 15/15 | 0 |
+| `C3M0075120J` | Wolfspeed | TO-263-7 | N | ≤1200 | –/75/90 |  | 48 | 12 | 91.6 | 109 |  | 15/15 | 0 |
+| `C3M0075120K` | Wolfspeed | TO-247-4 | N | ≤1200 | –/75/90 |  | 53 | 18 | 90.3 | 254 |  | 15/15 | 0 |
+| `C3M0280090J` | Wolfspeed | TO-263-7 | N | ≤900 | –/320/360 |  | 10 | 2 | 25.5 | 39 |  | 15/15 | 0 |
 | `NCEP3040Q` | Wuxi NCE Power Co., Ltd | DFN3.3X3.3-8L | N | ≤30 | –/9.5/11 | –/6.8/7.1 | 7.24 | 2.1 | 8.23 | 19 | extended C502961 | 14/15 | 1 |
 | `NCE3010S` | Wuxi NCE Power Semiconductor Co., Ltd | SOP-8 | N | ≤30 | –/11/16 | –/8/12 | 11.4 | 3.5 | 7.23 |  | extended C126152 | 13/15 | 1 |
 | `NCE3020Q` | Wuxi NCE Power Semiconductor Co., Ltd | DFN3.3X3.3-8L | N | ≤30 | –/8.8/12 | –/6.8/8 | 9.9 | 3.9 | 5.03 | 10 | extended C918240 | 14/15 | 1 |
@@ -3603,28 +4943,548 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `NCEP3065QU` | Wuxi NCE Power Semiconductor Co., Ltd | DFN3.3X3.3-8L | N | ≤30 | 2.5/3/3.6 | 1.6/1.9/2.3 | 17.1 | –/5.1/7.7 | 20.98 | 21 | extended C502964 | 15/15 | 1 |
 | `NCEP40T11G` | Wuxi NCE Power Semiconductor Co., Ltd | DFN5X6-8L | N | ≤40 | –/3.3/3.9 | –/2.4/2.8 | 28 | 9.5 | 26.34 | ≤68 | extended C182465 | 14/15 | 1 |
 
-### Bipolar transistors (87)
+### Bipolar transistors (970)
 
 | MPN | Maker | Package | type | VCEO V | IC A | hFE | at A | VCE(sat) V | at A | fT MHz | Cob pF | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `BC846BS (Amsem)` | Amsem | SOT-363 | NPN | ≤65 | ≤0.1 | 200/–/450 | 0.002 | ≤0.1 | 0.01 | 100 | 1.5 |  | 13/21 | 0 |
+| `BC847BS (Amsem)` | Amsem | SOT-363 | NPN | ≤45 | ≤0.2 | 200/–/450 | 0.002 | ≤0.25 | 0.01 | 200 | 2 |  | 13/21 | 0 |
+| `2N2222A (Blue Rocket)` | BLUE ROCKET | TO-92 | NPN | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.3 | 0.15 | ≥300 | ≤8 |  | 11/21 | 0 |
 | `2N2907A` | Blue Rocket | TO-92 | PNP | ≤60 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥200 | ≤30 |  | 11/21 | 0 |
+| `2SB772 (Blue Rocket)` | BLUE ROCKET | TO-126F | PNP | ≤30 | ≤3 | 60/160/400 | 1 | –/0.3/0.5 | 2 | 80 | 55 |  | 11/21 | 0 |
+| `2SD882 (Blue Rocket)` | BLUE ROCKET | TO-126F | NPN | ≤30 | ≤3 | 60/160/400 | 1 | –/0.3/0.5 | 2 | 90 | 45 |  | 11/21 | 0 |
+| `3CA1837 (Blue Rocket)` | BLUE ROCKET | TO-220F | PNP | ≤230 | ≤1 | 100/–/320 | 0.1 | ≤1.5 | 0.5 | 70 | 30 |  | 12/21 | 0 |
+| `BC337 (Blue Rocket)` | BLUE ROCKET | TO-92 | NPN | ≤45 | ≤0.8 | 100/–/600 | 0.1 | ≤0.7 | 0.5 | 100 | 12 |  | 12/21 | 0 |
+| `DTC114EKA (BLUE ROCKET)` | BLUE ROCKET | SOT-23 | NPN | ≤50 | ≤0.1 | ≥30 | 0.005 | ≤0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `DTC124EKA (BLUE ROCKET)` | BLUE ROCKET | SOT-23 | NPN | ≤50 | ≤0.1 | ≥56 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `MJD340 (Blue Rocket)` | BLUE ROCKET | TO-252 | NPN | ≤300 | ≤0.5 | 30/–/240 | 0.05 | ≤1 | 0.05 |  |  |  | 9/21 | 0 |
+| `MJD350 (Blue Rocket)` | BLUE ROCKET | TO-252 | PNP | ≤300 | ≤0.5 | 30/–/240 | 0.05 |  |  |  |  |  | 6/21 | 0 |
+| `MJD42C (Blue Rocket)` | BLUE ROCKET | TO-252 | PNP | ≤100 | ≤6 | 15/–/75 | 3 | ≤1.5 | 6 | ≥3 |  |  | 11/21 | 0 |
+| `MMBT2222A (BLUE ROCKET)` | BLUE ROCKET | SOT-23 | NPN | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.3 | 0.15 | ≥300 | ≤8 |  | 11/21 | 0 |
+| `MPSA42 (Blue Rocket)` | BLUE ROCKET | TO-92 | NPN | ≤300 | ≤0.5 | ≥40 | 0.01 | ≤0.5 | 0.02 | ≥50 | ≤3 |  | 11/21 | 0 |
+| `MPSA44 (Blue Rocket)` | BLUE ROCKET | TO-92 | NPN | ≤400 | ≤0.3 | 50/–/200 | 0.01 | ≤0.5 | 0.01 |  | ≤7 |  | 10/21 | 0 |
+| `TIP127 (Blue Rocket)` | BLUE ROCKET | TO-220 | PNP | ≤100 | ≤5 | ≥1000 | 3 | ≤2 | 3 |  | ≤300 |  | 11/21 | 0 |
+| `2SC2712 (BORN)` | BORN | SOT-23 | NPN | ≤50 | ≤0.15 | 70/–/700 | 0.002 | –/0.1/0.25 | 0.1 | ≥80 | –/2/3.5 |  | 11/21 | 0 |
+| `FMMT619 (BORN)` | BORN | SOT-23 | NPN | ≤50 | ≤2 | ≥300 | 0.2 | ≤0.22 | 2 | ≥100 | ≤20 |  | 14/21 | 0 |
+| `KRC103S (BORN)` | BORN | SOT-23 | NPN | ≤50 | ≤0.1 | ≥70 | 0.01 | ≤0.3 | 0.01 | 200 |  |  | 10/21 | 0 |
+| `SS8550 (BORN)` | BORN | SOT-23 | PNP | ≤25 | ≤1 | 120/–/400 | 0.1 | ≤0.5 | 0.8 | ≥100 | ≤20 |  | 13/21 | 0 |
+| `2N2219A` | Central Semiconductor | TO-39 | NPN | ≤40 | ≤0.8 | 100/–/300 | 0.15 | ≤0.3 | 0.15 | ≥300 | ≤8 |  | 12/21 | 0 |
+| `2N2221 (Central)` | Central Semiconductor | TO-18 | NPN | ≤30 | ≤0.8 | 40/–/120 | 0.15 | ≤0.4 | 0.15 | ≥250 | ≤8 |  | 14/21 | 0 |
+| `2N2222 (Central)` | Central Semiconductor | TO-18 | NPN | ≤30 | ≤0.8 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥250 | ≤8 |  | 14/21 | 0 |
+| `2N3053 (Central)` | Central Semiconductor | TO-39 | NPN | ≤40 | ≤0.7 | 50/–/250 | 0.15 | ≤1.4 | 0.15 | ≥100 | ≤15 |  | 13/21 | 0 |
+| `2N3053A (Central)` | Central Semiconductor | TO-39 | NPN | ≤60 | ≤0.7 | 50/–/250 | 0.15 | ≤0.3 | 0.15 | ≥100 | ≤15 |  | 13/21 | 0 |
+| `2N3054 (Central)` | Central Semiconductor | TO-66 | NPN | ≤55 | ≤4 | 25/–/150 | 0.5 | ≤1 | 0.5 | ≥3 |  |  | 11/21 | 0 |
+| `2N3054A (Central)` | Central Semiconductor | TO-66 | NPN | ≤55 | ≤4 | 25/–/150 | 0.5 | ≤1 | 0.5 | ≥3 |  |  | 11/21 | 0 |
+| `2N3055 (Central)` | Central Semiconductor | TO-3 | NPN | ≤60 | ≤15 | 20/–/70 | 4 | ≤1.1 | 4 | ≥2.5 |  |  | 11/21 | 0 |
+| `2N3903 (Central)` | Central Semiconductor | TO-92 | NPN | ≤40 | ≤0.2 | 50/–/200 | 0.01 | ≤0.2 | 0.01 | ≥250 | ≤4 |  | 14/21 | 0 |
+| `2N3904 (Central)` | Central Semiconductor | TO-92 | NPN | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.2 | 0.01 | ≥300 | ≤4 |  | 14/21 | 0 |
+| `2N4033 (Central)` | Central Semiconductor | TO-39 | PNP | ≤80 | ≤1 | 100/–/300 | 0.1 | ≤0.15 | 0.15 | 100/–/400 | ≤20 |  | 16/21 | 0 |
+| `2N4400 (Central)` | Central Semiconductor | TO-92 | NPN | ≤40 | ≤0.6 | 50/–/150 | 0.15 | ≤0.4 | 0.15 | ≥200 | ≤6.5 |  | 13/21 | 0 |
+| `2N4401 (Central)` | Central Semiconductor | TO-92 | NPN | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥250 | ≤6.5 |  | 13/21 | 0 |
+| `2N5179 (Central)` | Central Semiconductor | TO-72 | NPN | ≤12 | ≤0.05 | 25/–/250 | 0.003 | ≤0.4 | 0.01 | 900/–/2000 | ≤1 |  | 13/21 | 0 |
+| `2N918 (Central)` | Central Semiconductor | TO-72 | NPN | ≤15 | ≤0.05 | ≥20 | 0.003 | ≤0.4 | 0.01 | ≥600 | ≤1.7 |  | 14/21 | 0 |
+| `BC107A (Central)` | Central Semiconductor | TO-18 | NPN | ≤45 | ≤0.2 | 110/–/220 | 0.002 | ≤0.6 | 0.1 | ≥150 | ≤4.5 |  | 13/21 | 0 |
+| `BC107B (Central)` | Central Semiconductor | TO-18 | NPN | ≤45 | ≤0.2 | 200/–/450 | 0.002 | ≤0.6 | 0.1 | ≥150 | ≤4.5 |  | 13/21 | 0 |
+| `BC108B (Central)` | Central Semiconductor | TO-18 | NPN | ≤25 | ≤0.2 | 200/–/450 | 0.002 | ≤0.6 | 0.1 | ≥150 | ≤4.5 |  | 13/21 | 0 |
+| `BC108C (Central)` | Central Semiconductor | TO-18 | NPN | ≤25 | ≤0.2 | 420/–/800 | 0.002 | ≤0.6 | 0.1 | ≥150 | ≤4.5 |  | 13/21 | 0 |
+| `BC109B (Central)` | Central Semiconductor | TO-18 | NPN | ≤25 | ≤0.2 | 200/–/450 | 0.002 | ≤0.6 | 0.1 | ≥150 | ≤4.5 |  | 13/21 | 0 |
+| `BC109C (Central)` | Central Semiconductor | TO-18 | NPN | ≤25 | ≤0.2 | 420/–/800 | 0.002 | ≤0.6 | 0.1 | ≥150 | ≤4.5 |  | 13/21 | 0 |
+| `CMKT3904` | Central Semiconductor | SOT-363 | NPN | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.2 | 0.01 | ≥300 | ≤4 |  | 16/21 | 0 |
+| `CMKT3906` | Central Semiconductor | SOT-363 | PNP | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.25 | 0.01 | ≥250 | ≤4.5 |  | 16/21 | 0 |
+| `CMPT2222A` | Central Semiconductor | SOT-23 | NPN | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.3 | 0.15 | ≥300 | ≤8 |  | 16/21 | 0 |
+| `CMPT2907A` | Central Semiconductor | SOT-23 | PNP | ≤60 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥200 | ≤8 |  | 16/21 | 0 |
+| `CMPT491E` | Central Semiconductor | SOT-23 | NPN | ≤60 | ≤1 | 200/–/600 | 0.5 | ≤0.2 | 0.5 | ≥150 | ≤10 |  | 14/21 | 0 |
+| `CMPT5401E` | Central Semiconductor | SOT-23 | PNP | ≤220 | ≤0.6 | 100/–/300 | 0.01 | ≤0.1 | 0.01 | 100/–/300 | ≤6 |  | 13/21 | 0 |
+| `CMPT6427` | Central Semiconductor | SOT-23 | NPN | ≤40 | ≤0.5 | 20000/–/200000 | 0.1 | ≤1.2 | 0.05 | ≥130 | ≤7 |  | 15/21 | 0 |
+| `CMPT918` | Central Semiconductor | SOT-23 | NPN | ≤15 | ≤0.05 | ≥20 | 0.003 | ≤0.4 | 0.01 | ≥600 | ≤1.7 |  | 14/21 | 0 |
+| `CMUT5551` | Central Semiconductor | SOT-523 | NPN | ≤160 | ≤0.6 | 80/–/250 | 0.01 | ≤0.15 | 0.01 | 100/–/300 | ≤6 |  | 13/21 | 0 |
+| `CXT2222A` | Central Semiconductor | SOT-89 | NPN | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.3 | 0.15 | ≥300 | ≤8 |  | 16/21 | 0 |
+| `CXT5401` | Central Semiconductor | SOT-89 | PNP | ≤150 | ≤0.6 | 60/–/240 | 0.01 | ≤0.2 | 0.01 | 100/–/300 | ≤6 |  | 13/21 | 0 |
+| `CXT5551` | Central Semiconductor | SOT-89 | NPN | ≤160 | ≤0.6 | 80/–/250 | 0.01 | ≤0.15 | 0.01 | 100/–/300 | ≤6 |  | 13/21 | 0 |
+| `CXTA42` | Central Semiconductor | SOT-89 | NPN | ≤300 | ≤0.5 | ≥40 | 0.01 | ≤0.5 | 0.02 | ≥50 | ≤3 |  | 13/21 | 0 |
+| `CXTA92` | Central Semiconductor | SOT-89 | PNP | ≤300 | ≤0.5 | ≥40 | 0.01 | ≤0.5 | 0.02 | ≥50 | ≤6 |  | 13/21 | 0 |
+| `CZT122` | Central Semiconductor | SOT-223 | NPN | ≤100 | ≤5 | ≥1000 | 3 | ≤2 | 3 | ≥4 | ≤200 |  | 14/21 | 0 |
+| `CZT127` | Central Semiconductor | SOT-223 | PNP | ≤100 | ≤5 | ≥1000 | 3 | ≤2 | 3 | ≥4 | ≤300 |  | 14/21 | 0 |
+| `CZT2222A` | Central Semiconductor | SOT-223 | NPN | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.3 | 0.15 | ≥300 | ≤8 |  | 16/21 | 0 |
+| `CZT2907A` | Central Semiconductor | SOT-223 | PNP | ≤60 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥200 | ≤8 |  | 16/21 | 0 |
+| `CZT2955` | Central Semiconductor | SOT-223 | PNP | ≤60 | ≤6 | 20/–/70 | 4 | ≤1.1 | 4 | ≥2.5 |  |  | 13/21 | 0 |
+| `CZT3019` | Central Semiconductor | SOT-223 | NPN | ≤80 | ≤1 | 100/–/300 | 0.15 | ≤0.2 | 0.15 | 100/–/400 | ≤12 |  | 14/21 | 0 |
+| `CZT3055` | Central Semiconductor | SOT-223 | NPN | ≤60 | ≤6 | 20/–/70 | 4 | ≤1.1 | 4 | ≥2.5 |  |  | 13/21 | 0 |
+| `CZT4033` | Central Semiconductor | SOT-223 | PNP | ≤80 | ≤1 | 100/–/300 | 0.1 | ≤0.15 | 0.15 | ≥100 | ≤20 |  | 13/21 | 0 |
+| `CZT5401` | Central Semiconductor | SOT-223 | PNP | ≤150 | ≤0.6 | 60/–/240 | 0.01 | ≤0.2 | 0.01 | 100/–/300 | ≤6 |  | 13/21 | 0 |
+| `CZT5551` | Central Semiconductor | SOT-223 | NPN | ≤160 | ≤0.6 | 80/–/250 | 0.01 | ≤0.15 | 0.01 | 100/–/300 | ≤6 |  | 14/21 | 0 |
+| `CZT853` | Central Semiconductor | SOT-223 | NPN | ≤100 | ≤6 | 100/200/300 | 2 | –/0.135/0.17 | 2 | 190 | 38 |  | 13/21 | 0 |
+| `CZT953` | Central Semiconductor | SOT-223 | PNP | ≤100 | ≤5 | 100/200/300 | 1 | –/0.17/0.22 | 2 | 150 | 45 |  | 13/21 | 0 |
+| `CZT955` | Central Semiconductor | SOT-223 | PNP | ≤140 | ≤4 | 100/220/300 | 1 | –/0.085/0.12 | 1 | 200 | 33 |  | 14/21 | 0 |
+| `MJ2955 (Central)` | Central Semiconductor | TO-3 | PNP | ≤60 | ≤15 | 20/–/70 | 4 | ≤1.1 | 4 | ≥2.5 |  |  | 11/21 | 0 |
+| `MJE13005 (Central)` | Central Semiconductor | TO-220 | NPN | ≤400 | ≤4 | 8/–/40 | 2 | ≤0.6 | 2 | ≥4 | 130 |  | 15/21 | 0 |
+| `TIP31 (Central)` | Central Semiconductor | TO-220 | NPN | ≤40 | ≤3 | ≥25 | 1 | ≤1.2 | 3 | ≥3 |  |  | 13/21 | 0 |
+| `TIP31A (Central)` | Central Semiconductor | TO-220 | NPN | ≤60 | ≤3 | ≥25 | 1 | ≤1.2 | 3 | ≥3 |  |  | 13/21 | 0 |
+| `TIP31B (Central)` | Central Semiconductor | TO-220 | NPN | ≤80 | ≤3 | ≥25 | 1 | ≤1.2 | 3 | ≥3 |  |  | 13/21 | 0 |
+| `TIP31C (Central)` | Central Semiconductor | TO-220 | NPN | ≤100 | ≤3 | ≥25 | 1 | ≤1.2 | 3 | ≥3 |  |  | 13/21 | 0 |
+| `TIP32 (Central)` | Central Semiconductor | TO-220 | PNP | ≤40 | ≤3 | ≥25 | 1 | ≤1.2 | 3 | ≥3 |  |  | 13/21 | 0 |
+| `TIP32A (Central)` | Central Semiconductor | TO-220 | PNP | ≤60 | ≤3 | ≥25 | 1 | ≤1.2 | 3 | ≥3 |  |  | 13/21 | 0 |
+| `TIP32B (Central)` | Central Semiconductor | TO-220 | PNP | ≤80 | ≤3 | ≥25 | 1 | ≤1.2 | 3 | ≥3 |  |  | 13/21 | 0 |
+| `TIP32C (Central)` | Central Semiconductor | TO-220 | PNP | ≤100 | ≤3 | ≥25 | 1 | ≤1.2 | 3 | ≥3 |  |  | 13/21 | 0 |
+| `TIP41 (Central)` | Central Semiconductor | TO-220 | NPN | ≤40 | ≤6 | 15/–/75 | 3 | ≤1.5 | 6 | ≥3 |  |  | 12/21 | 0 |
+| `TIP41A (Central)` | Central Semiconductor | TO-220 | NPN | ≤60 | ≤6 | 15/–/75 | 3 | ≤1.5 | 6 | ≥3 |  |  | 12/21 | 0 |
+| `TIP41B (Central)` | Central Semiconductor | TO-220 | NPN | ≤80 | ≤6 | 15/–/75 | 3 | ≤1.5 | 6 | ≥3 |  |  | 12/21 | 0 |
+| `TIP41C (Central)` | Central Semiconductor | TO-220 | NPN | ≤100 | ≤6 | 15/–/75 | 3 | ≤1.5 | 6 | ≥3 |  |  | 12/21 | 0 |
+| `TIP42 (Central)` | Central Semiconductor | TO-220 | PNP | ≤40 | ≤6 | 15/–/75 | 3 | ≤1.5 | 6 | ≥3 |  |  | 12/21 | 0 |
+| `TIP42A (Central)` | Central Semiconductor | TO-220 | PNP | ≤60 | ≤6 | 15/–/75 | 3 | ≤1.5 | 6 | ≥3 |  |  | 12/21 | 0 |
+| `TIP42B (Central)` | Central Semiconductor | TO-220 | PNP | ≤80 | ≤6 | 15/–/75 | 3 | ≤1.5 | 6 | ≥3 |  |  | 12/21 | 0 |
+| `TIP42C (Central)` | Central Semiconductor | TO-220 | PNP | ≤100 | ≤6 | 15/–/75 | 3 | ≤1.5 | 6 | ≥3 |  |  | 12/21 | 0 |
+| `FMMT619-G` | Comchip | SOT-23 | NPN | ≤50 | ≤2 | ≥300 | 0.2 | ≤0.22 | 2 | ≥100 | ≤20 |  | 17/21 | 0 |
+| `BC857BS-7-F` | Diodes Incorporated | SOT-363 | PNP | ≤45 | ≤0.1 | 220/–/475 | 0.002 | ≤0.1 | 0.01 | ≥100 | –/2/3 |  | 17/21 | 0 |
+| `BC857BV-7` | Diodes Incorporated | SOT-563 | PNP | ≤45 | ≤0.1 | 220/290/475 | 0.002 | ≤0.1 | 0.01 | ≥100 | ≤4.5 |  | 15/21 | 0 |
+| `BCM857BS-7-F` | Diodes Incorporated | SOT-363 | PNP | ≤45 | ≤0.1 | 220/–/475 | 0.002 | ≤0.1 | 0.01 | ≥100 | –/2/3 |  | 15/21 | 0 |
+| `BCX5616QTA` | Diodes Incorporated | SOT-89 | NPN | ≤80 | ≤1 | 100/–/250 | 0.15 | ≤0.5 | 0.5 | ≥150 | ≤25 |  | 17/21 | 0 |
+| `DDC114EH-7` | Diodes Incorporated | SOT-563 | NPN | ≤50 | ≤0.1 | ≥30 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 11/21 | 0 |
+| `DDC114YH-7` | Diodes Incorporated | SOT-563 | NPN | ≤50 | ≤0.1 | ≥68 | 0.01 | –/0.1/0.3 | 0.005 | 250 |  |  | 11/21 | 0 |
+| `DDC123JH-7` | Diodes Incorporated | SOT-563 | NPN | ≤50 | ≤0.1 | ≥80 | 0.01 | –/0.1/0.3 | 0.005 | 250 |  |  | 11/21 | 0 |
+| `DDC124EH-7` | Diodes Incorporated | SOT-563 | NPN | ≤50 | ≤0.1 | ≥56 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 11/21 | 0 |
+| `DDC143EH-7` | Diodes Incorporated | SOT-563 | NPN | ≤50 | ≤0.1 | ≥20 | 0.01 | –/0.1/0.3 | 0.01 | 250 |  |  | 11/21 | 0 |
+| `DDC144EH-7` | Diodes Incorporated | SOT-563 | NPN | ≤50 | ≤0.1 | ≥68 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 11/21 | 0 |
+| `DDTC114ECA-7-F` | Diodes Incorporated | SOT-23 | NPN | ≤50 | ≤0.1 | ≥30 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 11/21 | 0 |
+| `DDTC115ECA-7-F` | Diodes Incorporated | SOT-23 | NPN | ≤50 | ≤0.1 | ≥82 | 0.005 | –/0.1/0.3 | 0.005 | 250 |  |  | 11/21 | 0 |
+| `DDTC123ECA-7-F` | Diodes Incorporated | SOT-23 | NPN | ≤50 | ≤0.1 | ≥20 | 0.02 | –/0.1/0.3 | 0.01 | 250 |  |  | 11/21 | 0 |
+| `DDTC124ECA-7-F` | Diodes Incorporated | SOT-23 | NPN | ≤50 | ≤0.1 | ≥56 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 11/21 | 0 |
+| `DDTC143ECA-7-F` | Diodes Incorporated | SOT-23 | NPN | ≤50 | ≤0.1 | ≥20 | 0.01 | –/0.1/0.3 | 0.01 | 250 |  |  | 11/21 | 0 |
+| `DDTC144ECA-7-F` | Diodes Incorporated | SOT-23 | NPN | ≤50 | ≤0.1 | ≥68 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 11/21 | 0 |
+| `DMMT3904W-7-F` | Diodes Incorporated | SOT-363 | NPN | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.2 | 0.01 | ≥300 | ≤4 |  | 16/21 | 0 |
 | `DMMT5401-7-F` | Diodes Incorporated | SOT-26 | PNP | ≤150 | ≤0.2 | 60/–/240 | 0.01 | ≤0.2 | 0.01 | 100/–/300 | ≤6 |  | 16/21 | 0 |
+| `DZT2222A` | Diodes Incorporated | SOT-223 | NPN | ≤40 | ≤0.6 | 100/229/300 | 0.15 | –/0.11/0.3 | 0.15 | ≥300 | ≤8 |  | 16/21 | 0 |
+| `FMMT458TA` | Diodes Incorporated | SOT-23 | NPN | ≤400 | ≤0.225 | 100/–/300 | 0.05 | ≤0.2 | 0.02 | ≥50 | ≤5 |  | 14/21 | 0 |
+| `FMMT491ATA` | Diodes Incorporated | SOT-23 | NPN | ≤40 | ≤1 | 300/–/900 | 0.5 | ≤0.3 | 0.5 | ≥150 | ≤10 |  | 14/21 | 0 |
+| `FMMT493TA` | Diodes Incorporated | SOT-23 | NPN | ≤100 | ≤1 | 100/–/300 | 0.25 | ≤0.3 | 0.5 | ≥150 | ≤10 |  | 14/21 | 0 |
+| `FMMT494QTA` | Diodes Incorporated | SOT-23 | NPN | ≤120 | ≤1 | 100/–/300 | 0.25 | ≤0.2 | 0.25 | ≥100 | ≤10 |  | 14/21 | 0 |
+| `FMMT495TA` | Diodes Incorporated | SOT-23 | NPN | ≤150 | ≤1 | 100/–/300 | 0.25 | ≤0.2 | 0.25 | ≥100 | ≤10 |  | 14/21 | 0 |
+| `FMMT560TA` | Diodes Incorporated | SOT-23 | PNP | ≤500 | ≤0.15 | 80/–/300 | 0.05 | ≤0.2 | 0.02 | ≥60 | ≤8 |  | 14/21 | 0 |
+| `FMMT591ATA` | Diodes Incorporated | SOT-23 | PNP | ≤40 | ≤1 | 300/–/800 | 0.1 | ≤0.2 | 0.1 | ≥150 | ≤10 |  | 16/21 | 0 |
+| `FMMT593TA` | Diodes Incorporated | SOT-23 | PNP | ≤100 | ≤1 | 100/–/300 | 0.5 | ≤0.2 | 0.25 | ≥50 | ≤10 |  | 14/21 | 0 |
+| `FMMT624TA` | Diodes Incorporated | SOT-23 | NPN | ≤125 | ≤1 | 300/450/– | 0.2 | –/0.07/0.15 | 0.5 | 100/155/– | –/7/15 |  | 14/21 | 0 |
+| `FMMT718TA` | Diodes Incorporated | SOT-23 | PNP | ≤20 | ≤1.5 | 300/450/– | 0.1 | –/0.13/0.2 | 1 | 150/180/– | –/34/43 |  | 14/21 | 0 |
+| `FMMT723TA` | Diodes Incorporated | SOT-23 | PNP | ≤100 | ≤1 | 300/450/– | 0.1 | –/0.125/0.2 | 0.5 | 150/200/– | –/13/20 |  | 14/21 | 0 |
+| `FZT1051ATA` | Diodes Incorporated | SOT-223 | NPN | ≤40 | ≤5 | 270/450/1200 | 1 | –/0.085/0.12 | 1 | 155 | –/27/40 |  | 14/21 | 0 |
+| `FZT649TA` | Diodes Incorporated | SOT-223 | NPN | ≤25 | ≤3 | 100/200/300 | 1 | –/0.12/0.3 | 1 | 150/240/– | –/25/50 |  | 14/21 | 0 |
+| `FZT651TA` | Diodes Incorporated | SOT-223 | NPN | ≤60 | ≤3 | 100/200/300 | 0.5 | –/0.12/0.3 | 1 | 140/175/– | ≤30 |  | 14/21 | 0 |
+| `FZT653TA` | Diodes Incorporated | SOT-223 | NPN | ≤100 | ≤2 | 100/200/300 | 0.5 | –/0.13/0.3 | 1 | 140/175/– | ≤30 |  | 15/21 | 0 |
+| `FZT753TA` | Diodes Incorporated | SOT-223 | PNP | ≤100 | ≤2 | 100/200/300 | 0.5 | –/0.17/0.3 | 1 | 100/140/– | ≤30 |  | 14/21 | 0 |
+| `FZT851TA` | Diodes Incorporated | SOT-223 | NPN | ≤60 | ≤6 | 100/200/300 | 2 | ≤0.05 | 0.1 | 130 | 45 |  | 14/21 | 0 |
+| `FZT853TA` | Diodes Incorporated | SOT-223 | NPN | ≤100 | ≤6 | 100/200/300 | 2 | –/0.014/0.05 | 0.1 | 130 | 35 |  | 17/21 | 0 |
+| `MJD340 (Diodes)` | Diodes Incorporated | TO-252 | NPN | ≤300 | ≤0.5 | 30/–/240 | 0.05 | ≤0.5 | 0.1 | ≥10 |  |  | 13/21 | 0 |
+| `MMBT2222A-7-F` | Diodes Incorporated | SOT-23 | NPN | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.3 | 0.15 | ≥300 | ≤8 |  | 19/21 | 0 |
+| `MMBT3904-7-F` | Diodes Incorporated | SOT-23 | NPN | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.2 | 0.01 | ≥300 | ≤4 |  | 18/21 | 0 |
+| `MMBT4401-7-F` | Diodes Incorporated | SOT-23 | NPN | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥250 | ≤6.5 |  | 19/21 | 0 |
+| `MMBTA42-7-F` | Diodes Incorporated | SOT-23 | NPN | ≤300 | ≤0.5 | ≥40 | 0.01 | ≤0.5 | 0.02 | ≥50 | ≤3 |  | 13/21 | 0 |
+| `MMDT3904-7-F` | Diodes Incorporated | SOT-363 | NPN | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.2 | 0.01 | ≥300 | ≤4 |  | 19/21 | 0 |
+| `ZTX851` | Diodes Incorporated | TO-92 | NPN | ≤60 | ≤5 | 100/200/300 | 2 | –/0.1/0.15 | 2 | 130 | 45 |  | 17/21 | 0 |
+| `ZTX853` | Diodes Incorporated | TO-92 | NPN | ≤100 | ≤4 | 100/200/300 | 2 | –/0.1/0.15 | 2 | 130 | 35 |  | 17/21 | 0 |
+| `ZTX855` | Diodes Incorporated | TO-92 | NPN | ≤150 | ≤4 | 100/200/300 | 1 | –/0.06/0.1 | 1 | 90 | 22 |  | 14/21 | 0 |
+| `ZTX857` | Diodes Incorporated | TO-92 | NPN | ≤300 | ≤3 | 100/200/300 | 0.5 | –/0.05/0.1 | 0.5 | 80 | 11 |  | 14/21 | 0 |
+| `ZXTN2010GTA` | Diodes Incorporated | SOT-223 | NPN | ≤60 | ≤6 | 100/200/300 | 2 | –/0.045/0.06 | 1 | 130 | 31 |  | 17/21 | 0 |
+| `ZXTN2010ZTA` | Diodes Incorporated | SOT-89 | NPN | ≤60 | ≤5 | 100/200/300 | 2 | –/0.035/0.055 | 1 | 130 | 31 |  | 17/21 | 0 |
+| `ZXTN2011GTA` | Diodes Incorporated | SOT-223 | NPN | ≤100 | ≤6 | 100/200/300 | 2 | –/0.05/0.065 | 1 | 130 | 26 |  | 17/21 | 0 |
+| `ZXTN2018FQTA` | Diodes Incorporated | SOT-23 | NPN | ≤60 | ≤5 | 100/200/300 | 2 | –/0.035/0.045 | 1 | 130 | 28 |  | 17/21 | 0 |
+| `ZXTN2031FTA` | Diodes Incorporated | SOT-23 | NPN | ≤50 | ≤5 | 200/350/560 | 0.5 | –/0.03/0.04 | 1 | 125 | 29 |  | 19/21 | 0 |
+| `ZXTN25060BFHTA` | Diodes Incorporated | SOT-23 | NPN | ≤60 | ≤3.5 | 100/200/300 | 0.01 | –/0.05/0.065 | 1 | 185 | –/11.5/20 |  | 16/21 | 0 |
+| `ZXTP2012ZTA` | Diodes Incorporated | SOT-89 | PNP | ≤60 | ≤4.3 | 100/200/300 | 2 | –/0.05/0.065 | 1 | 120 | 48 |  | 14/21 | 0 |
+| `ZXTP2041FTA` | Diodes Incorporated | SOT-23 | PNP | ≤40 | ≤1 | 300/–/800 | 0.1 | ≤0.5 | 1 | 150/300/– | ≤10 |  | 16/21 | 0 |
+| `FZT651TA-DW` | DOWO | SOT-223 | NPN | ≤60 | ≤3 | ≥75 | 0.5 | ≤0.3 | 1 | ≥140 | ≤30 |  | 13/21 | 0 |
+| `MPSA42 (EIC)` | EIC | TO-92 | NPN | ≤300 | ≤0.5 | ≥40 | 0.01 | ≤0.5 | 0.02 | ≥50 | ≤3 |  | 11/21 | 0 |
+| `S9013 (ElecSuper)` | ElecSuper | SOT-23 | NPN | ≤25 | ≤0.5 | 120/–/400 | 0.05 | ≤0.6 | 0.5 | ≥150 | ≤8 |  | 13/21 | 0 |
+| `BC846A (FOSAN)` | FOSAN | SOT-23 | NPN | ≤65 | ≤0.1 | 110/180/220 | 0.002 | ≤0.5 | 0.1 | ≥100 | 4.5 |  | 12/21 | 0 |
+| `BC846B (FOSAN)` | FOSAN | SOT-23 | NPN | ≤65 | ≤0.1 | 200/290/450 | 0.002 | ≤0.5 | 0.1 | ≥100 | 4.5 |  | 12/21 | 0 |
+| `BC846C (FOSAN)` | FOSAN | SOT-23 | NPN | ≤65 | ≤0.1 | 420/520/800 | 0.002 | ≤0.5 | 0.1 | ≥100 | 4.5 |  | 12/21 | 0 |
+| `BC847A (FOSAN)` | FOSAN | SOT-23 | NPN | ≤45 | ≤0.1 | 110/180/220 | 0.002 | ≤0.5 | 0.1 | ≥100 | 4.5 |  | 12/21 | 0 |
+| `BC847B (FOSAN)` | FOSAN | SOT-23 | NPN | ≤45 | ≤0.1 | 200/290/450 | 0.002 | ≤0.5 | 0.1 | ≥100 | 4.5 |  | 12/21 | 0 |
+| `BC847C (FOSAN)` | FOSAN | SOT-23 | NPN | ≤45 | ≤0.1 | 420/520/800 | 0.002 | ≤0.5 | 0.1 | ≥100 | 4.5 |  | 12/21 | 0 |
+| `BC848A (FOSAN)` | FOSAN | SOT-23 | NPN | ≤30 | ≤0.1 | 110/180/220 | 0.002 | ≤0.5 | 0.1 | ≥100 | 4.5 |  | 12/21 | 0 |
+| `BC848B (FOSAN)` | FOSAN | SOT-23 | NPN | ≤30 | ≤0.1 | 200/290/450 | 0.002 | ≤0.5 | 0.1 | ≥100 | 4.5 |  | 12/21 | 0 |
+| `BC848C (FOSAN)` | FOSAN | SOT-23 | NPN | ≤30 | ≤0.1 | 420/520/800 | 0.002 | ≤0.5 | 0.1 | ≥100 | 4.5 |  | 12/21 | 0 |
+| `MMBTH10 (FOSAN)` | FOSAN | SOT-23 | NPN | ≤25 | ≤0.05 | 100/–/200 | 0.004 | ≤0.5 | 0.004 | ≥650 | ≤0.7 |  | 13/21 | 0 |
+| `DTA143ZCA (GOODWORK)` | GOODWORK | SOT-23 | PNP | ≤50 | ≤0.1 | ≥80 | 0.01 | ≤0.3 | 0.005 | 250 |  |  | 9/21 | 0 |
+| `PBSS4350T-GK` | GOODWORK | SOT-23 | NPN | ≤50 | ≤2 | ≥300 | 0.5 | ≤0.28 | 2 | ≥100 | ≤25 |  | 12/21 | 0 |
+| `PBSS4350Z-GK` | GOODWORK | SOT-223 | NPN | ≤50 | ≤3 | ≥200 | 0.5 | ≤0.29 | 2 | ≥100 | ≤30 |  | 13/21 | 0 |
+| `2N5551 (Haolin)` | Haolin | TO-92 | NPN | ≤160 | ≤0.6 | 80/–/250 | 0.01 | ≤0.5 | 0.05 | ≥80 |  |  | 11/21 | 0 |
+| `HR13003` | Haolin | TO-126 | NPN | ≤480 | ≤1 | 9/–/40 | 0.2 | ≤0.8 | 0.2 | ≥5 |  |  | 12/21 | 0 |
+| `S8550 (High Diode)` | High Diode | SOT-23 | PNP | ≤25 | ≤0.5 | 120/–/400 | 0.05 | ≤0.6 | 0.5 | ≥150 |  |  | 15/21 | 0 |
+| `S9013 (High Diode)` | High Diode | SOT-23 | NPN | ≤25 | ≤0.5 | 120/–/400 | 0.05 | ≤0.6 | 0.5 | ≥150 | ≤8 |  | 17/21 | 0 |
+| `2SC1623 (Hottech)` | Hottech | SOT-23 | NPN | ≤50 | ≤0.1 | 90/200/600 | 0.001 | ≤0.3 | 0.1 | 250 |  |  | 11/21 | 0 |
 | `2SC1815` | Hottech | SOT-23 | NPN | ≤50 | ≤0.15 | 130/–/400 | 0.002 | ≤0.25 | 0.1 | ≥80 |  |  | 16/21 | 0 |
+| `2SC3356 (Hottech)` | Hottech | SOT-23 | NPN | ≤12 | ≤0.1 | 50/120/300 | 0.02 |  |  | 7000 | –/0.55/1 |  | 8/21 | 0 |
+| `BC817 (Hottech)` | Hottech | SOT-23 | NPN | ≤45 | ≤0.5 | 100/–/600 | 0.1 | ≤0.7 | 0.5 | ≥100 | 10 |  | 17/21 | 0 |
+| `BC846A (Hottech)` | Hottech | SOT-23 | NPN | ≤65 | ≤0.1 | 110/–/220 | 0.002 | ≤0.5 | 0.1 | ≥100 | ≤4.5 |  | 11/21 | 0 |
+| `BC846B (Hottech)` | Hottech | SOT-23 | NPN | ≤65 | ≤0.1 | 200/–/450 | 0.002 | ≤0.5 | 0.1 | ≥100 | ≤4.5 |  | 11/21 | 0 |
+| `BC847A (Hottech)` | Hottech | SOT-23 | NPN | ≤45 | ≤0.1 | 110/–/220 | 0.002 | ≤0.5 | 0.1 | ≥100 | ≤4.5 |  | 11/21 | 0 |
+| `BC847B (Hottech)` | Hottech | SOT-23 | NPN | ≤45 | ≤0.1 | 200/–/450 | 0.002 | ≤0.5 | 0.1 | ≥100 | ≤4.5 |  | 11/21 | 0 |
+| `BC847C (Hottech)` | Hottech | SOT-23 | NPN | ≤45 | ≤0.1 | 420/–/800 | 0.002 | ≤0.5 | 0.1 | ≥100 | ≤4.5 |  | 11/21 | 0 |
+| `BC848A (Hottech)` | Hottech | SOT-23 | NPN | ≤30 | ≤0.1 | 110/–/220 | 0.002 | ≤0.5 | 0.1 | ≥100 | ≤4.5 |  | 11/21 | 0 |
+| `BC848B (Hottech)` | Hottech | SOT-23 | NPN | ≤30 | ≤0.1 | 200/–/450 | 0.002 | ≤0.5 | 0.1 | ≥100 | ≤4.5 |  | 11/21 | 0 |
+| `BC848C (Hottech)` | Hottech | SOT-23 | NPN | ≤30 | ≤0.1 | 420/–/800 | 0.002 | ≤0.5 | 0.1 | ≥100 | ≤4.5 |  | 11/21 | 0 |
+| `BCX56 (Hottech)` | Hottech | SOT-89 | NPN | ≤80 | ≤1 | 63/–/250 | 0.15 | ≤0.5 | 0.5 | 130 |  |  | 16/21 | 0 |
+| `FMMT491 (Hottech)` | Hottech | SOT-23 | NPN | ≤60 | ≤1 | 100/–/300 | 0.5 | ≤0.3 | 0.5 | ≥150 | ≤10 |  | 17/21 | 0 |
+| `MMBT5551 (Hottech)` | Hottech | SOT-23 | NPN | ≤160 | ≤0.6 | 100/–/300 | 0.01 | ≤0.15 | 0.01 | 100/–/300 | ≤6 |  | 16/21 | 0 |
+| `MMBTA06 (Hottech)` | Hottech | SOT-23 | NPN | ≤80 | ≤0.5 | 100/–/400 | 0.01 | ≤0.25 | 0.1 | ≥100 |  |  | 15/21 | 0 |
+| `S8050 (Hottech)` | Hottech | SOT-23 | NPN | ≤25 | ≤0.5 | 120/–/400 | 0.05 | ≤0.6 | 0.5 | ≥150 |  |  | 15/21 | 0 |
+| `S9013 (Hottech)` | Hottech | SOT-23 | NPN | ≤25 | ≤0.5 | 120/–/400 | 0.05 | ≤0.6 | 0.5 | ≥150 | ≤8 |  | 16/21 | 0 |
+| `13003 (HXY)` | HXY | TO-252 | NPN | ≤480 | ≤1.5 | 20/–/30 | 0.5 | ≤0.5 | 0.5 | ≥5 |  |  | 16/21 | 0 |
+| `2N2222A (HXY)` | HXY | TO-92 | NPN | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.3 | 0.15 | ≥300 |  |  | 17/21 | 0 |
+| `2SC2873 (HXY)` | HXY | SOT-89 | NPN | ≤50 | ≤2 | 70/–/240 | 0.5 | ≤0.5 | 1 | 120 | 30 |  | 15/21 | 0 |
+| `HMMDT39047F` | HXY | SOT-363 | NPN | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.2 | 0.01 | ≥300 | ≤4 |  | 15/21 | 0 |
+| `HMMDT55517F` | HXY | SOT-363 | NPN | ≤160 | ≤0.2 | 100/–/200 | 0.01 | ≤0.2 | 0.01 | ≥100 | ≤6 |  | 17/21 | 0 |
+| `MJD122 (HXY)` | HXY | TO-252 | NPN | ≤100 | ≤4 | 1000/–/12000 | 4 | ≤2 | 4 |  | ≤200 |  | 16/21 | 0 |
+| `MJD31C (HXY)` | HXY | TO-252 | NPN | ≤100 | ≤3 | ≥25 | 1 | ≤1.2 | 3 | ≥3 |  |  | 15/21 | 0 |
+| `TIP122 (HXY)` | HXY | TO-220 | NPN | ≤100 | ≤5 | ≥1000 | 3 | ≤2 | 3 |  |  |  | 14/21 | 0 |
+| `BC817K-16 (Infineon)` | Infineon | SOT-23 | NPN | ≤45 | ≤0.5 | 100/160/250 | 0.1 | ≤0.7 | 0.5 | 170 | 3 |  | 14/21 | 0 |
+| `BC817K-16W (Infineon)` | Infineon | SOT-323 | NPN | ≤45 | ≤0.5 | 100/160/250 | 0.1 | ≤0.7 | 0.5 | 170 | 3 |  | 13/21 | 0 |
+| `BC817K-25 (Infineon)` | Infineon | SOT-23 | NPN | ≤45 | ≤0.5 | 160/250/400 | 0.1 | ≤0.7 | 0.5 | 170 | 3 |  | 14/21 | 0 |
+| `BC817K-25W (Infineon)` | Infineon | SOT-323 | NPN | ≤45 | ≤0.5 | 160/250/400 | 0.1 | ≤0.7 | 0.5 | 170 | 3 |  | 13/21 | 0 |
+| `BC817K-40 (Infineon)` | Infineon | SOT-23 | NPN | ≤45 | ≤0.5 | 250/350/630 | 0.1 | ≤0.7 | 0.5 | 170 | 3 |  | 14/21 | 0 |
+| `BC817K-40W (Infineon)` | Infineon | SOT-323 | NPN | ≤45 | ≤0.5 | 250/350/630 | 0.1 | ≤0.7 | 0.5 | 170 | 3 |  | 13/21 | 0 |
+| `BC818K-16W (Infineon)` | Infineon | SOT-323 | NPN | ≤25 | ≤0.5 | 100/160/250 | 0.1 | ≤0.7 | 0.5 | 170 | 3 |  | 13/21 | 0 |
+| `BC818K-40 (Infineon)` | Infineon | SOT-23 | NPN | ≤25 | ≤0.5 | 250/350/630 | 0.1 | ≤0.7 | 0.5 | 170 | 3 |  | 14/21 | 0 |
+| `BCR108` | Infineon | SOT-23 | NPN | ≤50 | ≤0.1 | ≥70 | 0.005 | ≤0.3 | 0.01 | 170 | 2 |  | 9/21 | 0 |
+| `BCR108S` | Infineon | SOT-363 | NPN | ≤50 | ≤0.1 | ≥70 | 0.005 | ≤0.3 | 0.01 | 170 | 2 |  | 9/21 | 0 |
+| `BCR108W` | Infineon | SOT-323 | NPN | ≤50 | ≤0.1 | ≥70 | 0.005 | ≤0.3 | 0.01 | 170 | 2 |  | 9/21 | 0 |
+| `BCR133` | Infineon | SOT-23 | NPN | ≤50 | ≤0.1 | ≥30 | 0.005 | ≤0.3 | 0.01 | 130 | 3 |  | 9/21 | 0 |
+| `BCR133S` | Infineon | SOT-363 | NPN | ≤50 | ≤0.1 | ≥30 | 0.005 | ≤0.3 | 0.01 | 130 | 3 |  | 9/21 | 0 |
+| `BCR133W` | Infineon | SOT-323 | NPN | ≤50 | ≤0.1 | ≥30 | 0.005 | ≤0.3 | 0.01 | 130 | 3 |  | 9/21 | 0 |
+| `BCX41 (Infineon)` | Infineon | SOT-23 | NPN | ≤125 | ≤0.8 | ≥63 | 0.1 | ≤0.9 | 0.3 | 100 | 12 |  | 14/21 | 0 |
+| `BCX51 (Infineon)` | Infineon | SOT-89 | PNP | ≤45 | ≤1 | 40/–/250 | 0.15 | ≤0.5 | 0.5 | 125 |  |  | 12/21 | 0 |
+| `BCX51-16 (Infineon)` | Infineon | SOT-89 | PNP | ≤45 | ≤1 | 100/160/250 | 0.15 | ≤0.5 | 0.5 | 125 |  |  | 12/21 | 0 |
+| `BCX52 (Infineon)` | Infineon | SOT-89 | PNP | ≤60 | ≤1 | 40/–/250 | 0.15 | ≤0.5 | 0.5 | 125 |  |  | 12/21 | 0 |
+| `BCX52-16 (Infineon)` | Infineon | SOT-89 | PNP | ≤60 | ≤1 | 100/160/250 | 0.15 | ≤0.5 | 0.5 | 125 |  |  | 12/21 | 0 |
+| `BCX53 (Infineon)` | Infineon | SOT-89 | PNP | ≤80 | ≤1 | 40/–/250 | 0.15 | ≤0.5 | 0.5 | 125 |  |  | 12/21 | 0 |
+| `BCX53-10 (Infineon)` | Infineon | SOT-89 | PNP | ≤80 | ≤1 | 63/100/160 | 0.15 | ≤0.5 | 0.5 | 125 |  |  | 12/21 | 0 |
+| `BCX53-16 (Infineon)` | Infineon | SOT-89 | PNP | ≤80 | ≤1 | 100/160/250 | 0.15 | ≤0.5 | 0.5 | 125 |  |  | 12/21 | 0 |
+| `BCX54-16 (Infineon)` | Infineon | SOT-89 | NPN | ≤45 | ≤1 | 100/160/250 | 0.15 | ≤0.5 | 0.5 | 100 |  |  | 12/21 | 0 |
+| `BCX55 (Infineon)` | Infineon | SOT-89 | NPN | ≤60 | ≤1 | 40/–/250 | 0.15 | ≤0.5 | 0.5 | 100 |  |  | 12/21 | 0 |
+| `BCX55-16 (Infineon)` | Infineon | SOT-89 | NPN | ≤60 | ≤1 | 100/160/250 | 0.15 | ≤0.5 | 0.5 | 100 |  |  | 12/21 | 0 |
+| `BCX56 (Infineon)` | Infineon | SOT-89 | NPN | ≤80 | ≤1 | 40/–/250 | 0.15 | ≤0.5 | 0.5 | 100 |  |  | 12/21 | 0 |
+| `BCX56-10 (Infineon)` | Infineon | SOT-89 | NPN | ≤80 | ≤1 | 63/100/160 | 0.15 | ≤0.5 | 0.5 | 100 |  |  | 12/21 | 0 |
+| `BCX56-16 (Infineon)` | Infineon | SOT-89 | NPN | ≤80 | ≤1 | 100/160/250 | 0.15 | ≤0.5 | 0.5 | 100 |  |  | 12/21 | 0 |
+| `BFN24 (Infineon)` | Infineon | SOT-23 | NPN | ≤250 | ≤0.2 | ≥40 | 0.01 | ≤0.4 | 0.02 | 70 | 1.5 |  | 13/21 | 0 |
+| `BFN26 (Infineon)` | Infineon | SOT-23 | NPN | ≤300 | ≤0.2 | ≥40 | 0.01 | ≤0.5 | 0.02 | 70 | 1.5 |  | 13/21 | 0 |
+| `BFP420` | Infineon | SOT-343 | NPN | ≤4.5 | ≤0.06 | 60/95/130 | 0.02 |  |  | 18000/25000/– | –/0.15/0.3 |  | 10/21 | 0 |
+| `BFP640ESD (Infineon)` | Infineon | SOT-343 | NPN | ≤4.1 | ≤0.05 | 110/180/270 | 0.03 |  |  | 45000 | 0.08 |  | 10/21 | 0 |
+| `BFP760 (Infineon)` | Infineon | SOT-343 | NPN | ≤4 | ≤0.07 | 160/250/400 | 0.035 |  |  | 45000 | –/0.13/0.2 |  | 11/21 | 0 |
+| `BFQ19S (Infineon)` | Infineon | SOT-89 | NPN | ≤15 | ≤0.12 | 70/100/140 | 0.07 |  |  | 4000/5500/– | –/1.05/1.35 |  | 8/21 | 0 |
+| `BFR106 (Infineon)` | Infineon | SOT-23 | NPN | ≤16 | ≤0.21 | 70/100/140 | 0.07 |  |  | 3500/5000/– | –/0.85/1.2 |  | 8/21 | 0 |
+| `BFR193 (Infineon)` | Infineon | SOT-23 | NPN | ≤12 | ≤0.08 | 70/100/140 | 0.03 |  |  | 6000/8000/– | –/0.66/1 |  | 8/21 | 0 |
+| `BFR92P (Infineon)` | Infineon | SOT-23 | NPN | ≤15 | ≤0.045 | 70/100/140 | 0.015 |  |  | 3500/5000/– | –/0.39/0.55 |  | 8/21 | 0 |
+| `BFR93A (Infineon)` | Infineon | SOT-23 | NPN | ≤12 | ≤0.09 | 70/100/140 | 0.03 |  |  | 4500/6000/– | –/0.54/0.8 |  | 8/21 | 0 |
+| `BFS481 (Infineon)` | Infineon | SOT-363 | NPN | ≤12 | ≤0.02 | 70/100/140 | 0.005 |  |  | 6000/8000/– | –/0.23/0.4 |  | 8/21 | 0 |
+| `SMBTA14 (Infineon)` | Infineon | SOT-23 | NPN |  | ≤0.3 | ≥20000 | 0.1 | ≤1.5 | 0.1 | ≥125 |  |  | 11/21 | 0 |
+| `SMBTA42 (Infineon)` | Infineon | SOT-23 | NPN | ≤300 | ≤0.5 | ≥40 | 0.01 | ≤0.5 | 0.02 | 50/70/– | ≤3 |  | 13/21 | 0 |
+| `2SA1744 (ISC)` | ISC | TO-220F | PNP | ≤60 | ≤15 | 100/–/400 | 3 | ≤0.3 | 8 |  |  |  | 9/21 | 0 |
+| `2SA1837 (ISC)` | ISC | TO-220F | PNP | ≤230 | ≤1 | 100/–/320 | 0.1 | ≤1.5 | 0.5 | 70 | 30 |  | 12/21 | 0 |
+| `2SC3709A (ISC)` | ISC | TO-220F | NPN | ≤50 | ≤12 | 70/–/240 | 1 | ≤0.4 | 6 | 90 | 180 |  | 12/21 | 0 |
+| `2SC3866 (ISC)` | ISC | TO-220F | NPN | ≤800 | ≤3 | ≥10 | 1 | ≤1 | 1 |  |  |  | 10/21 | 0 |
+| `MMBT5551 (Jingdao)` | Jingdao | SOT-23 | NPN | ≤160 | ≤0.6 | 100/–/300 | 0.01 | ≤0.15 | 0.01 | 100/–/300 | ≤6 |  | 14/21 | 0 |
+| `2N5551 (JSCJ)` | JSCJ | TO-92 | NPN | ≤160 | ≤0.6 | 80/–/300 | 0.01 | ≤0.15 | 0.01 | 100/–/300 | ≤6 |  | 17/21 | 0 |
+| `2N6718 (JSCJ)` | JSCJ | TO-92 | NPN | ≤100 | ≤1 | 50/–/250 | 0.25 | ≤0.35 | 0.25 | ≥50 | ≤30 |  | 17/21 | 0 |
+| `2SA1020 (JSCJ)` | JSCJ | TO-92L | PNP | ≤50 | ≤2 | 70/–/240 | 0.5 | ≤0.5 | 1 | 100 | 40 |  | 17/21 | 0 |
+| `2SA1037 (JSCJ)` | JSCJ | SOT-23 | PNP | ≤50 | ≤0.15 | 120/–/560 | 0.001 | ≤0.5 | 0.05 | 140 | –/4/5 |  | 15/21 | 0 |
+| `2SA1162 (JSCJ)` | JSCJ | SOT-23 | PNP | ≤50 | ≤0.15 | 70/–/400 | 0.002 | ≤0.3 | 0.1 | ≥80 | ≤7 |  | 16/21 | 0 |
+| `2SB1198 (JSCJ)` | JSCJ | SOT-23 | PNP | ≤80 | ≤0.5 | 120/–/390 | 0.1 | ≤0.5 | 0.5 | 180 | 11 |  | 16/21 | 0 |
+| `2SB649 (JSCJ)` | JSCJ | TO-126 | PNP | ≤120 | ≤1.5 | 60/–/320 | 0.15 | ≤1 | 0.5 | 140 | 27 |  | 12/21 | 0 |
+| `2SB649A (JSCJ)` | JSCJ | TO-126 | PNP | ≤160 | ≤1.5 | 60/–/200 | 0.15 | ≤1 | 0.5 | 140 | 27 |  | 12/21 | 0 |
+| `2SB892 (JSCJ)` | JSCJ | TO-92L | PNP | ≤50 | ≤2 | 100/–/560 | 0.1 | ≤0.4 | 1 | ≥150 |  |  | 14/21 | 0 |
+| `2SC2412 (JSCJ)` | JSCJ | SOT-23 | NPN | ≤50 | ≤0.15 | 120/–/560 | 0.001 | ≤0.4 | 0.05 | 160 | –/2/3.5 |  | 15/21 | 0 |
+| `2SC2714 (JSCJ)` | JSCJ | SOT-23 | NPN | ≤30 | ≤0.02 | 40/–/200 | 0.001 |  |  | 550 |  |  | 7/21 | 0 |
+| `2SC3052 (JSCJ)` | JSCJ | SOT-23 | NPN | ≤50 | ≤0.2 | 150/–/800 | 0.001 | ≤0.3 | 0.1 | ≥180 | ≤4 |  | 15/21 | 0 |
+| `2SC4115S (JSCJ)` | JSCJ | TO-92S | NPN | ≤20 | ≤3 | 120/–/560 | 0.1 | ≤0.5 | 2 | 290 | 25 |  | 17/21 | 0 |
+| `2SC5344 (JSCJ)` | JSCJ | SOT-23 | NPN | ≤30 | ≤0.8 | 100/–/320 | 0.1 | ≤0.5 | 0.5 | 120 | 13 |  | 16/21 | 0 |
+| `2SD1781 (JSCJ)` | JSCJ | SOT-23 | NPN | ≤32 | ≤0.8 | 120/–/390 | 0.1 | ≤0.4 | 0.5 | 150 | 10 |  | 17/21 | 0 |
+| `2SD1782 (JSCJ)` | JSCJ | SOT-23 | NPN | ≤80 | ≤0.5 | 120/–/390 | 0.1 | ≤0.5 | 0.5 | 120 | 7.5 |  | 12/21 | 0 |
+| `2SD2136 (JSCJ)` | JSCJ | TO-126 | NPN | ≤60 | ≤3 | 40/–/250 | 1 | ≤1.2 | 3 | 30 |  |  | 16/21 | 0 |
+| `2SD596 (JSCJ)` | JSCJ | SOT-23 | NPN | ≤25 | ≤0.7 | 110/–/400 | 0.1 | ≤0.6 | 0.7 | ≥170 | 12 |  | 16/21 | 0 |
+| `2SD667 (JSCJ)` | JSCJ | TO-92MOD | NPN | ≤80 | ≤1 | 60/–/320 | 0.15 | ≤1 | 0.5 | 140 | 12 |  | 17/21 | 0 |
+| `2SD667A (JSCJ)` | JSCJ | TO-92MOD | NPN | ≤100 | ≤1 | 60/–/320 | 0.15 | ≤1 | 0.5 | 140 | 12 |  | 17/21 | 0 |
+| `2SD669 (JSCJ)` | JSCJ | TO-126C | NPN | ≤120 | ≤1.5 | 60/–/320 | 0.15 | ≤1 | 0.5 | 140 | 14 |  | 12/21 | 0 |
+| `2SD669A (JSCJ)` | JSCJ | TO-126C | NPN | ≤160 | ≤1.5 | 60/–/200 | 0.15 | ≤1 | 0.5 | 140 | 14 |  | 12/21 | 0 |
+| `3DD13003N3` | JSCJ | TO-126 | NPN | ≤400 | ≤1.5 | 10/–/40 | 0.2 | ≤0.5 | 1 |  |  |  | 15/21 | 0 |
+| `A42 (JSCJ)` | JSCJ | TO-92 | NPN | ≤305 | ≤0.2 | 80/–/250 | 0.01 | ≤0.2 | 0.02 | ≥50 |  |  | 14/21 | 0 |
+| `A92 (JSCJ)` | JSCJ | TO-92 | PNP | ≤305 | ≤0.2 | 80/–/250 | 0.01 | ≤0.2 | 0.02 | ≥50 |  |  | 15/21 | 0 |
+| `AD-EMH11` | JSCJ | SOT-563 | NPN | ≤50 | ≤0.1 | ≥30 | 0.005 | ≤0.3 | 0.01 | 250 |  |  | 10/21 | 0 |
+| `BC327 (JSCJ)` | JSCJ | TO-92 | PNP | ≤45 | ≤0.8 | 100/–/630 | 0.1 | ≤0.7 | 0.5 | ≥260 | 12 |  | 17/21 | 0 |
+| `BC328 (JSCJ)` | JSCJ | TO-92 | PNP | ≤25 | ≤0.8 | 100/–/630 | 0.1 | ≤0.7 | 0.5 | ≥260 | 12 |  | 17/21 | 0 |
+| `BC556 (JSCJ)` | JSCJ | TO-92 | PNP | ≤65 | ≤0.1 | 120/–/800 | 0.002 | ≤0.3 | 0.01 | 150 | ≤6 |  | 13/21 | 0 |
+| `BC557 (JSCJ)` | JSCJ | TO-92 | PNP | ≤45 | ≤0.1 | 120/–/800 | 0.002 | ≤0.3 | 0.01 | 150 | ≤6 |  | 13/21 | 0 |
+| `BC558 (JSCJ)` | JSCJ | TO-92 | PNP | ≤30 | ≤0.1 | 120/–/800 | 0.002 | ≤0.3 | 0.01 | 150 | ≤6 |  | 13/21 | 0 |
+| `BC635 (JSCJ)` | JSCJ | TO-92 | NPN | ≤45 | ≤1 | 40/–/250 | 0.15 | ≤0.5 | 0.5 | 100 |  |  | 16/21 | 0 |
+| `BC637-16 (JSCJ)` | JSCJ | TO-92 | NPN | ≤60 | ≤1 | 100/–/250 | 0.15 | ≤0.5 | 0.5 | 100 |  |  | 16/21 | 0 |
+| `BC639-10 (JSCJ)` | JSCJ | TO-92 | NPN | ≤80 | ≤1 | 63/–/160 | 0.15 | ≤0.5 | 0.5 | 100 |  |  | 16/21 | 0 |
+| `BC639-16 (JSCJ)` | JSCJ | TO-92 | NPN | ≤80 | ≤1 | 100/–/250 | 0.15 | ≤0.5 | 0.5 | 100 |  |  | 16/21 | 0 |
+| `BC846S (JSCJ)` | JSCJ | SOT-363 | NPN | ≤65 | ≤0.1 | 200/–/450 | 0.002 | ≤0.1 | 0.01 | ≥100 | ≤1.5 |  | 16/21 | 0 |
+| `BC847BV` | JSCJ | SOT-563 | NPN | ≤45 | ≤0.1 | 200/–/450 | 0.002 | ≤0.1 | 0.01 | ≥100 | ≤4.5 |  | 14/21 | 0 |
+| `BC857BV (JSCJ)` | JSCJ | SOT-563 | PNP | ≤45 | ≤0.1 | 220/–/475 | 0.002 | ≤0.1 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
+| `BC857S (JSCJ)` | JSCJ | SOT-363 | PNP | ≤45 | ≤0.2 | 125/–/630 | 0.002 | ≤0.3 | 0.01 | 200 | 3.5 |  | 18/21 | 0 |
+| `BCW66F (JSCJ)` | JSCJ | SOT-23 | NPN | ≤45 | ≤0.8 | 100/–/250 | 0.1 | ≤0.3 | 0.1 | ≥100 | ≤12 |  | 17/21 | 0 |
+| `BCW66G (JSCJ)` | JSCJ | SOT-23 | NPN | ≤45 | ≤0.8 | 160/–/400 | 0.1 | ≤0.3 | 0.1 | ≥100 | ≤12 |  | 17/21 | 0 |
+| `BCW66H (JSCJ)` | JSCJ | SOT-23 | NPN | ≤45 | ≤0.8 | 250/–/630 | 0.1 | ≤0.3 | 0.1 | ≥100 | ≤12 |  | 17/21 | 0 |
+| `BCX51-16 (JSCJ)` | JSCJ | SOT-89 | PNP | ≤45 | ≤1 | 100/–/250 | 0.15 | ≤0.5 | 0.5 | 50 |  |  | 16/21 | 0 |
+| `BCX52-16 (JSCJ)` | JSCJ | SOT-89 | PNP | ≤60 | ≤1 | 100/–/250 | 0.15 | ≤0.5 | 0.5 | 50 |  |  | 16/21 | 0 |
+| `BCX53-16 (JSCJ)` | JSCJ | SOT-89 | PNP | ≤80 | ≤1 | 100/–/250 | 0.15 | ≤0.5 | 0.5 | 50 |  |  | 16/21 | 0 |
+| `BD136 (JSCJ)` | JSCJ | TO-126 | PNP | ≤45 | ≤1.5 | 40/–/250 | 0.15 | ≤0.5 | 0.5 |  |  |  | 15/21 | 0 |
+| `BD138 (JSCJ)` | JSCJ | TO-126 | PNP | ≤60 | ≤1.5 | 40/–/250 | 0.15 | ≤0.5 | 0.5 |  |  |  | 15/21 | 0 |
+| `BD140 (JSCJ)` | JSCJ | TO-126 | PNP | ≤80 | ≤1.5 | 40/–/250 | 0.15 | ≤0.5 | 0.5 |  |  |  | 15/21 | 0 |
+| `BD233 (JSCJ)` | JSCJ | TO-126 | NPN | ≤45 | ≤2 | ≥40 | 0.15 | ≤0.6 | 1 | ≥3 |  |  | 14/21 | 0 |
+| `BD234 (JSCJ)` | JSCJ | TO-126 | PNP | ≤45 | ≤2 | ≥40 | 0.15 | ≤0.6 | 1 | ≥3 |  |  | 13/21 | 0 |
+| `BD235 (JSCJ)` | JSCJ | TO-126 | NPN | ≤60 | ≤2 | ≥40 | 0.15 | ≤0.6 | 1 | ≥3 |  |  | 14/21 | 0 |
+| `BD236 (JSCJ)` | JSCJ | TO-126 | PNP | ≤60 | ≤2 | ≥40 | 0.15 | ≤0.6 | 1 | ≥3 |  |  | 13/21 | 0 |
+| `BD237 (JSCJ)` | JSCJ | TO-126 | NPN | ≤80 | ≤2 | ≥40 | 0.15 | ≤0.6 | 1 | ≥3 |  |  | 14/21 | 0 |
+| `BD238 (JSCJ)` | JSCJ | TO-126 | PNP | ≤80 | ≤2 | ≥40 | 0.15 | ≤0.6 | 1 | ≥3 |  |  | 13/21 | 0 |
+| `C1815 (JSCJ)` | JSCJ | SOT-23 | NPN | ≤50 | ≤0.15 | 130/–/400 | 0.002 | ≤0.25 | 0.1 | ≥80 |  |  | 14/21 | 0 |
+| `C945 (JSCJ)` | JSCJ | SOT-23 | NPN | ≤50 | ≤0.15 | 130/–/400 | 0.001 | ≤0.3 | 0.1 | ≥150 | ≤3 |  | 14/21 | 0 |
+| `DTC114YCA (JSCJ)` | JSCJ | SOT-23 | NPN | ≤50 | ≤0.1 | ≥68 | 0.005 | ≤0.3 | 0.005 | 250 |  |  | 9/21 | 0 |
+| `DTC114YE (JSCJ)` | JSCJ | SOT-523 | NPN | ≤50 | ≤0.1 | ≥68 | 0.005 | ≤0.3 | 0.005 | 250 |  |  | 9/21 | 0 |
+| `DTC114YKA (JSCJ)` | JSCJ | SOT-23-3L | NPN | ≤50 | ≤0.1 | ≥68 | 0.005 | ≤0.3 | 0.005 | 250 |  |  | 9/21 | 0 |
+| `DTC114YM (JSCJ)` | JSCJ | SOT-723 | NPN | ≤50 | ≤0.1 | ≥68 | 0.005 | ≤0.3 | 0.005 | 250 |  |  | 9/21 | 0 |
+| `DTC114YSA (JSCJ)` | JSCJ | TO-92S | NPN | ≤50 | ≤0.1 | ≥68 | 0.005 | ≤0.3 | 0.005 | 250 |  |  | 9/21 | 0 |
+| `DTC114YUA (JSCJ)` | JSCJ | SOT-323 | NPN | ≤50 | ≤0.1 | ≥68 | 0.005 | ≤0.3 | 0.005 | 250 |  |  | 9/21 | 0 |
+| `DTC123JCA (JSCJ)` | JSCJ | SOT-23 | NPN | ≤50 | ≤0.1 | ≥80 | 0.01 | –/0.1/0.3 | 0.005 | 250 |  |  | 11/21 | 0 |
+| `DTC123JE (JSCJ)` | JSCJ | SOT-523 | NPN | ≤50 | ≤0.1 | ≥80 | 0.01 | –/0.1/0.3 | 0.005 | 250 |  |  | 11/21 | 0 |
+| `DTC123JKA (JSCJ)` | JSCJ | SOT-23-3L | NPN | ≤50 | ≤0.1 | ≥80 | 0.01 | –/0.1/0.3 | 0.005 | 250 |  |  | 11/21 | 0 |
+| `DTC123JM (JSCJ)` | JSCJ | SOT-723 | NPN | ≤50 | ≤0.1 | ≥80 | 0.01 | –/0.1/0.3 | 0.005 | 250 |  |  | 11/21 | 0 |
+| `DTC123JSA (JSCJ)` | JSCJ | TO-92S | NPN | ≤50 | ≤0.1 | ≥80 | 0.01 | –/0.1/0.3 | 0.005 | 250 |  |  | 11/21 | 0 |
+| `DTC123JUA (JSCJ)` | JSCJ | SOT-323 | NPN | ≤50 | ≤0.1 | ≥80 | 0.01 | –/0.1/0.3 | 0.005 | 250 |  |  | 11/21 | 0 |
+| `DTC143ZCA (JSCJ)` | JSCJ | SOT-23 | NPN | ≤50 | ≤0.1 | ≥80 | 0.01 | –/0.1/0.3 | 0.005 | 250 |  |  | 10/21 | 0 |
+| `DTC143ZE (JSCJ)` | JSCJ | SOT-523 | NPN | ≤50 | ≤0.1 | ≥80 | 0.01 | –/0.1/0.3 | 0.005 | 250 |  |  | 10/21 | 0 |
+| `DTC143ZKA (JSCJ)` | JSCJ | SOT-23-3L | NPN | ≤50 | ≤0.1 | ≥80 | 0.01 | –/0.1/0.3 | 0.005 | 250 |  |  | 10/21 | 0 |
+| `DTC143ZM (JSCJ)` | JSCJ | SOT-723 | NPN | ≤50 | ≤0.1 | ≥80 | 0.01 | –/0.1/0.3 | 0.005 | 250 |  |  | 10/21 | 0 |
+| `DTC143ZSA (JSCJ)` | JSCJ | TO-92S | NPN | ≤50 | ≤0.1 | ≥80 | 0.01 | –/0.1/0.3 | 0.005 | 250 |  |  | 10/21 | 0 |
+| `DTC143ZUA (JSCJ)` | JSCJ | SOT-323 | NPN | ≤50 | ≤0.1 | ≥80 | 0.01 | –/0.1/0.3 | 0.005 | 250 |  |  | 10/21 | 0 |
+| `FMMT493 (JSCJ)` | JSCJ | SOT-23 | NPN | ≤100 | ≤1 | 100/–/300 | 0.25 | ≤0.3 | 0.5 | ≥150 | ≤10 |  | 16/21 | 0 |
+| `FMMT495 (JSCJ)` | JSCJ | SOT-23 | NPN | ≤150 | ≤1 | 100/–/300 | 0.25 | ≤0.2 | 0.25 | ≥100 | ≤10 |  | 14/21 | 0 |
+| `FMMT591 (JSCJ)` | JSCJ | SOT-23 | PNP | ≤60 | ≤1 | 100/–/300 | 0.5 | ≤0.3 | 0.5 | ≥150 | ≤10 |  | 17/21 | 0 |
+| `FMMT593 (JSCJ)` | JSCJ | SOT-23 | PNP | ≤100 | ≤1 | 100/–/300 | 0.5 | ≤0.2 | 0.25 | ≥50 | 5 |  | 16/21 | 0 |
+| `FMMT619 (JSCJ)` | JSCJ | SOT-23 | NPN | ≤50 | ≤2 | ≥300 | 0.2 | ≤0.2 | 1 | ≥100 | ≤20 |  | 17/21 | 0 |
+| `KTA1023 (JSCJ)` | JSCJ | TO-92L | PNP | ≤120 | ≤0.8 | 80/–/240 | 0.1 | ≤1 | 0.5 | 120 | ≤40 |  | 12/21 | 0 |
+| `KTC3265 (JSCJ)` | JSCJ | SOT-23 | NPN | ≤30 | ≤0.8 | 100/–/320 | 0.1 | ≤0.5 | 0.5 | 120 | 13 |  | 16/21 | 0 |
+| `KTC3876 (JSCJ)` | JSCJ | SOT-23 | NPN | ≤30 | ≤0.5 | 70/–/400 | 0.1 | ≤0.25 | 0.1 | 300 | 7 |  | 11/21 | 0 |
+| `MJD122 (JSCJ)` | JSCJ | TO-252 | NPN | ≤100 | ≤8 | 1000/–/12000 | 4 | ≤2 | 4 |  | ≤200 |  | 16/21 | 0 |
+| `MJD127 (JSCJ)` | JSCJ | TO-252 | PNP | ≤100 | ≤8 | 1000/–/12000 | 4 | ≤2 | 4 |  | ≤300 |  | 16/21 | 0 |
+| `MJD31C (JSCJ)` | JSCJ | TO-252 | NPN | ≤100 | ≤3 | 15/–/75 | 3 | ≤1.2 | 3 | ≥3 |  |  | 11/21 | 0 |
+| `MJE13003 (JSCJ)` | JSCJ | TO-126 | NPN | ≤400 | ≤1 | 20/–/30 | 0.2 | ≤0.5 | 0.2 | ≥5 |  |  | 18/21 | 0 |
+| `MJE2955 (JSCJ)` | JSCJ | TO-220-3L | PNP | ≤60 | ≤10 | 20/–/100 | 4 | ≤1.1 | 4 | ≥2 |  |  | 15/21 | 0 |
+| `MMBT1616A (JSCJ)` | JSCJ | SOT-23 | NPN | ≤60 | ≤1 | 135/–/600 | 0.1 | ≤0.3 | 1 | ≥100 | ≤19 |  | 16/21 | 0 |
+| `MMBT2222A (JSCJ)` | JSCJ | SOT-23 | NPN | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.3 | 0.15 | ≥300 |  |  | 17/21 | 0 |
+| `MMBT3904 (JSCJ)` | JSCJ | SOT-23 | NPN | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.3 | 0.05 | ≥300 |  |  | 17/21 | 0 |
+| `MMBT4401 (JSCJ)` | JSCJ | SOT-23 | NPN | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥250 |  |  | 17/21 | 0 |
+| `MMBT5401 (JSCJ)` | JSCJ | SOT-23 | PNP | ≤150 | ≤0.6 | 100/–/300 | 0.01 | ≤0.2 | 0.01 | ≥100 |  |  | 15/21 | 0 |
+| `MMBT5550 (JSCJ)` | JSCJ | SOT-23 | NPN | ≤140 | ≤0.6 | 60/–/250 | 0.01 | ≤0.15 | 0.01 |  |  |  | 10/21 | 0 |
+| `MMBT5551 (JSCJ)` | JSCJ | SOT-23 | NPN | ≤160 | ≤0.6 | 100/–/300 | 0.01 | ≤0.15 | 0.01 | 100/–/300 | ≤6 |  | 16/21 | 0 |
+| `MMBTA06 (JSCJ)` | JSCJ | SOT-23 | NPN | ≤80 | ≤0.5 | 100/–/400 | 0.01 | ≤0.25 | 0.1 | ≥100 |  |  | 15/21 | 0 |
+| `MPSA13 (JSCJ)` | JSCJ | TO-92 | NPN | ≤30 | ≤0.5 | ≥10000 | 0.1 | ≤1.5 | 0.1 | ≥125 |  |  | 16/21 | 0 |
+| `MPSA14 (JSCJ)` | JSCJ | TO-92 | NPN | ≤30 | ≤0.5 | ≥20000 | 0.1 | ≤1.5 | 0.1 | ≥125 |  |  | 16/21 | 0 |
+| `PZTA42 (JSCJ)` | JSCJ | SOT-223 | NPN | ≤300 | ≤0.2 | ≥40 | 0.01 | ≤0.5 | 0.02 | ≥50 | ≤3 |  | 15/21 | 0 |
 | `S8050` | JSCJ | SOT-23 | NPN | ≤25 | ≤0.5 | 120/–/400 | 0.05 | ≤0.6 | 0.5 | ≥150 |  |  | 16/21 | 0 |
+| `S8050 (JSCJ)` | JSCJ | SOT-23 | NPN | ≤25 | ≤0.5 | 120/–/400 | 0.05 | ≤0.6 | 0.5 | ≥150 |  |  | 16/21 | 0 |
+| `S8550 (JSCJ)` | JSCJ | SOT-23 | PNP | ≤25 | ≤0.5 | 120/–/400 | 0.05 | ≤0.6 | 0.5 | ≥150 |  |  | 14/21 | 0 |
 | `S9012` | JSCJ | SOT-23 | PNP | ≤25 | ≤0.5 | 120/–/400 | 0.05 | ≤0.6 | 0.5 | ≥150 | ≤5 |  | 13/21 | 0 |
+| `S9012 (JSCJ)` | JSCJ | SOT-23 | PNP | ≤25 | ≤0.5 | 120/–/400 | 0.05 | ≤0.6 | 0.5 | ≥150 | ≤5 |  | 15/21 | 0 |
+| `S9012 TO-92 (JSCJ)` | JSCJ | TO-92 | PNP | ≤25 | ≤0.5 | 64/–/400 | 0.05 | ≤0.6 | 0.5 | ≥150 |  |  | 13/21 | 0 |
 | `S9013` | JSCJ | SOT-23 | NPN | ≤25 | ≤0.5 | 120/–/400 | 0.05 | ≤0.6 | 0.5 | ≥150 | ≤8 |  | 18/21 | 0 |
+| `S9013 (JSCJ)` | JSCJ | SOT-23 | NPN | ≤25 | ≤0.5 | 120/–/400 | 0.05 | ≤0.6 | 0.5 | ≥150 | ≤8 |  | 17/21 | 0 |
+| `S9018 (JSCJ)` | JSCJ | SOT-23 | NPN | ≤15 | ≤0.05 | 70/–/200 | 0.001 | ≤0.5 | 0.01 | 800 |  |  | 16/21 | 0 |
 | `SS8050` | JSCJ | SOT-23 | NPN | ≤25 | ≤1.5 | 120/–/400 | 0.1 | ≤0.5 | 0.8 | ≥100 |  |  | 16/21 | 0 |
+| `SS8050 (JSCJ)` | JSCJ | SOT-23 | NPN | ≤25 | ≤1.5 | 120/–/400 | 0.1 | ≤0.5 | 0.8 | ≥100 |  |  | 16/21 | 0 |
 | `SS8550` | JSCJ | SOT-23 | PNP | ≤25 | ≤1.5 | 120/–/400 | 0.1 | ≤0.5 | 0.8 | ≥100 | ≤20 |  | 18/21 | 0 |
+| `SS8550 (JSCJ)` | JSCJ | SOT-23 | PNP | ≤25 | ≤1.5 | 120/–/400 | 0.1 | ≤0.5 | 0.8 | ≥100 | ≤20 |  | 17/21 | 0 |
+| `TIP120 (JSCJ)` | JSCJ | TO-220-3L | NPN | ≤60 | ≤5 | 1000/–/12000 | 3 | ≤2 | 3 |  | ≤200 |  | 17/21 | 0 |
+| `TIP121 (JSCJ)` | JSCJ | TO-220-3L | NPN | ≤80 | ≤5 | 1000/–/12000 | 3 | ≤2 | 3 |  | ≤200 |  | 17/21 | 0 |
+| `TIP122 (JSCJ)` | JSCJ | TO-220-3L | NPN | ≤100 | ≤5 | 1000/–/12000 | 3 | ≤2 | 3 |  | ≤200 |  | 17/21 | 0 |
+| `TIP125 (JSCJ)` | JSCJ | TO-220-3L | PNP | ≤60 | ≤5 | 1000/–/12000 | 3 | ≤2 | 3 |  | ≤300 |  | 13/21 | 0 |
+| `TIP126 (JSCJ)` | JSCJ | TO-220-3L | PNP | ≤80 | ≤5 | 1000/–/12000 | 3 | ≤2 | 3 |  | ≤300 |  | 13/21 | 0 |
+| `TIP127 (JSCJ)` | JSCJ | TO-220-3L | PNP | ≤100 | ≤5 | 1000/–/12000 | 3 | ≤2 | 3 |  | ≤300 |  | 13/21 | 0 |
+| `TIP31C (JSCJ)` | JSCJ | TO-220-3L | NPN | ≤100 | ≤3 | ≥25 | 1 | ≤1.2 | 3 |  |  |  | 15/21 | 0 |
+| `TIP41 (JSCJ)` | JSCJ | TO-220-3L | NPN | ≤40 | ≤6 | 15/–/75 | 3 | ≤1.5 | 6 | ≥3 |  |  | 17/21 | 0 |
+| `TIP41A (JSCJ)` | JSCJ | TO-220-3L | NPN | ≤60 | ≤6 | 15/–/75 | 3 | ≤1.5 | 6 | ≥3 |  |  | 17/21 | 0 |
+| `TIP41B (JSCJ)` | JSCJ | TO-220-3L | NPN | ≤80 | ≤6 | 15/–/75 | 3 | ≤1.5 | 6 | ≥3 |  |  | 17/21 | 0 |
+| `TIP41C (JSCJ)` | JSCJ | TO-220-3L | NPN | ≤100 | ≤6 | 15/–/75 | 3 | ≤1.5 | 6 | ≥3 |  |  | 17/21 | 0 |
+| `UMH3N` | JSCJ | SOT-363 | NPN | ≤50 | ≤0.1 | 100/–/600 | 0.001 | ≤0.3 | 0.005 | 250 |  |  | 10/21 | 0 |
+| `UMH3N (JSCJ)` | JSCJ | SOT-363 | NPN | ≤50 | ≤0.1 | 100/–/600 | 0.001 | ≤0.3 | 0.005 | 250 |  |  | 10/21 | 0 |
+| `UMT1N (JSCJ)` | JSCJ | SOT-363 | PNP | ≤50 | ≤0.15 | 120/–/560 | 0.001 | ≤0.5 | 0.05 | 140 | ≤5 |  | 15/21 | 0 |
+| `2N3055 (JSMSEMI)` | JSMSEMI | TO-3 | NPN | ≤60 | ≤15 | 20/–/70 | 4 | ≤1.1 | 4 | ≥2.5 |  |  | 10/21 | 0 |
+| `MMBT3904 (JSMSEMI)` | JSMSEMI | SOT-23 | NPN | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.2 | 0.01 | ≥300 | ≤4 |  | 14/21 | 0 |
+| `S8050 (JSMSEMI)` | JSMSEMI | SOT-23 | NPN | ≤25 | ≤0.5 | 120/–/350 | 0.05 | ≤0.6 | 0.5 | ≥150 |  |  | 10/21 | 0 |
+| `S9013 (JSMSEMI)` | JSMSEMI | TO-92 | NPN | ≤25 | ≤0.5 | 64/–/300 | 0.05 | ≤0.6 | 0.5 | ≥150 |  |  | 12/21 | 0 |
+| `TIP125 (JSMSEMI)` | JSMSEMI | TO-220 | PNP | ≤60 | ≤5 | ≥1000 | 3 | ≤2 | 3 |  | ≤300 |  | 11/21 | 0 |
+| `TIP126 (JSMSEMI)` | JSMSEMI | TO-220 | PNP | ≤80 | ≤5 | ≥1000 | 3 | ≤2 | 3 |  | ≤300 |  | 11/21 | 0 |
+| `TIP127 (JSMSEMI)` | JSMSEMI | TO-220 | PNP | ≤100 | ≤5 | ≥1000 | 3 | ≤2 | 3 |  | ≤300 |  | 11/21 | 0 |
+| `TIP41 (JSMSEMI)` | JSMSEMI | TO-220 | NPN | ≤40 | ≤6 | 15/–/75 | 3 | ≤1.5 | 6 | ≥3 |  |  | 11/21 | 0 |
+| `TIP41A (JSMSEMI)` | JSMSEMI | TO-220 | NPN | ≤60 | ≤6 | 15/–/75 | 3 | ≤1.5 | 6 | ≥3 |  |  | 11/21 | 0 |
+| `TIP41B (JSMSEMI)` | JSMSEMI | TO-220 | NPN | ≤80 | ≤6 | 15/–/75 | 3 | ≤1.5 | 6 | ≥3 |  |  | 11/21 | 0 |
+| `TIP41C (JSMSEMI)` | JSMSEMI | TO-220 | NPN | ≤100 | ≤6 | 15/–/75 | 3 | ≤1.5 | 6 | ≥3 |  |  | 11/21 | 0 |
+| `KN4400S` | KEC | SOT-23 | NPN | ≤40 | ≤0.6 | 50/–/150 | 0.15 | ≤0.4 | 0.15 | ≥200 | ≤6.5 |  | 11/21 | 0 |
+| `KN4401S` | KEC | SOT-23 | NPN | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥250 | ≤6.5 |  | 11/21 | 0 |
+| `KTN2222AS` | KEC | SOT-23 | NPN | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.3 | 0.15 | ≥300 | ≤8 |  | 14/21 | 0 |
+| `KTN2222S` | KEC | SOT-23 | NPN | ≤30 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥250 | ≤8 |  | 12/21 | 0 |
+| `MPSA92 (KEC)` | KEC | TO-92 | PNP | ≤300 | ≤0.5 | ≥40 | 0.01 | ≤0.5 | 0.02 | ≥50 | ≤6 |  | 14/21 | 0 |
+| `MPSA93 (KEC)` | KEC | TO-92 | PNP | ≤200 | ≤0.5 | ≥40 | 0.01 | ≤0.5 | 0.02 | ≥50 | ≤8 |  | 14/21 | 0 |
+| `BCX54 (Kexin)` | Kexin | SOT-89 | NPN | ≤45 | ≤1 | 63/–/250 | 0.15 | ≤0.5 | 0.5 | 130 |  |  | 12/21 | 0 |
+| `BCX55 (Kexin)` | Kexin | SOT-89 | NPN | ≤60 | ≤1 | 63/–/250 | 0.15 | ≤0.5 | 0.5 | 130 |  |  | 12/21 | 0 |
+| `BCX56 (Kexin)` | Kexin | SOT-89 | NPN | ≤80 | ≤1 | 63/–/250 | 0.15 | ≤0.5 | 0.5 | 130 |  |  | 12/21 | 0 |
+| `BCX56-10 (Kexin)` | Kexin | SOT-89 | NPN | ≤80 | ≤1 | 63/–/160 | 0.15 | ≤0.5 | 0.5 | 130 |  |  | 12/21 | 0 |
+| `BCX56-16 (Kexin)` | Kexin | SOT-89 | NPN | ≤80 | ≤1 | 100/–/250 | 0.15 | ≤0.5 | 0.5 | 130 |  |  | 12/21 | 0 |
+| `FZT953 (Kexin)` | Kexin | SOT-223 | PNP | ≤100 | ≤5 | 100/–/300 | 1 | ≤0.05 | 0.1 | 125 | 65 |  | 15/21 | 0 |
+| `TIP41C (KTP)` | KTP | TO-220 | NPN | ≤100 | ≤6 | 15/–/80 | 3 | ≤1.5 | 6 | ≥3 |  |  | 11/21 | 0 |
+| `BC327 (LGE)` | LGE | TO-92 | PNP | ≤45 | ≤0.8 | 100/–/630 | 0.1 | ≤0.7 | 0.5 | ≥260 | 12 |  | 12/21 | 0 |
+| `BC337-16 (LGE)` | LGE | TO-92 | NPN | ≤45 | ≤0.8 | 100/–/250 | 0.1 | ≤0.7 | 0.5 | ≥210 | 15 |  | 12/21 | 0 |
+| `BC337-25 (LGE)` | LGE | TO-92 | NPN | ≤45 | ≤0.8 | 160/–/400 | 0.1 | ≤0.7 | 0.5 | ≥210 | 15 |  | 12/21 | 0 |
+| `BC337-40 (LGE)` | LGE | TO-92 | NPN | ≤45 | ≤0.8 | 250/–/630 | 0.1 | ≤0.7 | 0.5 | ≥210 | 15 |  | 12/21 | 0 |
+| `BC546B (LGE)` | LGE | TO-92 | NPN | ≤65 | ≤0.1 | 200/–/450 | 0.002 | ≤0.3 | 0.1 | ≥150 |  |  | 10/21 | 0 |
+| `BC547B (LGE)` | LGE | TO-92 | NPN | ≤45 | ≤0.1 | 200/–/450 | 0.002 | ≤0.3 | 0.1 | ≥150 |  |  | 10/21 | 0 |
+| `BC547C (LGE)` | LGE | TO-92 | NPN | ≤45 | ≤0.1 | 420/–/800 | 0.002 | ≤0.3 | 0.1 | ≥150 |  |  | 10/21 | 0 |
+| `BC548B (LGE)` | LGE | TO-92 | NPN | ≤30 | ≤0.1 | 200/–/450 | 0.002 | ≤0.3 | 0.1 | ≥150 |  |  | 10/21 | 0 |
 | `BC549B` | LGE | TO-92 | NPN | ≤30 | ≤0.1 | 200/290/450 | 0.002 | –/0.075/0.25 | 0.01 | 250 | 2.5 |  | 15/21 | 0 |
 | `BC549C` | LGE | TO-92 | NPN | ≤30 | ≤0.1 | 420/500/800 | 0.002 | –/0.075/0.25 | 0.01 | 250 | 2.5 |  | 15/21 | 0 |
 | `BC550B` | LGE | TO-92 | NPN | ≤45 | ≤0.1 | 200/290/450 | 0.002 | –/0.075/0.25 | 0.01 | 250 | 2.5 |  | 15/21 | 0 |
 | `BC550C` | LGE | TO-92 | NPN | ≤45 | ≤0.1 | 420/500/800 | 0.002 | –/0.075/0.25 | 0.01 | 250 | 2.5 |  | 15/21 | 0 |
+| `BC556B (LGE)` | LGE | TO-92 | PNP | ≤65 | ≤0.1 | 180/–/460 | 0.002 | ≤0.65 | 0.1 | ≥150 |  |  | 10/21 | 0 |
+| `BC557A (LGE)` | LGE | TO-92 | PNP | ≤45 | ≤0.1 | 120/–/220 | 0.002 | ≤0.65 | 0.1 | ≥150 |  |  | 10/21 | 0 |
+| `BC557B (LGE)` | LGE | TO-92 | PNP | ≤45 | ≤0.1 | 180/–/460 | 0.002 | ≤0.65 | 0.1 | ≥150 |  |  | 10/21 | 0 |
+| `BC557C (LGE)` | LGE | TO-92 | PNP | ≤45 | ≤0.1 | 420/–/800 | 0.002 | ≤0.65 | 0.1 | ≥150 |  |  | 10/21 | 0 |
+| `BC558B (LGE)` | LGE | TO-92 | PNP | ≤30 | ≤0.1 | 180/–/460 | 0.002 | ≤0.65 | 0.1 | ≥150 |  |  | 10/21 | 0 |
+| `BCX51 (LGE)` | LGE | SOT-89 | PNP | ≤45 | ≤1 | 63/–/250 | 0.15 | ≤0.5 | 0.5 | 50 |  |  | 16/21 | 0 |
+| `BCX52 (LGE)` | LGE | SOT-89 | PNP | ≤60 | ≤1 | 63/–/250 | 0.15 | ≤0.5 | 0.5 | 50 |  |  | 16/21 | 0 |
+| `BCX53 (LGE)` | LGE | SOT-89 | PNP | ≤80 | ≤1 | 63/–/250 | 0.15 | ≤0.5 | 0.5 | 50 |  |  | 16/21 | 0 |
+| `MMBT3906LT1 (LGE)` | LGE | SOT-23 | PNP | ≤40 | ≤0.1 | 100/–/300 | 0.01 | ≤0.2 | 0.01 | ≥250 | ≤4.5 |  | 14/21 | 0 |
+| `MMDT3904 (LGE)` | LGE | SOT-363 | NPN | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.2 | 0.01 | ≥300 | ≤4 |  | 15/21 | 0 |
+| `S8550 (LGE)` | LGE | TO-92 | PNP | ≤25 | ≤0.5 | 85/–/400 | 0.05 | ≤0.6 | 0.5 | ≥150 |  |  | 10/21 | 0 |
+| `LBC856BDW1T1G` | LRC | SOT-363 | PNP | ≤65 | ≤0.1 | 220/290/475 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 16/21 | 0 |
+| `LBTN660Z4TZHG` | LRC | SOT-223 | NPN | ≤60 | ≤6 | 120/–/360 | 1 | ≤0.06 | 1 | ≥100 | 37 |  | 15/21 | 0 |
+| `LDTD114ELT1G` | LRC | SOT-23 | NPN | ≤50 | ≤0.5 | ≥56 | 0.05 | –/0.1/0.3 | 0.05 | 200 |  |  | 9/21 | 0 |
+| `LMBT3904LT1G` | LRC | SOT-23 | NPN | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.2 | 0.01 | ≥300 | ≤4 |  | 18/21 | 0 |
+| `LMBTA44LT1G` | LRC | SOT-23 | NPN | ≤400 | ≤0.2 | 80/–/300 | 0.01 | ≤0.2 | 0.01 | ≥50 |  |  | 10/21 | 0 |
+| `LMUN2211LT1G` | LRC | SOT-23 | NPN | ≤50 | ≤0.1 | 35/60/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
+| `LMUN2235LT1G` | LRC | SOT-23 | NPN | ≤50 | ≤0.1 | 80/140/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 10/21 | 0 |
+| `DTC143XCA (MDD)` | MDD | SOT-23 | NPN | ≤50 | ≤0.1 | ≥30 | 0.01 | ≤0.3 | 0.01 | 250 |  |  | 10/21 | 0 |
+| `MMBT3906 (MDD)` | MDD | SOT-23 | PNP | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.3 | 0.05 | ≥300 |  |  | 16/21 | 0 |
+| `MMBT4403 (MDD)` | MDD | SOT-23 | PNP | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥200 |  |  | 16/21 | 0 |
+| `MMBT5401 (MDD)` | MDD | SOT-23 | PNP | ≤160 | ≤0.6 | 100/–/300 | 0.01 | ≤0.2 | 0.01 | ≥100 |  |  | 15/21 | 0 |
+| `SS8550 (MDD)` | MDD | SOT-23 | PNP | ≤25 | ≤1.5 | 120/–/400 | 0.1 | ≤0.5 | 0.8 | ≥100 | ≤20 |  | 17/21 | 0 |
+| `BC817-16-TP` | Micro Commercial Components | SOT-23 | NPN | ≤45 | ≤0.5 | 100/–/250 | 0.1 | ≤0.7 | 0.5 | ≥100 | 10 |  | 12/21 | 0 |
+| `BC817-25-TP` | Micro Commercial Components | SOT-23 | NPN | ≤45 | ≤0.5 | 160/–/400 | 0.1 | ≤0.7 | 0.5 | ≥100 | 10 |  | 12/21 | 0 |
+| `BC817-40-TP` | Micro Commercial Components | SOT-23 | NPN | ≤45 | ≤0.5 | 250/–/600 | 0.1 | ≤0.7 | 0.5 | ≥100 | 10 |  | 12/21 | 0 |
+| `MMBT2222A-TP` | Micro Commercial Components | SOT-23 | NPN | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.3 | 0.15 | ≥300 | ≤8 |  | 18/21 | 0 |
+| `MMBT3904-TP` | Micro Commercial Components | SOT-23 | NPN | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.2 | 0.01 | ≥300 | ≤4 |  | 19/21 | 0 |
+| `MMBT4401-TP` | Micro Commercial Components | SOT-23 | NPN | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥250 | ≤6.5 |  | 16/21 | 0 |
+| `MMBT4403-TP` | Micro Commercial Components | SOT-23 | PNP | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥200 | ≤8.5 |  | 16/21 | 0 |
+| `MMBT5551-TP` | Micro Commercial Components | SOT-23 | NPN | ≤160 | ≤0.6 | 100/–/300 | 0.01 | ≤0.2 | 0.05 | 100/–/300 |  |  | 10/21 | 0 |
+| `MMBTA42-TP` | Micro Commercial Components | SOT-23 | NPN | ≤300 | ≤0.5 | ≥40 | 0.01 | ≤0.5 | 0.02 | ≥50 | ≤3 |  | 14/21 | 0 |
+| `MMDT3904-TP` | Micro Commercial Components | SOT-363 | NPN | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.3 | 0.05 | ≥300 | ≤4 |  | 18/21 | 0 |
+| `2SA1943 (Minos)` | Minos | TO-3PL | PNP | ≤230 | ≤15 | 70/–/140 | 5 | ≤0.5 | 4 | 28 |  |  | 9/21 | 0 |
+| `2SC4793 (Minos)` | Minos | TO-220F | NPN | ≤230 | ≤1 | 100/–/300 | 0.1 | ≤0.5 | 0.5 | 40 |  |  | 10/21 | 0 |
+| `2SC5200 (Minos)` | Minos | TO-3PL | NPN | ≤230 | ≤15 | 70/–/140 | 5 | ≤0.5 | 4 | 28 |  |  | 9/21 | 0 |
+| `MJE2955T (Minos)` | Minos | TO-220 | PNP | ≤100 | ≤6 | 15/–/100 | 3 | ≤1.5 | 6 | ≥3 |  |  | 11/21 | 0 |
+| `MJE3055T (Minos)` | Minos | TO-220 | NPN | ≤100 | ≤6 | 15/–/80 | 3 | ≤1.5 | 6 | ≥3 |  |  | 11/21 | 0 |
+| `MJL21194 (Minos)` | Minos | TO-3PL | NPN | ≤250 | ≤16 | 20/–/80 | 8 | ≤1.4 | 8 | ≥4 |  |  | 10/21 | 0 |
+| `TIP147 (Minos)` | Minos | TO-247 | PNP | ≤100 | ≤10 | ≥1000 | 5 | ≤2 | 5 |  |  |  | 11/21 | 0 |
+| `TIP42C (Minos)` | Minos | TO-220 | PNP | ≤100 | ≤6 | 15/–/100 | 3 | ≤1.5 | 6 | ≥3 |  |  | 11/21 | 0 |
+| `TTC5200 (Minos)` | Minos | TO-3PL | NPN | ≤230 | ≤15 | 80/–/160 | 1 | ≤3 | 8 | 30 |  |  | 10/21 | 0 |
+| `BC307` | Motorola | TO-92 | PNP | ≤45 | ≤0.1 | 120/–/800 | 0.002 | –/0.1/0.3 | 0.01 | 280 | ≤6 |  | 15/21 | 0 |
+| `BC307B` | Motorola | TO-92 | PNP | ≤45 | ≤0.1 | 200/290/460 | 0.002 | –/0.1/0.3 | 0.01 | 280 | ≤6 |  | 15/21 | 0 |
+| `BC307C` | Motorola | TO-92 | PNP | ≤45 | ≤0.1 | 420/500/800 | 0.002 | –/0.1/0.3 | 0.01 | 280 | ≤6 |  | 15/21 | 0 |
+| `BC308C` | Motorola | TO-92 | PNP | ≤25 | ≤0.1 | 420/500/800 | 0.002 | –/0.1/0.3 | 0.01 | 320 | ≤6 |  | 15/21 | 0 |
+| `2SD882 (MSKSEMI)` | MSKSEMI | TO-252 | NPN | ≤30 | ≤3 | 60/–/400 | 1 | ≤0.5 | 2 | 90 |  |  | 11/21 | 0 |
+| `BC847S (MSKSEMI)` | MSKSEMI | SOT-363 | NPN | ≤45 | ≤0.1 | 110/–/800 | 0.002 | ≤0.25 | 0.01 | 200 | 2 |  | 13/21 | 0 |
+| `BC857S (MSKSEMI)` | MSKSEMI | SOT-363 | PNP | ≤45 | ≤0.2 | 125/–/630 | 0.002 | ≤0.3 | 0.01 | 200 | 3.5 |  | 13/21 | 0 |
+| `BC807-16 (Nexperia)` | Nexperia | SOT-23 | PNP | ≤45 | ≤0.5 | 100/–/250 | 0.1 | ≤0.7 | 0.5 | ≥80 | 5 |  | 15/21 | 0 |
+| `BC807-25 (Nexperia)` | Nexperia | SOT-23 | PNP | ≤45 | ≤0.5 | 160/–/400 | 0.1 | ≤0.7 | 0.5 | ≥80 | 5 |  | 15/21 | 0 |
+| `BC807-40 (Nexperia)` | Nexperia | SOT-23 | PNP | ≤45 | ≤0.5 | 250/–/600 | 0.1 | ≤0.7 | 0.5 | ≥80 | 5 |  | 15/21 | 0 |
+| `BC817-16 (Nexperia)` | Nexperia | SOT-23 | NPN | ≤45 | ≤0.5 | 100/–/250 | 0.1 | ≤0.7 | 0.5 | ≥100 | 3 |  | 14/21 | 0 |
+| `BC817-25 (Nexperia)` | Nexperia | SOT-23 | NPN | ≤45 | ≤0.5 | 160/–/400 | 0.1 | ≤0.7 | 0.5 | ≥100 | 3 |  | 14/21 | 0 |
+| `BC817-40 (Nexperia)` | Nexperia | SOT-23 | NPN | ≤45 | ≤0.5 | 250/–/600 | 0.1 | ≤0.7 | 0.5 | ≥100 | 3 |  | 14/21 | 0 |
+| `BC846A (Nexperia)` | Nexperia | SOT-23 | NPN | ≤65 | ≤0.1 | 110/180/220 | 0.002 | –/0.09/0.2 | 0.01 | ≥100 | –/2/3 |  | 17/21 | 0 |
+| `BC846B (Nexperia)` | Nexperia | SOT-23 | NPN | ≤65 | ≤0.1 | 200/290/450 | 0.002 | –/0.09/0.2 | 0.01 | ≥100 | –/2/3 |  | 17/21 | 0 |
 | `BC847BS` | Nexperia | TSSOP6 | NPN | ≤45 | ≤0.1 | 200/–/450 | 0.002 | ≤0.1 | 0.01 | ≥100 | ≤1.5 |  | 17/21 | 0 |
 | `BC857BV` | Nexperia | SOT666 | PNP | ≤45 | ≤0.1 | 200/–/450 | 0.002 | ≤0.1 | 0.01 | ≥100 | ≤2.2 |  | 17/21 | 0 |
 | `BCM847BS` | Nexperia | TSSOP6 | NPN | ≤45 | ≤0.1 | 200/290/450 | 0.002 | –/0.05/0.2 | 0.01 | 100/250/– | ≤1.5 |  | 15/21 | 0 |
+| `BCM857BS (Nexperia)` | Nexperia | SOT-363 | PNP | ≤45 | ≤0.1 | 200/290/450 | 0.002 | –/0.05/0.2 | 0.01 | 100/175/– | ≤2.2 |  | 18/21 | 0 |
+| `BCM857BV` | Nexperia | SOT-666 | PNP | ≤45 | ≤0.1 | 200/290/450 | 0.002 | –/0.05/0.2 | 0.01 | 100/175/– | ≤2.2 |  | 18/21 | 0 |
+| `BCM857DS` | Nexperia | SOT-457 | PNP | ≤45 | ≤0.1 | 200/290/450 | 0.002 | –/0.05/0.2 | 0.01 | 100/175/– | ≤2.2 |  | 18/21 | 0 |
+| `BCP53-10 (Nexperia)` | Nexperia | SOT-223 | PNP | ≤80 | ≤1 | 63/–/160 | 0.15 | ≤0.5 | 0.5 | 145 | 15 |  | 13/21 | 0 |
+| `BCP53-16 (Nexperia)` | Nexperia | SOT-223 | PNP | ≤80 | ≤1 | 100/–/250 | 0.15 | ≤0.5 | 0.5 | 145 | 15 |  | 13/21 | 0 |
+| `BCP56 (Nexperia)` | Nexperia | SOT-223 | NPN | ≤80 | ≤1 | 63/–/250 | 0.15 | ≤0.5 | 0.5 | 100/180/– | 6 |  | 14/21 | 0 |
+| `BCP56-10 (Nexperia)` | Nexperia | SOT-223 | NPN | ≤80 | ≤1 | 63/–/160 | 0.15 | ≤0.5 | 0.5 | 100/180/– | 6 |  | 14/21 | 0 |
+| `BCP56-16 (Nexperia)` | Nexperia | SOT-223 | NPN | ≤80 | ≤1 | 100/–/250 | 0.15 | ≤0.5 | 0.5 | 100/180/– | 6 |  | 14/21 | 0 |
+| `BCX53-10 (Nexperia)` | Nexperia | SOT-89 | PNP | ≤80 | ≤1 | 63/–/160 | 0.15 | ≤0.5 | 0.5 | 145 | 15 |  | 13/21 | 0 |
+| `BCX53-16 (Nexperia)` | Nexperia | SOT-89 | PNP | ≤80 | ≤1 | 100/–/250 | 0.15 | ≤0.5 | 0.5 | 145 | 15 |  | 13/21 | 0 |
+| `BCX56-10 (Nexperia)` | Nexperia | SOT-89 | NPN | ≤80 | ≤1 | 63/–/160 | 0.15 | ≤0.5 | 0.5 | 100/180/– | 6 |  | 13/21 | 0 |
+| `BCX56-16 (Nexperia)` | Nexperia | SOT-89 | NPN | ≤80 | ≤1 | 100/–/250 | 0.15 | ≤0.5 | 0.5 | 100/180/– | 6 |  | 13/21 | 0 |
+| `BSP52 (Nexperia)` | Nexperia | SOT-223 | NPN |  | ≤1 | ≥1000 | 0.15 | ≤1.3 | 0.5 | 200 |  |  | 11/21 | 0 |
+| `MJD44H11A` | Nexperia | TO-252 | NPN | ≤80 | ≤8 | ≥60 | 2 | ≤1 | 8 | 160 | 30 |  | 18/21 | 0 |
+| `PBSS305PX` | Nexperia | SOT-89 | PNP | ≤80 | ≤4 | 200/280/– | 0.5 | –/0.07/0.1 | 1 | 100 | –/65/90 |  | 18/21 | 0 |
+| `PBSS306NX` | Nexperia | SOT-89 | NPN | ≤100 | ≤4.5 | 200/330/– | 0.5 | –/0.053/0.075 | 1 | 110 | –/23/40 |  | 18/21 | 0 |
+| `PBSS4021NX` | Nexperia | SOT-89 | NPN | ≤20 | ≤7 | 300/550/– | 0.5 | –/0.025/0.038 | 1 | 115 | 85 |  | 18/21 | 0 |
+| `PBSS4041NX` | Nexperia | SOT-89 | NPN | ≤60 | ≤6.2 | 300/500/– | 0.5 | –/0.035/0.05 | 1 | 130 | 35 |  | 18/21 | 0 |
+| `PBSS4160T` | Nexperia | SOT-23 | NPN | ≤60 | ≤0.9 | 200/350/– | 0.5 | –/0.11/0.14 | 0.5 | 150/220/– | –/5.5/10 |  | 16/21 | 0 |
+| `PBSS4350T` | Nexperia | SOT-23 | NPN | ≤50 | ≤2 | ≥300 | 1 | ≤0.26 | 2 | ≥100 | ≤25 |  | 16/21 | 0 |
+| `PBSS4350X` | Nexperia | SOT-89 | NPN | ≤50 | ≤3 | 300/–/700 | 1 | ≤0.08 | 0.5 | ≥100 | ≤25 |  | 16/21 | 0 |
+| `PBSS4350Z` | Nexperia | SOT-223 | NPN | ≤50 | ≤3 | ≥200 | 0.5 | ≤0.29 | 2 | ≥100 | ≤30 |  | 16/21 | 0 |
+| `PBSS4540X` | Nexperia | SOT-89 | NPN | ≤40 | ≤4 | ≥300 | 0.5 | ≤0.09 | 0.5 | ≥70 | ≤75 |  | 16/21 | 0 |
+| `PBSS4540Z` | Nexperia | SOT-223 | NPN | ≤40 | ≤5 | 300/500/– | 0.5 | –/0.05/0.09 | 0.5 | 70/130/– | –/60/75 |  | 16/21 | 0 |
+| `PBSS5160T` | Nexperia | SOT-23 | PNP | ≤60 | ≤0.9 | 150/250/– | 0.5 | –/0.12/0.175 | 0.5 | 150/220/– | –/9/15 |  | 16/21 | 0 |
+| `PBSS5350D` | Nexperia | SOT-457 | PNP | ≤50 | ≤3 | ≥200 | 0.5 | ≤0.1 | 0.5 | ≥100 | ≤40 |  | 16/21 | 0 |
+| `PBSS5350T` | Nexperia | SOT-23 | PNP | ≤50 | ≤2 | ≥200 | 0.5 | ≤0.09 | 0.5 | ≥100 | ≤35 |  | 16/21 | 0 |
+| `PBSS5350TH` | Nexperia | SOT-23 | PNP | ≤50 | ≤2 | ≥200 | 0.5 | ≤0.09 | 0.5 | ≥100 | ≤35 |  | 16/21 | 0 |
+| `PBSS5350X` | Nexperia | SOT-89 | PNP | ≤50 | ≤3 | 200/–/450 | 1 | ≤0.09 | 0.5 | ≥100 | ≤35 |  | 16/21 | 0 |
+| `PBSS5350Z` | Nexperia | SOT-223 | PNP | ≤50 | ≤3 | ≥200 | 0.5 | ≤0.1 | 0.5 | ≥100 | ≤40 |  | 16/21 | 0 |
+| `PBSS5480X` | Nexperia | SOT-89 | PNP | ≤80 | ≤4 | 200/300/– | 0.5 | –/0.07/0.105 | 1 | 100/125/– | –/60/90 |  | 16/21 | 0 |
+| `PBSS8110T` | Nexperia | SOT-23 | NPN | ≤100 | ≤1 | 150/–/500 | 0.25 | ≤0.12 | 0.5 | ≥100 | ≤7.5 |  | 16/21 | 0 |
+| `PDTA114EE` | Nexperia | SOT-416 | PNP | ≤50 | ≤0.1 | ≥30 | 0.005 | ≤0.15 | 0.01 | 180 | ≤3 |  | 15/21 | 0 |
+| `PDTA114ET` | Nexperia | SOT-23 | PNP | ≤50 | ≤0.1 | ≥30 | 0.005 | ≤0.15 | 0.01 | 180 | ≤3 |  | 15/21 | 0 |
+| `PDTA114EU` | Nexperia | SOT-323 | PNP | ≤50 | ≤0.1 | ≥30 | 0.005 | ≤0.15 | 0.01 | 180 | ≤3 |  | 15/21 | 0 |
+| `PDTA114YE` | Nexperia | SOT-416 | PNP | ≤50 | ≤0.1 | ≥100 | 0.005 | ≤0.1 | 0.005 | 180 | ≤3 |  | 15/21 | 0 |
+| `PDTA114YT` | Nexperia | SOT-23 | PNP | ≤50 | ≤0.1 | ≥100 | 0.005 | ≤0.1 | 0.005 | 180 | ≤3 |  | 15/21 | 0 |
+| `PDTA114YU` | Nexperia | SOT-323 | PNP | ≤50 | ≤0.1 | ≥100 | 0.005 | ≤0.1 | 0.005 | 180 | ≤3 |  | 15/21 | 0 |
+| `PDTA123JE` | Nexperia | SOT-416 | PNP | ≤50 | ≤0.1 | ≥100 | 0.01 | ≤0.1 | 0.005 | 180 | ≤3 |  | 15/21 | 0 |
+| `PDTA123JT` | Nexperia | SOT-23 | PNP | ≤50 | ≤0.1 | ≥100 | 0.01 | ≤0.1 | 0.005 | 180 | ≤3 |  | 15/21 | 0 |
+| `PDTA123JU` | Nexperia | SOT-323 | PNP | ≤50 | ≤0.1 | ≥100 | 0.01 | ≤0.1 | 0.005 | 180 | ≤3 |  | 15/21 | 0 |
+| `PDTA124EE` | Nexperia | SOT-416 | PNP | ≤50 | ≤0.1 | ≥60 | 0.005 | ≤0.15 | 0.01 | 180 | ≤3 |  | 15/21 | 0 |
+| `PDTA124ET` | Nexperia | SOT-23 | PNP | ≤50 | ≤0.1 | ≥60 | 0.005 | ≤0.15 | 0.01 | 180 | ≤3 |  | 15/21 | 0 |
+| `PDTA124EU` | Nexperia | SOT-323 | PNP | ≤50 | ≤0.1 | ≥60 | 0.005 | ≤0.15 | 0.01 | 180 | ≤3 |  | 15/21 | 0 |
+| `PDTA143EE` | Nexperia | SOT-416 | PNP | ≤50 | ≤0.1 | ≥30 | 0.01 | ≤0.15 | 0.01 | 180 | ≤3 |  | 15/21 | 0 |
+| `PDTA143ET` | Nexperia | SOT-23 | PNP | ≤50 | ≤0.1 | ≥30 | 0.01 | ≤0.15 | 0.01 | 180 | ≤3 |  | 15/21 | 0 |
+| `PDTA143EU` | Nexperia | SOT-323 | PNP | ≤50 | ≤0.1 | ≥30 | 0.01 | ≤0.15 | 0.01 | 180 | ≤3 |  | 15/21 | 0 |
+| `PDTA143ZE` | Nexperia | SOT-416 | PNP | ≤50 | ≤0.1 | ≥100 | 0.01 | ≤0.1 | 0.005 | 180 | ≤3 |  | 15/21 | 0 |
+| `PDTA143ZT` | Nexperia | SOT-23 | PNP | ≤50 | ≤0.1 | ≥100 | 0.01 | ≤0.1 | 0.005 | 180 | ≤3 |  | 15/21 | 0 |
+| `PDTA143ZU` | Nexperia | SOT-323 | PNP | ≤50 | ≤0.1 | ≥100 | 0.01 | ≤0.1 | 0.005 | 180 | ≤3 |  | 15/21 | 0 |
+| `PDTC114ET` | Nexperia | SOT-23 | NPN | ≤50 | ≤0.1 | ≥30 | 0.005 | ≤0.1 | 0.01 | 230 | ≤2.5 |  | 15/21 | 0 |
+| `PDTC123JE` | Nexperia | SOT-416 | NPN | ≤50 | ≤0.1 | ≥100 | 0.01 | ≤0.1 | 0.005 | 230 | ≤2.5 |  | 15/21 | 0 |
+| `PDTC123JT` | Nexperia | SOT-23 | NPN | ≤50 | ≤0.1 | ≥100 | 0.01 | ≤0.1 | 0.005 | 230 | ≤2.5 |  | 15/21 | 0 |
+| `PDTC123JU` | Nexperia | SOT-323 | NPN | ≤50 | ≤0.1 | ≥100 | 0.01 | ≤0.1 | 0.005 | 230 | ≤2.5 |  | 15/21 | 0 |
+| `PDTC143EE` | Nexperia | SOT-416 | NPN | ≤50 | ≤0.1 | ≥30 | 0.01 | ≤0.15 | 0.01 | 230 | ≤2.5 |  | 15/21 | 0 |
+| `PDTC143ET` | Nexperia | SOT-23 | NPN | ≤50 | ≤0.1 | ≥30 | 0.01 | ≤0.15 | 0.01 | 230 | ≤2.5 |  | 15/21 | 0 |
+| `PDTC143EU` | Nexperia | SOT-323 | NPN | ≤50 | ≤0.1 | ≥30 | 0.01 | ≤0.15 | 0.01 | 230 | ≤2.5 |  | 15/21 | 0 |
+| `PDTC143XE` | Nexperia | SOT-416 | NPN | ≤50 | ≤0.1 | ≥50 | 0.01 | ≤0.1 | 0.01 | 230 | ≤2.5 |  | 15/21 | 0 |
+| `PDTC143XT` | Nexperia | SOT-23 | NPN | ≤50 | ≤0.1 | ≥50 | 0.01 | ≤0.1 | 0.01 | 230 | ≤2.5 |  | 15/21 | 0 |
+| `PDTC143XU` | Nexperia | SOT-323 | NPN | ≤50 | ≤0.1 | ≥50 | 0.01 | ≤0.1 | 0.01 | 230 | ≤2.5 |  | 15/21 | 0 |
+| `PDTC144EE` | Nexperia | SOT-416 | NPN | ≤50 | ≤0.1 | ≥80 | 0.005 | ≤0.15 | 0.01 | 230 | ≤2.5 |  | 15/21 | 0 |
+| `PDTC144ET` | Nexperia | SOT-23 | NPN | ≤50 | ≤0.1 | ≥80 | 0.005 | ≤0.15 | 0.01 | 230 | ≤2.5 |  | 15/21 | 0 |
+| `PDTC144EU` | Nexperia | SOT-323 | NPN | ≤50 | ≤0.1 | ≥80 | 0.005 | ≤0.15 | 0.01 | 230 | ≤2.5 |  | 15/21 | 0 |
+| `PDTD114ET` | Nexperia | SOT-23 | NPN | ≤50 | ≤0.5 | ≥70 | 0.05 | ≤0.1 | 0.05 | 225 | 7 |  | 14/21 | 0 |
+| `PMBS3906` | Nexperia | SOT-23 | PNP | ≤40 | ≤0.1 | 100/–/300 | 0.01 | ≤0.25 | 0.01 | ≥150 | ≤4.5 |  | 16/21 | 0 |
+| `PMBT2222A` | Nexperia | SOT-23 | NPN | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.3 | 0.15 | ≥300 | ≤8 |  | 18/21 | 0 |
+| `PMBT2369` | Nexperia | SOT-23 | NPN | ≤15 | ≤0.2 | 40/–/120 | 0.01 | ≤0.25 | 0.01 | ≥500 | ≤4 |  | 14/21 | 0 |
+| `PMBT2907A` | Nexperia | SOT-23-3 | PNP | ≤60 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥200 | ≤8 |  | 18/21 | 0 |
+| `PMBT3904` | Nexperia | SOT-23 | NPN | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.2 | 0.01 | ≥300 | ≤4 |  | 18/21 | 0 |
+| `PMBT3906` | Nexperia | SOT-23 | PNP | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.25 | 0.01 | ≥250 | ≤4.5 |  | 18/21 | 0 |
+| `PMP4201V` | Nexperia | SOT-666 | NPN | ≤45 | ≤0.1 | 200/290/450 | 0.002 | –/0.05/0.2 | 0.01 | 100/250/– | ≤1.5 |  | 18/21 | 0 |
+| `PMP4201Y` | Nexperia | SOT-363 | NPN | ≤45 | ≤0.1 | 200/290/450 | 0.002 | –/0.05/0.2 | 0.01 | 100/250/– | ≤1.5 |  | 18/21 | 0 |
+| `PMP4501V` | Nexperia | SOT-666 | NPN | ≤45 | ≤0.1 | 200/290/450 | 0.002 | –/0.05/0.2 | 0.01 | 100/250/– | ≤1.5 |  | 18/21 | 0 |
+| `PMP4501Y` | Nexperia | SOT-363 | NPN | ≤45 | ≤0.1 | 200/290/450 | 0.002 | –/0.05/0.2 | 0.01 | 100/250/– | ≤1.5 |  | 18/21 | 0 |
+| `PUMH11` | Nexperia | SOT-363 | NPN | ≤50 | ≤0.1 | ≥30 | 0.005 | ≤0.15 | 0.01 | 230 | ≤2.5 |  | 15/21 | 0 |
+| `PZT2222A (Nexperia)` | Nexperia | SOT-223 | NPN | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.3 | 0.15 | ≥300 | ≤8 |  | 15/21 | 0 |
+| `PZTA92 (Nexperia)` | Nexperia | SOT-223 | PNP | ≤300 | ≤0.1 | ≥40 | 0.01 | ≤0.5 | 0.02 | ≥50 | ≤6 |  | 12/21 | 0 |
+| `BFU550A (NXP)` | NXP | SOT-23 | NPN | ≤16 | ≤0.08 | 60/95/200 | 0.015 |  |  | 11000 | 0.74 |  | 8/21 | 0 |
 | `2N3903` | onsemi | TO-92 | NPN | ≤40 | ≤0.2 | 50/–/150 | 0.01 | ≤0.2 | 0.01 | ≥250 | ≤4 |  | 19/21 | 0 |
 | `2N3904` | onsemi | TO-92 | NPN | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.2 | 0.01 | ≥300 | ≤4 |  | 19/21 | 1 |
 | `2N3906` | onsemi | TO-92 | PNP | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.25 | 0.01 | ≥250 | ≤4.5 |  | 19/21 | 1 |
+| `2N5088` | onsemi | TO-92 | NPN | ≤30 | ≤0.1 | 300/–/900 | 0.0001 | ≤0.5 | 0.01 | ≥50 | ≤4 |  | 18/21 | 1 |
 | `BC546B` | onsemi | TO-92 | NPN | ≤65 | ≤0.1 | 200/290/450 | 0.002 | –/0.09/0.25 | 0.01 | 150/300/– | –/1.7/4.5 |  | 18/21 | 0 |
 | `BC547A` | onsemi | TO-92 | NPN | ≤45 | ≤0.1 | 110/180/220 | 0.002 | –/0.09/0.25 | 0.01 | 150/300/– | –/1.7/4.5 |  | 18/21 | 0 |
 | `BC547B` | onsemi | TO-92 | NPN | ≤45 | ≤0.1 | 200/290/450 | 0.002 | –/0.09/0.25 | 0.01 | 150/300/– | –/1.7/4.5 |  | 18/21 | 1 |
@@ -3636,6 +5496,10 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `BC557B` | onsemi | TO-92 | PNP | ≤45 | ≤0.1 | 180/290/460 | 0.002 | –/0.075/0.3 | 0.01 | 320 | –/3/6 |  | 17/21 | 0 |
 | `BC557C` | onsemi | TO-92 | PNP | ≤45 | ≤0.1 | 420/500/800 | 0.002 | –/0.075/0.3 | 0.01 | 320 | –/3/6 |  | 17/21 | 0 |
 | `BC558B` | onsemi | TO-92 | PNP | ≤30 | ≤0.1 | 180/290/460 | 0.002 | –/0.075/0.3 | 0.01 | 360 | –/3/6 |  | 17/21 | 0 |
+| `BC559` | onsemi | TO-92 | PNP | ≤30 | ≤0.1 | 120/–/800 | 0.002 | –/0.075/0.25 | 0.01 | 250 | 2.5 |  | 15/21 | 0 |
+| `BC559B` | onsemi | TO-92 | PNP | ≤30 | ≤0.1 | 180/290/460 | 0.002 | –/0.075/0.25 | 0.01 | 250 | 2.5 |  | 15/21 | 0 |
+| `BC559C` | onsemi | TO-92 | PNP | ≤30 | ≤0.1 | 380/500/800 | 0.002 | –/0.075/0.25 | 0.01 | 250 | 2.5 |  | 15/21 | 0 |
+| `BC560C` | onsemi | TO-92 | PNP | ≤45 | ≤0.1 | 380/500/800 | 0.002 | –/0.075/0.25 | 0.01 | 250 | 2.5 |  | 15/21 | 0 |
 | `BC807-16LT1G` | onsemi | SOT-23-3 | PNP | ≤45 | ≤0.5 | 100/–/250 | 0.1 | ≤0.7 | 0.5 | ≥100 | 10 |  | 17/21 | 0 |
 | `BC807-25LT1G` | onsemi | SOT-23-3 | PNP | ≤45 | ≤0.5 | 160/–/400 | 0.1 | ≤0.7 | 0.5 | ≥100 | 10 |  | 17/21 | 0 |
 | `BC807-40LT1G` | onsemi | SOT-23-3 | PNP | ≤45 | ≤0.5 | 250/–/600 | 0.1 | ≤0.7 | 0.5 | ≥100 | 10 |  | 17/21 | 0 |
@@ -3670,6 +5534,14 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `BC858BLT1G` | onsemi | SOT-23-3 | PNP | ≤30 | ≤0.1 | 220/290/475 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
 | `BC858CDW1T1G` | onsemi | SC-88 | PNP | ≤30 | ≤0.1 | 420/520/800 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 16/21 | 0 |
 | `BC858CLT1G` | onsemi | SOT-23-3 | PNP | ≤30 | ≤0.1 | 420/520/800 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
+| `DTA114EET1G` | onsemi | SC-75 | PNP | ≤50 | ≤0.1 | 35/60/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
+| `DTA143ZET1G` | onsemi | SC-75 | PNP | ≤50 | ≤0.1 | 80/140/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
+| `DTC114EET1G` | onsemi | SC-75 | NPN | ≤50 | ≤0.1 | 35/60/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
+| `DTC114EM3T5G` | onsemi | SOT-723 | NPN | ≤50 | ≤0.1 | 35/60/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
+| `DTC114YET1G` | onsemi | SC-75 | NPN | ≤50 | ≤0.1 | 80/140/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
+| `DTC123JET1G` | onsemi | SC-75 | NPN | ≤50 | ≤0.1 | 80/140/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
+| `DTC143ZET1G` | onsemi | SC-75 | NPN | ≤50 | ≤0.1 | 80/200/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 9/21 | 0 |
+| `DTC144EET1G` | onsemi | SC-75 | NPN | ≤50 | ≤0.1 | 80/140/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
 | `MBT3904DW1T1G` | onsemi | SC-88 | NPN | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.2 | 0.01 | ≥300 | ≤4 |  | 18/21 | 0 |
 | `MMBT2222ALT1G` | onsemi | SOT-23-3 | NPN | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.3 | 0.15 | ≥300 | ≤8 |  | 19/21 | 1 |
 | `MMBT2222LT1G` | onsemi | SOT-23-3 | NPN | ≤30 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥250 | ≤8 |  | 17/21 | 0 |
@@ -3681,8 +5553,51 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `MMBT5401LT1G` | onsemi | SOT-23-3 | PNP | ≤150 | ≤0.5 | 60/–/240 | 0.01 | ≤0.2 | 0.01 | 100/–/300 | ≤6 |  | 16/21 | 1 |
 | `MMBT5550LT1G` | onsemi | SOT-23-3 | NPN | ≤140 | ≤0.6 | 60/–/250 | 0.01 | ≤0.15 | 0.01 |  |  |  | 14/21 | 0 |
 | `MMBT5551LT1G` | onsemi | SOT-23-3 | NPN | ≤160 | ≤0.6 | 80/–/250 | 0.01 | ≤0.15 | 0.01 |  |  |  | 14/21 | 1 |
+| `MMUN2111LT1G` | onsemi | SOT-23-3 | PNP | ≤50 | ≤0.1 | 35/60/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
+| `MMUN2112LT1G` | onsemi | SOT-23-3 | PNP | ≤50 | ≤0.1 | 60/100/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 10/21 | 0 |
+| `MMUN2113LT1G` | onsemi | SOT-23-3 | PNP | ≤50 | ≤0.1 | 80/140/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 10/21 | 0 |
+| `MMUN2114LT1G` | onsemi | SOT-23-3 | PNP | ≤50 | ≤0.1 | 80/140/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 9/21 | 0 |
+| `MMUN2115LT1G` | onsemi | SOT-23-3 | PNP | ≤50 | ≤0.1 | 160/250/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 9/21 | 0 |
+| `MMUN2116LT1G` | onsemi | SOT-23-3 | PNP | ≤50 | ≤0.1 | 160/250/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
+| `MMUN2130LT1G` | onsemi | SOT-23-3 | PNP | ≤50 | ≤0.1 | 3/5/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 9/21 | 0 |
+| `MMUN2131LT1G` | onsemi | SOT-23-3 | PNP | ≤50 | ≤0.1 | 8/15/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
+| `MMUN2132LT1G` | onsemi | SOT-23-3 | PNP | ≤50 | ≤0.1 | 15/27/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
+| `MMUN2133LT1G` | onsemi | SOT-23-3 | PNP | ≤50 | ≤0.1 | 80/140/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
+| `MMUN2134LT1G` | onsemi | SOT-23-3 | PNP | ≤50 | ≤0.1 | 80/130/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
+| `MMUN2135LT1G` | onsemi | SOT-23-3 | PNP | ≤50 | ≤0.1 | 80/140/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 10/21 | 0 |
+| `MMUN2136LT1G` | onsemi | SOT-23-3 | PNP | ≤50 | ≤0.1 | 80/150/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 9/21 | 0 |
+| `MMUN2137LT1G` | onsemi | SOT-23-3 | PNP | ≤50 | ≤0.1 | 80/140/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
+| `MMUN2140LT1G` | onsemi | SOT-23-3 | PNP | ≤50 | ≤0.1 | 120/250/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
+| `MMUN2211LT1G` | onsemi | SOT-23-3 | NPN | ≤50 | ≤0.1 | 35/60/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
+| `MMUN2212LT1G` | onsemi | SOT-23-3 | NPN | ≤50 | ≤0.1 | 60/100/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 10/21 | 0 |
+| `MMUN2213LT1G` | onsemi | SOT-23-3 | NPN | ≤50 | ≤0.1 | 80/140/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
+| `MMUN2214LT1G` | onsemi | SOT-23-3 | NPN | ≤50 | ≤0.1 | 80/140/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
+| `MMUN2215LT1G` | onsemi | SOT-23-3 | NPN | ≤50 | ≤0.1 | 160/350/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
+| `MMUN2216LT1G` | onsemi | SOT-23-3 | NPN | ≤50 | ≤0.1 | 160/350/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 9/21 | 0 |
+| `MMUN2230LT1G` | onsemi | SOT-23-3 | NPN | ≤50 | ≤0.1 | 3/5/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
+| `MMUN2231LT1G` | onsemi | SOT-23-3 | NPN | ≤50 | ≤0.1 | 8/15/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
+| `MMUN2232LT1G` | onsemi | SOT-23-3 | NPN | ≤50 | ≤0.1 | 15/30/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 9/21 | 0 |
+| `MMUN2233LT1G` | onsemi | SOT-23-3 | NPN | ≤50 | ≤0.1 | 80/200/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 9/21 | 0 |
+| `MMUN2234LT1G` | onsemi | SOT-23-3 | NPN | ≤50 | ≤0.1 | 80/150/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
+| `MMUN2235LT1G` | onsemi | SOT-23-3 | NPN | ≤50 | ≤0.1 | 80/140/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
+| `MMUN2236LT1G` | onsemi | SOT-23-3 | NPN | ≤50 | ≤0.1 | 80/150/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
+| `MMUN2237LT1G` | onsemi | SOT-23-3 | NPN | ≤50 | ≤0.1 | 80/140/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
+| `MMUN2240LT1G` | onsemi | SOT-23-3 | NPN | ≤50 | ≤0.1 | 120/300/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
 | `MPSA42G` | onsemi | TO-92 | NPN | ≤300 | ≤0.5 | ≥40 | 0.01 | ≤0.5 | 0.02 | ≥50 | ≤3 |  | 15/21 | 0 |
 | `MPSA43` | onsemi | TO-92 | NPN | ≤200 | ≤0.5 | ≥40 | 0.01 | ≤0.4 | 0.02 | ≥50 | ≤4 |  | 15/21 | 0 |
+| `MUN2211T1G` | onsemi | SC-59 | NPN | ≤50 | ≤0.1 | 35/60/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
+| `MUN5111T1G` | onsemi | SC-70 | PNP | ≤50 | ≤0.1 | 35/60/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
+| `MUN5113T1G` | onsemi | SC-70 | PNP | ≤50 | ≤0.1 | 80/140/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 10/21 | 0 |
+| `MUN5114T1G` | onsemi | SC-70 | PNP | ≤50 | ≤0.1 | 80/140/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 9/21 | 0 |
+| `MUN5133T1G` | onsemi | SC-70 | PNP | ≤50 | ≤0.1 | 80/140/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
+| `MUN5135T1G` | onsemi | SC-70 | PNP | ≤50 | ≤0.1 | 80/140/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 10/21 | 0 |
+| `MUN5211T1G` | onsemi | SC-70 | NPN | ≤50 | ≤0.1 | 35/60/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
+| `MUN5212T1G` | onsemi | SC-70 | NPN | ≤50 | ≤0.1 | 60/100/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 10/21 | 0 |
+| `MUN5213T1G` | onsemi | SC-70 | NPN | ≤50 | ≤0.1 | 80/140/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
+| `MUN5214T1G` | onsemi | SC-70 | NPN | ≤50 | ≤0.1 | 80/140/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
+| `MUN5232T1G` | onsemi | SC-70 | NPN | ≤50 | ≤0.1 | 15/30/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 9/21 | 0 |
+| `MUN5233T1G` | onsemi | SC-70 | NPN | ≤50 | ≤0.1 | 80/200/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 9/21 | 0 |
+| `MUN5235T1G` | onsemi | SC-70 | NPN | ≤50 | ≤0.1 | 80/140/– | 0.005 | ≤0.25 | 0.01 |  |  |  | 11/21 | 0 |
 | `P2N2222A` | onsemi | TO-92 | NPN | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.3 | 0.15 | ≥300 | ≤8 |  | 20/21 | 0 |
 | `PN2222ABU` | onsemi | TO-92 | NPN | ≤40 | ≤1 | 100/–/300 | 0.15 | ≤0.3 | 0.15 | ≥300 | ≤8 |  | 16/21 | 0 |
 | `TIP120` | onsemi | TO-220-3 | NPN | ≤60 | ≤5 | ≥1000 | 3 | ≤2 | 3 |  | ≤200 |  | 17/21 | 1 |
@@ -3694,16 +5609,694 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `BC33716TA` | onsemi | TO-92 | NPN | ≤45 | ≤0.8 | 100/–/250 | 0.1 | ≤0.7 | 0.5 | 100 | 12 |  | 13/21 | 0 |
 | `BC33725TA` | onsemi | TO-92 | NPN | ≤45 | ≤0.8 | 160/–/400 | 0.1 | ≤0.7 | 0.5 | 100 | 12 |  | 13/21 | 0 |
 | `BC33740TA` | onsemi | TO-92 | NPN | ≤45 | ≤0.8 | 250/–/630 | 0.1 | ≤0.7 | 0.5 | 100 | 12 |  | 13/21 | 0 |
+| `13003 (OSEN)` | OSEN | TO-126 | NPN | ≤400 | ≤2 | 15/–/35 | 0.1 | ≤0.6 | 1.5 | ≥5 |  |  | 12/21 | 0 |
+| `2SA1837 (OSEN)` | OSEN | TO-220F | PNP | ≤230 | ≤1 | 100/–/320 | 1 | ≤1.4 | 5 | ≥100 |  |  | 10/21 | 0 |
+| `2SC4793 (OSEN)` | OSEN | TO-220F | NPN | ≤230 | ≤1 | 100/–/320 | 1 | ≤1.4 | 5 | ≥100 |  |  | 10/21 | 0 |
+| `BU406 (OSEN)` | OSEN | TO-220AB | NPN | ≤200 | ≤7 | 50/–/85 | 2 | ≤1 | 5 | ≥10 |  |  | 12/21 | 0 |
+| `TTA1943 (OSEN)` | OSEN | TO-3PL | PNP | ≤230 | ≤13 | 80/–/160 | 1 | ≤2 | 5 | ≥10 |  |  | 10/21 | 0 |
+| `TTC5200 (OSEN)` | OSEN | TO-3PL | NPN | ≤230 | ≤13 | 80/–/160 | 1 | ≤2 | 5 | ≥10 |  |  | 10/21 | 0 |
+| `BC807-16 (Panjit)` | Panjit | SOT-23 | PNP | ≤45 | ≤0.5 | 100/–/250 | 0.1 | ≤0.7 | 0.5 | ≥100 | 7 |  | 15/21 | 0 |
+| `BC807-25 (Panjit)` | Panjit | SOT-23 | PNP | ≤45 | ≤0.5 | 160/–/400 | 0.1 | ≤0.7 | 0.5 | ≥100 | 7 |  | 15/21 | 0 |
+| `BC807-40 (Panjit)` | Panjit | SOT-23 | PNP | ≤45 | ≤0.5 | 250/–/600 | 0.1 | ≤0.7 | 0.5 | ≥100 | 7 |  | 15/21 | 0 |
+| `BC817-16 (Panjit)` | Panjit | SOT-23 | NPN | ≤45 | ≤0.5 | 100/–/250 | 0.1 | ≤0.7 | 0.5 | ≥100 | 7 |  | 14/21 | 0 |
+| `BC817-16W (Panjit)` | Panjit | SOT-323 | NPN | ≤45 | ≤0.5 | 100/–/250 | 0.1 | ≤0.7 | 0.5 | ≥100 | 7 |  | 15/21 | 0 |
+| `BC817-25 (Panjit)` | Panjit | SOT-23 | NPN | ≤45 | ≤0.5 | 160/–/400 | 0.1 | ≤0.7 | 0.5 | ≥100 | 7 |  | 14/21 | 0 |
+| `BC817-25W (Panjit)` | Panjit | SOT-323 | NPN | ≤45 | ≤0.5 | 160/–/400 | 0.1 | ≤0.7 | 0.5 | ≥100 | 7 |  | 15/21 | 0 |
+| `BC817-40 (Panjit)` | Panjit | SOT-23 | NPN | ≤45 | ≤0.5 | 250/–/600 | 0.1 | ≤0.7 | 0.5 | ≥100 | 7 |  | 14/21 | 0 |
+| `BC817-40W (Panjit)` | Panjit | SOT-323 | NPN | ≤45 | ≤0.5 | 250/–/600 | 0.1 | ≤0.7 | 0.5 | ≥100 | 7 |  | 15/21 | 0 |
+| `BC817DS-25_R1_00001` | Panjit | SOT-23-6 | NPN | ≤45 | ≤0.5 | 160/–/400 | 0.1 | ≤0.7 | 0.5 | ≥100 | 7 |  | 14/21 | 0 |
+| `BC846BS_R1_00001` | Panjit | SOT-363 | NPN | ≤65 | ≤0.1 | 200/290/450 | 0.002 | –/0.055/0.1 | 0.01 |  | ≤4.5 |  | 11/21 | 0 |
+| `BC847AS_R1_00001` | Panjit | SOT-363 | NPN | ≤45 | ≤0.1 | 110/180/220 | 0.002 | –/0.055/0.1 | 0.01 |  | ≤4.5 |  | 13/21 | 0 |
+| `BC847BFN3` | Panjit | DFN1006-3L | NPN | ≤45 | ≤0.1 | 200/–/450 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 13/21 | 0 |
+| `BC856A-AU` | Panjit | SOT-23 | PNP | ≤65 | ≤0.1 | 110/180/220 | 0.002 | ≤0.3 | 0.01 | 200 | ≤4.5 |  | 14/21 | 0 |
+| `BC856B-AU` | Panjit | SOT-23 | PNP | ≤65 | ≤0.1 | 220/290/475 | 0.002 | ≤0.3 | 0.01 | 200 | ≤4.5 |  | 14/21 | 0 |
+| `BC857B-AU` | Panjit | SOT-23 | PNP | ≤45 | ≤0.1 | 220/290/475 | 0.002 | ≤0.3 | 0.01 | 200 | ≤4.5 |  | 14/21 | 0 |
+| `BC857BS-AU` | Panjit | SOT-363 | PNP | ≤45 | ≤0.1 | 220/290/475 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 13/21 | 0 |
+| `BC857C-AU` | Panjit | SOT-23 | PNP | ≤45 | ≤0.1 | 420/520/800 | 0.002 | ≤0.3 | 0.01 | 200 | ≤4.5 |  | 14/21 | 0 |
+| `MMBT2222A (Panjit)` | Panjit | SOT-23 | NPN | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.3 | 0.15 |  | ≤8 |  | 18/21 | 0 |
+| `MMBT2907A (Panjit)` | Panjit | SOT-23 | PNP | ≤60 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥200 | ≤8 |  | 17/21 | 0 |
+| `MMBT3904 (Panjit)` | Panjit | SOT-23 | NPN | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.2 | 0.01 |  | ≤4 |  | 18/21 | 0 |
+| `MMBT3904FN3` | Panjit | DFN1006-3L | NPN | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.2 | 0.01 |  | ≤4 |  | 16/21 | 0 |
+| `MMBT3904W (Panjit)` | Panjit | SOT-323 | NPN | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.2 | 0.01 |  | ≤4 |  | 16/21 | 0 |
+| `MMBT3906 (Panjit)` | Panjit | SOT-23 | PNP | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.25 | 0.01 | ≥250 | ≤4.5 |  | 20/21 | 0 |
+| `MMBT4401 (Panjit)` | Panjit | SOT-23 | NPN | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥250 | ≤6.5 |  | 19/21 | 0 |
+| `MMBT4403 (Panjit)` | Panjit | SOT-23 | PNP | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥200 | ≤8.5 |  | 19/21 | 0 |
+| `MMBT5401 (Panjit)` | Panjit | SOT-23 | PNP | ≤150 | ≤0.6 | 60/–/240 | 0.01 | ≤0.2 | 0.01 | 100/–/300 | ≤6 |  | 14/21 | 0 |
+| `MMBT5551W` | Panjit | SOT-323 | NPN | ≤160 | ≤0.6 | 80/–/250 | 0.01 | ≤0.15 | 0.01 | 100/–/300 | ≤6 |  | 16/21 | 0 |
+| `MMBT5551_R1_00001` | Panjit | SOT-23 | NPN | ≤160 | ≤0.6 | 80/–/250 | 0.01 | ≤0.15 | 0.01 | 100/–/300 | ≤6 |  | 16/21 | 0 |
+| `MMBTA42 (Panjit)` | Panjit | SOT-23 | NPN | ≤300 | ≤0.5 | ≥40 | 0.01 | ≤0.5 | 0.02 | ≥50 | ≤3 |  | 14/21 | 0 |
+| `MMBTA92 (Panjit)` | Panjit | SOT-23 | PNP | ≤300 | ≤0.5 | ≥40 | 0.01 | ≤0.5 | 0.02 | ≥50 | ≤6 |  | 16/21 | 0 |
+| `MMDT3904 (Panjit)` | Panjit | SOT-363 | NPN | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.2 | 0.01 |  | ≤4 |  | 16/21 | 0 |
+| `PBHV8110DA` | Panjit | SOT-23 | NPN | ≤100 | ≤1 | 140/–/330 | 0.15 | –/0.117/0.35 | 0.5 | ≥100 | ≤10 |  | 13/21 | 0 |
+| `FMMT491 (PJSEMI)` | PJSEMI | SOT-23 | NPN | ≤60 | ≤1 | 100/–/300 | 0.5 | ≤0.25 | 0.5 | ≥150 | ≤10 |  | 16/21 | 0 |
+| `FMMT493 (PJSEMI)` | PJSEMI | SOT-23 | NPN | ≤100 | ≤1 | 100/–/300 | 0.25 | ≤0.3 | 0.5 | ≥150 | ≤10 |  | 15/21 | 0 |
+| `2SC2873 (R+O)` | R+O | SOT-89 | NPN | ≤50 | ≤2 | 70/–/240 | 0.5 | ≤0.5 | 1 | 120 |  |  | 14/21 | 0 |
+| `2SA2094` | ROHM | SOT-346T | PNP | ≤60 | ≤2 | 120/–/270 | 0.1 | –/0.2/0.5 | 1 | 300 | 25 |  | 13/21 | 0 |
+| `2SAR293P` | ROHM | SOT-89 | PNP | ≤30 | ≤1 | 270/–/680 | 0.1 | –/0.15/0.35 | 0.5 | 320 | 7 |  | 13/21 | 0 |
+| `2SAR513P` | ROHM | SOT-89 | PNP | ≤50 | ≤1 | 180/–/450 | 0.05 | –/0.2/0.4 | 0.5 | 400 | 12 |  | 13/21 | 0 |
+| `2SAR514P` | ROHM | SOT-89 | PNP | ≤80 | ≤0.7 | 120/–/390 | 0.1 | –/0.2/0.4 | 0.3 | 380 | 10 |  | 13/21 | 0 |
+| `2SAR523EB` | ROHM | SOT-416FL | PNP | ≤50 | ≤0.1 | 120/–/560 | 0.001 | –/0.15/0.4 | 0.05 | 300 | 2 |  | 11/21 | 0 |
+| `2SAR523M` | ROHM | SOT-723 | PNP | ≤50 | ≤0.1 | 120/–/560 | 0.001 | –/0.15/0.4 | 0.05 | 300 | 2 |  | 11/21 | 0 |
+| `2SAR523UB` | ROHM | SOT-323FL | PNP | ≤50 | ≤0.1 | 120/–/560 | 0.001 | –/0.15/0.4 | 0.05 | 300 | 2 |  | 11/21 | 0 |
+| `2SAR533P` | ROHM | SOT-89 | PNP | ≤50 | ≤3 | 180/–/450 | 0.05 | –/0.2/0.4 | 1 | 300 | 24 |  | 13/21 | 0 |
+| `2SAR542P` | ROHM | SOT-89 | PNP | ≤30 | ≤5 | 200/–/500 | 0.5 | –/0.2/0.4 | 2 | 240 | 40 |  | 13/21 | 0 |
+| `2SAR552P` | ROHM | SOT-89 | PNP | ≤30 | ≤3 | 200/–/500 | 0.5 | –/0.2/0.4 | 1 | 330 | 25 |  | 13/21 | 0 |
+| `2SAR583D3FRA` | ROHM | TO-252 | PNP | ≤50 | ≤7 | 180/–/450 | 1 | –/0.2/0.4 | 3 | 230 | 120 |  | 12/21 | 0 |
+| `2SAR586D3FRA` | ROHM | TO-252 | PNP | ≤80 | ≤5 | 120/–/390 | 0.5 | –/0.16/0.32 | 2 | 200 | 100 |  | 12/21 | 0 |
+| `2SB1132` | ROHM | SOT-89 | PNP | ≤32 | ≤1 | 120/–/390 | 0.1 | –/0.2/0.5 | 0.5 | 150 | –/20/30 |  | 11/21 | 0 |
+| `2SB1181` | ROHM | TO-252 | PNP | ≤80 | ≤1 | 120/–/390 | 0.1 | ≤0.4 | 1 | 100 | 25 |  | 11/21 | 0 |
+| `2SB1260` | ROHM | SOT-89 | PNP | ≤80 | ≤1 | 120/–/390 | 0.1 | ≤0.4 | 1 | 100 | 20 |  | 11/21 | 0 |
+| `2SB1644JFRA` | ROHM | TO-263 | PNP | ≤80 | ≤4 | 100/–/320 | 1 | ≤1.5 | 3 | 12 | 100 |  | 12/21 | 0 |
+| `2SB1698` | ROHM | SOT-89 | PNP | ≤30 | ≤1.5 | 270/–/680 | 0.1 | –/0.2/0.37 | 1 | 280 | 13 |  | 11/21 | 0 |
+| `2SC3837K` | ROHM | SOT-346 | NPN | ≤20 | ≤0.05 | 82/–/180 | 0.01 | ≤0.5 | 0.02 | 600/1500/– | –/0.9/1.5 |  | 12/21 | 0 |
+| `2SC4082` | ROHM | SOT-323 | NPN | ≤20 | ≤0.05 | 82/–/180 | 0.01 | ≤0.5 | 0.02 | 600/1500/– | –/0.9/1.5 |  | 12/21 | 0 |
+| `2SC4725` | ROHM | SOT-416 | NPN | ≤20 | ≤0.05 | 82/–/180 | 0.01 | ≤0.5 | 0.02 | 600/1500/– | –/0.9/1.5 |  | 12/21 | 0 |
+| `2SC5001` | ROHM | TO-252 | NPN | ≤20 | ≤10 | 120/–/390 | 0.5 | –/0.13/0.25 | 4 | 150 | 220 |  | 12/21 | 0 |
+| `2SC5661` | ROHM | SOT-723 | NPN | ≤20 | ≤0.05 | 82/–/180 | 0.01 | ≤0.5 | 0.02 | 600/1500/– | –/0.9/1.5 |  | 12/21 | 0 |
+| `2SCR513P` | ROHM | SOT-89 | NPN | ≤50 | ≤1 | 180/–/450 | 0.05 | –/0.13/0.35 | 0.5 | 360 | 7 |  | 16/21 | 0 |
+| `2SCR514P` | ROHM | SOT-89 | NPN | ≤80 | ≤0.7 | 120/–/390 | 0.1 | –/0.1/0.3 | 0.3 | 320 | 6 |  | 13/21 | 0 |
+| `2SCR523EB` | ROHM | SOT-416FL | NPN | ≤50 | ≤0.1 | 120/–/560 | 0.001 | –/0.1/0.3 | 0.05 | 350 | 1.6 |  | 11/21 | 0 |
+| `2SCR523M` | ROHM | SOT-723 | NPN | ≤50 | ≤0.1 | 120/–/560 | 0.001 | –/0.1/0.3 | 0.05 | 350 | 1.6 |  | 11/21 | 0 |
+| `2SCR523UB` | ROHM | SOT-323FL | NPN | ≤50 | ≤0.1 | 120/–/560 | 0.001 | –/0.1/0.3 | 0.05 | 350 | 1.6 |  | 11/21 | 0 |
+| `2SCR533P` | ROHM | SOT-89 | NPN | ≤50 | ≤3 | 180/–/450 | 0.05 | –/0.13/0.35 | 1 | 320 | 13 |  | 13/21 | 0 |
+| `2SCR543R` | ROHM | SOT-346T | NPN | ≤50 | ≤3 | 180/–/450 | 0.1 | –/0.13/0.35 | 2 | 300 | 20 |  | 13/21 | 0 |
+| `2SCR554P` | ROHM | SOT-89 | NPN | ≤80 | ≤1.5 | 120/–/390 | 0.1 | –/0.1/0.3 | 0.5 | 300 | 10 |  | 13/21 | 0 |
+| `2SCR583D3FRA` | ROHM | TO-252 | NPN | ≤50 | ≤7 | 180/–/450 | 1 | –/0.16/0.35 | 3 | 280 | 65 |  | 12/21 | 0 |
+| `2SCR586D3FRA` | ROHM | TO-252 | NPN | ≤80 | ≤5 | 120/–/390 | 0.5 | –/0.1/0.3 | 2 | 200 | 50 |  | 12/21 | 0 |
+| `2SD1733` | ROHM | TO-252 | NPN | ≤80 | ≤1 | 120/–/390 | 0.5 | –/0.15/0.4 | 0.5 | 100 | 20 |  | 14/21 | 0 |
+| `2SD1898` | ROHM | SOT-89 | NPN | ≤80 | ≤1 | 120/–/390 | 0.5 | –/0.15/0.4 | 0.5 | 100 | 20 |  | 14/21 | 0 |
+| `2SD2662` | ROHM | SOT-89 | NPN | ≤30 | ≤1.5 | 270/–/680 | 0.1 | –/0.16/0.35 | 1 | 330 | 11 |  | 11/21 | 0 |
+| `DTA114EE` | ROHM | SOT-416 | PNP | ≤50 | ≤0.1 | ≥30 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `DTA114EKA` | ROHM | SOT-346 | PNP | ≤50 | ≤0.1 | ≥30 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `DTA114EUA` | ROHM | SOT-323 | PNP | ≤50 | ≤0.1 | ≥30 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `DTA114YE` | ROHM | SOT-416 | PNP | ≤50 | ≤0.1 | ≥68 | 0.005 | –/0.1/0.3 | 0.005 | 250 |  |  | 9/21 | 0 |
+| `DTA114YKA` | ROHM | SOT-346 | PNP | ≤50 | ≤0.1 | ≥68 | 0.005 | –/0.1/0.3 | 0.005 | 250 |  |  | 9/21 | 0 |
+| `DTA114YUA` | ROHM | SOT-323 | PNP | ≤50 | ≤0.1 | ≥68 | 0.005 | –/0.1/0.3 | 0.005 | 250 |  |  | 9/21 | 0 |
+| `DTA123JE` | ROHM | SOT-416 | PNP | ≤50 | ≤0.1 | ≥80 | 0.01 | –/0.1/0.3 | 0.005 | 250 |  |  | 9/21 | 0 |
+| `DTA123JKA` | ROHM | SOT-346 | PNP | ≤50 | ≤0.1 | ≥80 | 0.01 | –/0.1/0.3 | 0.005 | 250 |  |  | 9/21 | 0 |
+| `DTA123JUA` | ROHM | SOT-323 | PNP | ≤50 | ≤0.1 | ≥80 | 0.01 | –/0.1/0.3 | 0.005 | 250 |  |  | 9/21 | 0 |
+| `DTA124EE` | ROHM | SOT-416 | PNP | ≤50 | ≤0.1 | ≥56 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `DTA124EKA` | ROHM | SOT-346 | PNP | ≤50 | ≤0.1 | ≥56 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `DTA124EUA` | ROHM | SOT-323 | PNP | ≤50 | ≤0.1 | ≥56 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `DTA143EE` | ROHM | SOT-416 | PNP | ≤50 | ≤0.1 | ≥30 | 0.01 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `DTA143EKA` | ROHM | SOT-346 | PNP | ≤50 | ≤0.1 | ≥30 | 0.01 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `DTA143EUA` | ROHM | SOT-323 | PNP | ≤50 | ≤0.1 | ≥30 | 0.01 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `DTA143ZE` | ROHM | SOT-416 | PNP | ≤50 | ≤0.1 | ≥80 | 0.01 | –/0.1/0.3 | 0.005 | 250 |  |  | 9/21 | 0 |
+| `DTA143ZKA` | ROHM | SOT-346 | PNP | ≤50 | ≤0.1 | ≥80 | 0.01 | –/0.1/0.3 | 0.005 | 250 |  |  | 9/21 | 0 |
+| `DTA143ZUA` | ROHM | SOT-323 | PNP | ≤50 | ≤0.1 | ≥80 | 0.01 | –/0.1/0.3 | 0.005 | 250 |  |  | 9/21 | 0 |
+| `DTA144EE` | ROHM | SOT-416 | PNP | ≤50 | ≤0.1 | ≥68 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `DTA144EKA` | ROHM | SOT-346 | PNP | ≤50 | ≤0.1 | ≥68 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `DTA144EUA` | ROHM | SOT-323 | PNP | ≤50 | ≤0.1 | ≥68 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `DTC014TEB` | ROHM | SOT-416FL | NPN | ≤50 | ≤0.1 | 100/–/600 | 0.005 | –/0.05/0.15 | 0.005 | 250 |  |  | 10/21 | 0 |
+| `DTC014TM` | ROHM | SOT-723 | NPN | ≤50 | ≤0.1 | 100/–/600 | 0.005 | –/0.05/0.15 | 0.005 | 250 |  |  | 10/21 | 0 |
+| `DTC014TUB` | ROHM | SOT-323FL | NPN | ≤50 | ≤0.1 | 100/–/600 | 0.005 | –/0.05/0.15 | 0.005 | 250 |  |  | 10/21 | 0 |
+| `DTC043ZEB` | ROHM | SOT-416FL | NPN | ≤50 | ≤0.1 | ≥80 | 0.005 | –/0.05/0.15 | 0.005 | 250 |  |  | 9/21 | 0 |
+| `DTC043ZM` | ROHM | SOT-723 | NPN | ≤50 | ≤0.1 | ≥80 | 0.005 | –/0.05/0.15 | 0.005 | 250 |  |  | 9/21 | 0 |
+| `DTC043ZUB` | ROHM | SOT-323FL | NPN | ≤50 | ≤0.1 | ≥80 | 0.005 | –/0.05/0.15 | 0.005 | 250 |  |  | 9/21 | 0 |
+| `DTC113ZE` | ROHM | SOT-416 | NPN | ≤50 | ≤0.1 | ≥33 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `DTC113ZKA` | ROHM | SOT-346 | NPN | ≤50 | ≤0.1 | ≥33 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `DTC113ZUA` | ROHM | SOT-323 | NPN | ≤50 | ≤0.1 | ≥33 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `DTC114EE` | ROHM | SOT-416 | NPN | ≤50 | ≤0.1 | ≥30 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `DTC114EKA` | ROHM | SOT-346 | NPN | ≤50 | ≤0.1 | ≥30 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `DTC114EUA` | ROHM | SOT-323 | NPN | ≤50 | ≤0.1 | ≥30 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `DTC114TE` | ROHM | SOT-416 | NPN | ≤50 | ≤0.1 | 100/250/600 | 0.001 | ≤0.3 | 0.01 | 250 |  |  | 10/21 | 0 |
+| `DTC114TKA` | ROHM | SOT-346 | NPN | ≤50 | ≤0.1 | 100/250/600 | 0.001 | ≤0.3 | 0.01 | 250 |  |  | 10/21 | 0 |
+| `DTC114TUA` | ROHM | SOT-323 | NPN | ≤50 | ≤0.1 | 100/250/600 | 0.001 | ≤0.3 | 0.01 | 250 |  |  | 10/21 | 0 |
+| `DTC114YE` | ROHM | SOT-416 | NPN | ≤50 | ≤0.1 | ≥68 | 0.005 | –/0.1/0.3 | 0.005 | 250 |  |  | 9/21 | 0 |
+| `DTC114YKA` | ROHM | SOT-346 | NPN | ≤50 | ≤0.1 | ≥68 | 0.005 | –/0.1/0.3 | 0.005 | 250 |  |  | 9/21 | 0 |
+| `DTC114YUA` | ROHM | SOT-323 | NPN | ≤50 | ≤0.1 | ≥68 | 0.005 | –/0.1/0.3 | 0.005 | 250 |  |  | 9/21 | 0 |
+| `DTC123JE` | ROHM | SOT-416 | NPN | ≤50 | ≤0.1 | ≥80 | 0.01 | –/0.1/0.3 | 0.005 | 250 |  |  | 9/21 | 0 |
+| `DTC123JKA` | ROHM | SOT-346 | NPN | ≤50 | ≤0.1 | ≥80 | 0.01 | –/0.1/0.3 | 0.005 | 250 |  |  | 9/21 | 0 |
+| `DTC123JUA` | ROHM | SOT-323 | NPN | ≤50 | ≤0.1 | ≥80 | 0.01 | –/0.1/0.3 | 0.005 | 250 |  |  | 9/21 | 0 |
+| `DTC124EE` | ROHM | SOT-416 | NPN | ≤50 | ≤0.1 | ≥56 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `DTC124EKA` | ROHM | SOT-346 | NPN | ≤50 | ≤0.1 | ≥56 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `DTC124EUA` | ROHM | SOT-323 | NPN | ≤50 | ≤0.1 | ≥56 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `DTC143EE` | ROHM | SOT-416 | NPN | ≤50 | ≤0.1 | ≥30 | 0.01 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `DTC143EKA` | ROHM | SOT-346 | NPN | ≤50 | ≤0.1 | ≥30 | 0.01 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `DTC143EUA` | ROHM | SOT-323 | NPN | ≤50 | ≤0.1 | ≥30 | 0.01 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `DTC143ZUA` | ROHM | SOT-323 | NPN | ≤50 | ≤0.1 | ≥80 | 0.01 | –/0.1/0.3 | 0.005 | 250 |  |  | 9/21 | 0 |
+| `DTC144EE` | ROHM | SOT-416 | NPN | ≤50 | ≤0.1 | ≥68 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `DTC144EKA` | ROHM | SOT-346 | NPN | ≤50 | ≤0.1 | ≥68 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `DTC144EUA` | ROHM | SOT-323 | NPN | ≤50 | ≤0.1 | ≥68 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `EMH11` | ROHM | SOT-563 | NPN | ≤50 | ≤0.1 | ≥30 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `EMH2` | ROHM | SOT-563 | NPN | ≤50 | ≤0.1 | ≥68 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `EMT1` | ROHM | SOT-563 | PNP | ≤50 | ≤0.15 | 120/–/560 | 0.001 | ≤0.5 | 0.05 | 140 | –/4/5 |  | 11/21 | 0 |
+| `IMH11A` | ROHM | SOT-457 | NPN | ≤50 | ≤0.1 | ≥30 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `IMH23` | ROHM | SOT-457 | NPN | ≤20 | ≤0.6 | 820/–/2700 | 0.05 | –/0.04/0.15 | 0.05 | 150 |  |  | 10/21 | 0 |
+| `IMH2A` | ROHM | SOT-457 | NPN | ≤50 | ≤0.1 | ≥68 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `IMT1A` | ROHM | SOT-457 | PNP | ≤50 | ≤0.15 | 120/–/560 | 0.001 | ≤0.5 | 0.05 | 140 | –/4/5 |  | 11/21 | 0 |
+| `UMH11N` | ROHM | SOT-363 | NPN | ≤50 | ≤0.1 | ≥30 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `UMH2N` | ROHM | SOT-363 | NPN | ≤50 | ≤0.1 | ≥68 | 0.005 | –/0.1/0.3 | 0.01 | 250 |  |  | 9/21 | 0 |
+| `UMT1N` | ROHM | SOT-363 | PNP | ≤50 | ≤0.15 | 120/–/560 | 0.001 | ≤0.5 | 0.05 | 140 | –/4/5 |  | 11/21 | 0 |
+| `2SC5071 (Sanken)` | Sanken | TO-3P | NPN | ≤400 | ≤12 | 10/–/30 | 7 | ≤0.5 | 7 | 10 | 105 |  | 14/21 | 0 |
+| `2N2222 (Semtech)` | Semtech | TO-92 | NPN | ≤30 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥250 | ≤8 |  | 11/21 | 0 |
+| `2N2222A (Semtech)` | Semtech | TO-92 | NPN | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.3 | 0.15 | ≥250 | ≤8 |  | 11/21 | 0 |
+| `2N3905 (Semtech)` | Semtech | TO-92 | PNP | ≤40 | ≤0.2 | 50/–/150 | 0.01 | ≤0.25 | 0.01 | ≥200 | ≤4.5 |  | 13/21 | 0 |
+| `2N3906 (Semtech)` | Semtech | TO-92 | PNP | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.25 | 0.01 | ≥250 | ≤4.5 |  | 13/21 | 0 |
+| `2N5400 (Semtech)` | Semtech | TO-92 | PNP | ≤120 | ≤0.6 | 40/–/180 | 0.01 | ≤0.2 | 0.01 | 100/–/400 | ≤6 |  | 11/21 | 0 |
+| `2N5401 (Semtech)` | Semtech | TO-92 | PNP | ≤150 | ≤0.6 | 60/–/240 | 0.01 | ≤0.2 | 0.01 | 100/–/400 | ≤6 |  | 11/21 | 0 |
+| `2N5550 (Semtech)` | Semtech | TO-92 | NPN | ≤140 | ≤0.6 | 60/–/250 | 0.01 | ≤0.15 | 0.01 | 100/–/300 | ≤6 |  | 11/21 | 0 |
+| `2N5551 (Semtech)` | Semtech | TO-92 | NPN | ≤160 | ≤0.6 | 80/–/250 | 0.01 | ≤0.15 | 0.01 | 100/–/300 | ≤6 |  | 11/21 | 0 |
+| `BC807-16 (Semtech)` | Semtech | SOT-23 | PNP | ≤45 | ≤0.5 | 100/–/250 | 0.1 | ≤0.7 | 0.5 | ≥80 | 9 |  | 12/21 | 0 |
+| `BC807-25 (Semtech)` | Semtech | SOT-23 | PNP | ≤45 | ≤0.5 | 160/–/400 | 0.1 | ≤0.7 | 0.5 | ≥80 | 9 |  | 12/21 | 0 |
+| `BC807-40 (Semtech)` | Semtech | SOT-23 | PNP | ≤45 | ≤0.5 | 250/–/600 | 0.1 | ≤0.7 | 0.5 | ≥80 | 9 |  | 12/21 | 0 |
+| `BC808-16 (Semtech)` | Semtech | SOT-23 | PNP | ≤25 | ≤0.5 | 100/–/250 | 0.1 | ≤0.7 | 0.5 | ≥80 | 9 |  | 12/21 | 0 |
+| `BC808-25 (Semtech)` | Semtech | SOT-23 | PNP | ≤25 | ≤0.5 | 160/–/400 | 0.1 | ≤0.7 | 0.5 | ≥80 | 9 |  | 12/21 | 0 |
+| `BC808-40 (Semtech)` | Semtech | SOT-23 | PNP | ≤25 | ≤0.5 | 250/–/600 | 0.1 | ≤0.7 | 0.5 | ≥80 | 9 |  | 12/21 | 0 |
+| `MMBT2907 (Semtech)` | Semtech | SOT-23 | PNP | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥200 | ≤8 |  | 13/21 | 0 |
+| `MMBT2907A (Semtech)` | Semtech | SOT-23 | PNP | ≤60 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥200 | ≤8 |  | 13/21 | 0 |
+| `MMBTSC4098W` | Semtech | SOT-323 | NPN | ≤25 | ≤0.05 | 82/–/180 | 0.001 | ≤0.3 | 0.01 | 150/300/– | –/1.3/2.2 |  | 11/21 | 0 |
+| `MMDT1901DW` | Semtech | SOT-363 | NPN | ≤50 | ≤0.1 | ≥30 | 0.01 | ≤0.3 | 0.005 | 250 |  |  | 10/21 | 0 |
+| `MMDT1902DW` | Semtech | SOT-363 | NPN | ≤50 | ≤0.1 | ≥50 | 0.01 | ≤0.3 | 0.005 | 250 |  |  | 10/21 | 0 |
+| `MMDT1903DW` | Semtech | SOT-363 | NPN | ≤50 | ≤0.1 | ≥70 | 0.01 | ≤0.3 | 0.005 | 250 |  |  | 10/21 | 0 |
+| `MMDT1904DW` | Semtech | SOT-363 | NPN | ≤50 | ≤0.1 | ≥80 | 0.01 | ≤0.3 | 0.005 | 250 |  |  | 10/21 | 0 |
+| `MMDT1905DW` | Semtech | SOT-363 | NPN | ≤50 | ≤0.1 | ≥80 | 0.01 | ≤0.3 | 0.005 | 250 |  |  | 10/21 | 0 |
+| `MMDT1906DW` | Semtech | SOT-363 | NPN | ≤50 | ≤0.1 | ≥80 | 0.01 | ≤0.3 | 0.005 | 250 |  |  | 10/21 | 0 |
+| `MMDT1907DW` | Semtech | SOT-363 | NPN | ≤50 | ≤0.1 | ≥80 | 0.01 | ≤0.3 | 0.005 | 250 |  |  | 10/21 | 0 |
+| `MMDT1908DW` | Semtech | SOT-363 | NPN | ≤50 | ≤0.1 | ≥80 | 0.01 | ≤0.3 | 0.005 | 250 |  |  | 10/21 | 0 |
+| `MMDT1909DW` | Semtech | SOT-363 | NPN | ≤50 | ≤0.1 | ≥70 | 0.01 | ≤0.3 | 0.005 | 250 |  |  | 10/21 | 0 |
+| `MPSA44 (Semtech)` | Semtech | TO-92 | NPN | ≤400 | ≤0.3 | 50/–/200 | 0.01 | ≤0.5 | 0.01 |  | ≤7 |  | 10/21 | 0 |
+| `MPSA92 (Semtech)` | Semtech | TO-92 | PNP | ≤300 | ≤0.5 | ≥40 | 0.01 | ≤0.5 | 0.02 | ≥50 | ≤6 |  | 11/21 | 0 |
+| `MPSA93 (Semtech)` | Semtech | TO-92 | PNP | ≤200 | ≤0.5 | ≥40 | 0.01 | ≤0.5 | 0.02 | ≥50 | ≤8 |  | 11/21 | 0 |
+| `2SC2873-Y (Shikues)` | Shikues | SOT-89 | NPN | ≤25 | ≤1.5 | 120/–/240 | 0.1 | ≤0.5 | 0.8 | 100 |  |  | 10/21 | 0 |
+| `S9013 (Shikues)` | Shikues | SOT-23 | NPN | ≤25 | ≤0.5 | 120/–/350 | 0.05 | ≤0.6 | 0.5 | ≥150 | ≤5 |  | 12/21 | 0 |
+| `SS8550 (Shikues)` | Shikues | SOT-23 | PNP | ≤25 | ≤1.5 | 200/–/350 | 0.1 | ≤0.5 | 0.8 | ≥120 |  |  | 10/21 | 0 |
+| `MMBT4401 (Slkor)` | Slkor | SOT-23 | NPN | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥250 | ≤6.5 |  | 11/21 | 0 |
+| `SS8550 (Slkor)` | Slkor | SOT-23 | PNP | ≤25 | ≤1.5 | 120/–/400 | 0.1 | ≤0.5 | 0.8 | ≥100 | ≤20 |  | 17/21 | 0 |
+| `TIP120 (Slkor)` | Slkor | TO-220 | NPN | ≤60 | ≤5 | ≥1000 | 3 | ≤2 | 3 | ≥4 | ≤200 |  | 14/21 | 0 |
+| `TIP121 (Slkor)` | Slkor | TO-220 | NPN | ≤80 | ≤5 | ≥1000 | 3 | ≤2 | 3 | ≥4 | ≤200 |  | 14/21 | 0 |
+| `TIP122 (Slkor)` | Slkor | TO-220 | NPN | ≤100 | ≤5 | ≥1000 | 3 | ≤2 | 3 | ≥4 | ≤200 |  | 14/21 | 0 |
+| `TIP41 (Slkor)` | Slkor | TO-220 | NPN | ≤40 | ≤6 | 15/–/75 | 3 | ≤1.5 | 6 | ≥3 |  |  | 11/21 | 0 |
+| `TIP41A (Slkor)` | Slkor | TO-220 | NPN | ≤60 | ≤6 | 15/–/75 | 3 | ≤1.5 | 6 | ≥3 |  |  | 11/21 | 0 |
+| `TIP41B (Slkor)` | Slkor | TO-220 | NPN | ≤80 | ≤6 | 15/–/75 | 3 | ≤1.5 | 6 | ≥3 |  |  | 11/21 | 0 |
+| `TIP41C (Slkor)` | Slkor | TO-220 | NPN | ≤100 | ≤6 | 15/–/75 | 3 | ≤1.5 | 6 | ≥3 |  |  | 11/21 | 0 |
+| `2N3055 (SPTECH)` | SPTECH | TO-3 | NPN | ≤60 | ≤15 | 20/–/70 | 4 | ≤1.1 | 4 | ≥2.5 |  |  | 11/21 | 0 |
+| `2N3055A (SPTECH)` | SPTECH | TO-3 | NPN | ≤60 | ≤15 | 20/–/70 | 4 | ≤1.1 | 4 | ≥0.8 | ≤600 |  | 13/21 | 0 |
+| `2SA1943 (SPTECH)` | SPTECH | TO-3PL | PNP | ≤230 | ≤15 | 55/–/160 | 1 | ≤3 | 8 | 30 | 360 |  | 12/21 | 0 |
+| `2SB817 (SPTECH)` | SPTECH | TO-3P | PNP | ≤140 | ≤12 | 60/–/200 | 1 | ≤2.5 | 5 | 15 | 300 |  | 13/21 | 0 |
+| `2SC3157 (SPTECH)` | SPTECH | TO-220 | NPN | ≤100 | ≤10 | 40/–/200 | 3 | ≤0.6 | 5 |  |  |  | 11/21 | 0 |
+| `2SC3320 (SPTECH)` | SPTECH | TO-3P | NPN | ≤400 | ≤16 | ≥10 | 6 | ≤1 | 6 |  |  |  | 10/21 | 0 |
+| `BD250 (SPTECH)` | SPTECH | TO-3P | PNP | ≤45 | ≤25 | ≥25 | 1.5 | ≤1.8 | 15 |  |  |  | 10/21 | 0 |
+| `BD250A (SPTECH)` | SPTECH | TO-3P | PNP | ≤60 | ≤25 | ≥25 | 1.5 | ≤1.8 | 15 |  |  |  | 10/21 | 0 |
+| `BD250B (SPTECH)` | SPTECH | TO-3P | PNP | ≤80 | ≤25 | ≥25 | 1.5 | ≤1.8 | 15 |  |  |  | 10/21 | 0 |
+| `BD250C (SPTECH)` | SPTECH | TO-3P | PNP | ≤100 | ≤25 | ≥25 | 1.5 | ≤1.8 | 15 |  |  |  | 10/21 | 0 |
+| `BD649 (SPTECH)` | SPTECH | TO-220 | NPN | ≤100 | ≤8 | ≥750 | 3 | ≤2 | 3 |  |  |  | 11/21 | 0 |
+| `BD708 (SPTECH)` | SPTECH | TO-220 | PNP | ≤60 | ≤12 | 40/–/400 | 0.5 | ≤1 | 4 | ≥3 |  |  | 11/21 | 0 |
+| `BDX54C (SPTECH)` | SPTECH | TO-220 | PNP | ≤100 | ≤8 | ≥750 | 3 | ≤2 | 3 |  |  |  | 8/21 | 0 |
+| `BU2508A (SPTECH)` | SPTECH | TO-3P | NPN | ≤700 | ≤8 | 6/–/26 | 0.1 | ≤1 | 4.5 |  | 80 |  | 9/21 | 0 |
+| `BU406 (SPTECH)` | SPTECH | TO-220 | NPN | ≤150 | ≤7 | 60/70/120 | 1 | ≤1 | 5 | 10/30/– |  |  | 11/21 | 0 |
+| `BU508A (SPTECH)` | SPTECH | TO-3P | NPN | ≤700 | ≤8 | 6/–/30 | 0.1 | ≤1 | 4.5 | 7 | 125 |  | 10/21 | 0 |
+| `BU931T (SPTECH)` | SPTECH | TO-220 | NPN | ≤400 | ≤10 | ≥300 | 5 | ≤1.6 | 7 |  |  |  | 8/21 | 0 |
+| `BU941 (SPTECH)` | SPTECH | TO-3 | NPN | ≤400 | ≤15 | ≥300 | 5 | ≤1.6 | 8 |  |  |  | 8/21 | 0 |
+| `BUT11A (SPTECH)` | SPTECH | TO-220 | NPN | ≤450 | ≤5 | 10/–/35 | 0.5 | ≤1.5 | 2.5 |  |  |  | 10/21 | 0 |
+| `BUX48A (SPTECH)` | SPTECH | TO-3 | NPN | ≤450 | ≤15 | ≥8 | 8 | ≤1.5 | 8 |  | ≤350 |  | 9/21 | 0 |
+| `D44H11 (SPTECH)` | SPTECH | TO-220 | NPN | ≤80 | ≤10 | ≥60 | 2 | ≤1 | 8 | 50 | 130 |  | 11/21 | 0 |
+| `MJ11032 (SPTECH)` | SPTECH | TO-3 | NPN | ≤120 | ≤50 | 1000/–/18000 | 25 | ≤2.5 | 25 |  |  |  | 8/21 | 0 |
+| `MJ21194 (SPTECH)` | SPTECH | TO-3 | NPN | ≤250 | ≤16 | 25/–/75 | 8 | ≤1.4 | 8 | ≥4 |  |  | 10/21 | 0 |
+| `MJ3055 (SPTECH)` | SPTECH | TO-3 | NPN | ≤60 | ≤10 | 20/–/70 | 4 | ≤1.1 | 4 | ≥2 |  |  | 11/21 | 0 |
+| `MJD45H11 (SPTECH)` | SPTECH | TO-252 | PNP | ≤80 | ≤8 | ≥60 | 2 | ≤1 | 8 | 40 | 130 |  | 14/21 | 0 |
+| `MJE13007 (SPTECH)` | SPTECH | TO-220 | NPN | ≤400 | ≤8 | 8/–/40 | 2 | ≤1 | 2 | ≥4 | 80 |  | 13/21 | 0 |
+| `MJE13009 (SPTECH)` | SPTECH | TO-220 | NPN | ≤400 | ≤12 | 8/–/40 | 5 | ≤1 | 5 | ≥4 | 180 |  | 13/21 | 0 |
+| `MJE15032G (SPTECH)` | SPTECH | TO-220 | NPN | ≤250 | ≤8 | ≥50 | 0.5 | ≤0.5 | 1 | ≥30 |  |  | 12/21 | 0 |
+| `MJE3055 (SPTECH)` | SPTECH | TO-220 | NPN | ≤60 | ≤10 | 20/–/100 | 4 | ≤1.1 | 4 | ≥2 |  |  | 11/21 | 0 |
+| `TIP35C (SPTECH)` | SPTECH | TO-3P | NPN | ≤100 | ≤25 | 15/–/75 | 15 | ≤1.8 | 15 | ≥3 |  |  | 10/21 | 0 |
+| `2SD1047 (ST)` | STMicroelectronics | TO-3P | NPN | ≤140 | ≤12 | 60/–/200 | 1 | ≤0.5 | 5 | 20 | 150 |  | 14/21 | 0 |
+| `2SD882 (ST)` | STMicroelectronics | TO-126 | NPN | ≤30 | ≤3 | 100/–/300 | 0.1 | ≤0.4 | 1 | 100 |  |  | 12/21 | 0 |
+| `BD135 (ST)` | STMicroelectronics | TO-126 | NPN | ≤45 | ≤1.5 | 40/–/250 | 0.15 | ≤0.5 | 0.5 |  |  |  | 12/21 | 0 |
+| `BD136 (ST)` | STMicroelectronics | TO-126 | PNP | ≤45 | ≤1.5 | 40/–/250 | 0.15 | ≤0.5 | 0.5 |  |  |  | 12/21 | 0 |
+| `BD139 (ST)` | STMicroelectronics | TO-126 | NPN | ≤80 | ≤1.5 | 40/–/250 | 0.15 | ≤0.5 | 0.5 |  |  |  | 12/21 | 0 |
+| `BD140 (ST)` | STMicroelectronics | TO-126 | PNP | ≤80 | ≤1.5 | 40/–/250 | 0.15 | ≤0.5 | 0.5 |  |  |  | 12/21 | 0 |
+| `BD235 (ST)` | STMicroelectronics | TO-126 | NPN | ≤60 | ≤2 | ≥40 | 0.15 | ≤0.6 | 1 |  |  |  | 13/21 | 0 |
+| `BD237 (ST)` | STMicroelectronics | TO-126 | NPN | ≤80 | ≤2 | ≥40 | 0.15 | ≤0.6 | 1 |  |  |  | 13/21 | 0 |
+| `BD433 (ST)` | STMicroelectronics | TO-126 | NPN | ≤22 | ≤4 | 85/140/– | 0.5 | –/0.2/0.5 | 2 | ≥3 |  |  | 12/21 | 0 |
+| `BD434 (ST)` | STMicroelectronics | TO-126 | PNP | ≤22 | ≤4 | 85/140/– | 0.5 | –/0.2/0.5 | 2 | ≥3 |  |  | 12/21 | 0 |
+| `BD435 (ST)` | STMicroelectronics | TO-126 | NPN | ≤32 | ≤4 | 85/140/– | 0.5 | –/0.2/0.5 | 2 | ≥3 |  |  | 12/21 | 0 |
+| `BD436 (ST)` | STMicroelectronics | TO-126 | PNP | ≤32 | ≤4 | 85/140/– | 0.5 | –/0.2/0.5 | 2 | ≥3 |  |  | 12/21 | 0 |
+| `BD437 (ST)` | STMicroelectronics | TO-126 | NPN | ≤45 | ≤4 | 85/140/– | 0.5 | –/0.2/0.6 | 2 | ≥3 |  |  | 12/21 | 0 |
+| `BD438 (ST)` | STMicroelectronics | TO-126 | PNP | ≤45 | ≤4 | 85/140/– | 0.5 | –/0.2/0.6 | 2 | ≥3 |  |  | 12/21 | 0 |
+| `BDX53B (ST)` | STMicroelectronics | TO-220 | NPN | ≤80 | ≤8 | ≥750 | 3 | ≤2 | 3 |  |  |  | 9/21 | 0 |
+| `BDX53C (ST)` | STMicroelectronics | TO-220 | NPN | ≤100 | ≤8 | ≥750 | 3 | ≤2 | 3 |  |  |  | 9/21 | 0 |
+| `BDX54B (ST)` | STMicroelectronics | TO-220 | PNP | ≤80 | ≤8 | ≥750 | 3 | ≤2 | 3 |  |  |  | 9/21 | 0 |
+| `BDX54C (ST)` | STMicroelectronics | TO-220 | PNP | ≤100 | ≤8 | ≥750 | 3 | ≤2 | 3 |  |  |  | 9/21 | 0 |
+| `BU508AF` | STMicroelectronics | TO-3PF | NPN | ≤700 | ≤8 | 10/–/30 | 0.1 | ≤1 | 4.5 |  |  |  | 11/21 | 0 |
+| `D44H11 (ST)` | STMicroelectronics | TO-220 | NPN | ≤80 | ≤10 | ≥60 | 2 | ≤1 | 8 |  |  |  | 12/21 | 0 |
+| `D44H8 (ST)` | STMicroelectronics | TO-220 | NPN | ≤60 | ≤10 | ≥60 | 2 | ≤1 | 8 |  |  |  | 12/21 | 0 |
+| `D45H11 (ST)` | STMicroelectronics | TO-220 | PNP | ≤80 | ≤10 | ≥60 | 2 | ≤1 | 8 |  |  |  | 12/21 | 0 |
+| `D45H8 (ST)` | STMicroelectronics | TO-220 | PNP | ≤60 | ≤10 | ≥60 | 2 | ≤1 | 8 |  |  |  | 12/21 | 0 |
+| `MJD340 (ST)` | STMicroelectronics | TO-252 | NPN | ≤300 | ≤0.5 | 30/–/240 | 0.05 |  |  |  |  |  | 7/21 | 0 |
+| `MJD350 (ST)` | STMicroelectronics | TO-252 | PNP | ≤300 | ≤0.5 | 30/–/240 | 0.05 |  |  |  |  |  | 7/21 | 0 |
+| `ST13003 (ST)` | STMicroelectronics | TO-126 | NPN | ≤400 | ≤1.5 | 8/–/20 | 0.5 | ≤0.5 | 0.5 |  |  |  | 13/21 | 0 |
+| `ST13009` | STMicroelectronics | TO-220 | NPN | ≤400 | ≤12 | 10/–/30 | 8 | ≤0.9 | 5 |  |  |  | 13/21 | 0 |
+| `STD13003 (ST)` | STMicroelectronics | TO-252 | NPN | ≤400 | ≤1.5 | 8/–/35 | 0.5 | ≤0.5 | 0.5 |  |  |  | 14/21 | 0 |
+| `TIP120 (ST)` | STMicroelectronics | TO-220 | NPN | ≤60 | ≤5 | ≥1000 | 3 | ≤2 | 3 |  |  |  | 16/21 | 0 |
+| `TIP121 (ST)` | STMicroelectronics | TO-220 | NPN | ≤80 | ≤5 | ≥1000 | 3 | ≤2 | 3 |  |  |  | 16/21 | 0 |
+| `TIP122 (ST)` | STMicroelectronics | TO-220 | NPN | ≤100 | ≤5 | ≥1000 | 3 | ≤2 | 3 |  |  |  | 16/21 | 0 |
+| `TIP125 (ST)` | STMicroelectronics | TO-220 | PNP | ≤60 | ≤5 | ≥1000 | 3 | ≤2 | 3 |  |  |  | 16/21 | 0 |
+| `TIP126 (ST)` | STMicroelectronics | TO-220 | PNP | ≤80 | ≤5 | ≥1000 | 3 | ≤2 | 3 |  |  |  | 16/21 | 0 |
+| `TIP127 (ST)` | STMicroelectronics | TO-220 | PNP | ≤100 | ≤5 | ≥1000 | 3 | ≤2 | 3 |  |  |  | 16/21 | 0 |
+| `TIP142 (ST)` | STMicroelectronics | TO-247 | NPN | ≤100 | ≤10 | ≥1000 | 5 | ≤2 | 5 |  |  |  | 10/21 | 0 |
+| `TIP147 (ST)` | STMicroelectronics | TO-247 | PNP | ≤100 | ≤10 | ≥1000 | 5 | ≤2 | 5 |  |  |  | 10/21 | 0 |
+| `TIP31C (ST)` | STMicroelectronics | TO-220 | NPN | ≤100 | ≤3 | 10/–/50 | 3 | ≤1.2 | 3 |  |  |  | 14/21 | 0 |
+| `TIP32C (ST)` | STMicroelectronics | TO-220 | PNP | ≤100 | ≤3 | 10/–/50 | 3 | ≤1.2 | 3 |  |  |  | 13/21 | 0 |
+| `TIP35C (ST)` | STMicroelectronics | TO-247 | NPN | ≤100 | ≤25 | 10/–/50 | 15 | ≤1.8 | 15 | ≥3 |  |  | 13/21 | 0 |
+| `TIP36C (ST)` | STMicroelectronics | TO-247 | PNP | ≤100 | ≤25 | 10/–/50 | 15 | ≤1.8 | 15 | ≥3 |  |  | 13/21 | 0 |
+| `TIP41C (ST)` | STMicroelectronics | TO-220 | NPN | ≤100 | ≤6 | 15/–/75 | 3 | ≤1.5 | 6 |  |  |  | 14/21 | 0 |
+| `TIP42C (ST)` | STMicroelectronics | TO-220 | PNP | ≤100 | ≤6 | 15/–/75 | 3 | ≤1.5 | 6 |  |  |  | 14/21 | 0 |
+| `BC817-16 (Taiwan Semiconductor)` | Taiwan Semiconductor | SOT-23 | NPN | ≤45 | ≤0.5 | 100/–/250 | 0.1 | ≤0.7 | 0.5 | ≥100 |  |  | 11/21 | 0 |
+| `BC817-16W (Taiwan Semiconductor)` | Taiwan Semiconductor | SOT-323 | NPN | ≤45 | ≤0.5 | 100/–/250 | 0.1 | ≤0.7 | 0.5 | ≥100 |  |  | 11/21 | 0 |
+| `BC817-25 (Taiwan Semiconductor)` | Taiwan Semiconductor | SOT-23 | NPN | ≤45 | ≤0.5 | 160/–/400 | 0.1 | ≤0.7 | 0.5 | ≥100 |  |  | 11/21 | 0 |
+| `BC817-25H (Taiwan Semiconductor)` | Taiwan Semiconductor | SOT-23 | NPN | ≤45 | ≤0.5 | 160/–/400 | 0.1 | ≤0.7 | 0.5 | ≥100 | 5 |  | 17/21 | 0 |
+| `BC817-25W (Taiwan Semiconductor)` | Taiwan Semiconductor | SOT-323 | NPN | ≤45 | ≤0.5 | 160/–/400 | 0.1 | ≤0.7 | 0.5 | ≥100 |  |  | 11/21 | 0 |
+| `BC817-40 (Taiwan Semiconductor)` | Taiwan Semiconductor | SOT-23 | NPN | ≤45 | ≤0.5 | 250/–/600 | 0.1 | ≤0.7 | 0.5 | ≥100 |  |  | 11/21 | 0 |
+| `BC817-40H (Taiwan Semiconductor)` | Taiwan Semiconductor | SOT-23 | NPN | ≤45 | ≤0.5 | 250/–/600 | 0.1 | ≤0.7 | 0.5 | ≥100 | 5 |  | 17/21 | 0 |
+| `BC817-40W (Taiwan Semiconductor)` | Taiwan Semiconductor | SOT-323 | NPN | ≤45 | ≤0.5 | 250/–/600 | 0.1 | ≤0.7 | 0.5 | ≥100 |  |  | 11/21 | 0 |
+| `BC846A (Taiwan Semiconductor)` | Taiwan Semiconductor | SOT-23 | NPN | ≤65 | ≤0.1 | 110/–/220 | 0.002 | ≤0.5 | 0.1 | ≥100 |  |  | 12/21 | 0 |
+| `BC846B (Taiwan Semiconductor)` | Taiwan Semiconductor | SOT-23 | NPN | ≤65 | ≤0.1 | 200/–/450 | 0.002 | ≤0.5 | 0.1 | ≥100 |  |  | 12/21 | 0 |
+| `BC847A (Taiwan Semiconductor)` | Taiwan Semiconductor | SOT-23 | NPN | ≤45 | ≤0.1 | 110/–/220 | 0.002 | ≤0.5 | 0.1 | ≥100 |  |  | 12/21 | 0 |
+| `BC847B (Taiwan Semiconductor)` | Taiwan Semiconductor | SOT-23 | NPN | ≤45 | ≤0.1 | 200/–/450 | 0.002 | ≤0.5 | 0.1 | ≥100 |  |  | 12/21 | 0 |
+| `BC847C (Taiwan Semiconductor)` | Taiwan Semiconductor | SOT-23 | NPN | ≤45 | ≤0.1 | 420/–/800 | 0.002 | ≤0.5 | 0.1 | ≥100 |  |  | 12/21 | 0 |
+| `BC848B (Taiwan Semiconductor)` | Taiwan Semiconductor | SOT-23 | NPN | ≤30 | ≤0.1 | 200/–/450 | 0.002 | ≤0.5 | 0.1 | ≥100 |  |  | 12/21 | 0 |
+| `BC848C (Taiwan Semiconductor)` | Taiwan Semiconductor | SOT-23 | NPN | ≤30 | ≤0.1 | 420/–/800 | 0.002 | ≤0.5 | 0.1 | ≥100 |  |  | 12/21 | 0 |
+| `MMBT3904L (Taiwan Semiconductor)` | Taiwan Semiconductor | SOT-23 | NPN | ≤40 | ≤0.2 | 100/–/400 | 0.01 | ≤0.3 | 0.05 | ≥250 |  |  | 12/21 | 0 |
+| `MMBT3906L (Taiwan Semiconductor)` | Taiwan Semiconductor | SOT-23 | PNP | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.25 | 0.01 | ≥250 | ≤4.5 |  | 14/21 | 0 |
+| `2SA1162 (Toshiba)` | Toshiba | SOT-346 | PNP | ≤50 | ≤0.15 | 70/–/400 | 0.002 | –/0.1/0.3 | 0.1 | ≥80 | –/4/7 |  | 11/21 | 0 |
+| `2SC2712 (Toshiba)` | Toshiba | SOT-346 | NPN | ≤50 | ≤0.15 | 70/–/700 | 0.002 | –/0.1/0.25 | 0.1 | ≥80 | –/2/3.5 |  | 11/21 | 0 |
+| `2SC2714 (Toshiba)` | Toshiba | SOT-346 | NPN | ≤30 | ≤0.02 | 40/–/200 | 0.001 |  |  | 550 |  |  | 7/21 | 0 |
+| `2SC5200 (Toshiba)` | Toshiba | TO-3PL | NPN | ≤230 | ≤15 | 55/–/160 | 1 | –/0.4/3 | 8 | 30 | 200 |  | 13/21 | 0 |
+| `HN1A01FU` | Toshiba | SOT-363 | PNP | ≤50 | ≤0.15 | 120/–/400 | 0.002 | –/0.1/0.3 | 0.1 | ≥80 | –/4/7 |  | 11/21 | 0 |
+| `TTA004B (Toshiba)` | Toshiba | TO-126 | PNP | ≤160 | ≤1.5 | 140/–/280 | 0.1 | ≤0.5 | 0.5 | 100 | 17 |  | 11/21 | 0 |
+| `TTA1943` | Toshiba | TO-3PL | PNP | ≤230 | ≤15 | 80/–/160 | 1 | ≤3 | 8 | 30 | 240 |  | 13/21 | 0 |
+| `TTC004B (Toshiba)` | Toshiba | TO-126 | NPN | ≤160 | ≤1.5 | 140/–/280 | 0.1 | ≤0.5 | 0.5 | 100 | 12 |  | 11/21 | 0 |
+| `TTC5200` | Toshiba | TO-3PL | NPN | ≤230 | ≤15 | 80/–/160 | 1 | ≤3 | 8 | 30 | 145 |  | 12/21 | 0 |
+| `BCX51 (TWGMC)` | TWGMC | SOT-89 | PNP | ≤45 | ≤1 | 63/–/250 | 0.15 | ≤0.5 | 0.5 | 50 |  |  | 12/21 | 0 |
+| `BCX52 (TWGMC)` | TWGMC | SOT-89 | PNP | ≤60 | ≤1 | 63/–/250 | 0.15 | ≤0.5 | 0.5 | 50 |  |  | 12/21 | 0 |
+| `BCX53 (TWGMC)` | TWGMC | SOT-89 | PNP | ≤80 | ≤1 | 63/–/250 | 0.15 | ≤0.5 | 0.5 | 50 |  |  | 12/21 | 0 |
+| `DTC143ZE (TWGMC)` | TWGMC | SOT-523 | NPN | ≤50 | ≤0.1 | ≥80 | 0.01 | –/0.1/0.3 | 0.005 | 250 |  |  | 10/21 | 0 |
+| `FZT653 (TWGMC)` | TWGMC | SOT-223 | NPN | ≤100 | ≤3 | 100/–/300 | 0.5 | ≤0.3 | 1 | ≥140 | ≤30 |  | 11/21 | 0 |
+| `MMBT2222A (UMW)` | UMW | SOT-23 | NPN | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.3 | 0.15 | ≥300 |  |  | 17/21 | 0 |
+| `2N5551 (UTC)` | Unisonic Technologies | TO-92 | NPN | ≤160 | ≤0.6 | 80/160/400 | 0.01 | ≤0.15 | 0.01 | 100/–/300 | ≤6 |  | 14/21 | 0 |
+| `2SB1151 (UTC)` | Unisonic Technologies | TO-126 | PNP | ≤60 | ≤5 | 160/–/400 | 2 | –/0.14/0.3 | 2 |  |  |  | 13/21 | 0 |
+| `2SB649 (UTC)` | Unisonic Technologies | TO-126 | PNP | ≤120 | ≤1.5 | 60/–/320 | 0.15 | ≤1 | 0.6 | 140 | 27 |  | 13/21 | 0 |
+| `2SB649A (UTC)` | Unisonic Technologies | TO-126 | PNP | ≤160 | ≤1.5 | 60/–/200 | 0.15 | ≤1 | 0.6 | 140 | 27 |  | 13/21 | 0 |
+| `2SB772 (UTC)` | Unisonic Technologies | TO-126 | PNP | ≤30 | ≤3 | 100/150/400 | 1 | –/0.3/0.5 | 2 | 80 | 45 |  | 11/21 | 0 |
+| `2SC2655G-AB3-R (UTC)` | Unisonic Technologies | SOT-89 | NPN | ≤50 | ≤2 | 70/–/240 | 0.5 | ≤0.5 | 1 | 100 | 30 |  | 12/21 | 0 |
+| `2SC2655G-AE3-R (UTC)` | Unisonic Technologies | SOT-23 | NPN | ≤50 | ≤2 | 70/–/240 | 0.5 | ≤0.5 | 1 | 100 | 30 |  | 12/21 | 0 |
+| `2SC2655L-T9N-B (UTC)` | Unisonic Technologies | TO-92NL | NPN | ≤50 | ≤2 | 70/–/240 | 0.5 | ≤0.5 | 1 | 100 | 30 |  | 12/21 | 0 |
+| `2SD1691 (UTC)` | Unisonic Technologies | TO-126 | NPN | ≤60 | ≤5 | 160/–/400 | 2 | –/0.1/0.3 | 2 |  |  |  | 11/21 | 0 |
+| `2SD669 (UTC)` | Unisonic Technologies | TO-126 | NPN | ≤120 | ≤1.5 | 60/–/320 | 0.15 | ≤1 | 0.6 | 140 | 14 |  | 15/21 | 0 |
+| `2SD669A (UTC)` | Unisonic Technologies | TO-126 | NPN | ≤160 | ≤1.5 | 60/–/320 | 0.15 | ≤1 | 0.6 | 140 | 14 |  | 15/21 | 0 |
+| `2SD882 (UTC)` | Unisonic Technologies | TO-126 | NPN | ≤30 | ≤3 | 100/150/400 | 1 | –/0.3/0.5 | 2 | 80 | 45 |  | 12/21 | 0 |
+| `MJE13003 (UTC)` | Unisonic Technologies | TO-126 | NPN | ≤400 | ≤1.5 | 14/–/57 | 0.5 | ≤0.5 | 0.5 | 4/10/– | 21 |  | 13/21 | 0 |
+| `MPSA44 (UTC)` | Unisonic Technologies | TO-92 | NPN | ≤400 | ≤0.3 | 82/–/240 | 0.01 | ≤0.5 | 0.01 | ≥50 | ≤7 |  | 15/21 | 0 |
+| `MPSA45 (UTC)` | Unisonic Technologies | TO-92 | NPN | ≤350 | ≤0.3 | 82/–/240 | 0.01 | ≤0.5 | 0.01 | ≥50 | ≤7 |  | 15/21 | 0 |
+| `TIP127 (UTC)` | Unisonic Technologies | TO-220 | PNP | ≤100 | ≤5 | ≥1000 | 3 | ≤2 | 3 |  |  |  | 9/21 | 0 |
+| `TIP41C (UTC)` | Unisonic Technologies | TO-220 | NPN | ≤100 | ≤6 | 15/–/75 | 3 | ≤1.5 | 6 | ≥3 |  |  | 11/21 | 0 |
+| `CZT31C (YFW)` | YFW | SOT-223 | NPN | ≤100 | ≤3 | 10/–/100 | 3 | ≤1.2 | 3 | ≥3 |  |  | 11/21 | 0 |
+| `2SC4097W (YONGYUTAI)` | YONGYUTAI | SOT-323 | NPN | ≤32 | ≤0.5 | 82/–/390 | 0.01 | ≤0.4 | 0.5 | 250 | 6 |  | 12/21 | 0 |
+| `MMBT5551W (YONGYUTAI)` | YONGYUTAI | SOT-323 | NPN | ≤160 | ≤0.6 | 80/–/300 | 0.01 | ≤0.15 | 0.01 | 100/–/300 | ≤6 |  | 12/21 | 0 |
+| `MMDT5401 (YTL)` | YTL | SOT-363 | PNP | ≤150 | ≤0.6 | 60/–/240 | 0.01 | ≤0.2 | 0.01 | 100/–/300 | ≤6 |  | 11/21 | 0 |
+| `ZTX454` | Zetex | TO-92 | NPN | ≤120 | ≤1 | 100/–/300 | 0.15 | ≤1 | 0.2 | ≥100 | ≤15 |  | 12/21 | 0 |
+| `ZTX455` | Zetex | TO-92 | NPN | ≤140 | ≤1 | 100/–/300 | 0.15 | ≤0.7 | 0.15 | ≥100 | ≤15 |  | 12/21 | 0 |
 
-### ESD and surge protectors (859)
+### ESD and surge protectors (1696)
 
 | MPN | Maker | Package | VRWM V | VBR V | VCL V | at A | IPP A | PPK W | C pF | ESD kV | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `AOZ8231ADI-05` | Alpha & Omega Semiconductor | DFN 1.0 x 0.6 | ≤5 | ≥5.5 | ≤15.5 | 12 | ≤5 |  | 10.4/13/14 | ≥30 |  | 12/14 | 0 |
+| `AOZ8231ADI-08` | Alpha & Omega Semiconductor | DFN 1.0 x 0.6 | ≤8 | ≥9.5 | ≤22.5 | 12 | ≤5 |  | 19/23/27 | ≥30 |  | 11/14 | 0 |
+| `AOZ8231ADI-12` | Alpha & Omega Semiconductor | DFN 1.0 x 0.6 | ≤12 | ≥13 | ≤26 | 12 | ≤4 |  | 10.4/13/14 | ≥30 |  | 12/14 | 0 |
+| `AOZ8231ADI-24` | Alpha & Omega Semiconductor | DFN 1.0 x 0.6 | ≤24 | ≥27 | ≤39 | 12 | ≤2.5 |  | 9.6/12/15 | ≥15 |  | 12/14 | 0 |
+| `AOZ8S325BDS-40` | Alpha & Omega Semiconductor | DFN1.0x0.6_2L | ≤40 | 43/46/53 | 78 | 14 | ≤1 |  | –/0.35/0.6 | ≥8 |  | 12/14 | 0 |
 | `AOZ8846DT-05` | AOS | DFN-5 1.3 x 0.8 x 0.4 mm | ≤5 | 6/9/11 | –/13/15 | 16 | ≤3 |  | –/0.3/0.4 | ≥12 |  | 13/14 | 0 |
+| `BDFN2C241V35` | Born Semiconductor | DFN1006 | ≤24 | 26.7/28.5/31 | –/40/47 | 7 | ≤7 | ≤350 | –/20/25 | ≥30 |  | 11/14 | 0 |
 | `PESD5V0S1BBN` | Born Semiconductor | SOD-523 | ≤5 | 6.2/7.2/9.5 | –/12/15 | 5 | ≤5 | ≤75 | –/8/10 | ≥30 |  | 11/14 | 0 |
+| `PESD5V0U1BA-N` | Born Semiconductor | SOD-323 | ≤5 | 6/7.8/9.5 | –/20/23 | 14 | ≤14 | ≤322 | –/1.4/1.6 | ≥30 |  | 11/14 | 0 |
+| `PESD5Z5.0-N` | Born Semiconductor | SOD-523 | ≤5 | 6.2/7/9.5 | –/11/15 | 17 | ≤17 | ≤255 | –/100/130 | ≥30 |  | 11/14 | 0 |
+| `RCLAMP0521P-N` | Born Semiconductor | DFN1006 | ≤5 | 6/7.8/9.5 | 16 | 4 | ≤4 | ≤80 | –/0.3/0.5 | ≥15 |  | 11/14 | 0 |
+| `1.5SMBJ12A-H` | Bourns | SMB | ≤12 | 13.3/–/14.7 | ≤19.9 | 75.4 | ≤75.4 | ≥1500 | 1680 |  |  | 12/14 | 0 |
+| `1.5SMBJ12CA-H` | Bourns | SMB | ≤12 | 13.3/–/14.7 | ≤19.9 | 75.4 | ≤75.4 | ≥1500 | 1160 |  |  | 12/14 | 0 |
+| `1.5SMBJ15A-H` | Bourns | SMB | ≤15 | 16.7/–/18.5 | ≤24.4 | 61.5 | ≤61.5 | ≥1500 | 1380 |  |  | 12/14 | 0 |
+| `1.5SMBJ15CA-H` | Bourns | SMB | ≤15 | 16.7/–/18.5 | ≤24.4 | 61.5 | ≤61.5 | ≥1500 | 933 |  |  | 12/14 | 0 |
+| `1.5SMBJ18A-H` | Bourns | SMB | ≤18 | 20/–/22.1 | ≤29.2 | 51.4 | ≤51.4 | ≥1500 | 1180 |  |  | 12/14 | 0 |
+| `1.5SMBJ18CA-H` | Bourns | SMB | ≤18 | 20/–/22.1 | ≤29.2 | 51.4 | ≤51.4 | ≥1500 | 785 |  |  | 12/14 | 0 |
+| `1.5SMBJ24A-H` | Bourns | SMB | ≤24 | 26.7/–/29.5 | ≤38.9 | 38.6 | ≤38.6 | ≥1500 | 917 |  |  | 12/14 | 0 |
+| `1.5SMBJ24CA-H` | Bourns | SMB | ≤24 | 26.7/–/29.5 | ≤38.9 | 38.6 | ≤38.6 | ≥1500 | 594 |  |  | 12/14 | 0 |
+| `1.5SMBJ33A-H` | Bourns | SMB | ≤33 | 36.7/–/40.6 | ≤53.3 | 28.2 | ≤28.2 | ≥1500 | 696 |  |  | 12/14 | 0 |
+| `1.5SMBJ33CA-H` | Bourns | SMB | ≤33 | 36.7/–/40.6 | ≤53.3 | 28.2 | ≤28.2 | ≥1500 | 437 |  |  | 12/14 | 0 |
+| `1.5SMBJ58A-H` | Bourns | SMB | ≤58 | 64.4/–/71.2 | ≤93.6 | 16.1 | ≤16.1 | ≥1500 | 428 |  |  | 12/14 | 0 |
+| `1.5SMBJ58CA-H` | Bourns | SMB | ≤58 | 64.4/–/71.2 | ≤93.6 | 16.1 | ≤16.1 | ≥1500 | 254 |  |  | 12/14 | 0 |
+| `CD143A-SR05` | Bourns | SOT-143 | ≤5 | ≥6 | ≤20 | 28 | ≤30 | ≤500 | ≤10 | ≥8 |  | 13/14 | 0 |
+| `CD143A-SR12` | Bourns | SOT-143 | ≤12 | ≥13.3 | ≤30 | 16 | ≤16 | ≤500 | ≤10 | ≥8 |  | 13/14 | 0 |
+| `CDDFN10-0524P` | Bourns | DFN10 | ≤5 | ≥6 | 7.25 | 4 | ≤3.8 | ≤30 | –/0.5/0.65 | 8/10/– |  | 14/14 | 0 |
+| `CDDFN10-3324P` | Bourns | DFN10 | ≤3.3 | ≥4.5 | ≤7.5 | 4 | ≤4 | ≤30 | –/0.45/0.65 | ≥12 |  | 13/14 | 0 |
+| `CDDFN6-0504P` | Bourns | DFN6 1.6x1.6 | ≤5 | ≥6 | 8.22 | 4.758 | ≤6.5 | ≤150 | ≤1.6 | ≤14 |  | 12/14 | 0 |
+| `CDDFN6-3312P` | Bourns | DFN6 1.2 x 1.0 | ≤3.3 | ≥4.5 | 7.9 | 6.14 | ≤3 |  | –/0.18/0.27 | ≥8 |  | 12/14 | 0 |
+| `CDSC706-0504C` | Bourns | SC70-6L | ≤5 | ≥6 | ≤9 | 5 | ≤6.5 |  | ≤1.6 | ≤14 |  | 11/14 | 0 |
+| `CDSOD323-T03C` | Bourns | SOD-323 | ≤3.3 | ≥4 | 19 | 20 | ≤20 | ≤350 | 3 |  |  | 11/14 | 0 |
+| `CDSOD323-T03S` | Bourns | SOD-323 | ≤3.3 | ≥4 | 10.9 | 43 | ≤43 | ≤500 | 500 | ≥8 |  | 12/14 | 0 |
+| `CDSOD323-T05C` | Bourns | SOD-323 | ≤5 | ≥6 | 18.3 | 17 | ≤17 | ≤350 | 3 |  |  | 11/14 | 0 |
+| `CDSOD323-T05LC` | Bourns | SOD-323 | ≤5 | ≥6 | 18.3 | 15 | ≤15 | ≤350 | 1 | ≥8 |  | 12/14 | 0 |
+| `CDSOD323-T05S` | Bourns | SOD-323 | ≤5 | ≥6 | 13.5 | 42 | ≤42 | ≤500 | 350 | ≥8 |  | 12/14 | 0 |
+| `CDSOD323-T05SC` | Bourns | SOD-323 | ≤5 | ≥6 | 14.5 | 28 | ≤28 | ≤400 | 175 | ≥8 |  | 12/14 | 0 |
+| `CDSOD323-T08C` | Bourns | SOD-323 | ≤8 | ≥8.5 | 18.5 | 17 | ≤17 | ≤350 | 3 |  |  | 11/14 | 0 |
+| `CDSOD323-T12C` | Bourns | SOD-323 | ≤12 | ≥13.3 | 28.3 | 11 | ≤11 | ≤350 | 3 |  |  | 11/14 | 0 |
+| `CDSOD323-T12LC` | Bourns | SOD-323 | ≤12 | ≥13.3 | 28.6 | 11 | ≤11 | ≤350 | 1 | ≥8 |  | 12/14 | 0 |
+| `CDSOD323-T12S` | Bourns | SOD-323 | ≤12 | ≥13.3 | 25.9 | 21 | ≤21 | ≤500 | 150 | ≥8 |  | 12/14 | 0 |
+| `CDSOD323-T12SC` | Bourns | SOD-323 | ≤12 | ≥13.3 | 29.5 | 14 | ≤14 | ≤400 | 50 | ≥8 |  | 12/14 | 0 |
+| `CDSOD323-T15C` | Bourns | SOD-323 | ≤15 | ≥16.7 | 31.8 | 10 | ≤10 | ≤350 | 3 |  |  | 11/14 | 0 |
+| `CDSOD323-T24C` | Bourns | SOD-323 | ≤24 | ≥26.7 | 56 | 6 | ≤6 | ≤350 | 3 |  |  | 11/14 | 0 |
+| `CDSOD323-T24LC` | Bourns | SOD-323 | ≤24 | ≥26.7 | 56 | 6 | ≤6 | ≤350 | 1 | ≥8 |  | 12/14 | 0 |
+| `CDSOD323-T24S` | Bourns | SOD-323 | ≤24 | ≥26.7 | 49 | 12 | ≤12 | ≤500 | 88 | ≥8 |  | 12/14 | 0 |
+| `CDSOD323-T24SC` | Bourns | SOD-323 | ≤24 | ≥26.7 | 46.2 | 9 | ≤9 | ≤400 | 40 | ≥8 |  | 12/14 | 0 |
+| `CDSOD323-T36S` | Bourns | SOD-323 | ≤36 | ≥40 | 75 | 5 | ≤5 | ≤500 | 75 | ≥8 |  | 12/14 | 0 |
+| `CDSOD323-T36SC` | Bourns | SOD-323 | ≤36 | ≥40 | 75 | 5 | ≤5 | ≤400 | 35 | ≥8 |  | 12/14 | 0 |
+| `CDSOT23-0502B` | Bourns | SOT-23 | ≤5 | ≥6 | ≤9 | 7 | ≤8.5 |  | ≤15 | ≤15 |  | 12/14 | 0 |
 | `CDSOT23-SM712` | Bourns | SOT-23 | ≤12 | ≥13.3 | ≤26 | 17 | ≤17 | ≤400 | 75 | ≥30 |  | 12/14 | 0 |
+| `CDSOT23-SRV05-4` | Bourns | SOT23-6L | ≤5 | ≥6 | ≤15 | 5 | ≤30 | ≤500 | –/3.5/5 | ≤30 |  | 12/14 | 0 |
+| `CDSOT23-T24CAN` | Bourns | SOT-23 | ≤24 | 26.2/–/32 | ≤40 | 8 | ≤8 |  | –/22/30 | ≥30 |  | 10/14 | 0 |
+| `CG0402MLA-18KG` | Bourns | 0402 | ≤18 | 23/–/33 | ≤45 | 1 | ≤20 |  | 85 |  |  | 10/14 | 0 |
+| `CG0402MLA-5.5MG` | Bourns | 0402 | ≤5.5 | 8/–/18 | ≤24 | 1 | ≤20 |  | 270 |  |  | 10/14 | 0 |
+| `CG0603MLA-18KE` | Bourns | 0603 | ≤18 | 23/–/33 | ≤54 | 1 | ≤30 |  | 130 |  |  | 10/14 | 0 |
+| `CG0603MLA-5.5ME` | Bourns | 0603 | ≤5.5 | 8/–/18 | ≤24 | 1 | ≤30 |  | 270 |  |  | 10/14 | 0 |
+| `MOV-07D101K` | Bourns | radial disc 7 mm | ≤85 | 90/100/110 | ≤165 | 10 | ≤1200 |  | 600 |  |  | 9/14 | 0 |
+| `MOV-07D180K` | Bourns | radial disc 7 mm | ≤14 | 16/18/20 | ≤36 | 2.5 | ≤250 |  | 3840 |  |  | 9/14 | 0 |
+| `MOV-07D241K` | Bourns | radial disc 7 mm | ≤200 | 216/240/264 | ≤395 | 10 | ≤1200 |  | 252 |  |  | 9/14 | 0 |
+| `MOV-07D330K` | Bourns | radial disc 7 mm | ≤26 | 30/33/36 | ≤65 | 2.5 | ≤250 |  | 2640 |  |  | 9/14 | 0 |
+| `MOV-07D470K` | Bourns | radial disc 7 mm | ≤38 | 42/47/52 | ≤93 | 2.5 | ≤250 |  | 1680 |  |  | 9/14 | 0 |
+| `MOV-07D471K` | Bourns | radial disc 7 mm | ≤385 | 423/470/517 | ≤775 | 10 | ≤1200 |  | 126 |  |  | 9/14 | 0 |
+| `MOV-10D201K` | Bourns | radial disc 10 mm | ≤170 | 185/200/225 | ≤340 | 25 | ≤2500 |  | 600 |  |  | 9/14 | 0 |
+| `MOV-10D220K` | Bourns | radial disc 10 mm | ≤18 | 20/22/24 | ≤43 | 5 | ≤500 |  | 6000 |  |  | 9/14 | 0 |
+| `MOV-10D391K` | Bourns | radial disc 10 mm | ≤320 | 351/390/429 | ≤650 | 25 | ≤2500 |  | 312 |  |  | 9/14 | 0 |
+| `MOV-10D431K` | Bourns | radial disc 10 mm | ≤350 | 387/430/473 | ≤710 | 25 | ≤2500 |  | 276 |  |  | 9/14 | 0 |
+| `MOV-10D471K` | Bourns | radial disc 10 mm | ≤385 | 423/470/517 | ≤775 | 25 | ≤2500 |  | 252 |  |  | 9/14 | 0 |
+| `MOV-10D560K` | Bourns | radial disc 10 mm | ≤45 | 50/56/62 | ≤110 | 5 | ≤500 |  | 2640 |  |  | 9/14 | 0 |
+| `MOV-14D241K` | Bourns | radial disc 14 mm | ≤200 | 216/240/264 | ≤395 | 50 | ≤4500 |  | 996 |  |  | 9/14 | 0 |
+| `MOV-14D270K` | Bourns | radial disc 14 mm | ≤22 | 24/27/30 | ≤53 | 10 | ≤1000 |  | 9840 |  |  | 9/14 | 0 |
+| `MOV-14D391K` | Bourns | radial disc 14 mm | ≤320 | 351/390/429 | ≤650 | 50 | ≤4500 |  | 612 |  |  | 9/14 | 0 |
+| `MOV-14D471K` | Bourns | radial disc 14 mm | ≤385 | 423/470/517 | ≤775 | 50 | ≤4500 |  | 516 |  |  | 9/14 | 0 |
+| `MOV-14D680K` | Bourns | radial disc 14 mm | ≤56 | 61/68/75 | ≤135 | 10 | ≤1000 |  | 6240 |  |  | 9/14 | 0 |
+| `MOV-14D821K` | Bourns | radial disc 14 mm | ≤670 | 738/820/902 | ≤1355 | 50 | ≤4500 |  | 300 |  |  | 9/14 | 0 |
+| `MOV-20D102K` | Bourns | radial disc 20 mm | ≤825 | 900/1000/1100 | ≤1650 | 100 | ≤6500 |  | 480 |  |  | 9/14 | 0 |
+| `MOV-20D201K` | Bourns | radial disc 20 mm | ≤170 | 185/200/225 | ≤340 | 100 | ≤6500 |  | 2400 |  |  | 9/14 | 0 |
+| `MOV-20D391K` | Bourns | radial disc 20 mm | ≤320 | 351/390/429 | ≤650 | 100 | ≤6500 |  | 1200 |  |  | 9/14 | 0 |
+| `MOV-20D431K` | Bourns | radial disc 20 mm | ≤350 | 387/430/473 | ≤710 | 100 | ≤6500 |  | 1116 |  |  | 9/14 | 0 |
+| `MOV-20D471K` | Bourns | radial disc 20 mm | ≤385 | 423/470/517 | ≤775 | 100 | ≤6500 |  | 1020 |  |  | 9/14 | 0 |
+| `MOV-20D561K` | Bourns | radial disc 20 mm | ≤460 | 504/560/616 | ≤925 | 100 | ≤6500 |  | 852 |  |  | 9/14 | 0 |
+| `P4SMA12A-H` | Bourns | SMA | ≤10.2 | 11.4/–/12.6 | ≤16.7 | 24.6 | ≤24.6 | ≤400 | 1140 |  |  | 12/14 | 0 |
+| `P4SMA12CA-H` | Bourns | SMA | ≤10.2 | 11.4/–/12.6 | ≤16.7 | 24.6 | ≤24.6 | ≤400 | 805 |  |  | 12/14 | 0 |
+| `P4SMA15A-H` | Bourns | SMA | ≤12.8 | 14.3/–/15.8 | ≤21.2 | 19.3 | ≤19.3 | ≤400 | 939 |  |  | 12/14 | 0 |
+| `P4SMA15CA-H` | Bourns | SMA | ≤12.8 | 14.3/–/15.8 | ≤21.2 | 19.3 | ≤19.3 | ≤400 | 650 |  |  | 12/14 | 0 |
+| `P4SMA18A-H` | Bourns | SMA | ≤15.3 | 17.1/–/18.9 | ≤25.5 | 16.1 | ≤16.1 | ≤400 | 803 |  |  | 12/14 | 0 |
+| `P4SMA18CA-H` | Bourns | SMA | ≤15.3 | 17.1/–/18.9 | ≤25.5 | 16.1 | ≤16.1 | ≤400 | 549 |  |  | 12/14 | 0 |
+| `P4SMA30A-H` | Bourns | SMA | ≤25.6 | 28.5/–/31.5 | ≤41.4 | 9.9 | ≤9.9 | ≤400 | 514 |  |  | 12/14 | 0 |
+| `P4SMA30CA-H` | Bourns | SMA | ≤25.6 | 28.5/–/31.5 | ≤41.4 | 9.9 | ≤9.9 | ≤400 | 340 |  |  | 12/14 | 0 |
+| `P4SMA39A-H` | Bourns | SMA | ≤33.3 | 37.1/–/41 | ≤53.9 | 7.6 | ≤7.6 | ≤400 | 408 |  |  | 12/14 | 0 |
+| `P4SMA39CA-H` | Bourns | SMA | ≤33.3 | 37.1/–/41 | ≤53.9 | 7.6 | ≤7.6 | ≤400 | 265 |  |  | 12/14 | 0 |
+| `P4SMA6.8A-H` | Bourns | SMA | ≤5.8 | 6.45/–/7.14 | ≤10.5 | 39 | ≤39 | ≤400 | 1880 |  |  | 12/14 | 0 |
+| `P4SMA6.8CA-H` | Bourns | SMA | ≤5.8 | 6.45/–/7.14 | ≤10.5 | 39 | ≤39 | ≤400 | 1380 |  |  | 12/14 | 0 |
+| `P4SMA68A-H` | Bourns | SMA | ≤58.1 | 64.6/–/71.4 | ≤92 | 4.5 | ≤4.5 | ≤400 | 251 |  |  | 12/14 | 0 |
+| `P4SMA68CA-H` | Bourns | SMA | ≤58.1 | 64.6/–/71.4 | ≤92 | 4.5 | ≤4.5 | ≤400 | 157 |  |  | 12/14 | 0 |
+| `P6SMB12A-H` | Bourns | SMB | ≤10.2 | 11.4/–/12.6 | ≤16.7 | 36.5 | ≤36.5 | ≤600 | 1940 |  |  | 12/14 | 0 |
+| `P6SMB12CA-H` | Bourns | SMB | ≤10.2 | 11.4/–/12.6 | ≤16.7 | 36.5 | ≤36.5 | ≤600 | 1350 |  |  | 12/14 | 0 |
+| `P6SMB15A-H` | Bourns | SMB | ≤12.8 | 14.3/–/15.8 | ≤21.2 | 28.8 | ≤28.8 | ≤600 | 1580 |  |  | 12/14 | 0 |
+| `P6SMB15CA-H` | Bourns | SMB | ≤12.8 | 14.3/–/15.8 | ≤21.2 | 28.8 | ≤28.8 | ≤600 | 1080 |  |  | 12/14 | 0 |
+| `P6SMB18A-H` | Bourns | SMB | ≤15.3 | 17.1/–/18.9 | ≤25.5 | 24.2 | ≤24.2 | ≤600 | 1340 |  |  | 12/14 | 0 |
+| `P6SMB18CA-H` | Bourns | SMB | ≤15.3 | 17.1/–/18.9 | ≤25.5 | 24.2 | ≤24.2 | ≤600 | 910 |  |  | 12/14 | 0 |
+| `P6SMB30A-H` | Bourns | SMB | ≤25.6 | 28.5/–/31.5 | ≤41.4 | 14.7 | ≤14.7 | ≤600 | 844 |  |  | 12/14 | 0 |
+| `P6SMB30CA-H` | Bourns | SMB | ≤25.6 | 28.5/–/31.5 | ≤41.4 | 14.7 | ≤14.7 | ≤600 | 552 |  |  | 12/14 | 0 |
+| `P6SMB39A-H` | Bourns | SMB | ≤33.3 | 37.1/–/41 | ≤53.9 | 11.3 | ≤11.3 | ≤600 | 664 |  |  | 12/14 | 0 |
+| `P6SMB39CA-H` | Bourns | SMB | ≤33.3 | 37.1/–/41 | ≤53.9 | 11.3 | ≤11.3 | ≤600 | 427 |  |  | 12/14 | 0 |
+| `P6SMB6.8A-H` | Bourns | SMB | ≤5.8 | 6.45/–/7.14 | ≤10.5 | 58.1 | ≤58.1 | ≤600 | 3250 |  |  | 12/14 | 0 |
+| `P6SMB6.8CA-H` | Bourns | SMB | ≤5.8 | 6.45/–/7.14 | ≤10.5 | 58.1 | ≤58.1 | ≤600 | 2360 |  |  | 12/14 | 0 |
+| `P6SMB68A-H` | Bourns | SMB | ≤58.1 | 64.6/–/71.4 | ≤92 | 6.6 | ≤6.6 | ≤600 | 402 |  |  | 12/14 | 0 |
+| `P6SMB68CA-H` | Bourns | SMB | ≤58.1 | 64.6/–/71.4 | ≤92 | 6.6 | ≤6.6 | ≤600 | 248 |  |  | 12/14 | 0 |
+| `PTVS1-022C-H` | Bourns | DFN 8.0 x 6.0 | ≤22 | 24/–/27 | 28 | 1000 | ≤1000 |  | 2000 |  |  | 10/14 | 0 |
+| `PTVS1-043C-H` | Bourns | DFN 8.0 x 6.0 | ≤43 | 48/–/53 | 56 | 1000 | ≤1000 |  | 1000 |  |  | 10/14 | 0 |
+| `PTVS1-066C-H` | Bourns | DFN 8.0 x 6.0 | ≤66 | 72/–/80 | 86 | 1000 | ≤1000 |  | 700 |  |  | 10/14 | 0 |
+| `PTVS1-066C-TH` | Bourns | axial body | ≤66 | 71/75/80 | 86 | 1000 | ≤1000 |  | 744 |  |  | 10/14 | 0 |
+| `PTVS1-190C-TH` | Bourns | axial body | ≤190 | 200/206/222 | 227 | 1000 | ≤1000 |  | 274 |  |  | 10/14 | 0 |
+| `PTVS1-380C-TH` | Bourns | axial body | ≤380 | 401/422/443 | 520 | 1000 | ≤1000 |  | 120 |  |  | 10/14 | 0 |
+| `SMA6J12A` | Bourns | SMA | ≤12 | 13.3/–/14.7 | ≤19.9 | 30.2 | ≤30.2 | ≥600 | 1880 |  |  | 12/14 | 0 |
+| `SMA6J12CA` | Bourns | SMA | ≤12 | 13.3/–/14.7 | ≤19.9 | 30.2 | ≤30.2 | ≥600 | 1290 |  |  | 12/14 | 0 |
+| `SMA6J15A` | Bourns | SMA | ≤15 | 16.7/–/18.5 | ≤24.4 | 24.6 | ≤24.6 | ≥600 | 1530 |  |  | 12/14 | 0 |
+| `SMA6J15CA` | Bourns | SMA | ≤15 | 16.7/–/18.5 | ≤24.4 | 24.6 | ≤24.6 | ≥600 | 1040 |  |  | 12/14 | 0 |
+| `SMA6J24A` | Bourns | SMA | ≤24 | 26.7/–/29.5 | ≤38.9 | 15.5 | ≤15.5 | ≥600 | 1010 |  |  | 12/14 | 0 |
+| `SMA6J24CA` | Bourns | SMA | ≤24 | 26.7/–/29.5 | ≤38.9 | 15.5 | ≤15.5 | ≥600 | 665 |  |  | 12/14 | 0 |
+| `SMA6J36A` | Bourns | SMA | ≤36 | 40/–/44.2 | ≤58.1 | 10.4 | ≤10.4 | ≥600 | 703 |  |  | 12/14 | 0 |
+| `SMA6J36CA` | Bourns | SMA | ≤36 | 40/–/44.2 | ≤58.1 | 10.4 | ≤10.4 | ≥600 | 453 |  |  | 12/14 | 0 |
+| `SMA6J5.0A` | Bourns | SMA | ≤5 | 6.4/–/7 | ≤9.2 | 65.3 | ≤65.3 | ≥600 | 3620 |  |  | 12/14 | 0 |
+| `SMA6J5.0CA` | Bourns | SMA | ≤5 | 6.4/–/7 | ≤9.2 | 65.3 | ≤65.3 | ≥600 | 2590 |  |  | 12/14 | 0 |
+| `SMA6J58A` | Bourns | SMA | ≤58 | 64.4/–/71.2 | ≤93.6 | 6.5 | ≤6.5 | ≥600 | 459 |  |  | 12/14 | 0 |
+| `SMA6J58CA` | Bourns | SMA | ≤58 | 64.4/–/71.2 | ≤93.6 | 6.5 | ≤6.5 | ≥600 | 288 |  |  | 12/14 | 0 |
+| `SMAJ12A-H` | Bourns | SMA | ≤12 | 13.3/–/14.7 | ≤19.9 | 20.1 | ≤20.1 | ≥400 | 1230 |  |  | 12/14 | 0 |
+| `SMAJ12CA-H` | Bourns | SMA | ≤12 | 13.3/–/14.7 | ≤19.9 | 20.1 | ≤20.1 | ≥400 | 854 |  |  | 12/14 | 0 |
+| `SMAJ15A-H` | Bourns | SMA | ≤15 | 16.7/–/18.5 | ≤24.4 | 16.4 | ≤16.4 | ≥400 | 998 |  |  | 12/14 | 0 |
+| `SMAJ15CA-H` | Bourns | SMA | ≤15 | 16.7/–/18.5 | ≤24.4 | 16.4 | ≤16.4 | ≥400 | 680 |  |  | 12/14 | 0 |
+| `SMAJ18A-H` | Bourns | SMA | ≤18 | 20/–/22.1 | ≤29.2 | 13.7 | ≤13.7 | ≥400 | 848 |  |  | 12/14 | 0 |
+| `SMAJ18CA-H` | Bourns | SMA | ≤18 | 20/–/22.1 | ≤29.2 | 13.7 | ≤13.7 | ≥400 | 569 |  |  | 12/14 | 0 |
+| `SMAJ24A-H` | Bourns | SMA | ≤24 | 26.7/–/29.5 | ≤38.9 | 10.3 | ≤10.3 | ≥400 | 652 |  |  | 12/14 | 0 |
+| `SMAJ24CA-H` | Bourns | SMA | ≤24 | 26.7/–/29.5 | ≤38.9 | 10.3 | ≤10.3 | ≥400 | 427 |  |  | 12/14 | 0 |
+| `SMAJ33A-H` | Bourns | SMA | ≤33 | 36.7/–/40.6 | ≤53.3 | 7.5 | ≤7.5 | ≥400 | 489 |  |  | 12/14 | 0 |
+| `SMAJ33CA-H` | Bourns | SMA | ≤33 | 36.7/–/40.6 | ≤53.3 | 7.5 | ≤7.5 | ≥400 | 311 |  |  | 12/14 | 0 |
+| `SMAJ5.0A-H` | Bourns | SMA | ≤5 | 6.4/–/7 | ≤9.2 | 43.5 | ≤43.5 | ≥400 | 2400 |  |  | 12/14 | 0 |
+| `SMAJ5.0CA-H` | Bourns | SMA | ≤5 | 6.4/–/7 | ≤9.2 | 43.5 | ≤43.5 | ≥400 | 1780 |  |  | 12/14 | 0 |
+| `SMAJ58A-H` | Bourns | SMA | ≤58 | 64.4/–/71.2 | ≤93.6 | 4.3 | ≤4.3 | ≥400 | 293 |  |  | 12/14 | 0 |
+| `SMAJ58CA-H` | Bourns | SMA | ≤58 | 64.4/–/71.2 | ≤93.6 | 4.3 | ≤4.3 | ≥400 | 178 |  |  | 12/14 | 0 |
+| `SMBJ12A-H` | Bourns | SMB | ≤12 | 13.3/–/14.7 | ≤19.9 | 30.2 | ≤30.2 | ≥600 | 1820 |  |  | 12/14 | 0 |
+| `SMBJ12CA-H` | Bourns | SMB | ≤12 | 13.3/–/14.7 | ≤19.9 | 30.2 | ≤30.2 | ≥600 | 1270 |  |  | 12/14 | 0 |
+| `SMBJ15A-H` | Bourns | SMB | ≤15 | 16.7/–/18.5 | ≤24.4 | 24.6 | ≤24.6 | ≥600 | 1490 |  |  | 12/14 | 0 |
+| `SMBJ15CA-H` | Bourns | SMB | ≤15 | 16.7/–/18.5 | ≤24.4 | 24.6 | ≤24.6 | ≥600 | 1030 |  |  | 12/14 | 0 |
+| `SMBJ18A-H` | Bourns | SMB | ≤18 | 20/–/22.1 | ≤29.2 | 20.6 | ≤20.6 | ≥600 | 1270 |  |  | 12/14 | 0 |
+| `SMBJ18CA-H` | Bourns | SMB | ≤18 | 20/–/22.1 | ≤29.2 | 20.6 | ≤20.6 | ≥600 | 866 |  |  | 12/14 | 0 |
+| `SMBJ24A-H` | Bourns | SMB | ≤24 | 26.7/–/29.5 | ≤38.9 | 15.5 | ≤15.5 | ≥600 | 990 |  |  | 12/14 | 0 |
+| `SMBJ24CA-H` | Bourns | SMB | ≤24 | 26.7/–/29.5 | ≤38.9 | 15.5 | ≤15.5 | ≥600 | 660 |  |  | 12/14 | 0 |
+| `SMBJ33A-H` | Bourns | SMB | ≤33 | 36.7/–/40.6 | ≤53.3 | 11.3 | ≤11.3 | ≥600 | 749 |  |  | 12/14 | 0 |
+| `SMBJ33CA-H` | Bourns | SMB | ≤33 | 36.7/–/40.6 | ≤53.3 | 11.3 | ≤11.3 | ≥600 | 489 |  |  | 12/14 | 0 |
+| `SMBJ5.0A-H` | Bourns | SMB | ≤5 | 6.4/–/7 | ≤9.2 | 65.3 | ≤65.3 | ≥600 | 3460 |  |  | 12/14 | 0 |
+| `SMBJ5.0CA-H` | Bourns | SMB | ≤5 | 6.4/–/7 | ≤9.2 | 65.3 | ≤65.3 | ≥600 | 2540 |  |  | 12/14 | 0 |
+| `SMBJ58A-H` | Bourns | SMB | ≤58 | 64.4/–/71.2 | ≤93.6 | 6.5 | ≤6.5 | ≥600 | 459 |  |  | 12/14 | 0 |
+| `SMBJ58CA-H` | Bourns | SMB | ≤58 | 64.4/–/71.2 | ≤93.6 | 6.5 | ≤6.5 | ≥600 | 288 |  |  | 12/14 | 0 |
+| `SMCJ12A-H` | Bourns | SMC | ≤12 | 13.3/–/14.7 | ≤19.9 | 75.4 | ≤75.4 | ≥1500 | 4840 |  |  | 12/14 | 0 |
+| `SMCJ12CA-H` | Bourns | SMC | ≤12 | 13.3/–/14.7 | ≤19.9 | 75.4 | ≤75.4 | ≥1500 | 2970 |  |  | 12/14 | 0 |
+| `SMCJ15A-H` | Bourns | SMC | ≤15 | 16.7/–/18.5 | ≤24.4 | 61.5 | ≤61.5 | ≥1500 | 3950 |  |  | 12/14 | 0 |
+| `SMCJ15CA-H` | Bourns | SMC | ≤15 | 16.7/–/18.5 | ≤24.4 | 61.5 | ≤61.5 | ≥1500 | 2370 |  |  | 12/14 | 0 |
+| `SMCJ18A-H` | Bourns | SMC | ≤18 | 20/–/22.1 | ≤29.2 | 51.4 | ≤51.4 | ≥1500 | 3360 |  |  | 12/14 | 0 |
+| `SMCJ18CA-H` | Bourns | SMC | ≤18 | 20/–/22.1 | ≤29.2 | 51.4 | ≤51.4 | ≥1500 | 1990 |  |  | 12/14 | 0 |
+| `SMCJ24A-H` | Bourns | SMC | ≤24 | 26.7/–/29.5 | ≤38.9 | 38.6 | ≤38.6 | ≥1500 | 2600 |  |  | 12/14 | 0 |
+| `SMCJ24CA-H` | Bourns | SMC | ≤24 | 26.7/–/29.5 | ≤38.9 | 38.6 | ≤38.6 | ≥1500 | 1490 |  |  | 12/14 | 0 |
+| `SMCJ33A-H` | Bourns | SMC | ≤33 | 36.7/–/40.6 | ≤53.3 | 28.1 | ≤28.1 | ≥1500 | 1960 |  |  | 12/14 | 0 |
+| `SMCJ33CA-H` | Bourns | SMC | ≤33 | 36.7/–/40.6 | ≤53.3 | 28.1 | ≤28.1 | ≥1500 | 1090 |  |  | 12/14 | 0 |
+| `SMCJ5.0A-H` | Bourns | SMC | ≤5 | 6.4/–/7 | ≤9.2 | 163 | ≤163 | ≥1500 | 9340 |  |  | 12/14 | 0 |
+| `SMCJ5.0CA-H` | Bourns | SMC | ≤5 | 6.4/–/7 | ≤9.2 | 163 | ≤163 | ≥1500 | 6150 |  |  | 12/14 | 0 |
+| `SMCJ58A-H` | Bourns | SMC | ≤58 | 64.4/–/71.2 | ≤93.6 | 16.1 | ≤16.1 | ≥1500 | 1180 |  |  | 12/14 | 0 |
+| `SMCJ58CA-H` | Bourns | SMC | ≤58 | 64.4/–/71.2 | ≤93.6 | 16.1 | ≤16.1 | ≥1500 | 625 |  |  | 12/14 | 0 |
+| `SMLJ12A-H` | Bourns | SMC | ≤12 | 13.3/–/14.7 | ≤19.9 | 150.6 | ≤150.6 | ≥3000 |  |  |  | 10/14 | 0 |
+| `SMLJ12CA-H` | Bourns | SMC | ≤12 | 13.3/–/14.7 | ≤19.9 | 150.6 | ≤150.6 | ≥3000 |  |  |  | 10/14 | 0 |
+| `SMLJ24A-H` | Bourns | SMC | ≤24 | 26.7/–/29.5 | ≤38.9 | 77.2 | ≤77.2 | ≥3000 |  |  |  | 10/14 | 0 |
+| `SMLJ24CA-H` | Bourns | SMC | ≤24 | 26.7/–/29.5 | ≤38.9 | 77.2 | ≤77.2 | ≥3000 |  |  |  | 10/14 | 0 |
+| `SMLJ33A-H` | Bourns | SMC | ≤33 | 36.7/–/40.6 | ≤53.3 | 56.2 | ≤56.2 | ≥3000 |  |  |  | 10/14 | 0 |
+| `SMLJ33CA-H` | Bourns | SMC | ≤33 | 36.7/–/40.6 | ≤53.3 | 56.2 | ≤56.2 | ≥3000 |  |  |  | 10/14 | 0 |
+| `SMLJ48A-H` | Bourns | SMC | ≤48 | 53.3/–/58.9 | ≤77.4 | 38.8 | ≤38.8 | ≥3000 |  |  |  | 10/14 | 0 |
+| `SMLJ48CA-H` | Bourns | SMC | ≤48 | 53.3/–/58.9 | ≤77.4 | 38.8 | ≤38.8 | ≥3000 |  |  |  | 10/14 | 0 |
+| `SMLJ5.0A-H` | Bourns | SMC | ≤5 | 6.4/–/7 | ≤9.2 | 326 | ≤326 | ≥3000 |  |  |  | 10/14 | 0 |
+| `SMLJ5.0CA-H` | Bourns | SMC | ≤5 | 6.4/–/7 | ≤9.2 | 326 | ≤326 | ≥3000 |  |  |  | 10/14 | 0 |
+| `SMLJ58A-H` | Bourns | SMC | ≤58 | 64.4/–/71.2 | ≤93.6 | 32 | ≤32 | ≥3000 |  |  |  | 10/14 | 0 |
+| `SMLJ58CA-H` | Bourns | SMC | ≤58 | 64.4/–/71.2 | ≤93.6 | 32 | ≤32 | ≥3000 |  |  |  | 10/14 | 0 |
+| `P6SMB15A/TR13` | Brightking | SMB | ≤12.8 | 14.3/–/15.8 | ≤21.2 | 28.8 | ≤28.8 | ≥600 | 1670 |  |  | 12/14 | 0 |
+| `P6SMB15CA/TR13` | Brightking | SMB | ≤12.8 | 14.3/–/15.8 | ≤21.2 | 28.8 | ≤28.8 | ≥600 | 988 |  |  | 12/14 | 0 |
+| `P6SMB33A/TR13` | Brightking | SMB | ≤28.2 | 31.4/–/34.7 | ≤45.7 | 13.3 | ≤13.3 | ≥600 | 835 |  |  | 12/14 | 0 |
+| `P6SMB33CA/TR13` | Brightking | SMB | ≤28.2 | 31.4/–/34.7 | ≤45.7 | 13.3 | ≤13.3 | ≥600 | 471 |  |  | 12/14 | 0 |
+| `P6SMB6.8A/TR13` | Brightking | SMB | ≤5.8 | 6.45/–/7.14 | ≤10.5 | 58.1 | ≤58.1 | ≥600 | 3360 |  |  | 12/14 | 0 |
+| `P6SMB6.8CA/TR13` | Brightking | SMB | ≤5.8 | 6.45/–/7.14 | ≤10.5 | 58.1 | ≤58.1 | ≥600 | 2090 |  |  | 12/14 | 0 |
+| `SBD52C05L01` | Brightking | SOD-523 | ≤5 | 5.6/–/8 | ≤9.8 | 1 |  | ≤150 | 30 | ≥8 |  | 11/14 | 0 |
+| `ATV02W120-HF` | Comchip | SOD-123 | ≤12 | 13.3/–/14.7 | ≤19.9 | 10.05 | ≤10.05 | ≤200 | 747 |  |  | 12/14 | 0 |
+| `ATV02W120B-HF` | Comchip | SOD-123 | ≤12 | 13.3/–/14.7 | ≤19.9 | 10.05 | ≤10.05 | ≤200 | 378 |  |  | 12/14 | 0 |
+| `ATV02W150-HF` | Comchip | SOD-123 | ≤15 | 16.7/–/18.5 | ≤24.4 | 8.2 | ≤8.2 | ≤200 | 604 |  |  | 12/14 | 0 |
+| `ATV02W150B-HF` | Comchip | SOD-123 | ≤15 | 16.7/–/18.5 | ≤24.4 | 8.2 | ≤8.2 | ≤200 | 309 |  |  | 12/14 | 0 |
+| `ATV02W240-HF` | Comchip | SOD-123 | ≤24 | 26.7/–/29.5 | ≤38.9 | 5.14 | ≤5.14 | ≤200 | 392 |  |  | 12/14 | 0 |
+| `ATV02W240B-HF` | Comchip | SOD-123 | ≤24 | 26.7/–/29.5 | ≤38.9 | 5.14 | ≤5.14 | ≤200 | 206 |  |  | 12/14 | 0 |
+| `ATV02W330-HF` | Comchip | SOD-123 | ≤33 | 36.7/–/40.6 | ≤53.3 | 3.75 | ≤3.75 | ≤200 | 292 |  |  | 12/14 | 0 |
+| `ATV02W330B-HF` | Comchip | SOD-123 | ≤33 | 36.7/–/40.6 | ≤53.3 | 3.75 | ≤3.75 | ≤200 | 156 |  |  | 12/14 | 0 |
+| `ATV02W580-HF` | Comchip | SOD-123 | ≤58 | 64.4/–/71.2 | ≤93.6 | 2.14 | ≤2.14 | ≤200 | 173 |  |  | 12/14 | 0 |
+| `ATV02W580B-HF` | Comchip | SOD-123 | ≤58 | 64.4/–/71.2 | ≤93.6 | 2.14 | ≤2.14 | ≤200 | 95.1 |  |  | 12/14 | 0 |
+| `ATV02W5V0-HF` | Comchip | SOD-123 | ≤5 | 6.4/–/7 | ≤9.2 | 21.74 | ≤21.74 | ≤200 | 1480 |  |  | 12/14 | 0 |
+| `ATV02W5V0B-HF` | Comchip | SOD-123 | ≤5 | 6.4/–/7 | ≤9.2 | 21.74 | ≤21.74 | ≤200 | 759 |  |  | 12/14 | 0 |
+| `CPDH5-5V0U-HF` | Comchip | SOT-553 | ≤3 | ≥6.1 | ≤10 | 8 |  | ≤80 | –/60/80 | ≥8 |  | 12/14 | 0 |
+| `CPDQ5V0-HF` | Comchip | SOD-923F | ≤5 | ≥5.6 | ≤18.6 | 9.4 | ≤9.4 | ≤174 | 15 | ≥8 |  | 12/14 | 0 |
+| `CPDQC17VE-HF` | Comchip | 0402C/SOD-923F | ≤17 | ≥20 | –/38/46 | 3 | ≤3 | ≤138 | ≤23 | ≥30 |  | 13/14 | 0 |
+| `CPDQC3V3T-HF` | Comchip | 0402C/SOD-923F | ≤3.3 | 3.6/4.1/4.6 | –/8.6/10.6 | 17 | ≤17 | ≤180 | –/20/25 | ≥30 |  | 14/14 | 0 |
+| `CPDQR24V0U-HF` | Comchip | 0402/SOD-923F | ≤24 | ≥26.5 | ≤50 | 3 |  | ≤150 | ≤35 | ≤15 |  | 12/14 | 0 |
+| `CPDT-12V-HF` | Comchip | SOT-23 | ≤12 | 13/17/– | ≤25 | 1 |  | ≤25 | 12 | ≤8 |  | 12/14 | 0 |
+| `CPDU12V-HF` | Comchip | 0603/SOD-523F | ≤12 | 13/17/– | ≤25 | 1 |  | ≤25 | 12 | ≤8 |  | 12/14 | 0 |
+| `CPDU24V-HF` | Comchip | 0603/SOD-523F | ≤24 | 25/28/– | ≤47 | 1 |  | ≤47 | 10 | ≤8 |  | 12/14 | 0 |
+| `CPDU5V0-HF` | Comchip | 0603/SOD-523F | ≤5 | 5.1/7/– | ≤15 | 5 |  | ≤75 | –/15/20 | ≤8 |  | 12/14 | 0 |
+| `P4KE12A-HF` | Comchip | DO-41 | ≤10.2 | 11.4/–/12.6 | ≤16.7 | 23.95 | ≤23.95 | ≤400 | 1300 |  |  | 12/14 | 0 |
+| `P4KE12CA-HF` | Comchip | DO-41 | ≤10.2 | 11.4/–/12.6 | ≤16.7 | 23.95 | ≤23.95 | ≤400 | 802 |  |  | 12/14 | 0 |
+| `P4KE15A-HF` | Comchip | DO-41 | ≤12.8 | 14.25/–/15.75 | ≤21.2 | 18.87 | ≤18.87 | ≤400 | 1060 |  |  | 12/14 | 0 |
+| `P4KE15CA-HF` | Comchip | DO-41 | ≤12.8 | 14.25/–/15.75 | ≤21.2 | 18.87 | ≤18.87 | ≤400 | 643 |  |  | 12/14 | 0 |
+| `P4KE18A-HF` | Comchip | DO-41 | ≤15.3 | 17.1/–/18.9 | ≤25.2 | 15.87 | ≤15.87 | ≤400 | 899 |  |  | 12/14 | 0 |
+| `P4KE18CA-HF` | Comchip | DO-41 | ≤15.3 | 17.1/–/18.9 | ≤25.2 | 15.87 | ≤15.87 | ≤400 | 538 |  |  | 12/14 | 0 |
+| `P4KE33A-HF` | Comchip | DO-41 | ≤28.2 | 31.35/–/34.65 | ≤45.7 | 8.75 | ≤8.75 | ≤400 | 520 |  |  | 12/14 | 0 |
+| `P4KE33CA-HF` | Comchip | DO-41 | ≤28.2 | 31.35/–/34.65 | ≤45.7 | 8.75 | ≤8.75 | ≤400 | 296 |  |  | 12/14 | 0 |
+| `P4KE6.8A-HF` | Comchip | DO-41 | ≤5.8 | 6.46/–/7.14 | ≤10.5 | 38.1 | ≤38.1 | ≤400 | 2180 |  |  | 12/14 | 0 |
+| `P4KE6.8CA-HF` | Comchip | DO-41 | ≤5.8 | 6.46/–/7.14 | ≤10.5 | 38.1 | ≤38.1 | ≤400 | 1400 |  |  | 12/14 | 0 |
+| `P4KE68A-HF` | Comchip | DO-41 | ≤58.1 | 64.6/–/71.4 | ≤92 | 4.35 | ≤4.35 | ≤400 | 271 |  |  | 12/14 | 0 |
+| `P4KE68CA-HF` | Comchip | DO-41 | ≤58.1 | 64.6/–/71.4 | ≤92 | 4.35 | ≤4.35 | ≤400 | 145 |  |  | 12/14 | 0 |
 | `DT1042-04SO-7` | Diodes Inc. | SOT-23-6 | ≤5 | ≥6.2 | –/7.7/9 | 6 | ≤6 | ≤55 | –/0.65/0.8 | ≥16 |  | 13/14 | 0 |
+| `D1213A-04TS-7` | Diodes Incorporated | TSOT26 | ≤5.5 | ≥6 | 10 | 1 | ≤5 |  | –/0.85/1.2 | ≥8 |  | 13/14 | 0 |
+| `D3V3F4U6S-7` | Diodes Incorporated | SOT363 | ≤3.3 | ≥6 | 10 | 1 | ≤5 |  | –/0.85/1.2 | ≥8 |  | 13/14 | 0 |
+| `D3V3M1U2S9-7` | Diodes Incorporated | SOD923 | ≤3.3 | ≥5 | ≤10 | 12 | ≤12 | ≤120 | –/70/80 | ≥30 |  | 13/14 | 0 |
+| `D3V3XA4B10LP-7` | Diodes Incorporated | U-DFN2510-10 | ≤3.3 | 5/–/9 | 9.4 | 16 | ≤4 | ≤24 | –/0.28/0.35 | ≥12 |  | 14/14 | 0 |
+| `D5V0H1B2LP-7B` | Diodes Incorporated | X1-DFN1006-2 | ≤5.5 | 6/–/9 | ≤12.5 | 30 | ≤30 | ≤375 | 85 | ≥30 |  | 13/14 | 0 |
+| `D5V0L1B2S9-7` | Diodes Incorporated | SOD923 | ≤5 | 6/7/8 | –/11.5/14 | 6 | ≤6 | ≤84 | –/15/20 | ≥30 |  | 14/14 | 0 |
+| `D5V0M1U2S9-7` | Diodes Incorporated | SOD923 | ≤5.5 | ≥6.2 | ≤12 | 9 | ≤9 | ≤108 | –/54/64 | ≥30 |  | 13/14 | 0 |
+| `DESD1CAN2SOQ-7` | Diodes Incorporated | SOT23 | ≤24 | 25.4/27.8/30.3 | ≤70 | 3 | ≤3 | ≤200 | –/11/17 | ≥30 |  | 13/14 | 0 |
+| `DESD2CAN2SOQ-7` | Diodes Incorporated | SOT23 | ≤24 | 25.4/28/30.3 | ≤41 | 5 | ≤5 | ≤230 | –/25/30 | ≥30 |  | 14/14 | 0 |
+| `DESD3V3S1BL-7B` | Diodes Incorporated | X1-DFN1006-2 | ≤3.3 | 3.8/–/6.5 | –/5.8/7 | 5 | ≤5 | ≤35 | –/10/13 | ≥25 |  | 14/14 | 0 |
+| `DESD5V0S1BA-7` | Diodes Incorporated | SOD323 | ≤5 | 5.5/–/9.5 | ≤14 | 12 | ≤12 | ≤130 | –/35/45 | ≥30 |  | 14/14 | 0 |
+| `DT1240A-08LP3810-7` | Diodes Incorporated | U-DFN3810-9 | ≤3.3 | ≥5 | –/7.5/10 | 5.5 | ≤5.5 | ≤55 | –/0.6/0.7 | ≥14 |  | 14/14 | 0 |
+| `SD03C-7` | Diodes Incorporated | SOD323 | ≤3.3 | ≥4 | ≤11 | 55 | ≤55 | ≤600 | 150 | ≥30 |  | 13/14 | 0 |
+| `SMAJ12A-13-F` | Diodes Incorporated | SMA | ≤12 | 13.3/–/14.7 | ≤19.9 | 20.1 | ≤20.1 | ≤400 | 894 |  |  | 11/14 | 0 |
+| `SMAJ12CA-13-F` | Diodes Incorporated | SMA | ≤12 | 13.3/–/14.7 | ≤19.9 | 20.1 | ≤20.1 | ≤400 | 603 |  |  | 11/14 | 0 |
+| `SMAJ24A-13-F` | Diodes Incorporated | SMA | ≤24 | 26.7/–/29.5 | ≤38.9 | 10.3 | ≤10.3 | ≤400 | 444 |  |  | 11/14 | 0 |
+| `SMAJ24CA-13-F` | Diodes Incorporated | SMA | ≤24 | 26.7/–/29.5 | ≤38.9 | 10.3 | ≤10.3 | ≤400 | 303 |  |  | 11/14 | 0 |
+| `SMAJ33A-13-F` | Diodes Incorporated | SMA | ≤33 | 36.7/–/40.6 | ≤53.3 | 7.5 | ≤7.5 | ≤400 | 322 |  |  | 11/14 | 0 |
+| `SMAJ33CA-13-F` | Diodes Incorporated | SMA | ≤33 | 36.7/–/40.6 | ≤53.3 | 7.5 | ≤7.5 | ≤400 | 221 |  |  | 11/14 | 0 |
+| `SMAJ5.0A-13-F` | Diodes Incorporated | SMA | ≤5 | 6.4/–/7.25 | ≤9.2 | 43.5 | ≤43.5 | ≤400 |  |  |  | 10/14 | 0 |
+| `SMAJ5.0CA-13-F` | Diodes Incorporated | SMA | ≤5 | 6.4/–/7.25 | ≤9.2 | 43.5 | ≤43.5 | ≤400 |  |  |  | 10/14 | 0 |
+| `SMAJ58A-13-F` | Diodes Incorporated | SMA | ≤58 | 64.4/–/71.2 | ≤93.6 | 4.3 | ≤4.3 | ≤400 | 182 |  |  | 11/14 | 0 |
+| `SMAJ58CA-13-F` | Diodes Incorporated | SMA | ≤58 | 64.4/–/71.2 | ≤93.6 | 4.3 | ≤4.3 | ≤400 | 126 |  |  | 11/14 | 0 |
+| `SMBJ12A-13-F` | Diodes Incorporated | SMB | ≤12 | 13.3/–/15.3 | ≤19.9 | 30.2 | ≤30.2 | ≤600 | 1130 |  |  | 11/14 | 0 |
+| `SMBJ12CA-13-F` | Diodes Incorporated | SMB | ≤12 | 13.3/–/15.3 | ≤19.9 | 30.2 | ≤30.2 | ≤600 | 350 |  |  | 11/14 | 0 |
+| `SMBJ24A-13-F` | Diodes Incorporated | SMB | ≤24 | 26.7/–/30.7 | ≤38.9 | 15.4 | ≤15.4 | ≤600 | 454 |  |  | 11/14 | 0 |
+| `SMBJ24CA-13-F` | Diodes Incorporated | SMB | ≤24 | 26.7/–/30.7 | ≤38.9 | 15.4 | ≤15.4 | ≤600 | 137 |  |  | 11/14 | 0 |
+| `SMBJ33A-13-F` | Diodes Incorporated | SMB | ≤33 | 36.7/–/42.2 | ≤53.3 | 11.3 | ≤11.3 | ≤600 | 298 |  |  | 11/14 | 0 |
+| `SMBJ33CA-13-F` | Diodes Incorporated | SMB | ≤33 | 36.7/–/42.2 | ≤53.3 | 11.3 | ≤11.3 | ≤600 | 89.2 |  |  | 11/14 | 0 |
+| `SMBJ5.0A-13-F` | Diodes Incorporated | SMB | ≤5 | 6.4/–/7.23 | ≤9.2 | 65.2 | ≤65.2 | ≤600 | 3570 |  |  | 11/14 | 0 |
+| `SMBJ5.0CA-13-F` | Diodes Incorporated | SMB | ≤5 | 6.4/–/7.23 | ≤9.2 | 65.2 | ≤65.2 | ≤600 | 1140 |  |  | 11/14 | 0 |
+| `SMBJ58A-13-F` | Diodes Incorporated | SMB | ≤58 | 64.4/–/74.6 | ≤93.6 | 6.4 | ≤6.4 | ≤600 | 142 |  |  | 11/14 | 0 |
+| `SMBJ58CA-13-F` | Diodes Incorporated | SMB | ≤58 | 64.4/–/74.6 | ≤93.6 | 6.4 | ≤6.4 | ≤600 | 41.7 |  |  | 11/14 | 0 |
+| `SMCJ12A-13-F` | Diodes Incorporated | SMC | ≤12 | 13.3/–/14.7 | ≤19.9 | 75.3 | ≤75.3 | ≤1500 | 1470 |  |  | 11/14 | 0 |
+| `SMCJ12CA-13-F` | Diodes Incorporated | SMC | ≤12 | 13.3/–/14.7 | ≤19.9 | 75.3 | ≤75.3 | ≤1500 | 812 |  |  | 11/14 | 0 |
+| `SMCJ24A-13-F` | Diodes Incorporated | SMC | ≤24 | 26.7/–/29.5 | ≤38.9 | 38.6 | ≤38.6 | ≤1500 | 590 |  |  | 11/14 | 0 |
+| `SMCJ24CA-13-F` | Diodes Incorporated | SMC | ≤24 | 26.7/–/29.5 | ≤38.9 | 38.6 | ≤38.6 | ≤1500 | 335 |  |  | 11/14 | 0 |
+| `SMCJ33A-13-F` | Diodes Incorporated | SMC | ≤33 | 36.7/–/40.6 | ≤53.3 | 28.1 | ≤28.1 | ≤1500 | 388 |  |  | 11/14 | 0 |
+| `SMCJ33CA-13-F` | Diodes Incorporated | SMC | ≤33 | 36.7/–/40.6 | ≤53.3 | 28.1 | ≤28.1 | ≤1500 | 223 |  |  | 11/14 | 0 |
+| `SMCJ5.0A-13-F` | Diodes Incorporated | SMC | ≤5 | 6.4/–/7.07 | ≤9.2 | 163 | ≤163 | ≤1500 | 4650 |  |  | 11/14 | 0 |
+| `SMCJ5.0CA-13-F` | Diodes Incorporated | SMC | ≤5 | 6.4/–/7.07 | ≤9.2 | 163 | ≤163 | ≤1500 | 2490 |  |  | 11/14 | 0 |
+| `SMCJ58A-13-F` | Diodes Incorporated | SMC | ≤58 | 64.4/–/71.2 | ≤93.6 | 16 | ≤16 | ≤1500 | 185 |  |  | 11/14 | 0 |
+| `SMCJ58CA-13-F` | Diodes Incorporated | SMC | ≤58 | 64.4/–/71.2 | ≤93.6 | 16 | ≤16 | ≤1500 | 108 |  |  | 11/14 | 0 |
+| `1.5KE12A` | DOWO | DO-201 axial | ≤10.2 | 11.4/–/12.6 | ≤16.7 | 89.82 | ≤89.82 | ≤1500 | 5020 |  |  | 12/14 | 0 |
+| `1.5KE12CA` | DOWO | DO-201 axial | ≤10.2 | 11.4/–/12.6 | ≤16.7 | 89.82 | ≤89.82 | ≤1500 | 2970 |  |  | 12/14 | 0 |
+| `1.5KE18A` | DOWO | DO-201 axial | ≤15.3 | 17.1/–/18.9 | ≤25.2 | 59.52 | ≤59.52 | ≤1500 | 3500 |  |  | 12/14 | 0 |
+| `1.5KE18CA` | DOWO | DO-201 axial | ≤15.3 | 17.1/–/18.9 | ≤25.2 | 59.52 | ≤59.52 | ≤1500 | 2030 |  |  | 12/14 | 0 |
+| `1.5KE24A` | DOWO | DO-201 axial | ≤20.5 | 22.8/–/25.2 | ≤33.2 | 45.18 | ≤45.18 | ≤1500 | 2720 |  |  | 12/14 | 0 |
+| `1.5KE24CA` | DOWO | DO-201 axial | ≤20.5 | 22.8/–/25.2 | ≤33.2 | 45.18 | ≤45.18 | ≤1500 | 1550 |  |  | 12/14 | 0 |
+| `1.5KE33A` | DOWO | DO-201 axial | ≤28.2 | 31.35/–/34.65 | ≤45.7 | 32.82 | ≤32.82 | ≤1500 | 2050 |  |  | 12/14 | 0 |
+| `1.5KE33CA` | DOWO | DO-201 axial | ≤28.2 | 31.35/–/34.65 | ≤45.7 | 32.82 | ≤32.82 | ≤1500 | 1150 |  |  | 12/14 | 0 |
+| `1.5KE39A` | DOWO | DO-201 axial | ≤33.3 | 37.05/–/40.95 | ≤53.9 | 27.83 | ≤27.83 | ≤1500 | 1770 |  |  | 12/14 | 0 |
+| `1.5KE39CA` | DOWO | DO-201 axial | ≤33.3 | 37.05/–/40.95 | ≤53.9 | 27.83 | ≤27.83 | ≤1500 | 980 |  |  | 12/14 | 0 |
+| `1.5KE6.8A` | DOWO | DO-201 axial | ≤5.8 | 6.46/–/7.14 | ≤10.5 | 142.86 | ≤142.86 | ≤1500 | 8290 |  |  | 12/14 | 0 |
+| `1.5KE6.8CA` | DOWO | DO-201 axial | ≤5.8 | 6.46/–/7.14 | ≤10.5 | 142.86 | ≤142.86 | ≤1500 | 5070 |  |  | 12/14 | 0 |
+| `1.5KE68A` | DOWO | DO-201 axial | ≤58.1 | 64.6/–/71.4 | ≤92 | 16.3 | ≤16.3 | ≤1500 | 1080 |  |  | 12/14 | 0 |
+| `1.5KE68CA` | DOWO | DO-201 axial | ≤58.1 | 64.6/–/71.4 | ≤92 | 16.3 | ≤16.3 | ≤1500 | 581 |  |  | 12/14 | 0 |
+| `NUP2105L(DOWO)` | DOWO | SOT-23 | ≤24 | 26/28.5/30.5 | –/45/58 | 9 | ≤9 | ≤420 | –/30/50 | ≥30 |  | 13/14 | 0 |
+| `P4SMA12A` | Eaton | SMA | ≤10.2 | 11.4/–/12.6 | ≤16.7 | 24.6 | ≤24.6 | ≤400 |  |  |  | 10/14 | 0 |
+| `P4SMA12CA` | Eaton | SMA | ≤10.2 | 11.4/–/12.6 | ≤16.7 | 24.6 | ≤24.6 | ≤400 |  |  |  | 10/14 | 0 |
+| `P4SMA18A` | Eaton | SMA | ≤15.3 | 17.1/–/18.9 | ≤25.2 | 16.1 | ≤16.1 | ≤400 |  |  |  | 10/14 | 0 |
+| `P4SMA18CA` | Eaton | SMA | ≤15.3 | 17.1/–/18.9 | ≤25.2 | 16.1 | ≤16.1 | ≤400 |  |  |  | 10/14 | 0 |
+| `P4SMA33A` | Eaton | SMA | ≤28.2 | 31.4/–/34.7 | ≤45.7 | 9 | ≤9 | ≤400 |  |  |  | 10/14 | 0 |
+| `P4SMA33CA` | Eaton | SMA | ≤28.2 | 31.4/–/34.7 | ≤45.7 | 9 | ≤9 | ≤400 |  |  |  | 10/14 | 0 |
+| `P4SMA6-8A` | Eaton | SMA | ≤5.8 | 6.45/–/7.14 | ≤10.5 | 39 | ≤39 | ≤400 |  |  |  | 10/14 | 0 |
+| `P4SMA6-8CA` | Eaton | SMA | ≤5.8 | 6.45/–/7.14 | ≤10.5 | 39 | ≤39 | ≤400 |  |  |  | 10/14 | 0 |
+| `P6SMB11A` | Eaton | SMB | ≤9.4 | 10.5/–/11.6 | ≤15.6 | 39.1 | ≤39.1 | ≤600 |  |  |  | 10/14 | 0 |
+| `P6SMB11CA` | Eaton | SMB | ≤9.4 | 10.5/–/11.6 | ≤15.6 | 39.1 | ≤39.1 | ≤600 |  |  |  | 10/14 | 0 |
+| `P6SMB24A` | Eaton | SMB | ≤20.5 | 22.8/–/25.2 | ≤33.2 | 18.4 | ≤18.4 | ≤600 |  |  |  | 10/14 | 0 |
+| `P6SMB24CA` | Eaton | SMB | ≤20.5 | 22.8/–/25.2 | ≤33.2 | 18.4 | ≤18.4 | ≤600 |  |  |  | 10/14 | 0 |
+| `P6SMB43A` | Eaton | SMB | ≤36.8 | 40.9/–/45.2 | ≤59.3 | 10.3 | ≤10.3 | ≤600 |  |  |  | 10/14 | 0 |
+| `P6SMB43CA` | Eaton | SMB | ≤36.8 | 40.9/–/45.2 | ≤59.3 | 10.3 | ≤10.3 | ≤600 |  |  |  | 10/14 | 0 |
+| `P6SMB6-8A` | Eaton | SMB | ≤5.8 | 6.45/–/7.14 | ≤10.5 | 58.1 | ≤58.1 | ≤600 |  |  |  | 10/14 | 0 |
+| `P6SMB6-8CA` | Eaton | SMB | ≤5.8 | 6.45/–/7.14 | ≤10.5 | 58.1 | ≤58.1 | ≤600 |  |  |  | 10/14 | 0 |
+| `STS232033B102` | Eaton | SOT-23 | ≤3.3 | ≥3.6 | ≤26 | 20 | ≤20 | ≤350 | 100 | ≥8 |  | 12/14 | 0 |
+| `STS232050B751` | Eaton | SOT-23 | ≤5 | ≥5.5 | ≤16.7 | 18 | ≤18 | ≤350 | 75 | ≥8 |  | 12/14 | 0 |
+| `STS232120B301` | Eaton | SOT-23 | ≤12 | ≥13.3 | ≤25 | 12 | ≤12 | ≤350 | 30 | ≥8 |  | 12/14 | 0 |
+| `STS232150B251` | Eaton | SOT-23 | ≤15 | ≥16.7 | ≤35 | 10 | ≤10 | ≤350 | 25 | ≥8 |  | 12/14 | 0 |
+| `STS232240B151` | Eaton | SOT-23 | ≤24 | ≥26.7 | ≤60 | 6 | ≤6 | ≤350 | 15 | ≥30 |  | 12/14 | 0 |
+| `STS232360B151` | Eaton | SOT-23 | ≤36 | ≥40 | ≤90 | 6 | ≤6 | ≤350 | 15 | ≥8 |  | 12/14 | 0 |
+| `STS321033U202` | Eaton | SOD-323 | ≤3.3 | ≥4 | –/10/15 | 25 | ≤25 | ≤350 | –/200/250 | ≥30 |  | 12/14 | 0 |
+| `STS321050B331` | Eaton | SOD-323 | ≤5 | ≥5.5 | ≤18 | 22 | ≤22 | ≤400 | –/33/75 | ≥30 |  | 12/14 | 0 |
+| `STS321050U182` | Eaton | SOD-323 | ≤5 | ≥6 | –/12/15 | 22 | ≤22 | ≤350 | 180 | ≥30 |  | 12/14 | 0 |
+| `STS321070U162` | Eaton | SOD-323 | ≤7 | 7.5/8.5/9 | –/15.5/20 | 25 | ≤25 | ≤350 | –/165/200 | ≥30 |  | 12/14 | 0 |
+| `STS321120B301` | Eaton | SOD-323 | ≤12 | ≥13.3 | ≤33 | 12 | ≤12 | ≤400 | –/30/45 | ≥30 |  | 12/14 | 0 |
+| `STS321120U901` | Eaton | SOD-323 | ≤12 | 13.3/13.5/16 | –/21/24 | 15 | ≤15 | ≤350 | –/90/100 | ≥30 |  | 12/14 | 0 |
+| `STS321150B351` | Eaton | SOD-323 | ≤15 | ≥16.7 | ≤33 | 10 | ≤10 | ≤400 | –/35/40 | ≥30 |  | 12/14 | 0 |
+| `STS321150U751` | Eaton | SOD-323 | ≤15 | 16/17/19 | –/27/30 | 13 | ≤13 | ≤350 | –/75/90 | ≥25 |  | 12/14 | 0 |
+| `STS321240B301` | Eaton | SOD-323 | ≤24 | ≥26.7 | ≤50 | 8 | ≤8 | ≤400 | –/30/35 | ≥30 |  | 12/14 | 0 |
+| `STS321240U401` | Eaton | SOD-323 | ≤24 | 26.4/28/32 | ≤45 | 8 | ≤8 | ≤350 | –/40/70 | ≥30 |  | 12/14 | 0 |
+| `STS321360B141` | Eaton | SOD-323 | ≤36 | 40/42/47.6 | –/60/70 | 6 | ≤6 | ≤400 | –/14/25 | ≥30 |  | 12/14 | 0 |
+| `STS321360U351` | Eaton | SOD-323 | ≤36 | ≥39 | –/60/65 | 6 | ≤6 | ≤500 | –/35/45 | ≥8 |  | 12/14 | 0 |
+| `STS521033B950` | Eaton | SOD-523 | ≤3.3 | ≥3.6 | –/9/12 | 4.5 | ≤4.5 | ≤60 | –/9.5/15 | ≥25 |  | 12/14 | 0 |
+| `STS521050B250` | Eaton | SOD-523 | ≤5 | ≥6 | –/12.5/13.5 | 2 | ≤2 | ≤40 | –/2.5/4 | ≥15 |  | 12/14 | 0 |
+| `STS521050B331` | Eaton | SOD-523 | ≤5 | ≥5.5 | –/12/18 | 20 | ≤20 | ≤350 | –/33/75 | ≥20 |  | 12/14 | 0 |
+| `STS521050B750` | Eaton | SOD-523 | ≤5 | ≥5.5 | –/13/15.5 | 5 | ≤5 | ≤100 | –/7.5/15 | ≥30 |  | 12/14 | 0 |
+| `STS521050BL90` | Eaton | SOD-523 | ≤5 | ≥6 | ≤13 | 1 | ≤1 | ≤20 | –/0.9/1.5 | ≥8 |  | 12/14 | 0 |
+| `TVSA02V05C004` | Eaton | 0201 | ≤5 | 10 | ≤17 | 1 |  |  | 4 | ≥8 |  | 9/14 | 0 |
+| `TVSA04V05C006` | Eaton | 0402 | ≤5 | 10 | ≤17 | 1 |  |  | 6 | ≥8 |  | 9/14 | 0 |
+| `LESD5D5.0CT1G-ES` | ElecSuper | SOD-523 | ≤5 | ≥5.8 | –/8.5/10 | 8 | ≤8 | ≤80 | –/15/20 | ≥25 |  | 11/14 | 0 |
+| `P6KE12A` | Good-Ark | DO-204AC | ≤10.2 | 11.4/–/12.6 | ≤16.7 | 35.9 | ≤35.9 | ≥600 | 2500 |  |  | 12/14 | 0 |
+| `P6KE12CA` | Good-Ark | DO-204AC | ≤10.2 | 11.4/–/12.6 | ≤16.7 | 35.9 | ≤35.9 | ≥600 |  |  |  | 10/14 | 0 |
+| `P6KE15A` | Good-Ark | DO-204AC | ≤12.8 | 14.3/–/15.8 | ≤21.2 | 28.3 | ≤28.3 | ≥600 | 1990 |  |  | 12/14 | 0 |
+| `P6KE15CA` | Good-Ark | DO-204AC | ≤12.8 | 14.3/–/15.8 | ≤21.2 | 28.3 | ≤28.3 | ≥600 |  |  |  | 10/14 | 0 |
+| `P6KE18A` | Good-Ark | DO-204AC | ≤15.3 | 17.1/–/18.9 | ≤25.2 | 23.8 | ≤23.8 | ≥600 | 1650 |  |  | 12/14 | 0 |
+| `P6KE18CA` | Good-Ark | DO-204AC | ≤15.3 | 17.1/–/18.9 | ≤25.2 | 23.8 | ≤23.8 | ≥600 |  |  |  | 10/14 | 0 |
+| `P6KE200A` | Good-Ark | DO-204AC | ≤171 | 190/–/210 | ≤274 | 2.2 | ≤2.2 | ≥600 |  |  |  | 10/14 | 0 |
+| `P6KE200CA` | Good-Ark | DO-204AC | ≤171 | 190/–/210 | ≤274 | 2.2 | ≤2.2 | ≥600 |  |  |  | 10/14 | 0 |
+| `P6KE33A` | Good-Ark | DO-204AC | ≤28.2 | 31.4/–/34.7 | ≤45.7 | 13.1 | ≤13.1 | ≥600 | 890 |  |  | 12/14 | 0 |
+| `P6KE33CA` | Good-Ark | DO-204AC | ≤28.2 | 31.4/–/34.7 | ≤45.7 | 13.1 | ≤13.1 | ≥600 |  |  |  | 10/14 | 0 |
+| `P6KE6.8A` | Good-Ark | DO-204AC | ≤5.8 | 6.45/–/7.14 | ≤10.5 | 57.1 | ≤57.1 | ≥600 | 4480 |  |  | 12/14 | 0 |
+| `P6KE6.8CA` | Good-Ark | DO-204AC | ≤5.8 | 6.45/–/7.14 | ≤10.5 | 57.1 | ≤57.1 | ≥600 |  |  |  | 10/14 | 0 |
+| `P6KE68A` | Good-Ark | DO-204AC | ≤58.1 | 64.6/–/71.4 | ≤92 | 6.5 | ≤6.5 | ≥600 | 426 |  |  | 12/14 | 0 |
+| `P6KE68CA` | Good-Ark | DO-204AC | ≤58.1 | 64.6/–/71.4 | ≤92 | 6.5 | ≤6.5 | ≥600 |  |  |  | 10/14 | 0 |
+| `ESD101B102ELE6327XTMA1` | Infineon | TSLP-2 | ≤5.5 | 6.1/7.3/8.2 | 30 | 16 | ≤2 | ≤30 | ≤0.2 | ≥12 |  | 13/14 | 0 |
+| `ESD102U102ELSE6327XTSA1` | Infineon | TSSLP-2 | ≤3.3 | 3.35/4/4.4 | 11 | 30 | ≤3 |  | –/0.4/0.65 | ≥20 |  | 12/14 | 0 |
+| `ESD103B102ELSE6327XTSA1` | Infineon | TSSLP-2 | ≤15 | 21 | 48 | 16 |  |  | –/0.13/0.2 | ≥10 |  | 11/14 | 0 |
+| `ESD111B1W0201E6327XTSA1` | Infineon | WLL-2-3 | ≤5.5 | 6.1/7.2/9 | 30 | 16 | ≤2 | ≤22 | –/0.19/0.25 | ≥11 |  | 13/14 | 0 |
+| `ESD112B102ELE6327XTMA1` | Infineon | TSLP-2 | ≤5.3 | ≥7 | 44 | 30 | ≤3 |  | –/0.23/0.4 | ≥20 |  | 12/14 | 0 |
+| `ESD113-B1-02ELS` | Infineon | TSSLP-2 | ≤3.6 | 4/4.6/5.5 | 20 | 30 | ≤3 | ≤36 | –/0.2/0.35 | ≥20 |  | 13/14 | 0 |
+| `ESD114U102ELE6327XTMA1` | Infineon | TSLP-2 | ≤5.3 | ≥6 | 28 | 30 | ≤3 |  | –/0.4/0.6 | ≥20 |  | 12/14 | 0 |
+| `ESD131B1W0201E6327` | Infineon | WLL-2-3 | ≤5.5 | 6/8/10.5 | 24.3 | 30 | ≤3.5 | ≤24 | –/0.23/0.35 | ≥20 |  | 13/14 | 0 |
+| `ESD202B1CSP01005XTSA1` | Infineon | WLL-2-2 | ≤5.5 | 6/–/10 | 17 | 30 | ≤3 | ≤36 | 6.5 | ≥15 |  | 13/14 | 0 |
+| `ESD206B102ELE6327XTMA1` | Infineon | TSLP-2 | ≤5.5 | 6.1/8/9.5 | 10.8 | 30 | ≤6 |  | –/12/20 | ≥30 |  | 12/14 | 0 |
+| `ESD231B1W0201E6327XTSA1` | Infineon | WLL-2-1 | ≤5.5 | 6.1/7.8/12.5 | 16 | 30 | ≤12 | ≤132 | 3/3.5/4.1 | ≥30 |  | 13/14 | 0 |
+| `ESD241B1W0201E6327XTSA1` | Infineon | WLL-2-3 | ≤3.3 | 4/5.7/7.2 | 7 | 30 | ≤4.5 | ≤25 | 6.5 | ≥18 |  | 13/14 | 0 |
+| `ESD249B1W0201E6327XTSA1` | Infineon | WLL-2-3 | ≤18 | 20/22.5/25.5 | 27 | 30 | ≤3 | ≤72 | –/4.2/6 | ≥16 |  | 13/14 | 0 |
+| `ESD5V3U2U03FH6327XTSA1` | Infineon | TSFP-3-1 | ≤5.3 | ≥6 | 28 | 30 | ≤3 |  | –/0.4/0.6 | ≥20 |  | 12/14 | 0 |
+| `CESD12VD3` | JCET | SOD-323 | ≤12 | 13.3/–/16.5 | ≤24 | 9 | ≤9 | ≤220 | 45 | ≥25 |  | 13/14 | 0 |
 | `CESD3V3AP` | JCET | SOT-23 | ≤3.3 | 5/–/5.9 | ≤13 | 16 | ≤16 | ≤210 | 120 | ≥25 |  | 13/14 | 0 |
+| `CESDB5V0D3` | JCET | SOD-323 | ≤5 | 5.8/–/8.8 | ≤15 | 8 | ≤8 | ≤120 | 27 | ≥25 |  | 13/14 | 0 |
+| `ESDBL5V0Y1` | JCET | WBFBP-02C-A | ≤5 | 5.8/–/8.3 | ≤10 | 4 | ≤4 | ≤40 | –/12/15 | ≥25 |  | 13/14 | 0 |
+| `ESDBL7V0D3` | JCET | SOD-323 | ≤7 | ≥8.2 | ≤17 | 5 | ≤5 | ≤85 | 9 | ≥25 |  | 13/14 | 0 |
+| `ESDBM3V3AH1` | JCET | DFNWB1.0x0.6-02L-G | ≤3.3 | ≥4 | –/8/10 | 6 | ≤6 | ≤60 | –/18/25 | ≥25 |  | 13/14 | 0 |
+| `ESDBVD5V0D5` | JCET | SOD-523 | ≤5 | 5.6/–/10 | ≤13 | 4 | ≤4 | ≤52 | 3 | ≥15 |  | 13/14 | 0 |
+| `ESDSU5V0AE1` | JCET | DFNWB0.6x0.3-2L | ≤5 | 6.5/–/9 | –/20/25 | 4 | ≤4 | ≤80 | –/0.24/0.3 | ≥15 |  | 13/14 | 0 |
+| `JEB05C` | Leiditech | SOD-323 | ≤5 | 6 | ≤20 | 18 | ≤18 | ≤350 | 0.6 | ≥30 |  | 13/14 | 0 |
+| `LC0504F` | Leiditech | SOT-363 | ≤5 | 6 | ≤20 | 5 | ≤5 | ≤100 | 0.8 | ≥8 |  | 12/14 | 0 |
+| `SMC24` | Leiditech | SOT-23 | ≤24 | 27 | ≤45 | 5 | ≤5 | ≤300 | 25 | ≥30 |  | 12/14 | 0 |
+| `ULC0511CDN` | Leiditech | DFN1006DN | ≤5 | 6 | ≤30 | 3 | ≤3 | ≤80 | 0.35 | ≥30 |  | 12/14 | 0 |
+| `P6SMB12A` | Littelfuse | SMB | ≤10.2 | 11.4/–/12.6 | ≤16.7 | 36.5 | ≤36.5 | ≤600 | 2970 |  |  | 12/14 | 0 |
+| `P6SMB12CA` | Littelfuse | SMB | ≤10.2 | 11.4/–/12.6 | ≤16.7 | 36.5 | ≤36.5 | ≤600 | 1800 |  |  | 12/14 | 0 |
+| `P6SMB15A` | Littelfuse | SMB | ≤12.8 | 14.3/–/15.8 | ≤21.2 | 28.8 | ≤28.8 | ≤600 | 2410 |  |  | 12/14 | 0 |
+| `P6SMB15CA` | Littelfuse | SMB | ≤12.8 | 14.3/–/15.8 | ≤21.2 | 28.8 | ≤28.8 | ≤600 | 1460 |  |  | 12/14 | 0 |
+| `P6SMB18A` | Littelfuse | SMB | ≤15.3 | 17.1/–/18.9 | ≤25.5 | 24.2 | ≤24.2 | ≤600 | 2050 |  |  | 12/14 | 0 |
+| `P6SMB18CA` | Littelfuse | SMB | ≤15.3 | 17.1/–/18.9 | ≤25.5 | 24.2 | ≤24.2 | ≤600 | 1240 |  |  | 12/14 | 0 |
+| `P6SMB30A` | Littelfuse | SMB | ≤25.6 | 28.5/–/31.5 | ≤41.4 | 14.7 | ≤14.7 | ≤600 | 1280 |  |  | 12/14 | 0 |
+| `P6SMB30CA` | Littelfuse | SMB | ≤25.6 | 28.5/–/31.5 | ≤41.4 | 14.7 | ≤14.7 | ≤600 | 771 |  |  | 12/14 | 0 |
+| `P6SMB39A` | Littelfuse | SMB | ≤33.3 | 37.1/–/41 | ≤53.9 | 11.3 | ≤11.3 | ≤600 | 1000 |  |  | 12/14 | 0 |
+| `P6SMB39CA` | Littelfuse | SMB | ≤33.3 | 37.1/–/41 | ≤53.9 | 11.3 | ≤11.3 | ≤600 | 605 |  |  | 12/14 | 0 |
+| `P6SMB6.8A` | Littelfuse | SMB | ≤5.8 | 6.45/–/7.14 | ≤10.5 | 58.1 | ≤58.1 | ≤600 | 5010 |  |  | 12/14 | 0 |
+| `P6SMB6.8CA` | Littelfuse | SMB | ≤5.8 | 6.45/–/7.14 | ≤10.5 | 58.1 | ≤58.1 | ≤600 | 3050 |  |  | 12/14 | 0 |
+| `P6SMB68A` | Littelfuse | SMB | ≤58.1 | 64.6/–/71.4 | ≤92 | 6.6 | ≤6.6 | ≤600 | 602 |  |  | 12/14 | 0 |
+| `P6SMB68CA` | Littelfuse | SMB | ≤58.1 | 64.6/–/71.4 | ≤92 | 6.6 | ≤6.6 | ≤600 | 362 |  |  | 12/14 | 0 |
 | `PGB1010402KR` | Littelfuse | 0402 | ≤12 |  |  |  |  |  | 0.04 | ≥8 |  | 4/14 | 0 |
 | `PGB1010603MR` | Littelfuse | 0603 | ≤24 |  |  |  |  |  | 0.06 | ≥8 |  | 4/14 | 0 |
 | `SM24CANB-02HTG` | Littelfuse | SOT-23-3 | ≤24 | ≥26.7 | ≤50 | 10 | ≤10 | ≤500 | 30 | ≥30 |  | 13/14 | 0 |
@@ -3810,7 +6403,61 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `SP0505BAHTG` | Littelfuse | SOT-23-6 | ≤5.5 | 6/–/8.5 | 12 | 5.33 |  |  | 30 | ≥30 |  | 12/14 | 0 |
 | `SP0505BAJTG` | Littelfuse | SC-70-6 | ≤5.5 | 6/–/8.5 | 12 | 5.33 |  |  | 30 | ≥30 |  | 12/14 | 0 |
 | `SP0506BAATG` | Littelfuse | MSOP-8 | ≤5.5 | 6/–/8.5 | 12 | 5.33 |  |  | 30 | ≥30 |  | 12/14 | 0 |
+| `SP1004-04VTG` | Littelfuse | SOT953 | ≤6 | 6/–/9.5 | 12 | 2 | ≤2 |  | –/6/7 | ≥8 |  | 13/14 | 0 |
+| `SP3011-06UTG` | Littelfuse | uDFN-14 3.5x1.35 | ≤6 |  | 12.5 | 2 | ≤3 |  | 0.4 | ≥8 |  | 10/14 | 0 |
+| `SP3012-04UTG` | Littelfuse | uDFN-10 2.5x1.0 | ≤5 |  | –/7/8.4 | 2 | ≤4 |  | –/0.5/0.65 | ≥12 |  | 10/14 | 0 |
+| `SP3012-06UTG` | Littelfuse | uDFN-14 3.5x1.35 | ≤5 |  | –/7/8.4 | 2 | ≤4 |  | –/0.5/0.65 | ≥12 |  | 10/14 | 0 |
+| `SP3019-04HTG` | Littelfuse | SOT23-6L | ≤5 | 8.2 | 11.5 | 2 | ≤2.5 |  | 0.3 | ≥10 |  | 11/14 | 0 |
+| `LESD11LL3.3CT5G` | LRC | DFN0603-DL | ≤3.3 | ≥4.7 | ≤18 | 4 | ≤4 | ≤72 | –/0.25/0.35 | ≥16 |  | 11/14 | 0 |
 | `LESD5D5.0CT1G` | LRC | SOD-523 | ≤5 | 5.6/–/7.8 | ≤18.6 | 9.4 | ≤9.4 | ≤174 | 15 | ≤8 |  | 12/14 | 0 |
+| `LESD5Z5.0CT1G` | LRC | SOD-523 | ≤5 | 5.6/–/7.8 | ≤18.6 | 9.4 | ≤9.4 | ≤174 | 25 | ≥8 |  | 11/14 | 0 |
+| `LESD8D3.3CAT5G` | LRC | SOD-882 | ≤3.3 | 5/–/6.5 | ≤10 | 6 | ≤6 | ≤60 | ≤16 | ≥20 |  | 11/14 | 0 |
+| `LESD8D5.0CAT5G` | LRC | SOD-882 | ≤5 | 5.6/–/8 | ≤12.5 | 5.5 | ≤5.5 | ≤69 | ≤15 | ≥20 |  | 11/14 | 0 |
+| `LESD8D5.0CB1T5G` | LRC | SOD-882 | ≤5 | 5.6/–/8 | ≤9 | 8 | ≤10 | ≤85 | ≤20 | ≥30 |  | 11/14 | 0 |
+| `LESD8LL5.0CT5G` | LRC | SOD-882 | ≤5 | ≥6 | ≤20 | 4 | ≤4 | ≤80 | –/0.25/0.3 | ≥8 |  | 11/14 | 0 |
+| `LGSOT05CLT1G` | LRC | SOT-23 | ≤5 | ≥6 | ≤12.5 | 5 | ≤17 | ≤300 | ≤220 | ≥8 |  | 12/14 | 0 |
+| `LGSOT12CLT1G` | LRC | SOT-23 | ≤12 | ≥13.3 | ≤28 | 5 | ≤12 | ≤300 | ≤90 | ≥8 |  | 11/14 | 0 |
+| `LGSOT15CLT1G` | LRC | SOT-23 | ≤15 | ≥16.7 | ≤39 | 5 | ≤10 | ≤300 | ≤60 | ≥8 |  | 11/14 | 0 |
+| `LR1CANLT1G` | LRC | SOT-23 | ≤24 | 25.4/–/32.5 | ≤36 | 3 | ≤3 | ≤200 | –/20/25 | ≥30 |  | 12/14 | 0 |
+| `LR1LINT1G` | LRC | SOD-323 | ≤24 | 25.4/27.8/30.3 | ≤70 | 3 | ≤3 | ≤160 | –/13/17 | ≥30 |  | 12/14 | 0 |
+| `LR3105LT1G` | LRC | SOT-23 | ≤32 | ≥35.6 | ≤66 | 8 | ≤8 | ≤350 | 30 | ≥30 |  | 12/14 | 0 |
+| `LRC8804DT1G` | LRC | DFN-2510 | ≤5.5 | ≥6 | –/8.5/12 | 1 | ≤5 | ≤75 | ≤0.6 | ≥15 |  | 12/14 | 0 |
+| `LTVS16H5.0T5G` | LRC | DFN1610-2 | ≤5 | 6/–/7.8 | ≤15 | 80 | ≤100 | ≤1250 | ≤800 | ≥30 |  | 12/14 | 0 |
+| `ESD12VD3B-TP` | MCC | SOD-323 | ≤12 | ≥13.5 | ≤15.5 | 1 |  | ≤350 | –/80/100 | ≥8 |  | 11/14 | 0 |
+| `ESD12VL-TP` | MCC | DFN1006-2 | ≤12 | ≥13.3 | ≤25 | 12 | ≤12 | ≤300 | 60 | ≥30 |  | 13/14 | 0 |
+| `ESD24VD5-TP` | MCC | SOD-523 | ≤24 | 26.7/–/33 | ≤44 | 7.5 | ≤7.5 | ≤330 | 36 | ≥25 |  | 13/14 | 0 |
+| `ESD24VLB-TP` | MCC | DFN1006-2 | ≤24 | ≥27 | ≤40 | 1 | ≤5 | ≤300 | ≤20 | ≥25 |  | 13/14 | 0 |
+| `ESD24VT2BHE3-TP` | MCC | SOT-23 | ≤24 | 26.2/–/32 | –/40/44 | 7 | ≤7 | ≤308 | –/20/30 | ≥30 |  | 13/14 | 0 |
+| `ESD36VT2BHE3-TP` | MCC | SOT-23 | ≤36 | 38/42/48 | ≤90 | 5 | ≤5 | ≤450 | –/13/30 | ≥30 |  | 13/14 | 0 |
+| `ESD3V3D5B-TP` | MCC | SOD-523 | ≤3.3 | 4.2/–/6.5 | ≤12 | 8 | ≤8 | ≤96 | 16 | ≥30 |  | 13/14 | 0 |
+| `ESD3V3LB-TP` | MCC | DFN1006-2 | ≤3.3 | 4/–/6.5 | ≤12 | 35 | ≤35 | ≤420 | –/50/70 | ≥30 |  | 14/14 | 0 |
+| `ESD5V0D3B-TP` | MCC | SOD-323 | ≤5 | 5.8/–/8.8 | ≤15 | 8 | ≤8 | ≤120 | –/27/50 | ≥25 |  | 12/14 | 0 |
+| `ESD5V0D5B-TP` | MCC | SOD-523 | ≤5 | 5.8/–/8.8 | ≤13 | 12 | ≤12 | ≤150 | 27 | ≥30 |  | 12/14 | 0 |
+| `ESD5V0D9-TP` | MCC | SOD-923 | ≤5 | 6/6.8/7.2 | ≤11 | 5 |  | ≤100 | –/30/40 | ≥8 |  | 11/14 | 0 |
+| `ESD5V0PW-TP` | MCC | DFN1308-5 | ≤5 | 6.5/7.5/9 | ≤12 | 3 | ≤3 | ≤36 | –/0.35/0.45 | ≥15 |  | 12/14 | 0 |
+| `ESDHSB5V0LB-TP` | MCC | DFN1006-2 | ≤5 | 5.3/6/– | –/9.5/11.5 | 75 | ≤75 | ≤860 | –/180/230 | ≥30 |  | 14/14 | 0 |
+| `ESDLC5V0D9-TP` | MCC | SOD-923 | ≤5 | 5.4/7/8.5 | ≤9.8 | 1 |  | ≤100 | 0.5 | ≥8 |  | 11/14 | 0 |
+| `ESDLC5V0D9B-TP` | MCC | SOD-923 | ≤5 | 5.6/6.7/7.8 | ≤12 | 1.5 |  |  | 2.1 | ≥8 |  | 11/14 | 0 |
+| `ESDN5V0D3B-TP` | MCC | SOD-323 | ≤5 | ≥6 | ≤13.5 | 120 | ≤120 | ≤1620 | ≤300 | ≥30 |  | 13/14 | 0 |
+| `ESDSB3V3LB-TP` | MCC | DFN1006-2 | ≤3.3 | ≥3.8 | –/7/10 | 60 | ≤60 | ≤600 | –/95/110 | ≥30 |  | 14/14 | 0 |
+| `ESDSBULC5V0LB-TP` | MCC | DFN1006-2 | ≤5 | 6/8/– | –/9.7/12 | 7 | ≤7 | ≤84 | –/0.8/1 | ≥30 |  | 14/14 | 0 |
+| `ESDSLC24VAE2-TP` | MCC | 0201-A | ≤24 | ≥26.5 | ≤53 | 1.5 | ≤1.5 | ≤80 | 0.3 | ≥8 |  | 13/14 | 0 |
+| `ESDSLC24VD3B-TP` | MCC | SOD-323 | ≤24 | ≥27 | 55 | 6 |  | ≤360 | –/0.8/1.5 | ≥30 |  | 11/14 | 0 |
+| `ESDSLC24VLB-TP` | MCC | DFN1006-2 | ≤24 | ≥26.5 | ≤53 | 1.5 | ≤1.5 | ≤80 | 0.3 | ≥8 |  | 13/14 | 0 |
+| `ESDSLC5V0LB-TP` | MCC | DFN1006-2 | ≤5 | 6/8/9 | ≤20 | 4 | ≤4 | ≤100 | –/0.26/0.35 | ≥22 |  | 13/14 | 0 |
+| `ESDSLC5V0T2HE3-TP` | MCC | SOT-23 | ≤5 | 5.8/–/9.5 | ≤25 | 4 | ≤4 | ≤100 | –/0.9/1.3 | ≥16 |  | 14/14 | 0 |
+| `ESDULC0524P5-TP` | MCC | DFN2510-10 | ≤5 | 7/–/9.5 | –/10.5/12 | 4.5 | ≤4.5 | ≤54 | –/0.45/0.6 | ≥20 |  | 14/14 | 0 |
+| `ESDULC5V0AE2-TP` | MCC | 0201-A | ≤5 | ≥6 | ≤11 | 1 |  |  | –/2.5/3 | ≥8 |  | 11/14 | 0 |
+| `ESDULC5V0LB-TP` | MCC | DFN1006-2 | ≤5 | ≥6 | ≤12.5 | 2 |  |  | –/2.5/3 |  |  | 10/14 | 0 |
+| `SM712-TP` | MCC | SOT-23 | ≤12 | ≥13.3 | ≤25 | 13 | ≤13 | ≤400 | 45 | ≥30 |  | 12/14 | 0 |
+| `SMAJ24A-TP` | MCC | SMA | ≤24 | 26.7/–/29.5 | ≤38.9 | 10.3 | ≤10.3 | ≥400 | 258 |  |  | 12/14 | 0 |
+| `SMAJ24CA-TP` | MCC | SMA | ≤24 | 26.7/–/29.5 | ≤38.9 | 10.3 | ≤10.3 | ≥400 |  |  |  | 10/14 | 0 |
+| `SMAJ5.0A-TP` | MCC | SMA | ≤5 | 6.4/–/7 | ≤9.2 | 43.5 | ≤43.5 | ≥400 | 907 |  |  | 12/14 | 0 |
+| `SMAJ5.0CA-TP` | MCC | SMA | ≤5 | 6.4/–/7 | ≤9.2 | 43.5 | ≤43.5 | ≥400 |  |  |  | 10/14 | 0 |
+| `SMAJ58A-TP` | MCC | SMA | ≤58 | 64.4/–/71.2 | ≤93.6 | 4.3 | ≤4.3 | ≥400 | 129 |  |  | 12/14 | 0 |
+| `SMAJ58CA-TP` | MCC | SMA | ≤58 | 64.4/–/71.2 | ≤93.6 | 4.3 | ≤4.3 | ≥400 |  |  |  | 10/14 | 0 |
+| `SRV05-4-TP` | MCC | SOT-363 | ≤5 | ≥6 | ≤15 | 1 | ≤6 |  | 2 | ≥8 |  | 11/14 | 0 |
+| `SRV05-4C-TP` | MCC | SOT23-6L | ≤5 | 6/7.5/8.5 | –/14/15 | 4.5 | ≤4.5 | ≤60 | –/0.6/0.7 | ≥15 |  | 14/14 | 0 |
 | `SM712(MDD)` | MDD | SOT-23 | ≤12 | ≥13.3 | ≤26 | 17 | ≤17 | ≤400 | ≤75 | ≥8 |  | 12/14 | 0 |
 | `SMAJ100A` | MDD | SMA | ≤100 | 111/–/123 | ≤162 | 2.5 | ≤2.5 | ≥400 | 158 | ≥30 |  | 13/14 | 0 |
 | `SMAJ100CA` | MDD | SMA | ≤100 | 111/–/123 | ≤162 | 2.5 | ≤2.5 | ≥400 | 83 | ≥30 |  | 13/14 | 0 |
@@ -4132,15 +6779,49 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `SMF9.0CA` | MDD | SOD-123FL | ≤9 | 10/–/11.1 | ≤15.4 | 13 | ≤13 | ≤200 |  |  |  | 10/14 | 0 |
 | `SMF90A` | MDD | SOD-123FL | ≤90 | 100/–/111 | ≤146 | 1.2 | ≤1.2 | ≤200 |  |  |  | 10/14 | 0 |
 | `SMF90CA` | MDD | SOD-123FL | ≤90 | 100/–/111 | ≤146 | 1.2 | ≤1.2 | ≤200 |  |  |  | 10/14 | 0 |
+| `1N5629A` | Microchip | DO-13 | ≤5.8 | 6.45/–/7.14 | ≤10.5 | 143 | ≤143 | ≤1500 |  |  |  | 10/14 | 0 |
+| `1N5635A` | Microchip | DO-13 | ≤10.2 | 11.4/–/12.6 | ≤16.7 | 90 | ≤90 | ≤1500 |  |  |  | 10/14 | 0 |
+| `1N5639A` | Microchip | DO-13 | ≤15.3 | 17.1/–/18.9 | ≤25.2 | 59.5 | ≤59.5 | ≤1500 |  |  |  | 10/14 | 0 |
+| `1N5645A` | Microchip | DO-13 | ≤28.2 | 31.4/–/34.7 | ≤45.7 | 33 | ≤33 | ≤1500 |  |  |  | 10/14 | 0 |
+| `1N5651A` | Microchip | DO-13 | ≤47.8 | 53.2/–/58.8 | ≤77 | 19.5 | ≤19.5 | ≤1500 |  |  |  | 10/14 | 0 |
+| `1N6461US` | Microchip | B SQ-MELF | ≤5 | ≥5.6 | ≤9 | 56 | ≤56 | ≤500 |  |  |  | 10/14 | 0 |
+| `1N6463US` | Microchip | B SQ-MELF | ≤12 | ≥13.6 | ≤22.6 | 22 | ≤22 | ≤500 |  |  |  | 10/14 | 0 |
+| `1N6465US` | Microchip | B SQ-MELF | ≤24 | ≥27 | ≤41.4 | 12 | ≤12 | ≤500 |  |  |  | 10/14 | 0 |
+| `1N6467US` | Microchip | B SQ-MELF | ≤40.3 | ≥43.7 | ≤63.5 | 8 | ≤8 | ≤500 |  |  |  | 10/14 | 0 |
+| `SMAJ15Ae3` | Microchip | DO-214AC | ≤15 | ≥16.7 | ≤24.4 | 20.6 | ≤20.6 | ≤500 | 970 |  |  | 12/14 | 0 |
+| `SMAJ15CAe3` | Microchip | DO-214AC | ≤15 | ≥16.7 | ≤24.4 | 20.6 | ≤20.6 | ≤500 | 485 |  |  | 11/14 | 0 |
+| `SMAJ26Ae3` | Microchip | DO-214AC | ≤26 | ≥28.9 | ≤42.1 | 11.9 | ≤11.9 | ≤500 | 630 |  |  | 12/14 | 0 |
+| `SMAJ26CAe3` | Microchip | DO-214AC | ≤26 | ≥28.9 | ≤42.1 | 11.9 | ≤11.9 | ≤500 | 315 |  |  | 11/14 | 0 |
+| `SMAJ48Ae3` | Microchip | DO-214AC | ≤48 | ≥53.3 | ≤77.4 | 6.5 | ≤6.5 | ≤500 | 388 |  |  | 12/14 | 0 |
+| `SMAJ48CAe3` | Microchip | DO-214AC | ≤48 | ≥53.3 | ≤77.4 | 6.5 | ≤6.5 | ≤500 | 194 |  |  | 11/14 | 0 |
+| `SMAJ8.0Ae3` | Microchip | DO-214AC | ≤8 | ≥8.89 | ≤13.6 | 36.7 | ≤36.7 | ≤500 | 1600 |  |  | 12/14 | 0 |
+| `SMAJ8.0CAe3` | Microchip | DO-214AC | ≤8 | ≥8.89 | ≤13.6 | 36.7 | ≤36.7 | ≤500 | 798 |  |  | 11/14 | 0 |
+| `SMBJ12Ae3` | Microchip | DO-214AA | ≤12 | 13.3/–/14.7 | ≤19.9 | 30.2 | ≤30.2 | ≤600 | 2550 |  |  | 12/14 | 0 |
+| `SMBJ12CAe3` | Microchip | DO-214AA | ≤12 | 13.3/–/14.7 | ≤19.9 | 30.2 | ≤30.2 | ≤600 | 1270 |  |  | 11/14 | 0 |
+| `SMBJ24Ae3` | Microchip | DO-214AA | ≤24 | 26.7/–/29.5 | ≤38.9 | 15.4 | ≤15.4 | ≤600 | 1440 |  |  | 12/14 | 0 |
+| `SMBJ24CAe3` | Microchip | DO-214AA | ≤24 | 26.7/–/29.5 | ≤38.9 | 15.4 | ≤15.4 | ≤600 | 719 |  |  | 11/14 | 0 |
+| `SMBJ36Ae3` | Microchip | DO-214AA | ≤36 | 40/–/44.2 | ≤58.1 | 10.3 | ≤10.3 | ≤600 | 1030 |  |  | 12/14 | 0 |
+| `SMBJ36CAe3` | Microchip | DO-214AA | ≤36 | 40/–/44.2 | ≤58.1 | 10.3 | ≤10.3 | ≤600 | 516 |  |  | 11/14 | 0 |
+| `SMBJ58Ae3` | Microchip | DO-214AA | ≤58 | 64.4/–/71.2 | ≤93.6 | 6.4 | ≤6.4 | ≤600 | 698 |  |  | 12/14 | 0 |
+| `SMBJ58CAe3` | Microchip | DO-214AA | ≤58 | 64.4/–/71.2 | ≤93.6 | 6.4 | ≤6.4 | ≤600 | 349 |  |  | 11/14 | 0 |
+| `SRV05-4(MSKSEMI)` | MSKSEMI | SOT-23-6 | ≤5 | ≥6 | 12 | 4.5 | ≤4.5 | ≤60 | –/0.6/0.8 | ≥12 |  | 11/14 | 0 |
 | `IP4220CZ6,125` | Nexperia | SOT457 | ≤5.5 | 6/–/9 |  |  |  |  | 1 | ≥8 |  | 6/14 | 0 |
 | `IP4234CZ6,125` | Nexperia | SOT457 | ≤5.5 | 6/–/9 |  |  | ≤15 | ≤100 | –/3.1/3.8 | ≥15 |  | 8/14 | 0 |
 | `PESD12VL1BA,115` | Nexperia | SOD323 | ≤12 | 14.2/15.9/16.7 | ≤37 | 5 | ≤5 | ≤200 | 19 | ≥30 |  | 12/14 | 0 |
+| `PESD12VL2BT,215` | Nexperia | SOT23 | ≤12 | 14.2/15.8/16.7 | ≤37 | 5 | ≤5 | ≤200 | 19 | ≥30 |  | 12/14 | 0 |
+| `PESD12VS2UT` | Nexperia | SOT23 | ≤12 | 14.7/15/15.3 | ≤35 | 5 | ≤5 | ≤180 | –/38/75 | ≥30 |  | 13/14 | 0 |
 | `PESD12VS5UD,115` | Nexperia | SOT457 | ≤12 | 12.5/14.5/16 | ≤24 | 10 | ≤10 | ≤200 | –/73/100 | ≥30 |  | 12/14 | 0 |
 | `PESD15VL1BA,115` | Nexperia | SOD323 | ≤15 | 17.1/18.9/20.3 | ≤44 | 5 | ≤5 | ≤200 | 16 | ≥30 |  | 12/14 | 0 |
+| `PESD15VL2BT,215` | Nexperia | SOT23 | ≤15 | 17.1/18.8/20.3 | ≤44 | 5 | ≤5 | ≤200 | 16 | ≥30 |  | 12/14 | 0 |
+| `PESD15VS2UT` | Nexperia | SOT23 | ≤15 | 17.6/18/18.4 | ≤40 | 5 | ≤5 | ≤160 | –/32/70 | ≥30 |  | 13/14 | 0 |
 | `PESD15VS5UD,115` | Nexperia | SOT457 | ≤15 | 17/18/19 | ≤33 | 6 | ≤6 | ≤200 | –/60/90 | ≥30 |  | 12/14 | 0 |
 | `PESD1CAN,215` | Nexperia | SOT23 | ≤24 | 25.4/27.8/30.3 | ≤70 | 3 | ≤3 | ≤200 | –/11/17 | ≥23 |  | 12/14 | 0 |
+| `PESD1LIN` | Nexperia | SOD323 | ≤24 | 25.4/27.8/30.3 | ≤70 | 3 | ≤3 | ≤160 | –/13/17 | ≥23 |  | 11/14 | 0 |
 | `PESD24VL1BA,115` | Nexperia | SOD323 | ≤24 | 25.4/27.8/30.3 | ≤70 | 3 | ≤3 | ≤200 | 11 | ≥23 |  | 12/14 | 0 |
+| `PESD24VL2BT,215` | Nexperia | SOT23 | ≤24 | 25.4/27.8/30.3 | ≤70 | 3 | ≤3 | ≤200 | 11 | ≥23 |  | 12/14 | 0 |
+| `PESD24VS1UA,115` | Nexperia | SOD323 | ≤24 | 26.5/27/27.5 | ≤70 | 3 | ≤3 | ≤160 | –/23/50 | ≥23 |  | 13/14 | 0 |
 | `PESD24VS1UB,115` | Nexperia | SOD523 | ≤24 | 26.5/27/27.5 | ≤70 | 3 | ≤3 | ≤160 | –/23/50 | ≥23 |  | 12/14 | 0 |
+| `PESD24VS2UT` | Nexperia | SOT23 | ≤24 | 26.5/27/27.5 | ≤70 | 3 | ≤3 | ≤160 | –/23/50 | ≥23 |  | 13/14 | 0 |
 | `PESD24VS5UD,115` | Nexperia | SOT457 | ≤24 | 25.5/27/29 | ≤52 | 4 | ≤4 | ≤200 | –/45/70 | ≥23 |  | 12/14 | 0 |
 | `PESD2CAN,215` | Nexperia | SOT23 | ≤24 | 26.2/28/30.3 | ≤41 | 5 | ≤5 | ≤230 | –/25/30 | ≥30 |  | 12/14 | 0 |
 | `PESD2CANFD24V-TR` | Nexperia | SOT23 | ≤24 | 25.5/30/35.5 | 33 | 1 | ≤2.6 |  | –/5.2/6 | ≥23 |  | 12/14 | 0 |
@@ -4149,12 +6830,14 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `PESD2IVN24-UX` | Nexperia | SOT323 | ≤24 | 25.5/30.5/35.5 | –/33/42 | 3.5 | ≤3.5 |  | –/14/17 | ≥30 |  | 12/14 | 0 |
 | `PESD3V3L1BA,115` | Nexperia | SOD323 | ≤3.3 | 5.8/6.4/6.9 | ≤26 | 18 | ≤18 | ≤500 | 101 | ≥30 |  | 12/14 | 0 |
 | `PESD3V3L1UB,115` | Nexperia | SOD523 | ≤3.3 | 5.3/5.6/6 | ≤11 | 4.5 | ≤4.5 | ≤45 | –/34/40 | ≥30 |  | 12/14 | 0 |
+| `PESD3V3L2BT,215` | Nexperia | SOT23 | ≤3.3 | 5.8/6.4/6.9 | ≤26 | 15 | ≤15 | ≤350 | 101 | ≥30 |  | 12/14 | 0 |
 | `PESD3V3L4UG,115` | Nexperia | SOT353 | ≤3.3 | 5.32/5.6/5.88 | ≤12 | 3 | ≤3 | ≤30 | –/22/28 | ≥20 |  | 12/14 | 0 |
 | `PESD3V3L5UY,115` | Nexperia | SOT363 | ≤3.3 | 5.3/5.6/5.9 | ≤12 | 2.5 | ≤2.5 | ≤25 | –/22/28 | ≥20 |  | 12/14 | 0 |
 | `PESD3V3S1UB,115` | Nexperia | SOD523 | ≤3.3 | 5.2/5.6/6 | ≤20 | 18 | ≤18 | ≤330 | –/207/300 | ≥30 |  | 12/14 | 0 |
 | `PESD3V3S2UT,215` | Nexperia | SOT23 | ≤3.3 | 5.2/5.6/6 | ≤20 | 18 | ≤18 | ≤330 | –/207/300 | ≥30 |  | 12/14 | 0 |
 | `PESD3V3S5UD,115` | Nexperia | SOT457 | ≤3.3 | 5.3/5.6/5.9 | ≤12 | 20 | ≤20 | ≤200 | –/215/300 | ≥30 |  | 12/14 | 0 |
 | `PESD5V0L1BA,115` | Nexperia | SOD323 | ≤5 | 7/7.6/8.2 | ≤33 | 15 | ≤15 | ≤500 | 75 | ≥30 |  | 12/14 | 0 |
+| `PESD5V0L2BT,215` | Nexperia | SOT23 | ≤5 | 7/7.6/8.2 | ≤28 | 13 | ≤13 | ≤350 | 75 | ≥30 |  | 12/14 | 0 |
 | `PESD5V0L4UG,115` | Nexperia | SOT353 | ≤5 | 6.46/6.8/7.14 | ≤13 | 2.5 | ≤2.5 | ≤30 | –/16/19 | ≥20 |  | 12/14 | 0 |
 | `PESD5V0L5UY,115` | Nexperia | SOT363 | ≤5 | 6.4/6.8/7.2 | ≤12 | 2.5 | ≤2.5 | ≤25 | –/16/19 | ≥20 |  | 12/14 | 0 |
 | `PESD5V0S1BA,115` | Nexperia | SOD323 | ≤5 | 5.5/–/9.5 | ≤14 | 12 | ≤12 | ≤130 | –/35/45 | ≥30 |  | 12/14 | 0 |
@@ -4162,8 +6845,10 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `PESD5V0S1UL,315` | Nexperia | DFN1006-2 | ≤5 | 6.4/6.8/7.2 | ≤20 | 15 | ≤15 | ≤150 | –/152/200 | ≥30 |  | 12/14 | 0 |
 | `PESD5V0S2BT,215` | Nexperia | SOT23 | ≤5 | 5.5/–/9.5 | ≤14 | 12 | ≤12 | ≤130 | –/35/45 | ≥30 |  | 12/14 | 0 |
 | `PESD5V0S5UD,115` | Nexperia | SOT457 | ≤5 | 6.4/6.8/7.2 | ≤13 | 20 | ≤20 | ≤200 | –/165/220 | ≥30 |  | 12/14 | 0 |
+| `PESD5V0U1UA,115` | Nexperia | SOD323 | ≤5 | 5.8/6.8/8.8 | –/9.5/11 | 1.3 | ≤1.3 |  | –/2/2.6 | ≥9 |  | 11/14 | 0 |
 | `PESD5V0V1BB,115` | Nexperia | SOD523 | ≤5 | 5.8/6.8/7.8 | ≤12.5 | 4.8 | ≤4.8 | ≤45 | –/11/13 | ≥30 |  | 13/14 | 0 |
 | `PESD5V0X1UB,135` | Nexperia | SOD523 | ≤5.5 | 5.8/7.5/10 | 8 | 1.5 | ≤1.5 |  | –/0.95/1.1 | ≥8 |  | 12/14 | 0 |
+| `PESD5V2S2UT` | Nexperia | SOT23 | ≤5.2 | 6.4/6.8/7.2 | ≤20 | 15 | ≤15 | ≤260 | –/152/200 | ≥30 |  | 13/14 | 0 |
 | `PESD5Z12,115` | Nexperia | SOD523 | ≤12 | ≥14.1 | ≤35 | 6 | ≤6 | ≤200 | –/35/75 | ≥30 |  | 12/14 | 0 |
 | `PESD5Z3.3,115` | Nexperia | SOD523 | ≤3.3 | ≥5 | ≤18 | 20 | ≤20 | ≤260 | –/172/200 | ≥30 |  | 12/14 | 0 |
 | `PRTR5V0U2F,115` | Nexperia | XSON6 | ≤5.5 | 6/–/9 |  |  |  |  | –/1/1.5 | ≥8 |  | 6/14 | 0 |
@@ -4241,7 +6926,17 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `PTVS9V0S1UR,115` | Nexperia | SOD123W | ≤9 | 10/10.55/11.1 | ≤15.4 | 26 | ≤26 | ≤400 |  | ≥30 |  | 10/14 | 0 |
 | `PUSB3F96X` | Nexperia | DFN2510A-10 | ≤5.5 | ≥6 | 4.6 | 5.2 |  |  | –/0.5/0.6 | ≥10 |  | 11/14 | 0 |
 | `PUSB3FR4Z` | Nexperia | DFN2510A-10 | ≤3.3 | 5.5/9/– | 2.904 | 5 | ≤7 |  | –/0.29/0.34 | ≥15 |  | 12/14 | 0 |
+| `CM1213A-01SO` | onsemi | SOT-23-3 | ≤5.5 | 6.5/–/9 | 10 | 1 |  |  | –/0.85/1.2 | ≥12 |  | 10/14 | 0 |
+| `CM1213A-02SR` | onsemi | SOT-143 | ≤5.5 | 6.5/–/9 | 10 | 1 |  |  | –/0.85/1.2 | ≥12 |  | 10/14 | 0 |
 | `CM1224-04SO` | onsemi | SOT-23-6 | ≤5.5 |  | 10 | 1 |  |  | 0.6/0.7/0.8 | ≥8 |  | 8/14 | 0 |
+| `CM1293A-02SR` | onsemi | SOT-143 | ≤5.5 |  | 9.9 | 1 |  |  | ≤2 | ≥8 |  | 8/14 | 0 |
+| `CM1293A-04SO` | onsemi | SC-74 | ≤5.5 |  | 9.9 | 1 |  |  | ≤2 | ≥8 |  | 8/14 | 0 |
+| `ESD5381MUT5G` | onsemi | X3DFN-2 | ≤3 | ≥6.1 | ≤10.5 | 1 |  |  | –/12/13 | ≥8 |  | 9/14 | 0 |
+| `ESD5382MUT5G` | onsemi | X3DFN-2 | ≤3 | ≥14.2 | ≤26 | 1 |  |  | –/6/8 | ≥8 |  | 9/14 | 0 |
+| `ESD5481MUT5G` | onsemi | X3DFN-2 | ≤5 | 5.7/–/8 | –/19.7/23 | 16 | ≤2 |  | –/12/15 | ≥20 |  | 11/14 | 0 |
+| `ESD5484FCT5G` | onsemi | WLCSP-2 0.6 x 0.3 | ≤5 | ≥6 | ≤11.5 | 7 |  |  | –/35/45 | ≥30 |  | 9/14 | 0 |
+| `ESD5581N2T5G` | onsemi | X2DFN-2 | ≤5 | 5.2/6.2/7.5 | 11 | 16 | ≤6 |  | ≤10 | ≥30 |  | 12/14 | 0 |
+| `ESD5B5.0ST1G` | onsemi | SOD-523 | ≤5 | 5.8/–/7.8 |  |  |  | ≤50 | 32 | ≥30 |  | 7/14 | 0 |
 | `ESD5Z12T1G` | onsemi | SOD-523 | ≤12 | ≥14.1 | ≤25 | 9.6 | ≤9.6 | ≤240 | 55 | ≥30 |  | 11/14 | 0 |
 | `ESD5Z2.5T1G` | onsemi | SOD-523 | ≤2.5 | ≥4 | ≤10.9 | 11 | ≤11 | ≤120 | 145 | ≥30 |  | 11/14 | 0 |
 | `ESD5Z3.3T1G` | onsemi | SOD-523 | ≤3.3 | ≥5 | ≤14.1 | 11.2 | ≤11.2 | ≤158 | 105 | ≥30 |  | 11/14 | 0 |
@@ -4249,39 +6944,301 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `ESD5Z6.0T1G` | onsemi | SOD-523 | ≤6 | ≥6.8 | ≤20.5 | 8.8 | ≤8.8 | ≤181 | 70 | ≥30 |  | 11/14 | 0 |
 | `ESD5Z7.0T1G` | onsemi | SOD-523 | ≤7 | ≥7.5 | ≤22.7 | 8.8 | ≤8.8 | ≤200 | 65 | ≥30 |  | 11/14 | 0 |
 | `ESD7004MUTAG` | onsemi | UDFN-10 2.5 x 1.0 | ≤5 | ≥5.5 | 15.6 | 16 |  |  | –/0.4/0.5 | ≥15 |  | 11/14 | 1 |
+| `ESD7008MUTAG` | onsemi | UDFN-18 5.5 x 1.5 | ≤5 | 5.5/6.7/– | 18.2 | 16 |  |  | –/0.12/0.15 | ≥15 |  | 10/14 | 0 |
+| `ESD7104MUTAG` | onsemi | UDFN-10 2.5 x 1.0 | ≤5 | ≥5.5 | 19.5 | 16 |  |  | –/0.3/0.35 | ≥15 |  | 10/14 | 0 |
+| `ESD7205DT5G` | onsemi | SOT-723 | ≤5 | 5.2/6/8 | 12.5 | 16 |  |  | –/0.34/0.55 | ≥25 |  | 10/14 | 0 |
+| `ESD7205WTT1G` | onsemi | SC-70-3 | ≤5 | 5.2/6/8 | 12.5 | 16 |  |  | –/0.47/0.85 | ≥25 |  | 10/14 | 0 |
+| `ESD7241N2T5G` | onsemi | X2DFN-2 | ≤24 | 24.3/25/28 | 48 | 16 | ≤3 | ≤120 | ≤1 | ≥28 |  | 13/14 | 0 |
+| `ESD7321MUT5G` | onsemi | X3DFN-2 | ≤7 | ≥8 | 18 | 8 |  |  | ≤0.5 | ≥15 |  | 12/14 | 0 |
+| `ESD7351HT1G` | onsemi | SOD-323 | ≤3.3 | ≥5 | 9.259 | 5 |  |  | –/0.43/0.6 | ≥20 |  | 11/14 | 0 |
+| `ESD7351P2T5G` | onsemi | SOD-923 | ≤3.3 | ≥5 | 9.259 | 5 |  |  | –/0.43/0.6 | ≥20 |  | 11/14 | 0 |
+| `ESD7351XV2T1G` | onsemi | SOD-523 | ≤3.3 | ≥5 | 9.259 | 5 |  |  | –/0.43/0.6 | ≥20 |  | 11/14 | 0 |
+| `ESD7361HT1G` | onsemi | SOD-323 | –/5/16 | ≥16.5 | 34 | 16 | ≤1 |  | ≤0.55 | ≥15 |  | 13/14 | 0 |
+| `ESD7371HT1G` | onsemi | SOD-323 | ≤5.3 | ≥7 | 13.63 | 5 | ≤3 |  | –/0.43/0.7 | ≥20 |  | 12/14 | 0 |
+| `ESD7371P2T5G` | onsemi | SOD-923 | ≤5.3 | ≥7 | 13.63 | 5 | ≤3 |  | –/0.43/0.7 | ≥20 |  | 12/14 | 0 |
+| `ESD7381MUT5G` | onsemi | X3DFN-2 | ≤3.3 | ≥5 | 9.29 | 5.1 |  |  | –/0.37/0.55 | ≥20 |  | 11/14 | 0 |
+| `ESD7462N2T5G` | onsemi | X2DFN-2 | ≤16 | 16.5/22/28 | 47 | 16 | ≤1 |  | –/0.3/0.55 | ≥18 |  | 12/14 | 0 |
+| `ESD7481MUT5G` | onsemi | X3DFN-2 | ≤3.3 | 6 | 11.46 | 5 |  |  | –/0.25/0.4 | ≥20 |  | 11/14 | 0 |
+| `ESD7501MUT5G` | onsemi | X3DFN-2 | ≤5 | ≥5.5 | 9.588 | 5 |  |  | –/0.45/0.75 | ≥16 |  | 11/14 | 0 |
+| `ESD7504MUTAG` | onsemi | UDFN-10 2.5 x 1.0 | ≤3.3 | 4/5/– | 13.7 | 16 |  |  | ≤0.55 | ≥15 |  | 10/14 | 0 |
+| `ESD7551N2T5G` | onsemi | X2DFN-2 | ≤3.3 | 5/6/7.5 | 11.75 | 5 |  |  | –/0.25/0.35 | ≥25 |  | 11/14 | 0 |
+| `ESD7951ST5G` | onsemi | SOD-923 | ≤5 | ≥5.4 | ≤12.9 | 1 |  |  | –/0.5/0.9 | ≥8 |  | 9/14 | 0 |
+| `ESD7M5.0DT5G` | onsemi | SOT-723 | ≤5 | ≥5.4 | ≤10.4 | 1 |  |  | ≤2.5 | ≥10 |  | 9/14 | 0 |
+| `ESD8004MUTAG` | onsemi | UDFN-10 2.5 x 1.0 | ≤3.3 | 5.5/7/– | 8 | 16 |  |  | –/0.3/0.35 | ≥15 |  | 12/14 | 0 |
+| `ESD8006MUTAG` | onsemi | UDFN-8 3.3 x 1.0 | ≤3.3 | 5.5/7/– | 8.4 | 16 |  |  | ≤0.32 | ≥15 |  | 12/14 | 0 |
+| `ESD8011MUT5G` | onsemi | X3DFN-2 | ≤5.5 | 6.5/7.3/– | 17.2 | 16 | ≤3.6 | ≤34 | –/0.1/0.2 | ≥20 |  | 13/14 | 0 |
+| `ESD8024MNTAG` | onsemi | QFN-24 4 x 4 | ≤2.5 | 5.5/7/9 | ≤8 | 15 | ≤20 |  | ≤4 | ≥30 |  | 12/14 | 0 |
+| `ESD8104MUTAG` | onsemi | UDFN-10 2.5 x 1.0 | ≤3.3 | 4/5/– | 11.4 | 16 |  |  | –/0.3/0.37 | ≥15 |  | 11/14 | 0 |
+| `ESD8111FCT5G` | onsemi | WLCSP-2 0.6 x 0.3 | ≤3.3 | 5.5/7.9/8.6 | 10 | 16 |  |  | –/0.2/0.4 | ≥30 |  | 12/14 | 0 |
+| `ESD8118MUTAG` | onsemi | UDFN-10 3.2 x 1.2 | ≤3.3 | 4/5/– | 11.4 | 16 |  |  | –/0.3/0.35 | ≥15 |  | 12/14 | 0 |
+| `ESD8351HT1G` | onsemi | SOD-323 | ≤3.3 | 5.5/7/7.8 | 11.2 | 16 | ≤5 |  | –/0.4/0.55 | ≥15 |  | 12/14 | 0 |
+| `ESD8351MUT5G` | onsemi | X3DFN-2 | ≤3.3 | 5.5/7/7.8 | 11.2 | 16 | ≤5 |  | –/0.25/0.55 | ≥15 |  | 13/14 | 0 |
+| `ESD8351XV2T1G` | onsemi | SOD-523 | ≤3.3 | 5.5/7/7.8 | 11.2 | 16 | ≤5 |  | –/0.4/0.55 | ≥15 |  | 12/14 | 0 |
+| `ESD8451MUT5G` | onsemi | X3DFN-2 | ≤3.3 | 5.5/7.9/8.3 | 19 | 16 |  |  | –/0.2/0.3 | ≥15 |  | 12/14 | 0 |
+| `ESD8451N2T5G` | onsemi | XDFN-2 | ≤3.3 | 5.5/7.9/8.3 | 16 | 16 |  |  | –/0.2/0.3 | ≥15 |  | 12/14 | 0 |
+| `ESD8472MUT5G` | onsemi | X3DFN-2 | ≤5.3 | 7/–/12 | 15.74 | 5 | ≤2.4 |  | –/0.2/0.3 | ≥20 |  | 11/14 | 0 |
+| `ESD8704MUTAG` | onsemi | UDFN-10 2.5 x 1.0 | ≤3.3 | 5/6/– | 6.6 | 16 |  |  | –/0.3/0.5 | ≥30 |  | 12/14 | 0 |
+| `ESD8708MUTAG` | onsemi | UDFN-14 5.5 x 1.5 | ≤3.3 | 4/5/6 | 6.5 | 16 | ≤6.5 |  | –/0.34/0.5 | ≥30 |  | 11/14 | 0 |
+| `ESD9101P2T5G` | onsemi | SOD-923 | ≤5 | 5.3/7/8 | 7 | 16 |  |  | –/0.36/0.5 | ≥25 |  | 11/14 | 0 |
 | `ESD9B3.3ST5G` | onsemi | SOD-923 | ≤3.3 | 5/–/7 | ≤11.5 | 2 |  |  | 15 | ≥18 |  | 9/14 | 0 |
 | `ESD9B5.0ST5G` | onsemi | SOD-923 | ≤5 | 5.8/–/7.8 | ≤15 | 2 |  |  | 15 | ≥18 |  | 9/14 | 0 |
+| `ESD9C3.3ST5G` | onsemi | SOD-923 | ≤3.3 | ≥5 |  |  |  |  | –/12.8/13 | ≥8 |  | 6/14 | 0 |
+| `ESD9C5.0ST5G` | onsemi | SOD-923 | ≤5 | ≥11 |  |  |  |  | –/6/6.2 | ≥8 |  | 6/14 | 0 |
+| `ESD9M5.0ST5G` | onsemi | SOD-923 | ≤5 | ≥5.8 | ≤9.8 | 1 |  |  | ≤2.5 | ≥10 |  | 9/14 | 0 |
+| `ESD9P5.0ST5G` | onsemi | SOD-923 | ≤5 | ≥5.8 | ≤9.8 | 1 |  |  | ≤1.3 | ≥10 |  | 9/14 | 0 |
+| `ESD9R3.3ST5G` | onsemi | SOD-923 | ≤3.3 | ≥4.8 | ≤7.8 | 1 |  |  | –/0.5/0.9 | ≥10 |  | 9/14 | 0 |
 | `ESD9X12ST5G` | onsemi | SOD-923 | ≤12 | ≥13.5 | ≤23.7 | 5.9 | ≤5.9 | 140 | 30 | ≥30 |  | 11/14 | 1 |
 | `ESD9X3.3ST5G` | onsemi | SOD-923 | ≤3.3 | ≥5 | ≤10.4 | 9.8 | ≤9.8 | 102 | 80 | ≥30 |  | 11/14 | 1 |
 | `ESD9X5.0ST5G` | onsemi | SOD-923 | ≤5 | ≥6.2 | ≤12.3 | 8.7 | ≤8.7 | 107 | 65 | ≥30 |  | 11/14 | 1 |
 | `ESD9X7.0ST5G` | onsemi | SOD-923 | ≤7 | ≥7.5 | ≤25 | 4 | ≤4 | 100 | 65 | ≥30 |  | 11/14 | 0 |
+| `ESDL1531MX4T5G` | onsemi | X4DFN-2 | ≤3.3 | 5.5/–/8.6 | 10.2 | 16 | 5.7/7.5/– |  | –/0.15/0.3 | ≥30 |  | 12/14 | 0 |
+| `ESDL4151MX4T5G` | onsemi | X3DFN-2 1.0 x 0.6 | ≤15 | 15.5/16.6/19.5 | 22.9 | 16 | ≤11 |  | –/0.8/1 | ≥30 |  | 11/14 | 0 |
+| `ESDM1031MX4T5G` | onsemi | X4DFN-2 | ≤3.3 | 4.6/5.2/6.3 | 9.1 | 16 | ≤12 |  | –/30/33 | ≥30 |  | 12/14 | 0 |
+| `ESDM1051MX4T5G` | onsemi | X4DFN-2 | ≤5.5 | 6.1/6.8/8.2 | 8.4 | 16 | ≤11 |  | –/22/25 | ≥30 |  | 13/14 | 0 |
+| `ESDM1131MX4T5G` | onsemi | X4DFN-2 | ≤3.3 | 4/5/6 | 7 | 16 |  |  | 4 | ≥16 |  | 11/14 | 0 |
+| `ESDM2032MX4T5G` | onsemi | X4DFN-2 0.6 x 0.3 | ≤3.3 | 3.7/–/6.7 | 5.2 | 16 | ≤14 |  | –/18/23 | ≥30 |  | 12/14 | 0 |
+| `ESDM3031MXT5G` | onsemi | X3DFN-2 | ≤3.3 | 4.4/–/6.2 | ≤8 | 10 | ≤11 |  | ≤20 | ≥30 |  | 12/14 | 0 |
+| `ESDM3032MXT5G` | onsemi | X3DFN-2 | ≤3.3 | 4.1/–/5.7 | 7.2 | 8 | ≤7.5 |  | –/8.5/10 | ≥30 |  | 12/14 | 0 |
+| `ESDR0502NMUTAG` | onsemi | UDFN-6 1.2 x 1.0 | ≤5.5 | ≥6 |  |  | ≤3 | ≤100 | –/0.3/0.6 | ≥8 |  | 9/14 | 0 |
+| `ESDR0524PMUTAG` | onsemi | UDFN-10 2.5 x 1.0 | ≤5 | ≥5.5 | ≤15 | 1 |  |  | –/0.5/0.8 | ≥12 |  | 10/14 | 0 |
+| `ESDR7534W1T2G` | onsemi | SC-88 | ≤5 | 6/8/9.5 | ≤30 | 10 | ≤10 | ≤300 | –/1.3/2 | ≥30 |  | 13/14 | 0 |
+| `ESDU3121MXT5G` | onsemi | X2DFN-2 | ≤12 | 14.1/15/15.8 | –/20.3/22 | 8.5 | ≤8.5 |  | 55 | ≥30 |  | 13/14 | 0 |
+| `LC03-6R2G` | onsemi | SOIC-8 | ≤5 | ≥6.8 | ≤20 | 100 | ≤100 | ≤2000 | –/16/25 | ≥8 |  | 11/14 | 0 |
+| `MMBZ12VALT1G` | onsemi | SOT-23-3 | ≤8.5 | 11.4/12/12.6 | ≤17 | 2.35 | ≤2.35 | ≤40 |  | ≥30 |  | 10/14 | 0 |
+| `MMBZ15VALT1G` | onsemi | SOT-23-3 | ≤12 | 14.25/15/15.75 | ≤21 | 1.9 | ≤1.9 | ≤40 |  | ≥30 |  | 11/14 | 0 |
+| `MMBZ18VALT1G` | onsemi | SOT-23-3 | ≤14.5 | 17.1/18/18.9 | ≤25 | 1.6 | ≤1.6 | ≤40 |  | ≥30 |  | 10/14 | 0 |
+| `MMBZ27VALT1G` | onsemi | SOT-23-3 | ≤22 | 25.65/27/28.35 | ≤40 | 1 | ≤1 | ≤40 |  | ≥30 |  | 11/14 | 0 |
+| `MMBZ33VALT1G` | onsemi | SOT-23-3 | ≤26 | 31.35/33/34.65 | ≤46 | 0.87 | ≤0.87 | ≤40 |  | ≥30 |  | 11/14 | 0 |
+| `MMBZ5V6ALT1G` | onsemi | SOT-23-3 | ≤3 | 5.32/5.6/5.88 | ≤8 | 3 | ≤3 | ≤24 |  | ≥30 |  | 11/14 | 0 |
+| `MMBZ6V8ALT1G` | onsemi | SOT-23-3 | ≤4.5 | 6.46/6.8/7.14 | ≤9.6 | 2.5 | ≤2.5 | ≤24 |  | ≥30 |  | 10/14 | 0 |
+| `MMBZ9V1ALT1G` | onsemi | SOT-23-3 | ≤6 | 8.65/9.1/9.56 | ≤14 | 1.7 | ≤1.7 | ≤24 |  | ≥30 |  | 10/14 | 0 |
+| `MMQA12VT1G` | onsemi | SC-74 | ≤9.1 | 11.4/12/12.6 | ≤17.3 | 1.39 | ≤1.39 | ≤24 |  |  |  | 11/14 | 0 |
+| `MMQA20VT1G` | onsemi | SC-74 | ≤15 | 19/20/21 | ≤28.6 | 0.84 | ≤0.84 | ≤24 |  |  |  | 11/14 | 0 |
+| `MMQA27VT1G` | onsemi | SC-74 | ≤21 | 25.7/27/28.4 | ≤39 | 0.615 | ≤0.615 | ≤24 |  |  |  | 11/14 | 0 |
+| `MMQA33VT1G` | onsemi | SC-74 | ≤25 | 31.4/33/34.7 | ≤48.6 | 0.504 | ≤0.504 | ≤24 |  |  |  | 11/14 | 0 |
+| `MMQA5V6T1G` | onsemi | SC-74 | ≤3 | 5.32/5.6/5.88 | ≤8 | 3 | ≤3 | ≤24 |  |  |  | 11/14 | 0 |
+| `MMQA6V8T1G` | onsemi | SC-74 | ≤4.3 | 6.46/6.8/7.14 | ≤9.8 | 2.45 | ≤2.45 | ≤24 |  |  |  | 11/14 | 0 |
+| `NSP8814MUTAG` | onsemi | UDFN-8 2.2 x 2.0 | ≤3 | 3.2/3.5/5 | –/10/15 | 35 | ≤35 |  | ≤5 | ≥30 |  | 12/14 | 0 |
+| `NSPM0051MUT5G` | onsemi | UDFN-2 1.6 x 1.0 | ≤5 | 6/7/9 | ≤11.5 | 70 | ≤70 |  | ≤16 | ≥30 |  | 13/14 | 0 |
+| `NSPM0101MUT5G` | onsemi | UDFN-2 1.6 x 1.0 | ≤10 | ≥12 | ≤20 | 60 | ≤60 |  | ≤400 | ≥30 |  | 12/14 | 0 |
+| `NSPM2051MUT5G` | onsemi | UDFN-2 1.6 x 1.0 | ≤5 | 5.1/–/7 | ≤10.5 | 100 | ≤100 |  | ≤380 | ≥30 |  | 12/14 | 0 |
+| `NSPM5131MUTBG` | onsemi | UDFN-6 1.8 x 2.0 | ≤13.5 | 13.6/15.5/17.5 | ≤21.5 | 100 | ≤160 |  |  | ≥30 |  | 9/14 | 0 |
+| `NSQA12VAW5T2G` | onsemi | SC-88A | ≤9 | 11.4/12/12.7 | ≤23 | 0.9 | ≤0.9 | ≤20 | ≤15 | ≥8 |  | 13/14 | 0 |
+| `NSQA6V8AW5T2G` | onsemi | SC-88A | ≤5 | 6.4/6.8/7.1 | ≤13 | 1.6 | ≤1.6 | ≤20 | –/12/15 | ≥8 |  | 13/14 | 0 |
+| `NUP1105LT1G` | onsemi | SOT-23-3 | ≤24 | 25.7/–/28.4 | ≤44 | 8 | ≤8 | ≤350 | ≤30 | ≥30 |  | 12/14 | 0 |
 | `NUP2105LT1G` | onsemi | SOT-23-3 | ≤24 | 26.2/–/32 | –/37/44 | 8 | ≤8 | ≤350 | –/26/30 | ≥30 |  | 13/14 | 1 |
+| `NUP2114UCMR6T1G` | onsemi | TSOP-6 | ≤5 | 5.5/7.5/– | ≤12 | 1 | ≤12 |  | –/0.8/1 | ≥13 |  | 11/14 | 0 |
+| `NUP2114UPXV5T1G` | onsemi | SOT-553 | ≤5 | 5.5/7.5/– | ≤12 | 1 | ≤12 |  | –/0.8/1 | ≥13 |  | 11/14 | 0 |
+| `NUP2115LT1G` | onsemi | SOT-23-3 | ≤24 | 26.2/–/32 | –/44/50 | 3 | ≤3 | ≤200 | ≤10 | ≥30 |  | 13/14 | 0 |
+| `NUP2125WTT1G` | onsemi | SC-70-3 | ≤24 | 27/28.5/32 | 69 | 20 | ≤3 | ≤200 | –/7/10 | ≥30 |  | 13/14 | 0 |
+| `NUP2202W1T2G` | onsemi | SC-88 | ≤5 | ≥6 |  |  | ≤28 | ≤500 | –/3/5 | ≥20 |  | 10/14 | 0 |
+| `NUP3105LT1G` | onsemi | SOT-23-3 | ≤32 | ≥35.6 | ≤66 | 8 | ≤8 | ≤350 | ≤30 | ≥30 |  | 12/14 | 0 |
+| `NUP4106DR2G` | onsemi | SOIC-8 | ≤3.3 | ≥5 | ≤15 | 25 |  | ≤500 | –/8/15 | ≥8 |  | 10/14 | 0 |
 | `NUP4114HMR6T1G` | onsemi | TSOP-6 | ≤5.5 | 5.5/6.5/– | 8.3 | 1 | ≤12 |  | ≤0.6 | ≥8 |  | 11/14 | 1 |
 | `NUP4114UPXV6T1G` | onsemi | SOT-563 | ≤5.5 | 5.5/6.5/– | 8.3 | 1 | ≤12 |  | ≤0.6 | ≥8 |  | 11/14 | 1 |
 | `NUP4201MR6T1G` | onsemi | TSOP-6 | ≤5 | ≥6 | ≤16.6 | 1 | ≤25 | ≤500 | –/3/5 | ≥20 |  | 13/14 | 0 |
+| `NUP4202W1T2G` | onsemi | SC-88 | ≤5 | ≥6 |  |  | ≤28 | ≤500 | –/3/5 | ≥20 |  | 10/14 | 0 |
+| `NZQA5V6XV5T1G` | onsemi | SOT-553 | ≤3 | 5.32/5.6/5.88 | ≤10.5 | 10 | ≤10 | ≤100 | 90 | ≥30 |  | 12/14 | 0 |
+| `NZQA6V2XV5T1G` | onsemi | SOT-553 | ≤4 | 5.89/6.2/6.51 | ≤11.5 | 9 | ≤9 | ≤100 | 80 | ≥30 |  | 12/14 | 0 |
+| `NZQA6V8XV5T1G` | onsemi | SOT-553 | ≤4.3 | 6.46/6.8/7.14 | ≤12.5 | 8 | ≤8 | ≤100 | 70 | ≥30 |  | 12/14 | 0 |
+| `SD05T1G` | onsemi | SOD-323 | ≤5 | 6.2/–/7.3 | ≤14.5 | 24 | ≤24 | ≤350 | ≤350 | ≥8 |  | 12/14 | 0 |
+| `SD12T1G` | onsemi | SOD-323 | ≤12 | 13.3/–/15.75 | ≤25 | 15 | ≤15 | ≤350 | ≤150 | ≥8 |  | 12/14 | 0 |
 | `SMF05CT1G` | onsemi | SC-88 | ≤5 | 6.2/–/7.2 | ≤12.5 | 8 | ≤8 | ≤100 | –/80/130 | ≥15 |  | 13/14 | 1 |
 | `SMF12CT1G` | onsemi | SC-88 | ≤12 | 13.3/–/15 | ≤23 | 6 | ≤6 | ≤100 | –/40/60 | ≥15 |  | 13/14 | 0 |
 | `SMF15CT1G` | onsemi | SC-88 | ≤15 | 17/–/19 | ≤29 | 5 | ≤5 | ≤100 | –/33/45 | ≥15 |  | 13/14 | 0 |
 | `SMF24CT1G` | onsemi | SC-88 | ≤24 | 26.7/–/32 | ≤44 | 2.5 | ≤2.5 | ≤100 | –/21/25 | ≥15 |  | 13/14 | 0 |
+| `SMS05T1G` | onsemi | SC-74 | ≤5 | 6/–/7.2 | ≤15.5 | 23 | ≤23 | ≤350 | 250/–/400 | ≥8 |  | 12/14 | 0 |
+| `SMS12T1G` | onsemi | SC-74 | ≤12 | 13.3/–/15 | ≤23 | 15 | ≤15 | ≤350 | 80/–/150 | ≥8 |  | 12/14 | 0 |
+| `SMS15T1G` | onsemi | SC-74 | ≤15 | 16.7/–/18.5 | ≤29 | 12 | ≤12 | ≤350 | 60/–/125 | ≥8 |  | 12/14 | 0 |
+| `SMS24T1G` | onsemi | SC-74 | ≤24 | 26.7/–/32 | ≤44 | 8 | ≤8 | ≤350 | 40/–/75 | ≥8 |  | 12/14 | 0 |
+| `SRDA05-4R2G` | onsemi | SOIC-8 | ≤5 | ≥6 | ≤12 | 10 | ≤23 | ≤500 | –/10/15 | ≥8 |  | 11/14 | 0 |
 | `SRV05-4MR6T1G` | onsemi | TSOP-6 | ≤5 | ≥6 | ≤17.5 | 5 | ≤12 | ≤300 | –/3/5 | ≥30 |  | 13/14 | 0 |
+| `PESDHC2FD7VU` | Prisemi | DFN1006-2L | ≤7 | 8.1/8.2/9 | 16.5 | 15 |  | ≤230 | 73 | ≥30 |  | 12/14 | 0 |
+| `PESDHC3D3V3U` | Prisemi | SOD-323 | ≤3.3 | ≥5 | ≤9 | 15 |  | ≤280 | 280 | ≥30 |  | 11/14 | 0 |
+| `PESDNC2FD12VB` | Prisemi | DFN1006-2L | ≤12 | ≥14 | ≤27 | 4 |  | ≤90 | –/8/15 | ≥30 |  | 12/14 | 0 |
+| `PESDNC2FD5VB` | Prisemi | DFN1006-2L | ≤5 | 5.6/6.7/7.8 | ≤15 | 5 | 5.5 | ≤80 | –/15/20 | ≥30 |  | 12/14 | 0 |
+| `PESDNC3D5VB` | Prisemi | SOD-323 | ≤5 | 6/–/8 | ≤23 | 24 |  | ≤350 | 85 | ≥30 |  | 11/14 | 0 |
+| `PESDUC2FD5VB` | Prisemi | DFN1006-2L | ≤5 | 5.6/–/8.5 | ≤21 | 5 | 5.5 | ≤100 | –/0.3/0.5 | ≥12 |  | 13/14 | 0 |
+| `PTVSHC1DF7VBH` | Prisemi | SOD-123FL | ≤7 | 7.8 | –/19/22 | 185 |  | ≤3700 | –/520/550 | ≥30 |  | 12/14 | 0 |
+| `PTVSHC1TF24VBH` | Prisemi | SOD-123FL | ≤24 | 26/–/30 | –/35/38 | 185 | ≤185 | ≤6500 | 315 | ≥30 |  | 13/14 | 0 |
+| `PTVSHC3D7VU` | Prisemi | SOD-323 | ≤7 | 8/–/9.5 | –/18/25 | 60 |  | ≤1100 | 470/500/550 | ≥30 |  | 12/14 | 0 |
+| `GBLC03C` | ProTek Devices | SOD-323 | ≤3.3 | ≥4 | ≤7 | 1 |  | ≤350 | 3 |  |  | 11/14 | 0 |
+| `GBLC03CHP` | ProTek Devices | SOD-323 | ≤3.3 | ≥4 | ≤21.5 | 35 | ≤35 | ≤750 | 3 |  |  | 12/14 | 0 |
+| `GBLC03CLC` | ProTek Devices | SOD-323 | ≤3.3 | ≥4 | ≤7 | 1 |  | ≤250 | 0.8 |  |  | 10/14 | 0 |
+| `GBLC03LC` | ProTek Devices | SOD-323 | ≤3.3 | ≥4 | ≤7 | 1 |  | ≤250 | 0.8 |  |  | 10/14 | 0 |
+| `GBLC05` | ProTek Devices | SOD-323 | ≤5 | ≥6 | ≤9.8 | 1 |  | ≤350 | 3 |  |  | 11/14 | 0 |
+| `GBLC05C` | ProTek Devices | SOD-323 | ≤5 | ≥6 | ≤9.8 | 1 |  | ≤350 | 3 |  |  | 11/14 | 0 |
+| `GBLC05CHP` | ProTek Devices | SOD-323 | ≤5 | ≥6 | ≤23 | 35 | ≤35 | ≤750 | 3 |  |  | 12/14 | 0 |
+| `GBLC05CLC` | ProTek Devices | SOD-323 | ≤5 | ≥6 | ≤9.8 | 1 |  | ≤250 | 0.7 |  |  | 10/14 | 0 |
+| `GBLC05HP` | ProTek Devices | SOD-323 | ≤5 | ≥6 | ≤23 | 35 | ≤35 | ≤750 | 3 |  |  | 12/14 | 0 |
+| `GBLC05LC` | ProTek Devices | SOD-323 | ≤5 | ≥6 | ≤9.8 | 1 |  | ≤250 | 0.7 |  |  | 10/14 | 0 |
+| `GBLC12` | ProTek Devices | SOD-323 | ≤12 | ≥13.3 | ≤19 | 1 |  | ≤350 | 3 |  |  | 10/14 | 0 |
+| `GBLC12C` | ProTek Devices | SOD-323 | ≤12 | ≥13.3 | ≤19 | 1 |  | ≤350 | 3 |  |  | 10/14 | 0 |
+| `GBLC24C` | ProTek Devices | SOD-323 | ≤24 | ≥26.7 | ≤43 | 1 |  | ≤350 | 3 |  |  | 10/14 | 0 |
+| `GBLCSC05` | ProTek Devices | SC-79 | ≤5 | ≥6 | ≤16 | 10 | ≤10 | ≤200 | 1.5 |  |  | 11/14 | 0 |
+| `GBLCSC05C` | ProTek Devices | SC-79 | ≤5 | ≥6 | ≤16 | 10 | ≤10 | ≤200 | 1.5 |  |  | 11/14 | 0 |
+| `GBLCSC08C` | ProTek Devices | SC-79 | ≤8 | ≥8.5 | ≤25 | 8 | ≤8 | ≤200 | 1.5 |  |  | 11/14 | 0 |
+| `GBLCSC12C` | ProTek Devices | SC-79 | ≤12 | ≥13.3 | ≤40 | 5 | ≤5 | ≤200 | 1.5 |  |  | 11/14 | 0 |
+| `GBLLC03` | ProTek Devices | SOD-323 | ≤3 | ≥4 | ≤7 | 1 |  | ≤200 | 0.4 |  |  | 10/14 | 0 |
+| `GBLLC03C` | ProTek Devices | SOD-323 | ≤3 | ≥4 | ≤7 | 1 |  | ≤200 | 0.4 |  |  | 10/14 | 0 |
+| `MSMF05` | ProTek Devices | SOT-553 | ≤5 | ≥6 | ≤12 | 9 | ≤9 | ≤100 | 40 |  |  | 11/14 | 0 |
+| `MSMF12` | ProTek Devices | SOT-553 | ≤12 | ≥13.3 | ≤23.8 | 4.2 | ≤4.2 | ≤100 | 20 |  |  | 11/14 | 0 |
+| `MSMF24` | ProTek Devices | SOT-553 | ≤24 | ≥26.7 | ≤55.5 | 1.8 | ≤1.8 | ≤100 | 10 |  |  | 11/14 | 0 |
+| `P0201D05C` | ProTek Devices | DFN-2-0201 | ≤4.7 | ≥5.7 | ≤16 | 1 | ≤1 | ≤10 | 5 |  |  | 11/14 | 0 |
+| `PAM01SC7905C` | ProTek Devices | SC-79 | ≤5 | ≥6 | ≤16 | 10 | ≤10 | ≤200 | 1.5 |  |  | 11/14 | 0 |
+| `PAM12VCAN` | ProTek Devices | SOT-23 | ≤12 | ≥13.3 | ≤25 | 12 | ≤12 | ≤350 | 30 |  |  | 11/14 | 0 |
+| `PAM1CAN` | ProTek Devices | SOT-23 | ≤24 | 25.4/28/30 | –/46/70 | 3 | ≤3 | ≤200 | –/11/17 |  |  | 13/14 | 0 |
+| `PAM1LIN` | ProTek Devices | SOD-323 | ≤15 | 17.2/19/22 | –/30/44 | 5 | ≤5 | ≤200 | –/14/17 | ≥30 |  | 12/14 | 0 |
+| `PAM2CAN` | ProTek Devices | SOT-23 | ≤24 | 25.4/28/30 | –/50/60 | 4 | ≤4 | ≤230 | –/11/17 |  |  | 12/14 | 0 |
+| `PAM2LIN` | ProTek Devices | SOD-323 | ≤24 | ≥26.7 | ≤57 | 3.5 |  | ≤200 | –/3/4 | ≥30 |  | 12/14 | 0 |
+| `PAM3CAN` | ProTek Devices | SOT-23 | ≤24 | 25.4/28/32 | –/46/70 | 2.1 | ≤2.1 | ≤150 | –/5/8 | ≥15 |  | 12/14 | 0 |
+| `PESD05B` | ProTek Devices | DFN-0603-2 | ≤5 | ≥5.6 | ≤9.5 | 4 | ≤4 | ≤40 | 10 |  |  | 11/14 | 0 |
+| `PESD05BLC` | ProTek Devices | DFN-0603-2 | ≤5 | ≥7 | ≤11 | 4 | ≤4 | ≤40 | 0.42 |  |  | 11/14 | 0 |
+| `PESD12LCB` | ProTek Devices | DFN1006-2 | ≤12 | ≥14 | ≤27 | 4 | ≤4 | ≤90 | 8 |  |  | 11/14 | 0 |
+| `PESD12ULC` | ProTek Devices | DFN-0603-2 | ≤12 | 14.5 | ≤23 | 3.5 | ≤3.5 | ≤70 | 15.5 |  |  | 11/14 | 0 |
+| `PESD24V` | ProTek Devices | SOT-23 | ≤24 | 25.5/27/30.3 | –/38/42 | 3.5 | ≤5 | ≤150 | –/20/25 | ≥30 |  | 12/14 | 0 |
+| `PESD27V` | ProTek Devices | SOD-323 | ≤27 | 28/32/38 | –/37/45 | 3 | ≤5 | ≤135 | –/15/20 | ≥30 |  | 12/14 | 0 |
+| `PLC03-6LC` | ProTek Devices | SO-8 | ≤6 | ≥6.8 | ≤20 | 90 | ≤90 | ≤1800 | 8.5 |  |  | 11/14 | 0 |
+| `PLR0502-6` | ProTek Devices | SOT-563 | ≤5 | ≥6 | ≤17 | 3 | ≤3 | ≤50 | ≤0.9 | ≥15 |  | 12/14 | 0 |
+| `PLR0503` | ProTek Devices | SOT-143 | ≤5 | ≥6 | ≤12.5 | 2 | ≤2 | ≤25 | 9 |  |  | 11/14 | 0 |
+| `PLR0521` | ProTek Devices | DFN-2 0402 | ≤5 | ≥6 | ≤20 | 4 | ≤4 | ≤80 | 0.4 | ≥25 |  | 12/14 | 0 |
+| `PRSB6.8C` | ProTek Devices | DFN-2-0402 | ≤4.7 | ≥5.7 | ≤17.5 | 3 | ≤3 | ≤50 | 15 |  |  | 11/14 | 0 |
+| `PSD05` | ProTek Devices | SOD-323 | ≤5 | ≥6 | ≤9.8 | 1 |  | ≤500 | 350 |  |  | 10/14 | 0 |
+| `PSD05C` | ProTek Devices | SOD-323 | ≤5 | ≥6 | ≤9.8 | 1 |  | ≤400 | 175 |  |  | 10/14 | 0 |
+| `PSD05HP` | ProTek Devices | SOD-323 | ≤5 | ≥6 | ≤15 | 72 | ≤72 | ≤1000 | 800 |  |  | 11/14 | 0 |
+| `PSD10HP` | ProTek Devices | SOD-323 | ≤10 | ≥11 | ≤25 | 45 | ≤45 | ≤1000 | 500 |  |  | 11/14 | 0 |
+| `PSD12` | ProTek Devices | SOD-323 | ≤12 | ≥13.3 | ≤19 | 1 |  | ≤500 | 150 |  |  | 10/14 | 0 |
+| `PSD12C` | ProTek Devices | SOD-323 | ≤12 | ≥13.3 | ≤19 | 1 |  | ≤400 | 50 |  |  | 10/14 | 0 |
+| `PSD12HP` | ProTek Devices | SOD-323 | ≤12 | ≥13.3 | ≤32 | 34 | ≤34 | ≤1000 | 440 |  |  | 11/14 | 0 |
+| `PSD24C` | ProTek Devices | SOD-323 | ≤24 | ≥26.7 | ≤43 | 1 |  | ≤400 | 40 |  |  | 10/14 | 0 |
+| `PSD36` | ProTek Devices | SOD-323 | ≤36 | ≥40 | ≤60 | 1 |  | ≤500 | 75 |  |  | 10/14 | 0 |
+| `PSM1K30CC` | ProTek Devices | SMC | ≤30 | 32/–/37 | ≤65 | 1000 | ≤1000 |  |  |  |  | 9/14 | 0 |
+| `PSM1K43CC` | ProTek Devices | SMC | ≤43 | 47.5/–/53 | ≤80 | 1000 | ≤1000 |  |  |  |  | 9/14 | 0 |
+| `PSM1K58CC` | ProTek Devices | SMC | ≤58 | 60/–/72 | ≤100 | 1000 | ≤1000 |  |  |  |  | 9/14 | 0 |
+| `PSM1K76CC` | ProTek Devices | SMC | ≤76 | 85/–/95 | ≤140 | 1000 | ≤1000 |  |  |  |  | 9/14 | 0 |
 | `PSM712-LF-T7` | ProTek Devices | SOT-23 | ≤12 | ≥13.3 | ≤30 | 30 |  | ≤600 | 75 |  |  | 10/14 | 1 |
+| `PSMF05` | ProTek Devices | SC70-5L | ≤5 | ≥6 | ≤9.5 | 1 |  | ≤100 | ≤60 |  |  | 10/14 | 0 |
+| `PSOT05` | ProTek Devices | SOT-23 | ≤5 | ≥6 | ≤9.8 | 1 |  | ≤500 | 350 |  |  | 10/14 | 0 |
+| `PSOT12` | ProTek Devices | SOT-23 | ≤12 | ≥13.3 | ≤19 | 1 |  | ≤500 | 150 |  |  | 10/14 | 0 |
+| `PSOT24` | ProTek Devices | SOT-23 | ≤24 | ≥26.7 | ≤43 | 1 |  | ≤500 | 88 |  |  | 10/14 | 0 |
+| `PSOT36` | ProTek Devices | SOT-23 | ≤36 | ≥40 | ≤51 | 1 |  | ≤500 | 80 |  |  | 10/14 | 0 |
+| `PVCOM24` | ProTek Devices | DFN-2 1.6 x 0.8 | ≤24 | ≥26 | ≤45 | 37 | ≤37 | ≤1600 | 197 | ≥30 |  | 12/14 | 0 |
+| `SM6AJ12A` | ProTek Devices | SMA | ≤12 | 13.3/–/14.7 | ≤19.9 | 30.2 | ≤30.2 | ≤600 |  |  |  | 10/14 | 0 |
+| `SM6AJ15CA` | ProTek Devices | SMA | ≤15 | 16.7/–/18.5 | ≤24.4 | 24.6 | ≤24.6 | ≤600 |  |  |  | 10/14 | 0 |
+| `SM6AJ24A` | ProTek Devices | SMA | ≤24 | 26.7/–/29.5 | ≤38.9 | 15.4 | ≤15.4 | ≤600 |  |  |  | 10/14 | 0 |
+| `SM6AJ36CA` | ProTek Devices | SMA | ≤36 | 40/–/44.2 | ≤58.1 | 10.4 | ≤10.4 | ≤600 |  |  |  | 10/14 | 0 |
+| `SM6AJ5.0CA` | ProTek Devices | SMA | ≤5 | 6.4/–/7 | ≤9.2 | 65.2 | ≤65.2 | ≤600 |  |  |  | 10/14 | 0 |
+| `SM6AJ58A` | ProTek Devices | SMA | ≤58 | 64.4/–/71.2 | ≤93.6 | 6.4 | ≤6.4 | ≤600 |  |  |  | 10/14 | 0 |
+| `SMDA05-6` | ProTek Devices | SO-8 | ≤5 | ≥6 | ≤11 | 5 |  | ≤300 | ≤308 |  |  | 10/14 | 0 |
+| `SMDA12-6` | ProTek Devices | SO-8 | ≤12 | ≥13.3 | ≤24 | 5 |  | ≤300 | ≤185 |  |  | 10/14 | 0 |
+| `SMDA24-6` | ProTek Devices | SO-8 | ≤24 | ≥26.7 | ≤55 | 5 |  | ≤300 | ≤80 |  |  | 10/14 | 0 |
+| `SMS05` | ProTek Devices | SOT-23-6 | ≤5 | ≥6 | ≤9.8 | 1 |  | ≤350 | 150 |  |  | 11/14 | 0 |
+| `SMS12` | ProTek Devices | SOT-23-6 | ≤12 | ≥13.3 | ≤19 | 1 |  | ≤350 | 80 |  |  | 10/14 | 0 |
+| `SMS24` | ProTek Devices | SOT-23-6 | ≤24 | ≥26.7 | ≤40 | 1 |  | ≤350 | 40 |  |  | 10/14 | 0 |
 | `SRV05-4-P-T7` | ProTek Devices | SOT-23-6 | ≤5 | ≥6 | ≤15 | 5 | ≤30 | ≤500 | –/3.5/5 | ≥8 |  | 12/14 | 1 |
+| `H5VU25U` | R+O | DFN2510-10L | ≤5 | ≥6 | –/12/14 | 4 | ≤4 | ≤56 | –/0.6/0.8 | ≥10 |  | 12/14 | 0 |
+| `H5VUD5U` | R+O | SOD-523 | ≤5 | 6/–/9 | ≤15 | 5 | ≤5 | ≤75 | –/0.6/0.8 | ≥20 |  | 12/14 | 0 |
+| `SM4F12A` | R+O | SOD-123FL | ≤12 | 13.3/–/14.7 | ≤19.9 | 20.1 | ≤20.1 | ≤400 | 1580 |  |  | 12/14 | 0 |
+| `SM4F12CA` | R+O | SOD-123FL | ≤12 | 13.3/–/14.7 | ≤19.9 | 20.1 | ≤20.1 | ≤400 | 1060 |  |  | 12/14 | 0 |
+| `SM4F15A` | R+O | SOD-123FL | ≤15 | 16.7/–/18.5 | ≤24.4 | 16.4 | ≤16.4 | ≤400 | 1280 |  |  | 12/14 | 0 |
+| `SM4F15CA` | R+O | SOD-123FL | ≤15 | 16.7/–/18.5 | ≤24.4 | 16.4 | ≤16.4 | ≤400 | 855 |  |  | 12/14 | 0 |
+| `SM4F24A` | R+O | SOD-123FL | ≤24 | 26.7/–/29.5 | ≤38.9 | 10.3 | ≤10.3 | ≤400 | 843 |  |  | 12/14 | 0 |
+| `SM4F24CA` | R+O | SOD-123FL | ≤24 | 26.7/–/29.5 | ≤38.9 | 10.3 | ≤10.3 | ≤400 | 548 |  |  | 12/14 | 0 |
+| `SM4F33A` | R+O | SOD-123FL | ≤33 | 36.7/–/40.6 | ≤53.3 | 7.5 | ≤7.5 | ≤400 | 632 |  |  | 12/14 | 0 |
+| `SM4F33CA` | R+O | SOD-123FL | ≤33 | 36.7/–/40.6 | ≤53.3 | 7.5 | ≤7.5 | ≤400 | 404 |  |  | 12/14 | 0 |
+| `SM4F5.0A` | R+O | SOD-123FL | ≤5 | 6.4/–/7 | ≤9.2 | 43.5 | ≤43.5 | ≤400 | 3070 |  |  | 12/14 | 0 |
+| `SM4F5.0CA` | R+O | SOD-123FL | ≤5 | 6.4/–/7 | ≤9.2 | 43.5 | ≤43.5 | ≤400 | 2150 |  |  | 12/14 | 0 |
+| `SM4F58A` | R+O | SOD-123FL | ≤58 | 64.4/–/71.2 | ≤93.6 | 4.3 | ≤4.3 | ≤400 | 381 |  |  | 12/14 | 0 |
+| `SM4F58CA` | R+O | SOD-123FL | ≤58 | 64.4/–/71.2 | ≤93.6 | 4.3 | ≤4.3 | ≤400 | 237 |  |  | 12/14 | 0 |
+| `SRV05-4(R+O)` | R+O | SOT-23-6L | ≤5 | ≥6 | –/13.5/15 | 4 | ≤4 | ≤80 | 1 | ≥30 |  | 12/14 | 0 |
+| `VS40VUA1VWM` | ROHM | PMDE | ≤40 | 44/–/50 | ≤64.5 | 3.1 |  |  |  | ≥30 |  | 9/14 | 0 |
+| `RCLAMP0502A.TCT` | Semtech | SC-89 | ≤5 | ≥6 | ≤16 | 3 | ≤3 | ≤50 | 0.9 | ≥15 |  | 13/14 | 0 |
+| `RCLAMP0502BATCT` | Semtech | SC-75 | ≤5 | ≥6 | ≤22 | 5 | ≤5 | ≤125 | ≤1.2 | ≥12 |  | 13/14 | 0 |
+| `RCLAMP0504F.TCT` | Semtech | SC-70 6L | ≤5 | ≥6 | ≤25 | 6 | ≤6 | ≤150 | ≤3 | ≤8 |  | 12/14 | 0 |
 | `RCLAMP0504S.TCT` | Semtech | SOT-23-6 | ≤5 | ≥6 | ≤25 | 6 | ≤6 | ≤150 | ≤3 | ≥8 |  | 12/14 | 1 |
+| `RCLAMP0514M.TBT` | Semtech | MSOP 10L | ≤5 | ≥6 | ≤20 | 5 | ≤5 | ≤125 | ≤1.4 | ≤8 |  | 12/14 | 0 |
+| `RCLAMP0521PATCT` | Semtech | SLP1006P2 | ≤5 | 6/9.3/11 | ≤25 | 4 | ≤4 | ≤100 | –/0.3/0.5 | ≥8 |  | 12/14 | 0 |
 | `RCLAMP0524PATCT` | Semtech | DFN-10 2.5 x 1.0 | ≤5 | ≥6 | ≤15 | 1 | ≤5 | ≤150 | ≤0.8 | ≥12 |  | 12/14 | 1 |
+| `RCLAMP0582B.TCT` | Semtech | SC-75 | ≤5 | 6/–/11 | ≤20 | 15 | ≤15 | ≤300 | ≤1.2 | ≥25 |  | 14/14 | 0 |
+| `RCLAMP7534P.TNT` | Semtech | SGP2010N5 | ≤5 | 6.5/9.7/11.5 | ≤25 | 4 | ≤4 |  | –/0.19/0.22 | ≥20 |  | 12/14 | 0 |
 | `RClamp0524P.TCT` | Semtech | DFN-10 2.5 x 1.0 | ≤5 | ≥6 | ≤15 | 1 | ≤5 | ≤150 | ≤0.8 | ≥12 |  | 12/14 | 1 |
+| `SD05C.TCT` | Semtech | SOD-323 | ≤5 | ≥6 | ≤14.5 | 24 | ≤24 | ≤350 | ≤200 | ≥8 |  | 12/14 | 0 |
+| `SD12C.TCT` | Semtech | SOD-323 | ≤12 | ≥13.3 | ≤24 | 15 | ≤15 | ≤350 | ≤100 | ≥8 |  | 12/14 | 0 |
+| `SD15C.TCT` | Semtech | SOD-323 | ≤15 | ≥16.7 | ≤29 | 12 | ≤12 | ≤350 | ≤75 | ≥8 |  | 12/14 | 0 |
+| `SD24C.TCT` | Semtech | SOD-323 | ≤24 | ≥26.7 | ≤44 | 8 | ≤8 | ≤350 | ≤50 | ≥8 |  | 12/14 | 0 |
 | `SM712.TCT` | Semtech | SOT-23 | ≤12 | ≥13.3 | ≤26 | 17 | ≤17 | ≤400 | ≤75 |  |  | 12/14 | 0 |
+| `SR05.TCT` | Semtech | SOT-143 | ≤5 | ≥6 | ≤20 | 25 | ≤25 | ≤500 | –/6/10 | ≥8 |  | 13/14 | 0 |
+| `UCLAMP0571P.TNT` | Semtech | SGP1610N2 | ≤5 | 6/7/9 | ≤15 | 80 | ≤80 |  | ≤675 | ≥30 |  | 12/14 | 0 |
+| `UCLAMP0871P.TNT` | Semtech | SGP1610N2 | ≤8 | 9.5/11/13 | ≤23 | 65 | ≤65 |  | ≤475 | ≥30 |  | 12/14 | 0 |
+| `UCLAMP1271P.TNT` | Semtech | SGP1610N2 | ≤12 | 14/16/19 | ≤30 | 45 | ≤45 |  | ≤275 | ≥30 |  | 12/14 | 0 |
+| `UCLAMP1871P.TNT` | Semtech | SGP1610N2 | ≤18 | 20/22/25 | ≤45 | 35 | ≤35 |  | ≤225 | ≥30 |  | 12/14 | 0 |
+| `UCLAMP2671P.TNT` | Semtech | SGP1610N2 | ≤26 | 29/32/35 | ≤65 | 23 | ≤23 |  | ≤155 | ≥30 |  | 12/14 | 0 |
+| `UCLAMP3671P.TNT` | Semtech | SGP1610N2 | ≤36 | 37/–/44 | ≤80 | 18 | ≤18 |  | ≤150 | ≥30 |  | 12/14 | 0 |
+| `ESD0301BL` | Shikues | DFN1006 | ≤3.3 | ≥4.2 | ≤21 | 4 |  | ≤84 | 0.5 | ≥20 |  | 10/14 | 0 |
 | `DVIULC6-4SC6` | ST | SOT-23-6 | ≤5 | ≥6 | ≤17 | 5 |  | ≤80 | –/0.85/1 | ≥15 |  | 12/14 | 0 |
+| `ESDA041-1JY` | ST | SOD323 | ≤4 | 6.2/6.5/6.8 | ≤9 | 7 | ≤20 |  | 190 | ≥30 |  | 12/14 | 0 |
+| `ESDA14V2L` | ST | SOT23 | ≤12 | 14.2/–/15.8 | 18.89 | 6 |  | ≤300 | 90 | ≥9 |  | 12/14 | 0 |
+| `ESDA14V2SC5` | ST | SOT23-5L | ≤12 | 14.2/–/15.8 | ≤35 | 14 | ≤14 | ≤400 | 100 | ≥30 |  | 13/14 | 0 |
+| `ESDA14V2SC6` | ST | SOT23-6L | ≤12 | 14.2/–/15.8 | ≤35 | 14 | ≤14 | ≤400 | 100 | ≥30 |  | 13/14 | 0 |
 | `ESDA15P60-1U1M` | ST | QFN-2L 1.6 x 1.0 | ≤13.2 | 13.6/14.3/15.3 | –/20.8/22.7 | 57 | ≤57 |  | 335 | ≥30 |  | 12/14 | 0 |
+| `ESDA19SC6` | ST | SOT23-6L | ≤15 | 19/–/21 | ≤39 | 13 | ≤13 | ≤400 | 80 | ≥30 |  | 13/14 | 0 |
 | `ESDA20P50-1U1M` | ST | QFN-2L 1.6 x 1.0 | ≤18 | 18.5/19.5/20.5 | –/27.5/31 | 40 | ≤40 |  | 240 | ≥30 |  | 12/14 | 0 |
+| `ESDA25L` | ST | SOT23 | ≤24 | 25/–/30 | 33.5 | 6 |  | ≤300 | 50 | ≥9 |  | 12/14 | 0 |
 | `ESDA25P35-1U1M` | ST | QFN-2L 1.6 x 1.0 | ≤22 | 23.3/24.6/25.8 | –/39/41 | 35 | ≤35 |  | 195 | ≥30 |  | 12/14 | 0 |
+| `ESDA25SC6` | ST | SOT23-6L | ≤24 | 25/–/30 | ≤51 | 9 | ≤9 | ≤400 | 60 | ≥30 |  | 13/14 | 0 |
+| `ESDA25W` | ST | SOT323-3L | ≤24 | 25/–/30 | 34.1 | 6 |  | ≤400 | 65 | ≥8 |  | 12/14 | 0 |
+| `ESDA25W5` | ST | SOT323-5L | ≤24 | 25/–/30 | 39.8 | 6.2 |  | ≤150 | 30 | ≥8 |  | 12/14 | 0 |
+| `ESDA5V3L` | ST | SOT23 | ≤3 | 5.3/–/5.9 | 7.273 | 6 |  | ≤300 | 220 | ≥9 |  | 12/14 | 0 |
+| `ESDA5V3SC5` | ST | SOT23-5L | ≤3 | 5.3/–/5.9 | ≤21 | 22 | ≤22 | ≤300 | 320 | ≥30 |  | 13/14 | 0 |
+| `ESDA5V3SC6` | ST | SOT23-6L | ≤3 | 5.3/–/5.9 | ≤21 | 22 | ≤22 | ≤300 | 320 | ≥30 |  | 13/14 | 0 |
+| `ESDA6V1-5W6` | ST | SOT323-6L | ≤3 | 6.1/–/7.2 | 10.5 | 5 |  | ≤100 | 50 | ≥8 |  | 12/14 | 0 |
+| `ESDA6V1L` | ST | SOT23 | ≤5.25 | 6.1/–/7.2 | 8.199 | 6 |  | ≤300 | 140 | ≥9 |  | 12/14 | 0 |
+| `ESDA6V1SC5` | ST | SOT23-5L | ≤5.25 | 6.1/–/7.2 | ≤19 | 18 | ≤18 | ≤300 | 190 | ≥30 |  | 13/14 | 0 |
+| `ESDA6V1SC6` | ST | SOT23-6L | ≤5.25 | 6.1/–/7.2 | ≤19 | 18 | ≤18 | ≤300 | 190 | ≥30 |  | 13/14 | 0 |
+| `ESDA6V1W5` | ST | SOT323-5L | ≤3 | 6.1/–/7.2 | 8.6 | 3.4 |  | ≤150 | 90 | ≥8 |  | 12/14 | 0 |
 | `ESDA7P120-1U1M` | ST | QFN-2L 1.6 x 1.0 | ≤5.5 | 6.4/6.8/7.2 | –/11/11.5 | 120 | ≤120 |  | 800 | ≥30 |  | 12/14 | 0 |
 | `ESDA7P60-1U1M` | ST | QFN-2L 1.6 x 1.0 | ≤5 | 6.4/6.8/7.2 | –/10.2/11.6 | 60 | ≤60 |  | 450 | ≥30 |  | 12/14 | 0 |
 | `ESDA8P80-1U1M` | ST | QFN-2L 1.6 x 1.0 | ≤6.3 | 6.9/7.3/8 | –/11.8/13.2 | 80 | ≤80 |  | 480 | ≥30 |  | 12/14 | 0 |
+| `ESDALC20-1BF4` | ST | ST0201 | ≤20 | 22/23/– | 32.6 | 0.7 | ≤2.4 | ≤90 | –/10.5/11.5 | ≥20 |  | 13/14 | 0 |
+| `ESDALC6V1-1M2` | ST | SOD882 | ≤3 | 6.1/–/7.2 | 9.16 | 6 | ≤6 | ≤50 | 22 | ≥30 |  | 13/14 | 0 |
+| `ESDALC6V1-1U2` | ST | ST0201 | ≤3 | 6.1/–/8 | 12.2 | 4 | ≤2 | ≤20 | 12 | ≥8 |  | 14/14 | 0 |
+| `ESDALC6V1W5` | ST | SOT323-5L | ≤3 | 6.1/–/7.2 | 9.592 | 3.011 |  | ≤25 | 7.5 | ≥8 |  | 12/14 | 0 |
+| `ESDARF02-1BU2CK` | ST | ST0201 | ≤3.6 | 5/6.6/– | 15.2 | 5 | ≤1.5 | ≤20 | –/0.2/0.3 | ≥8 |  | 13/14 | 0 |
+| `ESDCAN01-2BLY` | ST | SOT23-3L | ≤24 | 25/–/30 | ≤40 | 5 | ≤5.5 |  | ≤30 | ≥30 |  | 12/14 | 0 |
 | `ESDCAN02-2BWY` | ST | SOT-323-3 | ≤26.5 | 28.5/–/31.7 | ≤44 | 3 | ≤3.7 |  | –/3/3.5 | ≥30 |  | 12/14 | 0 |
 | `ESDCAN03-2BWY` | ST | SOT-323-3 | ≤24 | 26.5/–/29.7 | ≤41 | 3 | ≤3.7 |  | –/3/3.5 | ≥30 |  | 12/14 | 0 |
+| `ESDCAN04-2BLY` | ST | SOT23-3L | ≤25.5 | 27.5/–/30.7 | ≤43 | 3 | ≤3.7 |  | –/17/19 | ≥30 |  | 12/14 | 0 |
 | `ESDCAN04-2BWY` | ST | SOT-323-3 | ≤25.5 | 27.5/–/30.7 | ≤43 | 3 | ≤3.7 |  | –/17/19 | ≥30 |  | 12/14 | 0 |
 | `ESDCAN05-2BWY` | ST | SOT-323-3 | ≤36 | 39/–/43.3 | ≤61 | 3 | ≤3 |  | –/3/3.5 | ≥22 |  | 12/14 | 0 |
+| `ESDCAN06-2BLY` | ST | SOT23-3L | ≤35 | 38/–/42.2 | ≤59 | 3 | ≤3 |  | –/13/15 | ≥22 |  | 12/14 | 0 |
 | `ESDCAN06-2BWY` | ST | SOT-323-3 | ≤35 | 38/–/42.2 | ≤59 | 3 | ≤3 |  | –/13/15 | ≥22 |  | 12/14 | 0 |
+| `ESDCAN24-2BLY` | ST | SOT23-3L | ≤24 | 27/–/32 | ≤43 | 5 | ≤5.5 |  | ≤30 | ≥30 |  | 12/14 | 0 |
+| `ESDLIN1524BJ` | ST | SOD323 | ≤24 | 25.4/27.8/30.3 | ≤50 | 3 | ≤3 | ≤160 | –/16/20 | ≥30 |  | 13/14 | 0 |
+| `HSP051-4M10` | ST | uQFN-10L | ≤3.6 | 4.5/5.8/– | ≤10 | 1 |  |  | –/0.4/0.55 | ≥8 |  | 11/14 | 0 |
+| `SM6T12A` | ST | SMB | ≤10.2 | 11.4/12/12.6 | ≤16.7 | 36 | ≤36 | ≤600 |  |  |  | 10/14 | 0 |
+| `SM6T12CA` | ST | SMB | ≤10.2 | 11.4/12/12.6 | ≤16.7 | 36 | ≤36 | ≤600 |  |  |  | 10/14 | 0 |
+| `SM6T15A` | ST | SMB | ≤12.8 | 14.3/15/15.8 | ≤21.2 | 28 | ≤28 | ≤600 |  |  |  | 11/14 | 0 |
+| `SM6T15CA` | ST | SMB | ≤12.8 | 14.3/15/15.8 | ≤21.2 | 28 | ≤28 | ≤600 |  |  |  | 11/14 | 0 |
+| `SM6T24A` | ST | SMB | ≤20.5 | 22.8/24/25.2 | ≤33.2 | 18 | ≤18 | ≤600 |  |  |  | 10/14 | 0 |
+| `SM6T24CA` | ST | SMB | ≤20.5 | 22.8/24/25.2 | ≤33.2 | 18 | ≤18 | ≤600 |  |  |  | 10/14 | 0 |
+| `SM6T30A` | ST | SMB | ≤25.6 | 28.5/30/31.5 | ≤41.5 | 14.5 | ≤14.5 | ≤600 |  |  |  | 11/14 | 0 |
+| `SM6T30CA` | ST | SMB | ≤25.6 | 28.5/30/31.5 | ≤41.5 | 14.5 | ≤14.5 | ≤600 |  |  |  | 11/14 | 0 |
+| `SM6T33A` | ST | SMB | ≤28.2 | 31.4/33/34.7 | ≤45.7 | 13.1 | ≤13.1 | ≤600 |  |  |  | 10/14 | 0 |
+| `SM6T33CA` | ST | SMB | ≤28.2 | 31.4/33/34.7 | ≤45.7 | 13.1 | ≤13.1 | ≤600 |  |  |  | 10/14 | 0 |
+| `SM6T36A` | ST | SMB | ≤30.8 | 34.2/36/37.8 | ≤49.9 | 12 | ≤12 | ≤600 |  |  |  | 10/14 | 0 |
+| `SM6T36CA` | ST | SMB | ≤30.8 | 34.2/36/37.8 | ≤49.9 | 12 | ≤12 | ≤600 |  |  |  | 10/14 | 0 |
+| `SM6T68A` | ST | SMB | ≤58.1 | 64.6/68/71.4 | ≤92 | 6.5 | ≤6.5 | ≤600 |  |  |  | 11/14 | 0 |
+| `SM6T68CA` | ST | SMB | ≤58.1 | 64.6/68/71.4 | ≤92 | 6.5 | ≤6.5 | ≤600 |  |  |  | 11/14 | 0 |
+| `SM6T6V8A` | ST | SMB | ≤5.8 | 6.45/6.8/7.14 | ≤10.5 | 57 | ≤57 | ≤600 |  |  |  | 11/14 | 0 |
+| `SM6T6V8CA` | ST | SMB | ≤5.8 | 6.45/6.8/7.14 | ≤10.5 | 57 | ≤57 | ≤600 |  |  |  | 11/14 | 0 |
+| `SMA6J13A-TR` | ST | SMA | ≤13 | 14.4/15.2/15.9 | ≤20.4 | 29 | ≤29 | ≤600 |  | ≥8 |  | 13/14 | 0 |
+| `SMA6J13CA-TR` | ST | SMA | ≤13 | 14.4/15.2/15.9 | ≤20.4 | 29 | ≤29 | ≤600 |  | ≥8 |  | 13/14 | 0 |
+| `SMA6J26A-TR` | ST | SMA | ≤26 | 28.9/30.4/31.9 | ≤40.9 | 14.9 | ≤14.9 | ≤600 |  | ≥8 |  | 13/14 | 0 |
+| `SMA6J26CA-TR` | ST | SMA | ≤26 | 28.9/30.4/31.9 | ≤40.9 | 14.9 | ≤14.9 | ≤600 |  | ≥8 |  | 13/14 | 0 |
+| `SMA6J5.0A-TR` | ST | SMA | ≤5 | 6.4/6.74/7.07 | ≤9.1 | 68 | ≤68 | ≤600 |  | ≥8 |  | 13/14 | 0 |
+| `SMA6J5.0CA-TR` | ST | SMA | ≤5 | 6.4/6.74/7.07 | ≤9.1 | 68 | ≤68 | ≤600 |  | ≥8 |  | 13/14 | 0 |
+| `SMA6J58A-TR` | ST | SMA | ≤58 | 64.4/67.8/71.2 | ≤91.1 | 6.7 | ≤6.7 | ≤600 |  | ≥8 |  | 13/14 | 0 |
+| `SMA6J58CA-TR` | ST | SMA | ≤58 | 64.4/67.8/71.2 | ≤91.1 | 6.7 | ≤6.7 | ≤600 |  | ≥8 |  | 13/14 | 0 |
 | `SMAJ100A-TR` | ST | SMA | ≤100 | 111/117/– | ≤162 | 2.5 | ≤2.5 | ≤400 |  | ≥8 |  | 12/14 | 0 |
 | `SMAJ100CA-TR` | ST | SMA | ≤100 | 111/117/– | ≤162 | 2.5 | ≤2.5 | ≤400 |  | ≥8 |  | 12/14 | 0 |
 | `SMAJ10A-TR` | ST | SMA | ≤10 | 11.1/11.7/– | ≤17 | 23.5 | ≤23.5 | ≤400 |  | ≥8 |  | 12/14 | 0 |
@@ -4395,12 +7352,19 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `USBLC6-2P6` | ST | SOT-666 | ≤5.25 | ≥6 | ≤17 | 5 |  |  | –/2.5/3.5 | ≥15 |  | 11/14 | 1 |
 | `USBLC6-2SC6` | ST | SOT23-6L | ≤5.25 | ≥6 | ≤17 | 5 |  |  | –/2.5/3.5 | ≥15 |  | 11/14 | 1 |
 | `USBLC6-4SC6` | ST | SOT23-6L | ≤5.25 | 6/–/10 | ≤17 | 5 |  | 130 | –/3/4 | ≥15 |  | 12/14 | 1 |
+| `ESD5Z3V3` | Tak Cheong | SOD-523 | ≤3.3 | ≥5 | ≤14.1 | 11.2 | ≤11.2 | ≤158 | 105 | ≥30 |  | 12/14 | 0 |
+| `ESD5Z5V0` | Tak Cheong | SOD-523 | ≤5 | ≥6.2 | ≤18.6 | 9.4 | ≤9.4 | ≤174 | 80 | ≥30 |  | 12/14 | 0 |
+| `ESD5Z7V0` | Tak Cheong | SOD-523 | ≤7 | ≥7.5 | ≤22.7 | 8.8 | ≤8.8 | ≤200 | 65 | ≥30 |  | 12/14 | 0 |
+| `ULC0524P` | TECH PUBLIC | DFN2510-10 | ≤5 | 6.4/7.5/9.2 | ≤13 | 5 | ≤5 | ≤70 | –/0.6/0.8 | ≥15 |  | 12/14 | 0 |
 | `ESD122DMXR` | TI | X2SON-3 | ≤3.6 | 5/–/7.9 | 8.4 | 5 | ≤2.5 | ≤20 | –/0.2/0.27 | ≥17 |  | 13/14 | 0 |
 | `ESD122DMYR` | TI | X2SON-3 | ≤3.6 | 5/–/7.9 | 8.4 | 5 | ≤2.5 | ≤20 | –/0.2/0.27 | ≥17 |  | 13/14 | 0 |
 | `ESD1LIN24DYFR` | TI | SOD-323 | ≤24 | 25.5/–/35.5 | 40 | 16 | ≤4.3 | ≤159.1 | –/2.3/3.8 | ≥30 |  | 13/14 | 0 |
 | `ESD204DQAR` | TI | USON-10 | ≤3.6 | 5/–/7.9 | 11.5 | 16 | ≤5.5 | ≤50 | –/0.55/0.65 | ≥30 |  | 12/14 | 0 |
 | `ESD224DQAR` | TI | USON-10 | ≤3.6 | 5/–/7.9 | 14 | 16 | ≤2 | ≤17 | –/0.5/0.6 | ≥12 |  | 13/14 | 0 |
+| `ESD2CAN24DBZRQ1` | TI | SOT-23-3 | ≤24 | 25.5/–/35.5 | 35 | 16 | ≤5.7 | ≤210 | –/3/5 | ≥30 |  | 13/14 | 0 |
+| `ESD2CAN24DCKRQ1` | TI | SC-70-3 | ≤24 | 25.5/–/35.5 | 35 | 16 | ≤5.7 | ≤210 | –/3/5 | ≥30 |  | 13/14 | 0 |
 | `ESD2CANFD24DBZR` | TI | SOT-23-3 | ≤24 | 25.5/–/35.5 | 36 | 16 | ≤3.5 | ≤133 | –/2.5/4.2 | ≥25 |  | 13/14 | 0 |
+| `ESD2CANXL24DBZRQ1` | TI | SOT-23-3 | ≤24 | 25.5/–/35.5 | 38 | 16 | ≤2.5 | ≤90 | –/1.7/2.8 | ≥20 |  | 12/14 | 0 |
 | `ESD321DPYR` | TI | X1SON-2 | ≤3.6 | 4.5/–/7.5 | 6.8 | 16 | ≤6 | ≤40 | –/0.9/1.1 | ≥30 |  | 13/14 | 0 |
 | `ESD321DYAR` | TI | SOD-523 | ≤3.6 | 4.5/–/7.5 | 6.8 | 16 | ≤6 | ≤40 | –/0.9/1.1 | ≥30 |  | 13/14 | 0 |
 | `ESD341DPLR` | TI | X2SON-2 | ≤3.6 | 5/6.2/7.2 | 10.2 | 16 | ≤5.4 | ≤54 | 0.66 | ≥30 |  | 13/14 | 0 |
@@ -4411,6 +7375,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `ESD451DPLR` | TI | X2SON-2 | ≤5.5 | 7/8/9 | 10.4 | 16 | ≤6 | ≤57 | 0.5 | ≥30 |  | 13/14 | 0 |
 | `ESD451DPYR` | TI | X1SON-2 | ≤5.5 | 7/8/9 | 11.5 | 16 | ≤6 | ≤57 | 0.5 | ≥30 |  | 12/14 | 0 |
 | `ESD501DPYR` | TI | X1SON-2 | ≤12 | 13.2/15/18 | 27 | 16 | ≤3 |  | –/0.3/0.5 | ≥15 |  | 12/14 | 0 |
+| `ESD601DPYRQ1` | TI | X1SON-2 | -18/–/18 | 19/–/21 | 36 | 16 | ≤2.7 | ≤75 | –/0.3/0.5 | ≥15 |  | 13/14 | 0 |
 | `ESD751DYAR` | TI | SOD-523 | ≤24 | 25.5/–/35.5 | 41.5 | 16 | ≤2.8 | ≤102 | –/1.6/2.7 | ≥22 |  | 13/14 | 0 |
 | `ESD752DBZR` | TI | SOT-23-3 | ≤24 | 25.5/–/35.5 | 35 | 16 | ≤5.7 | ≤210 | –/3/5 | ≥30 |  | 12/14 | 0 |
 | `ESD752DCKR` | TI | SC-70-3 | ≤24 | 25.5/–/35.5 | 35 | 16 | ≤5.7 | ≤210 | –/3/5 | ≥30 |  | 12/14 | 0 |
@@ -4423,17 +7388,28 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `ESDS311DYFR` | TI | SOD-323 | ≤3.6 | 4.5/–/7.5 | 7.7 | 25 | ≤25 | ≤170 | –/4.5/5.5 | ≥30 |  | 12/14 | 0 |
 | `ESDS312DBVR` | TI | SOT-23-5 | ≤3.6 | 4.5/–/7.5 | 6.5 | 25 | ≤25 | ≤170 | –/4.5/5.5 | ≥30 |  | 12/14 | 0 |
 | `ESDS314DBVR` | TI | SOT-23-5 | ≤3.6 | 4.5/–/7.5 | 6.5 | 25 | ≤25 | ≤170 | –/4.5/5.5 | ≥30 |  | 12/14 | 0 |
+| `TPD1E01B04DPLR` | TI | X2SON-2 | ≤3.6 | 6.4 | 15 | 16 | ≤2.5 | ≤27 | –/0.18/0.2 | ≥15 |  | 12/14 | 0 |
+| `TPD1E01B04DPYR` | TI | X1SON-2 | ≤3.6 | 6.4 | 15 | 16 | ≤2.5 | ≤27 | –/0.2/0.23 | ≥15 |  | 12/14 | 0 |
+| `TPD1E04U04DPLR` | TI | X2SON-2 | ≤3.6 | 4.5/6.2/7.5 | 8.9 | 16 | ≤2.5 | ≤16 | –/0.5/0.65 | ≥16 |  | 12/14 | 0 |
+| `TPD1E04U04DPYR` | TI | X1SON-2 | ≤3.6 | 4.5/6.2/7.5 | 8.9 | 16 | ≤2.5 | ≤19 | –/0.5/0.65 | ≥16 |  | 12/14 | 0 |
 | `TPD1E05U06DPYR` | TI | X1SON-2 | ≤5.5 | 6.5/–/8.5 | 14 | 5 | ≤2.5 | ≤40 | 0.42 | ≥12 |  | 12/14 | 0 |
 | `TPD1E05U06DYAR` | TI | SOD-523 | ≤5.5 | 6.5/–/8.5 | 14 | 5 | ≤2.5 | ≤40 | 0.42 | ≥12 |  | 12/14 | 0 |
+| `TPD1E05U06QDPYRQ1` | TI | X1SON-2 | ≤5.5 | 6.4/–/8.7 | 14 | 5 | ≤2.5 | ≤30 | 0.42 | ≥12 |  | 12/14 | 0 |
 | `TPD1E0B04DPLR` | TI | X2SON-2 | ≤3.6 | 6.7 | 19 | 16 | ≤1.7 | ≤15 | –/0.13/0.15 | ≥8 |  | 12/14 | 0 |
 | `TPD1E0B04DPYR` | TI | X1SON-2 | ≤3.6 | 6.7 | 19 | 16 | ≤1.7 | ≤15 | –/0.15/0.18 | ≥8 |  | 12/14 | 0 |
 | `TPD1E10B06DPYR` | TI | X1SON-2 | ≤5.5 | ≥6 | ≤14 | 5 | ≤6 | ≤90 | 12 | ≥30 |  | 13/14 | 0 |
 | `TPD1E10B06DYAR` | TI | SOD-523 | ≤5.5 | ≥6 | ≤14 | 5 | ≤6 | ≤90 | 12 | ≥30 |  | 13/14 | 0 |
+| `TPD1E10B09DPYR` | TI | X1SON-2 | ≤9 | ≥9.5 | ≤17 | 5 | ≤4.5 | ≤90 | 10 | ≥20 |  | 14/14 | 0 |
+| `TPD1E1B04DPYR` | TI | X1SON-2 | ≤3.6 | 6.4 | 8.5 | 16 | ≤6.3 | ≤50 | –/1/1.3 | ≥30 |  | 12/14 | 0 |
+| `TPD1E6B06DPLR` | TI | X2SON-2 | ≤5 | ≥6 | ≤14 | 5 | ≤3.8 | ≤50 | 6 | ≥15 |  | 12/14 | 0 |
 | `TPD2E001DRLR` | TI | SOT-553 | ≤5.5 | ≥11 | 10.04 | 5 |  |  | 1.5 | ≥8 |  | 10/14 | 0 |
+| `TPD2E007DCKR` | TI | SC-70-3 | ≤13 | ≥14 |  |  | 4.5 |  | –/10/15 | ≥8 |  | 9/14 | 0 |
 | `TPD2E009DBZR` | TI | SOT-23-3 | ≤5.5 | ≥7 | ≤8 | 1 | ≤5 | ≤45 | 0.9 | ≥8 |  | 13/14 | 0 |
 | `TPD2E009DRTR` | TI | SOT-9X3 | ≤5.5 | ≥7 | ≤8 | 1 | ≤5 | ≤45 | 0.7 | ≥8 |  | 13/14 | 0 |
 | `TPD2E2U06DCKR` | TI | SC-70-3 | ≤5.5 | 6.5/–/8.5 | 12.4 | 5 | ≤5.5 | ≤75 | –/1.5/1.9 | ≥25 |  | 13/14 | 0 |
 | `TPD2E2U06DRLR` | TI | SOT-553 | ≤5.5 | 6.5/–/8.5 | 12.4 | 5 | ≤5.5 | ≤85 | –/1.5/1.9 | ≥25 |  | 13/14 | 0 |
+| `TPD2E2U06QDBZRQ1` | TI | SOT-23-3 | ≤5.5 | 6.5/–/8.5 | 12.4 | 5 | ≤5.5 | ≤75 | –/1.5/1.9 | ≥25 |  | 13/14 | 0 |
+| `TPD2E2U06QDCKRQ1` | TI | SC-70-3 | ≤5.5 | 6.5/–/8.5 | 12.4 | 5 | ≤5.5 | ≤75 | –/1.5/1.9 | ≥25 |  | 13/14 | 0 |
 | `TPD2EUSB30ADRTR` | TI | SOT-9X3 | ≤3.6 | ≥4.5 | ≤8 | 1 | ≤5 | ≤45 | 0.7 | ≥8 |  | 13/14 | 0 |
 | `TPD2EUSB30DRTR` | TI | SOT-9X3 | ≤5.5 | ≥7 | ≤8 | 1 | ≤5 | ≤45 | 0.7 | ≥8 |  | 13/14 | 0 |
 | `TPD3E001DRLR` | TI | SOT-553 | ≤5.5 | ≥11 |  |  | ≤5.5 | ≤90 | 1.5 | ≥8 |  | 10/14 | 0 |
@@ -4443,10 +7419,26 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TPD4E004DRYR` | TI | USON-6 | ≤5.5 | 6/–/8 |  |  |  |  | –/1.6/2 | ≥8 |  | 7/14 | 0 |
 | `TPD4E02B04DQAR` | TI | USON-10 | ≤3.6 | 5.5/6.4/7.5 | 8.8 | 5 | ≤2 | ≤17 | –/0.25/0.33 | ≥12 |  | 13/14 | 0 |
 | `TPD4E05U06DQAR` | TI | USON-10 | ≤5.5 | 6.5/–/8.5 | 14 | 5 | ≤2.5 | ≤40 | 0.5 | ≥12 |  | 12/14 | 0 |
+| `TPD4E05U06QDQARQ1` | TI | USON-10 | ≤5.5 | 6.4/–/8.7 | 14 | 5 | ≤2.5 | ≤40 | 0.5 | ≥12 |  | 12/14 | 0 |
+| `TPD4E101DPWR` | TI | X2SON-4 | ≤5.5 | ≥6 | 13 | 3 | ≤3 | ≤40 | –/4.8/7 | ≥15 |  | 13/14 | 0 |
+| `TPD4E110DPWR` | TI | X2SON-4 | ≤5.5 | 6.5/7.5/8.5 | 13 | 5 | ≤2.5 | ≤35 | –/0.45/0.55 | ≥12 |  | 13/14 | 0 |
+| `TPD4E1B06DCKR` | TI | SC-70-6 | ≤5.5 | 7/–/9.5 | 14.55 | 5 | ≤3 | ≤45 | –/0.7/0.95 | ≥12 |  | 13/14 | 0 |
+| `TPD4E1B06DRLR` | TI | SOT-563 | ≤5.5 | 7/–/9.5 | 14.55 | 5 | ≤3 | ≤45 | –/0.7/0.95 | ≥12 |  | 13/14 | 0 |
 | `TPD4E1U06DBVR` | TI | SOT-23-6 | ≤5.5 | 6.5/–/8.5 | 15 | 3 | ≤3 | ≤45 | –/0.8/1 | ≥15 |  | 13/14 | 0 |
 | `TPD4E1U06DCKR` | TI | SC-70-6 | ≤5.5 | 6.5/–/8.5 | 15 | 3 | ≤3 | ≤45 | –/0.8/1 | ≥15 |  | 13/14 | 0 |
+| `TPD4E6B06DPWR` | TI | X2SON-4 | ≤5.5 | ≥6 | 13 | 5 | ≤3 | ≤40 | –/4.8/7 | ≥15 |  | 13/14 | 0 |
 | `TPD4EUSB30DQAR` | TI | USON-10 | ≤5.5 | ≥7 | ≤8 | 1 | ≤5 | ≤45 | 0.8 | ≥8 |  | 13/14 | 0 |
+| `TPD4S009DBVR` | TI | SOT-23-6 | ≤5.5 | ≥9 |  |  | ≤2.5 | ≤25 | 0.8 | ≥8 |  | 10/14 | 0 |
+| `TPD4S009DCKR` | TI | SC-70-6 | ≤5.5 | ≥9 |  |  | ≤2.5 | ≤25 | 0.8 | ≥8 |  | 10/14 | 0 |
+| `TPD4S009DRYR` | TI | USON-6 | ≤5.5 | ≥9 |  |  | ≤2.5 | ≤25 | 0.8 | ≥8 |  | 10/14 | 0 |
+| `TPD4S010DQAR` | TI | USON-10 | ≤5.5 | ≥9 |  |  | ≤2.5 | ≤25 | 0.8 | ≥8 |  | 10/14 | 0 |
+| `TPD4S012DRYR` | TI | USON-6 | ≤5.5 | 6/9/– | 9.35 | 1.9 | ≤3 | ≤60 | –/0.8/1 | ≥10 |  | 13/14 | 0 |
+| `TPD5E003DPFR` | TI | X2SON-6 | ≤5 | 6/7/8.5 | –/16.3/19.5 | 10 | ≤3 | ≤40 | 8/10/12 | ≥15 |  | 13/14 | 0 |
+| `TPD6E001RSER` | TI | UQFN-10 | ≤5.5 | ≥11 |  |  |  |  | 1.5 | ≥8 |  | 7/14 | 0 |
+| `TPD6E004RSER` | TI | UQFN-8 | ≤5.5 | 6/–/8 |  |  |  |  | –/1.6/2 | ≥8 |  | 7/14 | 0 |
 | `TPD6E05U06RVZR` | TI | USON-14 | ≤5.5 | 6.5/–/8.5 | 14 | 5 | ≤2.5 | ≤40 | 0.47 | ≥12 |  | 12/14 | 0 |
+| `TPD8E003DQDR` | TI | WSON-8 | ≤5.5 | ≥6 | ≤10 | 2 | ≤3.5 | ≤55 | 7/9/12 | ≥12 |  | 13/14 | 0 |
+| `TPD8S009DSMR` | TI | SON-15 | ≤5.5 | ≥9 |  |  | ≤2.5 | ≤25 | 0.8 | ≥8 |  | 9/14 | 0 |
 | `TSD03DYFR` | TI | SOD-323 | ≤3.6 | ≥4.5 | 7.7 | 25 | ≤25 | ≤170 | 4.5 | ≥30 |  | 12/14 | 0 |
 | `TSD05CDYFR` | TI | SOD-323 | ≤5.5 | 7/8/9 | –/11.5/15 | 30 | ≤30 | ≤400 | –/4/7 | ≥30 |  | 13/14 | 0 |
 | `TSD05DYFR` | TI | SOD-323 | ≤5.5 | ≥6 | –/9/15 | 60 | ≤60 | ≤529 | 19 | ≥30 |  | 12/14 | 0 |
@@ -4474,6 +7466,40 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TVS3300YZFR` | TI | DSBGA-4 | ≤33 | 34/35.8/39 | –/38/40 | 35 | ≤35 | ≤1330 | 110/130/150 | ≥11 |  | 12/14 | 0 |
 | `TVS3301DRBR` | TI | VSON-8 | ≤33 | 34.4/37.5/– | –/40/42.5 | 27 | ≤27 | ≤1100 | 54 | ≥8 |  | 13/14 | 0 |
 | `PESD1CAN(UMW)` | UMW | SOT-23 | ≤24 | 25.5/27.6/30.3 | ≤70 | 3 | ≤3 | ≤200 | –/12/15 | ≥30 |  | 11/14 | 0 |
+| `USBLC6-2SC6(UMW)` | UMW | SOT23-6 | ≤5 | 6/–/9 | ≤15 | 6 | ≤6 | ≤150 | –/0.8/1 | ≥30 |  | 11/14 | 0 |
+| `GSOT03C-GS08` | Vishay | SOT23 | ≤3.3 | 4/4.6/– | –/10/12.3 | 30 | ≤30 | ≤369 | –/420/600 | ≤30 |  | 13/14 | 0 |
+| `GSOT04C-GS08` | Vishay | SOT23 | ≤4 | 5/6.1/– | –/11.2/14.3 | 30 | ≤30 | ≤429 | –/310/450 | ≤30 |  | 13/14 | 0 |
+| `GSOT05C-GS08` | Vishay | SOT23 | ≤5 | 6/6.8/– | –/12/16 | 30 | ≤30 | ≤480 | –/260/350 | ≤30 |  | 13/14 | 0 |
+| `GSOT08C-GS08` | Vishay | SOT23 | ≤8 | 9/10/– | –/15.2/19.2 | 18 | ≤18 | ≤345 | –/160/250 | ≤30 |  | 13/14 | 0 |
+| `GSOT12C-GS08` | Vishay | SOT23 | ≤12 | 13.5/15/– | –/21.2/26 | 12 | ≤12 | ≤312 | –/115/150 | ≤30 |  | 13/14 | 0 |
+| `GSOT15C-GS08` | Vishay | SOT23 | ≤15 | 16.5/18/– | –/24.8/28.8 | 8 | ≤8 | ≤230 | –/90/120 | ≤30 |  | 13/14 | 0 |
+| `GSOT24C-GS08` | Vishay | SOT23 | ≤24 | 27/30/– | –/41/47 | 5 | ≤5 | ≤235 | –/65/80 | ≤30 |  | 13/14 | 0 |
+| `GSOT36C-GS08` | Vishay | SOT23 | ≤36 | 39/43/– | –/59/71 | 3.5 | ≤3.5 | ≤248 | –/52/65 | ≤30 |  | 13/14 | 0 |
+| `MSMP12A-M3/89A` | Vishay | MicroSMP | ≤12 | 13.3/–/14.7 | ≤19.9 | 7.5 | ≤7.5 | ≤150 |  | ≥8 |  | 13/14 | 0 |
+| `MSMP15A-M3/89A` | Vishay | MicroSMP | ≤15 | 16.7/–/18.5 | ≤24.4 | 6.2 | ≤6.2 | ≤150 |  | ≥8 |  | 13/14 | 0 |
+| `MSMP20A-M3/89A` | Vishay | MicroSMP | ≤20 | 22.2/–/24.5 | ≤32.4 | 4.6 | ≤4.6 | ≤150 |  | ≥8 |  | 13/14 | 0 |
+| `MSMP6.0A-M3/89A` | Vishay | MicroSMP | ≤6 | 6.67/–/7.37 | ≤10.3 | 14.6 | ≤14.6 | ≤150 |  | ≥8 |  | 13/14 | 0 |
+| `MSMP8.0A-M3/89A` | Vishay | MicroSMP | ≤8 | 8.89/–/9.83 | ≤13.6 | 11 | ≤11 | ≤150 |  | ≥8 |  | 13/14 | 0 |
+| `MSP3V3-M3/89A` | Vishay | MicroSMP | ≤3.3 | 4.1/–/5.1 | ≤7.6 | 19.7 | ≤19.7 | ≤150 |  | ≥8 |  | 13/14 | 0 |
+| `MSP5.0A-M3/89A` | Vishay | MicroSMP | ≤5 | 6.4/–/7.07 | ≤9.2 | 16.3 | ≤16.3 | ≤150 |  | ≥8 |  | 13/14 | 0 |
+| `SM6T12A-E3/52` | Vishay | SMB | ≤10.2 | 11.4/–/12.6 | ≤16.7 | 36 | ≤36 | ≤600 | 3350 |  |  | 12/14 | 0 |
+| `SM6T12CA-E3/52` | Vishay | SMB | ≤10.2 | 11.4/–/12.6 | ≤16.7 | 36 | ≤36 | ≤600 | 1130 |  |  | 12/14 | 0 |
+| `SM6T15A-E3/52` | Vishay | SMB | ≤12.8 | 14.3/–/15.8 | ≤21.2 | 28 | ≤28 | ≤600 | 2790 |  |  | 12/14 | 0 |
+| `SM6T15CA-E3/52` | Vishay | SMB | ≤12.8 | 14.3/–/15.8 | ≤21.2 | 28 | ≤28 | ≤600 | 884 |  |  | 12/14 | 0 |
+| `SM6T24A-E3/52` | Vishay | SMB | ≤20.5 | 22.8/–/25.2 | ≤33.2 | 18 | ≤18 | ≤600 | 1910 |  |  | 12/14 | 0 |
+| `SM6T24CA-E3/52` | Vishay | SMB | ≤20.5 | 22.8/–/25.2 | ≤33.2 | 18 | ≤18 | ≤600 | 555 |  |  | 12/14 | 0 |
+| `SM6T33A-E3/52` | Vishay | SMB | ≤28.2 | 31.4/–/34.7 | ≤45.7 | 13.1 | ≤13.1 | ≤600 | 1470 |  |  | 12/14 | 0 |
+| `SM6T33CA-E3/52` | Vishay | SMB | ≤28.2 | 31.4/–/34.7 | ≤45.7 | 13.1 | ≤13.1 | ≤600 | 415 |  |  | 12/14 | 0 |
+| `SM6T68A-E3/52` | Vishay | SMB | ≤58.1 | 64.6/–/71.4 | ≤92 | 6.5 | ≤6.5 | ≤600 | 815 |  |  | 12/14 | 0 |
+| `SM6T68CA-E3/52` | Vishay | SMB | ≤58.1 | 64.6/–/71.4 | ≤92 | 6.5 | ≤6.5 | ≤600 | 225 |  |  | 12/14 | 0 |
+| `SM6T6V8A-E3/52` | Vishay | SMB | ≤5.8 | 6.45/–/7.14 | ≤10.5 | 57 | ≤57 | ≤600 | 5270 |  |  | 12/14 | 0 |
+| `SM6T6V8CA-E3/52` | Vishay | SMB | ≤5.8 | 6.45/–/7.14 | ≤10.5 | 57 | ≤57 | ≤600 | 2170 |  |  | 12/14 | 0 |
+| `SM8S12AHE3_A/I` | Vishay | DO-218AB | ≤12 | 13.3/14/14.7 | ≤19.9 | 332 | ≤332 | ≤6600 |  |  |  | 11/14 | 0 |
+| `SM8S24AHE3_A/I` | Vishay | DO-218AB | ≤24 | 26.7/28.1/29.5 | ≤38.9 | 170 | ≤170 | ≤6600 |  |  |  | 11/14 | 0 |
+| `SM8S30AHE3_A/I` | Vishay | DO-218AB | ≤30 | 33.3/35.1/36.8 | ≤48.4 | 136 | ≤136 | ≤6600 |  |  |  | 11/14 | 0 |
+| `SM8S33AHE3_A/I` | Vishay | DO-218AB | ≤33 | 36.7/38.7/40.6 | ≤53.3 | 124 | ≤124 | ≤6600 |  |  |  | 11/14 | 0 |
+| `SM8S36AHE3_A/I` | Vishay | DO-218AB | ≤36 | 40/42.1/44.2 | ≤58.1 | 114 | ≤114 | ≤6600 |  |  |  | 11/14 | 0 |
+| `SM8S43AHE3_A/I` | Vishay | DO-218AB | ≤43 | 47.8/50.3/52.8 | ≤69.4 | 95.1 | ≤95.1 | ≤6600 |  |  |  | 11/14 | 0 |
 | `SMAJ10A-E3/61` | Vishay | SMA | ≤10 | 11.1/–/12.3 | ≤17 | 23.5 | ≤23.5 | ≤400 | 791 |  |  | 11/14 | 0 |
 | `SMAJ10CA-E3/61` | Vishay | SMA | ≤10 | 11.1/–/12.3 | ≤17 | 23.5 | ≤23.5 | ≤400 | 629 |  |  | 11/14 | 0 |
 | `SMAJ12A-E3/61` | Vishay | SMA | ≤12 | 13.3/–/14.7 | ≤19.9 | 20.1 | ≤20.1 | ≤400 | 638 |  |  | 11/14 | 0 |
@@ -4542,6 +7568,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `SMBJ33CA-E3/52` | Vishay | SMB | ≤33 | 36.7/–/40.6 | ≤53.3 | 11.3 | ≤11.3 | ≤600 | 360 |  |  | 12/14 | 0 |
 | `SMBJ36A-E3/52` | Vishay | SMB | ≤36 | 40/–/44.2 | ≤58.1 | 10.3 | ≤10.3 | ≤600 | 1210 |  |  | 12/14 | 0 |
 | `SMBJ36CA-E3/52` | Vishay | SMB | ≤36 | 40/–/44.2 | ≤58.1 | 10.3 | ≤10.3 | ≤600 | 334 |  |  | 12/14 | 0 |
+| `SMBJ3V3-E3/52` | Vishay | SMB | ≤3.3 | ≥4.1 | ≤7.3 | 50 | ≤50 | ≤600 | 5200 |  |  | 12/14 | 0 |
 | `SMBJ40A-E3/52` | Vishay | SMB | ≤40 | 44.4/–/49.1 | ≤64.5 | 9.3 | ≤9.3 | ≤600 | 1110 |  |  | 12/14 | 0 |
 | `SMBJ40CA-E3/52` | Vishay | SMB | ≤40 | 44.4/–/49.1 | ≤64.5 | 9.3 | ≤9.3 | ≤600 | 306 |  |  | 12/14 | 0 |
 | `SMBJ48A-E3/52` | Vishay | SMB | ≤48 | 53.3/–/58.9 | ≤77.4 | 7.8 | ≤7.8 | ≤600 | 953 |  |  | 12/14 | 0 |
@@ -4558,54 +7585,287 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `SMBJ60A-E3/52` | Vishay | SMB | ≤60 | 66.7/–/73.7 | ≤96.8 | 6.2 | ≤6.2 | ≤600 | 793 |  |  | 12/14 | 0 |
 | `SMBJ70A-E3/52` | Vishay | SMB | ≤70 | 77.8/–/86 | ≤113 | 5.3 | ≤5.3 | ≤600 | 699 |  |  | 12/14 | 0 |
 | `SMBJ8.5A-E3/52` | Vishay | SMB | ≤8.5 | 9.44/–/10.4 | ≤14.4 | 41.7 | ≤41.7 | ≤600 | 3900 |  |  | 12/14 | 0 |
+| `SMF12A-E3-08` | Vishay | SMF | ≤12 | 13.3/–/14.7 | ≤19.9 | 10.1 | ≤10.1 | ≤200 | 483 | ≥30 |  | 12/14 | 0 |
+| `SMF24A-E3-08` | Vishay | SMF | ≤24 | 26.7/–/29.6 | ≤38.9 | 5.1 | ≤5.1 | ≤200 | 244 | ≥30 |  | 12/14 | 0 |
+| `SMF33A-E3-08` | Vishay | SMF | ≤33 | 36.7/–/40.6 | ≤53.3 | 3.8 | ≤3.8 | ≤200 | 198 | ≥30 |  | 12/14 | 0 |
+| `SMF58A-E3-08` | Vishay | SMF | ≤58 | 64.4/–/70.8 | ≤95 | 2.1 | ≤2.1 | ≤200 | 144 | ≥30 |  | 12/14 | 0 |
+| `SMF5V0A-E3-08` | Vishay | SMF | ≤5 | 6.4/–/7.1 | ≤9.2 | 21.7 | ≤21.7 | ≤200 | 1120 | ≥30 |  | 12/14 | 0 |
+| `VBUS05L1-DD1-G-08` | Vishay | LLP1006-2M | ≤5.5 | 7/8.4/9.5 | –/14/17 | 2 | ≤2 | ≤34 | –/0.33/0.4 | ≥15 |  | 13/14 | 0 |
+| `VESD05A1-02V-G-08` | Vishay | SOD-523 | ≤5 | 6/6.8/7.5 | –/10.5/12 | 16 | ≤16 | ≤192 | –/130/150 | ≤30 |  | 13/14 | 0 |
+| `5.0SMDJ12A` | Wayon | SMC | ≤12 | 13.3/–/14.7 | ≤19.9 | 252 | ≤252 | ≤5000 | 15400 |  |  | 11/14 | 0 |
+| `5.0SMDJ12CA` | Wayon | SMC | ≤12 | 13.3/–/14.7 | ≤19.9 | 252 | ≤252 | ≤5000 | 10700 |  |  | 11/14 | 0 |
+| `5.0SMDJ24A` | Wayon | SMC | ≤24 | 26.7/–/29.5 | ≤38.9 | 129 | ≤129 | ≤5000 | 7780 |  |  | 11/14 | 0 |
+| `5.0SMDJ24CA` | Wayon | SMC | ≤24 | 26.7/–/29.5 | ≤38.9 | 129 | ≤129 | ≤5000 | 5070 |  |  | 11/14 | 0 |
+| `5.0SMDJ36A` | Wayon | SMC | ≤36 | 40/–/44.2 | ≤58.1 | 86.1 | ≤86.1 | ≤5000 | 5230 |  |  | 11/14 | 0 |
+| `5.0SMDJ36CA` | Wayon | SMC | ≤36 | 40/–/44.2 | ≤58.1 | 86.1 | ≤86.1 | ≤5000 | 3290 |  |  | 11/14 | 0 |
+| `5.0SMDJ58A` | Wayon | SMC | ≤58 | 64.4/–/71.2 | ≤93.6 | 53.5 | ≤53.5 | ≤5000 | 3270 |  |  | 11/14 | 0 |
+| `5.0SMDJ58CA` | Wayon | SMC | ≤58 | 64.4/–/71.2 | ≤93.6 | 53.5 | ≤53.5 | ≤5000 | 1970 |  |  | 11/14 | 0 |
+| `WE05-6R1N` | Wayon | DFN4.1x2-10L | ≤5 | ≥6 | –/10.5/12 | 4 | ≤4 | ≤48 | –/0.6/1 | ≥20 |  | 14/14 | 0 |
+| `WE05D9-B` | Wayon | SOD-923 | ≤5 | ≥6 | –/9.5/12 | 5 | ≤5 | ≤80 | –/8/9.6 | ≥30 |  | 14/14 | 0 |
+| `WE05DF-BH` | Wayon | DFN1006-2L | ≤5 | ≥5.6 | –/8.5/10 | 9 | ≤9 | ≤77 | –/14/18 | ≥30 |  | 14/14 | 0 |
+| `WE05DGCF-B` | Wayon | DFN1006-2L | ≤5 | ≥6 | –/20/23 | 3 | ≤3 | ≤70 | –/0.18/0.3 | ≥12 |  | 14/14 | 0 |
+| `WE05DRF-B` | Wayon | DFN1006-2L | ≤5 | 6/–/10 | –/17/20 | 4 | ≤4 | ≤80 | –/0.3/0.5 | ≥20 |  | 14/14 | 0 |
+| `WE05DUCF-B` | Wayon | DFN1006-2L | ≤5 | ≥6 | ≤20 | 3 | ≤3 | ≤60 | –/0.5/0.8 | ≥10 |  | 14/14 | 0 |
+| `WE12DF-B` | Wayon | DFN1006-2L | ≤12 | ≥13.3 | –/18/25 | 4 | ≤4 | ≤100 | –/7/12 | ≥30 |  | 14/14 | 0 |
+| `WS03D5-B` | Wayon | SOD-523 | ≤3.3 | 4/–/6.5 | –/9/12 | 30 | ≤30 | ≤360 | –/60/100 | ≥30 |  | 14/14 | 0 |
+| `WS03DLC-B` | Wayon | SOD-323 | ≤3.3 | ≥4 | ≤19 | 20 | ≤20 | ≤350 | 1 | ≥8 |  | 13/14 | 0 |
+| `WS12P4S1-B` | Wayon | SOD-123FL | ≤12 | 13.3/–/14.7 | ≤24 | 160 | ≤160 | ≤3800 | 490 | ≥30 |  | 12/14 | 0 |
+| `WS12P6SMB` | Wayon | SMB | ≤12 | 13.3/–/14.7 | ≤19.9 | 30.2 | ≤30.2 | ≤600 | 2430 |  |  | 11/14 | 0 |
+| `WS12P6SMB-B` | Wayon | SMB | ≤12 | 13.3/–/14.7 | ≤19.9 | 30.2 | ≤30.2 | ≤600 | 1430 |  |  | 11/14 | 0 |
+| `WS24P6SMB` | Wayon | SMB | ≤24 | 26.7/–/29.5 | ≤38.9 | 15.4 | ≤15.4 | ≤600 | 1430 |  |  | 11/14 | 0 |
+| `WS24P6SMB-B` | Wayon | SMB | ≤24 | 26.7/–/29.5 | ≤38.9 | 15.4 | ≤15.4 | ≤600 | 811 |  |  | 11/14 | 0 |
+| `WS5.0P6SMB` | Wayon | SMB | ≤5 | 6.4/–/7.07 | ≤9.2 | 65.2 | ≤65.2 | ≤600 | 4260 |  |  | 11/14 | 0 |
+| `WS5.0P6SMB-B` | Wayon | SMB | ≤5 | 6.4/–/7.07 | ≤9.2 | 65.2 | ≤65.2 | ≤600 | 2600 |  |  | 11/14 | 0 |
+| `WS58P6SMB` | Wayon | SMB | ≤58 | 64.4/–/71.2 | ≤93.6 | 6.4 | ≤6.4 | ≤600 | 726 |  |  | 11/14 | 0 |
+| `WS58P6SMB-B` | Wayon | SMB | ≤58 | 64.4/–/71.2 | ≤93.6 | 6.4 | ≤6.4 | ≤600 | 395 |  |  | 11/14 | 0 |
 
-### Diodes (107)
+### Diodes (660)
 
 | MPN | Maker | Package | VRRM V | IF A | VF V | IR µA | IFSM A | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|
+| `CDBU0520-HF` | Comchip | 0603/SOD-523F | ≤30 | ≤0.5 | ≤0.47 | ≤100 | ≤2 |  | 9/11 | 0 |
+| `1N4148W-7-F` | Diodes Incorporated | SOD-123 | ≤100 | ≤0.3 | ≤1.25 | ≤1 | ≤1 |  | 11/11 | 0 |
 | `1N5819HW-7-F` | Diodes Incorporated | SOD123 | ≤40 | ≤1 | ≤0.45 | ≤1000 | ≤25 |  | 11/11 | 0 |
 | `B0520LW-7-F` | Diodes Incorporated | SOD123 | ≤20 | ≤0.5 | ≤0.385 | ≤250 | ≤5.5 |  | 10/11 | 0 |
+| `B120-13-F` | Diodes Incorporated | SMA | ≤20 | ≤1 | ≤0.5 | ≤500 | ≤30 |  | 11/11 | 0 |
+| `B120B-13-F` | Diodes Incorporated | SMB | ≤20 | ≤1 | ≤0.5 | ≤500 | ≤30 |  | 11/11 | 0 |
+| `B130-13-F` | Diodes Incorporated | SMA | ≤30 | ≤1 | ≤0.5 | ≤500 | ≤30 |  | 11/11 | 0 |
+| `B130B-13-F` | Diodes Incorporated | SMB | ≤30 | ≤1 | ≤0.5 | ≤500 | ≤30 |  | 11/11 | 0 |
+| `B140-13-F` | Diodes Incorporated | SMA | ≤40 | ≤1 | ≤0.5 | ≤500 | ≤30 |  | 11/11 | 0 |
+| `B140B-13-F` | Diodes Incorporated | SMB | ≤40 | ≤1 | ≤0.5 | ≤500 | ≤30 |  | 11/11 | 0 |
+| `B140HW-7` | Diodes Incorporated | SOD-123 | ≤40 | ≤1 | –/0.52/0.55 | ≤40 | ≤16 |  | 11/11 | 0 |
+| `B150-13-F` | Diodes Incorporated | SMA | ≤50 | ≤1 | ≤0.7 | ≤500 | ≤30 |  | 11/11 | 0 |
+| `B150B-13-F` | Diodes Incorporated | SMB | ≤50 | ≤1 | ≤0.7 | ≤500 | ≤30 |  | 11/11 | 0 |
+| `B160-13-F` | Diodes Incorporated | SMA | ≤60 | ≤1 | ≤0.7 | ≤500 | ≤30 |  | 11/11 | 0 |
+| `B160B-13-F` | Diodes Incorporated | SMB | ≤60 | ≤1 | ≤0.7 | ≤500 | ≤30 |  | 11/11 | 0 |
+| `B2100-13-F` | Diodes Incorporated | SMB | ≤100 | ≤2 | ≤0.79 | ≤7 | ≤50 |  | 11/11 | 0 |
+| `B220-13-F` | Diodes Incorporated | SMB | ≤20 | ≤2 | ≤0.5 | ≤500 | ≤50 |  | 11/11 | 0 |
+| `B220A-13-F` | Diodes Incorporated | SMA | ≤20 | ≤2 | ≤0.5 | ≤500 | ≤50 |  | 11/11 | 0 |
+| `B230-13-F` | Diodes Incorporated | SMB | ≤30 | ≤2 | ≤0.5 | ≤500 | ≤50 |  | 11/11 | 0 |
+| `B230A-13-F` | Diodes Incorporated | SMA | ≤30 | ≤2 | ≤0.5 | ≤500 | ≤50 |  | 11/11 | 0 |
+| `B240-13-F` | Diodes Incorporated | SMB | ≤40 | ≤2 | ≤0.5 | ≤500 | ≤50 |  | 11/11 | 0 |
+| `B240A-13-F` | Diodes Incorporated | SMA | ≤40 | ≤2 | ≤0.5 | ≤500 | ≤50 |  | 11/11 | 0 |
+| `B250-13-F` | Diodes Incorporated | SMB | ≤50 | ≤2 | ≤0.7 | ≤500 | ≤50 |  | 11/11 | 0 |
+| `B250A-13-F` | Diodes Incorporated | SMA | ≤50 | ≤2 | ≤0.7 | ≤500 | ≤50 |  | 11/11 | 0 |
+| `B260-13-F` | Diodes Incorporated | SMB | ≤60 | ≤2 | ≤0.7 | ≤500 | ≤50 |  | 11/11 | 0 |
+| `B260A-13-F` | Diodes Incorporated | SMA | ≤60 | ≤2 | ≤0.7 | ≤500 | ≤50 |  | 11/11 | 0 |
+| `B270-13-F` | Diodes Incorporated | SMB | ≤70 | ≤2 | ≤0.79 | ≤7 | ≤50 |  | 11/11 | 0 |
+| `B280-13-F` | Diodes Incorporated | SMB | ≤80 | ≤2 | ≤0.79 | ≤7 | ≤50 |  | 11/11 | 0 |
+| `B290-13-F` | Diodes Incorporated | SMB | ≤90 | ≤2 | ≤0.79 | ≤7 | ≤50 |  | 11/11 | 0 |
+| `B320B-13-F` | Diodes Incorporated | SMB | ≤20 | ≤3 | ≤0.5 | ≤500 | ≤100 |  | 11/11 | 0 |
+| `B330B-13-F` | Diodes Incorporated | SMB | ≤30 | ≤3 | ≤0.5 | ≤500 | ≤100 |  | 11/11 | 0 |
 | `B340A-13-F` | Diodes Incorporated | SMA | ≤40 | ≤3 | ≤0.5 | ≤500 | ≤80 | extended C85098 | 11/11 | 1 |
+| `B340B-13-F` | Diodes Incorporated | SMB | ≤40 | ≤3 | ≤0.5 | ≤500 | ≤100 |  | 11/11 | 0 |
+| `B350B-13-F` | Diodes Incorporated | SMB | ≤50 | ≤3 | ≤0.7 | ≤500 | ≤100 |  | 11/11 | 0 |
+| `B360B-13-F` | Diodes Incorporated | SMB | ≤60 | ≤3 | ≤0.7 | ≤500 | ≤100 |  | 11/11 | 0 |
+| `B520C-13-F` | Diodes Incorporated | SMC | ≤20 | ≤5 | –/0.475/0.55 | ≤500 | ≤100 |  | 11/11 | 0 |
+| `B530C-13-F` | Diodes Incorporated | SMC | ≤30 | ≤5 | –/0.475/0.55 | ≤500 | ≤100 |  | 11/11 | 0 |
+| `B540C-13-F` | Diodes Incorporated | SMC | ≤40 | ≤5 | –/0.475/0.55 | ≤500 | ≤100 |  | 11/11 | 0 |
+| `B550C-13-F` | Diodes Incorporated | SMC | ≤50 | ≤5 | –/0.575/0.7 | ≤500 | ≤100 |  | 11/11 | 0 |
+| `B560C-13-F` | Diodes Incorporated | SMC | ≤60 | ≤5 | –/0.575/0.7 | ≤500 | ≤100 |  | 11/11 | 0 |
+| `BAT46W-7-F` | Diodes Incorporated | SOD-123 | ≤100 | ≤0.15 | ≤1 | ≤2 | ≤0.75 |  | 11/11 | 0 |
+| `BAT54-7-F` | Diodes Incorporated | SOT-23 | ≤30 | ≤0.2 | ≤0.8 | ≤2 | ≤0.6 |  | 11/11 | 0 |
+| `BAT54A-7-F` | Diodes Incorporated | SOT-23 | ≤30 | ≤0.2 | ≤0.8 | ≤2 | ≤0.6 |  | 11/11 | 0 |
+| `BAT54C-7-F` | Diodes Incorporated | SOT-23 | ≤30 | ≤0.2 | ≤0.8 | ≤2 | ≤0.6 |  | 11/11 | 0 |
+| `BAT54S-7-F` | Diodes Incorporated | SOT-23 | ≤30 | ≤0.2 | ≤0.8 | ≤2 | ≤0.6 |  | 11/11 | 0 |
+| `BAT760-7` | Diodes Incorporated | SOD-323 | ≤30 | ≤1 | –/0.495/0.55 | –/5/50 | ≤5.5 |  | 11/11 | 0 |
+| `BAV99-7-F` | Diodes Incorporated | SOT-23 | ≤75 | ≤0.3 | ≤1.25 | ≤2.5 | ≤1 |  | 11/11 | 0 |
+| `DFLS1100-7` | Diodes Incorporated | PowerDI123 | ≤100 | ≤1 | ≤0.77 | ≤0.35 | ≤50 |  | 11/11 | 0 |
+| `DFLS130L-7` | Diodes Incorporated | PowerDI123 | ≤30 | ≤1 | –/0.328/0.36 | ≤1000 | ≤50 |  | 11/11 | 0 |
+| `DFLS160-7` | Diodes Incorporated | PowerDI123 | ≤60 | ≤1 | ≤0.5 | ≤100 | ≤50 |  | 11/11 | 0 |
+| `DFLS2100-7` | Diodes Incorporated | PowerDI123 | ≤100 | ≤2 | ≤0.86 | ≤1 | ≤50 |  | 11/11 | 0 |
+| `DFLS220L-7` | Diodes Incorporated | PowerDI123 | ≤20 | ≤2 | –/0.375/0.42 | ≤1000 | ≤40 |  | 11/11 | 0 |
+| `DFLS230L-7` | Diodes Incorporated | PowerDI123 | ≤30 | ≤2 | –/0.375/0.42 | ≤1000 | ≤33 |  | 11/11 | 0 |
 | `DFLS240L-7` | Diodes Incorporated | PowerDI123 | ≤40 | ≤2 | –/0.45/0.5 | ≤100 | ≤50 | extended C74179 | 11/11 | 1 |
+| `MBR180S1-7` | Diodes Incorporated | SOD-123 | ≤80 | ≤1 | –/0.74/0.8 | –/0.6/5 | ≤24 |  | 11/11 | 0 |
+| `PDS1040-13` | Diodes Incorporated | PowerDI5 | ≤40 | ≤10 | –/0.47/0.51 | –/30/700 | ≤275 |  | 11/11 | 0 |
+| `PDS1040L-13` | Diodes Incorporated | PowerDI5 | ≤40 | ≤10 | –/0.44/0.49 | –/70/600 | ≤275 |  | 11/11 | 0 |
+| `PDS1045-13` | Diodes Incorporated | PowerDI5 | ≤45 | ≤10 | –/0.45/0.51 | –/100/600 | ≤275 |  | 11/11 | 0 |
+| `PDS3100-13` | Diodes Incorporated | PowerDI5 | ≤100 | ≤3 | –/0.71/0.76 | –/2/100 | ≤90 |  | 11/11 | 0 |
 | `PDS340-13` | Diodes Incorporated | POWERDI 5 | ≤40 | ≤3 | –/0.45/0.49 | –/15/500 | ≤90 | extended C332294 | 11/11 | 1 |
+| `PDS5100H-13` | Diodes Incorporated | PowerDI5 | ≤100 | ≤5 | –/0.67/0.71 | –/0.3/3.5 | ≤250 |  | 11/11 | 0 |
+| `PDS540-13` | Diodes Incorporated | PowerDI5 | ≤40 | ≤5 | –/0.48/0.52 | –/15/250 | ≤150 |  | 11/11 | 0 |
+| `PDS760-13` | Diodes Incorporated | PowerDI5 | ≤60 | ≤7 | –/0.56/0.62 | –/6/200 | ≤275 |  | 11/11 | 0 |
+| `S1MWFM-7` | Diodes Incorporated | SOD-123F | ≤1000 | ≤1 | –/0.96/1.1 | –/0.25/5 | ≤30 |  | 11/11 | 0 |
 | `SBR10U45SP5-13` | Diodes Incorporated | PowerDI5 | ≤45 | ≤10 | –/0.42/0.47 | –/50/300 | ≤275 | extended C94853 | 10/11 | 1 |
 | `SBR3U40P1-7` | Diodes Incorporated | PowerDI123 | ≤40 | ≤3 | –/0.42/0.47 | –/70/400 | ≤75 | extended C97127 | 11/11 | 1 |
+| `SD103AWS-7-F` | Diodes Incorporated | SOD-323 | ≤40 | ≤0.35 | ≤0.6 | ≤5 | ≤1.5 |  | 11/11 | 0 |
+| `SD103BWS-7-F` | Diodes Incorporated | SOD-323 | ≤30 | ≤0.35 | ≤0.6 | ≤5 | ≤1.5 |  | 11/11 | 0 |
+| `SD103CWS-7-F` | Diodes Incorporated | SOD-323 | ≤20 | ≤0.35 | ≤0.6 | ≤5 | ≤1.5 |  | 11/11 | 0 |
+| `SDM02U30LP3-7B` | Diodes Incorporated | DFN0603-2 | ≤30 | ≤0.1 | ≤0.37 | ≤7 | ≤2 |  | 11/11 | 0 |
+| `SDM03U40-7` | Diodes Incorporated | SOD-523 | ≤40 | ≤0.03 | –/0.29/0.37 | ≤0.5 | ≤0.2 |  | 11/11 | 0 |
+| `SL1G` | Diotec | SOD-123FL | ≤400 | ≤1 | ≤1.1 | ≤1 | ≤30 |  | 10/11 | 0 |
+| `SL1M` | Diotec | SOD-123FL | ≤1000 | ≤1 | ≤1.1 | ≤1 | ≤30 |  | 10/11 | 0 |
+| `UF4001` | Diotec | DO-41 axial | ≤50 | ≤1 | ≤1 | ≤5 | ≤33 |  | 9/11 | 0 |
+| `UF4003` | Diotec | DO-41 axial | ≤200 | ≤1 | ≤1 | ≤5 | ≤33 |  | 9/11 | 0 |
+| `UF4005` | Diotec | DO-41 axial | ≤600 | ≤1 | ≤1.7 | ≤5 | ≤33 |  | 9/11 | 0 |
+| `GB05MPS17-247` | GeneSiC | TO-247-2 | ≤1700 | ≤5 | –/1.5/1.8 | –/1/10 | ≤54 |  | 8/11 | 0 |
+| `GD02MPS12E` | GeneSiC | TO-252-2 | ≤1200 | ≤2 | –/1.5/1.8 | –/1/10 | ≤16 |  | 8/11 | 0 |
+| `GD05MPS12A` | GeneSiC | TO-220-2 | ≤1200 | ≤5 | –/1.5/1.8 | –/1/5 | ≤50 |  | 8/11 | 0 |
+| `GD05MPS17H` | GeneSiC | TO-247-2 | ≤1700 | ≤5 | –/1.5/1.8 | –/1/20 | ≤50 |  | 8/11 | 0 |
+| `GD10MPS12A` | GeneSiC | TO-220-2 | ≤1200 | ≤10 | –/1.5/1.8 | –/1/10 | ≤80 |  | 8/11 | 0 |
+| `GD10MPS12E` | GeneSiC | TO-252-2 | ≤1200 | ≤10 | –/1.5/1.8 | –/1/10 | ≤80 |  | 8/11 | 0 |
+| `GD20MPS12H` | GeneSiC | TO-247-2 | ≤1200 | ≤20 | –/1.5/1.8 | –/1/10 | ≤160 |  | 8/11 | 0 |
 | `1N5819WS` | Hottech | SOD-323 | ≤40 | ≤1 | ≤0.6 | ≤500 | ≤25 |  | 11/11 | 0 |
 | `BAT165E6327` | Infineon | SOD323 | ≤40 | ≤0.5 | 0.44/0.58/0.74 | ≤50 | ≤2.5 |  | 11/11 | 0 |
 | `BAT60AE6327` | Infineon | SOD323 | ≤10 | ≤3 | 0.22/0.3/0.37 | –/300/1000 | ≤5 |  | 10/11 | 0 |
+| `IDH05G120C5` | Infineon | TO-220-2 | ≤1200 | ≤5 | –/1.5/1.8 | –/2.5/33 | ≤59 |  | 8/11 | 0 |
+| `IDH08G65C6` | Infineon | TO-220-2 | ≤650 | ≤8 | –/1.25/1.35 | –/0.8/27 | ≤47 |  | 8/11 | 0 |
+| `IDH10G120C5` | Infineon | TO-220-2 | ≤1200 | ≤10 | –/1.5/1.8 | –/4/62 | ≤99 |  | 8/11 | 0 |
+| `IDH10G65C5` | Infineon | TO-220-2 | ≤650 | ≤10 | –/1.5/1.7 | –/0.5/180 | ≤82 |  | 11/11 | 0 |
+| `IDH10G65C6` | Infineon | TO-220-2 | ≤650 | ≤10 | –/1.25/1.35 | –/1/33 | ≤55 |  | 8/11 | 0 |
+| `IDH16G65C5` | Infineon | TO-220-2 | ≤650 | ≤16 | –/1.5/1.7 | –/0.85/200 | ≤124 |  | 11/11 | 0 |
+| `IDH20G120C5` | Infineon | TO-220-2 | ≤1200 | ≤20 | –/1.5/1.8 | –/8.5/123 | ≤198 |  | 8/11 | 0 |
+| `IDH20G65C6` | Infineon | TO-220-2 | ≤650 | ≤20 | –/1.25/1.35 | –/2/67 | ≤99 |  | 8/11 | 0 |
+| `IDK10G65C5` | Infineon | TO-263-2 | ≤650 | ≤10 | –/1.5/1.8 | –/0.5/180 | ≤82 |  | 11/11 | 0 |
+| `IDL10G65C5` | Infineon | VSON-4 8 x 8 mm | ≤650 | ≤10 | –/1.5/1.7 | –/0.5/180 | ≤50 |  | 11/11 | 0 |
+| `IDM05G120C5` | Infineon | TO-252-2 | ≤1200 | ≤5 | –/1.5/1.8 | –/2.5/33 | ≤59 |  | 8/11 | 0 |
+| `IDM10G120C5` | Infineon | TO-252-2 | ≤1200 | ≤10 | –/1.5/1.8 | –/4/62 | ≤99 |  | 8/11 | 0 |
+| `IDW10G65C5` | Infineon | TO-247-3 | ≤650 | ≤10 | –/1.5/1.7 | –/0.5/180 | ≤58 |  | 11/11 | 0 |
+| `IDW40G120C5B` | Infineon | TO-247-3 | ≤1200 | ≤20 | –/1.4/1.65 | –/12/166 | ≤145 |  | 11/11 | 0 |
 | `B5819W` | Jiangsu Changjiang Electronics Technology | SOD-123 | ≤40 | ≤1 | ≤0.6 | ≤1000 | ≤9 | basic C8598 | 10/11 | 0 |
 | `MBR540-D-AR` | Jilin Sino-Microelectronics | DO-201AD axial | ≤40 | ≤5 | –/0.51/0.58 | ≤50 | ≤120 |  | 10/11 | 0 |
 | `MBR540-XC-AR` | Jilin Sino-Microelectronics | SMB | ≤40 | ≤5 | –/0.51/0.58 | ≤50 | ≤120 |  | 10/11 | 0 |
 | `MBR540-XE-AR` | Jilin Sino-Microelectronics | SMC | ≤40 | ≤5 | –/0.51/0.58 | ≤50 | ≤120 |  | 10/11 | 0 |
+| `1N4004W` | Jingdao Microelectronics | SOD-123FL | ≤400 | ≤1 | ≤1.1 | ≤5 | ≤30 |  | 11/11 | 0 |
+| `1N4007W` | Jingdao Microelectronics | SOD-123FL | ≤1000 | ≤1 | ≤1.1 | ≤5 | ≤30 |  | 11/11 | 0 |
 | `B5817WS` | Jingdao Microelectronics | SOD-323 | ≤20 | ≤1 | ≤0.45 | ≤1000 | ≤9 |  | 10/11 | 0 |
 | `B5818WS` | Jingdao Microelectronics | SOD-323 | ≤30 | ≤1 | ≤0.55 | ≤1000 | ≤9 |  | 10/11 | 0 |
 | `B5819WS` | Jingdao Microelectronics | SOD-323 | ≤40 | ≤1 | ≤0.6 | ≤1000 | ≤9 |  | 10/11 | 0 |
+| `ES1DW` | Jingdao Microelectronics | SOD-123FL | ≤200 | ≤1 | ≤1 | ≤5 | ≤30 |  | 11/11 | 0 |
+| `ES1GW` | Jingdao Microelectronics | SOD-123FL | ≤400 | ≤1 | ≤1.25 | ≤5 | ≤30 |  | 11/11 | 0 |
+| `ES1JW` | Jingdao Microelectronics | SOD-123FL | ≤600 | ≤1 | ≤1.68 | ≤5 | ≤30 |  | 11/11 | 0 |
 | `1N4448W` | JSCJ | SOD-123 | ≤75 | ≤0.25 | ≤1 | ≤2.5 | ≤4 |  | 11/11 | 0 |
+| `BAV70` | JSCJ | SOT-23 | ≤70 | ≤0.2 | ≤1.25 | ≤2.5 | ≤2 |  | 11/11 | 0 |
+| `BAV99` | JSCJ | SOT-23 | ≤70 | ≤0.2 | ≤1.25 | ≤2.5 | ≤2 |  | 11/11 | 0 |
+| `BAW56` | JSCJ | SOT-23 | ≤70 | ≤0.2 | ≤1.25 | ≤2.5 | ≤2 |  | 11/11 | 0 |
+| `SM5819L2-TP` | MCC | DFN1006-2 | ≤40 | ≤1 | ≤0.6 | ≤60 | ≤10 |  | 9/11 | 0 |
+| `SM5819PL-TP` | MCC | SOD-123FL | ≤40 | ≤1 | ≤0.53 | ≤50 | ≤30 |  | 10/11 | 0 |
 | `SS14` | MDD | SMA | ≤40 | ≤1 | ≤0.55 | ≤300 | ≤25 | basic C2480 | 10/11 | 0 |
 | `SS210` | MDD | SMA | ≤100 | ≤2 | ≤0.85 | ≤300 | ≤50 | basic C14996 | 10/11 | 0 |
 | `SS34` | MDD | SMA | ≤40 | ≤3 | ≤0.55 | ≤500 | ≤80 | basic C8678 | 10/11 | 0 |
 | `SS54` | MDD | SMA | ≤40 | ≤5 | ≤0.55 | ≤1000 | ≤120 | basic C22452 | 10/11 | 0 |
+| `1N4004WS` | MDD | SOD-323 | ≤400 | ≤1 | ≤1.1 | ≤5 | ≤25 |  | 11/11 | 0 |
+| `1N4007WS` | MDD | SOD-323 | ≤1000 | ≤1 | ≤1.1 | ≤5 | ≤25 |  | 11/11 | 0 |
+| `ES1A` | MDD | SMA | ≤50 | ≤1 | ≤1 | ≤5 | ≤30 |  | 11/11 | 0 |
+| `ES1B` | MDD | SMA | ≤100 | ≤1 | ≤1 | ≤5 | ≤30 |  | 11/11 | 0 |
+| `ES1C` | MDD | SMA | ≤150 | ≤1 | ≤1 | ≤5 | ≤30 |  | 11/11 | 0 |
+| `ES1D` | MDD | SMA | ≤200 | ≤1 | ≤1 | ≤5 | ≤30 |  | 11/11 | 0 |
+| `ES1E` | MDD | SMA | ≤300 | ≤1 | ≤1.25 | ≤5 | ≤30 |  | 11/11 | 0 |
+| `ES1G` | MDD | SMA | ≤400 | ≤1 | ≤1.25 | ≤5 | ≤30 |  | 11/11 | 0 |
+| `ES1J` | MDD | SMA | ≤600 | ≤1 | ≤1.7 | ≤5 | ≤30 |  | 11/11 | 0 |
+| `M4` | MDD | SMA | ≤400 | ≤1 | ≤1.1 | ≤5 | ≤30 |  | 11/11 | 0 |
+| `M7` | MDD | SMA | ≤1000 | ≤1 | ≤1.1 | ≤5 | ≤30 |  | 11/11 | 0 |
+| `S3GB` | MDD | SMB | ≤400 | ≤3 | ≤1.1 | ≤5 | ≤90 |  | 11/11 | 0 |
+| `S3MB` | MDD | SMB | ≤1000 | ≤3 | ≤1.1 | ≤5 | ≤90 |  | 11/11 | 0 |
+| `SL54F` | MDD | SMAF | ≤40 | ≤5 | ≤0.45 | ≤1000 | ≤150 |  | 11/11 | 0 |
 | `SM4007PL` | MDD | SOD-123FL | ≤1000 | ≤1 | ≤1.1 | ≤10 | ≤25 |  | 11/11 | 0 |
+| `SS110` | MDD | SMA | ≤100 | ≤1 | ≤0.85 | ≤200 | ≤25 |  | 11/11 | 0 |
+| `SS1150` | MDD | SMA | ≤150 | ≤1 | ≤0.9 | ≤100 | ≤25 |  | 11/11 | 0 |
+| `SS12` | MDD | SMA | ≤20 | ≤1 | ≤0.55 | ≤300 | ≤25 |  | 11/11 | 0 |
+| `SS1200` | MDD | SMA | ≤200 | ≤1 | ≤0.9 | ≤100 | ≤25 |  | 11/11 | 0 |
+| `SS13` | MDD | SMA | ≤30 | ≤1 | ≤0.55 | ≤300 | ≤25 |  | 11/11 | 0 |
+| `SS15` | MDD | SMA | ≤50 | ≤1 | ≤0.7 | ≤300 | ≤25 |  | 11/11 | 0 |
+| `SS16` | MDD | SMA | ≤60 | ≤1 | ≤0.7 | ≤300 | ≤25 |  | 11/11 | 0 |
+| `SS18` | MDD | SMA | ≤80 | ≤1 | ≤0.85 | ≤200 | ≤25 |  | 11/11 | 0 |
+| `SS2150` | MDD | SMA | ≤150 | ≤2 | ≤0.95 | ≤300 | ≤50 |  | 11/11 | 0 |
+| `SS22` | MDD | SMA | ≤20 | ≤2 | ≤0.55 | ≤500 | ≤50 |  | 11/11 | 0 |
+| `SS2200` | MDD | SMA | ≤200 | ≤2 | ≤0.95 | ≤300 | ≤50 |  | 11/11 | 0 |
+| `SS23` | MDD | SMA | ≤30 | ≤2 | ≤0.55 | ≤500 | ≤50 |  | 11/11 | 0 |
+| `SS24` | MDD | SMA | ≤40 | ≤2 | ≤0.55 | ≤500 | ≤50 |  | 11/11 | 0 |
+| `SS26` | MDD | SMA | ≤60 | ≤2 | ≤0.7 | ≤500 | ≤50 |  | 11/11 | 0 |
+| `SS28` | MDD | SMA | ≤80 | ≤2 | ≤0.85 | ≤300 | ≤50 |  | 11/11 | 0 |
 | `SS310` | MDD | SMA | ≤100 | ≤3 | ≤0.85 | ≤300 | ≤80 |  | 11/11 | 0 |
+| `SS310C` | MDD | SMC | ≤100 | ≤3 | ≤0.85 | ≤300 | ≤80 |  | 11/11 | 0 |
 | `SS3150` | MDD | SMA | ≤150 | ≤3 | ≤0.85 | ≤300 | ≤80 |  | 11/11 | 0 |
+| `SS3150C` | MDD | SMC | ≤150 | ≤3 | ≤0.95 | ≤300 | ≤80 |  | 11/11 | 0 |
 | `SS32` | MDD | SMA | ≤20 | ≤3 | ≤0.55 | ≤500 | ≤80 |  | 11/11 | 0 |
 | `SS3200` | MDD | SMA | ≤200 | ≤3 | ≤0.95 | ≤300 | ≤80 |  | 11/11 | 0 |
+| `SS3200C` | MDD | SMC | ≤200 | ≤3 | ≤0.95 | ≤300 | ≤80 |  | 11/11 | 0 |
+| `SS32C` | MDD | SMC | ≤20 | ≤3 | ≤0.55 | ≤500 | ≤80 |  | 11/11 | 0 |
 | `SS33` | MDD | SMA | ≤30 | ≤3 | ≤0.55 | ≤500 | ≤80 |  | 11/11 | 0 |
+| `SS33C` | MDD | SMC | ≤30 | ≤3 | ≤0.55 | ≤500 | ≤80 |  | 11/11 | 0 |
+| `SS34C` | MDD | SMC | ≤40 | ≤3 | ≤0.55 | ≤500 | ≤80 |  | 11/11 | 0 |
 | `SS35` | MDD | SMA | ≤50 | ≤3 | ≤0.7 | ≤500 | ≤80 |  | 11/11 | 0 |
 | `SS36` | MDD | SMA | ≤60 | ≤3 | ≤0.7 | ≤500 | ≤80 |  | 11/11 | 0 |
+| `SS36C` | MDD | SMC | ≤60 | ≤3 | ≤0.7 | ≤500 | ≤80 |  | 11/11 | 0 |
 | `SS38` | MDD | SMA | ≤80 | ≤3 | ≤0.85 | ≤300 | ≤80 |  | 11/11 | 0 |
+| `SS38C` | MDD | SMC | ≤80 | ≤3 | ≤0.85 | ≤300 | ≤80 |  | 11/11 | 0 |
+| `SS510` | MDD | SMA | ≤100 | ≤5 | ≤0.85 | ≤1000 | ≤120 |  | 11/11 | 0 |
+| `SS510C` | MDD | SMC | ≤100 | ≤5 | ≤0.85 | ≤1000 | ≤150 |  | 11/11 | 0 |
+| `SS5150` | MDD | SMA | ≤150 | ≤5 | ≤0.85 | ≤1000 | ≤120 |  | 11/11 | 0 |
+| `SS5150C` | MDD | SMC | ≤150 | ≤5 | ≤0.85 | ≤1000 | ≤150 |  | 11/11 | 0 |
+| `SS52` | MDD | SMA | ≤20 | ≤5 | ≤0.55 | ≤1000 | ≤120 |  | 11/11 | 0 |
+| `SS5200` | MDD | SMA | ≤200 | ≤5 | ≤0.85 | ≤1000 | ≤120 |  | 11/11 | 0 |
+| `SS5200C` | MDD | SMC | ≤200 | ≤5 | ≤0.85 | ≤1000 | ≤150 |  | 11/11 | 0 |
+| `SS52C` | MDD | SMC | ≤20 | ≤5 | ≤0.55 | ≤1000 | ≤175 |  | 11/11 | 0 |
+| `SS53` | MDD | SMA | ≤30 | ≤5 | ≤0.55 | ≤1000 | ≤120 |  | 11/11 | 0 |
+| `SS53C` | MDD | SMC | ≤30 | ≤5 | ≤0.55 | ≤1000 | ≤175 |  | 11/11 | 0 |
+| `SS54C` | MDD | SMC | ≤40 | ≤5 | ≤0.55 | ≤1000 | ≤175 |  | 11/11 | 0 |
+| `SS56` | MDD | SMA | ≤60 | ≤5 | ≤0.7 | ≤1000 | ≤120 |  | 11/11 | 0 |
+| `SS56C` | MDD | SMC | ≤60 | ≤5 | ≤0.7 | ≤1000 | ≤175 |  | 11/11 | 0 |
+| `SS58` | MDD | SMA | ≤80 | ≤5 | ≤0.85 | ≤1000 | ≤120 |  | 11/11 | 0 |
+| `SS58C` | MDD | SMC | ≤80 | ≤5 | ≤0.85 | ≤1000 | ≤150 |  | 11/11 | 0 |
+| `SK310B-L-TP` | Micro Commercial Components | SMB | ≤100 | ≤3 | ≤0.85 | ≤100 | ≤100 |  | 9/11 | 0 |
+| `SK34B-L-TP` | Micro Commercial Components | SMB | ≤40 | ≤3 | ≤0.5 | ≤100 | ≤100 |  | 9/11 | 0 |
+| `SK36B-L-TP` | Micro Commercial Components | SMB | ≤60 | ≤3 | ≤0.75 | ≤100 | ≤100 |  | 9/11 | 0 |
+| `1PS76SB10,115` | Nexperia | SOD-323 | ≤30 | ≤0.2 | ≤0.8 | ≤2 | ≤0.6 |  | 10/11 | 0 |
+| `BAS16GWX` | Nexperia | SOD-123 | ≤100 | ≤0.215 | ≤1.25 | ≤0.5 | ≤4 |  | 10/11 | 0 |
+| `BAS16H,115` | Nexperia | SOD-123F | ≤100 | ≤0.215 | ≤1.25 | ≤0.5 | ≤4 |  | 10/11 | 0 |
+| `BAS16J,115` | Nexperia | SOD-323F | ≤100 | ≤0.25 | ≤1.25 | ≤0.5 | ≤4 |  | 10/11 | 0 |
 | `BAS316,115` | Nexperia | SOD323 | ≤100 | ≤0.25 | ≤1.25 | ≤0.5 | ≤4 |  | 10/11 | 0 |
+| `BAS40-05,215` | Nexperia | SOT-23 | ≤40 | ≤0.12 | ≤1 | ≤10 | ≤0.2 |  | 10/11 | 0 |
 | `BAT46WJ,115` | Nexperia | SC-90 | ≤100 | ≤0.25 | –/0.71/0.85 | –/2/9 | ≤2.5 |  | 10/11 | 0 |
+| `BAT54C,215` | Nexperia | SOT-23 | ≤30 | ≤0.2 | ≤0.8 | ≤2 | ≤0.6 |  | 10/11 | 0 |
+| `BAT54H,115` | Nexperia | SOD-123F | ≤30 | ≤0.2 | ≤0.8 | ≤2 | ≤0.6 |  | 10/11 | 0 |
+| `BAT54S,215` | Nexperia | SOT-23 | ≤30 | ≤0.2 | ≤0.8 | ≤2 | ≤0.6 |  | 10/11 | 0 |
+| `BAT760,115` | Nexperia | SOD-323 | ≤20 | ≤1 | –/0.48/0.55 | –/10/50 | ≤5 |  | 10/11 | 0 |
 | `BAT85,133` | Nexperia | DO-34 | ≤30 | ≤0.2 | ≤0.8 | ≤2 | ≤5 |  | 10/11 | 0 |
+| `BAT86,133` | Nexperia | DO-34 | ≤50 | ≤0.2 | ≤0.9 | ≤5 | ≤5 |  | 10/11 | 0 |
+| `BAV70,215` | Nexperia | SOT-23 | ≤100 | ≤0.215 | ≤1.25 | ≤0.5 | ≤4 |  | 10/11 | 0 |
+| `BAV99,215` | Nexperia | SOT-23 | ≤100 | ≤0.215 | ≤1.25 | ≤0.5 | ≤4 |  | 10/11 | 0 |
+| `PMEG10010ELR` | Nexperia | SOD123W | ≤100 | ≤1 | –/0.71/0.77 | –/0.04/0.15 | ≤50 |  | 10/11 | 0 |
+| `PMEG10020AELRX` | Nexperia | SOD-123W | ≤100 | ≤2 | –/0.71/0.77 | –/0.07/0.3 | ≤50 |  | 10/11 | 0 |
+| `PMEG10030ELP-QX` | Nexperia | SOD-128 | ≤100 | ≤3 | –/0.71/0.77 | –/0.11/0.45 | ≤70 |  | 10/11 | 0 |
+| `PMEG1020EA,115` | Nexperia | SOD-323 | ≤10 | ≤2 | –/0.35/0.46 | –/1200/3000 | ≤9 |  | 10/11 | 0 |
+| `PMEG1030EJ,115` | Nexperia | SOD-323F | ≤10 | ≤3 | –/0.39/0.53 | –/1000/3000 | ≤9 |  | 10/11 | 0 |
+| `PMEG2010AET,215` | Nexperia | SOT-23 | ≤20 | ≤1 | –/0.38/0.43 | –/50/200 | ≤9 |  | 10/11 | 0 |
+| `PMEG2010BELD,315` | Nexperia | DFN1006D-2 | ≤20 | ≤1 | –/0.428/0.49 | –/87/200 | ≤6 |  | 10/11 | 0 |
+| `PMEG2010EA,115` | Nexperia | SOD-323 | ≤20 | ≤1 | –/0.48/0.55 | –/10/50 | ≤5 |  | 10/11 | 0 |
+| `PMEG2010ER,115` | Nexperia | SOD-123W | ≤20 | ≤1 | –/0.31/0.34 | –/250/1000 | ≤50 |  | 10/11 | 0 |
+| `PMEG2020AEA,115` | Nexperia | SOD-323 | ≤20 | ≤2 | –/0.45/0.525 | –/50/200 | ≤9 |  | 10/11 | 0 |
 | `PMEG2020EH,115` | Nexperia | SOD123F | ≤20 | ≤2 | –/0.45/0.525 | –/45/200 | ≤9 |  | 10/11 | 0 |
 | `PMEG2020EJ,115` | Nexperia | SC-90 | ≤20 | ≤2 | –/0.45/0.525 | –/45/200 | ≤9 |  | 10/11 | 0 |
+| `PMEG3005EL,315` | Nexperia | DFN1006-2 | ≤30 | ≤0.5 | –/0.43/0.5 | –/70/500 | ≤3 |  | 10/11 | 0 |
+| `PMEG3010AESAYL` | Nexperia | DSN1006U-2 | ≤30 | ≤1 | –/0.415/0.48 | –/300/1250 | ≤10 |  | 10/11 | 0 |
+| `PMEG3010CEH,115` | Nexperia | SOD-123F | ≤30 | ≤1 | –/0.45/0.52 | –/10/50 | ≤9 |  | 10/11 | 0 |
+| `PMEG3010CEJ,115` | Nexperia | SOD-323F | ≤30 | ≤1 | –/0.45/0.52 | –/10/50 | ≤10 |  | 10/11 | 0 |
+| `PMEG3015EJ` | Nexperia | SOD-323F | ≤30 | ≤1.5 | –/0.44/0.55 | –/400/1000 | ≤9 |  | 10/11 | 0 |
+| `PMEG3020EH,115` | Nexperia | SOD-123F | ≤30 | ≤2 | –/0.51/0.62 | –/400/1000 | ≤9 |  | 10/11 | 0 |
+| `PMEG3020EJ,115` | Nexperia | SOD-323F | ≤30 | ≤2 | –/0.51/0.62 | –/400/1000 | ≤9 |  | 10/11 | 0 |
+| `PMEG3020EP,115` | Nexperia | SOD-128 | ≤30 | ≤2 | –/0.31/0.36 | –/1000/3000 | ≤50 |  | 10/11 | 0 |
+| `PMEG3030BEP,115` | Nexperia | SOD-128 | ≤30 | ≤3 | –/0.4/0.45 | –/55/150 | ≤50 |  | 10/11 | 0 |
+| `PMEG3030EP,115` | Nexperia | SOD-128 | ≤30 | ≤3 | –/0.315/0.36 | –/1500/5000 | ≤50 |  | 10/11 | 0 |
 | `PMEG3050EP,115` | Nexperia | CFP5 | ≤30 | ≤5 | –/0.315/0.36 | –/2600/8000 | ≤70 | extended C50603 | 10/11 | 1 |
+| `PMEG4005AEA,115` | Nexperia | SOD-323 | ≤40 | ≤0.5 | –/0.42/0.47 | –/30/100 | ≤10 |  | 10/11 | 0 |
+| `PMEG4005CT,215` | Nexperia | SOT-23 | ≤40 | ≤0.5 | –/0.41/0.47 | –/27/100 | ≤10 |  | 10/11 | 0 |
 | `PMEG4005EH,115` | Nexperia | SOD123F | ≤40 | ≤0.5 | –/0.42/0.47 | –/30/100 | ≤10 |  | 10/11 | 0 |
 | `PMEG4005EJ,115` | Nexperia | SC-90 | ≤40 | ≤0.5 | –/0.42/0.47 | –/30/100 | ≤10 |  | 10/11 | 0 |
+| `PMEG4010CEJ,115` | Nexperia | SOD-323F | ≤40 | ≤1 | –/0.49/0.57 | –/6/50 | ≤10 |  | 10/11 | 0 |
+| `PMEG4010EJ,115` | Nexperia | SOD-323F | ≤40 | ≤1 | –/0.54/0.64 | –/30/100 | ≤9 |  | 10/11 | 0 |
+| `PMEG4010ESBYL` | Nexperia | DSN1006-2 | ≤40 | ≤1 | –/0.51/0.61 | –/13/40 | ≤10 |  | 10/11 | 0 |
+| `PMEG4020ER,115` | Nexperia | SOD-123W | ≤40 | ≤2 | –/0.43/0.49 | –/25/100 | ≤50 |  | 10/11 | 0 |
+| `PMEG4020ETR,115` | Nexperia | SOD-123W | ≤40 | ≤2 | –/0.43/0.49 | –/25/100 | ≤50 |  | 10/11 | 0 |
 | `PMEG4030ER,115` | Nexperia | CFP3 | ≤40 | ≤3 | –/0.46/0.54 | –/25/100 | ≤50 | extended C389355 | 10/11 | 1 |
 | `PMEG4050EP,115` | Nexperia | CFP5 | ≤40 | ≤5 | –/0.43/0.49 | –/60/300 | ≤70 | extended C96235 | 10/11 | 1 |
+| `PMEG6010CEJ,115` | Nexperia | SOD-323F | ≤60 | ≤1 | –/0.57/0.66 | –/11/50 | ≤10 |  | 10/11 | 0 |
 | `PMEG6020AELRX` | Nexperia | SOD123W | ≤60 | ≤2 | –/0.6/0.67 | –/0.235/0.7 | ≤50 |  | 10/11 | 0 |
 | `PMEG6020ER,115` | Nexperia | CFP3 | ≤60 | ≤2 | –/0.46/0.53 | –/60/150 | ≤50 | extended C98663 | 10/11 | 1 |
+| `PMEG6030ELP-QX` | Nexperia | SOD-128 | ≤60 | ≤3 | –/0.6/0.67 | –/0.34/1 | ≤70 |  | 10/11 | 0 |
+| `PMEG6030EVPX` | Nexperia | SOD-128 | ≤60 | ≤3 | –/0.42/0.475 | –/115/400 | ≤70 |  | 10/11 | 0 |
+| `PMEG6045ETPX` | Nexperia | SOD-128 | ≤60 | ≤4.5 | –/0.46/0.53 | –/115/400 | ≤70 |  | 10/11 | 0 |
+| `PMEG6050ELPX` | Nexperia | SOD-128 | ≤60 | ≤5 | –/0.7/0.78 | –/0.34/1 | ≤70 |  | 10/11 | 0 |
+| `RB751V40,115` | Nexperia | SOD-323 | ≤40 | ≤0.12 | ≤0.37 | ≤0.5 | ≤0.2 |  | 10/11 | 0 |
 | `1N4001G` | onsemi | DO-41 axial | ≤50 | ≤1 | –/0.93/1.1 | –/0.05/10 | ≤30 |  | 11/11 | 0 |
 | `1N4002G` | onsemi | DO-41 axial | ≤100 | ≤1 | –/0.93/1.1 | –/0.05/10 | ≤30 |  | 11/11 | 0 |
 | `1N4003G` | onsemi | DO-41 axial | ≤200 | ≤1 | –/0.93/1.1 | –/0.05/10 | ≤30 |  | 11/11 | 0 |
@@ -4615,6 +7875,9 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `1N4007G` | onsemi | DO-41 axial | ≤1000 | ≤1 | –/0.93/1.1 | –/0.05/10 | ≤30 |  | 11/11 | 0 |
 | `1N4148` | onsemi | DO-35 axial | ≤100 | ≤0.2 | ≤1 | ≤5 | ≤1 |  | 11/11 | 1 |
 | `1N4148WS` | onsemi | SOD-323FL | ≤75 | ≤0.15 | ≤1 | ≤5 | ≤1 |  | 11/11 | 0 |
+| `1N4934G` | onsemi | DO-41 axial | ≤100 | ≤1 | –/1.05/1.2 | –/1/5 | ≤30 |  | 11/11 | 0 |
+| `1N4936G` | onsemi | DO-41 axial | ≤400 | ≤1 | –/1.05/1.2 | –/1/5 | ≤30 |  | 11/11 | 0 |
+| `1N4937G` | onsemi | DO-41 axial | ≤600 | ≤1 | –/1.05/1.2 | –/1/5 | ≤30 |  | 11/11 | 0 |
 | `1N5817G` | onsemi | DO-41 axial | ≤20 | ≤1 | ≤0.45 | ≤1000 | ≤25 |  | 11/11 | 1 |
 | `1N5818G` | onsemi | DO-41 axial | ≤30 | ≤1 | ≤0.55 | ≤1000 | ≤25 |  | 11/11 | 1 |
 | `1N5819G` | onsemi | DO-41 axial | ≤40 | ≤1 | ≤0.6 | ≤1000 | ≤25 |  | 11/11 | 1 |
@@ -4622,7 +7885,10 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `1N5821G` | onsemi | DO-201AD axial | ≤30 | ≤3 | ≤0.5 | ≤2000 | ≤80 |  | 11/11 | 0 |
 | `1N5822G` | onsemi | DO-201AD axial | ≤40 | ≤3 | ≤0.525 | ≤2000 | ≤80 |  | 11/11 | 0 |
 | `1N914` | onsemi | DO-35 axial | ≤100 | ≤0.2 | ≤1 | ≤5 | ≤1 |  | 11/11 | 1 |
+| `BAS16HT1G` | onsemi | SOD-323 | ≤100 | ≤0.2 | ≤1.25 | ≤1 | ≤1.8 |  | 10/11 | 0 |
 | `BAS16LT1G` | onsemi | SOT-23-3 | ≤100 | ≤0.2 | ≤1.25 | ≤1 | ≤1.8 |  | 10/11 | 1 |
+| `BAS19LT1G` | onsemi | SOT-23-3 | ≤120 | ≤0.2 | ≤1 | ≤0.1 | ≤2 |  | 11/11 | 0 |
+| `BAS40-04LT1G` | onsemi | SOT-23-3 | ≤40 | ≤0.12 | ≤1 | ≤1 | ≤0.6 |  | 11/11 | 0 |
 | `BAS40LT1G` | onsemi | SOT-23-3 | ≤40 | ≤0.12 | ≤1 | ≤1 | ≤0.6 |  | 11/11 | 0 |
 | `BAS70-04LT1G` | onsemi | SOT-23-3 | ≤70 | ≤0.07 | ≤1 | ≤10 | ≤0.1 |  | 11/11 | 0 |
 | `BAT54ALT1G` | onsemi | SOT-23-3 | ≤30 | ≤0.2 | –/0.52/0.8 | –/0.2/2 | ≤0.6 |  | 9/11 | 0 |
@@ -4630,35 +7896,370 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `BAT54HT1G` | onsemi | SOD-323 | ≤30 | ≤0.2 | –/0.52/0.8 | –/0.2/2 | ≤0.6 |  | 10/11 | 0 |
 | `BAT54LT1G` | onsemi | SOT-23-3 | ≤30 | ≤0.2 | –/0.52/0.8 | –/0.2/2 | ≤0.6 |  | 9/11 | 0 |
 | `BAT54SLT1G` | onsemi | SOT-23-3 | ≤30 | ≤0.2 | –/0.52/0.8 | –/0.15/2 | ≤0.6 |  | 9/11 | 0 |
+| `BAT54XV2T1G` | onsemi | SOD-523 | ≤30 | ≤0.2 | –/0.46/0.8 | –/0.3/2 | ≤0.6 |  | 10/11 | 0 |
 | `BAV199LT1G` | onsemi | SOT-23-3 | ≤70 | ≤0.215 | ≤1.25 | ≤0.005 | ≤1 |  | 10/11 | 0 |
 | `BAV70LT1G` | onsemi | SOT-23-3 | ≤100 | ≤0.2 | ≤1.25 | ≤1 | ≤2.5 |  | 10/11 | 0 |
+| `BAV70WT1G` | onsemi | SOT-323 | ≤100 | ≤0.2 | ≤1.25 | ≤1 | ≤2 |  | 10/11 | 0 |
 | `BAV99LT1G` | onsemi | SOT-23-3 | ≤100 | ≤0.215 | ≤1.25 | ≤1 | ≤0.5 |  | 10/11 | 1 |
+| `BAV99WT1G` | onsemi | SOT-323 | ≤100 | ≤0.715 | ≤1.25 | ≤1 | ≤2 |  | 10/11 | 0 |
+| `BAW56LT1G` | onsemi | SOT-23-3 | ≤70 | ≤0.2 | ≤1.25 | ≤2.5 | ≤2 |  | 10/11 | 0 |
+| `FFSB0665B` | onsemi | D2PAK-2L | ≤650 | ≤6 | –/1.38/1.7 | –/0.5/40 | ≤45 |  | 11/11 | 0 |
+| `FFSB0865B` | onsemi | D2PAK-2L | ≤650 | ≤8 | –/1.39/1.7 | –/0.5/40 | ≤56 |  | 11/11 | 0 |
+| `FFSB10120A` | onsemi | D2PAK-2L | ≤1200 | ≤10 | –/1.45/1.75 | ≤200 | ≤90 |  | 11/11 | 0 |
+| `FFSB1065B` | onsemi | D2PAK-2L | ≤650 | ≤10 | –/1.38/1.7 | –/0.5/40 | ≤45 |  | 11/11 | 0 |
+| `FFSB20120A` | onsemi | D2PAK-2L | ≤1200 | ≤20 | –/1.45/1.75 | ≤200 | ≤135 |  | 11/11 | 0 |
+| `FFSB2065B` | onsemi | D2PAK-2L | ≤650 | ≤20 | –/1.38/1.7 | –/0.5/40 | ≤84 |  | 11/11 | 0 |
+| `FFSD0665B` | onsemi | DPAK-3 | ≤650 | ≤6 | –/1.38/1.7 | –/0.5/40 | ≤28 |  | 11/11 | 0 |
+| `FFSD08120A` | onsemi | DPAK-3 | ≤1200 | ≤8 | –/1.45/1.75 | ≤200 | ≤77 |  | 11/11 | 0 |
+| `FFSD0865B` | onsemi | DPAK-3 | ≤650 | ≤8 | –/1.39/1.7 | –/0.5/40 | ≤42 |  | 11/11 | 0 |
+| `FFSD10120A` | onsemi | DPAK-3 | ≤1200 | ≤10 | –/1.45/1.75 | ≤200 | ≤90 |  | 11/11 | 0 |
+| `FFSD1065B` | onsemi | DPAK-3 | ≤650 | ≤10 | –/1.38/1.7 | –/0.5/40 | ≤45 |  | 11/11 | 0 |
 | `MBR0520LT1G` | onsemi | SOD-123 | ≤20 | ≤0.5 | ≤0.385 | ≤250 | ≤5.5 |  | 11/11 | 1 |
 | `MBR0530T1G` | onsemi | SOD-123 | ≤30 | ≤0.5 | ≤0.43 | ≤130 | ≤5.5 |  | 11/11 | 0 |
+| `MBR0540` | onsemi | SOD-123 | ≤40 | ≤0.5 | ≤0.51 | ≤20 | ≤5.5 |  | 11/11 | 0 |
 | `MBR0540T1G` | onsemi | SOD-123 | ≤40 | ≤0.5 | ≤0.51 | ≤20 | ≤5.5 | extended C21353 | 11/11 | 0 |
+| `MBR1100G` | onsemi | DO-41 axial | ≤100 | ≤1 | ≤0.79 | ≤500 | ≤50 |  | 11/11 | 0 |
 | `MBR120ESFT1G` | onsemi | SOD-123FL | ≤20 | ≤1 | ≤0.53 | ≤10 | ≤40 |  | 11/11 | 1 |
 | `MBR120LSFT1G` | onsemi | SOD-123FL | ≤20 | ≤1 | ≤0.45 | ≤400 | ≤50 |  | 11/11 | 1 |
 | `MBR120VLSFT1G` | onsemi | SOD-123FL | ≤20 | ≤1 | ≤0.34 | ≤600 | ≤45 |  | 11/11 | 1 |
+| `MBR130LSFT1G` | onsemi | SOD-123FL | ≤30 | ≤1 | ≤0.38 | ≤1000 | ≤40 |  | 11/11 | 0 |
+| `MBR130T1G` | onsemi | SOD-123 | ≤30 | ≤1 | 0.47 | ≤60 | ≤5.5 |  | 11/11 | 0 |
+| `MBR140SFT1G` | onsemi | SOD-123FL | ≤40 | ≤1 | ≤0.55 | ≤500 | ≤30 |  | 11/11 | 1 |
+| `MBR150G` | onsemi | DO-41 axial | ≤50 | ≤1 | ≤0.75 | ≤500 | ≤25 |  | 11/11 | 0 |
+| `MBR160G` | onsemi | DO-41 axial | ≤60 | ≤1 | ≤0.75 | ≤500 | ≤25 |  | 11/11 | 0 |
+| `MBR1H100SFT3G` | onsemi | SOD-123FL | ≤100 | ≤1 | ≤0.76 | ≤40 | ≤50 |  | 11/11 | 0 |
+| `MBR230LSFT1G` | onsemi | SOD-123FL | ≤30 | ≤2 | ≤0.43 | ≤1000 | ≤40 |  | 11/11 | 0 |
+| `MBR2H100SFT3G` | onsemi | SOD-123FL | ≤100 | ≤2 | ≤0.84 | ≤40 | ≤50 |  | 11/11 | 0 |
+| `MBR2H200SFT1G` | onsemi | SOD-123FL | ≤200 | ≤2 | ≤0.94 | ≤200 | ≤30 |  | 11/11 | 0 |
+| `MBR8H100MFST1G` | onsemi | SO-8FL | ≤100 | ≤8 | –/0.81/0.9 | –/0.06/2 | ≤75 |  | 11/11 | 0 |
+| `MBRA120ET3G` | onsemi | SMA | ≤20 | ≤1 | ≤0.53 | ≤10 | ≤40 |  | 11/11 | 1 |
+| `MBRA130LT3G` | onsemi | SMA | ≤30 | ≤1 | ≤0.41 | ≤1000 | ≤25 |  | 11/11 | 0 |
 | `MBRA140T3G` | onsemi | SMA | ≤40 | ≤1 | ≤0.55 | ≤500 | ≤30 |  | 11/11 | 1 |
+| `MBRA160T3G` | onsemi | SMA | ≤60 | ≤1 | ≤0.51 | ≤200 | ≤60 |  | 11/11 | 1 |
+| `MBRA210ET3G` | onsemi | SMA | ≤10 | ≤2 | ≤0.5 | ≤50 | ≤100 |  | 11/11 | 1 |
+| `MBRA210LT3G` | onsemi | SMA | ≤10 | ≤2 | ≤0.35 | ≤700 | ≤160 |  | 11/11 | 1 |
 | `MBRA340T3G` | onsemi | SMA | ≤40 | ≤3 | ≤0.45 | ≤300 | ≤100 | extended C26178 | 11/11 | 0 |
+| `MBRAF3200T3G` | onsemi | SMA-FL | ≤200 | ≤3 | ≤0.84 | ≤1000 | ≤100 |  | 11/11 | 0 |
+| `MBRAF440T3G` | onsemi | SMA-FL | ≤40 | ≤4 | ≤0.485 | ≤300 | ≤100 |  | 11/11 | 0 |
+| `MBRB1545CTT4G` | onsemi | D2PAK | ≤45 | ≤7.5 | ≤0.84 | ≤100 | ≤150 |  | 9/11 | 0 |
+| `MBRB20100CTT4G` | onsemi | D2PAK | ≤100 | ≤10 | ≤0.85 | ≤100 | ≤150 |  | 9/11 | 1 |
+| `MBRB20200CTT4G` | onsemi | D2PAK | ≤200 | ≤10 | ≤0.9 | ≤1000 | ≤150 |  | 11/11 | 0 |
+| `MBRB2060CTT4G` | onsemi | D2PAK | ≤60 | ≤10 | ≤0.95 | ≤150 | ≤150 |  | 9/11 | 0 |
+| `MBRB2535CTLT4G` | onsemi | D2PAK | ≤35 | ≤12.5 | ≤0.47 | ≤10000 | ≤150 |  | 9/11 | 0 |
+| `MBRB2545CTT4G` | onsemi | D2PAK | ≤45 | ≤15 | ≤0.62 | ≤200 | ≤150 |  | 9/11 | 1 |
+| `MBRB3030CTT4G` | onsemi | D2PAK | ≤30 | ≤15 | ≤0.54 | ≤600 | ≤200 |  | 11/11 | 0 |
+| `MBRB4030T4G` | onsemi | D2PAK | ≤30 | ≤40 | ≤0.55 | ≤350 | ≤300 |  | 11/11 | 0 |
+| `MBRD1035CTLT4G` | onsemi | DPAK | ≤35 | ≤5 | ≤0.47 | ≤2000 | ≤50 |  | 11/11 | 0 |
+| `MBRD1045T4G` | onsemi | DPAK | ≤45 | ≤10 | ≤0.84 | ≤100 | ≤70 |  | 11/11 | 0 |
+| `MBRD320T4G` | onsemi | DPAK | ≤20 | ≤3 | ≤0.6 | ≤200 | ≤75 |  | 11/11 | 1 |
+| `MBRD330T4G` | onsemi | DPAK | ≤30 | ≤3 | ≤0.6 | ≤200 | ≤75 |  | 11/11 | 0 |
+| `MBRD340T4G` | onsemi | DPAK | ≤40 | ≤3 | ≤0.6 | ≤200 | ≤75 |  | 11/11 | 0 |
+| `MBRD350T4G` | onsemi | DPAK | ≤50 | ≤3 | ≤0.6 | ≤200 | ≤75 |  | 11/11 | 1 |
+| `MBRD360T4G` | onsemi | DPAK | ≤60 | ≤3 | ≤0.6 | ≤200 | ≤75 |  | 11/11 | 0 |
+| `MBRD5H100T4G` | onsemi | DPAK | ≤100 | ≤5 | ≤0.71 | ≤3.5 | ≤105 |  | 11/11 | 0 |
+| `MBRD620CTT4G` | onsemi | DPAK | ≤20 | ≤3 | ≤0.7 | ≤100 | ≤75 |  | 11/11 | 0 |
+| `MBRD640CTT4G` | onsemi | DPAK | ≤40 | ≤3 | ≤0.7 | ≤100 | ≤75 |  | 11/11 | 1 |
+| `MBRD650CTT4G` | onsemi | DPAK | ≤50 | ≤3 | ≤0.7 | ≤100 | ≤75 |  | 11/11 | 1 |
+| `MBRD660CTT4G` | onsemi | DPAK | ≤60 | ≤3 | ≤0.7 | ≤100 | ≤75 |  | 11/11 | 1 |
+| `MBRD835LT4G` | onsemi | DPAK | ≤35 | ≤8 | ≤0.51 | ≤1400 | ≤75 |  | 11/11 | 1 |
+| `MBRM110ET1G` | onsemi | POWERMITE | ≤10 | ≤1 | ≤0.53 | ≤1 | ≤50 |  | 11/11 | 0 |
+| `MBRM110LT1G` | onsemi | POWERMITE | ≤10 | ≤1 | ≤0.365 | ≤500 | ≤50 |  | 11/11 | 0 |
+| `MBRM120ET1G` | onsemi | POWERMITE | ≤20 | ≤1 | ≤0.53 | ≤10 | ≤50 |  | 11/11 | 0 |
+| `MBRM120LT1G` | onsemi | POWERMITE | ≤20 | ≤1 | ≤0.45 | ≤400 | ≤50 |  | 11/11 | 0 |
+| `MBRM130LT1G` | onsemi | POWERMITE | ≤30 | ≤1 | ≤0.38 | ≤410 | ≤50 |  | 11/11 | 0 |
+| `MBRM140T1G` | onsemi | POWERMITE | ≤40 | ≤1 | ≤0.55 | ≤500 | ≤50 |  | 11/11 | 0 |
+| `MBRM1H100T3G` | onsemi | POWERMITE | ≤100 | ≤1 | ≤0.76 | ≤20 | ≤50 |  | 11/11 | 0 |
+| `MBRS1100T3G` | onsemi | SMB | ≤100 | ≤1 | ≤0.75 | ≤500 | ≤50 |  | 11/11 | 0 |
+| `MBRS130LT3G` | onsemi | SMB | ≤30 | ≤1 | ≤0.395 | ≤1000 | ≤40 |  | 11/11 | 1 |
+| `MBRS140T3G` | onsemi | SMB | ≤40 | ≤1 | ≤0.6 | ≤1000 | ≤40 |  | 11/11 | 1 |
+| `MBRS190T3G` | onsemi | SMB | ≤90 | ≤1 | ≤0.75 | ≤500 | ≤50 |  | 11/11 | 1 |
+| `MBRS2040LT3G` | onsemi | SMB | ≤40 | ≤2 | ≤0.43 | ≤800 | ≤70 |  | 11/11 | 1 |
+| `MBRS230LT3G` | onsemi | SMB | ≤30 | ≤2 | ≤0.5 | ≤1000 | ≤40 |  | 9/11 | 1 |
+| `MBRS240LT3G` | onsemi | SMB | ≤40 | ≤2 | ≤0.43 | ≤2000 | ≤25 |  | 11/11 | 1 |
+| `MBRS260T3G` | onsemi | SMB | ≤60 | ≤2 | ≤0.63 | ≤200 | ≤60 |  | 11/11 | 1 |
+| `MBRS3100T3G` | onsemi | SMC | ≤100 | ≤3 | ≤0.79 | ≤50 | ≤130 |  | 11/11 | 1 |
+| `MBRS3200T3G` | onsemi | SMB | ≤200 | ≤3 | ≤0.84 | ≤1000 | ≤100 |  | 11/11 | 0 |
+| `MBRS3201T3G` | onsemi | SMC | ≤200 | ≤3 | ≤0.84 | ≤1000 | ≤100 |  | 11/11 | 0 |
 | `MBRS340T3G` | onsemi | SMC 2-lead | ≤40 | ≤3 | ≤0.5 | ≤2000 | ≤80 | extended C40326 | 11/11 | 1 |
+| `MBRS360BT3G` | onsemi | SMB | ≤60 | ≤3 | ≤0.63 | ≤100 | ≤125 |  | 11/11 | 0 |
+| `MBRS360T3G` | onsemi | SMC | ≤60 | ≤3 | ≤0.63 | ≤100 | ≤125 |  | 11/11 | 0 |
+| `MBRS410LT3G` | onsemi | SMC | ≤10 | ≤4 | ≤0.33 | ≤5000 | ≤150 |  | 11/11 | 1 |
+| `MBRS4201T3G` | onsemi | SMC | ≤200 | ≤4 | ≤0.86 | ≤1000 | ≤100 |  | 11/11 | 0 |
 | `MBRS540T3G` | onsemi | SMC | ≤40 | ≤5 | ≤0.5 | ≤300 | ≤190 |  | 11/11 | 0 |
+| `MMBD7000LT1G` | onsemi | SOT-23-3 | ≤100 | ≤0.2 | 0.75/–/1.1 | ≤3 | ≤1.6 |  | 10/11 | 0 |
+| `MMBD914LT1G` | onsemi | SOT-23-3 | ≤100 | ≤0.2 | ≤1 | ≤5 | ≤1 |  | 10/11 | 0 |
+| `MMDL914T1G` | onsemi | SOD-323 | ≤100 | ≤0.2 | ≤1 | ≤5 | ≤1.8 |  | 10/11 | 0 |
+| `MMSD301T1G` | onsemi | SOD-123 | ≤30 | ≤0.2 | –/0.52/0.6 | –/0.013/0.2 |  |  | 8/11 | 0 |
+| `MMSD4148T1G` | onsemi | SOD-123 | ≤100 | ≤0.2 | ≤1 | ≤5 | ≤1 |  | 11/11 | 0 |
+| `MMSD701T1G` | onsemi | SOD-123 | ≤70 | ≤0.2 | –/0.7/1 | –/0.009/0.2 |  |  | 8/11 | 0 |
+| `MMSD914T1G` | onsemi | SOD-123 | ≤100 | ≤0.2 | ≤1 | ≤5 | ≤1 |  | 10/11 | 0 |
+| `MRA4004T3G` | onsemi | SMA | ≤400 | ≤1 | ≤1.1 | ≤10 | ≤30 |  | 11/11 | 0 |
+| `MRA4007T3G` | onsemi | SMA | ≤1000 | ≤1 | ≤1.1 | ≤10 | ≤30 |  | 11/11 | 0 |
+| `MUR110G` | onsemi | DO-41 axial | ≤100 | ≤1 | ≤0.875 | ≤2 | ≤35 |  | 10/11 | 0 |
+| `MUR120G` | onsemi | DO-41 axial | ≤200 | ≤1 | ≤0.875 | ≤2 | ≤35 |  | 10/11 | 0 |
+| `MUR140RLG` | onsemi | DO-41 axial | ≤400 | ≤1 | ≤1.25 | ≤5 | ≤35 |  | 10/11 | 0 |
+| `MUR160G` | onsemi | DO-41 axial | ≤600 | ≤1 | ≤1.25 | ≤5 | ≤35 |  | 10/11 | 0 |
+| `MUR410G` | onsemi | DO-201AD axial | ≤100 | ≤4 | ≤0.89 | ≤5 | ≤125 |  | 11/11 | 0 |
+| `MUR420G` | onsemi | DO-201AD axial | ≤200 | ≤4 | ≤0.89 | ≤5 | ≤125 |  | 11/11 | 0 |
+| `MUR460G` | onsemi | DO-201AD axial | ≤600 | ≤4 | ≤1.28 | ≤10 | ≤110 |  | 11/11 | 0 |
+| `MURA105T3G` | onsemi | SMA | ≤50 | ≤1 | ≤0.875 | ≤2 | ≤50 |  | 11/11 | 0 |
+| `MURA110T3G` | onsemi | SMA | ≤100 | ≤1 | ≤0.875 | ≤2 | ≤50 |  | 11/11 | 0 |
+| `MURA115T3G` | onsemi | SMA | ≤150 | ≤1 | ≤0.875 | ≤2 | ≤40 |  | 11/11 | 0 |
+| `MURA120T3G` | onsemi | SMA | ≤200 | ≤1 | ≤0.875 | ≤2 | ≤40 |  | 11/11 | 0 |
+| `MURA160T3G` | onsemi | SMA | ≤600 | ≤1 | ≤1.25 | ≤5 | ≤30 |  | 11/11 | 1 |
+| `MURA205T3G` | onsemi | SMA | ≤50 | ≤2 | ≤0.94 | ≤2 | ≤50 |  | 11/11 | 0 |
+| `MURA210T3G` | onsemi | SMA | ≤100 | ≤2 | ≤0.94 | ≤2 | ≤50 |  | 11/11 | 0 |
+| `MURA230T3G` | onsemi | SMA | ≤300 | ≤2 | ≤1.3 | ≤5 | ≤35 |  | 11/11 | 0 |
+| `MURA240T3G` | onsemi | SMA | ≤400 | ≤2 | ≤1.3 | ≤5 | ≤35 |  | 11/11 | 0 |
+| `MURA260T3G` | onsemi | SMA | ≤600 | ≤2 | ≤1.45 | ≤5 | ≤30 |  | 11/11 | 0 |
+| `MURB1620CTT4G` | onsemi | D2PAK | ≤200 | ≤8 | ≤0.975 | ≤5 | ≤100 |  | 11/11 | 0 |
+| `MURB1660CTT4G` | onsemi | D2PAK | ≤600 | ≤8 | ≤1.5 | ≤10 | ≤100 |  | 11/11 | 1 |
+| `MURD320T4G` | onsemi | DPAK | ≤200 | ≤3 | ≤0.95 | ≤5 | ≤75 |  | 11/11 | 0 |
+| `MURD620CTT4G` | onsemi | DPAK | ≤200 | ≤3 | ≤1 | ≤5 | ≤50 |  | 11/11 | 0 |
+| `MURS105T3G` | onsemi | SMB | ≤50 | ≤1 | ≤0.875 | ≤2 | ≤35 |  | 11/11 | 0 |
+| `MURS110T3G` | onsemi | SMB | ≤100 | ≤1 | ≤0.875 | ≤2 | ≤35 |  | 11/11 | 0 |
 | `MURS120T3G` | onsemi | SMB | ≤200 | ≤1 | ≤0.875 | ≤2 | ≤35 | extended C36610 | 11/11 | 1 |
+| `MURS140T3G` | onsemi | SMB | ≤400 | ≤1 | ≤1.25 | ≤5 | ≤35 |  | 11/11 | 1 |
+| `MURS160T3G` | onsemi | SMB | ≤600 | ≤1 | ≤1.25 | ≤5 | ≤35 |  | 11/11 | 0 |
+| `MURS220T3G` | onsemi | SMB | ≤200 | ≤2 | ≤0.95 | ≤2 | ≤40 |  | 11/11 | 1 |
+| `MURS230T3G` | onsemi | SMB | ≤300 | ≤2 | ≤1.3 | ≤5 | ≤35 |  | 11/11 | 1 |
+| `MURS240T3G` | onsemi | SMB | ≤400 | ≤2 | ≤1.3 | ≤5 | ≤35 |  | 11/11 | 1 |
+| `MURS260T3G` | onsemi | SMB | ≤600 | ≤2 | ≤1.45 | ≤5 | ≤35 |  | 11/11 | 0 |
+| `MURS320T3G` | onsemi | SMC | ≤200 | ≤3 | ≤0.875 | ≤5 | ≤100 |  | 11/11 | 0 |
+| `MURS340T3G` | onsemi | SMC | ≤400 | ≤3 | ≤1.25 | ≤10 | ≤100 |  | 11/11 | 1 |
+| `MURS360T3G` | onsemi | SMC | ≤600 | ≤3 | ≤1.25 | ≤10 | ≤100 |  | 11/11 | 1 |
+| `NRVTS260ESFT1G` | onsemi | SOD-123FL | ≤60 | ≤2 | ≤0.65 | ≤12 | ≤50 |  | 11/11 | 0 |
+| `NSR0140P2T5G` | onsemi | SOD-923 | ≤40 | ≤0.07 | –/0.28/0.35 | –/0.3/0.5 | ≤0.5 |  | 10/11 | 0 |
+| `NSR0240P2T5G` | onsemi | SOD-923 | ≤40 | ≤0.2 | –/0.54/0.6 | –/0.8/5 | ≤2 |  | 10/11 | 0 |
 | `NSR0320MW2T1G` | onsemi | SOD-323 | ≤23 | ≤1 | –/0.45/0.5 | –/10/50 | ≤5 |  | 10/11 | 1 |
+| `NSR05F40NXT5G` | onsemi | DSN2 | ≤40 | ≤0.5 | –/0.42/0.46 | ≤75 | ≤10 |  | 11/11 | 0 |
+| `NSR1020MW2T1G` | onsemi | SOD-323 | ≤20 | ≤1 | ≤0.54 | ≤40 | ≤5 |  | 10/11 | 0 |
+| `NSR20F30NXT5G` | onsemi | 0603 | ≤30 | ≤2 | ≤0.48 | ≤150 | ≤28 |  | 10/11 | 0 |
+| `NSR20F40NXT5G` | onsemi | 0603 | ≤40 | ≤2 | ≤0.55 | ≤150 | ≤28 |  | 10/11 | 0 |
+| `NTS10100EMFST1G` | onsemi | SO-8FL | ≤100 | ≤10 | –/0.65/0.72 | –/5/50 | ≤200 |  | 11/11 | 0 |
+| `NTS12120EMFST1G` | onsemi | SO-8FL | ≤120 | ≤12 | –/0.735/0.83 | –/3.75/55 | ≤200 |  | 11/11 | 0 |
+| `NTSAF545T3G` | onsemi | SMA-FL | ≤45 | ≤5 | –/0.485/0.6 | –/3.5/9.5 | ≤100 |  | 11/11 | 0 |
+| `RB520S30T1G` | onsemi | SOD-523 | ≤30 | ≤0.2 | ≤0.6 | ≤1 | ≤0.6 |  | 10/11 | 0 |
 | `RB521S30T1G` | onsemi | SOD-523 | ≤30 | ≤0.2 | ≤0.5 | ≤30 | ≤1 |  | 10/11 | 1 |
+| `RB751S40T1G` | onsemi | SOD-523 | ≤40 | ≤0.03 | –/0.28/0.37 | –/0.3/0.5 | ≤0.5 |  | 10/11 | 0 |
+| `RB751V40T1G` | onsemi | SOD-323 | ≤40 | ≤0.03 | –/0.28/0.37 | –/0.3/0.5 | ≤0.5 |  | 10/11 | 0 |
 | `S1G` | onsemi | SMA | ≤400 | ≤1 | ≤1.1 | ≤1 | ≤30 |  | 11/11 | 0 |
 | `S1J` | onsemi | SMA | ≤600 | ≤1 | ≤1.1 | ≤1 | ≤30 |  | 11/11 | 0 |
 | `S1M` | onsemi | SMA | ≤1000 | ≤1 | ≤1.1 | ≤1 | ≤30 |  | 11/11 | 0 |
+| `SBRB1045T4G` | onsemi | D2PAK | ≤45 | ≤10 | ≤0.84 | ≤100 | ≤150 |  | 11/11 | 0 |
 | `SS16T3G` | onsemi | SMA | ≤60 | ≤1 | ≤0.72 | ≤200 | ≤40 |  | 11/11 | 1 |
+| `SS24FL` | onsemi | SOD-123FL | ≤40 | ≤2 | ≤0.55 | ≤100 | ≤50 |  | 11/11 | 0 |
 | `SS24T3G` | onsemi | SMB | ≤40 | ≤2 | ≤0.5 | ≤400 | ≤75 |  | 11/11 | 0 |
+| `1N4148W` | Panjit | SOD-123 | ≤100 | ≤0.2 | ≤1.25 | ≤2.5 | ≤4 |  | 11/11 | 0 |
+| `BAL99` | Panjit | SOT-23 | ≤100 | ≤0.15 | ≤1.25 | ≤2.5 | ≤4 |  | 11/11 | 0 |
+| `BAS16` | Panjit | SOT-23 | ≤100 | ≤0.25 | ≤0.855 | ≤1 | ≤2 |  | 11/11 | 0 |
+| `BAS19` | Panjit | SOT-23 | ≤120 | ≤0.2 | ≤1 | ≤1 | ≤2.5 |  | 11/11 | 0 |
+| `BAS20` | Panjit | SOT-23 | ≤200 | ≤0.2 | ≤1 | ≤1 | ≤2.5 |  | 11/11 | 0 |
+| `BAS21` | Panjit | SOT-23 | ≤250 | ≤0.2 | ≤1 | ≤1 | ≤2.5 |  | 11/11 | 0 |
+| `BAT54` | Panjit | SOT-23 | ≤30 | ≤0.2 | ≤0.6 | ≤2 | ≤0.6 |  | 11/11 | 0 |
+| `BAT54A` | Panjit | SOT-23 | ≤30 | ≤0.2 | ≤0.6 | ≤2 | ≤0.6 |  | 11/11 | 0 |
+| `BAT54AW` | Panjit | SOT-323 | ≤30 | ≤0.2 | ≤0.6 | ≤2 | ≤0.6 |  | 11/11 | 0 |
+| `BAT54C` | Panjit | SOT-23 | ≤30 | ≤0.2 | ≤0.6 | ≤2 | ≤0.6 |  | 11/11 | 0 |
+| `BAT54CW` | Panjit | SOT-323 | ≤30 | ≤0.2 | ≤0.6 | ≤2 | ≤0.6 |  | 11/11 | 0 |
+| `BAT54S` | Panjit | SOT-23 | ≤30 | ≤0.2 | ≤0.6 | ≤2 | ≤0.6 |  | 11/11 | 0 |
+| `BAT54SW` | Panjit | SOT-323 | ≤30 | ≤0.2 | ≤0.6 | ≤2 | ≤0.6 |  | 11/11 | 0 |
+| `BAT54W` | Panjit | SOT-323 | ≤30 | ≤0.2 | ≤0.6 | ≤2 | ≤0.6 |  | 11/11 | 0 |
+| `BAT54WS` | Panjit | SOD-323 | ≤30 | ≤0.2 | ≤0.6 | ≤2 | ≤1 |  | 11/11 | 0 |
+| `ES2C` | Panjit | SMA | ≤150 | ≤2 | ≤0.95 | ≤1 | ≤50 |  | 11/11 | 0 |
+| `MMBD4148` | Panjit | SOT-23 | ≤100 | ≤0.15 | ≤1.25 | ≤2.5 | ≤4 |  | 10/11 | 0 |
+| `MMBD4448` | Panjit | SOT-23 | ≤100 | ≤0.15 | ≤1 | ≤2.5 | ≤4 |  | 10/11 | 0 |
+| `RS1A` | Panjit | SMA | ≤50 | ≤1 | ≤1.3 | ≤1 | ≤30 |  | 11/11 | 0 |
+| `RS1B` | Panjit | SMA | ≤100 | ≤1 | ≤1.3 | ≤1 | ≤30 |  | 11/11 | 0 |
+| `RS1K` | Panjit | SMA | ≤800 | ≤1 | ≤1.3 | ≤1 | ≤30 |  | 11/11 | 0 |
+| `S1A` | Panjit | SMB | ≤50 | ≤1 | ≤1.1 | ≤1 | ≤30 |  | 11/11 | 0 |
+| `S2A` | Panjit | SMB | ≤50 | ≤2 | ≤1.1 | ≤1 | ≤60 |  | 11/11 | 0 |
+| `S2B` | Panjit | SMB | ≤100 | ≤2 | ≤1.1 | ≤1 | ≤60 |  | 11/11 | 0 |
+| `S2K` | Panjit | SMB | ≤800 | ≤2 | ≤1.1 | ≤1 | ≤60 |  | 11/11 | 0 |
+| `S3A` | Panjit | SMC | ≤50 | ≤3 | ≤1.2 | ≤1 | ≤200 |  | 11/11 | 0 |
+| `S3B` | Panjit | SMC | ≤100 | ≤3 | ≤1.2 | ≤1 | ≤200 |  | 11/11 | 0 |
+| `S3K` | Panjit | SMC | ≤800 | ≤3 | ≤1.2 | ≤1 | ≤200 |  | 11/11 | 0 |
+| `SD103AW` | Panjit | SOD-123 | ≤40 | ≤0.35 | ≤0.6 | ≤5 | ≤2 |  | 11/11 | 0 |
+| `SD103BW` | Panjit | SOD-123 | ≤30 | ≤0.35 | ≤0.6 | ≤5 | ≤2 |  | 11/11 | 0 |
+| `SD103CW` | Panjit | SOD-123 | ≤20 | ≤0.35 | ≤0.6 | ≤5 | ≤2 |  | 11/11 | 0 |
+| `SK32` | Panjit | SMC | ≤20 | ≤3 | ≤0.5 | ≤200 | ≤100 |  | 9/11 | 0 |
+| `SK33` | Panjit | SMC | ≤30 | ≤3 | ≤0.5 | ≤200 | ≤100 |  | 9/11 | 0 |
+| `SK34` | Panjit | SMC | ≤40 | ≤3 | ≤0.5 | ≤200 | ≤100 |  | 9/11 | 0 |
+| `SS1040FL_R1_00001` | PANJIT | SOD-123FL | ≤40 | ≤1 | ≤0.55 | ≤30 | ≤40 |  | 11/11 | 0 |
+| `US1A` | Panjit | SMA | ≤50 | ≤1 | ≤1 | ≤1 | ≤30 |  | 11/11 | 0 |
+| `US1B` | Panjit | SMA | ≤100 | ≤1 | ≤1 | ≤1 | ≤30 |  | 11/11 | 0 |
+| `US1K` | Panjit | SMA | ≤800 | ≤1 | ≤1.7 | ≤1 | ≤30 |  | 11/11 | 0 |
 | `RBR3MM40BTR` | ROHM | SOD-123FL | ≤40 | ≤3 | ≤0.58 | ≤100 | ≤30 | extended C5336650 | 10/11 | 1 |
+| `SCS205KG` | ROHM | TO-220-2 | ≤1200 | ≤5 | –/1.4/1.6 | –/5/100 | ≤23 |  | 10/11 | 0 |
+| `SCS206AG` | ROHM | TO-220-2 | ≤650 | ≤6 | –/1.35/1.55 | –/1.2/120 | ≤23 |  | 10/11 | 0 |
+| `SCS206AJ` | ROHM | TO-263-3 | ≤650 | ≤6 | –/1.35/1.55 | –/1.2/120 | ≤23 |  | 10/11 | 0 |
+| `SCS208AG` | ROHM | TO-220-2 | ≤650 | ≤8 | –/1.35/1.55 | –/1.6/160 | ≤30 |  | 10/11 | 0 |
+| `SCS210AG` | ROHM | TO-220-2 | ≤650 | ≤10 | –/1.35/1.55 | –/2/200 | ≤38 |  | 10/11 | 0 |
+| `SCS210AJ` | ROHM | TO-263-3 | ≤650 | ≤10 | –/1.35/1.55 | –/2/200 | ≤38 |  | 10/11 | 0 |
+| `SCS210KG` | ROHM | TO-220-2 | ≤1200 | ≤10 | –/1.4/1.6 | –/10/200 | ≤42 |  | 10/11 | 0 |
+| `SCS212AG` | ROHM | TO-220-2 | ≤650 | ≤12 | –/1.35/1.55 | –/2.4/240 | ≤43 |  | 10/11 | 0 |
+| `SCS220AG` | ROHM | TO-220-2 | ≤650 | ≤20 | –/1.35/1.55 | –/4/400 | ≤68 |  | 10/11 | 0 |
+| `SCS220KG` | ROHM | TO-220-2 | ≤1200 | ≤20 | –/1.4/1.6 | –/20/400 | ≤79 |  | 10/11 | 0 |
+| `SCS304AH` | ROHM | TO-220-2 | ≤650 | ≤4 | –/1.35/1.5 | –/0.012/20 | ≤27 |  | 10/11 | 0 |
+| `SCS306AG` | ROHM | TO-220-2 | ≤650 | ≤6 | –/1.35/1.5 | –/0.018/30 | ≤47 |  | 10/11 | 0 |
+| `SCS306AH` | ROHM | TO-220-2 | ≤650 | ≤6 | –/1.35/1.5 | –/0.018/30 | ≤47 |  | 10/11 | 0 |
+| `SCS306AM` | ROHM | TO-220-2 full pack | ≤650 | ≤6 | –/1.35/1.5 | –/0.018/30 | ≤47 |  | 10/11 | 0 |
+| `SCS308AH` | ROHM | TO-220-2 | ≤650 | ≤8 | –/1.35/1.5 | –/0.024/40 | ≤67 |  | 10/11 | 0 |
+| `SCS310AH` | ROHM | TO-220-2 | ≤650 | ≤10 | –/1.35/1.5 | –/0.03/50 | ≤82 |  | 10/11 | 0 |
+| `SCS310AJ` | ROHM | TO-263-3 | ≤650 | ≤10 | –/1.35/1.5 | –/0.03/50 | ≤82 |  | 10/11 | 0 |
+| `RB060M-30G` | SHIKUES | SOD-123FL | ≤30 | ≤2 | ≤0.55 | ≤500 | ≤50 |  | 11/11 | 0 |
+| `RB060M-40G` | SHIKUES | SOD-123FL | ≤40 | ≤2 | ≤0.55 | ≤500 | ≤50 |  | 11/11 | 0 |
+| `RB060M-60G` | SHIKUES | SOD-123FL | ≤60 | ≤2 | ≤0.7 | ≤500 | ≤50 |  | 11/11 | 0 |
 | `1N5711` | STMicroelectronics | DO-35 axial | ≤70 | ≤0.015 | ≤1 | ≤0.2 |  |  | 10/11 | 0 |
 | `BAT20JFILM` | STMicroelectronics | SOD-323 | ≤23 | ≤1 | –/0.54/0.62 | –/3/12 | ≤5 |  | 11/11 | 0 |
+| `BAT48JFILM` | STMicroelectronics | SOD-323 | ≤40 | ≤0.35 | ≤0.75 | ≤25 | ≤2 |  | 11/11 | 0 |
+| `BAT48ZFILM` | STMicroelectronics | SOD-123 | ≤40 | ≤0.35 | ≤0.75 | ≤25 | ≤2 |  | 11/11 | 0 |
 | `STPS2L40U` | STMicroelectronics | SMB | ≤40 | ≤2 | ≤0.43 | ≤220 | ≤75 | extended C169095 | 10/11 | 0 |
 | `STPS3L40S` | STMicroelectronics | SMC | ≤40 | ≤3 | ≤0.5 | ≤100 | ≤75 | extended C167445 | 10/11 | 0 |
+| `STPSC10065D` | STMicroelectronics | TO-220-2 | ≤650 | ≤10 | –/1.3/1.45 | –/7/130 | ≤48 |  | 8/11 | 0 |
+| `STPSC6H065B-TR` | STMicroelectronics | TO-252-2 | ≤650 | ≤6 | –/1.56/1.75 | –/5/60 | ≤60 |  | 11/11 | 0 |
+| `STPSC6H065D` | STMicroelectronics | TO-220-2 | ≤650 | ≤6 | –/1.56/1.75 | –/5/60 | ≤60 |  | 11/11 | 0 |
+| `STPSC6H065DI` | STMicroelectronics | TO-220-2 insulated | ≤650 | ≤6 | –/1.56/1.75 | –/5/60 | ≤60 |  | 11/11 | 0 |
+| `STPSC6H065G-TR` | STMicroelectronics | TO-263-2 | ≤650 | ≤6 | –/1.56/1.75 | –/5/60 | ≤60 |  | 11/11 | 0 |
+| `STPSC8H065B-TR` | STMicroelectronics | TO-252-2 | ≤650 | ≤8 | –/1.56/1.75 | –/7/80 | ≤75 |  | 11/11 | 0 |
+| `STPSC8H065D` | STMicroelectronics | TO-220-2 | ≤650 | ≤8 | –/1.56/1.75 | –/7/80 | ≤75 |  | 11/11 | 0 |
+| `STPSC8H065DI` | STMicroelectronics | TO-220-2 insulated | ≤650 | ≤8 | –/1.56/1.75 | –/7/80 | ≤75 |  | 11/11 | 0 |
+| `STPSC8H065G-TR` | STMicroelectronics | TO-263-2 | ≤650 | ≤8 | –/1.56/1.75 | –/7/80 | ≤75 |  | 11/11 | 0 |
+| `1N4002G A0G` | Taiwan Semiconductor | DO-41 axial | ≤100 | ≤1 | ≤1 | ≤5 | ≤30 |  | 10/11 | 0 |
+| `1N4004G A0G` | Taiwan Semiconductor | DO-41 axial | ≤400 | ≤1 | ≤1 | ≤5 | ≤30 |  | 10/11 | 0 |
+| `1N4007G A0G` | Taiwan Semiconductor | DO-41 axial | ≤1000 | ≤1 | ≤1 | ≤5 | ≤30 |  | 10/11 | 0 |
+| `1N5401G` | Taiwan Semiconductor | DO-201AD axial | ≤100 | ≤3 | ≤1.1 | ≤5 | ≤125 |  | 10/11 | 0 |
+| `1N5404G` | Taiwan Semiconductor | DO-201AD axial | ≤400 | ≤3 | ≤1 | ≤5 | ≤125 |  | 10/11 | 0 |
+| `1N5408G` | Taiwan Semiconductor | DO-201AD axial | ≤1000 | ≤3 | ≤1 | ≤5 | ≤125 |  | 10/11 | 0 |
+| `1N5817` | Taiwan Semiconductor | DO-41 axial | ≤20 | ≤1 | ≤0.45 | ≤1000 | ≤30 |  | 10/11 | 0 |
+| `1N5818` | Taiwan Semiconductor | DO-41 axial | ≤30 | ≤1 | ≤0.55 | ≤1000 | ≤30 |  | 10/11 | 0 |
+| `1N5819` | Taiwan Semiconductor | DO-41 axial | ≤40 | ≤1 | ≤0.6 | ≤1000 | ≤30 |  | 10/11 | 0 |
+| `1N5820` | Taiwan Semiconductor | DO-201AD axial | ≤20 | ≤3 | ≤0.475 | ≤500 | ≤70 |  | 10/11 | 0 |
+| `1N5821` | Taiwan Semiconductor | DO-201AD axial | ≤30 | ≤3 | ≤0.5 | ≤500 | ≤70 |  | 10/11 | 0 |
+| `1N5822` | Taiwan Semiconductor | DO-201AD axial | ≤40 | ≤3 | ≤0.525 | ≤500 | ≤70 |  | 10/11 | 0 |
+| `B0520LW RHG` | Taiwan Semiconductor | SOD-123 | ≤20 | ≤0.5 | ≤0.385 | ≤250 | ≤5.5 |  | 9/11 | 0 |
+| `B0530W RHG` | Taiwan Semiconductor | SOD-123 | ≤30 | ≤0.5 | ≤0.43 | ≤130 | ≤5.5 |  | 9/11 | 0 |
+| `B0540W RHG` | Taiwan Semiconductor | SOD-123 | ≤40 | ≤0.5 | ≤0.51 | ≤20 | ≤5.5 |  | 9/11 | 0 |
+| `BAS16 RFG` | Taiwan Semiconductor | SOT-23 | ≤75 | ≤0.15 | ≤1.25 | ≤1 | ≤2 |  | 10/11 | 0 |
+| `BAS21 RFG` | Taiwan Semiconductor | SOT-23 | ≤250 | ≤0.2 | ≤1.25 | ≤0.1 | ≤1 |  | 8/11 | 0 |
+| `BAS21S RFG` | Taiwan Semiconductor | SOT-23 | ≤250 | ≤0.2 | ≤1.25 | ≤0.1 | ≤1 |  | 8/11 | 0 |
+| `BAS40 RFG` | Taiwan Semiconductor | SOT-23 | ≤40 | ≤0.2 | ≤1 | ≤0.2 | ≤0.6 |  | 10/11 | 0 |
+| `BAS40-04 RFG` | Taiwan Semiconductor | SOT-23 | ≤40 | ≤0.2 | ≤1 | ≤0.2 | ≤0.6 |  | 10/11 | 0 |
+| `BAS40-05 RFG` | Taiwan Semiconductor | SOT-23 | ≤40 | ≤0.2 | ≤1 | ≤0.2 | ≤0.6 |  | 10/11 | 0 |
+| `BAS40-06 RFG` | Taiwan Semiconductor | SOT-23 | ≤40 | ≤0.2 | ≤1 | ≤0.2 | ≤0.6 |  | 10/11 | 0 |
+| `BAS70 RFG` | Taiwan Semiconductor | SOT-23 | ≤70 | ≤0.07 | ≤1 | ≤0.1 | ≤0.1 |  | 10/11 | 0 |
+| `BAS70-04 RFG` | Taiwan Semiconductor | SOT-23 | ≤70 | ≤0.07 | ≤1 | ≤0.1 | ≤0.1 |  | 10/11 | 0 |
+| `BAS70-05 RFG` | Taiwan Semiconductor | SOT-23 | ≤70 | ≤0.07 | ≤1 | ≤0.1 | ≤0.1 |  | 10/11 | 0 |
+| `BAS70-06 RFG` | Taiwan Semiconductor | SOT-23 | ≤70 | ≤0.07 | ≤1 | ≤0.1 | ≤0.1 |  | 10/11 | 0 |
+| `BAT42W RHG` | Taiwan Semiconductor | SOD-123 | ≤30 | ≤0.2 | ≤1 | ≤0.5 | ≤4 |  | 10/11 | 0 |
+| `BAT43W RHG` | Taiwan Semiconductor | SOD-123 | ≤30 | ≤0.2 | ≤1 | ≤0.5 | ≤4 |  | 10/11 | 0 |
+| `BAT54 RFG` | Taiwan Semiconductor | SOT-23 | ≤30 | ≤0.2 | ≤1 | ≤2 | ≤0.6 |  | 10/11 | 0 |
+| `BAT54A RFG` | Taiwan Semiconductor | SOT-23 | ≤30 | ≤0.2 | ≤1 | ≤2 | ≤0.6 |  | 10/11 | 0 |
+| `BAT54C RFG` | Taiwan Semiconductor | SOT-23 | ≤30 | ≤0.2 | ≤1 | ≤2 | ≤0.6 |  | 10/11 | 0 |
+| `BAT54S RFG` | Taiwan Semiconductor | SOT-23 | ≤30 | ≤0.2 | ≤1 | ≤2 | ≤0.6 |  | 10/11 | 0 |
+| `BAV21W RHG` | Taiwan Semiconductor | SOD-123F | ≤250 | ≤0.2 | ≤1.25 | ≤0.1 | ≤1 |  | 9/11 | 0 |
+| `BAV70 RFG` | Taiwan Semiconductor | SOT-23 | ≤70 | ≤0.2 | ≤1.25 | ≤2.5 | ≤0.5 |  | 8/11 | 0 |
+| `BAV99 RFG` | Taiwan Semiconductor | SOT-23 | ≤70 | ≤0.2 | ≤1.25 | ≤2.5 | ≤0.5 |  | 8/11 | 0 |
+| `BAW56 RFG` | Taiwan Semiconductor | SOT-23 | ≤70 | ≤0.2 | ≤1.25 | ≤2.5 | ≤0.5 |  | 8/11 | 0 |
+| `ES1F` | Taiwan Semiconductor | SMA | ≤300 | ≤1 | ≤1.3 | ≤5 | ≤30 |  | 10/11 | 0 |
+| `ES1H` | Taiwan Semiconductor | SMA | ≤500 | ≤1 | ≤1.7 | ≤5 | ≤30 |  | 10/11 | 0 |
+| `ES2D` | Taiwan Semiconductor | SMB | ≤200 | ≤2 | ≤0.95 | ≤10 | ≤50 |  | 10/11 | 0 |
+| `ES2G` | Taiwan Semiconductor | SMB | ≤400 | ≤2 | ≤1.3 | ≤10 | ≤50 |  | 10/11 | 0 |
+| `ES2J` | Taiwan Semiconductor | SMB | ≤600 | ≤2 | ≤1.7 | ≤10 | ≤50 |  | 10/11 | 0 |
+| `ES3D` | Taiwan Semiconductor | SMC | ≤200 | ≤3 | ≤0.95 | ≤10 | ≤100 |  | 10/11 | 0 |
+| `ES3G` | Taiwan Semiconductor | SMC | ≤400 | ≤3 | ≤1.3 | ≤10 | ≤100 |  | 10/11 | 0 |
+| `ES3J` | Taiwan Semiconductor | SMC | ≤600 | ≤3 | ≤1.7 | ≤10 | ≤100 |  | 10/11 | 0 |
+| `FR104G` | Taiwan Semiconductor | DO-41 axial | ≤400 | ≤1 | ≤1.3 | ≤5 | ≤30 |  | 10/11 | 0 |
+| `FR105G` | Taiwan Semiconductor | DO-41 axial | ≤600 | ≤1 | ≤1.3 | ≤5 | ≤30 |  | 10/11 | 0 |
+| `FR107G` | Taiwan Semiconductor | DO-41 axial | ≤1000 | ≤1 | ≤1.3 | ≤5 | ≤30 |  | 10/11 | 0 |
+| `HER103G` | Taiwan Semiconductor | DO-41 axial | ≤200 | ≤1 | ≤1 | ≤5 | ≤30 |  | 10/11 | 0 |
+| `HER105G` | Taiwan Semiconductor | DO-41 axial | ≤400 | ≤1 | ≤1.3 | ≤5 | ≤30 |  | 10/11 | 0 |
+| `HER108G` | Taiwan Semiconductor | DO-41 axial | ≤1000 | ≤1 | ≤1.7 | ≤5 | ≤30 |  | 10/11 | 0 |
+| `HER303G` | Taiwan Semiconductor | DO-201AD axial | ≤200 | ≤3 | ≤1 | ≤10 | ≤125 |  | 10/11 | 0 |
+| `HER305G` | Taiwan Semiconductor | DO-201AD axial | ≤400 | ≤3 | ≤1.3 | ≤10 | ≤125 |  | 10/11 | 0 |
+| `HER308G` | Taiwan Semiconductor | DO-201AD axial | ≤1000 | ≤3 | ≤1.7 | ≤10 | ≤125 |  | 10/11 | 0 |
+| `MUR160` | Taiwan Semiconductor | DO-15 axial | ≤600 | ≤1 | ≤1.25 | ≤5 | ≤35 |  | 11/11 | 0 |
+| `MUR190` | Taiwan Semiconductor | DO-15 axial | ≤900 | ≤1 | ≤1.7 | ≤5 | ≤35 |  | 10/11 | 0 |
+| `MUR420` | Taiwan Semiconductor | DO-201AD axial | ≤200 | ≤4 | ≤0.89 | ≤5 | ≤125 |  | 10/11 | 0 |
+| `MUR440` | Taiwan Semiconductor | DO-201AD axial | ≤400 | ≤4 | ≤1.28 | ≤10 | ≤125 |  | 10/11 | 0 |
+| `MUR460` | Taiwan Semiconductor | DO-201AD axial | ≤600 | ≤4 | ≤1.28 | ≤10 | ≤125 |  | 10/11 | 0 |
+| `RS1D` | Taiwan Semiconductor | SMA | ≤200 | ≤1 | ≤1.3 | ≤5 | ≤30 |  | 10/11 | 0 |
+| `RS1G` | Taiwan Semiconductor | SMA | ≤400 | ≤1 | ≤1.3 | ≤5 | ≤30 |  | 10/11 | 0 |
+| `RS1J` | Taiwan Semiconductor | SMA | ≤600 | ≤1 | ≤1.3 | ≤5 | ≤30 |  | 10/11 | 0 |
+| `RS1M` | Taiwan Semiconductor | SMA | ≤1000 | ≤1 | ≤1.3 | ≤5 | ≤30 |  | 10/11 | 0 |
+| `RS2D` | Taiwan Semiconductor | SMB | ≤200 | ≤2 | ≤1.3 | ≤5 | ≤50 |  | 10/11 | 0 |
+| `RS2G` | Taiwan Semiconductor | SMB | ≤400 | ≤2 | ≤1.3 | ≤5 | ≤50 |  | 10/11 | 0 |
+| `RS2J` | Taiwan Semiconductor | SMB | ≤600 | ≤2 | ≤1.3 | ≤5 | ≤50 |  | 10/11 | 0 |
+| `RS2M` | Taiwan Semiconductor | SMB | ≤1000 | ≤2 | ≤1.3 | ≤5 | ≤50 |  | 10/11 | 0 |
+| `RS3D` | Taiwan Semiconductor | SMC | ≤200 | ≤3 | ≤1.3 | ≤10 | ≤100 |  | 10/11 | 0 |
+| `RS3G` | Taiwan Semiconductor | SMC | ≤400 | ≤3 | ≤1.3 | ≤10 | ≤100 |  | 10/11 | 0 |
+| `RS3J` | Taiwan Semiconductor | SMC | ≤600 | ≤3 | ≤1.3 | ≤10 | ≤100 |  | 10/11 | 0 |
+| `RS3M` | Taiwan Semiconductor | SMC | ≤1000 | ≤3 | ≤1.3 | ≤10 | ≤100 |  | 10/11 | 0 |
+| `S1B` | Taiwan Semiconductor | SMA | ≤100 | ≤1 | ≤1.1 | ≤1 | ≤40 |  | 10/11 | 0 |
+| `S1D` | Taiwan Semiconductor | SMA | ≤200 | ≤1 | ≤1.1 | ≤1 | ≤40 |  | 10/11 | 0 |
+| `S1K` | Taiwan Semiconductor | SMA | ≤800 | ≤1 | ≤1.1 | ≤1 | ≤40 |  | 10/11 | 0 |
+| `S2D` | Taiwan Semiconductor | SMB | ≤200 | ≤2 | ≤1.15 | ≤1 | ≤50 |  | 10/11 | 0 |
+| `S2G` | Taiwan Semiconductor | SMB | ≤400 | ≤2 | ≤1.15 | ≤1 | ≤50 |  | 10/11 | 0 |
+| `S2J` | Taiwan Semiconductor | SMB | ≤600 | ≤2 | ≤1.15 | ≤1 | ≤50 |  | 10/11 | 0 |
+| `S2M` | Taiwan Semiconductor | SMB | ≤1000 | ≤2 | ≤1.15 | ≤1 | ≤50 |  | 10/11 | 0 |
+| `S3D` | Taiwan Semiconductor | SMC | ≤200 | ≤3 | ≤1.15 | ≤10 | ≤100 |  | 10/11 | 0 |
+| `S3G` | Taiwan Semiconductor | SMC | ≤400 | ≤3 | ≤1.15 | ≤10 | ≤100 |  | 10/11 | 0 |
+| `S3J` | Taiwan Semiconductor | SMC | ≤600 | ≤3 | ≤1.15 | ≤10 | ≤100 |  | 10/11 | 0 |
+| `S3M` | Taiwan Semiconductor | SMC | ≤1000 | ≤3 | ≤1.15 | ≤10 | ≤100 |  | 10/11 | 0 |
+| `SD103AW RHG` | Taiwan Semiconductor | SOD-123 | ≤40 | ≤0.35 | ≤0.6 | ≤5 |  |  | 9/11 | 0 |
+| `SD103BW RHG` | Taiwan Semiconductor | SOD-123 | ≤30 | ≤0.35 | ≤0.6 | ≤5 |  |  | 9/11 | 0 |
+| `SD103CW RHG` | Taiwan Semiconductor | SOD-123 | ≤20 | ≤0.35 | ≤0.6 | ≤5 |  |  | 9/11 | 0 |
+| `SS115` | Taiwan Semiconductor | SMA | ≤150 | ≤1 | ≤0.95 | ≤100 | ≤40 |  | 10/11 | 0 |
+| `SS19` | Taiwan Semiconductor | SMA | ≤90 | ≤1 | ≤0.8 | ≤100 | ≤40 |  | 10/11 | 0 |
+| `SS215` | Taiwan Semiconductor | SMB | ≤150 | ≤2 | ≤0.95 | ≤100 | ≤50 |  | 10/11 | 0 |
+| `SS25` | Taiwan Semiconductor | SMB | ≤50 | ≤2 | ≤0.7 | ≤400 | ≤50 |  | 10/11 | 0 |
+| `SS29` | Taiwan Semiconductor | SMB | ≤90 | ≤2 | ≤0.85 | ≤100 | ≤50 |  | 10/11 | 0 |
+| `SS315` | Taiwan Semiconductor | SMC | ≤150 | ≤3 | ≤0.95 | ≤100 | ≤75 |  | 10/11 | 0 |
+| `SS320` | Taiwan Semiconductor | SMC | ≤200 | ≤3 | ≤0.95 | ≤100 | ≤75 |  | 10/11 | 0 |
+| `SS39` | Taiwan Semiconductor | SMC | ≤90 | ≤3 | ≤0.85 | ≤100 | ≤75 |  | 10/11 | 0 |
+| `SSL32` | Taiwan Semiconductor | SMC | ≤20 | ≤3 | ≤0.41 | ≤200 | ≤100 |  | 10/11 | 0 |
+| `SSL33` | Taiwan Semiconductor | SMC | ≤30 | ≤3 | ≤0.41 | ≤200 | ≤100 |  | 10/11 | 0 |
+| `SSL34` | Taiwan Semiconductor | SMC | ≤40 | ≤3 | ≤0.41 | ≤500 | ≤100 |  | 10/11 | 0 |
+| `UF1D` | Taiwan Semiconductor | DO-41 axial | ≤200 | ≤1 | ≤1 | ≤5 | ≤30 |  | 10/11 | 0 |
+| `UF1G` | Taiwan Semiconductor | DO-41 axial | ≤400 | ≤1 | ≤1 | ≤5 | ≤30 |  | 10/11 | 0 |
+| `UF1M` | Taiwan Semiconductor | DO-41 axial | ≤1000 | ≤1 | ≤1.7 | ≤5 | ≤30 |  | 10/11 | 0 |
+| `UF4002` | Taiwan Semiconductor | DO-41 axial | ≤100 | ≤1 | ≤1 | ≤5 | ≤30 |  | 10/11 | 0 |
+| `UF4004` | Taiwan Semiconductor | DO-41 axial | ≤400 | ≤1 | ≤1 | ≤5 | ≤30 |  | 10/11 | 0 |
+| `UF4007` | Taiwan Semiconductor | DO-41 axial | ≤1000 | ≤1 | ≤1.7 | ≤5 | ≤30 |  | 10/11 | 0 |
+| `US1D` | Taiwan Semiconductor | SMA | ≤200 | ≤1 | ≤1 | ≤5 | ≤30 |  | 10/11 | 0 |
+| `US1G` | Taiwan Semiconductor | SMA | ≤400 | ≤1 | ≤1 | ≤5 | ≤30 |  | 10/11 | 0 |
+| `US1J` | Taiwan Semiconductor | SMA | ≤600 | ≤1 | ≤1.7 | ≤5 | ≤30 |  | 10/11 | 0 |
+| `US1M` | Taiwan Semiconductor | SMA | ≤1000 | ≤1 | ≤1.7 | ≤5 | ≤30 |  | 10/11 | 0 |
+| `CUS08F30` | Toshiba | SOD-323 | ≤30 | ≤0.8 | –/0.4/0.45 | ≤50 | ≤5 |  | 9/11 | 0 |
+| `CUS10S30` | Toshiba | SOD-323 | ≤30 | ≤1 | –/0.37/0.45 | –/200/500 | ≤5 |  | 9/11 | 0 |
+| `1N4148WS-G3-08` | Vishay | SOD-323 | ≤100 | ≤0.15 | ≤1 | ≤5 | ≤0.35 |  | 9/11 | 0 |
 | `BAT42` | Vishay | DO-35 | ≤30 | ≤0.2 | ≤1 | ≤0.5 | ≤4 |  | 10/11 | 0 |
 | `BAT43` | Vishay | DO-35 | ≤30 | ≤0.2 | ≤1 | ≤0.5 | ≤4 |  | 10/11 | 0 |
+| `ES3A-E3/57T` | Vishay | SMC | ≤50 | ≤3 | ≤0.9 | ≤10 | ≤100 |  | 11/11 | 0 |
+| `ES3B-E3/57T` | Vishay | SMC | ≤100 | ≤3 | ≤0.9 | ≤10 | ≤100 |  | 11/11 | 0 |
+| `ES3C-E3/57T` | Vishay | SMC | ≤150 | ≤3 | ≤0.9 | ≤10 | ≤100 |  | 11/11 | 0 |
+| `ES3D-E3/57T` | Vishay | SMC | ≤200 | ≤3 | ≤0.9 | ≤10 | ≤100 |  | 11/11 | 0 |
+| `ES3F-E3/57T` | Vishay | SMC | ≤300 | ≤3 | ≤1.1 | ≤10 | ≤100 |  | 11/11 | 0 |
+| `ES3G-E3/57T` | Vishay | SMC | ≤400 | ≤3 | ≤1.1 | ≤10 | ≤100 |  | 11/11 | 0 |
 | `LL4148` | Vishay | MiniMELF | ≤100 | ≤0.15 | –/0.86/1 | ≤5 | ≤2 |  | 10/11 | 0 |
+| `MSS1P5-M3/89A` | Vishay | MicroSMP | ≤50 | ≤1 | –/0.56/0.68 | –/20/150 | ≤25 |  | 11/11 | 0 |
+| `MSS1P6-M3/89A` | Vishay | MicroSMP | ≤60 | ≤1 | –/0.56/0.68 | –/20/150 | ≤25 |  | 11/11 | 0 |
+| `S1B-E3/61T` | Vishay | SMA | ≤100 | ≤1 | ≤1.1 | ≤1 | ≤40 |  | 11/11 | 0 |
+| `S1J-E3/61T` | Vishay | SMA | ≤600 | ≤1 | ≤1.1 | ≤1 | ≤40 |  | 11/11 | 0 |
+| `S1M-E3/61T` | Vishay | SMA | ≤1000 | ≤1 | ≤1.1 | ≤5 | ≤30 |  | 11/11 | 0 |
+| `S3G-E3/57T` | Vishay | SMC | ≤400 | ≤3 | ≤1.15 | ≤10 | ≤100 |  | 11/11 | 0 |
+| `S3M-E3/57T` | Vishay | SMC | ≤1000 | ≤3 | ≤1.15 | ≤10 | ≤100 |  | 11/11 | 0 |
+| `S5G-E3/57T` | Vishay | SMC | ≤400 | ≤5 | ≤1.15 | ≤10 | ≤100 |  | 11/11 | 0 |
+| `S5M-E3/57T` | Vishay | SMC | ≤1000 | ≤5 | ≤1.15 | ≤10 | ≤100 |  | 11/11 | 0 |
+| `SS12-E3/61T` | Vishay | SMA | ≤20 | ≤1 | ≤0.5 | ≤200 | ≤40 |  | 11/11 | 0 |
+| `SS13-E3/61T` | Vishay | SMA | ≤30 | ≤1 | ≤0.5 | ≤200 | ≤40 |  | 11/11 | 0 |
+| `SS14-E3/61T` | Vishay | SMA | ≤40 | ≤1 | ≤0.5 | ≤200 | ≤40 |  | 11/11 | 0 |
+| `SS15-E3/61T` | Vishay | SMA | ≤50 | ≤1 | ≤0.75 | ≤200 | ≤40 |  | 11/11 | 0 |
+| `SS16-E3/61T` | Vishay | SMA | ≤60 | ≤1 | ≤0.75 | ≤200 | ≤40 |  | 11/11 | 0 |
+| `UF4004-E3/54` | Vishay | DO-41 axial | ≤400 | ≤1 | ≤1 | ≤10 | ≤30 |  | 11/11 | 0 |
+| `UF4007-E3/54` | Vishay | DO-41 axial | ≤1000 | ≤1 | ≤1.7 | ≤10 | ≤30 |  | 11/11 | 0 |
+| `V1P6-M3/H` | Vishay | MicroSMP | ≤60 | ≤1 | –/0.52/0.6 | ≤150 | ≤25 |  | 11/11 | 0 |
+| `V1PM10-M3/H` | Vishay | MicroSMP | ≤100 | ≤1 | –/0.69/0.77 | ≤50 | ≤25 |  | 11/11 | 0 |
+| `VSSAF510-M3/H` | Vishay | SlimSMA | ≤100 | ≤5 | –/0.66/0.75 | ≤500 | ≤100 |  | 11/11 | 0 |
 | `SS2PH10-M3/84A` | Vishay General Semiconductor | SMP | ≤100 | ≤2 | –/0.77/0.8 | –/0.1/1 | ≤50 |  | 11/11 | 2 |
 | `SS34-E3/57T` | Vishay General Semiconductor | SMC | ≤40 | ≤3 | ≤0.5 | ≤500 | ≤100 | extended C13354 | 11/11 | 1 |
 | `SS36-E3/57T` | Vishay General Semiconductor | SMC | ≤60 | ≤3 | ≤0.75 | ≤500 | ≤100 | preferred C35722 | 11/11 | 2 |
@@ -4670,11 +8271,37 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `1N4148W-E3-08` | Vishay Semiconductors | SOD-123 | ≤100 | ≤0.25 | ≤1.2 | ≤1 | ≤0.5 |  | 11/11 | 0 |
 | `BAT46W-E3-08` | Vishay Semiconductors | SOD-123 | ≤100 | ≤0.2 | ≤1 | ≤5 | ≤0.75 |  | 11/11 | 0 |
 | `BAV21W-E3-08` | Vishay Semiconductors | SOD-123 | ≤250 | ≤0.2 | ≤1 | ≤0.1 | ≤1 |  | 11/11 | 1 |
+| `C3D02060E` | Wolfspeed | TO-252-2 | ≤600 | ≤2 | –/1.5/1.7 | –/3/15 | ≤16.5 |  | 10/11 | 0 |
+| `C3D04060A` | Wolfspeed | TO-220-2 | ≤600 | ≤4 | –/1.4/1.7 | –/5/25 | ≤30.5 |  | 10/11 | 0 |
+| `C3D04060E` | Wolfspeed | TO-252-2 | ≤600 | ≤4 | –/1.4/1.7 | –/5/25 | ≤25 |  | 10/11 | 0 |
+| `C3D08065I` | Wolfspeed | TO-220-2 isolated | ≤650 | ≤7.5 | –/1.5/1.8 | –/10/51 | ≤69 |  | 10/11 | 0 |
+| `C3D10060A` | Wolfspeed | TO-220-2 | ≤600 | ≤10 | –/1.5/1.8 | –/10/50 | ≤90 |  | 10/11 | 0 |
+| `C3D10065E` | Wolfspeed | TO-252-2 | ≤650 | ≤10 | –/1.5/1.8 | –/12/60 | ≤90 |  | 10/11 | 0 |
+| `C4D02120E` | Wolfspeed | TO-252-2 | ≤1200 | ≤2 | –/1.4/1.8 | –/10/50 | ≤19 |  | 10/11 | 0 |
+| `C4D05120E` | Wolfspeed | TO-252-2 | ≤1200 | ≤5 | –/1.4/1.8 | –/20/150 | ≤46 |  | 10/11 | 0 |
+| `C4D10120E` | Wolfspeed | TO-252-2 | ≤1200 | ≤10 | –/1.5/1.8 | –/30/250 | ≤71 |  | 10/11 | 0 |
+| `C6D08065E` | Wolfspeed | TO-252-2 | ≤650 | ≤8 | –/1.27/1.5 | –/2/40 | ≤63 |  | 10/11 | 0 |
+| `C6D10065A` | Wolfspeed | TO-220-2 | ≤650 | ≤10 | –/1.27/1.5 | –/2/50 | ≤86 |  | 8/11 | 0 |
+| `C6D10065G` | Wolfspeed | TO-263-2 | ≤650 | ≤10 | –/1.27/1.4 | –/2/20 | ≤80 |  | 8/11 | 0 |
 
-### Zeners (325)
+### Zeners (742)
 
 | MPN | Maker | Package | VZ V | at mA | ZZ Ω | ZZK Ω | IR µA | TC mV/K | C pF | PD W | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `CMHZ5226B` | Central Semiconductor | SOD-123 | 3.135/3.3/3.465 | 20 | ≤28 | ≤1600 | ≤25 | ≥-2.31 |  | ≤0.5 |  | 12/17 | 0 |
+| `CMHZ5231B` | Central Semiconductor | SOD-123 | 4.845/5.1/5.355 | 20 | ≤17 | ≤1600 | ≤5 | -1.53/–/1.53 |  | ≤0.5 |  | 12/17 | 0 |
+| `CMHZ5235B` | Central Semiconductor | SOD-123 | 6.46/6.8/7.14 | 20 | ≤5 | ≤750 | ≤3 | ≤3.4 |  | ≤0.5 |  | 12/17 | 0 |
+| `CMHZ5242B` | Central Semiconductor | SOD-123 | 11.4/12/12.6 | 20 | ≤30 | ≤600 | ≤1 | ≤9.24 |  | ≤0.5 |  | 12/17 | 0 |
+| `CMHZ5248B` | Central Semiconductor | SOD-123 | 17.1/18/18.9 | 7 | ≤21 | ≤600 | ≤0.1 | ≤15.3 |  | ≤0.5 |  | 12/17 | 0 |
+| `CMHZ5252B` | Central Semiconductor | SOD-123 | 22.8/24/25.2 | 5.2 | ≤33 | ≤600 | ≤0.1 | ≤20.88 |  | ≤0.5 |  | 12/17 | 0 |
+| `CMHZ5258B` | Central Semiconductor | SOD-123 | 34.2/36/37.8 | 3.4 | ≤70 | ≤700 | ≤0.1 | ≤33.48 |  | ≤0.5 |  | 12/17 | 0 |
+| `CMPZ5226B` | Central Semiconductor | SOT-23 | 3.135/3.3/3.465 | 20 | ≤28 | ≤1600 | ≤25 | ≥-2.31 |  | ≤0.35 |  | 12/17 | 0 |
+| `CMPZ5231B` | Central Semiconductor | SOT-23 | 4.845/5.1/5.335 | 20 | ≤17 | ≤1600 | ≤5 | -1.53/–/1.53 |  | ≤0.35 |  | 12/17 | 0 |
+| `CMPZ5235B` | Central Semiconductor | SOT-23 | 6.46/6.8/7.14 | 20 | ≤5 | ≤750 | ≤3 | ≤3.4 |  | ≤0.35 |  | 12/17 | 0 |
+| `CMPZ5242B` | Central Semiconductor | SOT-23 | 11.4/12/12.6 | 20 | ≤30 | ≤600 | ≤1 | ≤9.24 |  | ≤0.35 |  | 12/17 | 0 |
+| `CMPZ5248B` | Central Semiconductor | SOT-23 | 17.1/18/18.9 | 7 | ≤21 | ≤600 | ≤0.1 | ≤15.3 |  | ≤0.35 |  | 12/17 | 0 |
+| `CMPZ5252B` | Central Semiconductor | SOT-23 | 22.8/24/25.2 | 5.2 | ≤33 | ≤600 | ≤0.1 | ≤21.12 |  | ≤0.35 |  | 12/17 | 0 |
+| `CMPZ5258B` | Central Semiconductor | SOT-23 | 34.2/36/37.8 | 3.4 | ≤70 | ≤700 | ≤0.1 | ≤33.48 |  | ≤0.35 |  | 12/17 | 0 |
 | `BZT52C10-7-F` | Diodes Incorporated | SOD-123 | 9.4/10/10.6 | 5 | ≤20 | ≤150 | ≤0.2 | 4.5/–/8 | 37.4 | ≤0.5 |  | 16/17 | 0 |
 | `BZT52C11-7-F` | Diodes Incorporated | SOD-123 | 10.4/11/11.6 | 5 | ≤20 | ≤150 | ≤0.1 | 5.4/–/9 | 33.6 | ≤0.5 |  | 15/17 | 0 |
 | `BZT52C12-7-F` | Diodes Incorporated | SOD-123 | 11.4/12/12.7 | 5 | ≤25 | ≤150 | ≤0.1 | 6/–/10 | 30.7 | ≤0.5 |  | 16/17 | 0 |
@@ -4742,6 +8369,124 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `MMSZ5257B-7-F` | Diodes Incorporated | SOD123 | 31.35/33/34.65 | 3.8 | ≤58 | ≤700 | ≤0.1 | 37.3 | 15 | ≤0.5 |  | 16/17 | 0 |
 | `MMSZ5258B-7-F` | Diodes Incorporated | SOD123 | 34.2/36/37.8 | 3.4 | ≤70 | ≤700 | ≤0.1 | 42.2 | 14.3 | ≤0.5 |  | 16/17 | 0 |
 | `MMSZ5259B-7-F` | Diodes Incorporated | SOD123 | 37.05/39/40.95 | 3.2 | ≤80 | ≤800 | ≤0.1 |  | 13.8 | ≤0.5 |  | 15/17 | 0 |
+| `MMSZ5226C` | JSCJ | SOD-123 | 3.23/3.3/3.37 | 20 | ≤28 | ≤1600 | ≤25 |  | 193 | ≤0.5 |  | 15/17 | 0 |
+| `MMSZ5231C` | JSCJ | SOD-123 | 5/5.1/5.2 | 20 | ≤17 | ≤1600 | ≤5 |  | 124 | ≤0.5 |  | 15/17 | 0 |
+| `MMSZ5235C` | JSCJ | SOD-123 | 6.66/6.8/6.94 | 20 | ≤5 | ≤750 | ≤3 |  | 71.8 | ≤0.5 |  | 15/17 | 0 |
+| `MMSZ5242C` | JSCJ | SOD-123 | 11.76/12/12.24 | 20 | ≤30 | ≤600 | ≤1 |  | 36.5 | ≤0.5 |  | 15/17 | 0 |
+| `MMSZ5248C` | JSCJ | SOD-123 | 17.64/18/18.36 | 7 | ≤21 | ≤600 | ≤0.1 |  | 25.5 | ≤0.5 |  | 15/17 | 0 |
+| `MMSZ5252C` | JSCJ | SOD-123 | 23.52/24/24.48 | 5.2 | ≤33 | ≤600 | ≤0.1 |  | 19.5 | ≤0.5 |  | 15/17 | 0 |
+| `MMSZ5258C` | JSCJ | SOD-123 | 35.28/36/36.72 | 3.4 | ≤70 | ≤700 | ≤0.1 |  | 13.9 | ≤0.5 |  | 15/17 | 0 |
+| `BZX84C12-TP` | Micro Commercial Components | SOT-23 | 11.4/12/12.7 | 5 | ≤25 | ≤150 | ≤0.1 |  |  | ≤0.35 |  | 13/17 | 0 |
+| `BZX84C18-TP` | Micro Commercial Components | SOT-23 | 16.8/18/19.1 | 5 | ≤45 | ≤225 | ≤0.1 |  |  | ≤0.35 |  | 13/17 | 0 |
+| `BZX84C24-TP` | Micro Commercial Components | SOT-23 | 22.8/24/25.6 | 5 | ≤70 | ≤250 | ≤0.1 |  |  | ≤0.35 |  | 12/17 | 0 |
+| `BZX84C36-TP` | Micro Commercial Components | SOT-23 | 34/36/38 | 2 | ≤90 | ≤350 | ≤0.1 |  |  | ≤0.35 |  | 13/17 | 0 |
+| `BZX84C3V3-TP` | Micro Commercial Components | SOT-23 | 3.1/3.3/3.5 | 5 | ≤95 | ≤600 | ≤5 |  |  | ≤0.35 |  | 12/17 | 0 |
+| `BZX84C4V7-TP` | Micro Commercial Components | SOT-23 | 4.4/4.7/5 | 5 | ≤80 | ≤500 | ≤3 |  |  | ≤0.35 |  | 13/17 | 0 |
+| `BZX84C5V6-TP` | Micro Commercial Components | SOT-23 | 5.2/5.6/6 | 5 | ≤40 | ≤400 | ≤1 |  |  | ≤0.35 |  | 13/17 | 0 |
+| `BZX84C6V8-TP` | Micro Commercial Components | SOT-23 | 6.4/6.8/7.2 | 5 | ≤15 | ≤80 | ≤2 |  |  | ≤0.35 |  | 13/17 | 0 |
+| `MMSZ5226B-TP` | Micro Commercial Components | SOD-123 | 3.135/3.3/3.465 | 20 | ≤28 | ≤1600 | ≤25 | ≥-2.31 |  | ≤0.5 |  | 14/17 | 0 |
+| `MMSZ5231B-TP` | Micro Commercial Components | SOD-123 | 4.845/5.1/5.355 | 20 | ≤17 | ≤1600 | ≤5 | -1.53/–/1.53 |  | ≤0.5 |  | 13/17 | 0 |
+| `MMSZ5235B-TP` | Micro Commercial Components | SOD-123 | 6.46/6.8/7.14 | 20 | ≤5 | ≤750 | ≤3 | ≤3.4 |  | ≤0.5 |  | 14/17 | 0 |
+| `MMSZ5242B-TP` | Micro Commercial Components | SOD-123 | 11.4/12/12.6 | 20 | ≤30 | ≤600 | ≤1 | ≤9.24 |  | ≤0.5 |  | 14/17 | 0 |
+| `MMSZ5248B-TP` | Micro Commercial Components | SOD-123 | 17.1/18/18.9 | 7 | ≤21 | ≤600 | ≤0.1 | ≤15.3 |  | ≤0.5 |  | 14/17 | 0 |
+| `MMSZ5252B-TP` | Micro Commercial Components | SOD-123 | 22.8/24/25.2 | 5.2 | ≤33 | ≤600 | ≤0.1 | ≤21.12 |  | ≤0.5 |  | 13/17 | 0 |
+| `MMSZ5258B-TP` | Micro Commercial Components | SOD-123 | 34.2/36/37.8 | 3.4 | ≤70 | ≤700 | ≤0.1 | ≤33.48 |  | ≤0.5 |  | 14/17 | 0 |
+| `BZT52H-C12` | Nexperia | SOD-123F | 11.4/12/12.7 | 5 | ≤10 | ≤90 | ≤0.1 | 6/–/10 | ≤85 | ≤0.375 |  | 14/17 | 0 |
+| `BZT52H-C18` | Nexperia | SOD-123F | 16.8/18/19.1 | 5 | ≤20 | ≤170 | ≤0.05 | 12.4/–/16 | ≤70 | ≤0.375 |  | 14/17 | 0 |
+| `BZT52H-C24` | Nexperia | SOD-123F | 22.8/24/25.6 | 5 | ≤30 | ≤220 | ≤0.05 | 18.4/–/22 | ≤55 | ≤0.375 |  | 14/17 | 0 |
+| `BZT52H-C36` | Nexperia | SOD-123F | 34/36/38 | 2 | ≤60 | ≤250 | ≤0.05 | 30.4/–/37.4 | ≤45 | ≤0.375 |  | 14/17 | 0 |
+| `BZT52H-C3V3` | Nexperia | SOD-123F | 3.1/3.3/3.5 | 5 | ≤95 | ≤500 | ≤5 | -3.5/–/0 | ≤450 | ≤0.375 |  | 14/17 | 0 |
+| `BZT52H-C5V1` | Nexperia | SOD-123F | 4.8/5.1/5.4 | 5 | ≤60 | ≤480 | ≤2 | -2.7/–/1.2 | ≤300 | ≤0.375 |  | 14/17 | 0 |
+| `BZT52H-C6V8` | Nexperia | SOD-123F | 6.4/6.8/7.2 | 5 | ≤8 | ≤80 | ≤2 | 1.2/–/4.5 | ≤200 | ≤0.375 |  | 14/17 | 0 |
+| `BZV55-C12` | Nexperia | MiniMELF | 11.4/12/12.7 | 5 | –/10/25 | –/50/150 | ≤0.1 | 6/8.4/10 | ≤85 | ≤0.4 |  | 15/17 | 0 |
+| `BZV55-C18` | Nexperia | MiniMELF | 16.8/18/19.1 | 5 | –/10/45 | –/50/225 | ≤0.05 | 12.4/14.4/16 | ≤70 | ≤0.4 |  | 15/17 | 0 |
+| `BZV55-C24` | Nexperia | MiniMELF | 22.8/24/25.6 | 5 | –/25/70 | –/60/250 | ≤0.05 | 15.9/19.6/22 | ≤55 | ≤0.4 |  | 15/17 | 0 |
+| `BZV55-C36` | Nexperia | MiniMELF | 34/36/38 | 2 | –/35/90 | –/80/350 | ≤0.05 | 26/31.8/37.4 | ≤45 | ≤0.4 |  | 15/17 | 0 |
+| `BZV55-C3V3` | Nexperia | MiniMELF | 3.1/3.3/3.5 | 5 | –/85/95 | –/350/600 | ≤5 | -3.5/-2.4/0 | ≤450 | ≤0.4 |  | 15/17 | 0 |
+| `BZV55-C56` | Nexperia | MiniMELF | 52/56/60 | 2 | –/70/200 | –/100/425 | ≤0.05 | 42.2/52/63.8 | ≤40 | ≤0.4 |  | 15/17 | 0 |
+| `BZV55-C5V1` | Nexperia | MiniMELF | 4.8/5.1/5.4 | 5 | –/40/60 | –/400/480 | ≤2 | -2.7/-0.8/1.2 | ≤300 | ≤0.4 |  | 15/17 | 0 |
+| `BZV55-C6V8` | Nexperia | MiniMELF | 6.4/6.8/7.2 | 5 | –/6/15 | –/30/80 | ≤2 | 1.2/3/4.5 | ≤200 | ≤0.4 |  | 15/17 | 0 |
+| `BZX384-C12` | Nexperia | SOD-323 | 11.4/12/12.7 | 5 | ≤25 | ≤150 | ≤0.1 | 6/–/10 | ≤85 | ≤0.3 |  | 14/17 | 0 |
+| `BZX384-C18` | Nexperia | SOD-323 | 16.8/18/19.1 | 5 | ≤45 | ≤225 | ≤0.05 | 12.4/–/16 | ≤70 | ≤0.3 |  | 14/17 | 0 |
+| `BZX384-C24` | Nexperia | SOD-323 | 22.8/24/25.6 | 5 | ≤70 | ≤250 | ≤0.05 | 18.4/–/22 | ≤55 | ≤0.3 |  | 14/17 | 0 |
+| `BZX384-C36` | Nexperia | SOD-323 | 34/36/38 | 2 | ≤90 | ≤350 | ≤0.05 | 30.4/–/37.4 | ≤45 | ≤0.3 |  | 14/17 | 0 |
+| `BZX384-C3V3` | Nexperia | SOD-323 | 3.1/3.3/3.5 | 5 | ≤95 | ≤600 | ≤5 | -3.5/–/0 | ≤450 | ≤0.3 |  | 14/17 | 0 |
+| `BZX384-C5V1` | Nexperia | SOD-323 | 4.8/5.1/5.4 | 5 | ≤60 | ≤480 | ≤2 | -2.7/–/1.2 | ≤300 | ≤0.3 |  | 14/17 | 0 |
+| `BZX384-C6V8` | Nexperia | SOD-323 | 6.4/6.8/7.2 | 5 | ≤15 | ≤80 | ≤2 | 1.2/–/4.5 | ≤200 | ≤0.3 |  | 14/17 | 0 |
+| `BZX585-B10` | Nexperia | SOD-523 | 9.8/10/10.2 | 5 | –/2/10 | –/20/150 | ≤0.2 | 4.5/6/8 | ≤110 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B11` | Nexperia | SOD-523 | 10.78/11/11.22 | 5 | –/2/10 | –/25/150 | ≤0.1 | 5.4/6.9/9 | ≤110 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B12` | Nexperia | SOD-523 | 11.76/12/12.24 | 5 | –/2/10 | –/25/150 | ≤0.1 | 6/7.9/10 | ≤105 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B13` | Nexperia | SOD-523 | 12.74/13/13.26 | 5 | –/2/10 | –/25/170 | ≤0.1 | 7/8.8/11 | ≤105 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B15` | Nexperia | SOD-523 | 14.7/15/15.3 | 5 | –/3/15 | –/25/200 | ≤0.05 | 9.2/10.7/13 | ≤100 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B16` | Nexperia | SOD-523 | 15.68/16/16.32 | 5 | –/10/40 | –/50/200 | ≤0.05 | 10.4/12.4/14 | ≤90 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B18` | Nexperia | SOD-523 | 17.64/18/18.36 | 5 | –/10/45 | –/50/225 | ≤0.05 | 12.4/14.4/16 | ≤80 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B20` | Nexperia | SOD-523 | 19.6/20/20.4 | 5 | –/15/55 | –/60/225 | ≤0.05 | 14.4/16.4/18 | ≤70 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B22` | Nexperia | SOD-523 | 21.56/22/22.44 | 5 | –/20/55 | –/60/250 | ≤0.05 | 16.4/18.4/20 | ≤60 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B24` | Nexperia | SOD-523 | 23.52/24/24.48 | 5 | –/25/70 | –/60/250 | ≤0.05 | 18.4/20.4/22 | ≤55 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B27` | Nexperia | SOD-523 | 26.46/27/27.54 | 2 | –/25/80 | –/65/300 | ≤0.05 | 21.4/23.4/25.3 | ≤50 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B2V4` | Nexperia | SOD-523 | 2.35/2.4/2.45 | 5 | –/70/100 | –/275/400 | ≤50 | -3.5/-1.3/0 | ≤450 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B2V7` | Nexperia | SOD-523 | 2.65/2.7/2.75 | 5 | –/75/100 | –/300/450 | ≤20 | -3.5/-1.4/0 | ≤440 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B30` | Nexperia | SOD-523 | 29.4/30/30.6 | 2 | –/30/80 | –/70/300 | ≤0.05 | 24.4/26.6/29.4 | ≤50 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B33` | Nexperia | SOD-523 | 32.34/33/33.66 | 2 | –/35/80 | –/75/325 | ≤0.05 | 27.4/29.7/33.4 | ≤45 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B36` | Nexperia | SOD-523 | 35.28/36/36.72 | 2 | –/35/90 | –/80/350 | ≤0.05 | 30.4/33/37.4 | ≤45 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B39` | Nexperia | SOD-523 | 38.22/39/39.78 | 2 | –/40/130 | –/80/350 | ≤0.05 | 33.4/36.4/41.2 | ≤45 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B3V0` | Nexperia | SOD-523 | 2.94/3/3.06 | 5 | –/80/95 | –/325/500 | ≤10 | -3.5/-1.6/0 | ≤425 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B3V3` | Nexperia | SOD-523 | 3.23/3.3/3.37 | 5 | –/85/95 | –/350/500 | ≤5 | -3.5/-1.8/0 | ≤410 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B3V6` | Nexperia | SOD-523 | 3.53/3.6/3.67 | 5 | –/85/90 | –/375/500 | ≤5 | -3.5/-1.9/0 | ≤390 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B3V9` | Nexperia | SOD-523 | 3.82/3.9/3.98 | 5 | –/85/90 | –/400/500 | ≤3 | -3.5/-1.9/0 | ≤370 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B43` | Nexperia | SOD-523 | 42.14/43/43.86 | 2 | –/45/150 | –/85/375 | ≤0.05 | 37.6/41.2/46.6 | ≤40 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B47` | Nexperia | SOD-523 | 46.06/47/47.94 | 2 | –/50/170 | –/85/375 | ≤0.05 | 42/46.1/51.8 | ≤40 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B4V3` | Nexperia | SOD-523 | 4.21/4.3/4.39 | 5 | –/80/90 | –/410/600 | ≤3 | -3.5/-1.7/0 | ≤350 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B4V7` | Nexperia | SOD-523 | 4.61/4.7/4.79 | 5 | –/50/80 | –/425/500 | ≤3 | -3.5/-1.2/0.2 | ≤325 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B51` | Nexperia | SOD-523 | 49.98/51/52.02 | 2 | –/60/180 | –/90/400 | ≤0.05 | 46.6/51/57.2 | ≤40 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B56` | Nexperia | SOD-523 | 54.88/56/57.12 | 2 | –/70/200 | –/100/425 | ≤0.05 | 52.2/57/63.8 | ≤40 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B5V1` | Nexperia | SOD-523 | 5/5.1/5.2 | 5 | –/40/60 | –/400/480 | ≤2 | -2.7/-0.5/1.2 | ≤300 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B5V6` | Nexperia | SOD-523 | 5.49/5.6/5.71 | 5 | –/15/40 | –/80/400 | ≤1 | -2/1/2.5 | ≤275 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B62` | Nexperia | SOD-523 | 60.76/62/63.24 | 2 | –/80/215 | –/120/450 | ≤0.05 | 58.8/64.4/71.6 | ≤35 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B68` | Nexperia | SOD-523 | 66.64/68/69.36 | 2 | –/90/240 | –/150/475 | ≤0.05 | 65.6/71.7/79.8 | ≤35 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B6V2` | Nexperia | SOD-523 | 6.08/6.2/6.32 | 5 | –/6/10 | –/40/150 | ≤3 | 0.4/2.2/3.7 | ≤250 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B6V8` | Nexperia | SOD-523 | 6.66/6.8/6.94 | 5 | –/6/15 | –/30/80 | ≤2 | 1.2/3/4.5 | ≤215 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B75` | Nexperia | SOD-523 | 73.5/75/76.5 | 2 | –/95/255 | –/170/500 | ≤0.05 | 73.4/80.2/88.6 | ≤35 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B7V5` | Nexperia | SOD-523 | 7.35/7.5/7.65 | 5 | –/2/10 | –/15/80 | ≤1 | 2.5/3.6/5.3 | ≤170 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B8V2` | Nexperia | SOD-523 | 8.04/8.2/8.36 | 5 | –/2/10 | –/20/80 | ≤0.7 | 3.2/4.3/6.2 | ≤150 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-B9V1` | Nexperia | SOD-523 | 8.92/9.1/9.28 | 5 | –/2/10 | –/20/100 | ≤0.5 | 3.8/5.2/7 | ≤120 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C10` | Nexperia | SOD-523 | 9.5/10/10.5 | 5 | –/2/10 | –/20/150 | ≤0.2 | 4.5/6/8 | ≤110 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C11` | Nexperia | SOD-523 | 10.45/11/11.55 | 5 | –/2/10 | –/25/150 | ≤0.1 | 5.4/6.9/9 | ≤110 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C12` | Nexperia | SOD-523 | 11.4/12/12.6 | 5 | –/2/10 | –/25/150 | ≤0.1 | 6/7.9/10 | ≤105 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C13` | Nexperia | SOD-523 | 12.35/13/13.65 | 5 | –/2/10 | –/25/170 | ≤0.1 | 7/8.8/11 | ≤105 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C15` | Nexperia | SOD-523 | 14.25/15/15.75 | 5 | –/3/15 | –/25/200 | ≤0.05 | 9.2/10.7/13 | ≤100 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C16` | Nexperia | SOD-523 | 15.2/16/16.8 | 5 | –/10/40 | –/50/200 | ≤0.05 | 10.4/12.4/14 | ≤90 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C18` | Nexperia | SOD-523 | 17.1/18/18.9 | 5 | –/10/45 | –/50/225 | ≤0.05 | 12.4/14.4/16 | ≤80 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C20` | Nexperia | SOD-523 | 19/20/21 | 5 | –/15/55 | –/60/225 | ≤0.05 | 14.4/16.4/18 | ≤70 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C22` | Nexperia | SOD-523 | 20.9/22/23.1 | 5 | –/20/55 | –/60/250 | ≤0.05 | 16.4/18.4/20 | ≤60 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C24` | Nexperia | SOD-523 | 22.8/24/25.2 | 5 | –/25/70 | –/60/250 | ≤0.05 | 18.4/20.4/22 | ≤55 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C27` | Nexperia | SOD-523 | 25.65/27/28.35 | 2 | –/25/80 | –/65/300 | ≤0.05 | 21.4/23.4/25.3 | ≤50 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C2V4` | Nexperia | SOD-523 | 2.28/2.4/2.52 | 5 | –/70/100 | –/275/400 | ≤50 | -3.5/-1.3/0 | ≤450 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C2V7` | Nexperia | SOD-523 | 2.57/2.7/2.84 | 5 | –/75/100 | –/300/450 | ≤20 | -3.5/-1.4/0 | ≤440 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C30` | Nexperia | SOD-523 | 28.5/30/31.5 | 2 | –/30/80 | –/70/300 | ≤0.05 | 24.4/26.6/29.4 | ≤50 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C33` | Nexperia | SOD-523 | 31.35/33/34.65 | 2 | –/35/80 | –/75/325 | ≤0.05 | 27.4/29.7/33.4 | ≤45 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C36` | Nexperia | SOD-523 | 34.2/36/37.8 | 2 | –/35/90 | –/80/350 | ≤0.05 | 30.4/33/37.4 | ≤45 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C39` | Nexperia | SOD-523 | 37.05/39/40.95 | 2 | –/40/130 | –/80/350 | ≤0.05 | 33.4/36.4/41.2 | ≤45 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C3V0` | Nexperia | SOD-523 | 2.85/3/3.15 | 5 | –/80/95 | –/325/500 | ≤10 | -3.5/-1.6/0 | ≤425 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C3V3` | Nexperia | SOD-523 | 3.14/3.3/3.47 | 5 | –/85/95 | –/350/500 | ≤5 | -3.5/-1.8/0 | ≤410 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C3V6` | Nexperia | SOD-523 | 3.42/3.6/3.78 | 5 | –/85/90 | –/375/500 | ≤5 | -3.5/-1.9/0 | ≤390 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C3V9` | Nexperia | SOD-523 | 3.71/3.9/4.1 | 5 | –/85/90 | –/400/500 | ≤3 | -3.5/-1.9/0 | ≤370 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C43` | Nexperia | SOD-523 | 40.85/43/45.15 | 2 | –/45/150 | –/85/375 | ≤0.05 | 37.6/41.2/46.6 | ≤40 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C47` | Nexperia | SOD-523 | 44.65/47/49.35 | 2 | –/50/170 | –/85/375 | ≤0.05 | 42/46.1/51.8 | ≤40 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C4V3` | Nexperia | SOD-523 | 4.09/4.3/4.52 | 5 | –/80/90 | –/410/600 | ≤3 | -3.5/-1.7/0 | ≤350 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C4V7` | Nexperia | SOD-523 | 4.47/4.7/4.94 | 5 | –/50/80 | –/425/500 | ≤3 | -3.5/-1.2/0.2 | ≤325 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C51` | Nexperia | SOD-523 | 48.45/51/53.55 | 2 | –/60/180 | –/90/400 | ≤0.05 | 46.6/51/57.2 | ≤40 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C56` | Nexperia | SOD-523 | 53.2/56/58.8 | 2 | –/70/200 | –/100/425 | ≤0.05 | 52.2/57/63.8 | ≤40 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C5V1` | Nexperia | SOD-523 | 4.85/5.1/5.36 | 5 | –/40/60 | –/400/480 | ≤2 | -2.7/-0.5/1.2 | ≤300 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C5V6` | Nexperia | SOD-523 | 5.32/5.6/5.88 | 5 | –/15/40 | –/80/400 | ≤1 | -2/1/2.5 | ≤275 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C62` | Nexperia | SOD-523 | 58.9/62/65.1 | 2 | –/80/215 | –/120/450 | ≤0.05 | 58.8/64.4/71.6 | ≤35 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C68` | Nexperia | SOD-523 | 64.6/68/71.4 | 2 | –/90/240 | –/150/475 | ≤0.05 | 65.6/71.7/79.8 | ≤35 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C6V2` | Nexperia | SOD-523 | 5.89/6.2/6.51 | 5 | –/6/10 | –/40/150 | ≤3 | 0.4/2.2/3.7 | ≤250 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C6V8` | Nexperia | SOD-523 | 6.46/6.8/7.14 | 5 | –/6/15 | –/30/80 | ≤2 | 1.2/3/4.5 | ≤215 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C75` | Nexperia | SOD-523 | 71.25/75/78.75 | 2 | –/95/255 | –/170/500 | ≤0.05 | 73.4/80.2/88.6 | ≤35 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C7V5` | Nexperia | SOD-523 | 7.13/7.5/7.88 | 5 | –/2/10 | –/15/80 | ≤1 | 2.5/3.6/5.3 | ≤170 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C8V2` | Nexperia | SOD-523 | 7.79/8.2/8.61 | 5 | –/2/10 | –/20/80 | ≤0.7 | 3.2/4.3/6.2 | ≤150 | ≤0.3 |  | 13/17 | 0 |
+| `BZX585-C9V1` | Nexperia | SOD-523 | 8.65/9.1/9.56 | 5 | –/2/10 | –/20/100 | ≤0.5 | 3.8/5.2/7 | ≤120 | ≤0.3 |  | 13/17 | 0 |
 | `BZX84-A10` | Nexperia | SOT-23 | 9.9/10/10.1 | 5 | ≤20 | ≤150 | ≤0.2 | 4.5/–/8 | ≤90 | ≤0.25 |  | 14/17 | 0 |
 | `BZX84-A11` | Nexperia | SOT-23 | 10.89/11/11.11 | 5 | ≤20 | ≤150 | ≤0.1 | 5.4/–/9 | ≤85 | ≤0.25 |  | 14/17 | 0 |
 | `BZX84-A12` | Nexperia | SOT-23 | 11.88/12/12.12 | 5 | ≤25 | ≤150 | ≤0.1 | 6/–/10 | ≤85 | ≤0.25 |  | 14/17 | 0 |
@@ -4849,6 +8594,84 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `BZX84-C7V5` | Nexperia | SOT-23 | 7/7.5/7.9 | 5 | ≤15 | ≤80 | ≤1 | 2.5/–/5.3 | ≤150 | ≤0.25 |  | 14/17 | 0 |
 | `BZX84-C8V2` | Nexperia | SOT-23 | 7.7/8.2/8.7 | 5 | ≤15 | ≤80 | ≤0.7 | 3.2/–/6.2 | ≤150 | ≤0.25 |  | 14/17 | 0 |
 | `BZX84-C9V1` | Nexperia | SOT-23 | 8.5/9.1/9.6 | 5 | ≤15 | ≤100 | ≤0.5 | 3.8/–/7 | ≤150 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84J-C12` | Nexperia | SOD-323F | 11.4/12/12.7 | 5 | ≤10 | ≤150 | ≤0.1 | 6/–/10 | ≤105 | ≤0.55 |  | 13/17 | 0 |
+| `BZX84J-C18` | Nexperia | SOD-323F | 16.8/18/19.1 | 5 | ≤20 | ≤225 | ≤0.05 | 12.4/–/16 | ≤93 | ≤0.55 |  | 13/17 | 0 |
+| `BZX84J-C24` | Nexperia | SOD-323F | 22.8/24/25.6 | 5 | ≤30 | ≤250 | ≤0.05 | 18.4/–/22 | ≤80 | ≤0.55 |  | 13/17 | 0 |
+| `BZX84J-C36` | Nexperia | SOD-323F | 34/36/38 | 2 | ≤60 | ≤300 | ≤0.05 | 30.4/–/37.4 | ≤59 | ≤0.55 |  | 13/17 | 0 |
+| `BZX84J-C3V3` | Nexperia | SOD-323F | 3.1/3.3/3.5 | 5 | ≤95 | ≤500 | ≤5 | -3.5/–/0 | ≤410 | ≤0.55 |  | 13/17 | 0 |
+| `BZX84J-C5V1` | Nexperia | SOD-323F | 4.8/5.1/5.4 | 5 | ≤60 | ≤480 | ≤2 | -2.7/–/1.2 | ≤300 | ≤0.55 |  | 13/17 | 0 |
+| `BZX84J-C6V8` | Nexperia | SOD-323F | 6.4/6.8/7.2 | 5 | ≤15 | ≤80 | ≤2 | 1.2/–/4.5 | ≤215 | ≤0.55 |  | 13/17 | 0 |
+| `PDZ12B` | Nexperia | SOD-323 | 11.74/12/12.24 | 5 | ≤10 | ≤80 | ≤0.1 | 8.4 | ≤105 | ≤0.4 |  | 13/17 | 0 |
+| `PDZ18B` | Nexperia | SOD-323 | 17.56/18/18.35 | 5 | ≤20 | ≤80 | ≤0.05 | 14.4 | ≤93 | ≤0.4 |  | 13/17 | 0 |
+| `PDZ24B` | Nexperia | SOD-323 | 23.72/24/24.78 | 5 | ≤30 | ≤120 | ≤0.05 | 20.4 | ≤80 | ≤0.4 |  | 13/17 | 0 |
+| `PDZ3.3B` | Nexperia | SOD-323 | 3.32/3.425/3.53 | 5 | ≤95 | ≤1000 | ≤5 | -2.4 | ≤410 | ≤0.4 |  | 13/17 | 0 |
+| `PDZ36B` | Nexperia | SOD-323 | 35.07/36/36.87 | 5 | ≤60 | ≤300 | ≤0.05 | 33 | ≤59 | ≤0.4 |  | 13/17 | 0 |
+| `PDZ5.1B` | Nexperia | SOD-323 | 4.96/5.1/5.2 | 5 | ≤60 | ≤250 | ≤2 | 0.3 | ≤300 | ≤0.4 |  | 13/17 | 0 |
+| `PDZ6.8B` | Nexperia | SOD-323 | 6.65/6.8/6.93 | 5 | ≤40 | ≤60 | ≤0.5 | 3.4 | ≤215 | ≤0.4 |  | 13/17 | 0 |
+| `1N4728A` | onsemi | DO-41 axial | 3.135/3.3/3.465 | 76 | ≤10 | ≤400 | ≤100 |  |  | ≤1 |  | 9/17 | 0 |
+| `1N4729A` | onsemi | DO-41 axial | 3.42/3.6/3.78 | 69 | ≤10 | ≤400 | ≤100 |  |  | ≤1 |  | 9/17 | 0 |
+| `1N4730A` | onsemi | DO-41 axial | 3.705/3.9/4.095 | 64 | ≤9 | ≤400 | ≤50 |  |  | ≤1 |  | 9/17 | 0 |
+| `1N4731A` | onsemi | DO-41 axial | 4.085/4.3/4.515 | 58 | ≤9 | ≤400 | ≤10 |  |  | ≤1 |  | 9/17 | 0 |
+| `1N4732A` | onsemi | DO-41 axial | 4.465/4.7/4.935 | 53 | ≤8 | ≤500 | ≤10 |  |  | ≤1 |  | 9/17 | 0 |
+| `1N4733A` | onsemi | DO-41 axial | 4.845/5.1/5.355 | 49 | ≤7 | ≤550 | ≤10 |  |  | ≤1 |  | 9/17 | 0 |
+| `1N4734A` | onsemi | DO-41 axial | 5.32/5.6/5.88 | 45 | ≤5 | ≤600 | ≤10 |  |  | ≤1 |  | 9/17 | 0 |
+| `1N4735A` | onsemi | DO-41 axial | 5.89/6.2/6.51 | 41 | ≤2 | ≤700 | ≤10 |  |  | ≤1 |  | 9/17 | 0 |
+| `1N4736A` | onsemi | DO-41 axial | 6.46/6.8/7.14 | 37 | ≤3.5 | ≤700 | ≤10 |  |  | ≤1 |  | 9/17 | 0 |
+| `1N4737A` | onsemi | DO-41 axial | 7.125/7.5/7.875 | 34 | ≤4 | ≤700 | ≤10 |  |  | ≤1 |  | 9/17 | 0 |
+| `1N4738A` | onsemi | DO-41 axial | 7.79/8.2/8.61 | 31 | ≤4.5 | ≤700 | ≤10 |  |  | ≤1 |  | 9/17 | 0 |
+| `1N4739A` | onsemi | DO-41 axial | 8.645/9.1/9.555 | 28 | ≤5 | ≤700 | ≤10 |  |  | ≤1 |  | 9/17 | 0 |
+| `1N4740A` | onsemi | DO-41 axial | 9.5/10/10.5 | 25 | ≤7 | ≤700 | ≤10 |  |  | ≤1 |  | 9/17 | 0 |
+| `1N4741A` | onsemi | DO-41 axial | 10.45/11/11.55 | 23 | ≤8 | ≤700 | ≤5 |  |  | ≤1 |  | 9/17 | 0 |
+| `1N4742A` | onsemi | DO-41 axial | 11.4/12/12.6 | 21 | ≤9 | ≤700 | ≤5 |  |  | ≤1 |  | 9/17 | 0 |
+| `1N4743A` | onsemi | DO-41 axial | 12.35/13/13.65 | 19 | ≤10 | ≤700 | ≤5 |  |  | ≤1 |  | 9/17 | 0 |
+| `1N4744A` | onsemi | DO-41 axial | 14.25/15/15.75 | 17 | ≤14 | ≤700 | ≤5 |  |  | ≤1 |  | 9/17 | 0 |
+| `1N4745A` | onsemi | DO-41 axial | 15.2/16/16.8 | 15.5 | ≤16 | ≤700 | ≤5 |  |  | ≤1 |  | 9/17 | 0 |
+| `1N4746A` | onsemi | DO-41 axial | 17.1/18/18.9 | 14 | ≤20 | ≤750 | ≤5 |  |  | ≤1 |  | 9/17 | 0 |
+| `1N4747A` | onsemi | DO-41 axial | 19/20/21 | 12.5 | ≤22 | ≤750 | ≤5 |  |  | ≤1 |  | 9/17 | 0 |
+| `1N4748A` | onsemi | DO-41 axial | 20.9/22/23.1 | 11.5 | ≤23 | ≤750 | ≤5 |  |  | ≤1 |  | 9/17 | 0 |
+| `1N4749A` | onsemi | DO-41 axial | 22.8/24/25.2 | 10.5 | ≤25 | ≤750 | ≤5 |  |  | ≤1 |  | 9/17 | 0 |
+| `1N4750A` | onsemi | DO-41 axial | 25.65/27/28.35 | 9.5 | ≤35 | ≤750 | ≤5 |  |  | ≤1 |  | 9/17 | 0 |
+| `1N4751A` | onsemi | DO-41 axial | 28.5/30/31.5 | 8.5 | ≤40 | ≤1000 | ≤5 |  |  | ≤1 |  | 9/17 | 0 |
+| `1N4752A` | onsemi | DO-41 axial | 31.35/33/34.65 | 7.5 | ≤45 | ≤1000 | ≤5 |  |  | ≤1 |  | 9/17 | 0 |
+| `1N4753A` | onsemi | DO-41 axial | 34.2/36/37.8 | 7 | ≤50 | ≤1000 | ≤5 |  |  | ≤1 |  | 9/17 | 0 |
+| `1N4754A` | onsemi | DO-41 axial | 37.05/39/40.95 | 6.5 | ≤60 | ≤1000 | ≤5 |  |  | ≤1 |  | 9/17 | 0 |
+| `1N4755A` | onsemi | DO-41 axial | 40.85/43/45.15 | 6 | ≤70 | ≤1500 | ≤5 |  |  | ≤1 |  | 9/17 | 0 |
+| `1N4756A` | onsemi | DO-41 axial | 44.65/47/49.35 | 5.5 | ≤80 | ≤1500 | ≤5 |  |  | ≤1 |  | 9/17 | 0 |
+| `1N4757A` | onsemi | DO-41 axial | 48.45/51/53.55 | 5 | ≤95 | ≤1500 | ≤5 |  |  | ≤1 |  | 9/17 | 0 |
+| `1N4758A` | onsemi | DO-41 axial | 53.2/56/58.8 | 4.5 | ≤110 | ≤2000 | ≤5 |  |  | ≤1 |  | 9/17 | 0 |
+| `1N5226B` | onsemi | DO-35 axial | 3.135/3.3/3.465 | 20 | ≤28 | ≤1600 | ≤25 | -2.31 |  | ≤0.5 |  | 12/17 | 0 |
+| `1N5231B` | onsemi | DO-35 axial | 4.845/5.1/5.355 | 20 | ≤17 | ≤1600 | ≤5 | -1.53/–/1.53 |  | ≤0.5 |  | 12/17 | 0 |
+| `1N5235B` | onsemi | DO-35 axial | 6.46/6.8/7.14 | 20 | ≤5 | ≤750 | ≤3 | 3.4 |  | ≤0.5 |  | 12/17 | 0 |
+| `1N5242B` | onsemi | DO-35 axial | 11.4/12/12.6 | 20 | ≤30 | ≤600 | ≤1 | 9.24 |  | ≤0.5 |  | 12/17 | 0 |
+| `1N5248B` | onsemi | DO-35 axial | 17.1/18/18.9 | 7 | ≤21 | ≤600 | ≤0.1 | 15.3 |  | ≤0.5 |  | 12/17 | 0 |
+| `1N5252B` | onsemi | DO-35 axial | 22.8/24/25.2 | 5.2 | ≤33 | ≤600 | ≤0.1 | 21.12 |  | ≤0.5 |  | 12/17 | 0 |
+| `1N5333B` | onsemi | Axial Surmetic 40 | 3.14/3.3/3.47 | 380 | ≤3 | ≤400 | ≤300 | -2.19/–/-1.54 |  | ≤5 |  | 12/17 | 0 |
+| `1N5338B` | onsemi | Axial Surmetic 40 | 4.85/5.1/5.36 | 240 | ≤1.5 | ≤400 | ≤1 | -0.0434/–/2.11 |  | ≤5 |  | 12/17 | 0 |
+| `1N5342B` | onsemi | Axial Surmetic 40 | 6.46/6.8/7.14 | 175 | ≤1 | ≤200 | ≤10 | 2.91/–/4.84 |  | ≤5 |  | 12/17 | 0 |
+| `1N5349B` | onsemi | Axial Surmetic 40 | 11.4/12/12.6 | 100 | ≤2.5 | ≤125 | ≤2 |  |  | ≤5 |  | 11/17 | 0 |
+| `1N5355B` | onsemi | Axial Surmetic 40 | 17.1/18/18.9 | 65 | ≤2.5 | ≤75 | ≤0.5 |  |  | ≤5 |  | 11/17 | 0 |
+| `1N5359B` | onsemi | Axial Surmetic 40 | 22.8/24/25.2 | 50 | ≤3.5 | ≤100 | ≤0.5 |  |  | ≤5 |  | 11/17 | 0 |
+| `1N5365B` | onsemi | Axial Surmetic 40 | 34.2/36/37.8 | 30 | ≤11 | ≤160 | ≤0.5 |  |  | ≤5 |  | 11/17 | 0 |
+| `1N5913B` | onsemi | DO-41 axial | 3.14/3.3/3.47 | 113.6 | ≤10 | ≤500 | ≤100 | -2.25/–/-1.24 |  | ≤3 |  | 12/17 | 0 |
+| `1N5921B` | onsemi | DO-41 axial | 6.46/6.8/7.14 | 55.1 | ≤2.5 | ≤200 | ≤5 | 2.79/–/4.17 |  | ≤3 |  | 12/17 | 0 |
+| `1N5927B` | onsemi | DO-41 axial | 11.4/12/12.6 | 31.2 | ≤6.5 | ≤550 | ≤1 | 8.54/–/9.97 |  | ≤3 |  | 12/17 | 0 |
+| `1N5931B` | onsemi | DO-41 axial | 17.1/18/18.9 | 20.8 | ≤12 | ≤650 | ≤1 | 10.2/–/18.4 |  | ≤3 |  | 12/17 | 0 |
+| `1N5934B` | onsemi | DO-41 axial | 22.8/24/25.2 | 15.6 | ≤19 | ≤700 | ≤1 | 15.2/–/24.8 |  | ≤3 |  | 12/17 | 0 |
+| `1N5938B` | onsemi | DO-41 axial | 34.2/36/37.8 | 10.4 | ≤38 | ≤850 | ≤1 | 26.3/–/37.7 |  | ≤3 |  | 12/17 | 0 |
+| `1SMA5913BT3G` | onsemi | SMA | 3.13/3.3/3.47 | 113.6 | ≤10 | ≤500 | ≤50 |  |  | ≤1.5 |  | 12/17 | 0 |
+| `1SMA5918BT3G` | onsemi | SMA | 4.84/5.1/5.36 | 73.5 | ≤4 | ≤350 | ≤2.5 | 1.32 |  | ≤1.5 |  | 13/17 | 0 |
+| `1SMA5923BT3G` | onsemi | SMA | 7.79/8.2/8.61 | 45.7 | ≤3.5 | ≤400 | ≤2.5 | 5.46 |  | ≤1.5 |  | 13/17 | 0 |
+| `1SMA5927BT3G` | onsemi | SMA | 11.4/12/12.6 | 31.2 | ≤6.5 | ≤550 | ≤0.5 |  | 745 | ≤1.5 |  | 14/17 | 0 |
+| `1SMA5931BT3G` | onsemi | SMA | 17.1/18/18.9 | 20.8 | ≤12 | ≤650 | ≤0.5 | 15.2 | 509 | ≤1.5 |  | 15/17 | 0 |
+| `1SMA5934BT3G` | onsemi | SMA | 22.8/24/25.2 | 15.6 | ≤19 | ≤700 | ≤0.5 | 22 | 385 | ≤1.5 |  | 15/17 | 0 |
+| `1SMA5938BT3G` | onsemi | SMA | 34.2/36/37.8 | 10.4 | ≤38 | ≤850 | ≤0.5 | 35.9 | 251 | ≤1.5 |  | 15/17 | 0 |
+| `1SMB5913BT3G` | onsemi | SMB | 3.13/3.3/3.47 | 113.6 | ≤10 | ≤500 | ≤100 |  |  | ≤3 |  | 12/17 | 0 |
+| `1SMB5918BT3G` | onsemi | SMB | 4.84/5.1/5.36 | 73.5 | ≤4 | ≤350 | ≤5 | 1.32 |  | ≤3 |  | 13/17 | 0 |
+| `1SMB5923BT3G` | onsemi | SMB | 7.79/8.2/8.61 | 45.7 | ≤3.5 | ≤400 | ≤5 | 5.46 |  | ≤3 |  | 14/17 | 0 |
+| `1SMB5927BT3G` | onsemi | SMB | 11.4/12/12.6 | 31.2 | ≤6.5 | ≤550 | ≤1 |  | 745 | ≤3 |  | 15/17 | 0 |
+| `1SMB5931BT3G` | onsemi | SMB | 17.1/18/18.9 | 20.8 | ≤12 | ≤650 | ≤1 | 15.3 | 509 | ≤3 |  | 16/17 | 0 |
+| `1SMB5934BT3G` | onsemi | SMB | 22.8/24/25.2 | 15.6 | ≤19 | ≤700 | ≤1 | 22.2 | 385 | ≤3 |  | 17/17 | 0 |
+| `1SMB5938BT3G` | onsemi | SMB | 34.2/36/37.8 | 10.4 | ≤38 | ≤850 | ≤1 | 36.2 | 251 | ≤3 |  | 17/17 | 0 |
 | `BZX84B10LT1G` | onsemi | SOT-23 | 9.8/10/10.2 | 5 | ≤20 |  | ≤0.2 | 4.5/6.28/8 | –/79.2/130 | ≤0.25 |  | 14/17 | 0 |
 | `BZX84B12LT1G` | onsemi | SOT-23 | 11.8/12/12.2 | 5 | ≤25 |  | ≤0.1 | 6/7.62/10 | –/100/130 | ≤0.25 |  | 14/17 | 0 |
 | `BZX84B15LT1G` | onsemi | SOT-23 | 14.7/15/15.3 | 5 | ≤30 |  | ≤0.05 | 9.2/–/13 | –/78.8/110 | ≤0.25 |  | 14/17 | 0 |
@@ -4940,6 +8763,20 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `MM3Z7V5T1G` | onsemi | SOD-323 | 7/7.5/7.9 | 5 | ≤15 | ≤160 | ≤1 | 2.5/–/5.3 | –/104/140 | ≤0.3 |  | 16/17 | 0 |
 | `MM3Z8V2T1G` | onsemi | SOD-323 | 7.7/8.2/8.7 | 5 | ≤15 | ≤160 | ≤0.7 | 3.2/–/6.2 | –/94/135 | ≤0.3 |  | 16/17 | 0 |
 | `MM3Z9V1T1G` | onsemi | SOD-323 | 8.5/9.1/9.6 | 5 | ≤15 | ≤160 | ≤0.2 | 3.8/–/7 | –/84.3/130 | ≤0.3 |  | 16/17 | 0 |
+| `MM5Z12VT1G` | onsemi | SOD-523 | 11.4/12/12.7 | 5 | ≤25 | ≤80 | ≤0.1 | 6/–/10 | ≤130 | ≤0.5 |  | 13/17 | 0 |
+| `MM5Z18VT1G` | onsemi | SOD-523 | 16.8/18/19.1 | 5 | ≤45 | ≤80 | ≤0.05 | 12.4/–/16 | ≤100 | ≤0.5 |  | 13/17 | 0 |
+| `MM5Z24VT1G` | onsemi | SOD-523 | 22.8/24.2/25.6 | 2 | ≤70 | ≤120 | ≤0.05 | 18.4/–/22 | ≤80 | ≤0.5 |  | 13/17 | 0 |
+| `MM5Z36VT1G` | onsemi | SOD-523 | 34/36/38 | 2 | ≤90 | ≤500 | ≤0.05 | 30.4/–/37.4 | ≤70 | ≤0.5 |  | 13/17 | 0 |
+| `MM5Z3V3T1G` | onsemi | SOD-523 | 3.1/3.3/3.5 | 5 | ≤95 | ≤1000 | ≤5 | -3.5/–/0 | ≤450 | ≤0.5 |  | 13/17 | 0 |
+| `MM5Z5V1T1G` | onsemi | SOD-523 | 4.8/5.1/5.4 | 5 | ≤60 | ≤500 | ≤2 | -2.7/–/1.2 | ≤225 | ≤0.5 |  | 13/17 | 0 |
+| `MM5Z6V8T1G` | onsemi | SOD-523 | 6.4/6.8/7.2 | 5 | ≤15 | ≤160 | ≤2 | 1.2/–/4.5 | ≤155 | ≤0.5 |  | 13/17 | 0 |
+| `MMBZ5226BLT1G` | onsemi | SOT-23 | 3.13/3.3/3.47 | 20 | ≤28 | ≤1600 | ≤25 | -1.77 | 269 | ≤0.225 |  | 16/17 | 0 |
+| `MMBZ5231BLT1G` | onsemi | SOT-23 | 4.84/5.1/5.36 | 20 | ≤17 | ≤1600 | ≤5 | 1.3 | 164 | ≤0.225 |  | 16/17 | 0 |
+| `MMBZ5235BLT1G` | onsemi | SOT-23 | 6.46/6.8/7.14 | 20 | ≤5 | ≤750 | ≤3 | 3.36 | 118 | ≤0.225 |  | 16/17 | 0 |
+| `MMBZ5242BLT1G` | onsemi | SOT-23 | 11.4/12/12.6 | 20 | ≤30 | ≤600 | ≤1 | 7.62 |  | ≤0.225 |  | 14/17 | 0 |
+| `MMBZ5248BLT1G` | onsemi | SOT-23 | 17.1/18/18.9 | 7 | ≤21 | ≤600 | ≤0.1 | 9.19 | 62.5 | ≤0.225 |  | 16/17 | 0 |
+| `MMBZ5252BLT1G` | onsemi | SOT-23 | 22.8/24/25.2 | 5.2 | ≤33 | ≤600 | ≤0.1 | 12.2 | 45.8 | ≤0.225 |  | 16/17 | 0 |
+| `MMBZ5258BLT1G` | onsemi | SOT-23 | 34.2/36/37.8 | 3.4 | ≤70 | ≤700 | ≤0.1 | 25 | 33.6 | ≤0.225 |  | 16/17 | 0 |
 | `MMSZ5221BT1G` | onsemi | SOD-123 | 2.28/2.4/2.52 | 20 | ≤30 | ≤1200 | ≤100 |  | 344 | ≤0.5 |  | 15/17 | 0 |
 | `MMSZ5222BT1G` | onsemi | SOD-123 | 2.38/2.5/2.63 | 20 | ≤30 | ≤1250 | ≤100 | -1.66 | 340 | ≤0.5 |  | 16/17 | 0 |
 | `MMSZ5223BT1G` | onsemi | SOD-123 | 2.57/2.7/2.84 | 20 | ≤30 | ≤1300 | ≤75 | -1.82 | 331 | ≤0.5 |  | 16/17 | 0 |
@@ -5000,6 +8837,199 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `MMSZ5269BT1G` | onsemi | SOD-123 | 82.65/87/91.35 | 1.4 | ≤370 | ≤2200 | ≤0.1 | 80.2 | 32.9 | ≤0.5 |  | 16/17 | 0 |
 | `MMSZ5270BT1G` | onsemi | SOD-123 | 86.45/91/95.55 | 1.4 | ≤400 | ≤2300 | ≤0.1 | 84.7 | 31.5 | ≤0.5 |  | 16/17 | 0 |
 | `MMSZ5272BT1G` | onsemi | SOD-123 | 104.5/110/115.5 | 1.1 | ≤750 | ≤3000 | ≤0.1 | 107 |  | ≤0.5 |  | 12/17 | 0 |
+| `1SMA4728` | Panjit | SMA | 3.1/3.3/3.5 | 76 | ≤10 | ≤400 | ≤100 |  |  | ≤1 |  | 11/17 | 0 |
+| `1SMA4733` | Panjit | SMA | 4.8/5.1/5.4 | 49 | ≤7 | ≤550 | ≤10 |  | 214 | ≤1 |  | 13/17 | 0 |
+| `1SMA4736` | Panjit | SMA | 6.46/6.8/7.14 | 37 | ≤3.5 | ≤700 | ≤5 | 2.6/–/4.12 | 141 | ≤1 |  | 14/17 | 0 |
+| `1SMA4742` | Panjit | SMA | 11.4/12/12.6 | 21 | ≤9 | ≤700 | ≤0.1 | 7.66/–/9.17 | 102 | ≤1 |  | 14/17 | 0 |
+| `1SMA4746` | Panjit | SMA | 17.1/18/18.9 | 14 | ≤20 | ≤750 | ≤0.1 |  | 61 | ≤1 |  | 14/17 | 0 |
+| `1SMA4749` | Panjit | SMA | 22.8/24/25.2 | 10.5 | ≤25 | ≤750 | ≤0.1 |  | 47.2 | ≤1 |  | 14/17 | 0 |
+| `1SMA4752` | Panjit | SMA | 31.35/33/34.65 | 7.5 | ≤45 | ≤1000 | ≤0.1 |  | 38.1 | ≤1 |  | 12/17 | 0 |
+| `BZT52-C12` | Panjit | SOD-123 | 11.4/12/12.6 | 5 | ≤20 | ≤150 | ≤0.1 |  | 36.4 | ≤0.41 |  | 12/17 | 0 |
+| `BZT52-C15` | Panjit | SOD-123 | 14.25/15/15.75 | 5 | ≤30 | ≤200 | ≤0.1 |  | 28.5 | ≤0.41 |  | 12/17 | 0 |
+| `BZT52-C24` | Panjit | SOD-123 | 22.8/24/25.2 | 5 | ≤80 | ≤250 | ≤0.1 |  |  | ≤0.41 |  | 11/17 | 0 |
+| `BZT52-C30` | Panjit | SOD-123 | 28.5/30/31.5 | 5 | ≤80 | ≤300 | ≤0.1 |  |  | ≤0.41 |  | 11/17 | 0 |
+| `BZT52-C5V1` | Panjit | SOD-123 | 4.85/5.1/5.36 | 5 | ≤60 | ≤480 | ≤0.1 |  | 115 | ≤0.41 |  | 11/17 | 0 |
+| `BZT52-C6V8` | Panjit | SOD-123 | 6.46/6.8/7.14 | 5 | ≤8 | ≤80 | ≤0.1 |  | 74.1 | ≤0.41 |  | 11/17 | 0 |
+| `BZT52-C9V1` | Panjit | SOD-123 | 8.65/9.1/9.56 | 5 | ≤10 | ≤100 | ≤0.1 |  | 49.8 | ≤0.41 |  | 12/17 | 0 |
+| `MMBZ5226B` | Panjit | SOT-23 | 3.14/3.3/3.47 | 20 | ≤28 | ≤1600 | ≤25 |  |  | ≤0.41 |  | 9/17 | 0 |
+| `MMBZ5231B` | Panjit | SOT-23 | 4.85/5.1/5.36 | 20 | ≤17 | ≤1600 | ≤5 |  |  | ≤0.41 |  | 9/17 | 0 |
+| `MMBZ5235B` | Panjit | SOT-23 | 6.46/6.8/7.14 | 20 | ≤5 | ≤750 | ≤3 |  |  | ≤0.41 |  | 9/17 | 0 |
+| `MMBZ5242B` | Panjit | SOT-23 | 11.4/12/12.6 | 20 | ≤30 | ≤600 | ≤2 |  |  | ≤0.41 |  | 9/17 | 0 |
+| `MMBZ5248B` | Panjit | SOT-23 | 17.1/18/18.9 | 7 | ≤21 | ≤600 | ≤0.1 | 9.18 |  | ≤0.41 |  | 10/17 | 0 |
+| `MMBZ5252B` | Panjit | SOT-23 | 22.8/24/25.2 | 5.2 | ≤33 | ≤600 | ≤0.1 | 12.2 |  | ≤0.41 |  | 10/17 | 0 |
+| `MMBZ5258B` | Panjit | SOT-23 | 34.2/36/37.8 | 3.4 | ≤70 | ≤700 | ≤0.1 | 24.9 |  | ≤0.41 |  | 10/17 | 0 |
+| `MMSZ5226B` | Panjit | SOD-123 | 3.14/3.3/3.47 | 20 | ≤28 | ≤1600 | ≤25 |  |  | ≤0.5 |  | 10/17 | 0 |
+| `MMSZ5226BS` | Panjit | SOD-323 | 3.14/3.3/3.47 | 20 | ≤28 | ≤1600 | ≤25 |  |  | ≤0.2 |  | 9/17 | 0 |
+| `MMSZ5231B` | Panjit | SOD-123 | 4.85/5.1/5.36 | 20 | ≤17 | ≤1600 | ≤5 | 1.14 |  | ≤0.5 |  | 11/17 | 0 |
+| `MMSZ5231BS` | Panjit | SOD-323 | 4.85/5.1/5.36 | 20 | ≤17 | ≤1600 | ≤5 |  |  | ≤0.2 |  | 9/17 | 0 |
+| `MMSZ5235B` | Panjit | SOD-123 | 6.46/6.8/7.14 | 20 | ≤5 | ≤750 | ≤3 | 3.31 |  | ≤0.5 |  | 11/17 | 0 |
+| `MMSZ5235BS` | Panjit | SOD-323 | 6.46/6.8/7.14 | 20 | ≤5 | ≤750 | ≤3 |  |  | ≤0.2 |  | 9/17 | 0 |
+| `MMSZ5242B` | Panjit | SOD-123 | 11.4/12/12.6 | 20 | ≤30 | ≤600 | ≤1 | 7.62 |  | ≤0.5 |  | 11/17 | 0 |
+| `MMSZ5242BS` | Panjit | SOD-323 | 11.4/12/12.6 | 20 | ≤30 | ≤600 | ≤1 |  |  | ≤0.2 |  | 9/17 | 0 |
+| `MMSZ5248B` | Panjit | SOD-123 | 17.1/18/18.9 | 7 | ≤21 | ≤600 | ≤0.1 | 9.19 |  | ≤0.5 |  | 11/17 | 0 |
+| `MMSZ5248BS` | Panjit | SOD-323 | 17.1/18/18.9 | 7 | ≤21 | ≤600 | ≤0.1 | 9.18 |  | ≤0.2 |  | 10/17 | 0 |
+| `MMSZ5252B` | Panjit | SOD-123 | 22.8/24/25.2 | 5.2 | ≤33 | ≤600 | ≤0.1 | 12.2 |  | ≤0.5 |  | 11/17 | 0 |
+| `MMSZ5252BS` | Panjit | SOD-323 | 22.8/24/25.2 | 5.2 | ≤33 | ≤600 | ≤0.1 | 12.2 |  | ≤0.2 |  | 10/17 | 0 |
+| `MMSZ5258B` | Panjit | SOD-123 | 34.2/36/37.8 | 3.4 | ≤70 | ≤700 | ≤0.1 | 24.9 |  | ≤0.5 |  | 11/17 | 0 |
+| `MMSZ5258BS` | Panjit | SOD-323 | 34.2/36/37.8 | 3.4 | ≤70 | ≤700 | ≤0.1 | 24.9 |  | ≤0.2 |  | 10/17 | 0 |
+| `ZMM10` | Semtech Electronics | MiniMELF | 9.4/10/10.6 | 5 | ≤15 | ≤70 | ≤0.1 | 3/–/10 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM100` | Semtech Electronics | MiniMELF | 94/100/106 | 1 | ≤450 | ≤5000 | ≤0.1 | 50/–/120 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM11` | Semtech Electronics | MiniMELF | 10.4/11/11.6 | 5 | ≤20 | ≤70 | ≤0.1 | 3.3/–/12.1 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM110` | Semtech Electronics | MiniMELF | 104/110/116 | 1 | ≤600 | ≤5000 | ≤0.1 | 55/–/132 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM12` | Semtech Electronics | MiniMELF | 11.4/12/12.7 | 5 | ≤20 | ≤90 | ≤0.1 | 3.6/–/13.2 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM120` | Semtech Electronics | MiniMELF | 114/120/127 | 1 | ≤800 | ≤5500 | ≤0.1 | 60/–/144 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM13` | Semtech Electronics | MiniMELF | 12.4/13/14.1 | 5 | ≤26 | ≤110 | ≤0.1 | 3.9/–/14.3 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM130` | Semtech Electronics | MiniMELF | 124/130/141 | 1 | ≤950 | ≤6000 | ≤0.1 | 65/–/156 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM15` | Semtech Electronics | MiniMELF | 13.8/15/15.6 | 5 | ≤30 | ≤110 | ≤0.1 | 4.5/–/16.5 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM150` | Semtech Electronics | MiniMELF | 138/150/156 | 1 | ≤1250 | ≤6500 | ≤0.1 | 75/–/180 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM16` | Semtech Electronics | MiniMELF | 15.3/16/17.1 | 5 | ≤40 | ≤170 | ≤0.1 | 4.8/–/17.6 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM160` | Semtech Electronics | MiniMELF | 153/160/171 | 1 | ≤1400 | ≤7000 | ≤0.1 | 80/–/192 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM18` | Semtech Electronics | MiniMELF | 16.8/18/19.1 | 5 | ≤50 | ≤170 | ≤0.1 | 5.4/–/19.8 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM180` | Semtech Electronics | MiniMELF | 168/180/191 | 1 | ≤1700 | ≤8500 | ≤0.1 | 90/–/216 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM20` | Semtech Electronics | MiniMELF | 18.8/20/21.2 | 5 | ≤55 | ≤220 | ≤0.1 | 6/–/22 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM200` | Semtech Electronics | MiniMELF | 188/200/212 | 1 | ≤2000 | ≤10000 | ≤0.1 | 100/–/240 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM22` | Semtech Electronics | MiniMELF | 20.8/22/23.3 | 5 | ≤55 | ≤220 | ≤0.1 | 8.8/–/26.4 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM24` | Semtech Electronics | MiniMELF | 22.8/24/25.6 | 5 | ≤80 | ≤220 | ≤0.1 | 9.6/–/28.8 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM27` | Semtech Electronics | MiniMELF | 25.1/27/28.9 | 5 | ≤80 | ≤220 | ≤0.1 | 10.8/–/32.4 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM2V0` | Semtech Electronics | MiniMELF | 1.8/2/2.15 | 5 | ≤85 | ≤600 | ≤100 | -1.8/–/-1.2 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM2V2` | Semtech Electronics | MiniMELF | 2.08/2.2/2.33 | 5 | ≤85 | ≤600 | ≤75 | -1.98/–/-1.32 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM2V4` | Semtech Electronics | MiniMELF | 2.28/2.4/2.56 | 5 | ≤85 | ≤600 | ≤50 | -2.16/–/-1.44 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM2V7` | Semtech Electronics | MiniMELF | 2.5/2.7/2.9 | 5 | ≤85 | ≤600 | ≤10 | -2.43/–/-1.62 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM30` | Semtech Electronics | MiniMELF | 28/30/32 | 5 | ≤80 | ≤220 | ≤0.1 | 12/–/36 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM33` | Semtech Electronics | MiniMELF | 31/33/35 | 5 | ≤80 | ≤220 | ≤0.1 | 13.2/–/39.6 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM36` | Semtech Electronics | MiniMELF | 34/36/38 | 5 | ≤80 | ≤220 | ≤0.1 | 14.4/–/43.2 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM39` | Semtech Electronics | MiniMELF | 37/39/41 | 2.5 | ≤90 | ≤500 | ≤0.1 | 15.6/–/46.8 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM3V0` | Semtech Electronics | MiniMELF | 2.8/3/3.2 | 5 | ≤85 | ≤600 | ≤4 | -2.4/–/-1.5 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM3V3` | Semtech Electronics | MiniMELF | 3.1/3.3/3.5 | 5 | ≤85 | ≤600 | ≤2 | -2.64/–/-1.65 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM3V6` | Semtech Electronics | MiniMELF | 3.4/3.6/3.8 | 5 | ≤85 | ≤600 | ≤2 | -2.88/–/-1.8 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM3V9` | Semtech Electronics | MiniMELF | 3.7/3.9/4.1 | 5 | ≤85 | ≤600 | ≤2 | -3.12/–/-1.95 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM43` | Semtech Electronics | MiniMELF | 40/43/46 | 2.5 | ≤90 | ≤500 | ≤0.1 | 17.2/–/51.6 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM47` | Semtech Electronics | MiniMELF | 44/47/50 | 2.5 | ≤110 | ≤600 | ≤0.1 | 18.8/–/56.4 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM4V3` | Semtech Electronics | MiniMELF | 4/4.3/4.6 | 5 | ≤75 | ≤600 | ≤1 | -2.58/–/-1.29 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM4V7` | Semtech Electronics | MiniMELF | 4.4/4.7/5 | 5 | ≤60 | ≤600 | ≤0.5 | -2.35/–/0.94 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM51` | Semtech Electronics | MiniMELF | 48/51/54 | 2.5 | ≤125 | ≤700 | ≤0.1 | 20.4/–/61.2 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM56` | Semtech Electronics | MiniMELF | 52/56/60 | 2.5 | ≤135 | ≤700 | ≤0.1 | 22.4/–/67.2 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM5V1` | Semtech Electronics | MiniMELF | 4.8/5.1/5.4 | 5 | ≤35 | ≤550 | ≤0.1 | -1.02/–/1.02 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM5V6` | Semtech Electronics | MiniMELF | 5.2/5.6/6 | 5 | ≤25 | ≤450 | ≤0.1 | -2.8/–/2.8 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM62` | Semtech Electronics | MiniMELF | 58/62/66 | 2.5 | ≤150 | ≤1000 | ≤0.1 | 24.8/–/74.4 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM68` | Semtech Electronics | MiniMELF | 64/68/72 | 2.5 | ≤200 | ≤1000 | ≤0.1 | 27.2/–/81.6 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM6V2` | Semtech Electronics | MiniMELF | 5.8/6.2/6.6 | 5 | ≤10 | ≤200 | ≤0.1 | 1.86/–/3.72 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM6V8` | Semtech Electronics | MiniMELF | 6.4/6.8/7.2 | 5 | ≤8 | ≤150 | ≤0.1 | 2.04/–/4.76 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM75` | Semtech Electronics | MiniMELF | 70/75/79 | 2.5 | ≤250 | ≤1000 | ≤0.1 | 30/–/90 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM7V5` | Semtech Electronics | MiniMELF | 7/7.5/7.9 | 5 | ≤7 | ≤50 | ≤0.1 | 2.25/–/5.25 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM82` | Semtech Electronics | MiniMELF | 77/82/87 | 2.5 | ≤300 | ≤1500 | ≤0.1 | 41/–/98.4 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM8V2` | Semtech Electronics | MiniMELF | 7.7/8.2/8.7 | 5 | ≤7 | ≤50 | ≤0.1 | 2.46/–/6.56 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM91` | Semtech Electronics | MiniMELF | 85/91/96 | 1 | ≤450 | ≤2000 | ≤0.1 | 45.5/–/109.2 |  | ≤0.5 |  | 12/17 | 0 |
+| `ZMM9V1` | Semtech Electronics | MiniMELF | 8.5/9.1/9.6 | 5 | ≤10 | ≤50 | ≤0.1 | 2.73/–/8.19 |  | ≤0.5 |  | 12/17 | 0 |
+| `1SMA4737` | Taiwan Semiconductor | SMA | 7.125/7.5/7.875 | 34 | ≤4 | ≤700 | ≤5 | 2.92/–/4.5 | 124 | ≤1.25 |  | 12/17 | 0 |
+| `1SMA4739` | Taiwan Semiconductor | SMA | 8.645/9.1/9.555 | 28 | ≤5 | ≤700 | ≤5 | 4.72/–/6.1 | 86.5 | ≤1.25 |  | 12/17 | 0 |
+| `1SMA4744` | Taiwan Semiconductor | SMA | 14.25/15/15.75 | 17 | ≤14 | ≤700 | ≤1 | 9.25/–/11.4 | 89.4 | ≤1.25 |  | 13/17 | 0 |
+| `1SMA4747` | Taiwan Semiconductor | SMA | 19/20/21 | 12.5 | ≤22 | ≤750 | ≤1 | 12.8/–/15.9 | 73.8 | ≤1.25 |  | 13/17 | 0 |
+| `1SMA4750` | Taiwan Semiconductor | SMA | 25.65/27/28.35 | 9.5 | ≤35 | ≤750 | ≤1 | 18/–/22.3 | 60.4 | ≤1.25 |  | 13/17 | 0 |
+| `1SMA4754` | Taiwan Semiconductor | SMA | 37.05/39/40.95 | 6.5 | ≤60 | ≤1000 | ≤1 | 27.4/–/34 | 47.2 | ≤1.25 |  | 11/17 | 0 |
+| `1SMA4757` | Taiwan Semiconductor | SMA | 48.45/51/53.55 | 5 | ≤95 | ≤1500 | ≤1 | 37.2/–/46.3 |  | ≤1.25 |  | 9/17 | 0 |
+| `BZT52C12 RHG` | Taiwan Semiconductor | SOD-123F | 11.4/12/12.6 | 5 | ≤25 | ≤141 | ≤0.09 |  |  | ≤0.5 |  | 13/17 | 0 |
+| `BZT52C18 RHG` | Taiwan Semiconductor | SOD-123F | 17.1/18/18.9 | 5 | ≤45 | ≤212 | ≤0.045 |  | 38.8 | ≤0.5 |  | 15/17 | 0 |
+| `BZT52C24 RHG` | Taiwan Semiconductor | SOD-123F | 22.8/24/25.2 | 5 | ≤70 | ≤235 | ≤0.045 |  | 26.8 | ≤0.5 |  | 15/17 | 0 |
+| `BZT52C36 RHG` | Taiwan Semiconductor | SOD-123F | 34.2/36/37.8 | 2 | ≤90 | ≤329 | ≤0.045 |  | 16.6 | ≤0.5 |  | 13/17 | 0 |
+| `BZT52C3V3 RHG` | Taiwan Semiconductor | SOD-123F | 3.14/3.3/3.47 | 5 | ≤95 | ≤564 | ≤4.5 |  | 138 | ≤0.5 |  | 15/17 | 0 |
+| `BZT52C5V1 RHG` | Taiwan Semiconductor | SOD-123F | 4.85/5.1/5.36 | 5 | ≤60 | ≤451 | ≤1.8 |  | 85.9 | ≤0.5 |  | 15/17 | 0 |
+| `BZT52C6V8 RHG` | Taiwan Semiconductor | SOD-123F | 6.46/6.8/7.14 | 5 | ≤15 | ≤75 | ≤1.8 |  | 63 | ≤0.5 |  | 15/17 | 0 |
+| `BZV55C12 L0G` | Taiwan Semiconductor | MiniMELF | 11.4/12/12.7 | 5 | ≤20 | ≤90 | ≤0.1 |  | 60.1 | ≤0.5 |  | 15/17 | 0 |
+| `BZV55C18 L0G` | Taiwan Semiconductor | MiniMELF | 16.8/18/19.1 | 5 | ≤50 | ≤170 | ≤0.1 |  | 43.9 | ≤0.5 |  | 15/17 | 0 |
+| `BZV55C24 L0G` | Taiwan Semiconductor | MiniMELF | 22.8/24/25.6 | 5 | ≤80 | ≤220 | ≤0.1 |  | 33 | ≤0.5 |  | 15/17 | 0 |
+| `BZV55C36 L0G` | Taiwan Semiconductor | MiniMELF | 34/36/38 | 5 | ≤80 | ≤220 | ≤0.1 |  | 22 | ≤0.5 |  | 15/17 | 0 |
+| `BZV55C3V3 L0G` | Taiwan Semiconductor | MiniMELF | 3.1/3.3/3.5 | 5 | ≤85 | ≤600 | ≤2 |  |  | ≤0.5 |  | 13/17 | 0 |
+| `BZV55C5V1 L0G` | Taiwan Semiconductor | MiniMELF | 4.8/5.1/5.4 | 5 | ≤35 | ≤550 | ≤0.1 |  |  | ≤0.5 |  | 13/17 | 0 |
+| `BZV55C6V8 L0G` | Taiwan Semiconductor | MiniMELF | 6.4/6.8/7.2 | 5 | ≤8 | ≤150 | ≤0.1 |  | 111 | ≤0.5 |  | 15/17 | 0 |
+| `BZX84C12 RFG` | Taiwan Semiconductor | SOT-23 | 11.4/12/12.7 | 5 | ≤25 | ≤150 | ≤0.1 | 6/–/10 |  | ≤0.3 |  | 12/17 | 0 |
+| `BZX84C18 RFG` | Taiwan Semiconductor | SOT-23 | 16.8/18/19.1 | 5 | ≤45 | ≤225 | ≤0.1 | 12.4/–/16 |  | ≤0.3 |  | 12/17 | 0 |
+| `BZX84C24 RFG` | Taiwan Semiconductor | SOT-23 | 22.8/24/25.6 | 5 | ≤70 | ≤250 | ≤0.1 | 18.4/–/22 |  | ≤0.3 |  | 12/17 | 0 |
+| `BZX84C36 RFG` | Taiwan Semiconductor | SOT-23 | 34/36/38 | 2 | ≤90 | ≤350 | ≤0.1 | 30.4/–/37.4 |  | ≤0.3 |  | 12/17 | 0 |
+| `BZX84C3V3 RFG` | Taiwan Semiconductor | SOT-23 | 3.1/3.3/3.5 | 5 | ≤95 | ≤600 | ≤5 | -3.5/–/0 |  | ≤0.3 |  | 13/17 | 0 |
+| `BZX84C4V7 RFG` | Taiwan Semiconductor | SOT-23 | 4.4/4.7/5 | 5 | ≤80 | ≤500 | ≤3 | -3.5/–/0.2 |  | ≤0.3 |  | 13/17 | 0 |
+| `BZX84C5V6 RFG` | Taiwan Semiconductor | SOT-23 | 5.2/5.6/6 | 5 | ≤40 | ≤400 | ≤1 | -2/–/2.5 |  | ≤0.3 |  | 13/17 | 0 |
+| `BZX84C6V8 RFG` | Taiwan Semiconductor | SOT-23 | 6.4/6.8/7.2 | 5 | ≤15 | ≤80 | ≤2 | 1.2/–/4.5 |  | ≤0.3 |  | 13/17 | 0 |
+| `MMSZ5226B RHG` | Taiwan Semiconductor | SOD-123F | 3.14/3.3/3.47 | 20 | ≤28 | ≤1600 | ≤25 |  | 174 | ≤0.5 |  | 15/17 | 0 |
+| `MMSZ5231B RHG` | Taiwan Semiconductor | SOD-123F | 4.85/5.1/5.36 | 20 | ≤17 | ≤1600 | ≤5 |  | 114 | ≤0.5 |  | 15/17 | 0 |
+| `MMSZ5235B RHG` | Taiwan Semiconductor | SOD-123F | 6.46/6.8/7.14 | 20 | ≤5 | ≤750 | ≤3 |  | 85.8 | ≤0.5 |  | 15/17 | 0 |
+| `MMSZ5242B RHG` | Taiwan Semiconductor | SOD-123F | 11.4/12/12.6 | 20 | ≤30 | ≤600 | ≤1 |  |  | ≤0.5 |  | 13/17 | 0 |
+| `MMSZ5248B RHG` | Taiwan Semiconductor | SOD-123F | 17.1/18/18.9 | 7 | ≤21 | ≤600 | ≤0.1 |  | 47.6 | ≤0.5 |  | 15/17 | 0 |
+| `MMSZ5252B RHG` | Taiwan Semiconductor | SOD-123F | 22.8/24/25.2 | 5.2 | ≤33 | ≤600 | ≤0.1 |  | 33.3 | ≤0.5 |  | 15/17 | 0 |
+| `MMSZ5258B RHG` | Taiwan Semiconductor | SOD-123F | 34.2/36/37.8 | 3.4 | ≤70 | ≤700 | ≤0.1 |  | 23 | ≤0.5 |  | 15/17 | 0 |
+| `BZT52C12-E3-08` | Vishay Semiconductors | SOD-123 | 11.4/12/12.7 | 5 | –/7/20 | ≤90 | ≤0.1 | 7.2/–/10.8 |  | ≤0.5 |  | 10/17 | 0 |
+| `BZT52C18-E3-08` | Vishay Semiconductors | SOD-123 | 16.8/18/19.1 | 5 | –/18/50 | ≤170 | ≤0.1 | 14.4/–/17.1 |  | ≤0.5 |  | 10/17 | 0 |
+| `BZT52C24-E3-08` | Vishay Semiconductors | SOD-123 | 22.8/24/25.6 | 5 | –/28/80 | ≤220 | ≤0.1 | 19.2/–/24 |  | ≤0.5 |  | 10/17 | 0 |
+| `BZT52C36-E3-08` | Vishay Semiconductors | SOD-123 | 34/36/38 | 5 | –/40/90 | ≤250 | ≤0.1 | 28.8/–/36 |  | ≤0.5 |  | 12/17 | 0 |
+| `BZT52C39-E3-08` | Vishay Semiconductors | SOD-123 | 37/39/41 | 5 | –/50/90 | ≤300 | ≤0.1 | 39/–/46.8 |  | ≤0.5 |  | 12/17 | 0 |
+| `BZT52C3V3-E3-08` | Vishay Semiconductors | SOD-123 | 3.1/3.3/3.5 | 5 | –/80/95 | ≤500 |  | -2.64/–/-0.99 |  | ≤0.5 |  | 8/17 | 0 |
+| `BZT52C43-E3-08` | Vishay Semiconductors | SOD-123 | 40/43/46 | 5 | –/60/100 | ≤700 | ≤0.1 | 43/–/51.6 |  | ≤0.5 |  | 12/17 | 0 |
+| `BZT52C5V1-E3-08` | Vishay Semiconductors | SOD-123 | 4.8/5.1/5.4 | 5 | –/30/60 | ≤480 | ≤0.1 | -1.53/–/2.04 |  | ≤0.5 |  | 10/17 | 0 |
+| `BZT52C6V8-E3-08` | Vishay Semiconductors | SOD-123 | 6.4/6.8/7.2 | 5 | –/4.5/8 | ≤150 | ≤0.1 | 1.36/–/4.76 |  | ≤0.5 |  | 10/17 | 0 |
+| `BZX84C12-E3-08` | Vishay Semiconductors | SOT-23 | 11.4/12/12.6 | 5 | ≤25 | ≤150 | ≤0.1 | 7.2/–/10.8 |  | ≤0.3 |  | 10/17 | 0 |
+| `BZX84C18-E3-08` | Vishay Semiconductors | SOT-23 | 17.1/18/18.9 | 5 | ≤45 | ≤225 | ≤0.05 | 14.4/–/17.1 |  | ≤0.3 |  | 10/17 | 0 |
+| `BZX84C24-E3-08` | Vishay Semiconductors | SOT-23 | 22.8/24/25.2 | 5 | ≤70 | ≤250 | ≤0.05 | 19.2/–/24 |  | ≤0.3 |  | 10/17 | 0 |
+| `BZX84C36-E3-08` | Vishay Semiconductors | SOT-23 | 34.2/36/37.8 | 2 | ≤90 | ≤350 | ≤0.05 | 28.8/–/36 |  | ≤0.3 |  | 10/17 | 0 |
+| `BZX84C3V3-E3-08` | Vishay Semiconductors | SOT-23 | 3.14/3.3/3.47 | 5 | ≤95 | ≤600 | ≤5 | -2.64/–/-0.99 |  | ≤0.3 |  | 10/17 | 0 |
+| `BZX84C5V1-E3-08` | Vishay Semiconductors | SOT-23 | 4.85/5.1/5.36 | 5 | ≤60 | ≤480 | ≤2 | -1.53/–/2.04 |  | ≤0.3 |  | 10/17 | 0 |
+| `BZX84C6V8-E3-08` | Vishay Semiconductors | SOT-23 | 6.46/6.8/7.14 | 5 | ≤15 | ≤80 | ≤2 | 1.36/–/4.76 |  | ≤0.3 |  | 10/17 | 0 |
+| `MMSZ5226B-E3-08` | Vishay Semiconductors | SOD-123 | 3.135/3.3/3.465 | 20 | ≤28 | ≤1600 | ≤25 | -2.31 |  | ≤0.5 |  | 13/17 | 0 |
+| `MMSZ5231B-E3-08` | Vishay Semiconductors | SOD-123 | 4.845/5.1/5.355 | 20 | ≤17 | ≤1600 | ≤5 | -1.53/–/1.53 |  | ≤0.5 |  | 13/17 | 0 |
+| `MMSZ5235B-E3-08` | Vishay Semiconductors | SOD-123 | 6.46/6.8/7.14 | 20 | ≤5 | ≤750 | ≤3 | 3.4 |  | ≤0.5 |  | 13/17 | 0 |
+| `MMSZ5242B-E3-08` | Vishay Semiconductors | SOD-123 | 11.4/12/12.6 | 20 | ≤30 | ≤600 | ≤1 | 9.24 |  | ≤0.5 |  | 13/17 | 0 |
+| `MMSZ5248B-E3-08` | Vishay Semiconductors | SOD-123 | 17.1/18/18.9 | 7 | ≤21 | ≤600 | ≤0.1 | 15.3 |  | ≤0.5 |  | 13/17 | 0 |
+| `MMSZ5252B-E3-08` | Vishay Semiconductors | SOD-123 | 22.8/24/25.2 | 5.2 | ≤33 | ≤600 | ≤0.1 | 20.88 |  | ≤0.5 |  | 13/17 | 0 |
+| `MMSZ5258B-E3-08` | Vishay Semiconductors | SOD-123 | 34.2/36/37.8 | 3.4 | ≤70 | ≤700 | ≤0.1 | 33.48 |  | ≤0.5 |  | 13/17 | 0 |
+| `MM1W10` | Zhuhai Hongjiacheng | SOD-123 | 9.5/10/10.5 | 25 | ≤7 |  | ≤10 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W100` | Zhuhai Hongjiacheng | SOD-123 | 95/100/105 | 2.5 | ≤350 |  | ≤1 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W11` | Zhuhai Hongjiacheng | SOD-123 | 10.4/11/11.6 | 23 | ≤8 |  | ≤5 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W110` | Zhuhai Hongjiacheng | SOD-123 | 104/110/116 | 2.3 | ≤450 |  | ≤1 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W12` | Zhuhai Hongjiacheng | SOD-123 | 11.4/12/12.6 | 21 | ≤9 |  | ≤5 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W120` | Zhuhai Hongjiacheng | SOD-123 | 114/120/127 | 2 | ≤550 |  | ≤1 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W13` | Zhuhai Hongjiacheng | SOD-123 | 12.4/13/14.1 | 19 | ≤10 |  | ≤5 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W135` | Zhuhai Hongjiacheng | SOD-123 | 125/135/142 | 1.9 | ≤700 |  | ≤1 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W15` | Zhuhai Hongjiacheng | SOD-123 | 13.8/15/15.8 | 17 | ≤14 |  | ≤5 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W150` | Zhuhai Hongjiacheng | SOD-123 | 140/150/157 | 1.7 | ≤900 |  | ≤1 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W16` | Zhuhai Hongjiacheng | SOD-123 | 15.2/16/17.1 | 16 | ≤16 |  | ≤5 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W165` | Zhuhai Hongjiacheng | SOD-123 | 155/165/172 | 1.6 | ≤1100 |  | ≤1 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W18` | Zhuhai Hongjiacheng | SOD-123 | 16.8/18/19.2 | 14 | ≤20 |  | ≤5 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W180` | Zhuhai Hongjiacheng | SOD-123 | 170/180/191 | 1.4 | ≤1200 |  | ≤1 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W20` | Zhuhai Hongjiacheng | SOD-123 | 19/20/21.2 | 13 | ≤22 |  | ≤5 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W200` | Zhuhai Hongjiacheng | SOD-123 | 189/200/211 | 1.2 | ≤1400 |  | ≤1 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W22` | Zhuhai Hongjiacheng | SOD-123 | 20.8/22/23.3 | 12 | ≤23 |  | ≤5 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W220` | Zhuhai Hongjiacheng | SOD-123 | 209/220/231 | 1 | ≤1600 |  | ≤1 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W24` | Zhuhai Hongjiacheng | SOD-123 | 22.8/24/26 | 11 | ≤25 |  | ≤5 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W240` | Zhuhai Hongjiacheng | SOD-123 | 229/240/251 | 1 | ≤1800 |  | ≤1 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W260` | Zhuhai Hongjiacheng | SOD-123 | 249/260/271 | 1 | ≤2000 |  | ≤1 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W27` | Zhuhai Hongjiacheng | SOD-123 | 25.3/27/28.9 | 9.5 | ≤35 |  | ≤5 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W280` | Zhuhai Hongjiacheng | SOD-123 | 269/280/291 | 1 | ≤2100 |  | ≤1 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W30` | Zhuhai Hongjiacheng | SOD-123 | 28.2/30/32 | 8.5 | ≤40 |  | ≤5 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W300` | Zhuhai Hongjiacheng | SOD-123 | 289/300/315 | 1 | ≤2300 |  | ≤1 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W33` | Zhuhai Hongjiacheng | SOD-123 | 31.3/33/34.9 | 7.5 | ≤45 |  | ≤5 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W330` | Zhuhai Hongjiacheng | SOD-123 | 313/330/346 | 1 | ≤2500 |  | ≤1 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W36` | Zhuhai Hongjiacheng | SOD-123 | 34.2/36/37.9 | 7 | ≤50 |  | ≤5 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W39` | Zhuhai Hongjiacheng | SOD-123 | 37.2/39/41.5 | 6.5 | ≤60 |  | ≤5 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W3V3` | Zhuhai Hongjiacheng | SOD-123 | 3.1/3.3/3.5 | 75 | ≤10 |  | ≤100 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W3V6` | Zhuhai Hongjiacheng | SOD-123 | 3.4/3.6/3.8 | 69 | ≤10 |  | ≤100 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W3V9` | Zhuhai Hongjiacheng | SOD-123 | 3.7/3.9/4.1 | 64 | ≤9 |  | ≤50 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W43` | Zhuhai Hongjiacheng | SOD-123 | 40.9/43/45.6 | 6 | ≤70 |  | ≤1 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W47` | Zhuhai Hongjiacheng | SOD-123 | 44.9/47/49.8 | 5.5 | ≤80 |  | ≤1 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W4V3` | Zhuhai Hongjiacheng | SOD-123 | 4.06/4.3/4.56 | 58 | ≤9 |  | ≤25 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W4V7` | Zhuhai Hongjiacheng | SOD-123 | 4.5/4.7/4.93 | 53 | ≤8 |  | ≤10 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W51` | Zhuhai Hongjiacheng | SOD-123 | 48.6/51/54 | 5 | ≤95 |  | ≤1 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W56` | Zhuhai Hongjiacheng | SOD-123 | 53.6/56/58.8 | 4.5 | ≤110 |  | ≤1 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W5V1` | Zhuhai Hongjiacheng | SOD-123 | 4.84/5.1/5.36 | 49 | ≤7 |  | ≤10 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W5V6` | Zhuhai Hongjiacheng | SOD-123 | 5.32/5.6/5.92 | 45 | ≤5 |  | ≤10 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W62` | Zhuhai Hongjiacheng | SOD-123 | 58.9/62/65.6 | 4 | ≤125 |  | ≤1 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W68` | Zhuhai Hongjiacheng | SOD-123 | 64.6/68/71.7 | 3.7 | ≤150 |  | ≤1 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W6V2` | Zhuhai Hongjiacheng | SOD-123 | 5.86/6.2/6.51 | 41 | ≤2 |  | ≤10 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W6V8` | Zhuhai Hongjiacheng | SOD-123 | 6.46/6.8/7.18 | 37 | ≤3.5 |  | ≤10 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W75` | Zhuhai Hongjiacheng | SOD-123 | 71.2/75/78.8 | 3.3 | ≤175 |  | ≤1 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W7V5` | Zhuhai Hongjiacheng | SOD-123 | 7.12/7.5/7.88 | 34 | ≤4 |  | ≤10 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W82` | Zhuhai Hongjiacheng | SOD-123 | 77.9/82/87 | 3 | ≤200 |  | ≤1 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W8V2` | Zhuhai Hongjiacheng | SOD-123 | 7.79/8.2/8.67 | 31 | ≤4.5 |  | ≤10 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W91` | Zhuhai Hongjiacheng | SOD-123 | 86/91/96 | 2.8 | ≤250 |  | ≤1 |  |  | ≤1 |  | 9/17 | 0 |
+| `MM1W9V1` | Zhuhai Hongjiacheng | SOD-123 | 8.6/9.1/9.59 | 28 | ≤5 |  | ≤10 |  |  | ≤1 |  | 9/17 | 0 |
 
 ### Chargers (44)
 
@@ -5618,10 +9648,19 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TLVH432BQDBZR` | Texas Instruments | SOT-23-3 | 1.234/1.24/1.246 | ≤0.484 |  | –/11/31 | –/0.06/0.1 | ≤70 | –/0.25/0.4 | ≤18 |  |  |  |  | 5/6 | 0 |
 | `TLVH432IDBZR` | Texas Instruments | SOT-23-3 | 1.222/1.24/1.258 | ≤1.452 |  | –/6/20 | –/0.06/0.1 | ≤70 | –/0.25/0.4 | ≤18 |  |  |  |  | 5/6 | 0 |
 
-### Optocouplers (74)
+### Optocouplers (178)
 
 | MPN | Maker | Package | CTR % | at mA | VCEO V | IF on mA | VCC V | fc kHz | Viso kV | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `ACPL-217-500E` | Broadcom | SO-4 | 50/–/600 | 5 | ≤80 |  |  | 80 | ≥3.75 |  | 6/7 | 0 |
+| `ACPL-217-50AE` | Broadcom | SO-4 | 80/–/160 | 5 | ≤80 |  |  | 80 | ≥3.75 |  | 6/7 | 0 |
+| `ACPL-217-50BE` | Broadcom | SO-4 | 130/–/260 | 5 | ≤80 |  |  | 80 | ≥3.75 |  | 6/7 | 0 |
+| `ACPL-217-50CE` | Broadcom | SO-4 | 200/–/400 | 5 | ≤80 |  |  | 80 | ≥3.75 |  | 6/7 | 0 |
+| `ACPL-217-50DE` | Broadcom | SO-4 | 300/–/600 | 5 | ≤80 |  |  | 80 | ≥3.75 |  | 6/7 | 0 |
+| `ASSR-1218-003E` | Broadcom | SO-4 |  |  |  | ≤3 |  |  | ≥3.75 |  | 7/7 | 0 |
+| `ASSR-1218-503E` | Broadcom | SO-4 |  |  |  | ≤3 |  |  | ≥3.75 |  | 7/7 | 0 |
+| `KAQY214` | Cosmo | DIP-4 |  |  |  | ≤3 |  |  | ≥5 |  | 6/7 | 0 |
+| `KAQY214S` | Cosmo | SOP-4 |  |  |  | ≤3 |  |  | ≥1.5 |  | 6/7 | 0 |
 | `6N137S1(TA)` | Everlight Electronics | DIP-8 gull wing |  |  |  | –/2.5/5 |  |  | ≥5 |  | 5/7 | 0 |
 | `EL2601S1(TA)` | Everlight Electronics | DIP-8 gull wing |  |  |  | –/2.5/5 |  |  | ≥5 |  | 5/7 | 0 |
 | `EL2611S1(TA)` | Everlight Electronics | DIP-8 gull wing |  |  |  | –/2.5/5 |  |  | ≥5 |  | 5/7 | 0 |
@@ -5644,6 +9683,10 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `H11L1S1(TA)` | Everlight Electronics | DIP-6 gull wing |  |  |  | ≤1.6 | 3/–/15 |  | ≥5 |  | 5/7 | 0 |
 | `H11L2S1(TA)` | Everlight Electronics | DIP-6 gull wing |  |  |  | ≤10 | 3/–/15 |  | ≥5 |  | 5/7 | 0 |
 | `H11L3S1(TA)` | Everlight Electronics | DIP-6 gull wing |  |  |  | ≤5 | 3/–/15 |  | ≥5 |  | 5/7 | 0 |
+| `4N35` | Lite-On Technology | DIP-6 | ≥100 | 10 | ≤30 |  |  |  | ≥3.55 |  | 6/7 | 0 |
+| `4N35S-TA1` | Lite-On Technology | DIP-6 gull wing | ≥100 | 10 | ≤30 |  |  |  | ≥3.55 |  | 6/7 | 0 |
+| `4N37` | Lite-On Technology | DIP-6 | ≥100 | 10 | ≤30 |  |  |  | ≥1.5 |  | 6/7 | 0 |
+| `4N37S-TA1` | Lite-On Technology | DIP-6 gull wing | ≥100 | 10 | ≤30 |  |  |  | ≥1.5 |  | 6/7 | 0 |
 | `6N138S-TA1-L` | Lite-On Technology | DIP-8 gull wing | 300/1600/2600 | 1.6 |  |  | 4.5/–/5.5 |  | ≥5 |  | 5/7 | 0 |
 | `6N139S-TA1-L` | Lite-On Technology | DIP-8 gull wing | 400/2000/5000 | 0.5 |  |  | 4.5/–/5.5 |  | ≥5 |  | 5/7 | 0 |
 | `LTV-217-A-G` | Lite-On Technology | SSOP-4 | 80/–/160 | 5 | ≤70 |  |  |  | ≥3 |  | 6/7 | 0 |
@@ -5655,6 +9698,18 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `LTV-357T-TP-B-G` | Lite-On Technology | SOP-4 | 130/–/260 | 5 | ≤35 |  |  |  | ≥3.75 |  | 6/7 | 0 |
 | `LTV-357T-TP-C-G` | Lite-On Technology | SOP-4 | 200/–/400 | 5 | ≤35 |  |  |  | ≥3.75 |  | 6/7 | 0 |
 | `LTV-357T-TP-D-G` | Lite-On Technology | SOP-4 | 300/–/600 | 5 | ≤35 |  |  |  | ≥3.75 |  | 6/7 | 0 |
+| `LTV-816` | Lite-On Technology | DIP-4 | 50/–/600 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-816-A` | Lite-On Technology | DIP-4 | 80/–/160 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-816-B` | Lite-On Technology | DIP-4 | 130/–/260 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-816-C` | Lite-On Technology | DIP-4 | 200/–/400 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-816-D` | Lite-On Technology | DIP-4 | 300/–/600 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-816-L` | Lite-On Technology | DIP-4 | 50/–/100 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-816S` | Lite-On Technology | DIP-4 gull wing | 50/–/600 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-816S-A` | Lite-On Technology | DIP-4 gull wing | 80/–/160 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-816S-B` | Lite-On Technology | DIP-4 gull wing | 130/–/260 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-816S-C` | Lite-On Technology | DIP-4 gull wing | 200/–/400 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-816S-D` | Lite-On Technology | DIP-4 gull wing | 300/–/600 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-816S-L` | Lite-On Technology | DIP-4 gull wing | 50/–/100 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
 | `LTV-817-A` | Lite-On Technology | DIP-4 | 80/–/160 | 5 | ≤35 |  |  | 80 | ≥5 |  | 6/7 | 0 |
 | `LTV-817-B` | Lite-On Technology | DIP-4 | 130/–/260 | 5 | ≤35 |  |  | 80 | ≥5 |  | 6/7 | 0 |
 | `LTV-817-C` | Lite-On Technology | DIP-4 | 200/–/400 | 5 | ≤35 |  |  | 80 | ≥5 |  | 6/7 | 0 |
@@ -5663,6 +9718,33 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `LTV-817S-TA1-B` | Lite-On Technology | DIP-4 gull wing | 130/–/260 | 5 | ≤35 |  |  | 80 | ≥5 |  | 6/7 | 0 |
 | `LTV-817S-TA1-C` | Lite-On Technology | DIP-4 gull wing | 200/–/400 | 5 | ≤35 |  |  | 80 | ≥5 |  | 6/7 | 0 |
 | `LTV-817S-TA1-D` | Lite-On Technology | DIP-4 gull wing | 300/–/600 | 5 | ≤35 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-826` | Lite-On Technology | DIP-8 | 50/–/600 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-826-B` | Lite-On Technology | DIP-8 | 130/–/260 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-826-BC` | Lite-On Technology | DIP-8 | 130/–/400 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-826-C` | Lite-On Technology | DIP-8 | 200/–/400 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-826-CD` | Lite-On Technology | DIP-8 | 200/–/600 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-826S` | Lite-On Technology | DIP-8 gull wing | 50/–/600 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-826S-B` | Lite-On Technology | DIP-8 gull wing | 130/–/260 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-826S-BC` | Lite-On Technology | DIP-8 gull wing | 130/–/400 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-826S-C` | Lite-On Technology | DIP-8 gull wing | 200/–/400 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-826S-CD` | Lite-On Technology | DIP-8 gull wing | 200/–/600 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-846` | Lite-On Technology | DIP-16 | 50/–/600 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-846-BC` | Lite-On Technology | DIP-16 | 130/–/400 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-846-CD` | Lite-On Technology | DIP-16 | 200/–/600 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-846S` | Lite-On Technology | DIP-16 gull wing | 50/–/600 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-846S-BC` | Lite-On Technology | DIP-16 gull wing | 130/–/400 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-846S-CD` | Lite-On Technology | DIP-16 gull wing | 200/–/600 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `MOC3020` | Lite-On Technology | DIP-6 |  |  |  | ≤30 |  |  | ≥5 |  | 5/7 | 0 |
+| `MOC3020S-TA1` | Lite-On Technology | DIP-6 gull wing |  |  |  | ≤30 |  |  | ≥5 |  | 5/7 | 0 |
+| `MOC3021` | Lite-On Technology | DIP-6 |  |  |  | ≤15 |  |  | ≥5 |  | 5/7 | 0 |
+| `MOC3021S-TA1` | Lite-On Technology | DIP-6 gull wing |  |  |  | ≤15 |  |  | ≥5 |  | 5/7 | 0 |
+| `MOC3022` | Lite-On Technology | DIP-6 |  |  |  | ≤10 |  |  | ≥5 |  | 5/7 | 0 |
+| `MOC3022S-TA1` | Lite-On Technology | DIP-6 gull wing |  |  |  | ≤10 |  |  | ≥5 |  | 5/7 | 0 |
+| `MOC3023` | Lite-On Technology | DIP-6 |  |  |  | ≤5 |  |  | ≥5 |  | 5/7 | 0 |
+| `MOC3023S-TA1` | Lite-On Technology | DIP-6 gull wing |  |  |  | ≤5 |  |  | ≥5 |  | 5/7 | 0 |
+| `CPC1017N` | Littelfuse | SOP-4 |  |  |  | –/0.4/1 |  |  | ≥1.5 |  | 6/7 | 0 |
+| `G3VM-351VY1` | Omron | SOP-4 |  |  |  | –/0.2/1 |  |  | ≥3.75 |  | 7/7 | 0 |
+| `G3VM-61VY4` | Omron | SOP-4 |  |  |  | –/0.1/1 |  |  | ≥3.75 |  | 7/7 | 0 |
 | `CNY171SR2M` | onsemi | DIP-6 gull wing | 40/–/80 | 10 | ≤70 |  |  |  | ≥4.17 |  | 7/7 | 0 |
 | `CNY172SR2M` | onsemi | DIP-6 gull wing | 63/–/125 | 10 | ≤70 |  |  |  | ≥4.17 |  | 7/7 | 0 |
 | `CNY173SR2M` | onsemi | DIP-6 gull wing | 100/–/200 | 10 | ≤70 |  |  |  | ≥4.17 |  | 7/7 | 0 |
@@ -5681,18 +9763,503 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `FODM8801BR2` | onsemi | SSOP-4 | 130/195/260 | 1 | ≤75 |  |  |  | ≥3.75 |  | 7/7 | 0 |
 | `FODM8801CR2` | onsemi | SSOP-4 | 200/300/400 | 1 | ≤75 |  |  |  | ≥3.75 |  | 7/7 | 0 |
 | `H11A1SR2M` | onsemi | DIP-6 gull wing | ≥50 | 10 | ≤30 |  |  |  | ≥4.17 |  | 7/7 | 0 |
+| `H11AA1M` | onsemi | DIP-6 | ≥20 | 10 | ≤30 |  |  |  | ≥4.17 |  | 7/7 | 0 |
+| `H11AA1SR2M` | onsemi | DIP-6 gull wing | ≥20 | 10 | ≤30 |  |  |  | ≥4.17 |  | 7/7 | 0 |
+| `H11AA4M` | onsemi | DIP-6 | ≥100 | 10 | ≤30 |  |  |  | ≥4.17 |  | 7/7 | 0 |
+| `H11AA4SR2M` | onsemi | DIP-6 gull wing | ≥100 | 10 | ≤30 |  |  |  | ≥4.17 |  | 7/7 | 0 |
 | `H11L1SR2M` | onsemi | DIP-6 gull wing |  |  |  | ≤1.6 | 3/–/15 |  | ≥4.17 |  | 7/7 | 0 |
 | `H11L2SR2M` | onsemi | DIP-6 gull wing |  |  |  | ≤10 | 3/–/15 |  | ≥4.17 |  | 7/7 | 0 |
 | `H11L3SR2M` | onsemi | DIP-6 gull wing |  |  |  | ≤5 | 3/–/15 |  | ≥4.17 |  | 7/7 | 0 |
+| `MOC3010M` | onsemi | DIP-6 |  |  |  | ≤15 |  |  | ≥4.17 |  | 6/7 | 0 |
+| `MOC3010SR2M` | onsemi | DIP-6 gull wing |  |  |  | ≤15 |  |  | ≥4.17 |  | 6/7 | 0 |
+| `MOC3011M` | onsemi | DIP-6 |  |  |  | ≤10 |  |  | ≥4.17 |  | 6/7 | 0 |
+| `MOC3011SR2M` | onsemi | DIP-6 gull wing |  |  |  | ≤10 |  |  | ≥4.17 |  | 6/7 | 0 |
+| `MOC3012M` | onsemi | DIP-6 |  |  |  | ≤5 |  |  | ≥4.17 |  | 6/7 | 0 |
+| `MOC3012SR2M` | onsemi | DIP-6 gull wing |  |  |  | ≤5 |  |  | ≥4.17 |  | 6/7 | 0 |
+| `MOC3020M` | onsemi | DIP-6 |  |  |  | ≤30 |  |  | ≥4.17 |  | 6/7 | 0 |
+| `MOC3020SR2M` | onsemi | DIP-6 gull wing |  |  |  | ≤30 |  |  | ≥4.17 |  | 6/7 | 0 |
+| `MOC3021M` | onsemi | DIP-6 |  |  |  | ≤15 |  |  | ≥4.17 |  | 6/7 | 0 |
+| `MOC3021SR2M` | onsemi | DIP-6 gull wing |  |  |  | ≤15 |  |  | ≥4.17 |  | 6/7 | 0 |
+| `MOC3022M` | onsemi | DIP-6 |  |  |  | ≤10 |  |  | ≥4.17 |  | 6/7 | 0 |
+| `MOC3022SR2M` | onsemi | DIP-6 gull wing |  |  |  | ≤10 |  |  | ≥4.17 |  | 6/7 | 0 |
+| `MOC3023M` | onsemi | DIP-6 |  |  |  | ≤5 |  |  | ≥4.17 |  | 6/7 | 0 |
+| `MOC3023SR2M` | onsemi | DIP-6 gull wing |  |  |  | ≤5 |  |  | ≥4.17 |  | 6/7 | 0 |
+| `MOC3031M` | onsemi | DIP-6 |  |  |  | ≤15 |  |  | ≥4.17 |  | 6/7 | 0 |
+| `MOC3031SR2M` | onsemi | DIP-6 gull wing |  |  |  | ≤15 |  |  | ≥4.17 |  | 6/7 | 0 |
+| `MOC3032M` | onsemi | DIP-6 |  |  |  | ≤10 |  |  | ≥4.17 |  | 6/7 | 0 |
+| `MOC3032SR2M` | onsemi | DIP-6 gull wing |  |  |  | ≤10 |  |  | ≥4.17 |  | 6/7 | 0 |
+| `MOC3033M` | onsemi | DIP-6 |  |  |  | ≤5 |  |  | ≥4.17 |  | 6/7 | 0 |
+| `MOC3033SR2M` | onsemi | DIP-6 gull wing |  |  |  | ≤5 |  |  | ≥4.17 |  | 6/7 | 0 |
+| `MOC3041M` | onsemi | DIP-6 |  |  |  | ≤15 |  |  | ≥4.17 |  | 6/7 | 0 |
+| `MOC3041SR2M` | onsemi | DIP-6 gull wing |  |  |  | ≤15 |  |  | ≥4.17 |  | 6/7 | 0 |
+| `MOC3042M` | onsemi | DIP-6 |  |  |  | ≤10 |  |  | ≥4.17 |  | 6/7 | 0 |
+| `MOC3042SR2M` | onsemi | DIP-6 gull wing |  |  |  | ≤10 |  |  | ≥4.17 |  | 6/7 | 0 |
+| `MOC3043M` | onsemi | DIP-6 |  |  |  | ≤5 |  |  | ≥4.17 |  | 6/7 | 0 |
+| `MOC3043SR2M` | onsemi | DIP-6 gull wing |  |  |  | ≤5 |  |  | ≥4.17 |  | 6/7 | 0 |
+| `MOC3061M` | onsemi | DIP-6 |  |  |  | ≤15 |  |  | ≥4.17 |  | 7/7 | 0 |
+| `MOC3061SR2M` | onsemi | DIP-6 gull wing |  |  |  | ≤15 |  |  | ≥4.17 |  | 7/7 | 0 |
+| `MOC3062M` | onsemi | DIP-6 |  |  |  | ≤10 |  |  | ≥4.17 |  | 7/7 | 0 |
+| `MOC3062SR2M` | onsemi | DIP-6 gull wing |  |  |  | ≤10 |  |  | ≥4.17 |  | 7/7 | 0 |
+| `MOC3063M` | onsemi | DIP-6 |  |  |  | ≤5 |  |  | ≥4.17 |  | 7/7 | 0 |
+| `MOC3063SR2M` | onsemi | DIP-6 gull wing |  |  |  | ≤5 |  |  | ≥4.17 |  | 7/7 | 0 |
+| `MOC3162M` | onsemi | DIP-6 |  |  |  | ≤10 |  |  | ≥4.17 |  | 7/7 | 0 |
+| `MOC3162SR2M` | onsemi | DIP-6 gull wing |  |  |  | ≤10 |  |  | ≥4.17 |  | 7/7 | 0 |
+| `MOC3163M` | onsemi | DIP-6 |  |  |  | ≤5 |  |  | ≥4.17 |  | 7/7 | 0 |
+| `MOC3163SR2M` | onsemi | DIP-6 gull wing |  |  |  | ≤5 |  |  | ≥4.17 |  | 7/7 | 0 |
 | `MOC8106SR2M` | onsemi | DIP-6 gull wing | 50/–/150 | 10 | ≤70 |  |  |  | ≥4.17 |  | 7/7 | 0 |
 | `PC817X1CSP9F` | Sharp | DIP-4 gull wing | 80/–/160 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
 | `PC817X2CSP9F` | Sharp | DIP-4 gull wing | 130/–/260 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
 | `PC817X3CSP9F` | Sharp | DIP-4 gull wing | 200/–/400 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
 | `PC817X4CSP9F` | Sharp | DIP-4 gull wing | 300/–/600 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
 | `PC817XNCSP9F` | Sharp | DIP-4 gull wing | 50/–/600 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `GAQY212GSX` | Supsic | SOP-4 |  |  |  | –/0.8/2 |  |  | ≥2.5 |  | 6/7 | 0 |
+| `GAQY252G3S` | Supsic | SOP-4 |  |  |  | –/0.5/3 |  |  | ≥3.75 |  | 6/7 | 0 |
+| `TLP172AM(TPL,E` | Toshiba | SOP-4 |  |  |  | –/1/3 |  |  | ≥3.75 |  | 7/7 | 0 |
+| `TLP172GM(TPL,E` | Toshiba | SOP-4 |  |  |  | –/0.8/3 |  |  | ≥3.75 |  | 7/7 | 0 |
+| `TLP183` | Toshiba | SOP-4 | 50/–/600 | 5 | ≤80 |  |  |  | ≥3.75 |  | 7/7 | 0 |
+| `TLP183(BL,E` | Toshiba | SOP-4 | 200/–/600 | 5 | ≤80 |  |  |  | ≥3.75 |  | 7/7 | 0 |
+| `TLP183(GB,E` | Toshiba | SOP-4 | 100/–/600 | 5 | ≤80 |  |  |  | ≥3.75 |  | 7/7 | 0 |
+| `TLP183(GR,E` | Toshiba | SOP-4 | 100/–/300 | 5 | ≤80 |  |  |  | ≥3.75 |  | 7/7 | 0 |
+| `TLP183(Y,E` | Toshiba | SOP-4 | 50/–/150 | 5 | ≤80 |  |  |  | ≥3.75 |  | 7/7 | 0 |
 | `TLP2361(TPL,E` | Toshiba | SOP-6 |  |  |  | –/0.5/1.6 | 2.7/–/5.5 |  | ≥3.75 |  | 7/7 | 0 |
 | `TLP291-4(GB-TP,E)` | Toshiba | SOP-16 | 100/–/400 | 5 | ≤80 |  |  |  | ≥2.5 |  | 7/7 | 0 |
 | `TLP291-4(TP,E)` | Toshiba | SOP-16 | 50/–/400 | 5 | ≤80 |  |  |  | ≥2.5 |  | 7/7 | 0 |
+| `TLP627` | Toshiba | DIP-4 | 1000/4000/– | 1 | ≤300 |  |  |  | ≥5 |  | 6/7 | 0 |
+| `TLP627-2` | Toshiba | DIP-8 | 1000/4000/– | 1 | ≤300 |  |  |  | ≥5 |  | 6/7 | 0 |
+| `TLP627-4` | Toshiba | DIP-16 | 1000/4000/– | 1 | ≤300 |  |  |  | ≥5 |  | 6/7 | 0 |
 | `UMW PC817B-S` | UMW | SOP-4 | 130/–/260 | 5 | ≤35 |  |  | 80 | ≥5 |  | 6/7 | 0 |
 | `UMW PC817C-S` | UMW | SOP-4 | 200/–/400 | 5 | ≤35 |  |  | 80 | ≥5 |  | 6/7 | 0 |
 | `UMW PC817D-S` | UMW | SOP-4 | 300/–/600 | 5 | ≤35 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+
+### Bridge rectifiers (88)
+
+| MPN | Maker | Package | VRRM V | IO A | VF V | at A | IR µA | IFSM A | I²t A²s | C pF | JLC | req | models |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `CD-HD004` | Bourns | CD-HD chip carrier | ≤40 | ≤1 | –/0.49/0.5 | 1 | –/25/200 | ≤30 |  | ≤250 |  | 11/13 | 0 |
+| `CD-HD006` | Bourns | CD-HD chip carrier | ≤60 | ≤1 | –/0.6/0.7 | 1 | –/25/200 | ≤30 |  | ≤250 |  | 11/13 | 0 |
+| `CD-HD01` | Bourns | CD-HD chip carrier | ≤100 | ≤1 | –/0.75/0.85 | 1 | –/25/200 | ≤30 |  | ≤250 |  | 11/13 | 0 |
+| `CD-HD2004` | Bourns | CD-HD chip carrier | ≤40 | ≤2 | –/0.49/0.5 | 2 | –/25/200 | ≤50 |  | ≤250 |  | 11/13 | 0 |
+| `CD-HD2006` | Bourns | CD-HD chip carrier | ≤60 | ≤2 | –/0.6/0.7 | 2 | –/25/200 | ≤50 |  | ≤250 |  | 11/13 | 0 |
+| `CD-HD2006L` | Bourns | CD-HD chip carrier | ≤60 | ≤2 | –/0.5/0.55 | 2 | –/30/200 | ≤50 |  | ≤250 |  | 11/13 | 0 |
+| `CD-HD201` | Bourns | CD-HD chip carrier | ≤100 | ≤2 | –/0.75/0.85 | 2 | –/25/200 | ≤50 |  | ≤250 |  | 11/13 | 0 |
+| `CD-MBL106SL` | Bourns | CD-MBL chip carrier | ≤600 | ≤1 | –/0.92/0.95 | 1 | ≤5 | ≤45 |  | 25 |  | 9/13 | 0 |
+| `CD-MBL108SL` | Bourns | CD-MBL chip carrier | ≤800 | ≤1 | –/0.92/0.95 | 1 | ≤5 | ≤45 |  | 25 |  | 9/13 | 0 |
+| `CD-MBL110SL` | Bourns | CD-MBL chip carrier | ≤1000 | ≤1 | –/0.92/0.95 | 1 | ≤5 | ≤45 |  | 25 |  | 9/13 | 0 |
+| `CD-MBL206S` | Bourns | CD-MBL chip carrier | ≤600 | ≤2 | –/0.95/1 | 2 | –/0.08/5 | ≤50 |  | 25 |  | 12/13 | 0 |
+| `CD-MBL206SL` | Bourns | CD-MBL chip carrier | ≤600 | ≤2 | –/0.94/0.96 | 2 | –/0.08/5 | ≤60 |  | 35 |  | 12/13 | 0 |
+| `CD-MBL208S` | Bourns | CD-MBL chip carrier | ≤800 | ≤2 | –/0.95/1 | 2 | –/0.08/5 | ≤50 |  | 25 |  | 12/13 | 0 |
+| `CD-MBL208SL` | Bourns | CD-MBL chip carrier | ≤800 | ≤2 | –/0.94/0.96 | 2 | –/0.08/5 | ≤60 |  | 35 |  | 12/13 | 0 |
+| `CD-MBL210S` | Bourns | CD-MBL chip carrier | ≤1000 | ≤2 | –/0.95/1 | 2 | –/0.08/5 | ≤50 |  | 25 |  | 12/13 | 0 |
+| `CD-MBL210SL` | Bourns | CD-MBL chip carrier | ≤1000 | ≤2 | –/0.94/0.96 | 2 | –/0.08/5 | ≤60 |  | 35 |  | 12/13 | 0 |
+| `KMB110F` | Fuxin Semiconductor | MBF | ≤100 | ≤1 | ≤0.85 | 1 | ≤100 | ≤30 |  | 28 |  | 9/13 | 0 |
+| `KMB12F` | Fuxin Semiconductor | MBF | ≤20 | ≤1 | ≤0.55 | 1 | ≤100 | ≤30 |  | 28 |  | 9/13 | 0 |
+| `KMB14F` | Fuxin Semiconductor | MBF | ≤40 | ≤1 | ≤0.55 | 1 | ≤100 | ≤30 |  | 28 |  | 9/13 | 0 |
+| `KMB16F` | Fuxin Semiconductor | MBF | ≤60 | ≤1 | ≤0.7 | 1 | ≤100 | ≤30 |  | 28 |  | 9/13 | 0 |
+| `GBJ2506` | GOODWORK | GBJ | ≤600 | ≤25 | ≤1.05 | 12.5 | ≤10 | ≤350 |  | 85 |  | 9/13 | 0 |
+| `GBJ2508` | GOODWORK | GBJ | ≤800 | ≤25 | ≤1.05 | 12.5 | ≤10 | ≤350 |  | 85 |  | 9/13 | 0 |
+| `GBJ2510` | GOODWORK | GBJ | ≤1000 | ≤25 | ≤1.05 | 12.5 | ≤10 | ≤350 |  | 85 |  | 9/13 | 0 |
+| `BAS3007A-RPP` | Infineon | SOT-143 | ≤30 | ≤0.7 | –/0.5/0.6 | 0.7 | ≤350 | ≤5 |  | –/9/15 |  | 10/13 | 0 |
+| `BAS4002A-RPP` | Infineon | SOT-143 | ≤40 | ≤0.2 | –/0.69/0.79 | 0.2 | ≤10 | ≤2 |  | –/2/5 |  | 10/13 | 0 |
+| `ABS10` | MDD | ABS | ≤1000 | ≤1 | ≤1.1 | 1 | ≤5 | ≤35 |  | 13 |  | 12/13 | 0 |
+| `ABS2` | MDD | ABS | ≤200 | ≤1 | ≤1.1 | 1 | ≤5 | ≤35 |  | 13 |  | 12/13 | 0 |
+| `ABS6` | MDD | ABS | ≤600 | ≤1 | ≤1.1 | 1 | ≤5 | ≤35 |  | 13 |  | 12/13 | 0 |
+| `KBP204` | MDD | KBP | ≤400 | ≤2 | ≤1.1 | 2 | ≤10 | ≤35 |  |  |  | 10/13 | 0 |
+| `KBP206` | MDD | KBP | ≤600 | ≤2 | ≤1.1 | 2 | ≤10 | ≤35 |  |  |  | 10/13 | 0 |
+| `KBP210` | MDD | KBP | ≤1000 | ≤2 | ≤1.1 | 2 | ≤10 | ≤35 |  |  |  | 10/13 | 0 |
+| `MB10F` | MDD | MBF | ≤1000 | ≤0.8 | ≤1 | 0.4 | ≤5 | ≤30 |  | 13 |  | 11/13 | 0 |
+| `MB2F` | MDD | MBF | ≤200 | ≤0.8 | ≤1 | 0.4 | ≤5 | ≤30 |  | 13 |  | 11/13 | 0 |
+| `MB6F` | MDD | MBF | ≤600 | ≤0.8 | ≤1 | 0.4 | ≤5 | ≤30 |  | 13 |  | 11/13 | 0 |
+| `DF01M` | onsemi | MDIP-4 | ≤100 | ≤1.5 | ≤1.1 | 1 | ≤5 | ≤50 | ≤10 | 25 |  | 12/13 | 0 |
+| `DF06M` | onsemi | MDIP-4 | ≤600 | ≤1.5 | ≤1.1 | 1 | ≤5 | ≤50 | ≤10 | 25 |  | 12/13 | 0 |
+| `DF06S` | onsemi | SDIP-4 | ≤600 | ≤1.5 | ≤1.1 | 1.5 | ≤5 | ≤50 | ≤10 | 25 |  | 11/13 | 0 |
+| `DF10M` | onsemi | MDIP-4 | ≤1000 | ≤1.5 | ≤1.1 | 1 | ≤5 | ≤50 | ≤10 | 25 |  | 12/13 | 0 |
+| `DF10S` | onsemi | SDIP-4 | ≤1000 | ≤1.5 | ≤1.1 | 1.5 | ≤5 | ≤50 | ≤10 | 25 |  | 12/13 | 0 |
+| `GBU4G` | onsemi | GBU 4L | ≤400 | ≤4 | ≤1 | 4 | ≤5 | ≤150 | ≤93 |  |  | 11/13 | 0 |
+| `GBU4J` | onsemi | GBU 4L | ≤600 | ≤4 | ≤1 | 4 | ≤5 | ≤150 | ≤93 |  |  | 11/13 | 0 |
+| `GBU4M` | onsemi | GBU 4L | ≤1000 | ≤4 | ≤1 | 4 | ≤5 | ≤150 | ≤93 |  |  | 11/13 | 0 |
+| `GBU6A` | onsemi | GBU 4L | ≤50 | ≤6 | ≤1 | 6 | ≤5 | ≤175 | ≤127 |  |  | 12/13 | 0 |
+| `GBU6G` | onsemi | GBU 4L | ≤400 | ≤6 | ≤1 | 6 | ≤5 | ≤175 | ≤127 |  |  | 12/13 | 0 |
+| `GBU6J` | onsemi | GBU 4L | ≤600 | ≤6 | ≤1 | 6 | ≤5 | ≤175 | ≤127 |  |  | 12/13 | 0 |
+| `GBU6M` | onsemi | GBU 4L | ≤1000 | ≤6 | ≤1 | 6 | ≤5 | ≤175 | ≤127 |  |  | 12/13 | 0 |
+| `MB10S` | onsemi | SOIC4-W | ≤1000 | ≤0.5 | ≤1 | 0.5 | ≤5 | ≤35 | ≤5 | 13 |  | 13/13 | 0 |
+| `MB2S` | onsemi | SOIC4-W | ≤200 | ≤0.5 | ≤1 | 0.5 | ≤5 | ≤35 | ≤5 | 13 |  | 13/13 | 0 |
+| `MB4S` | onsemi | SOIC4-W | ≤400 | ≤0.5 | ≤1 | 0.5 | ≤5 | ≤35 | ≤5 | 13 |  | 13/13 | 0 |
+| `MB6S` | onsemi | SOIC4-W | ≤600 | ≤0.5 | ≤1 | 0.5 | ≤5 | ≤35 | ≤5 | 13 |  | 13/13 | 0 |
+| `GBU1008LV` | Panjit | GBU-2 | ≤800 | ≤10 | ≤0.94 | 5 | ≤5 | ≤240 | ≤239 | 85 |  | 13/13 | 0 |
+| `GBU1510` | Panjit | GBU-2 | ≤1000 | ≤15 | ≤1.05 | 7.5 | ≤5 | ≤200 | ≤166 | 65 |  | 13/13 | 0 |
+| `GBU410` | Panjit | GBU-2 | ≤1000 | ≤4 | ≤1.05 | 2 | ≤5 | ≤160 | ≤106.2 | 50 |  | 13/13 | 0 |
+| `DB204S` | Slkor | DBS | ≤400 | ≤2 | ≤1.1 | 2 | ≤10 | ≤60 | ≤10.4 | 25 |  | 10/13 | 0 |
+| `DB205S` | Slkor | DBS | ≤600 | ≤2 | ≤1.1 | 2 | ≤10 | ≤60 | ≤10.4 | 25 |  | 10/13 | 0 |
+| `DB207S` | Slkor | DBS | ≤1000 | ≤2 | ≤1.1 | 2 | ≤10 | ≤60 | ≤10.4 | 25 |  | 10/13 | 0 |
+| `DBL104G` | Taiwan Semiconductor | DBL | ≤400 | ≤1 | ≤1.1 | 1 | ≤2 | ≤40 | ≤6.64 | 25 |  | 12/13 | 0 |
+| `DBL105G` | Taiwan Semiconductor | DBL | ≤600 | ≤1 | ≤1.1 | 1 | ≤2 | ≤40 | ≤6.64 | 25 |  | 12/13 | 0 |
+| `DBL107G` | Taiwan Semiconductor | DBL | ≤1000 | ≤1 | ≤1.1 | 1 | ≤2 | ≤30 | ≤3.73 | 25 |  | 12/13 | 0 |
+| `GBU604` | Taiwan Semiconductor | GBU | ≤400 | ≤6 | ≤1.1 | 6 | ≤5 | ≤175 | ≤127 | 211 |  | 13/13 | 0 |
+| `GBU605` | Taiwan Semiconductor | GBU | ≤600 | ≤6 | ≤1.1 | 6 | ≤5 | ≤175 | ≤127 | 94 |  | 13/13 | 0 |
+| `GBU607` | Taiwan Semiconductor | GBU | ≤1000 | ≤6 | ≤1.1 | 6 | ≤5 | ≤175 | ≤127 | 94 |  | 13/13 | 0 |
+| `GBU804-K` | Taiwan Semiconductor | GBU | ≤400 | ≤8 | ≤1.1 | 8 | ≤5 | ≤200 | ≤166 | 211 |  | 13/13 | 0 |
+| `GBU805-K` | Taiwan Semiconductor | GBU | ≤600 | ≤8 | ≤1.1 | 8 | ≤5 | ≤200 | ≤166 | 94 |  | 13/13 | 0 |
+| `GBU807-K` | Taiwan Semiconductor | GBU | ≤1000 | ≤8 | ≤1.1 | 8 | ≤5 | ≤200 | ≤166 | 94 |  | 13/13 | 0 |
+| `MBS10` | Taiwan Semiconductor | MBS | ≤1000 | ≤0.8 | ≤1 | 0.4 | ≤5 | ≤35 | ≤5.08 | 13 |  | 13/13 | 0 |
+| `MBS2` | Taiwan Semiconductor | MBS | ≤200 | ≤0.8 | ≤1 | 0.4 | ≤5 | ≤35 | ≤5.08 | 13 |  | 13/13 | 0 |
+| `MBS6` | Taiwan Semiconductor | MBS | ≤600 | ≤0.8 | ≤1 | 0.4 | ≤5 | ≤35 | ≤5.08 | 13 |  | 13/13 | 0 |
+| `TS10P04G` | Taiwan Semiconductor | TS-6P | ≤400 | ≤10 | ≤1.1 | 10 | ≤10 | ≤200 | ≤166 |  |  | 11/13 | 0 |
+| `TS10P05G` | Taiwan Semiconductor | TS-6P | ≤600 | ≤10 | ≤1.1 | 10 | ≤10 | ≤200 | ≤166 |  |  | 11/13 | 0 |
+| `TS10P07G` | Taiwan Semiconductor | TS-6P | ≤1000 | ≤10 | ≤1.1 | 10 | ≤10 | ≤200 | ≤166 |  |  | 11/13 | 0 |
+| `DF005S-E3/77` | Vishay General Semiconductor | DFS | ≤50 | ≤1 | ≤1.1 | 1 | ≤5 | ≤50 | ≤10 | 25 |  | 11/13 | 0 |
+| `DF06S-E3/77` | Vishay General Semiconductor | DFS | ≤600 | ≤1 | ≤1.1 | 1 | ≤5 | ≤50 | ≤10 | 25 |  | 11/13 | 0 |
+| `DF10S-E3/77` | Vishay General Semiconductor | DFS | ≤1000 | ≤1 | ≤1.1 | 1 | ≤5 | ≤50 | ≤10 | 25 |  | 11/13 | 0 |
+| `GBU4G-E3/51` | Vishay General Semiconductor | GBU | ≤400 | ≤4 | ≤1 | 4 | ≤5 | ≤150 | ≤93 | 57 |  | 13/13 | 0 |
+| `GBU4J-E3/51` | Vishay General Semiconductor | GBU | ≤600 | ≤4 | ≤1 | 4 | ≤5 | ≤150 | ≤93 | 57 |  | 13/13 | 0 |
+| `GBU4M-E3/51` | Vishay General Semiconductor | GBU | ≤1000 | ≤4 | ≤1 | 4 | ≤5 | ≤150 | ≤93 | 57 |  | 13/13 | 0 |
+| `KBU6G-E4/51` | Vishay General Semiconductor | KBU | ≤400 | ≤6 | ≤1 | 6 | ≤5 | ≤250 |  |  |  | 11/13 | 0 |
+| `KBU6J-E4/51` | Vishay General Semiconductor | KBU | ≤600 | ≤6 | ≤1 | 6 | ≤5 | ≤250 |  |  |  | 11/13 | 0 |
+| `KBU6M-E4/51` | Vishay General Semiconductor | KBU | ≤1000 | ≤6 | ≤1 | 6 | ≤5 | ≤250 |  |  |  | 11/13 | 0 |
+| `MB2S-E3/80` | Vishay General Semiconductor | MBS | ≤200 | ≤0.5 | ≤1 | 0.4 | ≤5 | ≤35 | ≤5 | 13 |  | 13/13 | 0 |
+| `MB4S-E3/80` | Vishay General Semiconductor | MBS | ≤400 | ≤0.5 | ≤1 | 0.4 | ≤5 | ≤35 | ≤5 | 13 |  | 13/13 | 0 |
+| `MB6S-E3/80` | Vishay General Semiconductor | MBS | ≤600 | ≤0.5 | ≤1 | 0.4 | ≤5 | ≤35 | ≤5 | 13 |  | 13/13 | 0 |
+| `W01G-E4/51` | Vishay General Semiconductor | WOG | ≤100 | ≤1.5 | ≤1 | 1 | ≤5 | ≤50 | ≤10 | 14 |  | 13/13 | 0 |
+| `W02G-E4/51` | Vishay General Semiconductor | WOG | ≤200 | ≤1.5 | ≤1 | 1 | ≤5 | ≤50 | ≤10 | 14 |  | 13/13 | 0 |
+| `W04G-E4/51` | Vishay General Semiconductor | WOG | ≤400 | ≤1.5 | ≤1 | 1 | ≤5 | ≤50 | ≤10 | 14 |  | 13/13 | 0 |
+| `W06G-E4/51` | Vishay General Semiconductor | WOG | ≤600 | ≤1.5 | ≤1 | 1 | ≤5 | ≤50 | ≤10 | 14 |  | 13/13 | 0 |
+| `W10G-E4/51` | Vishay General Semiconductor | WOG | ≤1000 | ≤1.5 | ≤1 | 1 | ≤5 | ≤50 | ≤10 | 14 |  | 13/13 | 0 |
+
+### IGBTs (25)
+
+| MPN | Maker | Package | VCES V | IC A | VCE(sat) V | at A | Eon mJ | Eoff mJ | at A | at V | Qg nC | diode VF V | tsc µs | RthJC K/W | JLC | req | models |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `CRG75T65AK5HD` | China Resources Microelectronics | TO-247-3 | ≤650 | ≤75 | –/1.65/2.1 | 75 | 4.95 | 2.17 | 75 | 400 | 173 | –/1.65/2.3 |  | ≤0.32 |  | 24/29 | 0 |
+| `SGT50T65FD1P7` | Hangzhou Silan Microelectronics | TO-247-3 | ≤650 | ≤50 | 2 | 50 | 2.8 | 1 | 50 | 400 | 148 | 1.95 |  | ≤0.53 |  | 28/29 | 0 |
+| `SGT50T65FD1PN` | Hangzhou Silan Microelectronics | TO-3P-3 | ≤650 | ≤50 | 2 | 50 | 2.8 | 1 | 50 | 400 | 148 | 1.95 |  | ≤0.53 |  | 28/29 | 0 |
+| `FF200R12KT4` | Infineon | 62 mm module | ≤1200 | ≤200 | –/1.75/2.15 | 200 | 10 | 14 | 200 | 600 | 1800 | –/1.65/2.15 | ≥10 | ≤0.135 |  | 23/29 | 0 |
+| `FF450R12ME4` | Infineon | EconoDUAL 3 module | ≤1200 | ≤450 | –/1.75/2.1 | 450 | 15 | 38 | 450 | 600 | 3300 | –/1.65/2.1 | ≥10 | ≤0.066 |  | 23/29 | 0 |
+| `IHW40N135R5` | Infineon | TO-247-3 | ≤1350 | ≤40 | –/1.65/1.95 | 40 |  | 2 | 40 | 600 | 305 | –/1.95/2.15 |  | ≤0.38 |  | 21/29 | 0 |
+| `IKP15N60T` | Infineon | TO-220-3 | ≤600 | ≤23 | –/1.5/2.05 | 15 | 0.22 | 0.35 | 15 | 400 | 87 | –/1.65/2.05 | ≥5 | ≤1.15 |  | 27/29 | 0 |
+| `IKP40N65H5` | Infineon | TO-220-3 | ≤650 | ≤46 | –/1.65/2.1 | 40 | 0.39 | 0.12 | 20 | 400 | 95 | –/1.45/1.8 |  | ≤0.6 |  | 24/29 | 0 |
+| `IKW25N120T2` | Infineon | TO-247-3 | ≤1200 | ≤25 | –/1.7/2.2 | 25 | 1.55 | 1.35 | 25 | 600 | 120 | –/1.65/2.2 | ≥10 | ≤0.43 |  | 27/29 | 0 |
+| `IKW40N120H3` | Infineon | TO-247-3 | ≤1200 | ≤40 | –/2.05/2.4 | 40 | 3.2 | 1.2 | 40 | 600 | 185 | –/2.4/3.05 | ≥10 | ≤0.31 |  | 25/29 | 0 |
+| `IKW40N65H5` | Infineon | TO-247-3 | ≤650 | ≤46 | –/1.65/2.1 | 40 | 0.39 | 0.12 | 20 | 400 | 95 | –/1.45/1.8 |  | ≤0.6 |  | 24/29 | 0 |
+| `KGF50N60KDA` | KEC | TO-247-3 | ≤600 | ≤50 | –/1.65/2.1 | 50 | –/1.25/1.65 | –/0.95/1.25 | 50 | 300 | 200 | –/1.8/2.5 | ≥10 | ≤0.45 |  | 25/29 | 0 |
+| `KGF60N65KDFA` | KEC | TO-247-3 | ≤650 | ≤60 | 1.5/1.74/2 | 60 | 2.7 | 1.3 | 60 | 400 | 106 | 1.4/1.55/1.9 | ≥5 | ≤0.39 |  | 29/29 | 0 |
+| `FGA60N65SMD` | onsemi | TO-3P-3 | ≤650 | ≤60 | –/1.9/2.5 | 60 | –/1.54/2.31 | –/0.45/0.6 | 60 | 400 | –/189/284 | –/2.1/2.6 |  | ≤0.25 |  | 27/29 | 0 |
+| `FGH40N60SMD` | onsemi | TO-247-3 short lead | ≤600 | ≤40 | –/1.9/2.5 | 40 | –/0.87/1.3 | –/0.26/0.34 | 40 | 400 | –/119/180 | –/2.3/2.8 |  | ≤0.43 |  | 27/29 | 0 |
+| `FGH50T65SQD-F155` | onsemi | TO-247-3 | ≤650 | ≤50 | –/1.6/2.1 | 50 | 0.41 | 0.088 | 25 | 400 | 99 | –/2.2/2.6 |  | ≤0.56 |  | 27/29 | 0 |
+| `FGH60N60SMD` | onsemi | TO-247-3 short lead | ≤600 | ≤60 | –/1.9/2.5 | 60 | –/1.26/1.94 | –/0.45/0.6 | 60 | 400 | –/189/284 | –/2.1/2.7 |  | ≤0.25 |  | 28/29 | 0 |
+| `ISL9V3040D3ST-F085C` | onsemi | TO-252 | ≤400 | ≤17 | –/1.25/1.65 | 6 |  |  |  |  | 17 |  |  | ≤1 |  | 10/29 | 0 |
+| `ISL9V3040S3ST-F085C` | onsemi | TO-263 | ≤400 | ≤17 | –/1.25/1.65 | 6 |  |  |  |  | 17 |  |  | ≤1 |  | 10/29 | 0 |
+| `NGTB40N120FL3WG` | onsemi | TO-247-3 | ≤1200 | ≤40 | –/1.7/1.95 | 40 | 1.6 | 1.1 | 40 | 600 | 212 | –/3/3.4 |  | ≤0.33 |  | 25/29 | 0 |
+| `STGB19NC60KDT4` | STMicroelectronics | TO-263 | ≤600 | ≤20 | –/2/2.75 | 12 | 0.165 | 0.255 | 12 | 480 | 55 | 1.9 | ≥10 | ≤1 |  | 25/29 | 0 |
+| `STGF15M65DF2` | STMicroelectronics | TO-220FP-3 | ≤650 | ≤15 | –/1.55/2 | 15 | 0.09 | 0.45 | 15 | 400 | 45 | –/1.7/2.6 | ≥6 | ≤4.8 |  | 27/29 | 0 |
+| `STGF19NC60KD` | STMicroelectronics | TO-220FP-3 | ≤600 | ≤10 | –/2/2.75 | 12 | 0.165 | 0.255 | 12 | 480 | 55 | 1.9 | ≥10 | ≤3.9 |  | 25/29 | 0 |
+| `STGP19NC60KD` | STMicroelectronics | TO-220-3 | ≤600 | ≤20 | –/2/2.75 | 12 | 0.165 | 0.255 | 12 | 480 | 55 | 1.9 | ≥10 | ≤1 |  | 25/29 | 0 |
+| `GT50JR22` | Toshiba | TO-3P-3 | ≤600 | ≤44 | –/1.55/2.2 | 50 |  |  |  |  |  | 2.1 |  | ≤0.65 |  | 14/29 | 0 |
+
+### JFETs (43)
+
+| MPN | Maker | Package | ch | VGD V | VGS(off) V | IDSS mA | gfs S | rDS(on) Ω | Ciss pF | Crss pF | en nV/√Hz | IGSS nA | JLC | req | models |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `BF545A` | NXP | SOT-23-3 | N | ≤30 | 0.4/–/2.2 | 2/–/6.5 | 0.003/–/0.0065 |  | 3 | 0.9 |  | –/0.0005/1 |  | 12/15 | 0 |
+| `BF545B` | NXP | SOT-23-3 | N | ≤30 | 1.6/–/3.8 | 6/–/15 | 0.003/–/0.0065 |  | 3 | 0.9 |  | –/0.0005/1 |  | 12/15 | 0 |
+| `BF862` | NXP | SOT-23-3 | N | ≤20 | 0.3/0.8/1.2 | 10/–/25 | 0.035/0.045/– |  | 10 | 1.9 | 0.8 | ≤1 |  | 12/15 | 0 |
+| `PMBFJ111` | NXP | SOT-23-3 | N | ≤40 | 3/–/10 | ≥20 |  | ≤30 | –/22/28 | 3 |  | ≤1 |  | 10/15 | 0 |
+| `PMBFJ112` | NXP | SOT-23-3 | N | ≤40 | 1/–/5 | ≥5 |  | ≤50 | –/22/28 | 3 |  | ≤1 |  | 10/15 | 0 |
+| `PMBFJ113` | NXP | SOT-23-3 | N | ≤40 | 0.5/–/3 | ≥2 |  | ≤100 | –/22/28 | 3 |  | ≤1 |  | 10/15 | 0 |
+| `PMBFJ308` | NXP | SOT-23-3 | N | ≤25 | 1/–/6.5 | 12/–/60 | ≥0.01 | 50 | 6 | –/1.3/2.5 | 6 | ≤1 |  | 14/15 | 0 |
+| `PMBFJ309` | NXP | SOT-23-3 | N | ≤25 | 1/–/4 | 12/–/30 | ≥0.01 | 50 | 6 | –/1.3/2.5 | 6 | ≤1 |  | 14/15 | 0 |
+| `PMBFJ310` | NXP | SOT-23-3 | N | ≤25 | 2/–/6.5 | 24/–/60 | ≥0.01 | 50 | 6 | –/1.3/2.5 | 6 | ≤1 |  | 14/15 | 0 |
+| `2SK3557-6-TB-E` | onsemi | SC-59 | N | ≤15 | 0.3/0.7/1.5 | 10/–/20 | 0.024/0.035/– |  | 10 | 2.9 |  | ≤1 |  | 11/15 | 0 |
+| `2SK3557-7-TB-E` | onsemi | SC-59 | N | ≤15 | 0.3/0.7/1.5 | 16/–/32 | 0.024/0.035/– |  | 10 | 2.9 |  | ≤1 |  | 10/15 | 0 |
+| `2SK932-23-TB-E` | onsemi | SC-59 | N | ≤15 | 0.2/0.6/1.4 | 10/–/17 | 0.025/0.05/– |  | 10 | 3 |  | ≤1 |  | 11/15 | 0 |
+| `2SK932-24-TB-E` | onsemi | SC-59 | N | ≤15 | 0.2/0.6/1.4 | 14.5/–/24 | 0.025/0.05/– |  | 10 | 3 |  | ≤1 |  | 10/15 | 0 |
+| `BF245A` | onsemi | TO-92-3 | N | ≤30 | 0.5/–/8 | 2/–/6.5 | 0.003/–/0.0065 |  | 3 | 0.7 |  | ≤5 |  | 10/15 | 0 |
+| `BF245B` | onsemi | TO-92-3 | N | ≤30 | 0.5/–/8 | 6/–/15 | 0.003/–/0.0065 |  | 3 | 0.7 |  | ≤5 |  | 10/15 | 0 |
+| `CPH3910-TL-E` | onsemi | SOT-23-3 | N | ≤25 | 0.6/1.2/1.8 | 20/–/40 | 0.03/0.04/– |  | 6 | 2.3 |  | ≤1 |  | 11/15 | 0 |
+| `J113` | onsemi | TO-92-3 | N | ≤35 | 0.5/–/3 | ≥2 |  | ≤100 |  | ≤5 |  | ≤1 |  | 11/15 | 0 |
+| `MMBF4117` | onsemi | SOT-23-3 | N | ≤40 | 0.6/–/1.8 | 0.03/–/0.09 | 7e-05/–/0.00021 |  | ≤3 | ≤1.5 |  | ≤0.01 |  | 13/15 | 0 |
+| `MMBF4391LT1G` | onsemi | SOT-23-3 | N | ≤30 | 4/–/10 | 50/–/150 |  | ≤30 | ≤14 | ≤3.5 |  | ≤1 |  | 10/15 | 0 |
+| `MMBF4392LT1G` | onsemi | SOT-23-3 | N | ≤30 | 2/–/5 | 25/–/75 |  | ≤60 | ≤14 | ≤3.5 |  | ≤1 |  | 10/15 | 0 |
+| `MMBF4393LT1G` | onsemi | SOT-23-3 | N | ≤30 | 0.5/–/3 | 5/–/30 |  | ≤100 | ≤14 | ≤3.5 |  | ≤1 |  | 10/15 | 0 |
+| `MMBF4416A` | onsemi | SOT-23-3 | N | ≤35 | 2.5/–/6 | 5/–/15 | 0.0045/–/0.0075 |  | ≤4 | ≤0.8 |  | ≤0.1 |  | 11/15 | 0 |
+| `MMBF5103` | onsemi | SOT-23-3 | N | ≤40 | 1.2/–/2.7 | 10/–/40 |  |  | ≤16 | ≤6 |  | ≤0.2 |  | 10/15 | 0 |
+| `MMBF5457` | onsemi | SOT-23-3 | N | ≤25 | 0.5/–/6 | 1/3/5 | 0.001/–/0.005 |  | –/4.5/7 | –/1.5/3 |  | ≤1 |  | 11/15 | 0 |
+| `MMBF5484` | onsemi | SOT-23-3 | N | ≤25 | 0.3/–/3 | 1/–/5 | 0.003/–/0.006 |  | ≤5 | ≤1 |  | ≤1 |  | 11/15 | 0 |
+| `MMBF5485` | onsemi | SOT-23-3 | N | ≤25 | 0.5/–/4 | 4/–/10 | 0.0035/–/0.007 |  | ≤5 | ≤1 |  | ≤1 |  | 11/15 | 0 |
+| `MMBFJ108` | onsemi | SOT-23-3 | N | ≤25 | 3/–/10 | ≥80 |  | ≤8 |  | ≤15 |  | ≤3 |  | 11/15 | 0 |
+| `MMBFJ111` | onsemi | SOT-23-3 | N | ≤35 | 3/–/10 | ≥20 |  | ≤30 |  | ≤5 |  | ≤1 |  | 10/15 | 0 |
+| `MMBFJ112` | onsemi | SOT-23-3 | N | ≤35 | 1/–/5 | ≥5 |  | ≤50 |  | ≤5 |  | ≤1 |  | 11/15 | 0 |
+| `MMBFJ113` | onsemi | SOT-23-3 | N | ≤35 | 0.5/–/3 | ≥2 |  | ≤100 |  | ≤5 |  | ≤1 |  | 11/15 | 0 |
+| `MMBFJ175LT1G` | onsemi | SOT-23-3 | P | ≤25 | 3/–/6 | 7/–/60 |  | ≤125 | ≤11 | ≤5.5 |  | ≤1 |  | 9/15 | 0 |
+| `MMBFJ177LT1G` | onsemi | SOT-23-3 | P | ≤25 | 0.8/–/2.5 | 1.5/–/20 |  | ≤300 | ≤11 | ≤5.5 |  | ≤1 |  | 10/15 | 0 |
+| `MMBFJ270` | onsemi | SOT-23-3 | P | ≤30 | 0.5/–/2 | 2/–/15 | 0.006/–/0.015 |  |  |  |  | ≤0.2 |  | 10/15 | 0 |
+| `MMBFJ309` | onsemi | SOT-23-3 | N | ≤25 | 1/–/4 | 12/–/30 | 0.01/–/0.02 |  |  | –/2/2.5 | 6 | ≤1 |  | 11/15 | 0 |
+| `MMBFJ310` | onsemi | SOT-23-3 | N | ≤25 | 2/–/6.5 | 24/–/60 | 0.008/–/0.018 |  |  | –/2/2.5 | 6 | ≤1 |  | 11/15 | 0 |
+| `NSVJ2394SA3T1G` | onsemi | SC-59 | N | ≤15 | 0.3/0.7/1.5 | 10/–/32 | 0.02/0.038/– |  | 10 | 2.9 |  | ≤1 |  | 12/15 | 0 |
+| `JFE150DCKR` | Texas Instruments | SC70-5 | N | ≤40 | 0.9/1.2/1.5 | 24/35/46 | 0.055/0.068/0.08 |  | 24 | 7 | 0.9 | –/0.0002/0.01 |  | 10/15 | 0 |
+| `2SK208-GR` | Toshiba | SC-59 | N | ≤50 | 0.4/–/5 | 2.6/–/6.5 | ≥0.0012 |  | 8.2 | 2.6 |  | ≤1 |  | 9/15 | 0 |
+| `2SK208-Y` | Toshiba | SC-59 | N | ≤50 | 0.4/–/5 | 1.2/–/3 | ≥0.0012 |  | 8.2 | 2.6 |  | ≤1 |  | 9/15 | 0 |
+| `2SK209-BL` | Toshiba | SC-59 | N | ≤50 | 0.2/–/1.5 | 6/–/14 | 0.004/0.015/– |  | 13 | 3 |  | ≤1 |  | 9/15 | 0 |
+| `2SK209-GR` | Toshiba | SC-59 | N | ≤50 | 0.2/–/1.5 | 2.6/–/6.5 | 0.004/0.015/– |  | 13 | 3 |  | ≤1 |  | 9/15 | 0 |
+| `2SK508G-K51-AE3-R` | UTC | SOT-23-3 | N | ≤15 | 0.6/1.4/3.5 | 10/–/20 | 0.014/0.026/– |  | 4.8 | 1.6 |  | ≤1 |  | 9/15 | 0 |
+| `2SK508G-K53-AE3-R` | UTC | SOT-23-3 | N | ≤15 | 0.6/1.4/3.5 | 25/–/50 | 0.014/0.026/– |  | 4.8 | 1.6 |  | ≤1 |  | 10/15 | 0 |
+
+### LEDs (230)
+
+| MPN | Maker | Package | colour | VF V | at mA | IF max mA | VR V | Iv mcd | flux lm | Ie mW/sr | λ nm | λ peak nm | PD W | JLC | req | models |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `LG L29K-G2J1-24` | ams OSRAM | 0603 | green | 1.7/1.7/2.2 | 2 | ≤20 | ≤12 | 2.24/–/5.6 |  |  | 566/570/575 | 572 |  |  | 12/16 | 0 |
+| `LG R971-KN-1` | ams OSRAM | 0805 | green | –/2.2/2.5 | 20 | ≤25 | ≤12 | 7.1/–/45 |  |  | 570 | 572 |  |  | 12/16 | 0 |
+| `LH R974-LP-1` | ams OSRAM | 0805 | red | –/1.8/2.6 | 20 | ≤30 | ≤5 | 11.2/–/71 |  |  | 630/645/650 | 660 |  |  | 12/16 | 0 |
+| `LS L29K-G1J2-1` | ams OSRAM | 0603 | red | 1.7/1.8/2.2 | 2 | ≤20 | ≤12 | 1.8/–/7.1 |  |  | 624/630/636 | 643 |  |  | 12/16 | 0 |
+| `LS R976-NR-1` | ams OSRAM | 0805 | red | –/2/2.5 | 20 | ≤25 | ≤12 | 28/–/180 |  |  | 625/633/650 | 645 |  |  | 11/16 | 0 |
+| `LY L29K-H1K2-26` | ams OSRAM | 0603 | yellow | 1.7/1.8/2.2 | 2 | ≤20 | ≤12 | 2.8/–/11.2 |  |  | 580/587/595 | 591 |  |  | 12/16 | 0 |
+| `LY R976-PS-36` | ams OSRAM | 0805 | yellow | –/2/2.5 | 20 | ≤25 | ≤12 | 45/–/280 |  |  | 584.5/588/594.5 | 591 |  |  | 11/16 | 0 |
+| `HSMD-C170` | Broadcom | 0805 | orange | 1.6/2.2/2.6 | 20 | ≤20 | ≤5 | 2.8/8/– |  |  | 604 | 605 | ≤0.052 |  | 10/16 | 0 |
+| `HSMD-C190` | Broadcom | 0603 | orange | 1.6/2.2/2.6 | 20 | ≤20 | ≤5 | 2.8/8/– |  |  | 604 | 605 | ≤0.052 |  | 10/16 | 0 |
+| `HSMG-C150` | Broadcom | 1206 | green | 1.6/2.2/2.6 | 20 | ≤25 | ≤5 | 4.5/15/– |  |  | 572 | 570 | ≤0.065 |  | 10/16 | 0 |
+| `HSMG-C170` | Broadcom | 0805 | green | 1.6/2.2/2.6 | 20 | ≤20 | ≤5 | 4.5/15/– |  |  | 572 | 570 | ≤0.052 |  | 10/16 | 0 |
+| `HSMG-C190` | Broadcom | 0603 | green | 1.6/2.2/2.6 | 20 | ≤20 | ≤5 | 4.5/15/– |  |  | 572 | 570 | ≤0.052 |  | 10/16 | 0 |
+| `HSMG-C191` | Broadcom | 0603 | green | 1.6/2.2/2.6 | 20 | ≤20 | ≤5 | 4.5/15/– |  |  | 572 | 570 | ≤0.052 |  | 10/16 | 0 |
+| `HSMH-C150` | Broadcom | 1206 | red | 1.6/1.8/2.6 | 20 | ≤30 | ≤5 | 7.2/17/– |  |  | 639 | 660 | ≤0.078 |  | 10/16 | 0 |
+| `HSMH-C190` | Broadcom | 0603 | red | 1.6/1.8/2.6 | 20 | ≤25 | ≤5 | 7.2/17/– |  |  | 639 | 660 | ≤0.065 |  | 10/16 | 0 |
+| `HSMS-C150` | Broadcom | 1206 | red | 1.6/2.1/2.6 | 20 | ≤25 | ≤5 | 2.8/10/– |  |  | 626 | 630 | ≤0.065 |  | 10/16 | 0 |
+| `HSMS-C170` | Broadcom | 0805 | red | 1.6/2.1/2.6 | 20 | ≤20 | ≤5 | 2.8/10/– |  |  | 626 | 630 | ≤0.052 |  | 10/16 | 0 |
+| `HSMS-C190` | Broadcom | 0603 | red | 1.6/2.1/2.6 | 20 | ≤20 | ≤5 | 2.8/10/– |  |  | 626 | 630 | ≤0.052 |  | 10/16 | 0 |
+| `HSMS-C191` | Broadcom | 0603 | red | 1.6/2.1/2.6 | 20 | ≤20 | ≤5 | 2.8/10/– |  |  | 626 | 630 | ≤0.052 |  | 10/16 | 0 |
+| `HSMY-C150` | Broadcom | 1206 | yellow | 1.6/2.1/2.6 | 20 | ≤25 | ≤5 | 2.8/8/– |  |  | 586 | 589 | ≤0.065 |  | 10/16 | 0 |
+| `HSMY-C170` | Broadcom | 0805 | yellow | 1.6/2.1/2.6 | 20 | ≤20 | ≤5 | 2.8/8/– |  |  | 586 | 589 | ≤0.052 |  | 10/16 | 0 |
+| `HSMY-C190` | Broadcom | 0603 | yellow | 1.6/2.1/2.6 | 20 | ≤20 | ≤5 | 2.8/8/– |  |  | 586 | 589 | ≤0.052 |  | 10/16 | 0 |
+| `HSMY-C191` | Broadcom | 0603 | yellow | 1.6/2.1/2.6 | 20 | ≤20 | ≤5 | 2.8/8/– |  |  | 586 | 589 | ≤0.052 |  | 10/16 | 0 |
+| `XPEBAM-L1-0000-00A01` | Cree LED | XP | amber | –/2.18/2.6 | 350 | ≤1500 | ≤1 |  | ≥87.4 |  | 585/–/595 |  |  |  | 9/16 | 0 |
+| `XPEBBL-L1-0000-00301` | Cree LED | XP | blue | –/2.85/3.4 | 350 | ≤1200 | ≤1 |  | ≥45.7 |  | 465/–/485 |  |  |  | 9/16 | 0 |
+| `XPEBFR-L1-0000-00B01` | Cree LED | XP | red | –/1.88/2.2 | 350 | ≤1500 | ≤10 |  |  |  |  | 720/–/740 |  |  | 9/16 | 0 |
+| `XPEBGR-L1-0000-00M01` | Cree LED | XP | green | –/2.7/3.25 | 350 | ≤1500 | ≤1 |  | ≥172 |  | 520/–/535 |  |  |  | 9/16 | 0 |
+| `XPEBLU-L1-0000-00301` | Cree LED | XP | blue | –/2.95/3.4 | 350 | ≤1000 | ≤1 |  | ≥45.7 |  | 465/–/485 |  |  |  | 9/16 | 0 |
+| `XPEBRD-L1-0000-00801` | Cree LED | XP | red | –/2.08/2.6 | 350 | ≤1500 | ≤1 |  | ≥73.9 |  | 620/–/630 |  |  |  | 9/16 | 0 |
+| `XPEBRY-L1-0000-00T01` | Cree LED | XP | blue | –/2.93/3.4 | 350 | ≤1200 | ≤1 |  |  |  | 450/–/465 |  |  |  | 9/16 | 0 |
+| `XPEBWT-L1-0000-00FE7` | Cree LED | XP | white | –/2.84/3.1 | 350 | ≤1500 | ≤1 |  | ≥122 |  |  |  |  |  | 9/16 | 0 |
+| `XPEGRN-L1-0000-00N01` | Cree LED | XP | green | –/2.85/3.25 | 350 | ≤1000 | ≤1 |  | ≥180 |  | 520/–/535 |  |  |  | 9/16 | 0 |
+| `XPEWHT-L1-0000-00HE7` | Cree LED | XP | white | –/2.93/3.4 | 350 | ≤1000 | ≤1 |  | ≥139 |  |  |  |  |  | 9/16 | 0 |
+| `XPGDFR-LS-0000-00F01` | Cree LED | XP | red | –/1.8/2.2 | 350 | ≤1500 | ≤1 |  |  |  |  | 720/–/740 |  |  | 8/16 | 0 |
+| `XPGDPR-LS-0000-00H01` | Cree LED | XP | red | –/1.87/2.2 | 350 | ≤1500 | ≤1 |  |  |  |  | 650/–/670 |  |  | 8/16 | 0 |
+| `XPGDRY-L1-0000-00601` | Cree LED | XP | blue | –/2.79/3 | 350 | ≤2000 | ≤1 |  |  |  |  | 440/–/455 |  |  | 7/16 | 0 |
+| `XPGDWT-01-0000-00LE1` | Cree LED | XP | white | –/2.7/2.9 | 350 | ≤2000 | ≤1 |  | ≥164 |  |  |  |  |  | 8/16 | 0 |
+| `XPGDWT-BS-0000-00PE5` | Cree LED | XP | white | –/2.7/2.9 | 350 | ≤2000 | ≤1 |  | ≥188 |  |  |  |  |  | 8/16 | 0 |
+| `XQEBLU-00-0000-000000301` | Cree LED | XQ | blue | –/2.8/3.25 | 350 | ≤1500 | ≤1 |  | ≥45.7 |  | 465/–/485 |  |  |  | 9/16 | 0 |
+| `XQEBLU-H0-0000-000000301` | Cree LED | XQ | blue | –/2.75/3.25 | 350 | ≤1500 | ≤1 |  | ≥45.7 |  | 465/–/485 |  |  |  | 9/16 | 0 |
+| `XQEROY-00-0000-000000Q01` | Cree LED | XQ | blue | –/2.9/3.25 | 350 | ≤1500 | ≤1 |  |  |  | 450/–/465 |  |  |  | 9/16 | 0 |
+| `XQEROY-H0-0000-000000Q01` | Cree LED | XQ | blue | –/2.8/3.25 | 350 | ≤1500 | ≤1 |  |  |  | 450/–/465 |  |  |  | 9/16 | 0 |
+| `19-21/GHC-YR1S2/4T` | Everlight | 0603 | green | 2.7/3.3/3.7 | 20 | ≤25 | ≤5 | 112/–/285 |  |  | 520/–/535 | 518 | ≤0.095 |  | 10/16 | 0 |
+| `19-213/GVC-CK0LLY/5T` | Everlight | 0603 | green | 1.7/–/2.3 | 5 | ≤25 |  | 7.2/–/18 |  |  | 559.5/–/567.5 | 568 | ≤0.06 |  | 9/16 | 0 |
+| `19-213/Y2C-ANQB/5T` | Everlight | 0603 | yellow | 1.75/–/2.35 | 20 | ≤25 |  | 28.5/–/112 |  |  | 585.5/–/594.5 | 591 | ≤0.06 |  | 9/16 | 0 |
+| `19-213/Y2SC-FR2T1/5T` | Everlight | 0603 | yellow | 1.7/2/2.4 | 20 | ≤50 |  | 140/–/360 |  |  | 586/–/594 | 591 | ≤0.12 |  | 9/16 | 0 |
+| `19-217/BHC-AN1P2/6T` | Everlight | 0603 | blue | 2.7/3.3/3.7 | 20 | ≤20 |  | 28.5/–/72 |  |  | 464.5/–/476.5 | 468 | ≤0.075 |  | 9/16 | 0 |
+| `19-217/BHC-ZL1M2RY/3T` | Everlight | 0603 | blue | 2.5/–/3.1 | 5 | ≤10 | ≤5 | 11.5/–/28.5 |  |  | 465/–/475 | 468 | ≤0.04 |  | 10/16 | 0 |
+| `19-217/GHC-YR1S2/6T` | Everlight | 0603 | green | 2.7/3.3/3.7 | 20 | ≤25 | ≤5 | 112/–/285 |  |  | 520/–/535 | 518 | ≤0.095 |  | 10/16 | 0 |
+| `19-217/R6C-AL1M2VY/6T` | Everlight | 0603 | red | 1.7/–/2.2 | 5 | ≤25 |  | 11.5/–/28.5 |  |  | 617.5/–/633.5 | 632 | ≤0.06 |  | 9/16 | 0 |
+| `19-217/R6C-P1Q2/6T` | Everlight | 0603 | red | 1.7/2/2.4 | 20 | ≤25 | ≤5 | 45/–/112 |  |  | 624 | 632 | ≤0.06 |  | 10/16 | 0 |
+| `19-337/R6GHBHC-A01/2T` | Everlight | 0606 | red, green, blue |  |  | ≤25 | ≤5 |  |  |  |  |  |  |  | 10/16 | 0 |
+| `333-2SURD/S530-A3` | Everlight | Radial | red | –/2/2.4 | 20 | ≤25 | ≤5 | 100/200/– |  |  | 624 | 632 | ≤0.06 |  | 10/16 | 0 |
+| `IR11-21C/TR8` | Everlight | 1206 | infrared | –/1.2/1.5 | 20 | ≤65 | ≤5 |  |  | 0.5/1.6/– |  | 940 | ≤0.13 |  | 9/16 | 0 |
+| `IR15-21C/TR8` | Everlight | 1206 | infrared | –/1.2/1.5 | 20 | ≤65 | ≤5 |  |  | 0.2/0.8/– |  | 940 | ≤0.13 |  | 9/16 | 0 |
+| `IR19-21C/TR8` | Everlight | 0603 | infrared | –/1.2/1.5 | 20 | ≤65 | ≤5 |  |  | 0.2/0.7/– |  | 940 | ≤0.13 |  | 9/16 | 0 |
+| `IR204-A` | Everlight | Radial | infrared | –/1.2/1.5 | 20 | ≤100 | ≤5 |  |  | 4/5.6/– |  | 940 | ≤0.15 |  | 10/16 | 0 |
+| `IR26-21C/L110/TR8` | Everlight | 1206 | infrared | –/1.2/1.5 | 20 | ≤65 | ≤5 |  |  | 1/3/– |  | 940 | ≤0.13 |  | 9/16 | 0 |
+| `IR333-A` | Everlight | Radial | infrared | –/1.2/1.5 | 20 | ≤100 | ≤5 |  |  | 7.8/20/48 |  | 940 | ≤0.15 |  | 10/16 | 0 |
+| `KT-0603B` | Hubei KENTO Elec | 0603 | blue | 2.6/–/3.1 | 5 | ≤30 | ≤5 | 70/–/175 |  |  | 460/–/475 | 463/–/469 | ≤0.1 |  | 10/16 | 0 |
+| `KT-0603G` | Hubei KENTO Elec | 0603 | green | 2.5/–/3 | 5 | ≤20 |  | 175/–/360 |  |  | 519/–/534 | 520 | ≤0.07 |  | 9/16 | 0 |
+| `KT-0603R` | Hubei KENTO Elec | 0603 | red | 1.8/–/2.4 | 20 | ≤25 | ≤5 | 145/–/300 |  |  | 615/–/630 | 625/–/645 | ≤0.04 |  | 10/16 | 0 |
+| `KT-0603W` | Hubei KENTO Elec | 0603 | white | 2.6/–/3.1 | 5 | ≤30 | ≤5 | 145/–/360 |  |  |  |  | ≤0.1 |  | 10/16 | 0 |
+| `KT-0603Y` | Hubei KENTO Elec | 0603 | yellow | 1.8/–/2.4 | 10 | ≤25 | ≤5 | 70/–/175 |  |  | 584/–/594 | 586/–/596 | ≤0.04 |  | 10/16 | 0 |
+| `KT-0603YG` | Hubei KENTO Elec | 0603 | yellow_green | 1.8/–/2.4 | 10 | ≤25 | ≤5 | 28/–/85 |  |  | 568/–/574 | 570/–/576 | ≤0.04 |  | 10/16 | 0 |
+| `KT-0805B` | Hubei KENTO Elec | 0805 | blue | 2.6/–/3.1 | 5 | ≤30 | ≤5 | 34/–/100 |  |  | 460/–/475 | 463/–/469 | ≤0.1 |  | 10/16 | 0 |
+| `KT-0805G` | Hubei KENTO Elec | 0805 | green | 2.6/–/3.1 | 5 | ≤30 | ≤5 | 175/–/430 |  |  | 513/–/528 | 516/–/525 | ≤0.1 |  | 10/16 | 0 |
+| `KT-0805R` | Hubei KENTO Elec | 0805 | red | 1.8/–/2.4 | 10 | ≤25 | ≤5 | 85/–/210 |  |  | 615/–/630 | 625/–/645 | ≤0.04 |  | 10/16 | 0 |
+| `KT-0805W` | Hubei KENTO Elec | 0805 | white | 2.6/–/3.1 | 5 | ≤30 | ≤5 | 145/–/360 |  |  |  |  | ≤0.1 |  | 10/16 | 0 |
+| `KT-0805Y` | Hubei KENTO Elec | 0805 | yellow | 1.8/–/2.4 | 10 | ≤25 | ≤5 | 70/–/175 |  |  | 584/–/594 | 586/–/596 | ≤0.04 |  | 10/16 | 0 |
+| `APHB1608SGEC` | Kingbright | 0603 | green, red |  |  |  | ≤5 |  |  |  |  |  |  |  | 14/16 | 0 |
+| `APHHS1005CGCK` | Kingbright | 0402 | green | –/2.1/2.5 | 20 | ≤30 | ≤5 | 20/50/– |  |  | 570 | 574 | ≤0.075 |  | 15/16 | 0 |
+| `APHHS1005LQBC/D-V` | Kingbright | 0402 | blue | 2.2/2.65/3 | 2 | ≤30 | ≤5 | 6/15/– |  |  | 465 | 460 | ≤0.12 |  | 15/16 | 0 |
+| `APHHS1005SURCK` | Kingbright | 0402 | red | –/1.95/2.5 | 20 | ≤30 | ≤5 | 40/70/– |  |  | 630 | 645 | ≤0.075 |  | 15/16 | 0 |
+| `APHHS1005SYCK` | Kingbright | 0402 | yellow | –/2/2.5 | 20 | ≤30 | ≤5 | 80/150/– |  |  | 590 | 590 | ≤0.075 |  | 15/16 | 0 |
+| `APT1608CGCK` | Kingbright | 0603 | green | –/2.1/2.5 | 20 | ≤30 | ≤5 | 20/50/– |  |  | 570 | 574 | ≤0.075 |  | 15/16 | 0 |
+| `APT1608EC` | Kingbright | 0603 | red | –/2/2.5 | 20 | ≤30 | ≤5 | 3/8/– |  |  | 617 | 627 | ≤0.075 |  | 15/16 | 0 |
+| `APT1608LSECK/J3-PRV` | Kingbright | 0603 | red | 1.5/1.8/2.1 | 2 | ≤30 | ≤5 | 20/40/– |  |  | 625 | 640 | ≤0.084 |  | 15/16 | 0 |
+| `APT1608LSYCK/J3-PRV` | Kingbright | 0603 | yellow | 1.5/1.85/2.1 | 2 | ≤30 | ≤5 | 15/25/– |  |  | 590 | 590 | ≤0.075 |  | 15/16 | 0 |
+| `APT1608LVBC/D` | Kingbright | 0603 | blue | 2.2/2.65/3 | 2 | ≤30 | ≤5 | 15/24/– |  |  | 470 | 465 | ≤0.12 |  | 15/16 | 0 |
+| `APT1608LZGCK` | Kingbright | 0603 | green | 2.2/2.65/3 | 2 | ≤25 | ≤5 | 50/100/– |  |  | 525 | 515 | ≤0.1025 |  | 15/16 | 0 |
+| `APT1608SGC` | Kingbright | 0603 | green | –/2.2/2.5 | 20 | ≤25 | ≤5 | 5/12/– |  |  | 568 | 565 | ≤0.0625 |  | 15/16 | 0 |
+| `APT1608SURCK` | Kingbright | 0603 | red | –/1.95/2.5 | 20 | ≤30 | ≤5 | 40/80/– |  |  | 630 | 645 | ≤0.075 |  | 15/16 | 0 |
+| `APT1608SYCK` | Kingbright | 0603 | yellow | –/2/2.5 | 20 | ≤30 | ≤5 | 80/150/– |  |  | 590 | 590 | ≤0.075 |  | 15/16 | 0 |
+| `APT2012CGCK` | Kingbright | 0805 | green | –/2.1/2.5 | 20 | ≤30 | ≤5 | 20/50/– |  |  | 570 | 574 | ≤0.075 |  | 14/16 | 0 |
+| `APT2012EC` | Kingbright | 0805 | red | –/2/2.5 | 20 | ≤30 | ≤5 | 3/8/– |  |  | 617 | 627 | ≤0.075 |  | 15/16 | 0 |
+| `APT2012F3C` | Kingbright | 0805 | infrared | –/1.2/1.6 | 20 | ≤50 | ≤5 |  |  | 0.8/2/– |  | 940 | ≤0.09 |  | 14/16 | 0 |
+| `APT2012LSECK/J3-PRV` | Kingbright | 0805 | red | 1.5/1.8/2.1 | 2 | ≤30 | ≤5 | 20/40/– |  |  | 625 | 640 | ≤0.084 |  | 14/16 | 0 |
+| `APT2012LSYCK/J3-PRV` | Kingbright | 0805 | yellow | 1.5/1.85/2.1 | 2 | ≤30 | ≤5 | 15/25/– |  |  | 590 | 590 | ≤0.075 |  | 14/16 | 0 |
+| `APT2012LVBC/D` | Kingbright | 0805 | blue | 2.2/2.65/3 | 2 | ≤30 | ≤5 | 15/24/– |  |  | 470 | 465 | ≤0.12 |  | 14/16 | 0 |
+| `APT2012SGC` | Kingbright | 0805 | green | –/2.2/2.5 | 20 | ≤25 | ≤5 | 5/12/– |  |  | 568 | 565 | ≤0.0625 |  | 14/16 | 0 |
+| `APT2012SURCK` | Kingbright | 0805 | red | –/1.95/2.5 | 20 | ≤30 | ≤5 | 40/80/– |  |  | 630 | 645 | ≤0.075 |  | 14/16 | 0 |
+| `APT2012SYCK` | Kingbright | 0805 | yellow | –/2/2.5 | 20 | ≤30 | ≤5 | 80/150/– |  |  | 590 | 590 | ≤0.075 |  | 14/16 | 0 |
+| `APT2012VBC/D` | Kingbright | 0805 | blue | –/3.3/4 | 20 | ≤30 | ≤5 | 120/180/– |  |  | 470 | 465 | ≤0.12 |  | 14/16 | 0 |
+| `APT3216CGCK` | Kingbright | 1206 | green | –/2.1/2.5 | 20 | ≤30 | ≤5 | 20/50/– |  |  | 570 | 574 | ≤0.075 |  | 14/16 | 0 |
+| `APT3216EC` | Kingbright | 1206 | red | –/2/2.5 | 20 | ≤30 | ≤5 | 3/8/– |  |  | 617 | 627 | ≤0.075 |  | 14/16 | 0 |
+| `APT3216LSECK/J3-PRV` | Kingbright | 1206 | red | 1.5/1.8/2.1 | 2 | ≤30 | ≤5 | 20/40/– |  |  | 625 | 640 | ≤0.084 |  | 14/16 | 0 |
+| `APT3216LZGCK` | Kingbright | 1206 | green | 2.2/2.65/3 | 2 | ≤25 | ≤5 | 50/100/– |  |  | 525 | 515 | ≤0.1025 |  | 14/16 | 0 |
+| `APT3216QBC/D` | Kingbright | 1206 | blue | –/3.3/4 | 20 | ≤30 | ≤5 | 40/100/– |  |  | 465 | 460 | ≤0.12 |  | 14/16 | 0 |
+| `APT3216SGC` | Kingbright | 1206 | green | –/2.2/2.5 | 20 | ≤25 | ≤5 | 5/12/– |  |  | 568 | 565 | ≤0.0625 |  | 14/16 | 0 |
+| `APT3216SURCK` | Kingbright | 1206 | red | –/1.95/2.5 | 20 | ≤30 | ≤5 | 40/80/– |  |  | 630 | 645 | ≤0.075 |  | 14/16 | 0 |
+| `APT3216SYCK` | Kingbright | 1206 | yellow | –/2/2.5 | 20 | ≤30 | ≤5 | 80/150/– |  |  | 590 | 590 | ≤0.075 |  | 14/16 | 0 |
+| `APTF1616SURKCGKSYKC` | Kingbright | 0606 | red, green, yellow |  |  |  | ≤5 |  |  |  |  |  |  |  | 14/16 | 0 |
+| `APTR3216SURCK` | Kingbright | 1206 | red | –/1.95/2.5 | 20 | ≤30 | ≤5 | 40/80/– |  |  | 630 | 645 | ≤0.075 |  | 14/16 | 0 |
+| `KP-1608CGCK` | Kingbright | 0603 | green | –/2.1/2.5 | 20 | ≤30 | ≤5 | 20/50/– |  |  | 570 | 574 | ≤0.075 |  | 15/16 | 0 |
+| `KP-1608ZGC` | Kingbright | 0603 | green | –/3.3/4.1 | 20 | ≤25 | ≤5 | 200/400/– |  |  | 525 | 515 | ≤0.1025 |  | 11/16 | 0 |
+| `KP-3216SGC` | Kingbright | 1206 | green | –/2.2/2.5 | 20 | ≤25 | ≤5 | 5/12/– |  |  | 568 | 565 | ≤0.0625 |  | 13/16 | 0 |
+| `KPTR-3216CGCK` | Kingbright | 1206 | green | –/2.1/2.5 | 20 | ≤30 | ≤5 | 20/50/– |  |  | 570 | 574 | ≤0.075 |  | 15/16 | 0 |
+| `KPTR-3216SURCK` | Kingbright | 1206 | red | –/1.95/2.5 | 20 | ≤30 | ≤5 | 40/80/– |  |  | 630 | 645 | ≤0.075 |  | 11/16 | 0 |
+| `WP154A4SUREQBFZGC` | Kingbright | Radial | red, blue, green |  |  |  | ≤5 |  |  |  |  |  |  |  | 14/16 | 0 |
+| `WP710A10F3C` | Kingbright | Radial | infrared | –/1.2/1.6 | 20 | ≤50 | ≤5 |  |  | 3/8/– |  | 940 | ≤0.09 |  | 14/16 | 0 |
+| `WP710A10ID` | Kingbright | Radial | red | –/1.9/2.3 | 10 | ≤30 | ≤5 | 12/30/– |  |  | 617 | 627 | ≤0.075 |  | 15/16 | 0 |
+| `WP710A10SGD` | Kingbright | Radial | green | –/2.2/2.5 | 20 | ≤25 | ≤5 | 18/40/– |  |  | 568 | 565 | ≤0.0625 |  | 15/16 | 0 |
+| `WP710A10SRD/D` | Kingbright | Radial | red | –/1.85/2.5 | 20 | ≤30 | ≤5 | 70/140/– |  |  | 640 | 655 | ≤0.075 |  | 15/16 | 0 |
+| `WP710A10SYD` | Kingbright | Radial | yellow | –/2/2.5 | 20 | ≤30 | ≤5 | 480/900/– |  |  | 590 | 590 | ≤0.075 |  | 15/16 | 0 |
+| `WP7113ID` | Kingbright | Radial | red | –/1.9/2.3 | 10 | ≤30 | ≤5 | 18/40/– |  |  | 617 | 627 | ≤0.075 |  | 14/16 | 0 |
+| `WP7113QBC/D` | Kingbright | Radial | blue | –/3.3/4 | 20 | ≤30 | ≤5 | 3100/4500/– |  |  | 465 | 460 | ≤0.12 |  | 14/16 | 0 |
+| `WP7113SF7C` | Kingbright | Radial | infrared | –/1.4/1.6 | 20 | ≤50 | ≤5 |  |  | 12/30/– |  | 850 | ≤0.095 |  | 14/16 | 0 |
+| `WP7113SGD` | Kingbright | Radial | green | –/2.2/2.5 | 20 | ≤25 | ≤5 | 18/40/– |  |  | 568 | 565 | ≤0.0625 |  | 15/16 | 0 |
+| `WP7113SRD/D` | Kingbright | Radial | red | –/1.85/2.5 | 20 | ≤30 | ≤5 | 120/210/– |  |  | 640 | 655 | ≤0.075 |  | 15/16 | 0 |
+| `WP7113SURDK` | Kingbright | Radial | red | –/1.95/2.5 | 20 | ≤30 | ≤5 | 400/750/– |  |  | 630 | 645 | ≤0.075 |  | 14/16 | 0 |
+| `WP7113ZGCK` | Kingbright | Radial | green | –/3.3/4.1 | 20 | ≤25 | ≤5 | 14000/26000/– |  |  | 525 | 515 | ≤0.1025 |  | 14/16 | 0 |
+| `LTST-C150GKT` | Lite-On | 1206 | green | –/2.1/2.6 | 20 | ≤30 | ≤5 | 1.8/6/– |  |  | 569 | 565 | ≤0.1 |  | 12/16 | 0 |
+| `LTST-C150KGKT` | Lite-On | 1206 | green | 2 | 20 | ≤30 | ≤5 | 18/–/71 |  |  | 571 | 574 | ≤0.075 |  | 12/16 | 0 |
+| `LTST-C150KRKT` | Lite-On | 1206 | red | –/2/2.4 | 20 | ≤25 | ≤5 | 18/54/– |  |  | 624/–/638 | 639 | ≤0.0625 |  | 10/16 | 0 |
+| `LTST-C150KSKT` | Lite-On | 1206 | yellow | 1.8/–/2.4 | 20 | ≤30 | ≤5 | 28/–/112 |  |  | 587/–/594.5 | 588 | ≤0.075 |  | 12/16 | 0 |
+| `LTST-C150TBKT` | Lite-On | 1206 | blue | 2.8/–/3.8 | 20 | ≤20 | ≤5 | 28/–/180 |  |  | 465/–/475 | 468 | ≤0.076 |  | 11/16 | 0 |
+| `LTST-C170GKT` | Lite-On | 0805 | green | –/2.1/2.6 | 20 | ≤30 | ≤5 | 1.6/6/– |  |  | 569 | 565 | ≤0.1 |  | 12/16 | 0 |
+| `LTST-C170KFKT` | Lite-On | 0805 | orange | –/2/2.4 | 20 | ≤30 | ≤5 | 45/90/– |  |  | 605 | 611 | ≤0.075 |  | 12/16 | 0 |
+| `LTST-C170KGKT` | Lite-On | 0805 | green | 1.9/–/2.4 | 20 | ≤30 | ≤5 | 18/35/71 |  |  | 567.5/571/576.5 | 574 | ≤0.075 |  | 10/16 | 0 |
+| `LTST-C170KRKT` | Lite-On | 0805 | red | –/2/2.4 | 20 | ≤30 | ≤5 | 18/54/– |  |  | 631 | 639 | ≤0.075 |  | 12/16 | 0 |
+| `LTST-C170TBKT` | Lite-On | 0805 | blue | 2.8/–/3.8 | 20 | ≤20 | ≤5 | 28/–/180 |  |  | 465/–/475 | 468 | ≤0.076 |  | 11/16 | 0 |
+| `LTST-C171KRKT` | Lite-On | 0805 | red | –/2/2.4 | 20 | ≤30 | ≤5 | 18/54/– |  |  | 631 | 639 | ≤0.075 |  | 12/16 | 0 |
+| `LTST-C190GKT` | Lite-On | 0603 | green | –/2.1/2.6 | 20 | ≤30 | ≤5 | 1.6/6/– |  |  | 569 | 565 | ≤0.1 |  | 12/16 | 0 |
+| `LTST-C190KFKT` | Lite-On | 0603 | orange | –/2/2.4 | 20 | ≤30 | ≤5 | 45/90/– |  |  | 605 | 611 | ≤0.075 |  | 10/16 | 0 |
+| `LTST-C190KGKT` | Lite-On | 0603 | green | 1.9/–/2.4 | 20 | ≤30 | ≤5 | 18/–/71 |  |  | 567.5/–/576.5 | 574 | ≤0.075 |  | 10/16 | 0 |
+| `LTST-C190KRKT` | Lite-On | 0603 | red | 1.6/–/2.4 | 20 | ≤25 | ≤5 | 18/–/180 |  |  | 631 | 639 | ≤0.0625 |  | 10/16 | 0 |
+| `LTST-C190KSKT` | Lite-On | 0603 | yellow | 1.8/–/2.4 | 20 | ≤30 | ≤5 | 28/–/180 |  |  | 584.5/–/597 | 588 | ≤0.075 |  | 10/16 | 0 |
+| `LTST-C190TBKT` | Lite-On | 0603 | blue | 2.8/–/3.8 | 20 | ≤20 |  | 28/–/180 |  |  | 465/–/475 | 468 | ≤0.076 |  | 9/16 | 0 |
+| `LTST-C190TGKT` | Lite-On | 0603 | green | 2.8/3.2/3.6 | 20 | ≤20 |  | 71/–/450 |  |  | 525 | 530 | ≤0.076 |  | 10/16 | 0 |
+| `LTST-C190YKT` | Lite-On | 0603 | yellow | –/2.1/2.6 | 20 | ≤20 | ≤5 | 1/6/30 |  |  | 588 | 585 | ≤0.06 |  | 12/16 | 0 |
+| `LTST-C191KFKT` | Lite-On | 0603 | orange | –/2/2.4 | 20 | ≤30 |  | 45/90/– |  |  | 605 | 611 | ≤0.075 |  | 9/16 | 0 |
+| `LTST-C191KGKT` | Lite-On | 0603 | green | 1.9/–/2.4 | 20 | ≤30 | ≤5 | 18/–/71 |  |  | 567.5/–/576.5 | 574 | ≤0.075 |  | 10/16 | 0 |
+| `LTST-C191KRKT` | Lite-On | 0603 | red | –/2/2.4 | 20 | ≤30 | ≤5 | 18/54/180 |  |  | 631 | 639 | ≤0.075 |  | 12/16 | 0 |
+| `LTST-C191KSKT` | Lite-On | 0603 | yellow | 1.8/–/2.4 | 20 | ≤30 | ≤5 | 28/–/180 |  |  | 584.5/–/597 | 588 | ≤0.075 |  | 12/16 | 0 |
+| `LTST-C191TBKT` | Lite-On | 0603 | blue | 2.8/–/3.8 | 20 | ≤20 |  | 28/–/180 |  |  | 465/–/475 | 468 | ≤0.076 |  | 9/16 | 0 |
+| `LTST-C191TGKT` | Lite-On | 0603 | green | 2.8/–/3.6 | 20 | ≤20 |  | 71/–/450 |  |  | 520/–/535 | 530 | ≤0.076 |  | 9/16 | 0 |
+| `LTST-C193KGKT-5A` | Lite-On | 0603 | green | 1.7/–/2.3 | 5 | ≤30 | ≤5 | 4.5/–/28 |  |  | 567.5/–/576.5 | 574 | ≤0.075 |  | 12/16 | 0 |
+| `LTST-C193KRKT-5A` | Lite-On | 0603 | red | 1.7/–/2.3 | 5 | ≤20 | ≤5 | 7.1/–/45 |  |  | 631 | 639 | ≤0.05 |  | 10/16 | 0 |
+| `LTST-C193TBKT-5A` | Lite-On | 0603 | blue | 2.65/2.8/3.05 | 5 | ≤20 | ≤5 | 11.2/15/45 |  |  | 465/–/475 | 468 | ≤0.076 |  | 11/16 | 0 |
+| `LTST-C194KRKT` | Lite-On | 0603 | red | –/2/2.4 | 20 | ≤30 | ≤5 | 11.2/–/180 |  |  | 631 | 639 | ≤0.075 |  | 10/16 | 0 |
+| `LTST-C195KGJRKT` | Lite-On | 0606 | green, red |  |  |  | ≤5 |  |  |  |  |  |  |  | 12/16 | 0 |
+| `LTST-C19HE1WT` | Lite-On | 0606 | red, green, blue |  |  |  | ≤5 |  |  |  |  |  |  |  | 11/16 | 0 |
+| `LTST-C230CKT` | Lite-On | 1206 | red | –/1.8/2.4 | 20 | ≤40 | ≤5 | 10/25/– |  |  | 638 | 660 | ≤0.1 |  | 12/16 | 0 |
+| `LTST-C230KGKT` | Lite-On | 1206 | green | –/2/2.4 | 20 | ≤30 | ≤5 | 20/35/– |  |  | 571 | 574 | ≤0.075 |  | 12/16 | 0 |
+| `LTST-C230KRKT` | Lite-On | 1206 | red | –/2/2.4 | 20 | ≤30 | ≤5 | 25/54/– |  |  | 631 | 639 | ≤0.075 |  | 12/16 | 0 |
+| `LTST-C230KSKT` | Lite-On | 1206 | yellow | –/2/2.4 | 20 | ≤30 | ≤5 | 30/60/– |  |  | 587 | 588 | ≤0.075 |  | 12/16 | 0 |
+| `LTST-C235KGKRKT` | Lite-On | 1206 | green, red |  |  |  | ≤5 |  |  |  |  |  |  |  | 10/16 | 0 |
+| `LTST-G563EGBW` | Lite-On | 2020 | red, green, blue |  |  |  |  |  |  |  |  |  |  |  | 9/16 | 0 |
+| `LTST-S270KGKT` | Lite-On | 0602 side view | green | –/2/2.4 | 20 | ≤30 | ≤5 | 18/–/71 |  |  | 571 | 574 | ≤0.075 |  | 10/16 | 0 |
+| `LTST-S270KRKT` | Lite-On | 0602 side view | red | –/2/2.4 | 20 | ≤30 | ≤5 | 18/54/– |  |  | 631 | 639 | ≤0.075 |  | 10/16 | 0 |
+| `NCD0402B1` | NationStar | 0402 | blue | 2.5/2.8/3.6 | 5 | ≤20 | ≤5 | 12/30/50 |  |  | 460/470/475 | 465 | ≤0.072 |  | 10/16 | 0 |
+| `NCD0402G1` | NationStar | 0402 | green | 2.5/2.8/3.6 | 5 | ≤20 | ≤5 | 100/150/300 |  |  | 513/522/532 | 520 | ≤0.072 |  | 10/16 | 0 |
+| `NCD0402R1` | NationStar | 0402 | red | 1.5/1.8/2.6 | 5 | ≤25 | ≤5 | 10/24/40 |  |  | 615/620/630 | 630 | ≤0.065 |  | 10/16 | 0 |
+| `NCD0603B1` | NationStar | 0603 | blue | 2.4/3/3.6 | 10 | ≤20 | ≤5 | 50/120/250 |  |  | 460/468/480 | 465 | ≤0.072 |  | 10/16 | 0 |
+| `NCD0603B4` | NationStar | 0603 | blue | 2.5/2.8/3.6 | 5 | ≤20 | ≤5 | 30/50/80 |  |  | 463/470/478 | 465 | ≤0.072 |  | 10/16 | 0 |
+| `NCD0603C1` | NationStar | 0603 | green | 1.5/2/2.6 | 20 | ≤25 | ≤5 | 20/30/60 |  |  | 563/572/578 | 576 | ≤0.065 |  | 10/16 | 0 |
+| `NCD0603R1` | NationStar | 0603 | red | 1.5/2/2.6 | 20 | ≤25 | ≤5 | 60/120/250 |  |  | 615/622/630 | 630 | ≤0.065 |  | 10/16 | 0 |
+| `NCD0603Y2` | NationStar | 0603 | yellow | 1.5/2/2.6 | 15 | ≤25 | ≤5 | 50/100/180 |  |  | 583/588/595 | 595 | ≤0.065 |  | 10/16 | 0 |
+| `NCD0805B2` | NationStar | 0805 | blue | 2.5/2.7/3.6 | 2 | ≤20 | ≤5 | 20/36/80 |  |  | 463/472/478 | 465 | ≤0.072 |  | 10/16 | 0 |
+| `NCD0805G1` | NationStar | 0805 | green | 2.5/2.8/3.6 | 5 | ≤20 | ≤5 | 150/270/400 |  |  | 515/532/539 | 520 | ≤0.072 |  | 10/16 | 0 |
+| `NCD0805O1` | NationStar | 0805 | orange | 1.5/2/2.6 | 20 | ≤25 | ≤5 | 30/50/130 |  |  | 589/604/613 | 610 | ≤0.065 |  | 10/16 | 0 |
+| `NCD0805R1` | NationStar | 0805 | red | 1.5/2/2.6 | 20 | ≤25 | ≤5 | 50/115/230 |  |  | 615/620/630 | 630 | ≤0.065 |  | 10/16 | 0 |
+| `NCD0805Y1` | NationStar | 0805 | yellow | 1.5/2/2.6 | 20 | ≤25 | ≤5 | 60/125/200 |  |  | 582/588/596 | 595 | ≤0.065 |  | 10/16 | 0 |
+| `ORH-B35A` | Orient | 0805 | blue | –/3.2/3.6 | 20 | ≤30 |  | 28/50/– |  |  | 460/–/470 | 470 | ≤0.12 |  | 8/16 | 0 |
+| `ORH-B36G` | Orient | 0603 | blue | –/2.6/3 | 2 | ≤30 | ≤5 | 5.5/12.3/– |  |  | 455/–/475 | 460 | ≤0.12 |  | 10/16 | 0 |
+| `ORH-G35A` | Orient | 0805 | green | 2.8/3/3.3 | 20 | ≤30 | ≤5 | 800/1000/1100 |  |  | 522/525/531 | 525 | ≤0.12 |  | 10/16 | 0 |
+| `ORH-G36G` | Orient | 0603 | green | –/2.8/3.2 | 5 | ≤30 |  | 70/150/– |  |  | 520/–/535 | 525 | ≤0.12 |  | 8/16 | 0 |
+| `SML-D12D8W` | Rohm | 0603 | orange | 2.2 | 20 | ≤20 | ≤5 | 40/100/– |  |  | 602/605/608 |  | ≤0.054 |  | 10/16 | 0 |
+| `SML-D12M8W` | Rohm | 0603 | yellow_green | 2.2 | 20 | ≤20 | ≤5 | 10/25/– |  |  | 569/572/575 |  | ≤0.054 |  | 10/16 | 0 |
+| `SML-D12U8W` | Rohm | 0603 | red | 2.2 | 20 | ≤20 | ≤5 | 25/63/– |  |  | 615/620/625 |  | ≤0.054 |  | 10/16 | 0 |
+| `SML-D12V8W` | Rohm | 0603 | red | 2.2 | 20 | ≤20 | ≤5 | 16/40/– |  |  | 625/630/635 |  | ≤0.054 |  | 10/16 | 0 |
+| `SML-D12Y8W` | Rohm | 0603 | yellow | 2.2 | 20 | ≤20 | ≤5 | 25/63/– |  |  | 587/590/593 |  | ≤0.054 |  | 10/16 | 0 |
+| `SML-E12D8W` | Rohm | 0603 | orange | 2.2 | 20 | ≤20 | ≤5 | 40/100/– |  |  | 602/605/608 |  | ≤0.054 |  | 11/16 | 0 |
+| `SML-E12DW` | Rohm | 0603 | orange | 2 | 20 | ≤25 | ≤5 | 56/150/– |  |  | 603.5/606.5/609.5 |  | ≤0.062 |  | 11/16 | 0 |
+| `SML-E12M8W` | Rohm | 0603 | yellow_green | 2.2 | 20 | ≤20 | ≤5 | 10/25/– |  |  | 569/572/575 |  | ≤0.054 |  | 11/16 | 0 |
+| `SML-E12P8W` | Rohm | 0603 | green | 2.2 | 20 | ≤20 | ≤5 | 2.5/6.3/– |  |  | 557/560/563 |  | ≤0.054 |  | 11/16 | 0 |
+| `SML-E12U8W` | Rohm | 0603 | red | 2.2 | 20 | ≤20 | ≤5 | 25/63/– |  |  | 615/620/625 |  | ≤0.054 |  | 11/16 | 0 |
+| `SML-E12UW` | Rohm | 0603 | red | 2 | 20 | ≤25 | ≤5 | 36/85/– |  |  | 619/624/629 |  | ≤0.062 |  | 11/16 | 0 |
+| `SML-E12V8W` | Rohm | 0603 | red | 2.2 | 20 | ≤20 | ≤5 | 16/40/– |  |  | 625/630/635 |  | ≤0.054 |  | 11/16 | 0 |
+| `SML-E12Y8W` | Rohm | 0603 | yellow | 2.2 | 20 | ≤20 | ≤5 | 25/63/– |  |  | 587/590/593 |  | ≤0.054 |  | 11/16 | 0 |
+| `SML-H12D8T` | Rohm | 0805 | orange | 2.2 | 20 | ≤20 | ≤5 | 40/63/– |  |  | 602/605/608 |  | ≤0.054 |  | 10/16 | 0 |
+| `SML-H12M8T` | Rohm | 0805 | yellow_green | 2.2 | 20 | ≤20 | ≤5 | 10/25/– |  |  | 569/572/575 |  | ≤0.054 |  | 10/16 | 0 |
+| `SML-H12U8T` | Rohm | 0805 | red | 2.2 | 20 | ≤20 | ≤5 | 25/40/– |  |  | 615/620/625 |  | ≤0.054 |  | 10/16 | 0 |
+| `SML-H12V8T` | Rohm | 0805 | red | 2.2 | 20 | ≤20 | ≤5 | 16/25/– |  |  | 625/630/635 |  | ≤0.054 |  | 10/16 | 0 |
+| `SML-H12Y8T` | Rohm | 0805 | yellow | 2.2 | 20 | ≤20 | ≤5 | 40/63/– |  |  | 587/590/593 |  | ≤0.054 |  | 10/16 | 0 |
+| `SML-P12DT` | Rohm | 0402 | orange | 2.1 | 20 | ≤20 | ≤5 | 63/100/– |  |  | 602/605/608 |  | ≤0.052 |  | 10/16 | 0 |
+| `SML-P12MT` | Rohm | 0402 | yellow_green | 2.2 | 20 | ≤20 | ≤5 | 10/25/– |  |  | 569/572/575 |  | ≤0.054 |  | 10/16 | 0 |
+| `SML-P12UT` | Rohm | 0402 | red | 2 | 20 | ≤20 | ≤5 | 40/85/– |  |  | 615/620/625 |  | ≤0.05 |  | 10/16 | 0 |
+| `SML-P12VT8` | Rohm | 0402 | red | 2 | 20 | ≤20 | ≤5 | 25/60/– |  |  | 625/630/635 |  | ≤0.05 |  | 10/16 | 0 |
+| `SML-P12WT` | Rohm | 0402 | yellow | 2.1 | 20 | ≤20 | ≤5 | 25/70/– |  |  | 582/585/588 |  | ≤0.052 |  | 10/16 | 0 |
+| `SML-P12YT` | Rohm | 0402 | yellow | 2.1 | 20 | ≤20 | ≤5 | 40/100/– |  |  | 587/590/593 |  | ≤0.052 |  | 10/16 | 0 |
+| `SML-P13PT` | Rohm | 0402 | green | 2.1 | 20 | ≤20 | ≤5 | 4/10/– |  |  | 557/560/563 |  | ≤0.052 |  | 10/16 | 0 |
+| `SMLEN3BC8T` | Rohm | 0603 | blue | 2.9 | 5 | ≤20 | ≤5 | 14/40/– |  |  | 464/470/476 |  | ≤0.066 |  | 11/16 | 0 |
+| `SMLEN3EC8T` | Rohm | 0603 | green | 3 | 5 | ≤20 | ≤5 | 56/140/– |  |  | 520/527/535 |  | ≤0.068 |  | 11/16 | 0 |
+| `TSAL6200` | Vishay | Radial | infrared | –/1.35/1.6 | 100 | ≤100 | ≤5 |  |  | 40/72/200 |  | 940 | ≤0.16 |  | 15/16 | 0 |
+| `VLMB1500-GS08` | Vishay | 0402 | blue | 2.65/2.8/3.15 | 5 | ≤20 |  | 11.2/28/45 |  |  | 470/472/475 | 468 | ≤0.076 |  | 10/16 | 0 |
+| `VLMG1500-GS08` | Vishay | 0402 | green | 1.9/2/2.4 | 20 | ≤30 | ≤5 | 18/35/112 |  |  | 567.5/571/576.5 | 574 | ≤0.075 |  | 13/16 | 0 |
+| `VLMO1500-GS08` | Vishay | 0402 | orange | 1.8/2/2.4 | 20 | ≤30 | ≤5 | 45/90/280 |  |  | 598/605/612 | 611 | ≤0.075 |  | 12/16 | 0 |
+| `VLMS1500-GS08` | Vishay | 0402 | red | 1.8/2/2.4 | 20 | ≤30 | ≤5 | 18/54/180 |  |  | 631 | 639 | ≤0.075 |  | 12/16 | 0 |
+| `VLMTG1500-GS08` | Vishay | 0402 | green | 2.5/–/3.1 | 5 | ≤20 |  | 28/–/280 |  |  | 520/–/535 | 525 | ≤0.076 |  | 10/16 | 0 |
+| `VLMY1500-GS08` | Vishay | 0402 | yellow | 1.8/2/2.4 | 20 | ≤30 | ≤5 | 28/90/180 |  |  | 587/590/597 | 588 | ≤0.075 |  | 12/16 | 0 |
+| `XL-1005SURC` | XINGLIGHT | 0402 | red | 1.8/–/2.1 | 20 | ≤20 | ≤5 | 80/–/240 |  |  | 620/–/630 | 625 | ≤0.05 |  | 10/16 | 0 |
+| `XL-1005SYGC` | XINGLIGHT | 0402 | yellow_green | 1.8/–/2.4 | 20 | ≤20 | ≤5 | 50/–/120 |  |  | 568/–/574 | 572 | ≤0.05 |  | 10/16 | 0 |
+| `XL-1005UBC` | XINGLIGHT | 0402 | blue | 2.6/–/3.4 | 20 | ≤20 | ≤5 | 80/–/240 |  |  | 460/–/475 | 465 | ≤0.07 |  | 10/16 | 0 |
+| `XL-1005UGC` | XINGLIGHT | 0402 | green | 2.7/–/3.3 | 20 | ≤20 | ≤5 | 350/–/900 |  |  | 515/–/535 | 525 | ≤0.07 |  | 10/16 | 0 |
+| `XL-1005UWC` | XINGLIGHT | 0402 | white | 2.6/–/3.3 | 20 | ≤20 | ≤9 | 350/–/1000 |  |  |  |  | ≤0.075 |  | 10/16 | 0 |
+| `XL-1005UYC` | XINGLIGHT | 0402 | yellow | 1.8/–/2.4 | 20 | ≤20 | ≤5 | 80/–/210 |  |  | 585/–/595 | 590 | ≤0.05 |  | 10/16 | 0 |
+| `XL-1608SURC-06` | XINGLIGHT | 0603 | red | 1.9/–/2.2 | 20 | ≤20 | ≤5 | 80/–/210 |  |  | 615/–/630 | 625 | ≤0.05 |  | 10/16 | 0 |
+| `XL-1608SYGC-06` | XINGLIGHT | 0603 | yellow_green | 1.8/–/2.4 | 20 | ≤20 | ≤5 | 50/–/120 |  |  | 565/–/575 | 570 | ≤0.05 |  | 10/16 | 0 |
+| `XL-1608UBC-04` | XINGLIGHT | 0603 | blue | 2.7/–/3.4 | 20 | ≤20 | ≤5 | 120/–/270 |  |  | 460/–/475 | 465 | ≤0.07 |  | 10/16 | 0 |
+| `XL-1608UGC-04` | XINGLIGHT | 0603 | green | 2.6/–/3.4 | 20 | ≤20 | ≤5 | 350/–/1000 |  |  | 515/–/535 | 525 | ≤0.07 |  | 10/16 | 0 |
+| `XL-1608UOC-06` | XINGLIGHT | 0603 | orange | 1.8/–/2.4 | 20 | ≤20 | ≤5 | 80/–/210 |  |  | 600/–/610 | 605 | ≤0.05 |  | 10/16 | 0 |
+| `XL-1608UWC-04` | XINGLIGHT | 0603 | white | 2.6/2.8/3.4 | 20 | ≤20 | ≤5 | 400/630/1000 |  |  |  |  | ≤0.075 |  | 10/16 | 0 |
+| `XL-1608UYC-06` | XINGLIGHT | 0603 | yellow | 1.8/–/2.4 | 20 | ≤20 | ≤5 | 80/–/210 |  |  | 585/–/595 | 590 | ≤0.05 |  | 10/16 | 0 |
+| `XL-2012SURC` | XINGLIGHT | 0805 | red | 1.8/–/2.2 | 20 | ≤20 | ≤5 | 80/–/240 |  |  | 615/–/630 | 625 | ≤0.05 |  | 10/16 | 0 |
+| `XL-2012SYGC` | XINGLIGHT | 0805 | yellow_green | 1.8/–/2.4 | 20 | ≤20 | ≤5 | 50/–/120 |  |  | 565/–/575 | 570 | ≤0.05 |  | 10/16 | 0 |
+| `XL-2012UGC` | XINGLIGHT | 0805 | green | 2.6/–/3.4 | 20 | ≤20 | ≤5 | 300/–/800 |  |  | 515/–/530 | 525 | ≤0.07 |  | 10/16 | 0 |
+| `XL-2012UOC` | XINGLIGHT | 0805 | orange | 1.8/–/2.4 | 20 | ≤20 | ≤5 | 80/–/210 |  |  | 600/–/610 | 605 | ≤0.05 |  | 10/16 | 0 |
+| `XL-2012UYC` | XINGLIGHT | 0805 | yellow | 1.8/–/2.4 | 20 | ≤20 | ≤5 | 80/–/210 |  |  | 585/–/595 | 590 | ≤0.05 |  | 10/16 | 0 |
+
+### Photodiodes (10)
+
+| MPN | Maker | Package | IP µA | at mW/cm² | nm | IP µA | at lx | dark nA | VR V | C pF | λ peak nm | tr ns | JLC | req | models |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `PD15-22B/TR8` | Everlight | 3227 | 4.2/6.5/– | 1 | 875 |  |  | ≤10 | ≤32 |  | 940 | 10 |  | 8/14 | 0 |
+| `PD333-3B/H0/L2` | Everlight | Radial | 25/35/– | 1 | 940 |  |  | –/5/30 | ≤32 |  | 940 | 45 |  | 9/14 | 0 |
+| `BPW34S-Z` | OSRAM | SMT-DIL |  |  |  | 55/80/– | 1000 | –/2/30 | ≤32 | 72 | 920 | 20 |  | 9/14 | 0 |
+| `SFH2440` | OSRAM | SMT-DIL |  |  |  | 7.2/9.4/– | 1000 | –/1/10 | ≤16 | 135 | 620 | 90 |  | 9/14 | 0 |
+| `BPW34` | Vishay | DIP-2 | 40/50/– | 1 | 950 | 75 | 1000 | –/2/30 | ≤60 | 70 | 900 | 100 |  | 13/14 | 0 |
+| `TEMD5080X01` | Vishay | 5042 | 60 | 1 | 950 | 8.5 | 100 | –/2/10 | ≤25 | 90 | 940 | 40 |  | 13/14 | 0 |
+| `TEMD6200FX01` | Vishay | 0805 | 1 | 1 | 550 | 0.03/0.04/0.09 | 100 | –/0.1/5 | ≤16 | 60 | 540 | 150 |  | 12/14 | 0 |
+| `VEMD1060X01` | Vishay | 0805 | 1.4/1.8/3 | 1 | 950 |  |  | –/0.01/5 | ≤20 | 3.8 | 820 | 60 |  | 13/14 | 0 |
+| `VEMD5080X01` | Vishay | 5040 | 33/45/53 | 1 | 950 |  |  | –/0.2/10 | ≤20 | 80 | 950 | 70 |  | 13/14 | 0 |
+| `VEMD8080` | Vishay | 4825 | 23/28/33 | 1 | 850 |  |  | –/0.2/10 | ≤20 | 47 | 850 | 70 |  | 12/14 | 0 |
+
+### Phototransistors (7)
+
+| MPN | Maker | Package | IP µA | at mW/cm² | nm | IP µA | at lx | dark nA | VCEO V | IC mA | VCE(sat) V | λ peak nm | JLC | req | models |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `ALS-PT19-315C/L177/TR8` | Everlight | 0603 |  |  |  | 140/520/– | 1000 | ≤100 | ≤6 |  | ≤0.4 | 630 |  | 9/16 | 0 |
+| `PT11-21C/L41/TR8` | Everlight | 1206 | 300/800/– | 1 |  |  |  | ≤100 | ≤30 | ≤20 | ≤0.4 | 940 |  | 9/16 | 0 |
+| `PT12-21B/TR8` | Everlight | 1208 side view | ≥300 | 1 |  |  |  | ≤100 | ≤30 | ≤50 | ≤0.4 | 940 |  | 9/16 | 0 |
+| `PT15-21C/TR8` | Everlight | 1206 | 100/300/– | 1 |  |  |  | ≤100 | ≤30 | ≤20 | ≤0.4 | 940 |  | 10/16 | 0 |
+| `PT19-21C/L41/TR8` | Everlight | 0603 | 300/600/– | 1 |  |  |  | ≤100 | ≤30 | ≤20 | ≤0.4 | 940 |  | 9/16 | 0 |
+| `TEMT6000X01` | Vishay | 4020 |  |  |  | 3.5/10/16 | 20 | –/3/50 | ≤6 | ≤20 | 0.1 | 570 |  | 13/16 | 0 |
+| `TEPT4400` | Vishay | Radial |  |  |  | 15/–/70 | 20 | –/3/50 | ≤6 | ≤20 | 0.1 | 570 |  | 13/16 | 0 |

@@ -1,0 +1,186 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CPC1017N",
+ "manufacturer": "Littelfuse",
+ "class": "optocoupler",
+ "status": "research record",
+ "summary": "CPC1017N: solid state relay, 60 V, 0.1 A of either polarity, on at 1 mA, 1.5 kV, SOP-4 (CPC1017N).",
+ "family": "Littelfuse (IXYS) CPC1017N, solid state relay with MOSFET output",
+ "variants": [
+  {
+   "mpn": "CPC1017N",
+   "note": "this record"
+  },
+  {
+   "mpn": "CPC1017NTR",
+   "note": "on tape and reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/08ef4fc0508141a48a865b5bb88440d8.pdf?productCode=C81521",
+   "revision": "DS-CPC1017N-R10",
+   "retrieved": "2026-12-25",
+   "sha256": "c5ae3ee7bf56fe9d87ab85022bc82f7df557fbe70976400f52d2f829b02bc773"
+  }
+ ],
+ "package": {
+  "name": "SOP-4 (CPC1017N)",
+  "body_mm": [
+   4.089,
+   3.81,
+   2.055
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.75,
+    -1.27,
+    1.45,
+    0.55
+   ],
+   [
+    "2",
+    -2.75,
+    1.27,
+    1.45,
+    0.55
+   ],
+   [
+    "3",
+    2.75,
+    1.27,
+    1.45,
+    0.55
+   ],
+   [
+    "4",
+    2.75,
+    -1.27,
+    1.45,
+    0.55
+   ]
+  ],
+  "pins": {
+   "1": "ANODE",
+   "2": "CATHODE",
+   "3": "DRAIN2",
+   "4": "DRAIN1"
+  },
+  "src": "ds",
+  "loc": "p. 6 recommended PCB land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "single pole, normally open",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "input_vf_V": {
+   "min": 0.9,
+   "typ": 1.2,
+   "max": 1.5,
+   "cond": "IF 5 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "input_abs_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "isolation_kV": {
+   "min": 1.5,
+   "cond": "rms",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "isolation_capacitance_pF": {
+   "typ": 1.0,
+   "cond": "1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "off_state_max_V": {
+   "max": 60.0,
+   "cond": "peak, absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "input_reverse_max_V": {
+   "max": 5.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "iout_max_A": {
+   "max": 0.1,
+   "cond": "rms or DC, input 2 mA, 25 C; 80 mA at 80 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_ohm": {
+   "max": 16.0,
+   "cond": "100 mA, within 1 s of turning on, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "off_leakage_uA": {
+   "max": 1.0,
+   "cond": "60 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "turn_on_us": {
+   "max": 10000.0,
+   "cond": "IF 5 mA, 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "turn_off_us": {
+   "max": 10000.0,
+   "cond": "IF 5 mA, 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "output_capacitance_pF": {
+   "typ": 5.0,
+   "cond": "50 V, no input current, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "input_threshold_mA": {
+   "typ": 0.4,
+   "max": 1.0,
+   "cond": "to carry 100 mA; the sheet advises 3 mA above 60 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "creepage_mm",
+   "reason": "The sheet gives no creepage distance."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

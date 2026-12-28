@@ -1,0 +1,191 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "2SA1837 (OSEN)",
+ "manufacturer": "OSEN",
+ "class": "bjt",
+ "polarity": "P",
+ "status": "research record",
+ "summary": "2SA1837 (OSEN): 230 V 1 A PNP audio driver transistor in TO-220F; hFE 100-320 (IC 1 A), VCE(sat) 1.4 V max (IC 5 A, IB 500 mA), no SPICE model.",
+ "family": "OSEN 2SA1837 (OSEN)",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7cebf4776beb0222d01a580dbc6d7b21.pdf?productCode=C20607867",
+   "revision": "Rev 21.2.10",
+   "retrieved": "2026-12-25",
+   "sha256": "a9840a08f59574c7e1c1fe956c7a3d3602940dede894455ce690dac7ca4a04eb"
+  }
+ ],
+ "package": {
+  "name": "TO-220F (OSEN)",
+  "body_mm": [
+   15.5,
+   10.2,
+   5.07
+  ],
+  "pins": {
+   "1": "B",
+   "2": "C",
+   "3": "E"
+  },
+  "loc": "p. 1 symbol with pin numbers and outline; the height is the nominal value plus its tolerance",
+  "note": "Through-hole; pitch 2.54.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 230.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 230.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 5.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 1.0,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ib_max_A": {
+   "max": 0.1,
+   "cond": "base current",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "pd_case_W": {
+   "max": 20.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "hfe_ratio": {
+   "min": 100.0,
+   "max": 320.0,
+   "cond": "IC 1 A, VCE 5 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 1.0,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_V": {
+   "max": 1.4,
+   "cond": "IC 5 A, IB 500 mA",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 5.0,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 10.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "method": "computed"
+  },
+  "ft_MHz": {
+   "min": 100.0,
+   "cond": "IC 0.1 A, VCE 10 V; the sheet states no frequency",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "iebo_uA": {
+   "max": 1.0,
+   "cond": "VEB 5 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "hfe_vs_ic",
+   "reason": "The sheet draws no curves."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The sheet draws no curves."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The sheet draws no curves."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The sheet draws no curves."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives a power rating at the case only."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "The sheet gives no base voltage."
+  },
+  {
+   "key": "cob_pF",
+   "reason": "The sheet gives no capacitances."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "The sheet gives no capacitances."
+  },
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "Through-hole part: the data sheet gives no hole pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "pd_W",
+   "reason": "The sheet rates the power at the case only (pd_case_W), not at an ambient temperature."
+  }
+ ],
+ "notes": [
+  "One sheet covers the NPN 2SC4793 and the PNP 2SA1837 with the same figures.",
+  "The saturation voltage is stated at 5 A, above the 1 A rating; as printed."
+ ]
+}

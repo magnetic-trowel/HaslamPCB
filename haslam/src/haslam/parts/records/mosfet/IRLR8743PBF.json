@@ -1,0 +1,906 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IRLR8743PBF",
+ "manufacturer": "Infineon",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "30 V N-channel MOSFET in TO-252; 3 / 3.9 mohm typ/max at VGS 4.5 V, Qg 39 nC at 4.5 V, VGS max 20 V, 160 A continuous.",
+ "family": "Infineon HEXFET (International Rectifier) power MOSFET",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irlr8743-datasheet-en.pdf",
+   "revision": "PD - 96123",
+   "retrieved": "2026-12-24",
+   "sha256": "ea7e031412fdc4a8a80b8e2bbafc17a9d5fa2e5124274f9b9eca8f38b191aac2"
+  }
+ ],
+ "package": {
+  "name": "TO-252 (D-Pak, TO-252AA, International Rectifier)",
+  "body_mm": [
+   6.54,
+   6.095,
+   2.39
+  ],
+  "pins": {
+   "1": "G",
+   "2": "D",
+   "3": "S",
+   "4": "D (tab)"
+  },
+  "loc": "p. 9 D-Pak outline: middles of E 6.35-6.73, D 5.97-6.22, height A is the 2.39 maximum, e 2.29; lead assignments HEXFET 1 gate, 2 drain, 3 source, 4 drain",
+  "src": "ds"
+ },
+ "params": {
+  "pd_tc25_W": {
+   "max": 135.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_tc100_W": {
+   "max": 68.0,
+   "cond": "TC 100 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vds_max_V": {
+   "max": 30.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vgs_max_V": {
+   "max": 20.0,
+   "min": -20.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "idm_A": {
+   "max": 640.0,
+   "cond": "pulsed",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_jc_K_W": {
+   "max": 1.11,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 50.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "eas_J": {
+   "max": 0.25,
+   "cond": "single pulse",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "ias_A": {
+   "max": 20.0,
+   "cond": "single pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 175.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vgs_th_V": {
+   "min": 1.35,
+   "typ": 1.9,
+   "max": 2.35,
+   "cond": "VDS = VGS, ID 100 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VGS 20 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS 24 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_125C_uA": {
+   "max": 150.0,
+   "cond": "VDS 24 V, VGS 0 V, TJ 125 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_10V_mohm": {
+   "typ": 2.4,
+   "max": 3.1,
+   "cond": "VGS 10 V, ID 25 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 3.0,
+   "max": 3.9,
+   "cond": "VGS 4.5 V, ID 20 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "max": 1.0,
+   "cond": "IS 20 A, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "typ": 0.839,
+   "note": "The table gives the maximum only; typ is read from the curve on p. 4, \"Fig 7. Typical Source-Drain Diode\"."
+  },
+  "ciss_pF": {
+   "typ": 4880.0,
+   "cond": "VDS 15 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 950.0,
+   "cond": "VDS 15 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 470.0,
+   "cond": "VDS 15 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 39.0,
+   "max": 59.0,
+   "cond": "VDS 15 V, ID 20 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 10.0,
+   "cond": "before the threshold; VDS 15 V, ID 20 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 13.0,
+   "cond": "VDS 15 V, ID 20 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 19.0,
+   "cond": "VDS 15 V, VGS 4.5 V, ID 20 A, RG 1.8 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 35.0,
+   "cond": "VDS 15 V, VGS 4.5 V, ID 20 A, RG 1.8 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 21.0,
+   "cond": "VDS 15 V, VGS 4.5 V, ID 20 A, RG 1.8 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 17.0,
+   "cond": "VDS 15 V, VGS 4.5 V, ID 20 A, RG 1.8 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "trr_ns": {
+   "typ": 18.0,
+   "max": 27.0,
+   "cond": "IF 20 A, di/dt 300 A/us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qrr_nC": {
+   "typ": 32.0,
+   "max": 48.0,
+   "cond": "IF 20 A, di/dt 300 A/us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rg_ohm": {
+   "typ": 0.85,
+   "max": 1.5,
+   "cond": "internal gate resistance",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qoss_nC": {
+   "typ": 21.0,
+   "cond": "VDS 16 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "is_A": {
+   "max": 160.0,
+   "cond": "continuous body diode current",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "bvdss_V": {
+   "min": 30.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "gfs_S": {
+   "min": 89.0,
+   "cond": "VDS 15 V, ID 20 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgs2_nC": {
+   "typ": 3.9,
+   "cond": "after the threshold; VDS 15 V, ID 20 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "id_A": {
+   "max": 160.0,
+   "cond": "continuous, TC 25 C, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_tc100_A": {
+   "max": 113.0,
+   "cond": "continuous, TC 100 C, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "qoss_from_coss_nC": {
+   "typ": 19.5,
+   "cond": "VDS 15 V, VGS 0 V",
+   "method": "computed",
+   "src": "ds",
+   "loc": "integral of the Coss curve (p. 4) from 0 to 15 V; the curve starts at 1 V and is held constant below"
+  },
+  "eoss_nJ": {
+   "typ": 127.0,
+   "cond": "VDS 15 V, VGS 0 V",
+   "method": "computed",
+   "src": "ds",
+   "loc": "integral of Coss*V over the same curve; the curve starts at 1 V and is held constant below"
+  }
+ },
+ "curves": {
+  "ciss_vs_vds": {
+   "x": "vds_V",
+   "y": "ciss_pF",
+   "points": [
+    [
+     0.9989,
+     5412.0
+    ],
+    [
+     15.48,
+     4848.0
+    ],
+    [
+     29.99,
+     4659.0
+    ]
+   ],
+   "cond": "Ciss, VGS 0 V, f 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"Fig 5. Typical Capacitance vs. Drain-to-Source Voltage\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 15 V reads 4.89e+03 against 4880 typ in the table"
+  },
+  "capacitance_vs_vds": {
+   "x": "vds_V",
+   "y": "coss_pF",
+   "points": [
+    [
+     0.9989,
+     1991.0
+    ],
+    [
+     2.145,
+     1688.0
+    ],
+    [
+     3.018,
+     1564.0
+    ],
+    [
+     4.773,
+     1376.0
+    ],
+    [
+     5.727,
+     1303.0
+    ],
+    [
+     12.66,
+     1009.0
+    ],
+    [
+     22.13,
+     829.9
+    ],
+    [
+     29.99,
+     740.1
+    ]
+   ],
+   "cond": "Coss, VGS 0 V, f 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"Fig 5. Typical Capacitance vs. Drain-to-Source Voltage\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 15 V reads 950 against 950 typ in the table"
+  },
+  "crss_vs_vds": {
+   "x": "vds_V",
+   "y": "crss_pF",
+   "points": [
+    [
+     0.9989,
+     697.0
+    ],
+    [
+     4.773,
+     582.2
+    ],
+    [
+     5.832,
+     559.3
+    ],
+    [
+     12.03,
+     486.8
+    ],
+    [
+     29.99,
+     394.2
+    ]
+   ],
+   "cond": "Crss, VGS 0 V, f 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"Fig 5. Typical Capacitance vs. Drain-to-Source Voltage\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 15 V reads 467 against 470 typ in the table"
+  },
+  "body_diode_175C": {
+   "x": "vsd_V",
+   "y": "source_current_A",
+   "points": [
+    [
+     0.3024,
+     0.09861
+    ],
+    [
+     0.3185,
+     0.1327
+    ],
+    [
+     0.3202,
+     0.1376
+    ],
+    [
+     0.3336,
+     0.1841
+    ],
+    [
+     0.3488,
+     0.2554
+    ],
+    [
+     0.3672,
+     0.381
+    ],
+    [
+     0.379,
+     0.4915
+    ],
+    [
+     0.3941,
+     0.6819
+    ],
+    [
+     0.4109,
+     0.981
+    ],
+    [
+     0.4344,
+     1.632
+    ],
+    [
+     0.4515,
+     2.414
+    ],
+    [
+     0.4577,
+     2.784
+    ],
+    [
+     0.4808,
+     4.267
+    ],
+    [
+     0.5164,
+     6.578
+    ],
+    [
+     0.5496,
+     9.451
+    ],
+    [
+     0.5793,
+     13.09
+    ],
+    [
+     0.6133,
+     17.73
+    ],
+    [
+     0.6257,
+     19.54
+    ],
+    [
+     0.7126,
+     32.46
+    ],
+    [
+     0.7764,
+     42.96
+    ],
+    [
+     0.83,
+     51.44
+    ],
+    [
+     0.9213,
+     69.46
+    ],
+    [
+     1.072,
+     96.97
+    ],
+    [
+     1.281,
+     137.2
+    ],
+    [
+     1.559,
+     191.6
+    ],
+    [
+     1.692,
+     213.2
+    ],
+    [
+     1.849,
+     246.9
+    ],
+    [
+     2.422,
+     368.4
+    ],
+    [
+     2.926,
+     467.1
+    ],
+    [
+     3.553,
+     636.9
+    ]
+   ],
+   "cond": "TJ 175 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"Fig 7. Typical Source-Drain Diode\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "the sheet draws the two curves up to this voltage"
+  },
+  "body_diode_25C": {
+   "x": "vsd_V",
+   "y": "source_current_A",
+   "points": [
+    [
+     0.6001,
+     0.09861
+    ],
+    [
+     0.6125,
+     0.147
+    ],
+    [
+     0.6205,
+     0.1894
+    ],
+    [
+     0.6307,
+     0.2625
+    ],
+    [
+     0.6443,
+     0.4056
+    ],
+    [
+     0.6617,
+     0.6985
+    ],
+    [
+     0.6744,
+     1.041
+    ],
+    [
+     0.6837,
+     1.39
+    ],
+    [
+     0.6935,
+     1.842
+    ],
+    [
+     0.7069,
+     2.71
+    ],
+    [
+     0.7176,
+     3.373
+    ],
+    [
+     0.7354,
+     4.856
+    ],
+    [
+     0.7706,
+     9.506
+    ],
+    [
+     0.8083,
+     14.51
+    ],
+    [
+     0.8343,
+     19.29
+    ],
+    [
+     0.8924,
+     31.6
+    ],
+    [
+     0.9445,
+     41.82
+    ],
+    [
+     1.02,
+     54.62
+    ],
+    [
+     1.055,
+     62.43
+    ],
+    [
+     1.304,
+     116.9
+    ],
+    [
+     1.485,
+     155.8
+    ],
+    [
+     1.553,
+     172.2
+    ],
+    [
+     1.936,
+     278.4
+    ],
+    [
+     2.384,
+     381.5
+    ],
+    [
+     3.205,
+     628.5
+    ]
+   ],
+   "cond": "TJ 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"Fig 7. Typical Source-Drain Diode\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "the sheet draws the two curves up to this voltage"
+  },
+  "transfer_175C": {
+   "x": "vgs_V",
+   "y": "id_A",
+   "points": [
+    [
+     1.752,
+     0.0986
+    ],
+    [
+     1.815,
+     0.1417
+    ],
+    [
+     1.904,
+     0.2356
+    ],
+    [
+     1.961,
+     0.3521
+    ],
+    [
+     1.997,
+     0.4547
+    ],
+    [
+     2.044,
+     0.6317
+    ],
+    [
+     2.101,
+     0.9441
+    ],
+    [
+     2.112,
+     1.015
+    ],
+    [
+     2.197,
+     1.748
+    ],
+    [
+     2.259,
+     2.604
+    ],
+    [
+     2.298,
+     3.356
+    ],
+    [
+     2.373,
+     4.981
+    ],
+    [
+     2.441,
+     7.132
+    ],
+    [
+     2.496,
+     9.504
+    ],
+    [
+     2.6,
+     14.09
+    ],
+    [
+     2.705,
+     20.89
+    ],
+    [
+     2.821,
+     29.75
+    ],
+    [
+     2.902,
+     38.09
+    ],
+    [
+     3.099,
+     58.39
+    ],
+    [
+     3.198,
+     68.99
+    ],
+    [
+     3.296,
+     81.52
+    ],
+    [
+     3.643,
+     125.2
+    ],
+    [
+     3.9,
+     163.2
+    ],
+    [
+     4.701,
+     278.4
+    ],
+    [
+     5.502,
+     399.2
+    ],
+    [
+     7.197,
+     645.5
+    ]
+   ],
+   "cond": "VDS 15 V, TJ 175 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"Fig 3. Typical Transfer Characteristics\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "transfer_25C": {
+   "x": "vgs_V",
+   "y": "id_A",
+   "points": [
+    [
+     2.292,
+     0.0986
+    ],
+    [
+     2.31,
+     0.1131
+    ],
+    [
+     2.323,
+     0.1309
+    ],
+    [
+     2.35,
+     0.1755
+    ],
+    [
+     2.383,
+     0.2532
+    ],
+    [
+     2.419,
+     0.379
+    ],
+    [
+     2.443,
+     0.4899
+    ],
+    [
+     2.472,
+     0.6814
+    ],
+    [
+     2.506,
+     0.9831
+    ],
+    [
+     2.519,
+     1.138
+    ],
+    [
+     2.544,
+     1.419
+    ],
+    [
+     2.581,
+     1.976
+    ],
+    [
+     2.626,
+     2.962
+    ],
+    [
+     2.684,
+     4.957
+    ],
+    [
+     2.705,
+     5.958
+    ],
+    [
+     2.75,
+     7.985
+    ],
+    [
+     2.817,
+     12.39
+    ],
+    [
+     2.857,
+     16.01
+    ],
+    [
+     2.902,
+     21.46
+    ],
+    [
+     2.992,
+     31.74
+    ],
+    [
+     3.099,
+     50.42
+    ],
+    [
+     3.198,
+     67.17
+    ],
+    [
+     3.296,
+     89.5
+    ],
+    [
+     3.505,
+     133.6
+    ],
+    [
+     3.579,
+     149.2
+    ],
+    [
+     3.703,
+     179.2
+    ],
+    [
+     4.098,
+     278.4
+    ],
+    [
+     4.898,
+     462.4
+    ],
+    [
+     5.699,
+     662.8
+    ]
+   ],
+   "cond": "VDS 15 V, TJ 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"Fig 3. Typical Transfer Characteristics\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "No RDS(on) against temperature figure of the sheet could be read."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "The gate-charge figure has a curve for each drain voltage; the curves were not told apart."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "No RDS(on) against VGS figure of the sheet could be read."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "output",
+   "reason": "The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed."
+  }
+ ],
+ "notes": []
+}

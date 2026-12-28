@@ -1,0 +1,262 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "G3VM-61VY4",
+ "manufacturer": "Omron",
+ "class": "optocoupler",
+ "status": "research record",
+ "summary": "G3VM-61VY4: solid state relay, 60 V, 0.7 A of either polarity, on at 1 mA, 3.75 kV, SOP-4 (Omron special SOP 4-pin).",
+ "family": "Omron G3VM-61VY4 / G3VM-351VY1, MOS FET relay",
+ "variants": [
+  {
+   "mpn": "G3VM-61VY4",
+   "note": "this record"
+  },
+  {
+   "mpn": "G3VM-351VY1",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/746412bc622f262f477e1b9b93de9ea9.pdf?productCode=C19844354",
+   "revision": "K347-E1-01",
+   "retrieved": "2026-12-25",
+   "sha256": "0361c96c46cbbbdf9b8e70642a3c26d4250e1d9ff8a6c3fb6dec079067ff55a6"
+  }
+ ],
+ "package": {
+  "name": "SOP-4 (Omron special SOP 4-pin)",
+  "body_mm": [
+   4.55,
+   3.7,
+   2.3
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -3.0,
+    -1.27,
+    1.2,
+    0.8
+   ],
+   [
+    "2",
+    -3.0,
+    1.27,
+    1.2,
+    0.8
+   ],
+   [
+    "3",
+    3.0,
+    1.27,
+    1.2,
+    0.8
+   ],
+   [
+    "4",
+    3.0,
+    -1.27,
+    1.2,
+    0.8
+   ]
+  ],
+  "pins": {
+   "1": "ANODE",
+   "2": "CATHODE",
+   "3": "DRAIN2",
+   "4": "DRAIN1"
+  },
+  "src": "ds",
+  "loc": "p. 6 actual mounting pad dimensions, the smaller one of the two row distances 6 to 6.3 mm"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one normally open switch",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "input_vf_V": {
+   "min": 1.1,
+   "typ": 1.27,
+   "max": 1.4,
+   "cond": "IF 10 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "input_abs_max_mA": {
+   "max": 30.0,
+   "cond": "absolute maximum, 25 C ambient; 0.3 mA less per K above",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "isolation_kV": {
+   "min": 3.75,
+   "cond": "3,750 V rms, one minute",
+   "src": "ds",
+   "loc": "p. 2",
+   "method": "computed"
+  },
+  "isolation_capacitance_pF": {
+   "typ": 0.8,
+   "cond": "1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "creepage_mm": {
+   "min": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "input_reverse_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "input_capacitance_pF": {
+   "typ": 30.0,
+   "cond": "1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "off_state_max_V": {
+   "max": 60.0,
+   "cond": "either polarity, absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "iout_max_A": {
+   "max": 0.7,
+   "cond": "absolute maximum, continuous, to 50 C ambient; 8.3 mA less per K above",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "input_threshold_mA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "to carry the rated current",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_ohm": {
+   "typ": 0.15,
+   "max": 0.3,
+   "cond": "700 mA, input 2 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "output_capacitance_pF": {
+   "typ": 100.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 3000.0,
+   "max": 6000.0,
+   "cond": "input 2 mA, 20 V, 200 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "turn_off_us": {
+   "typ": 400.0,
+   "max": 1000.0,
+   "cond": "input 2 mA, 20 V, 200 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "off_leakage_uA": {
+   "typ": 0.002,
+   "max": 1,
+   "cond": "2 nA typical, 1,000 nA at most, 60 V",
+   "src": "ds",
+   "loc": "p. 2",
+   "method": "computed"
+  }
+ },
+ "curves": {
+  "input_vf_vs_current": {
+   "x": "input_mA",
+   "y": "input_vf_V",
+   "points": [
+    [
+     0.11,
+     1.086
+    ],
+    [
+     0.264,
+     1.118
+    ],
+    [
+     0.447,
+     1.139
+    ],
+    [
+     0.756,
+     1.16
+    ],
+    [
+     1.28,
+     1.181
+    ],
+    [
+     3.07,
+     1.217
+    ],
+    [
+     5.2,
+     1.241
+    ],
+    [
+     14.9,
+     1.305
+    ],
+    [
+     30.0,
+     1.373
+    ]
+   ],
+   "cond": "25 C, average",
+   "loc": "p. 4 figure IF - VF",
+   "method": "digitized",
+   "uncertainty": "traced on the page drawn at 400 dpi, axes set by the printed grid; reading error about 1 to 2 % of the axis",
+   "src": "ds"
+  }
+ },
+ "notes": [
+  "The sheet recommends an input current of 2 mA (p. 3)."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives the absolute maximum only: tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

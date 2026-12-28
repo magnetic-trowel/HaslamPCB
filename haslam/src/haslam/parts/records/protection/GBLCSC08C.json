@@ -1,0 +1,171 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "GBLCSC08C",
+ "manufacturer": "ProTek Devices",
+ "class": "protection",
+ "status": "research record",
+ "summary": "GBLCSC08C: one-line 8.0 V, 200 W bidirectional ESD and surge protector in SC-79, 1.5 pF; stand-off 8 V, clamps at 25 V max at 8 A (8/20 us pulse), 1.5 pF.",
+ "family": "ProTek GBLCSC03 to GBLCSC12C, ultra low capacitance surge protectors, avalanche diode with a series rectifier per direction",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://protekdevices.com/wp-content/uploads/datasheets/gblcsc.pdf",
+   "revision": "05246.R8 8/19",
+   "retrieved": "2026-12-25",
+   "sha256": "eb2d00a1a1dd42fed69c92e810cfa695262ba8a006f7f652479f37db8447f514"
+  }
+ ],
+ "package": {
+  "name": "SC-79 (ProTek)",
+  "body_mm": [
+   1.2,
+   0.8,
+   0.7
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.78,
+    0,
+    0.38,
+    0.51
+   ],
+   [
+    2,
+    0.78,
+    0,
+    0.38,
+    0.51
+   ]
+  ],
+  "loc": "SC-79 \"Pad layout dimensions\": pads 0.25 to 0.51 mm x 0.38 to 0.64 mm, 1.85 to 2.03 mm over both; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 8.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 8.5,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "8.0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 1.5,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 200.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "printed as operating temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "ipp_A": {
+   "max": 8.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 25.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 8.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     8.5
+    ],
+    [
+     8.0,
+     25.0
+    ]
+   ],
+   "cond": "8/20 us pulse, maxima; the first point is the minimum breakdown voltage at its test current, not a pulse",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "esd_contact_kV",
+   "reason": "The features say compatible with the IEC 61000-4-2 levels; the ratings table has no ESD rating."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "Figure 3 names no type and reads 1 pF at 0 V, where the table gives 1.5 pF for every type."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

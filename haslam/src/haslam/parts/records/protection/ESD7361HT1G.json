@@ -1,0 +1,296 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESD7361HT1G",
+ "manufacturer": "onsemi",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESD7361HT1G: one-line 0.55 pF 16 V ESD protection diode for wireless charging in SOD-323; stand-off 16 V, clamps at 34 V typical at 16 A (100 ns transmission line pulse), 0.55 pF.",
+ "family": "onsemi ESD7361, 16 V low capacitance ESD protection diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/esd7361-d.pdf",
+   "revision": "ESD7361/D, February 2024, Rev. 6",
+   "retrieved": "2026-12-25",
+   "sha256": "3b11cf474f041e5dd96a86c78903f8ed1fe074faafcea86ff5cdc528fdd4f0e4"
+  }
+ ],
+ "package": {
+  "name": "SOD-323 (onsemi CASE 477)",
+  "body_mm": [
+   1.7,
+   1.25,
+   1.0
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.115,
+    0,
+    0.63,
+    0.83
+   ],
+   [
+    2,
+    1.115,
+    0,
+    0.63,
+    0.83
+   ]
+  ],
+  "loc": "case outline 477 \"Recommended mounting footprint\": pads 0.63 x 0.83 mm, centres 2.23 mm apart; body nominal, height maximum",
+  "note": "Pin 1 is the cathode band.",
+  "pins": {
+   "1": "K (cathode)",
+   "2": "A (anode)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "typ": 5.0,
+   "max": 16.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 16.5,
+   "cond": "1 mA, pin 1 to pin 2",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.02,
+   "max": 1.0,
+   "cond": "15 V; at 5 V typically below 1 nA, maximum 1000 nA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.735,
+   "cond": "TLP",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "max": 0.55,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 1.0,
+   "cond": "8/20 us, 25 C, among the features",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_8A_V": {
+   "typ": 31.0,
+   "cond": "8 A, 100 ns transmission line pulse, cathode to anode",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 34.0,
+   "cond": "100 ns transmission line pulse, cathode to anode",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 16.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     8.0,
+     31.0
+    ],
+    [
+     16.0,
+     34.0
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, cathode to anode, typical",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     0.3806
+    ],
+    [
+     0.1946,
+     0.3936
+    ],
+    [
+     0.5918,
+     0.381
+    ],
+    [
+     0.9889,
+     0.3798
+    ],
+    [
+     1.192,
+     0.3853
+    ],
+    [
+     2.195,
+     0.3912
+    ],
+    [
+     4.589,
+     0.3896
+    ],
+    [
+     4.991,
+     0.3881
+    ],
+    [
+     5.189,
+     0.3829
+    ],
+    [
+     5.988,
+     0.3865
+    ],
+    [
+     6.986,
+     0.3818
+    ],
+    [
+     7.389,
+     0.3841
+    ],
+    [
+     7.587,
+     0.3806
+    ],
+    [
+     8.188,
+     0.3829
+    ],
+    [
+     8.386,
+     0.3774
+    ],
+    [
+     9.191,
+     0.3766
+    ],
+    [
+     9.384,
+     0.3814
+    ],
+    [
+     10.78,
+     0.3743
+    ],
+    [
+     11.79,
+     0.3778
+    ],
+    [
+     11.99,
+     0.3743
+    ],
+    [
+     13.58,
+     0.3711
+    ],
+    [
+     13.79,
+     0.3747
+    ],
+    [
+     14.19,
+     0.3703
+    ],
+    [
+     14.98,
+     0.3731
+    ],
+    [
+     18.0,
+     0.3664
+    ]
+   ],
+   "cond": "typical, Figure 2",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returned no file under this part's name."
+  }
+ ],
+ "notes": [
+  "Figure 11 draws the transmission line pulse curve about 2 V above the table at 8 A and turning back above 15 A; the table is used."
+ ]
+}

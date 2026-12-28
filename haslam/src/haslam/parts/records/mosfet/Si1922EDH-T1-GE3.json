@@ -1,0 +1,545 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "Si1922EDH-T1-GE3",
+ "manufacturer": "Vishay",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "20 V dual N-channel MOSFET in SOT-363; 165 / 198 mohm typ/max at VGS 4.5 V, Qg 0.9 nC at 4.5 V, VGS max 8 V, 1.3 A continuous.",
+ "family": "Vishay Si1xxx series TrenchFET MOSFET",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3967f88bf5dd43ff9190a5d5ad94ede4.pdf?productCode=C141538",
+   "revision": "S11-2307-Rev. B, 21-Nov-11",
+   "retrieved": "2026-12-25",
+   "sha256": "666928c5fece14b951340fc3e95737adf48fbe4f945204d5c5f834790bbae655"
+  }
+ ],
+ "package": {
+  "name": "SOT-363 (SC-70 6 leads, Vishay)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.1
+  ],
+  "pins": {
+   "1": "S1",
+   "2": "G1",
+   "3": "D2",
+   "4": "S2",
+   "5": "G2",
+   "6": "D1"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.648,
+    0.895,
+    0.406,
+    0.648
+   ],
+   [
+    2,
+    0.0,
+    0.895,
+    0.406,
+    0.648
+   ],
+   [
+    3,
+    0.648,
+    0.895,
+    0.406,
+    0.648
+   ],
+   [
+    4,
+    0.648,
+    -0.895,
+    0.406,
+    0.648
+   ],
+   [
+    5,
+    0.0,
+    -0.895,
+    0.406,
+    0.648
+   ],
+   [
+    6,
+    -0.648,
+    -0.895,
+    0.406,
+    0.648
+   ]
+  ],
+  "loc": "p. 11 \"RECOMMENDED MINIMUM PADS FOR SC-70: 6-Lead\": pads 0.406 x 0.648 mm, pitch 0.648, 2.438 over all. Body: nominal D 2.00, E1 1.25, A 0.90-1.10 mm; origin at the pattern centre, y down. The height in body_mm, 1.1 mm, is the maximum",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 20.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vgs_max_V": {
+   "max": 8.0,
+   "min": -8.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_A": {
+   "max": 1.3,
+   "cond": "continuous, TC 25 C, package limited",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_tc70_A": {
+   "max": 1.3,
+   "cond": "continuous, TC 70 C, package limited",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "idsm_A": {
+   "max": 1.3,
+   "cond": "continuous, TA 25 C, 1 in x 1 in FR4 board, t = 5 s, package limited",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "idsm_70C_A": {
+   "max": 1.2,
+   "cond": "continuous, TA 70 C, 1 in x 1 in FR4 board, t = 5 s",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "idm_A": {
+   "max": 4.0,
+   "cond": "pulsed",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "is_A": {
+   "max": 1.0,
+   "cond": "continuous body diode current, TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_tc25_W": {
+   "max": 1.25,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_tc70_W": {
+   "max": 0.8,
+   "cond": "TC 70 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pdsm_W": {
+   "max": 0.74,
+   "cond": "TA 25 C, 1 in x 1 in FR4 board, t = 5 s",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pdsm_70C_W": {
+   "max": 0.47,
+   "cond": "TA 70 C, 1 in x 1 in FR4 board, t = 5 s",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_5s_K_W": {
+   "typ": 130.0,
+   "max": 170.0,
+   "cond": "junction to ambient, t < 5 s, 1 in x 1 in FR4 board",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "theta_jl_K_W": {
+   "typ": 80.0,
+   "max": 100.0,
+   "cond": "junction to lead, foot or solder point, steady state",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "bvdss_V": {
+   "min": 20.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 0.4,
+   "max": 1.0,
+   "cond": "VDS = VGS, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 25000.0,
+   "cond": "VGS 8 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS 20 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_55C_uA": {
+   "max": 10.0,
+   "cond": "VDS 20 V, VGS 0 V, TJ 55 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 165.0,
+   "max": 198.0,
+   "cond": "VGS 4.5 V, ID 1 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_2V5_mohm": {
+   "typ": 187.0,
+   "max": 225.0,
+   "cond": "VGS 2.5 V, ID 1 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_1V8_mohm": {
+   "typ": 210.0,
+   "max": 263.0,
+   "cond": "VGS 1.8 V, ID 0.2 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "gfs_S": {
+   "typ": 4.0,
+   "cond": "VDS 4 V, ID 1.5 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "typ": 0.8,
+   "max": 1.2,
+   "cond": "IS 1.2 A, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qg_8V_nC": {
+   "typ": 1.6,
+   "max": 2.5,
+   "cond": "VDS 10 V, ID 1.5 A, VGS 8 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 0.9,
+   "max": 1.8,
+   "cond": "VDS 10 V, ID 1.5 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 0.1,
+   "cond": "VDS 10 V, ID 1.5 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 0.2,
+   "cond": "VDS 10 V, ID 1.5 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 43.0,
+   "max": 65.0,
+   "cond": "VDS 10 V, VGS 4.5 V, RL 8.3 ohm, RG 1 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 80.0,
+   "max": 120.0,
+   "cond": "VDS 10 V, VGS 4.5 V, RL 8.3 ohm, RG 1 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 480.0,
+   "max": 720.0,
+   "cond": "VDS 10 V, VGS 4.5 V, RL 8.3 ohm, RG 1 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 220.0,
+   "max": 330.0,
+   "cond": "VDS 10 V, VGS 4.5 V, RL 8.3 ohm, RG 1 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "trr_ns": {
+   "typ": 9.0,
+   "max": 18.0,
+   "cond": "IF 1.2 A, di/dt 100 A/us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qrr_nC": {
+   "typ": 2.0,
+   "max": 4.0,
+   "cond": "IF 1.2 A, di/dt 100 A/us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rg_ohm": {
+   "min": 400.0,
+   "typ": 1900.0,
+   "max": 3800.0,
+   "cond": "f 1 MHz (the gate has a resistor of 1 kohm inside)",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 220.0,
+   "cond": "junction to ambient, steady state, 1 in x 1 in FR4 board (table note)",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  }
+ },
+ "curves": {
+  "body_diode_150C": {
+   "x": "vsd_V",
+   "y": "source_current_A",
+   "points": [
+    [
+     0.4291,
+     0.09964
+    ],
+    [
+     0.4614,
+     0.1473
+    ],
+    [
+     0.4782,
+     0.18
+    ],
+    [
+     0.4888,
+     0.2044
+    ],
+    [
+     0.5164,
+     0.2694
+    ],
+    [
+     0.5521,
+     0.3801
+    ],
+    [
+     0.5845,
+     0.5096
+    ],
+    [
+     0.6189,
+     0.6571
+    ],
+    [
+     0.6483,
+     0.817
+    ],
+    [
+     0.6777,
+     1.016
+    ],
+    [
+     0.7269,
+     1.335
+    ],
+    [
+     0.8024,
+     2.029
+    ],
+    [
+     0.8488,
+     2.439
+    ],
+    [
+     0.9043,
+     3.042
+    ],
+    [
+     0.9954,
+     4.053
+    ],
+    [
+     1.092,
+     5.058
+    ],
+    [
+     1.193,
+     6.065
+    ],
+    [
+     1.304,
+     7.077
+    ],
+    [
+     1.496,
+     8.465
+    ]
+   ],
+   "cond": "TJ 150 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"Source-Drain Diode Forward Voltage\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "body_diode_25C": {
+   "x": "vsd_V",
+   "y": "source_current_A",
+   "points": [
+    [
+     0.5578,
+     0.09964
+    ],
+    [
+     0.5871,
+     0.1528
+    ],
+    [
+     0.6073,
+     0.2044
+    ],
+    [
+     0.6226,
+     0.2413
+    ],
+    [
+     0.6446,
+     0.3065
+    ],
+    [
+     0.6541,
+     0.3352
+    ],
+    [
+     0.7031,
+     0.5096
+    ],
+    [
+     0.7192,
+     0.5682
+    ],
+    [
+     0.7701,
+     0.8023
+    ],
+    [
+     0.805,
+     1.016
+    ],
+    [
+     0.8168,
+     1.093
+    ],
+    [
+     0.8641,
+     1.462
+    ],
+    [
+     0.9173,
+     2.029
+    ],
+    [
+     0.9537,
+     2.439
+    ],
+    [
+     0.9975,
+     3.042
+    ],
+    [
+     1.066,
+     4.053
+    ],
+    [
+     1.137,
+     5.058
+    ],
+    [
+     1.21,
+     6.065
+    ],
+    [
+     1.379,
+     8.08
+    ],
+    [
+     1.496,
+     9.168
+    ]
+   ],
+   "cond": "TJ 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"Source-Drain Diode Forward Voltage\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 1.2 A reads 0.832 against 0.8 typ in the table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "No RDS(on) against temperature figure of the sheet could be read."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "No capacitance figure of the sheet could be read."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "No capacitance figure of the sheet could be read."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "No gate-charge figure of the sheet could be read."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "No RDS(on) against VGS figure of the sheet could be read."
+  },
+  {
+   "key": "theta_jc_K_W",
+   "reason": "No junction-to-case value (junction to lead, foot or solder point is theta_jl_K_W)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "Read from a distributor's copy of the sheet (S11-2307-Rev. B, 21-Nov-11); the maker may have issued a later one.",
+  "Two equal transistors in one package. Every current, resistance, charge and capacitance is for one transistor. The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both."
+ ]
+}

@@ -1,0 +1,229 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DTC124EKA (BLUE ROCKET)",
+ "manufacturer": "BLUE ROCKET",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "DTC124EKA (BLUE ROCKET): 50 V 100 mA NPN transistor with built-in 22 k ohm series and 22 k ohm base-emitter resistor in SOT-23; hFE 56 or more (IC 5 mA), VCE(sat) 0.3 V max (IC 10 mA, IB 0.5 mA into the input pin), no SPICE model.",
+ "family": "BLUE ROCKET digital transistors: R1 22 k ohm, R2 22 k ohm",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/912f6a404848bdf3477df5bbb2776a9f.pdf?productCode=C22462340",
+   "revision": "Rev. F, May 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "4f434780dcceeacd6b7c5be4010c6da0f2aff5567f4a4c571ff59165102370c1"
+  }
+ ],
+ "package": {
+  "name": "SOT-23 (BLUE ROCKET)",
+  "body_mm": [
+   2.9,
+   1.325,
+   1.3
+  ],
+  "pins": {
+   "1": "B (input, through R1)",
+   "2": "E",
+   "3": "C"
+  },
+  "loc": "p. 1 pin list; p. 4 outline (middles of B and A, height maximum C)",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 50.0,
+   "cond": "supply voltage VCC: collector to emitter",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 0.1,
+   "cond": "output current, collector",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vi_fwd_max_V": {
+   "max": 40.0,
+   "cond": "input, forward: across R1 and the base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vi_rev_max_V": {
+   "max": 10.0,
+   "cond": "input, reverse: across R1 and R2 or the emitter junction",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.2,
+   "cond": "TA 25 C, the sheet states no board",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "hfe_ratio": {
+   "min": 56.0,
+   "cond": "IC 5 mA, VCE 5 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.005,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_V": {
+   "typ": 0.1,
+   "max": 0.3,
+   "cond": "IC 10 mA, IB 0.5 mA into the input pin",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.01,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 20.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "computed"
+  },
+  "vi_off_V": {
+   "max": 0.5,
+   "cond": "VCE 5 V, IC 100 uA; printed as a largest value",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vi_on_V": {
+   "min": 3.0,
+   "cond": "VCE 0.2 V, IC 5 mA; printed as a smallest value",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ii_mA": {
+   "max": 0.36,
+   "cond": "input current, input 5 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "iceo_uA": {
+   "max": 0.5,
+   "cond": "VCE 50 V, input at 0 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "r1_kohm": {
+   "min": 15.4,
+   "typ": 22.0,
+   "max": 28.6,
+   "cond": "built in, from the input pin to the base",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "r1_r2_ratio": {
+   "min": 0.8333,
+   "typ": 1.0,
+   "max": 1.25,
+   "cond": "R1 divided by R2; the sheet prints R2/R1 0.8, 1, 1.2",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "typ": 250.0,
+   "cond": "IC 5 mA, VCE 10 V, f 100 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "r2_kohm": {
+   "typ": 22.0,
+   "cond": "built in, from the base to the emitter; calculated from the typical values: R1 / (R1/R2) = 22 / 1",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "vebo_max_V",
+   "reason": "The base is not a pin; the reverse limit of the input is vi_rev_max_V."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "The base is behind R1; the input voltages are vi_off_V and vi_on_V."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The base is behind R1; the input voltage against current is a figure of the sheet."
+  },
+  {
+   "key": "cob_pF",
+   "reason": "The sheet gives no capacitances."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "The sheet gives no capacitances."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives power ratings only."
+  },
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "The sheet gives the outline only, no footprint."
+  },
+  {
+   "key": "hfe_vs_ic",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the junction limit as a rating only, not as an operating limit (tj_abs_max_C)."
+  }
+ ],
+ "notes": [
+  "hFE, the saturation voltage and the input voltages are those of the whole part, its resistors included.",
+  "The sheet limits the output current IO to 30 mA beside the 100 mA of the collector."
+ ]
+}

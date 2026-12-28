@@ -1,0 +1,1002 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MPSA14 (JSCJ)",
+ "manufacturer": "JSCJ",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "MPSA14 (JSCJ): 30 V 500 mA NPN Darlington transistor in TO-92; hFE 20000 or more (IC 100 mA), VCE(sat) 1.5 V max (IC 100 mA, IB 0.1 mA), no SPICE model.",
+ "family": "JSCJ MPSA14 (JSCJ)",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/64d12d866c256fb22500119486c75d30.pdf?productCode=C2992007",
+   "revision": "Rev. 2.0",
+   "retrieved": "2026-12-25",
+   "sha256": "4f40b9506ee48fdc0d23b94de31988120c9a54a6e01b27fd1aa79f2eae38aaf7"
+  }
+ ],
+ "package": {
+  "name": "TO-92 (JSCJ)",
+  "body_mm": [
+   4.5,
+   3.5,
+   4.7
+  ],
+  "pins": {
+   "1": "E",
+   "2": "B",
+   "3": "C"
+  },
+  "note": "Through-hole; the base is the middle lead.",
+  "lands_mm": [
+   [
+    1,
+    -1.27,
+    0,
+    0.8,
+    0.7
+   ],
+   [
+    2,
+    0,
+    0,
+    0.8,
+    0.7
+   ],
+   [
+    3,
+    1.27,
+    0,
+    0.8,
+    0.7
+   ]
+  ],
+  "loc": "p. 1 pin drawing; p. 4 outline, middles of D (4.3-4.7), A (3.3-3.7) and E (4.3-4.7); p. 4 suggested pad layout: 0.8 x 0.7 at 1.27; the height is the largest value of the outline",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 30.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 30.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 10.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 0.5,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.625,
+   "cond": "TA 25 C, the sheet states no board",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 200.0,
+   "cond": "junction to ambient, the sheet states no board",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "hfe_10mA_ratio": {
+   "min": 10000.0,
+   "cond": "IC 10 mA, VCE 5 V, pulsed",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_ratio": {
+   "min": 20000.0,
+   "cond": "IC 100 mA, VCE 5 V, pulsed",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.1,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_V": {
+   "max": 1.5,
+   "cond": "IC 100 mA, IB 0.1 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.1,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 1000.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "computed"
+  },
+  "vbe_on_V": {
+   "max": 2.0,
+   "cond": "IC 100 mA, VCE 5 V, pulsed",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "min": 125.0,
+   "cond": "IC 10 mA, VCE 5 V, f 100 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  }
+ },
+ "curves": {
+  "hfe_vs_ic_100C": {
+   "x": "ic_A",
+   "y": "hfe_ratio",
+   "points": [
+    [
+     0.00101,
+     23550.0
+    ],
+    [
+     0.00169,
+     30010.0
+    ],
+    [
+     0.002691,
+     37050.0
+    ],
+    [
+     0.004003,
+     43790.0
+    ],
+    [
+     0.007073,
+     55340.0
+    ],
+    [
+     0.009705,
+     60330.0
+    ],
+    [
+     0.01558,
+     67000.0
+    ],
+    [
+     0.0206,
+     69500.0
+    ],
+    [
+     0.02658,
+     70070.0
+    ],
+    [
+     0.04307,
+     66310.0
+    ],
+    [
+     0.09396,
+     54490.0
+    ],
+    [
+     0.1211,
+     51490.0
+    ],
+    [
+     0.1488,
+     49700.0
+    ],
+    [
+     0.3343,
+     43260.0
+    ],
+    [
+     0.4999,
+     38130.0
+    ]
+   ],
+   "cond": "VCE 5 V, 100 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 hFE - IC",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "hfe_vs_ic": {
+   "x": "ic_A",
+   "y": "hfe_ratio",
+   "points": [
+    [
+     0.00101,
+     16690.0
+    ],
+    [
+     0.001562,
+     21320.0
+    ],
+    [
+     0.002195,
+     25720.0
+    ],
+    [
+     0.002363,
+     26720.0
+    ],
+    [
+     0.003334,
+     31630.0
+    ],
+    [
+     0.003989,
+     34210.0
+    ],
+    [
+     0.005002,
+     37300.0
+    ],
+    [
+     0.007422,
+     42990.0
+    ],
+    [
+     0.009139,
+     45750.0
+    ],
+    [
+     0.01018,
+     47000.0
+    ],
+    [
+     0.01458,
+     50350.0
+    ],
+    [
+     0.01863,
+     51880.0
+    ],
+    [
+     0.02107,
+     52290.0
+    ],
+    [
+     0.02702,
+     52200.0
+    ],
+    [
+     0.03067,
+     51650.0
+    ],
+    [
+     0.03555,
+     50470.0
+    ],
+    [
+     0.06219,
+     43730.0
+    ],
+    [
+     0.08724,
+     39580.0
+    ],
+    [
+     0.09847,
+     38300.0
+    ],
+    [
+     0.1485,
+     35170.0
+    ],
+    [
+     0.3339,
+     30610.0
+    ],
+    [
+     0.4999,
+     27200.0
+    ]
+   ],
+   "cond": "VCE 5 V, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 hFE - IC",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "vce_sat_vs_ic": {
+   "x": "ic_A",
+   "y": "vce_V",
+   "points": [
+    [
+     0.001002,
+     0.6471
+    ],
+    [
+     0.001797,
+     0.6619
+    ],
+    [
+     0.002995,
+     0.6748
+    ],
+    [
+     0.006676,
+     0.6955
+    ],
+    [
+     0.01285,
+     0.713
+    ],
+    [
+     0.01804,
+     0.7225
+    ],
+    [
+     0.02189,
+     0.7281
+    ],
+    [
+     0.04713,
+     0.7508
+    ],
+    [
+     0.08503,
+     0.7716
+    ],
+    [
+     0.1026,
+     0.7812
+    ],
+    [
+     0.1598,
+     0.8053
+    ],
+    [
+     0.1713,
+     0.8093
+    ],
+    [
+     0.2435,
+     0.832
+    ],
+    [
+     0.2688,
+     0.8388
+    ],
+    [
+     0.4103,
+     0.874
+    ],
+    [
+     0.4999,
+     0.8942
+    ]
+   ],
+   "cond": "IC/IB 1000, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 VCEsat - IC",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "vce_sat_vs_ic_100C": {
+   "x": "ic_A",
+   "y": "vce_V",
+   "points": [
+    [
+     0.001002,
+     0.5165
+    ],
+    [
+     0.001797,
+     0.5345
+    ],
+    [
+     0.002996,
+     0.5503
+    ],
+    [
+     0.004529,
+     0.5632
+    ],
+    [
+     0.006679,
+     0.5755
+    ],
+    [
+     0.01286,
+     0.5967
+    ],
+    [
+     0.01804,
+     0.6081
+    ],
+    [
+     0.02137,
+     0.6139
+    ],
+    [
+     0.033,
+     0.6289
+    ],
+    [
+     0.04195,
+     0.6376
+    ],
+    [
+     0.05076,
+     0.6452
+    ],
+    [
+     0.07399,
+     0.6618
+    ],
+    [
+     0.1035,
+     0.6807
+    ],
+    [
+     0.1229,
+     0.6919
+    ],
+    [
+     0.1641,
+     0.7126
+    ],
+    [
+     0.2225,
+     0.7361
+    ],
+    [
+     0.238,
+     0.7417
+    ],
+    [
+     0.3406,
+     0.7751
+    ],
+    [
+     0.3613,
+     0.7815
+    ],
+    [
+     0.4999,
+     0.8204
+    ]
+   ],
+   "cond": "IC/IB 1000, 100 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 VCEsat - IC",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "vbe_sat_vs_ic": {
+   "x": "ic_A",
+   "y": "vbe_V",
+   "points": [
+    [
+     0.001002,
+     1.137
+    ],
+    [
+     0.001842,
+     1.168
+    ],
+    [
+     0.003069,
+     1.195
+    ],
+    [
+     0.006834,
+     1.239
+    ],
+    [
+     0.007905,
+     1.247
+    ],
+    [
+     0.01284,
+     1.275
+    ],
+    [
+     0.02135,
+     1.306
+    ],
+    [
+     0.05057,
+     1.361
+    ],
+    [
+     0.0556,
+     1.368
+    ],
+    [
+     0.09865,
+     1.414
+    ],
+    [
+     0.1556,
+     1.456
+    ],
+    [
+     0.2083,
+     1.485
+    ],
+    [
+     0.2416,
+     1.5
+    ],
+    [
+     0.4999,
+     1.587
+    ]
+   ],
+   "cond": "IC/IB 1000, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 VBEsat - IC",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "vbe_sat_vs_ic_100C": {
+   "x": "ic_A",
+   "y": "vbe_V",
+   "points": [
+    [
+     0.001002,
+     0.8594
+    ],
+    [
+     0.001844,
+     0.8974
+    ],
+    [
+     0.003073,
+     0.931
+    ],
+    [
+     0.006843,
+     0.9864
+    ],
+    [
+     0.007914,
+     0.9966
+    ],
+    [
+     0.01284,
+     1.032
+    ],
+    [
+     0.02136,
+     1.069
+    ],
+    [
+     0.03376,
+     1.103
+    ],
+    [
+     0.05059,
+     1.136
+    ],
+    [
+     0.06409,
+     1.156
+    ],
+    [
+     0.09951,
+     1.201
+    ],
+    [
+     0.1562,
+     1.253
+    ],
+    [
+     0.2092,
+     1.288
+    ],
+    [
+     0.2427,
+     1.307
+    ],
+    [
+     0.3586,
+     1.361
+    ],
+    [
+     0.4999,
+     1.414
+    ]
+   ],
+   "cond": "IC/IB 1000, 100 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 VBEsat - IC",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "vbe_on_vs_ic_100C": {
+   "x": "ic_A",
+   "y": "vbe_V",
+   "points": [
+    [
+     0.001005,
+     0.8443
+    ],
+    [
+     0.001808,
+     0.88
+    ],
+    [
+     0.00294,
+     0.9104
+    ],
+    [
+     0.006381,
+     0.9602
+    ],
+    [
+     0.01168,
+     1.0
+    ],
+    [
+     0.01989,
+     1.037
+    ],
+    [
+     0.046,
+     1.094
+    ],
+    [
+     0.05752,
+     1.11
+    ],
+    [
+     0.0875,
+     1.143
+    ],
+    [
+     0.1461,
+     1.187
+    ],
+    [
+     0.1731,
+     1.202
+    ],
+    [
+     0.2308,
+     1.231
+    ],
+    [
+     0.5001,
+     1.321
+    ]
+   ],
+   "cond": "VCE 5 V, 100 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 IC - VBE",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "vbe_on_vs_ic": {
+   "x": "ic_A",
+   "y": "vbe_V",
+   "points": [
+    [
+     0.001005,
+     1.134
+    ],
+    [
+     0.002855,
+     1.188
+    ],
+    [
+     0.00621,
+     1.228
+    ],
+    [
+     0.01139,
+     1.261
+    ],
+    [
+     0.01942,
+     1.289
+    ],
+    [
+     0.04577,
+     1.338
+    ],
+    [
+     0.05712,
+     1.351
+    ],
+    [
+     0.08882,
+     1.38
+    ],
+    [
+     0.1713,
+     1.427
+    ],
+    [
+     0.2342,
+     1.453
+    ],
+    [
+     0.5001,
+     1.524
+    ]
+   ],
+   "cond": "VCE 5 V, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 IC - VBE",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "cib_vs_veb": {
+   "x": "veb_V",
+   "y": "c_pF",
+   "points": [
+    [
+     0.1004,
+     9.154
+    ],
+    [
+     0.2196,
+     8.794
+    ],
+    [
+     0.434,
+     8.494
+    ],
+    [
+     0.8539,
+     8.125
+    ],
+    [
+     1.634,
+     7.41
+    ],
+    [
+     1.815,
+     7.277
+    ],
+    [
+     2.43,
+     6.888
+    ],
+    [
+     3.311,
+     6.473
+    ],
+    [
+     3.819,
+     6.284
+    ],
+    [
+     5.303,
+     5.788
+    ],
+    [
+     6.889,
+     5.305
+    ],
+    [
+     7.17,
+     5.227
+    ],
+    [
+     9.538,
+     4.65
+    ],
+    [
+     11.87,
+     4.246
+    ],
+    [
+     14.53,
+     3.93
+    ],
+    [
+     17.3,
+     3.73
+    ],
+    [
+     20.0,
+     3.616
+    ]
+   ],
+   "cond": "1 MHz, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Cob/Cib - VCB/VEB",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "cob_vs_vcb": {
+   "x": "vcb_V",
+   "y": "c_pF",
+   "points": [
+    [
+     0.1004,
+     8.89
+    ],
+    [
+     0.2153,
+     8.364
+    ],
+    [
+     0.4359,
+     7.857
+    ],
+    [
+     0.5036,
+     7.741
+    ],
+    [
+     1.031,
+     6.99
+    ],
+    [
+     1.145,
+     6.851
+    ],
+    [
+     1.776,
+     6.265
+    ],
+    [
+     2.582,
+     5.762
+    ],
+    [
+     3.518,
+     5.359
+    ],
+    [
+     3.819,
+     5.255
+    ],
+    [
+     4.791,
+     4.95
+    ],
+    [
+     7.08,
+     4.44
+    ],
+    [
+     9.842,
+     4.051
+    ],
+    [
+     10.69,
+     3.961
+    ],
+    [
+     12.88,
+     3.773
+    ],
+    [
+     20.0,
+     3.415
+    ]
+   ],
+   "cond": "1 MHz, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Cob/Cib - VCB/VEB",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "ft_vs_ic": {
+   "x": "ic_A",
+   "y": "ft_MHz",
+   "points": [
+    [
+     0.003009,
+     34.13
+    ],
+    [
+     0.005082,
+     44.4
+    ],
+    [
+     0.008055,
+     55.59
+    ],
+    [
+     0.01202,
+     66.37
+    ],
+    [
+     0.02016,
+     81.87
+    ],
+    [
+     0.02129,
+     83.66
+    ],
+    [
+     0.03126,
+     96.47
+    ],
+    [
+     0.05099,
+     114.4
+    ],
+    [
+     0.05242,
+     115.4
+    ],
+    [
+     0.07505,
+     126.1
+    ],
+    [
+     0.07689,
+     126.8
+    ],
+    [
+     0.09999,
+     132.0
+    ]
+   ],
+   "cond": "VCE 5 V, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 fT - IC",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "cob_pF",
+   "reason": "Not in the table; the typical curves are in cob_vs_vcb and cib_vs_veb."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "Not in the table; the typical curves are in cob_vs_vcb and cib_vs_veb."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Printed on p. 1 in a damaged font that cannot be checked against the text; not taken over."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "ft_MHz",
+    "ft_vs_ic"
+   ],
+   "says": "ft_MHz: the typical curve (VCE 5 V, 25 C, typical) reads 60.9, outside the table limit of 125 (IC 10 mA, VCE 5 V, f 100 MHz): ft_vs_ic, the figure and the table disagree.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ]
+}

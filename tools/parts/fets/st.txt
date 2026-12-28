@@ -1,0 +1,1901 @@
+# defaults
+maker: STMicroelectronics
+
+# STB75NF75T4
+file: lcsc/C2845039
+polarity: N
+package: ST_D2PAK
+pkg_page: 14
+revision: Rev 8, February 2007
+family: STMicroelectronics STB series STripFET II Power MOSFET
+curves: {'ends': {(7, 195, 393): (('linear!', 0, 150), ('linear!', 0, 15)), (7, 424, 393): (('linear!', 0, 50), ('linear!', 0, 10000)), (7, 427, 589): (('linear!', -75, 175), ('linear!', 0.2, 2.2))}, 'diode_t': (None,), 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'temp': '10/40', 'gate_at': 'VDS 60 V, ID 80 A', 'figures': {'rds_t': (7, 5, 'On-Resistance vs. Temperature'), 'gate': (7, 2, 'Gate Charge'), 'cap': (7, 3, 'Capacitance')}}
+bvdss_V|4|75//|1|VGS 0 V, ID 250 uA
+vgs_th_V|4|2/3/4|1|VDS = VGS, ID 250 uA
+igss_nA|4|//100|1|VGS 20 V, VDS 0 V
+idss_uA|4|//1|1|VDS 75 V (maximum rating), VGS 0 V
+rds_on_mohm|4|/0.0095/0.011|1000|VGS 10 V, ID 40 A, TJ 25 C
+body_diode_vf_V|5|//1.5|1|IS 80 A, VGS 0 V, TJ 25 C
+td_on_ns|5|/25/|1|VDS 37.5 V, VGS 10 V, ID 45 A, RG 4.7 ohm
+tr_ns|5|/100/|1|VDS 37.5 V, VGS 10 V, ID 45 A, RG 4.7 ohm
+td_off_ns|5|/66/|1|VDS 37.5 V, VGS 10 V, ID 45 A, RG 4.7 ohm
+tf_ns|5|/30/|1|VDS 37.5 V, VGS 10 V, ID 45 A, RG 4.7 ohm
+trr_ns|5|/132/|1|IF 80 A, di/dt 100 A/us, VDD 25 V, TJ 150 C
+qrr_nC|5|/660/|1|IF 80 A, di/dt 100 A/us, VDD 25 V, TJ 150 C
+irrm_A|5|/10/|1|IF 80 A, di/dt 100 A/us, VDD 25 V, TJ 150 C
+is_A|5|//80|1|continuous body diode current
+vds_max_V|3|//75|1|temperature not stated
+vgs_max_V|3|//± 20|1|temperature not stated
+id_A|3|//80|1|continuous, TC 25 C, package limited
+id_tc100_A|3|//70|1|continuous, TC 100 C
+idm_A|3|//320|1|pulsed
+pd_tc25_W|3|//300|1|TC 25 C
+eas_J|3|//700|0.001|single pulse
+tj_max_C|3|-55//175|1|operating junction and storage temperature
+theta_jc_K_W|3|//0.5|1|junction to case
+theta_ja_K_W|3|//62.5|1|junction to ambient
+idss_125C_uA|4|//10|1|VDS 75 V (maximum rating), VGS 0 V, TJ 125 C
+gfs_S|4|/20/|1|VDS 15 V, ID 40 A
+ciss_pF|4|/3700/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|4|/730/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|4|/240/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|4|/117/160|1|VDS 60 V, ID 80 A, VGS 10 V
+qgs_nC|4|/27/|1|VDS 60 V, ID 80 A, VGS 10 V
+qgd_nC|4|/47/|1|VDS 60 V, ID 80 A, VGS 10 V
+ism_A|5|//320|1|pulsed body diode current
+
+# STD1NK60T4
+file: lcsc/C361030
+polarity: N
+package: ST_DPAK
+pkg_page: 12
+revision: DocID030307 Rev 1, February 2017
+family: STMicroelectronics STD series SuperMESH Power MOSFET
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+vds_max_V|3|//600|1|temperature not stated
+vgs_max_V|3|//±30|1|temperature not stated
+id_A|3|//1.0|1|continuous, TC 25 C
+id_tc100_A|3|//0.63|1|continuous, TC 100 C
+idm_A|3|//4|1|pulsed
+pd_tc25_W|3|//30|1|TC 25 C
+ias_A|3|//1|1|single pulse
+eas_J|3|//25|0.001|single pulse
+tj_max_C|3|-55//150|1|operating junction temperature
+theta_jc_K_W|3|//4.2|1|junction to case
+bvdss_V|4|600//|1|VGS 0 V, ID 1 mA
+vgs_th_V|4|2.25/3/3.7|1|VDS = VGS, ID 250 uA
+igss_nA|4|//100|1|VGS 30 V, VDS 0 V
+idss_uA|4|//1|1|VDS 600 V, VGS 0 V
+idss_125C_uA|4|//50|1|VDS 600 V, VGS 0 V, TJ 125 C
+rds_on_mohm|4|/7.3/8.5|1000|VGS 10 V, ID 0.5 A, TJ 25 C
+body_diode_vf_V|5|//1.6|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|4|/156/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|4|/23.5/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|4|/3.8/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|4|/7/|1|VDS 480 V, ID 1 A, VGS 0 V to 10 V
+qgs_nC|4|/1.1/|1|VDS 480 V, ID 1 A, VGS 0 V to 10 V
+qgd_nC|4|/3.7/|1|VDS 480 V, ID 1 A, VGS 0 V to 10 V
+td_on_ns|4|/6.5/|1|VDS 300 V, VGS 10 V, ID 0.5 A, RG 4.7 ohm
+tr_ns|4|/5/|1|VDS 300 V, VGS 10 V, ID 0.5 A, RG 4.7 ohm
+td_off_ns|4|/19/|1|VDS 300 V, VGS 10 V, ID 0.5 A, RG 4.7 ohm
+tf_ns|4|/25/|1|VDS 300 V, VGS 10 V, ID 0.5 A, RG 4.7 ohm
+trr_ns|5|/140/|1|IF 1 A, di/dt 100 A/us, VDD 25 V
+qrr_nC|5|/240/|1|IF 1 A, di/dt 100 A/us, VDD 25 V
+irrm_A|5|/3.3/|1|IF 1 A, di/dt 100 A/us, VDD 25 V
+is_A|5|//1|1|continuous body diode current
+theta_ja_K_W|3|//100|1|junction to ambient
+ism_A|5|//4|1|pulsed body diode current
+
+# STD2N105K5
+file: lcsc/C2688624
+polarity: N
+package: ST_DPAK
+pkg_page: 13
+revision: DocID026321 Rev 3, November 2014
+family: STMicroelectronics STD series MDmesh K5 Power MOSFET
+curves: {'ends': {(7, 180, 390): (('log!', 0.1, 2000), ('log!', 0.1, 10000.0))}, 'temp': '10/0.75', 'diode_t': (150, 25, -50), 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'gate_at': 'VDS 840 V, ID 1.5 A', 'figures': {'gate': (7, 0, 'Gate Charge'), 'cap': (7, 2, 'Capacitance (Figure 10)'), 'rds_t': (7, 5, 'On-Resistance vs. Temperature (Figure 13)')}}
+vgs_max_V|3|//±30|1|temperature not stated
+id_A|3|//1.5|1|continuous, TC 25 C
+id_tc100_A|3|//0.95|1|continuous, TC 100 C
+idm_A|3|//6|1|pulsed
+pd_tc25_W|3|//60|1|TC 25 C
+ias_A|3|//0.5|1|single pulse
+eas_J|3|//90|0.001|single pulse
+tj_max_C|3|-55//150|1|operating junction temperature
+theta_jc_K_W|3|//2.08|1|junction to case
+bvdss_V|4|1050//|1|VGS 0 V, ID 1 mA
+vgs_th_V|4|3/4/5|1|VDS = VGS, ID 100 uA
+igss_nA|4|//10|1000|VGS 20 V, VDS 0 V
+idss_uA|4|//1|1|VDS 1050 V, VGS 0 V
+idss_125C_uA|4|//50|1|VDS 1050 V, VGS 0 V, TJ 125 C
+rds_on_mohm|4|/6/8|1000|VGS 10 V, ID 0.75 A, TJ 25 C
+body_diode_vf_V|5|//1.5|1|IS 1.5 A, VGS 0 V, TJ 25 C
+ciss_pF|4|/115/|1|VDS 100 V, VGS 0 V, f 1 MHz
+coss_pF|4|/15/|1|VDS 100 V, VGS 0 V, f 1 MHz
+crss_pF|4|/0.5/|1|VDS 100 V, VGS 0 V, f 1 MHz
+qg_nC|4|/10/|1|VDS 840 V, ID 1.5 A, VGS 10 V
+qgs_nC|4|/1.5/|1|VDS 840 V, ID 1.5 A, VGS 10 V
+qgd_nC|4|/8/|1|VDS 840 V, ID 1.5 A, VGS 10 V
+td_on_ns|5|/14.5/|1|VDS 525 V, VGS 10 V, ID 0.75 A, RG 4.7 ohm
+tr_ns|5|/8.5/|1|VDS 525 V, VGS 10 V, ID 0.75 A, RG 4.7 ohm
+td_off_ns|5|/35/|1|VDS 525 V, VGS 10 V, ID 0.75 A, RG 4.7 ohm
+tf_ns|5|/38.5/|1|VDS 525 V, VGS 10 V, ID 0.75 A, RG 4.7 ohm
+trr_ns|5|/326/|1|IF 1.5 A, di/dt 100 A/us, VDD 60 V
+qrr_nC|5|/1.19/|1000|IF 1.5 A, di/dt 100 A/us, VDD 60 V
+irrm_A|5|/7.3/|1|IF 1.5 A, di/dt 100 A/us, VDD 60 V
+rg_ohm|4|/20/|1|f 1 MHz
+is_A|5|//1.5|1|continuous body diode current
+vds_max_V|1|//1050|1|temperature not stated
+theta_ja_K_W|3|//62.50|1|junction to ambient
+co_tr_pF|4|/17/|1|constant capacitance with the same charging time, VGS 0 V, VDS 0 V to 840 V
+co_er_pF|4|/6/|1|constant capacitance with the same energy, VGS 0 V, VDS 0 V to 840 V
+ism_A|5|//6|1|pulsed body diode current
+
+# STD2N95K5
+file: lcsc/C361031
+polarity: N
+package: ST_DPAK_L
+pkg_page: 13
+revision: DocID025300 Rev 1, September 2013
+family: STMicroelectronics STD series SuperMESH 5 Power MOSFET
+curves: {'temp': '10/1', 'diode_t': (150, 25, -50), 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'gate_at': 'VDS 760 V, ID 2 A', 'figures': {'gate': (7, 2, 'Gate Charge'), 'cap': (7, 4, 'Capacitance (Figure 12)'), 'rds_t': (8, 1, 'On-Resistance vs. Temperature (Figure 15)')}, 'accept': {'capacitance_vs_vds': 'the small waves above 100 V are drawn so'}}
+bvdss_V|4|950//|1|VGS 0 V, ID 1 mA
+vgs_th_V|4|3/4/5|1|VDS = VGS, ID 100 uA
+igss_nA|4|//10|1000|VGS 20 V, VDS 0 V
+idss_uA|4|//1|1|VDS 950 V, VGS 0 V
+idss_125C_uA|4|//50|1|VDS 950 V, VGS 0 V, TJ 125 C
+rds_on_mohm|4|/4.2/5|1000|VGS 10 V, ID 1 A, TJ 25 C
+body_diode_vf_V|5|//1.5|1|IS 2 A, VGS 0 V, TJ 25 C
+ciss_pF|4|/105/|1|VDS 100 V, VGS 0 V, f 1 MHz
+coss_pF|4|/9/|1|VDS 100 V, VGS 0 V, f 1 MHz
+crss_pF|4|/0.5/|1|VDS 100 V, VGS 0 V, f 1 MHz
+qg_nC|4|/10/|1|VDS 760 V, ID 2 A, VGS 10 V
+qgs_nC|4|/1.5/|1|VDS 760 V, ID 2 A, VGS 10 V
+qgd_nC|4|/8/|1|VDS 760 V, ID 2 A, VGS 10 V
+td_on_ns|5|/8.5/|1|VDS 475 V, VGS 10 V, ID 1 A, RG 4.7 ohm
+tr_ns|5|/13.5/|1|VDS 475 V, VGS 10 V, ID 1 A, RG 4.7 ohm
+td_off_ns|5|/20.5/|1|VDS 475 V, VGS 10 V, ID 1 A, RG 4.7 ohm
+tf_ns|5|/32.5/|1|VDS 475 V, VGS 10 V, ID 1 A, RG 4.7 ohm
+trr_ns|5|/300/|1|IF 2 A, di/dt 100 A/us, VDD 60 V
+qrr_nC|5|/1.15/|1000|IF 2 A, di/dt 100 A/us, VDD 60 V
+irrm_A|5|/7.6/|1|IF 2 A, di/dt 100 A/us, VDD 60 V
+rg_ohm|4|/16/|1|f 1 MHz
+is_A|5|//2|1|continuous body diode current
+vds_max_V|1|//950|1|temperature not stated
+vgs_max_V|3|//30|1|temperature not stated
+id_A|3|//2|1|continuous, TC 25 C
+id_tc100_A|3|//1.3|1|continuous, TC 100 C
+idm_A|3|//8|1|pulsed
+pd_tc25_W|3|//45|1|TC 25 C
+tj_max_C|3|//150|1|operating junction and storage temperature
+ias_A|3|//1|1|repetitive or single pulse
+eas_J|3|//50|0.001|single pulse
+theta_jc_K_W|3|//2.78|1|junction to case
+theta_ja_K_W|3|//62.50|1|junction to ambient
+co_tr_pF|4|/16/|1|constant capacitance with the same charging time, VGS 0 V, VDS 0 V to 760 V
+co_er_pF|4|/6/|1|constant capacitance with the same energy, VGS 0 V, VDS 0 V to 760 V
+
+# STD3NK80ZT4
+file: lcsc/C411398
+polarity: N
+package: ST_DPAK
+pkg_page: 14
+revision: DocID9565 Rev 7, April 2017
+family: STMicroelectronics STD series SuperMESH Power MOSFET
+curves: {'ribbons': 'centre', 'ends': {(7, 415, 185): (('linear!', 0, 30), ('linear!', 0, 15)), (7, 187, 402): (('linear!', 0, 50), ('linear!', 0, 1500)), (7, 189, 617): (('linear!', -100, 200), ('linear!', 0, 3))}, 'diode_t': (None,), 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.', 'cap': 'The capacitance figure on p. 7 could not be read curve by curve.'}, 'temp': '10/1.25', 'gate_at': 'VDS 640 V, ID 2.5 A', 'figures': {'gate': (7, 1, 'Gate Charge (Figure 9)'), 'cap': (7, 2, 'Capacitance (Figure 10)'), 'rds_t': (7, 4, 'On-Resistance vs. Temperature (Figure 12)')}}
+ias_A|3|//2.5|1|single pulse
+eas_J|3|//170|0.001|single pulse
+bvdss_V|4|800//|1|VGS 0 V, ID 1 mA
+vgs_th_V|4|3/3.75/4.5|1|VDS = VGS, ID 50 uA
+igss_nA|4|//10|1000|VGS 20 V, VDS 0 V
+idss_uA|4|//1|1|VDS 800 V, VGS 0 V
+idss_125C_uA|4|//50|1|VDS 800 V, VGS 0 V, TJ 125 C
+rds_on_mohm|4|/3.8/4.5|1000|VGS 10 V, ID 1.25 A, TJ 25 C
+body_diode_vf_V|5|//1.6|1|IS 2.5 A, VGS 0 V, TJ 25 C
+ciss_pF|4|/485/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|4|/57/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|4|/11/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|4|/19/|1|VDS 640 V, ID 2.5 A, VGS 0 V to 10 V
+qgs_nC|4|/3.2/|1|VDS 640 V, ID 2.5 A, VGS 0 V to 10 V
+qgd_nC|4|/10.8/|1|VDS 640 V, ID 2.5 A, VGS 0 V to 10 V
+td_on_ns|4|/17/|1|VDS 400 V, VGS 10 V, ID 1.25 A, RG 4.7 ohm
+tr_ns|4|/27/|1|VDS 400 V, VGS 10 V, ID 1.25 A, RG 4.7 ohm
+td_off_ns|4|/36/|1|VDS 400 V, VGS 10 V, ID 1.25 A, RG 4.7 ohm
+tf_ns|4|/40/|1|VDS 400 V, VGS 10 V, ID 1.25 A, RG 4.7 ohm
+trr_ns|5|/384/|1|IF 2.5 A, di/dt 100 A/us, VDD 50 V
+qrr_nC|5|/1.6/|1000|IF 2.5 A, di/dt 100 A/us, VDD 50 V
+irrm_A|5|/8.4/|1|IF 2.5 A, di/dt 100 A/us, VDD 50 V
+is_A|5|//2.5|1|continuous body diode current
+vds_max_V|3|//800|1|temperature not stated
+vgs_max_V|3|//±30|1|temperature not stated
+id_A|3|//2.5|1|continuous, TC 25 C
+id_tc100_A|3|//1.57|1|continuous, TC 100 C
+idm_A|3|//10|1|pulsed
+pd_tc25_W|3|//70|1|TC 25 C
+tj_max_C|3|-55//150|1|operating junction and storage temperature
+theta_jc_K_W|3|//1.78|1|junction to case
+theta_ja_board_K_W|3|//50|1|junction to the board as the sheet names it (Rthj-pcb), mounted on 1 in2 FR-4 board, 2 oz Cu
+co_tr_pF|4|/22/|1|constant capacitance with the same charging time, VGS 0 V, VDS 0 V to 640 V
+ism_A|5|//10|1|pulsed body diode current
+
+# STD5N20LT4
+file: lcsc/C435951
+polarity: N
+package: ST_DPAK_OLD
+pkg_page: 8
+revision: Rev. 3, September 2004
+family: STMicroelectronics STD series STripFET Power MOSFET
+curves: {'ends': {(5, 157, 160): (('linear!', 0, 12), ('linear!', 0, 15)), (5, 395, 160): (('linear!', 0, 50), ('linear!', 0, 666.6667)), (5, 398, 362): (('linear!', -100, 200), ('linear!', 0, 3))}, 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'temp': '5/2.5', 'gate_at': 'VDS 160 V, ID 5 A', 'figures': {'gate': (5, 0, 'Gate Charge vs Gate-source Voltage (Figure 9)'), 'cap': (5, 1, 'Capacitance Variations (Figure 12)'), 'rds_t': (5, 3, 'Normalized On Resistance vs Temperature (Figure 13)')}, 'accept': {'gate': 'its axis titles are drawn as lines, read by eye'}}
+vds_max_V|2|//200|1|temperature not stated
+vgs_max_V|2|//±20|1|temperature not stated
+id_A|2|//5|1|continuous, TC 25 C
+id_tc100_A|2|//3.6|1|continuous, TC 100 C
+idm_A|2|//20|1|pulsed
+pd_tc25_W|2|//33|1|TC 25 C
+tj_max_C|2|-55//150|1|operating junction temperature
+theta_jc_K_W|2|//3.75|1|junction to case
+bvdss_V|2|200//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1//2.5|1|VDS = VGS, ID 50 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 200 V (maximum rating), VGS 0 V
+rds_on_mohm|2|/0.65/0.7|1000|VGS 5 V, ID 2.5 A, TJ 25 C
+gfs_S|3|/6.5/|1|VDS 15 V, ID 5 A
+body_diode_vf_V|3|//1.5|1|IS 5 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/242/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/44/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/6/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|3|/5/6|1|VDS 160 V, ID 5 A, VGS 5 V
+qgs_nC|3|/1.5/|1|VDS 160 V, ID 5 A, VGS 5 V
+qgd_nC|3|/3/|1|VDS 160 V, ID 5 A, VGS 5 V
+td_on_ns|3|/11.5/|1|VDS 100 V, VGS 5 V, ID 2.5 A, RG 4.7 ohm
+tr_ns|3|/21.5/|1|VDS 100 V, VGS 5 V, ID 2.5 A, RG 4.7 ohm
+td_off_ns|3|/14/|1|VDS 100 V, VGS 5 V, ID 2.5 A, RG 4.7 ohm
+tf_ns|3|/15.5/|1|VDS 100 V, VGS 5 V, ID 2.5 A, RG 4.7 ohm
+trr_ns|3|/93/|1|IF 5 A, di/dt 100 A/us, VDD 100 V, TJ 25 C
+qrr_nC|3|/237/|1|IF 5 A, di/dt 100 A/us, VDD 100 V, TJ 25 C
+irrm_A|3|/5.1/|1|IF 5 A, di/dt 100 A/us, VDD 100 V, TJ 25 C
+is_A|3|//5|1|continuous body diode current
+theta_ja_K_W|2|//100|1|junction to ambient
+idss_125C_uA|2|//10|1|VDS 200 V (maximum rating), VGS 0 V, TJ 125 C
+ism_A|3|//20|1|pulsed body diode current
+
+# STD60NF06T4
+file: lcsc/C46132
+polarity: N
+package: ST_DPAK_OLD
+pkg_page: 11
+revision: Rev 2, July 2006
+family: STMicroelectronics STD series STripFET II Power MOSFET
+curves: {'ends': {(7, 197, 198): (('linear!', 0, 60), ('linear!', 0, 13.33333)), (7, 427, 393): (('linear!', -100, 200), ('linear!', 0, 3))}, 'diode_t': (None,), 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.', 'cap': 'The capacitance figure on p. 7 starts at 500 pF by its labels and draws Coss near 700 pF at 25 V, where the table gives 360; it was left out.'}, 'temp': '10/30', 'gate_at': 'VDS 48 V, ID 60 A', 'figures': {'rds_t': (7, 3, 'On-Resistance vs. Temperature'), 'gate': (7, 0, 'Gate Charge')}}
+vds_max_V|3|//60|1|temperature not stated
+vgs_max_V|3|//±20|1|temperature not stated
+id_A|3|//60|1|continuous, TC 25 C
+id_tc100_A|3|//42|1|continuous, TC 100 C
+idm_A|3|//240|1|pulsed
+pd_tc25_W|3|//110|1|TC 25 C
+tj_max_C|3|-55//175|1|operating junction temperature
+theta_jc_K_W|3|//1.36|1|junction to case
+ias_A|3|//30|1|single pulse
+eas_J|3|//350|0.001|single pulse
+is_A|5|//60|1|continuous body diode current
+bvdss_V|4|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|4|2//4|1|VDS = VGS, ID 250 uA
+igss_nA|4|//100|1|VGS 20 V, VDS 0 V
+idss_uA|4|//1|1|VDS 60 V (maximum rating), VGS 0 V
+idss_175C_uA|4|//10|1|VDS 60 V (maximum rating), VGS 0 V, TJ 175 C
+rds_on_mohm|4|/0.014/0.016|1000|VGS 10 V, ID 30 A, TJ 25 C
+gfs_S|4|/20/|1|VDS 15 V, ID 30 A
+ciss_pF|4|/1810/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|4|/360/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|4|/125/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|4|/49/66|1|VDS 48 V, ID 60 A, VGS 10 V
+qgs_nC|4|/18/|1|VDS 48 V, ID 60 A, VGS 10 V
+qgd_nC|4|/14/|1|VDS 48 V, ID 60 A, VGS 10 V
+td_on_ns|4|/16/|1|VDS 30 V, VGS 10 V, ID 30 A, RG 4.7 ohm
+tr_ns|4|/108/|1|VDS 30 V, VGS 10 V, ID 30 A, RG 4.7 ohm
+td_off_ns|4|/43/|1|VDS 30 V, VGS 10 V, ID 30 A, RG 4.7 ohm
+tf_ns|4|/20/|1|VDS 30 V, VGS 10 V, ID 30 A, RG 4.7 ohm
+theta_ja_K_W|3|//100|1|junction to ambient
+body_diode_vf_V|5|//1.3|1|IS 60 A, VGS 0 V, TJ 25 C
+ism_A|5|//240|1|pulsed body diode current
+trr_ns|5|/73/|1|IF 60 A, di/dt 100 A/us, VDD 25 V, TJ 150 C
+qrr_nC|5|/182/|1|IF 60 A, di/dt 100 A/us, VDD 25 V, TJ 150 C
+irrm_A|5|/5/|1|IF 60 A, di/dt 100 A/us, VDD 25 V, TJ 150 C
+
+# STD6N95K5
+file: lcsc/C455168
+polarity: N
+package: ST_DPAK
+pkg_page: 14
+revision: DS6666 - Rev 5, March 2018
+family: STMicroelectronics STD series MDmesh K5 Power MOSFET
+curves: {'ends': {(6, 170, 225): (('linear!', 0, 16), ('linear!', 0, 14))}, 'temp': '10/3', 'diode_t': (150, 25, -50), 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'gate_at': 'VDS 760 V, ID 6 A', 'figures': {'gate': (6, 1, 'Gate Charge (Figure 7)'), 'cap': (6, 4, 'Capacitance (Figure 9)'), 'rds_t': (6, 8, 'On-Resistance vs. Temperature')}, 'accept': {'crss_vs_vds': 'the figure draws Crss rising again above 150 V'}}
+vgs_max_V|2|//±30|1|temperature not stated
+id_A|2|//9|1|continuous, TC 25 C
+id_tc100_A|2|//6|1|continuous, TC 100 C
+idm_A|2|//24|1|pulsed
+pd_tc25_W|2|//90|1|TC 25 C
+ias_A|2|//3|1|single pulse
+eas_J|2|//90|0.001|single pulse
+tj_max_C|2|-55//150|1|operating junction temperature
+bvdss_V|3|950//|1|VGS 0 V, ID 1 mA
+vgs_th_V|3|3/4/5|1|VDS = VGS, ID 100 uA
+igss_nA|3|//10|1000|VGS 20 V, VDS 0 V
+idss_uA|3|//1|1|VDS 950 V, VGS 0 V
+idss_125C_uA|3|//50|1|VDS 950 V, VGS 0 V, TJ 125 C
+rds_on_mohm|3|/1/1.25|1000|VGS 10 V, ID 3 A, TJ 25 C
+body_diode_vf_V|4|//1.6|1|IS 6 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/450/|1|VDS 100 V, VGS 0 V, f 1 MHz
+coss_pF|3|/30/|1|VDS 100 V, VGS 0 V, f 1 MHz
+crss_pF|3|/1.6/|1|VDS 100 V, VGS 0 V, f 1 MHz
+qg_nC|3|/13/|1|VDS 760 V, ID 6 A, VGS 0 V to 10 V
+qgs_nC|3|/3/|1|VDS 760 V, ID 6 A, VGS 0 V to 10 V
+qgd_nC|3|/7/|1|VDS 760 V, ID 6 A, VGS 0 V to 10 V
+td_on_ns|3|/12/|1|VDS 475 V, VGS 10 V, ID 3 A, RG 4.7 ohm
+tr_ns|3|/12/|1|VDS 475 V, VGS 10 V, ID 3 A, RG 4.7 ohm
+td_off_ns|3|/33/|1|VDS 475 V, VGS 10 V, ID 3 A, RG 4.7 ohm
+tf_ns|3|/21/|1|VDS 475 V, VGS 10 V, ID 3 A, RG 4.7 ohm
+trr_ns|4|/372/|1|IF 6 A, di/dt 100 A/us, VDD 60 V
+qrr_nC|4|/4/|1000|IF 6 A, di/dt 100 A/us, VDD 60 V
+irrm_A|4|/22/|1|IF 6 A, di/dt 100 A/us, VDD 60 V
+rg_ohm|3|/7/|1|f 1 MHz
+is_A|4|//9|1|continuous body diode current
+vds_max_V|1|//950|1|temperature not stated
+theta_jc_K_W|2|//1.39|1|junction to case
+theta_ja_board_K_W|2|//50|1|junction to the board as the sheet names it (Rthj-pcb), mounted on 1 in2 FR-4 board, 2 oz Cu
+co_tr_pF|3|/45/|1|constant capacitance with the same charging time, VGS 0 V, VDS 0 V to 760 V
+co_er_pF|3|/19/|1|constant capacitance with the same energy, VGS 0 V, VDS 0 V to 760 V
+ism_A|4|//24|1|pulsed body diode current
+
+# STF13N60M2
+file: lcsc/C146208
+polarity: N
+package: ST_TO220FP
+pkg_page: 10
+revision: DocID023939 Rev 4, March 2014
+family: STMicroelectronics STF series MDmesh II Plus low Qg Power MOSFET
+curves: {'temp': '10/5.5', 'diode_t': (150, 25, -50), 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.', 'gate': 'No gate-charge figure of the sheet could be read.'}, 'figures': {'cap': (7, 0, 'Capacitance (Figure 9)'), 'rds_t': (7, 2, 'On-Resistance vs. Temperature (Figure 11)')}}
+vgs_max_V|3|//±25|1|temperature not stated
+id_A|3|//11|1|continuous, TC 25 C
+id_tc100_A|3|//7|1|continuous, TC 100 C
+idm_A|3|//44|1|pulsed
+pd_tc25_W|3|//25|1|TC 25 C
+tj_max_C|3|-55//150|1|operating junction temperature
+theta_jc_K_W|3|//5|1|junction to case
+ias_A|3|//2.8|1|single pulse
+eas_J|3|//125|0.001|single pulse
+bvdss_V|4|600//|1|VGS 0 V, ID 1 mA
+vgs_th_V|4|2/3/4|1|VDS = VGS, ID 250 uA
+igss_nA|4|//10|1000|VGS 25 V, VDS 0 V
+idss_uA|4|//1|1|VDS 600 V, VGS 0 V
+idss_125C_uA|4|//100|1|VDS 600 V, VGS 0 V, TJ 125 C
+rds_on_mohm|4|/0.35/0.38|1000|VGS 10 V, ID 5.5 A, TJ 25 C
+body_diode_vf_V|5|//1.6|1|IS 11 A, VGS 0 V, TJ 25 C
+ciss_pF|4|/580/|1|VDS 100 V, VGS 0 V, f 1 MHz
+coss_pF|4|/32/|1|VDS 100 V, VGS 0 V, f 1 MHz
+crss_pF|4|/1.1/|1|VDS 100 V, VGS 0 V, f 1 MHz
+qg_nC|4|/17/|1|VDS 480 V, ID 11 A, VGS 10 V
+qgs_nC|4|/2.5/|1|VDS 480 V, ID 11 A, VGS 10 V
+qgd_nC|4|/9/|1|VDS 480 V, ID 11 A, VGS 10 V
+td_on_ns|4|/11/|1|VDS 300 V, VGS 10 V, ID 5.5 A, RG 4.7 ohm
+tr_ns|4|/10/|1|VDS 300 V, VGS 10 V, ID 5.5 A, RG 4.7 ohm
+td_off_ns|4|/41/|1|VDS 300 V, VGS 10 V, ID 5.5 A, RG 4.7 ohm
+tf_ns|4|/9.5/|1|VDS 300 V, VGS 10 V, ID 5.5 A, RG 4.7 ohm
+trr_ns|5|/297/|1|IF 11 A, di/dt 100 A/us, VDD 60 V
+qrr_nC|5|/2.8/|1000|IF 11 A, di/dt 100 A/us, VDD 60 V
+irrm_A|5|/18.5/|1|IF 11 A, di/dt 100 A/us, VDD 60 V
+rg_ohm|4|/6.6/|1|f 1 MHz
+is_A|5|//11|1|continuous body diode current
+vds_max_V|4|//600|1|the least breakdown voltage; the ratings give no drain-source voltage, p. 1 names 650 V at TJ max
+theta_ja_K_W|3|//62.5|1|junction to ambient
+co_tr_pF|4|/120/|1|constant capacitance with the same charging time, VGS 0 V, VDS 0 V to 480 V
+
+# STFW3N150
+file: lcsc/C36207
+polarity: N
+package: ST_TO3PF
+pkg_page: 11
+revision: DocID13102 Rev 11, February 2014
+family: STMicroelectronics STFW series PowerMESH Power MOSFET
+curves: {'ends': {(7, 188, 588): (('linear!', 0, 50), ('linear!', 0, 15)), (7, 421, 588): (('linear!', 0, 50), ('linear!', 0, 2500)), (8, 425, 204): (('linear!', -100, 200), ('linear!', 0, 3))}, 'diode_t': (None,), 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'temp': '10/1.3', 'gate_at': 'VDS 1200 V, ID 2.5 A', 'figures': {'gate': (7, 4, 'Gate Charge'), 'cap': (7, 5, 'Capacitance (Figure 13)'), 'rds_t': (8, 1, 'On-Resistance vs. Temperature (Figure 15)')}}
+ias_A|3|//2.5|1|single pulse
+eas_J|3|//450|0.001|single pulse
+bvdss_V|4|1500//|1|VGS 0 V, ID 1 mA
+vgs_th_V|4|3/4/5|1|VDS = VGS, ID 250 uA
+igss_nA|4|//100|1|VGS 30 V, VDS 0 V
+idss_uA|4|//10|1|VDS 1500 V, VGS 0 V
+idss_125C_uA|4|//500|1|VDS 1500 V, VGS 0 V, TJ 125 C
+rds_on_mohm|4|/6/9|1000|VGS 10 V, ID 1.3 A, TJ 25 C
+gfs_S|4|/2.6/|1|VDS 30 V, ID 1.3 A
+body_diode_vf_V|5|//1.6|1|IS 2.5 A, VGS 0 V, TJ 25 C
+ciss_pF|4|/939/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|4|/102/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|4|/13.2/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|4|/29.3/|1|VDS 1200 V, ID 2.5 A, VGS 10 V
+qgs_nC|4|/4.6/|1|VDS 1200 V, ID 2.5 A, VGS 10 V
+qgd_nC|4|/17/|1|VDS 1200 V, ID 2.5 A, VGS 10 V
+td_on_ns|5|/24/|1|VDS 750 V, VGS 10 V, ID 1.25 A, RG 4.7 ohm
+tr_ns|5|/47/|1|VDS 750 V, VGS 10 V, ID 1.25 A, RG 4.7 ohm
+td_off_ns|5|/45/|1|VDS 750 V, VGS 10 V, ID 1.25 A, RG 4.7 ohm
+tf_ns|5|/61/|1|VDS 750 V, VGS 10 V, ID 1.25 A, RG 4.7 ohm
+trr_ns|5|/410/|1|IF 2.5 A, di/dt 100 A/us, VDD 60 V
+qrr_nC|5|/2.4/|1000|IF 2.5 A, di/dt 100 A/us, VDD 60 V
+irrm_A|5|/11.7/|1|IF 2.5 A, di/dt 100 A/us, VDD 60 V
+rg_ohm|4|/4/|1|f 1 MHz
+is_A|5|//2.5|1|continuous body diode current
+vds_max_V|3|//1500|1|temperature not stated
+vgs_max_V|3|//± 30|1|temperature not stated
+id_A|3|//2.5|1|continuous, TC 25 C
+id_tc100_A|3|//1.6|1|continuous, TC 100 C
+idm_A|3|//10|1|pulsed
+pd_tc25_W|3|//63|1|TC 25 C
+tj_max_C|3|//150|1|maximum operating junction temperature (storage -50 C to 150 C)
+theta_jc_K_W|3|//2|1|junction to case
+theta_ja_K_W|3|//50|1|junction to ambient
+co_tr_pF|4|/100/|1|constant capacitance with the same charging time, VGS 0 V, VDS 0 V to 1200 V
+
+# STL110N10F7
+file: lcsc/C672185
+polarity: N
+package: ST_FLAT56
+pkg_page: 9
+revision: DS9392 - Rev 6, March 2020
+family: STMicroelectronics STL series STripFET F7 Power MOSFET
+curves: {'temp': '10/10', 'diode_t': (175, 25, -55), 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.', 'cap': 'The capacitance figure on p. 5 could not be read curve by curve.'}, 'gate_at': 'VDS 50 V, ID 21 A', 'figures': {'gate': (4, 7, 'Gate Charge (Figure 5)'), 'cap': (5, 1, 'Capacitance (Figure 7)'), 'rds_t': (5, 4, 'On-Resistance vs. Temperature')}}
+vds_max_V|2|//100|1|temperature not stated
+vgs_max_V|2|//±20|1|temperature not stated
+id_A|2|//107|1|continuous, TC 25 C
+id_tc100_A|2|//75|1|continuous, TC 100 C
+pd_tc25_W|2|//136|1|TC 25 C
+eas_J|2|//490|0.001|single pulse
+tj_max_C|2|-55//175|1|operating junction temperature
+theta_jc_K_W|2|//1.1|1|junction to case
+bvdss_V|3|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|2.5//4.5|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 20 V, VDS 0 V
+idss_uA|3|//1|1|VDS 100 V, VGS 0 V
+idss_125C_uA|3|//10|1|VDS 100 V, VGS 0 V, TJ 125 C
+rds_on_mohm|3|/5/6|1|VGS 10 V, ID 10 A, TJ 25 C
+body_diode_vf_V|3|//1.2|1|IS 21 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/5117/|1|VDS 50 V, VGS 0 V, f 1 MHz
+coss_pF|3|/992/|1|VDS 50 V, VGS 0 V, f 1 MHz
+crss_pF|3|/39/|1|VDS 50 V, VGS 0 V, f 1 MHz
+qg_nC|3|/72/|1|VDS 50 V, ID 21 A, VGS 0 V to 10 V
+qgs_nC|3|/30/|1|VDS 50 V, ID 21 A, VGS 0 V to 10 V
+qgd_nC|3|/17/|1|VDS 50 V, ID 21 A, VGS 0 V to 10 V
+td_on_ns|3|/25/|1|VDS 50 V, VGS 10 V, ID 10 A, RG 4.7 ohm
+tr_ns|3|/36/|1|VDS 50 V, VGS 10 V, ID 10 A, RG 4.7 ohm
+td_off_ns|3|/52/|1|VDS 50 V, VGS 10 V, ID 10 A, RG 4.7 ohm
+tf_ns|3|/21/|1|VDS 50 V, VGS 10 V, ID 10 A, RG 4.7 ohm
+trr_ns|3|/77/|1|IF 21 A, di/dt 100 A/us, VDD 80 V, TJ 150 C
+qrr_nC|3|/150/|1|IF 21 A, di/dt 100 A/us, VDD 80 V, TJ 150 C
+irrm_A|3|/4.3/|1|IF 21 A, di/dt 100 A/us, VDD 80 V, TJ 150 C
+idm_A|2|//428|1|pulsed, rated by junction to case
+idsm_A|2|//21|1|continuous, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s; printed with TC 25 C
+idsm_100C_A|2|//14|1|continuous, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s; printed with TC 100 C
+pdsm_W|2|//4.8|1|board at 25 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+theta_ja_10s_K_W|2|//31.3|1|junction to the board as the sheet names it (Rthj-pcb), mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+
+# STL15DN4F5
+file: lcsc/C672329
+polarity: N
+package: ST_FLAT56_DUAL_WF
+pkg_page: 12
+revision: DocID17739 Rev 4, July 2016
+family: STMicroelectronics STL series STripFET F5 Power MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+vds_max_V|3|//40|1|temperature not stated
+vgs_max_V|3|//±20|1|temperature not stated
+id_A|3|//60|1|continuous, TC 25 C
+pd_tc25_W|3|//60|1|TC 25 C
+tj_max_C|3|-55//175|1|operating junction temperature
+theta_jc_K_W|3|//2.5|1|junction to case
+eas_J|3|//150|0.001|single pulse; tested at wafer level only
+bvdss_V|4|40//|1|VGS 0 V, ID 250 uA
+idss_uA|4|//1|1|VDS 40 V, VGS 0 V
+body_diode_vf_V|5|//1.1|1|IS 15 A, VGS 0 V, TJ 25 C
+ciss_pF|4|/1550/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|4|/230/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|4|/25/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|4|/25/|1|VDS 20 V, ID 15 A, VGS 10 V
+qgs_nC|4|/6/|1|VDS 20 V, ID 15 A, VGS 10 V
+qgd_nC|4|/5.5/|1|VDS 20 V, ID 15 A, VGS 10 V
+td_on_ns|4|/18/|1|VDS 20 V, VGS 10 V, ID 7.5 A, RG 4.7 ohm
+tr_ns|4|/45/|1|VDS 20 V, VGS 10 V, ID 7.5 A, RG 4.7 ohm
+td_off_ns|4|/32/|1|VDS 20 V, VGS 10 V, ID 7.5 A, RG 4.7 ohm
+tf_ns|4|/5/|1|VDS 20 V, VGS 10 V, ID 7.5 A, RG 4.7 ohm
+trr_ns|5|/30/|1|IF 15 A, di/dt 100 A/us, VDD 32 V, TJ 150 C
+qrr_nC|5|/35/|1|IF 15 A, di/dt 100 A/us, VDD 32 V, TJ 150 C
+irrm_A|5|/2.2/|1|IF 15 A, di/dt 100 A/us, VDD 32 V, TJ 150 C
+is_A|5|//15|1|continuous body diode current
+idm_A|3|//60|1|pulsed, rated by junction to board
+idsm_A|3|//15|1|continuous, board at 25 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+idsm_100C_A|3|//10|1|continuous, board at 100 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+pdsm_W|3|//4.3|1|board at 25 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+theta_ja_10s_K_W|3|//35|1|junction to the board as the sheet names it (Rthj-pcb), mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+ias_A|3|//7.5|1|single pulse
+ism_A|5|//60|1|pulsed body diode current
+vgs_th_V|4|2//4|1|VDS = VGS, ID 250 uA
+rds_on_mohm|4|/8/9|1|VGS 10 V, ID 7.5 A, TJ 25 C
+igss_nA|4|//100|1|VGS 20 V, VDS 0 V
+idss_125C_uA|4|//10|1|VDS 40 V, VGS 0 V, TJ 125 C
+
+# STL220N6F7
+file: lcsc/C472533
+polarity: N
+package: ST_FLAT56
+pkg_page: 9
+revision: DocID025656 Rev 4, May 2017
+family: STMicroelectronics STL series STripFET F7 Power MOSFET
+curves: {'ends': {(5, 415, 620): (('linear!', 0, 120), ('linear!', 0, 14)), (6, 180, 183): (('linear!', 0, 70), ('log!', 10, 10000.0)), (6, 180, 398): (('linear!', -75, 225), ('linear!', 0, 2.4))}, 'diode_t': (None,), 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'temp': '10/?', 'gate_at': 'VDS 30 V, ID 40 A', 'figures': {'gate': (5, 5, 'Gate Charge (Figure 7)'), 'cap': (6, 0, 'Capacitance (Figure 8)'), 'rds_t': (6, 2, 'On-Resistance vs. Temperature')}}
+vds_max_V|3|//60|1|temperature not stated
+vgs_max_V|3|//±20|1|temperature not stated
+id_A|3|//120|1|continuous, TC 25 C
+id_tc100_A|3|//120|1|continuous, TC 100 C
+eas_J|3|//900|0.001|single pulse
+pd_tc25_W|3|//188|1|TC 25 C
+tj_max_C|3|-55//175|1|operating junction temperature
+theta_jc_K_W|3|//0.8|1|junction to case
+bvdss_V|4|60//|1|VGS 0 V, ID 1 mA
+vgs_th_V|4|2//4|1|VDS = VGS, ID 250 uA
+igss_nA|4|//100|1|VGS 20 V, VDS 0 V
+idss_uA|4|//1|1|VDS 60 V, VGS 0 V
+rds_on_mohm|4|/1.2/1.4|1|VGS 10 V, ID 20 A, TJ 25 C
+body_diode_vf_V|4|//1.2|1|IS 40 A, VGS 0 V, TJ 25 C
+ciss_pF|4|/6500/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|4|/3200/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|4|/230/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|4|/98/|1|VDS 30 V, ID 40 A, VGS 0 V to 10 V
+qgs_nC|4|/38/|1|VDS 30 V, ID 40 A, VGS 0 V to 10 V
+qgd_nC|4|/28/|1|VDS 30 V, ID 40 A, VGS 0 V to 10 V
+td_on_ns|4|/41/|1|VDS 30 V, VGS 10 V, ID 20 A, RG 4.7 ohm
+tr_ns|4|/45/|1|VDS 30 V, VGS 10 V, ID 20 A, RG 4.7 ohm
+td_off_ns|4|/68/|1|VDS 30 V, VGS 10 V, ID 20 A, RG 4.7 ohm
+tf_ns|4|/35/|1|VDS 30 V, VGS 10 V, ID 20 A, RG 4.7 ohm
+trr_ns|4|/69/|1|IF 40 A, di/dt 100 A/us, VDD 48 V
+qrr_nC|4|/103/|1|IF 40 A, di/dt 100 A/us, VDD 48 V
+irrm_A|4|/3/|1|IF 40 A, di/dt 100 A/us, VDD 48 V
+idm_A|3|//480|1|pulsed, rated by junction to case
+idsm_A|3|//40|1|continuous, board at 25 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+idsm_100C_A|3|//28.5|1|continuous, board at 100 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+pdsm_W|3|//4.8|1|board at 25 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+theta_ja_10s_K_W|3|//31.3|1|junction to the board as the sheet names it (Rthj-pcb), mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+
+# STL36DN6F7
+file: lcsc/C2965328
+polarity: N
+package: ST_FLAT56_DUAL
+pkg_page: 11
+revision: DocID028259 Rev 3, May 2017
+family: STMicroelectronics STL series STripFET F7 Power MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'ends': {(5, 180, 620): (('linear!', 0, 10), ('linear!', 0, 14)), (6, 180, 180): (('linear!', 0, 70), ('log!', 1, 1000)), (6, 180, 390): (('linear!', -75, 225), ('linear!', 0, 2.5))}, 'diode_t': (None,), 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'temp': '10/4.5', 'gate_at': 'VDS 30 V, ID 9 A', 'figures': {'gate': (5, 4, 'Gate Charge'), 'cap': (6, 0, 'Capacitance (Figure 8)'), 'rds_t': (6, 2, 'On-Resistance vs. Temperature')}}
+vds_max_V|3|//60|1|temperature not stated
+vgs_max_V|3|//±20|1|temperature not stated
+id_A|3|//33|1|continuous, TC 25 C
+id_tc100_A|3|//23|1|continuous, TC 100 C
+pd_tc25_W|3|//58|1|TC 25 C
+tj_max_C|3|-55//175|1|operating junction temperature
+theta_jc_K_W|3|//2.6|1|junction to case
+bvdss_V|4|60//|1|VGS 0 V, ID 1 mA
+vgs_th_V|4|2//4|1|VDS = VGS, ID 250 uA
+igss_nA|4|//100|1|VGS 20 V, VDS 0 V
+idss_uA|4|//1|1|VDS 60 V, VGS 0 V
+rds_on_mohm|4|/23/27|1|VGS 10 V, ID 4.5 A, TJ 25 C
+body_diode_vf_V|4|//1.2|1|IS 9 A, VGS 0 V, TJ 25 C
+ciss_pF|4|/420/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|4|/215/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|4|/16/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_nC|4|/8/|1|VDS 30 V, ID 9 A, VGS 0 V to 10 V
+qgs_nC|4|/2.3/|1|VDS 30 V, ID 9 A, VGS 0 V to 10 V
+qgd_nC|4|/2.1/|1|VDS 30 V, ID 9 A, VGS 0 V to 10 V
+td_on_ns|4|/7.85/|1|VDS 30 V, VGS 10 V, ID 4.5 A, RG 4.7 ohm
+tr_ns|4|/3.25/|1|VDS 30 V, VGS 10 V, ID 4.5 A, RG 4.7 ohm
+td_off_ns|4|/12.1/|1|VDS 30 V, VGS 10 V, ID 4.5 A, RG 4.7 ohm
+tf_ns|4|/3.95/|1|VDS 30 V, VGS 10 V, ID 4.5 A, RG 4.7 ohm
+trr_ns|4|/17.1/|1|IF 9 A, di/dt 100 A/us, VDD 48 V
+qrr_nC|4|/6.67/|1|IF 9 A, di/dt 100 A/us, VDD 48 V
+irrm_A|4|/0.8/|1|IF 9 A, di/dt 100 A/us, VDD 48 V
+idm_A|3|//132|1|pulsed, rated by junction to case
+idsm_A|3|//9|1|continuous, board at 25 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+idsm_100C_A|3|//6.7|1|continuous, board at 100 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+pdsm_W|3|//4.8|1|board at 25 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+theta_ja_10s_K_W|3|//31.3|1|junction to the board as the sheet names it (Rthj-pcb), mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+
+# STL38DN6F7AG
+file: lcsc/C5271110
+polarity: N
+package: ST_FLAT56_DUAL_WF
+pkg_page: 10
+revision: DS12506 - Rev 1, March 2018
+family: STMicroelectronics STL series STripFET F7 Power MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'ends': {(6, 170, 220): (('linear!', 0, 70), ('log!', 10, 1000))}, 'gate_at': 'VDS 30 V, ID 10 A', 'temp': '10/10', 'diode_t': (175, 25, -55), 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'cap_limit': 4.0, 'figures': {'cap': (6, 1, 'Capacitance (Figure 7)'), 'gate': (5, 7, 'Gate Charge (Figure 5)'), 'rds_t': (6, 4, 'On-Resistance vs. Temperature')}}
+vds_max_V|2|//60|1|temperature not stated
+vgs_max_V|2|//±20|1|temperature not stated
+id_A|2|//10|1|continuous, TC 25 C, limited by the package
+id_tc100_A|2|//10|1|continuous, TC 100 C, limited by the package
+idm_A|2|//40|1|pulsed
+pd_tc25_W|2|//57.7|1|TC 25 C
+eas_J|2|//50|0.001|single pulse
+tj_max_C|2|-55//175|1|operating junction temperature
+theta_jc_K_W|2|//2.6|1|junction to case
+bvdss_V|3|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|2//4|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 20 V, VDS 0 V
+idss_uA|3|//1|1|VDS 60 V, VGS 0 V
+idss_125C_uA|3|//100|1|VDS 60 V, VGS 0 V, TJ 125 C
+rds_on_mohm|3|/24/27|1|VGS 10 V, ID 5 A, TJ 25 C
+body_diode_vf_V|3|//1.3|1|IS 10 A, VGS 0 V, TJ 25 C
+trr_ns|4|/21.5/|1|ISD 10 A, di/dt 100 A/us, VDS 48 V
+qrr_nC|4|/8.5/|1|ISD 10 A, di/dt 100 A/us, VDS 48 V
+ciss_pF|3|/380/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/320/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/7.9/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|3|/7.9/|1|VDS 30 V, ID 10 A, VGS 0 V to 10 V
+qgs_nC|3|/2.9/|1|VDS 30 V, ID 10 A, VGS 0 V to 10 V
+qgd_nC|3|/2.4/|1|VDS 30 V, ID 10 A, VGS 0 V to 10 V
+td_on_ns|3|/12/|1|VDS 30 V, VGS 10 V, ID 5 A, RG 4.7 ohm
+tr_ns|3|/9/|1|VDS 30 V, VGS 10 V, ID 5 A, RG 4.7 ohm
+td_off_ns|3|/16/|1|VDS 30 V, VGS 10 V, ID 5 A, RG 4.7 ohm
+tf_ns|3|/5/|1|VDS 30 V, VGS 10 V, ID 5 A, RG 4.7 ohm
+ias_A|2|//10|1|repetitive or single pulse
+theta_ja_10s_K_W|2|//32|1|junction to the board as the sheet names it (Rthj-pcb), mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+
+# STL40DN3LLH5
+file: lcsc/C2688590
+polarity: N
+package: ST_FLAT56_DUAL_WF
+pkg_page: 12
+revision: DocID18416 Rev 7, October 2016
+family: STMicroelectronics STL series STripFET H5 Power MOSFET
+ambiguity: document|qrr_nC irrm_A|p. 5 prints a recovery charge of 1 nC and a recovery current of 8.1 A beside 16.2 ns; the triangle of 16.2 ns and 1 A is 8.1 nC, so the two numbers stand in each other's rows|8.1 nC and 1 A
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'rules': True, 'ends': {(7, 190, 190): (('linear!', 0, 8), ('linear!', 0, 14)), (7, 420, 190): (('linear!', 0, 30), ('linear!', 10, 910)), (7, 425, 390): (('linear!', -50, 175), ('linear!', 0.4, 2))}, 'temp': '10/5.5', 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'gate_at': 'VDS 15 V, ID 11 A', 'ribbons': 'centre', 'figures': {'gate': (7, 0, 'Gate charge vs gate-source voltage (Figure 8)'), 'cap': (7, 1, 'Capacitance variations (Figure 9)'), 'rds_t': (7, 3, 'Normalized on-resistance vs temperature (Figure 11)')}}
+vds_max_V|3|//30|1|temperature not stated
+vgs_max_V|3|//±22|1|temperature not stated
+id_A|3|//40|1|continuous, TC 25 C
+id_tc100_A|3|//28|1|continuous, TC 100 C
+idm_A|3|//160|1|pulsed, rated by junction to case
+pd_tc25_W|3|//50|1|TC 25 C
+tj_max_C|3|-55//175|1|operating junction temperature
+theta_jc_K_W|3|//3.0|1|junction to case
+bvdss_V|4|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|4|1/1.5/|1|VDS = VGS, ID 250 uA
+igss_nA|4|//100|1|VGS 22 V, VDS 0 V
+idss_uA|4|//1|1|VDS 30 V, VGS 0 V
+idss_125C_uA|4|//10|1|VDS 30 V, VGS 0 V, TJ 125 C
+rds_on_10V_mohm|4|/0.016/0.018|1000|VGS 10 V, ID 5.5 A, TJ 25 C
+rds_on_mohm|4|/0.02/0.025|1000|VGS 4.5 V, ID 5.5 A, TJ 25 C
+body_diode_vf_V|5|//1.1|1|IS 11 A, VGS 0 V, TJ 25 C
+ciss_pF|4|/475/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|4|/97/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|4|/19/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|4|/4.5/|1|VDS 15 V, ID 11 A, VGS 4.5 V
+qgs_nC|4|/1.7/|1|VDS 15 V, ID 11 A, VGS 4.5 V
+qgd_nC|4|/1.9/|1|VDS 15 V, ID 11 A, VGS 4.5 V
+td_on_ns|4|/4/|1|VDS 15 V, VGS 10 V, ID 11 A, RG 4.7 ohm
+tr_ns|4|/22/|1|VDS 15 V, VGS 10 V, ID 11 A, RG 4.7 ohm
+td_off_ns|4|/13/|1|VDS 15 V, VGS 10 V, ID 11 A, RG 4.7 ohm
+tf_ns|4|/2.8/|1|VDS 15 V, VGS 10 V, ID 11 A, RG 4.7 ohm
+trr_ns|5|/16.2/|1|IF 11 A, di/dt 100 A/us, VDD 25 V, TJ 150 C
+qrr_nC|5|/8.1/|1|IF 11 A, di/dt 100 A/us, VDD 25 V, TJ 150 C (printed in the row of the recovery current)
+irrm_A|5|/1/|1|IF 11 A, di/dt 100 A/us, VDD 25 V, TJ 150 C (printed in the row of the recovery charge)
+idsm_A|3|//11|1|continuous, board at 25 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+idsm_100C_A|3|//7|1|continuous, board at 100 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+pdsm_W|3|//4.7|1|board at 25 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+theta_ja_10s_K_W|3|//32|1|junction to the board as the sheet names it (Rthj-pcb), mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+
+# STL50DN6F7
+file: lcsc/C967638
+polarity: N
+package: ST_FLAT56_DUAL_R
+pkg_page: 11
+revision: DocID028132 Rev 2, November 2015
+family: STMicroelectronics STL series STripFET F7 Power MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'ends': {(5, 220, 555): (('linear!', 0, 25), ('linear!', 0, 14)), (6, 220, 170): (('log!', 0.1, 100), ('log!', 1, 10000.0)), (6, 220, 370): (('linear!', -75, 175), ('linear!', 0.6, 2))}, 'diode_t': (None,), 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'temp': '10/7.5', 'gate_at': 'VDS 30 V, ID 15 A', 'figures': {'gate': (5, 4, 'Gate Charge'), 'cap': (6, 0, 'Capacitance (Figure 8)'), 'rds_t': (6, 2, 'On-Resistance vs. Temperature (Figure 10)')}}
+vds_max_V|3|//60|1|temperature not stated
+vgs_max_V|3|//±20|1|temperature not stated
+id_A|3|//57|1|continuous, TC 25 C
+id_tc100_A|3|//41|1|continuous, TC 100 C
+tj_max_C|3|-55//175|1|operating junction temperature
+theta_jc_K_W|3|//2.4|1|junction to case
+bvdss_V|4|60//|1|VGS 0 V, ID 1 mA
+vgs_th_V|4|2//4|1|VDS = VGS, ID 250 uA
+igss_nA|4|//100|1|VGS 20 V, VDS 0 V
+idss_uA|4|//1|1|VDS 60 V, VGS 0 V
+rds_on_mohm|4|/9/11|1|VGS 10 V, ID 7.5 A, TJ 25 C
+body_diode_vf_V|4|//1.2|1|IS 15 A, VGS 0 V, TJ 25 C
+ciss_pF|4|/1035/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|4|/450/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|4|/53/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_nC|4|/17/|1|VDS 30 V, ID 15 A, VGS 10 V
+qgs_nC|4|/5.7/|1|VDS 30 V, ID 15 A, VGS 10 V
+qgd_nC|4|/5.7/|1|VDS 30 V, ID 15 A, VGS 10 V
+td_on_ns|4|/14.5/|1|VDS 30 V, VGS 10 V, ID 7.5 A, RG 4.7 ohm
+tr_ns|4|/15.3/|1|VDS 30 V, VGS 10 V, ID 7.5 A, RG 4.7 ohm
+td_off_ns|4|/19.4/|1|VDS 30 V, VGS 10 V, ID 7.5 A, RG 4.7 ohm
+tf_ns|4|/8/|1|VDS 30 V, VGS 10 V, ID 7.5 A, RG 4.7 ohm
+trr_ns|4|/26.8/|1|IF 15 A, di/dt 100 A/us, VDD 48 V
+qrr_nC|4|/14.2/|1|IF 15 A, di/dt 100 A/us, VDD 48 V
+irrm_A|4|/1.06/|1|IF 15 A, di/dt 100 A/us, VDD 48 V
+idm_A|3|//228|1|pulsed, rated by junction to case
+pd_tc25_W|3|//62.5|1|TC 25 C
+idsm_A|3|//15|1|continuous, board at 25 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+idsm_100C_A|3|//11|1|continuous, board at 100 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+pdsm_W|3|//4.8|1|board at 25 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+theta_ja_10s_K_W|3|//31.3|1|junction to the board as the sheet names it (Rthj-pcb), mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+
+# STL52DN4LF7AG
+file: lcsc/C5271109
+polarity: N
+package: ST_FLAT56_DUAL_WF
+pkg_page: 12
+revision: DocID029278 Rev 4, December 2017
+family: STMicroelectronics STL series STripFET F7 Power MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'ends': {(6, 180, 610): (('linear!', 0, 10), ('linear!', 0, 12)), (7, 180, 180): (('linear!', 0, 50), ('log!', 10, 1000)), (7, 180, 390): (('linear!', -75, 225), ('linear!', 0, 2.5))}, 'diode_t': (None,), 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'temp': '10/6', 'gate_at': 'VDS 20 V, ID 12 A', 'figures': {'gate': (6, 4, 'Gate Charge (Figure 6)'), 'cap': (7, 0, 'Capacitance (Figure 8)'), 'rds_t': (7, 2, 'On-Resistance vs. Temperature')}}
+vds_max_V|3|//40|1|temperature not stated
+vgs_max_V|3|//±20|1|temperature not stated
+id_A|3|//18|1|continuous, TC 25 C, limited by the package
+id_tc100_A|3|//18|1|continuous, TC 100 C, limited by the package
+pd_tc25_W|3|//65|1|TC 25 C
+tj_max_C|3|-55//175|1|operating junction temperature
+theta_jc_K_W|3|//2.3|1|junction to case
+bvdss_V|4|40//|1|VGS 0 V, ID 1 mA
+vgs_th_V|4|1.5//2.5|1|VDS = VGS, ID 250 uA
+igss_nA|4|//100|1|VGS 20 V, VDS 0 V
+idss_uA|4|//10|1|VDS 40 V, VGS 0 V
+rds_on_mohm|4|/9/16|1|VGS 10 V, ID 6 A, TJ 25 C
+rds_on_4V5_mohm|4|/12/20|1|VGS 4.5 V, ID 6 A, TJ 25 C
+body_diode_vf_V|5|//1.3|1|IS 12 A, VGS 0 V, TJ 25 C
+ciss_pF|4|/500/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|4|/140/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|4|/20/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|4|/9.4/|1|VDS 20 V, ID 12 A, VGS 0 V to 10 V
+qgs_nC|4|/1.6/|1|VDS 20 V, ID 12 A, VGS 0 V to 10 V
+qgd_nC|4|/2/|1|VDS 20 V, ID 12 A, VGS 0 V to 10 V
+td_on_ns|4|/6.5/|1|VDS 32 V, VGS 10 V, ID 6 A, RG 4.7 ohm
+tr_ns|4|/5/|1|VDS 32 V, VGS 10 V, ID 6 A, RG 4.7 ohm
+td_off_ns|4|/48/|1|VDS 32 V, VGS 10 V, ID 6 A, RG 4.7 ohm
+tf_ns|4|/14.5/|1|VDS 32 V, VGS 10 V, ID 6 A, RG 4.7 ohm
+trr_ns|5|/18/|1|IF 12 A, di/dt 100 A/us, VDD 32 V
+qrr_nC|5|/7.5/|1|IF 12 A, di/dt 100 A/us, VDD 32 V
+irrm_A|5|/0.8/|1|IF 12 A, di/dt 100 A/us, VDD 32 V
+is_A|5|//18|1|continuous body diode current
+idm_A|3|//72|1|pulsed
+ism_A|5|//72|1|pulsed body diode current
+theta_ja_10s_K_W|3|//32|1|junction to the board as the sheet names it (Rthj-pcb), mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+
+# STL56N3LLH5
+file: lcsc/C5271121
+polarity: N
+package: ST_FLAT56_SR
+pkg_page: 12
+revision: DocID18415 Rev 5, July 2014
+family: STMicroelectronics STL series STripFET H5 Power MOSFET
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+vds_max_V|3|//30|1|temperature not stated
+vgs_max_V|3|-20//22|1|the negative limit is 20 V
+id_A|3|//56|1|continuous, TC 25 C
+id_tc100_A|3|//37|1|continuous, TC 100 C
+idsm_A|3|//15|1|continuous, board at 25 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+pd_tc25_W|3|//62.5|1|TC 25 C
+pdsm_W|3|//4|1|board at 25 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+eas_J|3|//150|0.001|single pulse
+tj_max_C|3|-55//150|1|operating junction temperature
+theta_jc_K_W|3|//2|1|junction to case
+bvdss_V|4|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|4|1//2.5|1|VDS = VGS, ID 250 uA
+igss_nA|4|//100|1|VGS +22 V and -20 V, VDS 0 V
+idss_uA|4|//1|1|VDS 30 V, VGS 0 V
+idss_125C_uA|4|//10|1|VDS 30 V, VGS 0 V, TJ 125 C
+rds_on_10V_mohm|4|/0.0076/0.009|1000|VGS 10 V, ID 7.5 A, TJ 25 C
+rds_on_mohm|4|/0.0099/0.0112|1000|VGS 4.5 V, ID 7.5 A, TJ 25 C
+body_diode_vf_V|5|//1.1|1|IS 15 A, VGS 0 V, TJ 25 C
+ciss_pF|4|/950/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|4|/193/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|4|/27/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|4|/6.5/10|1|VDS 15 V, ID 15 A, VGS 4.5 V
+qgs_nC|4|/3.3/|1|VDS 15 V, ID 15 A, VGS 4.5 V
+qgd_nC|4|/2.4/|1|VDS 15 V, ID 15 A, VGS 4.5 V
+td_on_ns|5|/10.8/|1|VDS 15 V, VGS 10 V, ID 7.5 A, RG 4.7 ohm
+tr_ns|5|/15.6/|1|VDS 15 V, VGS 10 V, ID 7.5 A, RG 4.7 ohm
+td_off_ns|5|/14.2/|1|VDS 15 V, VGS 10 V, ID 7.5 A, RG 4.7 ohm
+tf_ns|5|/6/|1|VDS 15 V, VGS 10 V, ID 7.5 A, RG 4.7 ohm
+trr_ns|5|/20/36|1|IF 15 A, di/dt 100 A/us, VDD 25 V, TJ 150 C
+qrr_nC|5|/10/18|1|IF 15 A, di/dt 100 A/us, VDD 25 V, TJ 150 C
+irrm_A|5|/1/|1|IF 15 A, di/dt 100 A/us, VDD 25 V, TJ 150 C
+rg_ohm|4|/1.7/2.5|1|f 1 MHz
+is_A|5|//56|1|continuous body diode current
+idm_A|3|//224|1|pulsed, rated by junction to case
+idsm_100C_A|3|//10|1|continuous, board at 100 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+theta_ja_10s_K_W|3|//31.3|1|junction to the board as the sheet names it (Rthj-pcb), mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+ism_A|5|//224|1|pulsed body diode current
+
+# STL64DN4F7AG
+file: lcsc/C3279584
+polarity: N
+package: ST_FLAT56_DUAL_WF
+pkg_page: 11
+revision: DS12592 - Rev 3, June 2018
+family: STMicroelectronics STL series STripFET F7 Power MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'ends': {(5, 170, 430): (('linear!', 0, 50), ('log!', 10, 10000.0))}, 'temp': '10/20', 'diode_t': (150, 25, -50), 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'gate_at': 'VDS 20 V, ID 40 A', 'figures': {'cap': (5, 4, 'Capacitance (Figure 7)'), 'gate': (5, 1, 'Gate Charge (Figure 5)'), 'rds_t': (5, 5, 'On-Resistance vs. Temperature')}}
+vds_max_V|2|//40|1|temperature not stated
+vgs_max_V|2|//±20|1|temperature not stated
+id_A|2|//40|1|continuous, TC 25 C, limited by the package
+id_tc100_A|2|//40|1|continuous, TC 100 C, limited by the package
+idm_A|2|//240|1|10 us pulse
+pd_tc25_W|2|//57|1|TC 25 C
+tj_max_C|2|-55//175|1|operating junction temperature
+theta_jc_K_W|2|//2.6|1|junction to case
+bvdss_V|3|40//|1|VGS 0 V, ID 1 mA
+vgs_th_V|3|2//4|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 20 V, VDS 0 V
+idss_uA|3|//1|1|VDS 40 V, VGS 0 V
+rds_on_mohm|3|/7.0/8.5|1|VGS 10 V, ID 20 A, TJ 25 C
+body_diode_vf_V|3|//1.3|1|IS 40 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/637/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/240/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/26/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|3|/9.8/|1|VDS 20 V, ID 40 A, VGS 0 V to 10 V
+qgs_nC|3|/3.8/|1|VDS 20 V, ID 40 A, VGS 0 V to 10 V
+qgd_nC|3|/3.1/|1|VDS 20 V, ID 40 A, VGS 0 V to 10 V
+td_on_ns|3|/18.8/|1|VDS 20 V, VGS 10 V, ID 20 A, RG 4.7 ohm
+tr_ns|3|/102.6/|1|VDS 20 V, VGS 10 V, ID 20 A, RG 4.7 ohm
+td_off_ns|3|/21.4/|1|VDS 20 V, VGS 10 V, ID 20 A, RG 4.7 ohm
+tf_ns|3|/13.3/|1|VDS 20 V, VGS 10 V, ID 20 A, RG 4.7 ohm
+trr_ns|3|/27.5/|1|IF 40 A, di/dt 100 A/us, VDD 32 V
+qrr_nC|3|/17.3/|1|IF 40 A, di/dt 100 A/us, VDD 32 V
+irrm_A|3|/1.4/|1|IF 40 A, di/dt 100 A/us, VDD 32 V
+theta_ja_10s_K_W|2|//32|1|junction to the board as the sheet names it (Rthj-pcb), mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+
+# STL76DN4LF7AG
+file: lcsc/C3289545
+polarity: N
+package: ST_FLAT56_DUAL_WF
+pkg_page: 12
+revision: DocID029186 Rev 5, July 2017
+family: STMicroelectronics STL series STripFET F7 Power MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'ends': {(6, 180, 610): (('linear!', 0, 20), ('linear!', 0, 12)), (7, 180, 180): (('linear!', 0, 50), ('log!', 10, 10000.0)), (7, 180, 390): (('linear!', -75, 225), ('linear!', 0, 2.5))}, 'diode_t': (None,), 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'temp': '10/10', 'gate_at': 'VDS 20 V, ID 20 A', 'figures': {'gate': (6, 4, 'Gate Charge (Figure 6)'), 'cap': (7, 0, 'Capacitance (Figure 8)'), 'rds_t': (7, 2, 'On-Resistance vs. Temperature')}}
+vds_max_V|3|//40|1|temperature not stated
+vgs_max_V|3|//±20|1|temperature not stated
+id_A|3|//40|1|continuous, TC 25 C, limited by the package
+id_tc100_A|3|//40|1|continuous, TC 100 C, limited by the package
+idm_A|3|//160|1|pulsed
+pd_tc25_W|3|//71|1|TC 25 C
+tj_max_C|3|-55//175|1|operating junction temperature
+theta_jc_K_W|3|//2.1|1|junction to case
+bvdss_V|4|40//|1|VGS 0 V, ID 1 mA
+vgs_th_V|4|1.5//2.5|1|VDS = VGS, ID 250 uA
+igss_nA|4|//100|1|VGS 20 V, VDS 0 V
+idss_uA|4|//10|1|VDS 40 V, VGS 0 V
+rds_on_mohm|4|/5/6|1|VGS 10 V, ID 10 A, TJ 25 C
+rds_on_4V5_mohm|4|/7/12|1|VGS 4.5 V, ID 10 A, TJ 25 C
+body_diode_vf_V|5|//1.3|1|IS 40 A, VGS 0 V, TJ 25 C
+ciss_pF|4|/956/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|4|/241/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|4|/28/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|4|/17/|1|VDS 20 V, ID 20 A, VGS 0 V to 10 V
+qgs_nC|4|/3.2/|1|VDS 20 V, ID 20 A, VGS 0 V to 10 V
+qgd_nC|4|/4.3/|1|VDS 20 V, ID 20 A, VGS 0 V to 10 V
+td_on_ns|4|/9/|1|VDS 32 V, VGS 10 V, ID 10 A, RG 4.7 ohm
+tr_ns|4|/4.3/|1|VDS 32 V, VGS 10 V, ID 10 A, RG 4.7 ohm
+td_off_ns|4|/39/|1|VDS 32 V, VGS 10 V, ID 10 A, RG 4.7 ohm
+tf_ns|4|/10/|1|VDS 32 V, VGS 10 V, ID 10 A, RG 4.7 ohm
+trr_ns|5|/27/|1|IF 20 A, di/dt 100 A/us, VDD 32 V
+qrr_nC|5|/19.5/|1|IF 20 A, di/dt 100 A/us, VDD 32 V
+irrm_A|5|/1.4/|1|IF 20 A, di/dt 100 A/us, VDD 32 V
+is_A|5|//40|1|continuous body diode current
+ism_A|5|//160|1|pulsed body diode current
+theta_ja_10s_K_W|3|//32|1|junction to the board as the sheet names it (Rthj-pcb), mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+
+# STL7DN6LF3
+file: lcsc/C5271141
+polarity: N
+package: ST_FLAT56_DUAL_WF_R
+pkg_page: 14
+revision: DocID023010 Rev 4, February 2015
+family: STMicroelectronics STL series STripFET F3 Power MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'rules': True, 'ends': {(7, 190, 195): (('linear!', 0, 12), ('linear!', 0, 12)), (7, 420, 190): (('linear!', 0, 60), ('log!', 10, 1000)), (7, 425, 400): (('linear!', -75, 175), ('linear!', 0, 2.4))}, 'temp': '10/?', 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.', 'gate': 'The gate-charge figure on p. 7 was not read.'}, 'gate_at': 'VDS 30 V, ID 6.5 A', 'ribbons': 'centre', 'figures': {'cap': (7, 1, 'Capacitance variations (Figure 9)'), 'rds_t': (7, 3, 'Normalized on-resistance vs temperature (Figure 11)')}}
+vds_max_V|3|//60|1|temperature not stated
+vgs_max_V|3|//±20|1|temperature not stated
+id_tc100_A|3|//16|1|continuous, TC 100 C
+id_A|3|//20|1|continuous, TC 25 C, limited by the bonding
+pd_tc25_W|3|//52|1|TC 25 C
+eas_J|3|//190|0.001|single pulse
+tj_max_C|3|-55//175|1|operating junction temperature
+is_A|5|//6.5|1|continuous body diode current
+theta_jc_K_W|3|//2.9|1|junction to case
+bvdss_V|4|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|4|1//2.5|1|VDS = VGS, ID 250 uA
+igss_nA|4|//100|1|VGS 20 V, VDS 0 V
+idss_uA|4|//1|1|VDS 60 V, VGS 0 V
+rds_on_mohm|4|/35/43|1|VGS 10 V, ID 3 A, TJ 25 C
+rds_on_5V_mohm|4|/48/60|1|VGS 5 V, ID 3 A, TJ 25 C
+body_diode_vf_V|5|//1.3|1|IS 6.5 A, VGS 0 V, TJ 25 C
+ciss_pF|4|/432/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|4|/93/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|4|/10.5/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|4|/8.7/|1|VDS 30 V, ID 6.5 A, VGS 10 V
+qgs_nC|4|/1.9/|1|VDS 30 V, ID 6.5 A, VGS 10 V
+qgd_nC|4|/1.9/|1|VDS 30 V, ID 6.5 A, VGS 10 V
+td_on_ns|4|/6.7/|1|VDS 30 V, VGS 10 V, ID 3 A, RG 4.7 ohm
+tr_ns|4|/10.4/|1|VDS 30 V, VGS 10 V, ID 3 A, RG 4.7 ohm
+td_off_ns|4|/32.4/|1|VDS 30 V, VGS 10 V, ID 3 A, RG 4.7 ohm
+tf_ns|4|/5.4/|1|VDS 30 V, VGS 10 V, ID 3 A, RG 4.7 ohm
+trr_ns|5|/24/|1|IF 6.5 A, di/dt 100 A/us, VDD 48 V, TJ 150 C
+qrr_nC|5|/23.3/|1|IF 6.5 A, di/dt 100 A/us, VDD 48 V, TJ 150 C
+irrm_A|5|/1.94/|1|IF 6.5 A, di/dt 100 A/us, VDD 48 V, TJ 150 C
+rg_ohm|4|/6.3/|1|f 1 MHz
+idm_A|3|//26|1|pulsed, rated by junction to board
+idsm_A|3|//6.5|1|continuous, board at 25 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+idsm_100C_A|3|//4.6|1|continuous, board at 100 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+pdsm_W|3|//4.3|1|board at 25 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+ism_A|5|//26|1|pulsed body diode current
+ias_A|3|//6.5|1|single pulse
+theta_ja_10s_K_W|3|//35|1|junction to the board as the sheet names it (Rthj-pcb), mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+
+# STL8DN10LF3
+file: lcsc/C2971879
+polarity: N
+package: ST_FLAT56_DUAL_WF
+pkg_page: 11
+revision: DocID023009 Rev 8, June 2016
+family: STMicroelectronics STL series STripFET F3 Power MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'ends': {(7, 230, 170): (('linear!', 0, 100), ('log!', 10, 10000.0)), (7, 230, 370): (('linear!', -75, 175), ('linear!', 0, 2.4))}, 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.', 'gate': 'The gate-charge figure on p. 6 was not read.', 'cap': 'The capacitance curves on p. 7 were not told apart from the grid.'}, 'temp': '10/4', 'figures': {'rds_t': (7, 2, 'On-Resistance vs. Temperature')}}
+vds_max_V|3|//100|1|temperature not stated
+vgs_max_V|3|//±20|1|temperature not stated
+id_A|3|//20|1|continuous, TC 25 C, limited by the package
+id_tc100_A|3|//20|1|continuous, TC 100 C, limited by the package
+pd_tc25_W|3|//70|1|TC 25 C
+eas_J|3|//190|0.001|single pulse
+tj_max_C|3|-55//175|1|operating junction temperature
+theta_jc_K_W|3|//2.1|1|junction to case
+bvdss_V|4|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|4|1//3|1|VDS = VGS, ID 250 uA
+igss_nA|4|//100|1|VGS 20 V, VDS 0 V
+idss_uA|4|//1|1|VDS 100 V, VGS 0 V
+rds_on_mohm|4|/25/35|1|VGS 10 V, ID 4 A, TJ 25 C
+rds_on_5V_mohm|4|/40/50|1|VGS 5 V, ID 4 A, TJ 25 C
+body_diode_vf_V|5|//1.3|1|IS 7.8 A, VGS 0 V, TJ 25 C
+ciss_pF|4|/970/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|4|/115/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|4|/11.5/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|4|/20.5/|1|VDS 50 V, ID 7.8 A, VGS 10 V
+qgs_nC|4|/4/|1|VDS 50 V, ID 7.8 A, VGS 10 V
+qgd_nC|4|/5/|1|VDS 50 V, ID 7.8 A, VGS 10 V
+td_on_ns|4|/8.7/|1|VDS 50 V, VGS 10 V, ID 7.8 A, RG 4.7 ohm
+tr_ns|4|/9.6/|1|VDS 50 V, VGS 10 V, ID 7.8 A, RG 4.7 ohm
+td_off_ns|4|/50.6/|1|VDS 50 V, VGS 10 V, ID 7.8 A, RG 4.7 ohm
+tf_ns|4|/5.2/|1|VDS 50 V, VGS 10 V, ID 7.8 A, RG 4.7 ohm
+trr_ns|5|/42.5/|1|IF 7.8 A, di/dt 100 A/us, VDD 48 V, TJ 150 C
+qrr_nC|5|/87/|1|IF 7.8 A, di/dt 100 A/us, VDD 48 V, TJ 150 C
+irrm_A|5|/4.08/|1|IF 7.8 A, di/dt 100 A/us, VDD 48 V, TJ 150 C
+rg_ohm|4|/3.65/|1|f 1 MHz
+is_A|5|//7.8|1|continuous body diode current
+idm_A|3|//31.2|1|pulsed, rated by junction to board
+idsm_A|3|//7.8|1|continuous, board at 25 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+idsm_100C_A|3|//5.5|1|continuous, board at 100 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+pdsm_W|3|//4.3|1|board at 25 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+theta_ja_10s_K_W|3|//35|1|junction to the board as the sheet names it (Rthj-pcb), mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+ias_A|3|//7.8|1|single pulse
+ism_A|5|//31.2|1|pulsed body diode current
+
+# STL8DN6LF3
+file: lcsc/C2688725
+polarity: N
+package: ST_FLAT56_DUAL_WF_PLAIN
+pkg_page: 10
+revision: DS8667 - Rev 7, March 2020
+family: STMicroelectronics STL series STripFET F3 Power MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'rules': True, 'ends': {(6, 180, 220): (('linear!', 0, 16), ('linear!', 0, 12)), (6, 435, 220): (('linear!', 0, 60), ('log!', 10, 10000.0)), (6, 440, 430): (('linear!', -75, 175), ('linear!', 0, 2.4))}, 'temp': '10/?', 'diode_t': (175, 25, -55), 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'gate_at': 'VDS 30 V, ID 7.8 A', 'ribbons': 'centre', 'figures': {'gate': (6, 1, 'Gate charge vs. gate-source voltage (Figure 7)'), 'cap': (6, 2, 'Capacitance variations (Figure 8)'), 'rds_t': (6, 5, 'Normalized on-resistance vs. temperature (Figure 10)')}}
+vgs_max_V|2|//±20|1|temperature not stated
+vds_max_V|2|//60|1|temperature not stated
+id_A|2|//20|1|continuous, TC 25 C, limited by the bonding
+id_tc100_A|2|//20|1|continuous, TC 100 C
+idsm_A|2|//7.8|1|continuous, board at 25 C, mounted on 1 in2, 2 oz Cu board, t < 10 s
+pd_tc25_W|2|//65|1|TC 25 C
+pdsm_W|2|//4.3|1|board at 25 C, mounted on 1 in2, 2 oz Cu board, t < 10 s
+eas_J|2|//190|0.001|single pulse
+tj_max_C|2|-55//175|1|operating junction temperature
+theta_jc_K_W|2|//2.3|1|junction to case
+bvdss_V|3|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|1//2.5|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 20 V, VDS 0 V
+idss_uA|3|//1|1|VDS 60 V, VGS 0 V
+rds_on_mohm|3|/22.5/30|1|VGS 10 V, ID 4 A, TJ 25 C
+rds_on_5V_mohm|3|/30/44|1|VGS 5 V, ID 4 A, TJ 25 C
+body_diode_vf_V|4|//1.3|1|IS 7.8 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/668/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/144/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/14/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|3|/13/|1|VDS 30 V, ID 7.8 A, VGS 0 V to 10 V
+qgs_nC|3|/2.4/|1|VDS 30 V, ID 7.8 A, VGS 0 V to 10 V
+qgd_nC|3|/3/|1|VDS 30 V, ID 7.8 A, VGS 0 V to 10 V
+td_on_ns|3|/9/|1|VDS 30 V, VGS 10 V, ID 4 A, RG 4.7 ohm
+tr_ns|3|/7.7/|1|VDS 30 V, VGS 10 V, ID 4 A, RG 4.7 ohm
+td_off_ns|3|/32.5/|1|VDS 30 V, VGS 10 V, ID 4 A, RG 4.7 ohm
+tf_ns|3|/5/|1|VDS 30 V, VGS 10 V, ID 4 A, RG 4.7 ohm
+trr_ns|4|/30/|1|IF 7.8 A, di/dt 100 A/us, VDD 48 V, TJ 150 C
+qrr_nC|4|/35/|1|IF 7.8 A, di/dt 100 A/us, VDD 48 V, TJ 150 C
+irrm_A|4|/2.35/|1|IF 7.8 A, di/dt 100 A/us, VDD 48 V, TJ 150 C
+rg_ohm|3|/4/|1|f 1 MHz
+is_A|4|//7.8|1|continuous body diode current
+idm_A|2|//31.2|1|pulsed
+idsm_100C_A|2|//5.5|1|continuous, board at 100 C, mounted on 1 in2, 2 oz Cu board, t < 10 s
+theta_ja_10s_K_W|2|//35|1|junction to the board as the sheet names it (Rthj-pcb), mounted on 1 in2, 2 oz Cu board, t < 10 s
+ias_A|2|//7.8|1|single pulse
+ism_A|4|//31.2|1|pulsed body diode current
+
+# STL8DN6LF6AG
+file: lcsc/C2970156
+polarity: N
+package: ST_FLAT56_DUAL_WF_PLAIN_12
+pkg_page: 10
+revision: DS11120 - Rev 5, July 2021
+family: STMicroelectronics STL series STripFET F6 Power MOSFET
+dual: The sheet gives the power dissipation for one transistor in operation and does not say it of the thermal resistance.
+curves: {'ends': {(6, 170, 220): (('linear!', 0, 70), ('log!', 10, 10000.0))}, 'temp': '10/?', 'diode_t': (175, 25, -55), 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'gate_at': 'VDS 30 V, ID 9.6 A', 'figures': {'gate': (5, 7, 'Gate Charge (Figure 5)'), 'cap': (6, 1, 'Capacitance (Figure 7)'), 'rds_t': (6, 4, 'On-Resistance vs. Temperature')}}
+vds_max_V|2|//60|1|temperature not stated
+vgs_max_V|2|//±20|1|temperature not stated
+id_A|2|//32|1|continuous, TC 25 C
+id_tc100_A|2|//23|1|continuous, TC 100 C
+idm_A|2|//128|1|pulsed
+pd_tc25_W|2|//55|1|TC 25 C, one transistor in operation
+tj_max_C|2|-55//175|1|operating junction temperature
+theta_jc_K_W|2|//2.7|1|junction to case
+eas_J|2|//120|0.001|single pulse
+bvdss_V|3|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|1//2.5|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 20 V, VDS 0 V
+idss_uA|3|//1|1|VDS 60 V, VGS 0 V
+rds_on_mohm|3|/21/27|1|VGS 10 V, ID 9.6 A, TJ 25 C
+rds_on_4V5_mohm|3|/25/31|1|VGS 4.5 V, ID 9.6 A, TJ 25 C
+body_diode_vf_V|4|//1.3|1|IS 9.6 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/1340/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/90/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/60/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|3|/27/|1|VDS 30 V, ID 9.6 A, VGS 10 V
+qgs_nC|3|/4.6/|1|VDS 30 V, ID 9.6 A, VGS 10 V
+qgd_nC|3|/4.3/|1|VDS 30 V, ID 9.6 A, VGS 10 V
+td_on_ns|3|/9.6/|1|VDS 30 V, VGS 10 V, ID 12.5 A, RG 4.7 ohm
+tr_ns|3|/20/|1|VDS 30 V, VGS 10 V, ID 12.5 A, RG 4.7 ohm
+td_off_ns|3|/56/|1|VDS 30 V, VGS 10 V, ID 12.5 A, RG 4.7 ohm
+tf_ns|3|/7/|1|VDS 30 V, VGS 10 V, ID 12.5 A, RG 4.7 ohm
+trr_ns|4|/22.5/|1|IF 25 A, di/dt 100 A/us, VDD 48 V, TJ 25 C
+qrr_nC|4|/22.2/|1|IF 25 A, di/dt 100 A/us, VDD 48 V, TJ 25 C
+irrm_A|4|/2.0/|1|IF 25 A, di/dt 100 A/us, VDD 48 V, TJ 25 C
+is_A|4|//9.6|1|continuous body diode current
+idsm_A|2|//9.6|1|continuous, board at 25 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+idsm_100C_A|2|//6.8|1|continuous, board at 100 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+pdsm_W|2|//4.8|1|board at 25 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s, one transistor in operation
+theta_ja_10s_K_W|2|//31.3|1|junction to the board as the sheet names it (RthJB), mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+ias_A|2|//32|1|single pulse
+ism_A|4|//38|1|pulsed body diode current
+
+# STN1HNK60
+file: lcsc/C39303
+polarity: N
+package: ST_SOT223_OUTLINE
+pkg_page: 10
+revision: Rev. 3, February 2006
+family: STMicroelectronics STN series SuperMESH Power MOSFET
+ambiguity: document|qrr_nC|p. 3 prints the recovery charge as 240 uC typical beside 140 ns and 3.3 A, whose triangle is 0.23 uC|240 nC
+curves: {'ends': {(5, 426, 410): (('linear!', 0, 8), ('linear!', 0, 15)), (5, 189, 611): (('linear!', 0, 50), ('linear!', 0, 333.3333)), (6, 430, 210): (('linear!', -100, 200), ('linear!', 0.2, 2.6))}, 'diode_t': (None,), 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'temp': '10/0.5', 'gate_at': 'VDS 480 V, ID 1 A', 'cap_limit': 1.0, 'figures': {'gate': (5, 2, 'Gate Charge'), 'cap': (5, 4, 'Capacitance'), 'rds_t': (6, 1, 'On-Resistance vs. Temperature')}, 'accept': {'capacitance_vs_vds': 'the figure draws Coss rising again above 30 V'}}
+vds_max_V|2|//600|1|temperature not stated
+vgs_max_V|2|//±30|1|temperature not stated
+id_A|2|//0.4|1|continuous, TC 25 C
+id_tc100_A|2|//0.25|1|continuous, TC 100 C
+idm_A|2|//1.6|1|pulsed
+pd_tc25_W|2|//3.3|1|TC 25 C
+tj_max_C|2|-55//150|1|operating junction temperature
+ias_A|2|//1|1|single pulse
+eas_J|2|//25|0.001|single pulse
+bvdss_V|2|600//|1|VGS 0 V, ID 1 mA
+vgs_th_V|2|2.25/3/3.7|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 30 V, VDS 0 V
+idss_uA|2|//1|1|VDS 600 V (maximum rating), VGS 0 V
+idss_125C_uA|2|//50|1|VDS 600 V (maximum rating), VGS 0 V, TJ 125 C
+rds_on_mohm|2|/8/8.5|1000|VGS 10 V, ID 0.5 A, TJ 25 C
+gfs_S|3|/1/|1|VDS 15 V, ID 0.5 A
+body_diode_vf_V|3|//1.6|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/156/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/23.5/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/3.8/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|3|/7/10|1|VDS 480 V, ID 1 A, VGS 10 V
+qgs_nC|3|/1.1/|1|VDS 480 V, ID 1 A, VGS 10 V
+qgd_nC|3|/3.7/|1|VDS 480 V, ID 1 A, VGS 10 V
+td_on_ns|3|/6.5/|1|VDS 300 V, VGS 10 V, ID 0.5 A, RG 4.7 ohm
+tr_ns|3|/5/|1|VDS 300 V, VGS 10 V, ID 0.5 A, RG 4.7 ohm
+td_off_ns|3|/19/|1|VDS 300 V, VGS 10 V, ID 0.5 A, RG 4.7 ohm
+trr_ns|3|/140/|1|IF 1 A, di/dt 100 A/us, VDD 25 V, TJ 25 C
+qrr_nC|3|/240/|1|IF 1 A, di/dt 100 A/us, VDD 25 V, TJ 25 C (printed 240 uC)
+irrm_A|3|/3.3/|1|IF 1 A, di/dt 100 A/us, VDD 25 V, TJ 25 C
+is_A|3|//1|1|continuous body diode current
+theta_ja_10s_K_W|2|//37.87|1|junction to ambient, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+tf_ns|3|/25/|1|VDS 300 V, VGS 10 V, ID 0.5 A, RG 4.7 ohm (printed "tr Fall Time")
+ism_A|3|//4|1|pulsed body diode current
+
+# STN1NK80Z
+file: lcsc/C118277
+ambiguity: condition|pd_tc25_W theta_ja_K_W|p. 2 gives 2.5 W at TC 25 C, which is (150 - 25) / 50 K/W, the junction-to-ambient resistance|as printed; read it as a rating for TA 25 C, no junction-to-case resistance follows from it
+polarity: N
+package: ST_SOT223_OUTLINE
+pkg_page: 11
+revision: Rev. 3, January 2006
+family: STMicroelectronics STN series SuperMESH Power MOSFET
+curves: {'ends': {(5, 152, 562): (('linear!', 0, 12), ('linear!', 0, 15)), (5, 396, 562): (('linear!', 0, 50), ('linear!', 0, 500)), (6, 398, 160): (('linear!', -100, 200), ('linear!', 0, 3))}, 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'temp': '10/0.5', 'gate_at': 'VDS 640 V, ID 1.1 A', 'cap_limit': 1.0, 'figures': {'gate': (5, 4, 'Gate Charge vs Gate-source Voltage (Figure 11)'), 'cap': (5, 5, 'Capacitance Variations (Figure 14)'), 'rds_t': (6, 1, 'Normalized On Resistance vs Temperature (Figure 18)')}}
+vds_max_V|2|//800|1|temperature not stated
+vgs_max_V|2|//±30|1|temperature not stated
+id_A|2|//0.25|1|continuous, TC 25 C
+id_tc100_A|2|//0.16|1|continuous, TC 100 C
+idm_A|2|//5|1|pulsed
+pd_tc25_W|2|//2.5|1|TC 25 C
+tj_max_C|2|-55//150|1|operating junction temperature
+ias_A|2|//1|1|single pulse
+eas_J|2|//50|0.001|single pulse
+bvdss_V|3|800//|1|VGS 0 V, ID 1 mA
+vgs_th_V|3|3/3.75/4.5|1|VDS = VGS, ID 50 uA
+igss_nA|3|//10|1000|VGS 20 V, VDS 0 V
+idss_uA|3|//1|1|VDS 800 V (maximum rating), VGS 0 V
+idss_125C_uA|3|//50|1|VDS 800 V (maximum rating), VGS 0 V, TJ 125 C
+rds_on_mohm|3|/13/16|1000|VGS 10 V, ID 0.5 A, TJ 25 C
+gfs_S|3|/0.8/|1|VDS 15 V, ID 0.5 A
+body_diode_vf_V|3|//1.6|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/160/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/26/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/6.7/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|3|/7.7/|1|VDS 640 V, ID 1 A, VGS 10 V
+qgs_nC|3|/1.4/|1|VDS 640 V, ID 1 A, VGS 10 V
+qgd_nC|3|/4.5/|1|VDS 640 V, ID 1 A, VGS 10 V
+td_on_ns|3|/8/|1|VDS 400 V, VGS 10 V, ID 0.5 A, RG 4.7 ohm
+tr_ns|3|/30/|1|VDS 400 V, VGS 10 V, ID 0.5 A, RG 4.7 ohm
+td_off_ns|3|/22/|1|VDS 400 V, VGS 10 V, ID 0.5 A, RG 4.7 ohm
+tf_ns|3|/55/|1|VDS 400 V, VGS 10 V, ID 0.5 A, RG 4.7 ohm
+trr_ns|3|/365/|1|IF 1 A, di/dt 100 A/us, VDD 50 V, TJ 25 C
+qrr_nC|3|/802/|1|IF 1 A, di/dt 100 A/us, VDD 50 V, TJ 25 C
+irrm_A|3|/4.4/|1|IF 1 A, di/dt 100 A/us, VDD 50 V, TJ 25 C
+is_A|3|//1.0|1|continuous body diode current
+theta_ja_K_W|2|//50|1|junction to ambient, mounted on 1 in2 FR-4 board, 2 oz Cu
+co_tr_pF|3|/9.5/|1|constant capacitance with the same charging time, VGS 0 V, VDS 0 V to 640 V
+ism_A|3|//5|1|pulsed body diode current
+
+# STN3P6F6
+file: lcsc/C457494
+polarity: P
+package: ST_SOT223
+pkg_page: 11
+revision: DocID023758 Rev 5, October 2016
+family: STMicroelectronics STN series STripFET F6 Power MOSFET
+curves: {'ends': {(7, 190, 175): (('linear!', 0, 8), ('linear!', 0, 12)), (7, 429, 573): (('linear!', -55, 175), ('linear!', 0.4, 2.2))}, 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'temp': '10/?', 'gate_at': 'VDS 30 V, ID 3 A', 'figures': {'gate': (7, 1, 'Gate Charge'), 'cap': (7, 2, 'Capacitance (Figure 8)'), 'rds_t': (7, 5, 'On-Resistance vs. Temperature (Figure 11)')}}
+vds_max_V|3|//60|1|temperature not stated
+vgs_max_V|3|//±20|1|temperature not stated
+id_A|3|//3|1|continuous, board at 25 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+idm_A|3|//12|1|pulsed
+pd_W|3|//2.6|1|board at 25 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+tj_max_C|3|-55//175|1|operating junction temperature
+bvdss_V|4|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|4|2//4|1|VDS = VGS, ID 250 uA
+igss_nA|4|//100|1|VGS 20 V, VDS 0 V
+idss_uA|4|//1|1|VDS 60 V, VGS 0 V
+idss_125C_uA|4|//10|1|VDS 60 V, VGS 0 V, TJ 125 C
+rds_on_mohm|4|/0.13/0.16|1000|VGS 10 V, ID 1.5 A, TJ 25 C
+body_diode_vf_V|5|//1.1|1|IS 3 A, VGS 0 V, TJ 25 C
+ciss_pF|4|/340/|1|VDS 48 V, VGS 0 V, f 1 MHz
+coss_pF|4|/40/|1|VDS 48 V, VGS 0 V, f 1 MHz
+crss_pF|4|/20/|1|VDS 48 V, VGS 0 V, f 1 MHz
+qg_nC|4|/6.4/|1|VDS 48 V, ID 3 A, VGS 10 V
+qgs_nC|4|/1.7/|1|VDS 48 V, ID 3 A, VGS 10 V
+qgd_nC|4|/1.7/|1|VDS 48 V, ID 3 A, VGS 10 V
+td_on_ns|4|/6.4/|1|VDS 48 V, VGS 10 V, ID 1.5 A, RG 4.7 ohm
+tr_ns|4|/5.3/|1|VDS 48 V, VGS 10 V, ID 1.5 A, RG 4.7 ohm
+td_off_ns|4|/14/|1|VDS 48 V, VGS 10 V, ID 1.5 A, RG 4.7 ohm
+tf_ns|4|/3.7/|1|VDS 48 V, VGS 10 V, ID 1.5 A, RG 4.7 ohm
+trr_ns|5|/20/|1|IF 5 A, di/dt 100 A/us, VDD 16 V, TJ 150 C
+qrr_nC|5|/17.8/|1|IF 5 A, di/dt 100 A/us, VDD 16 V, TJ 150 C
+irrm_A|5|/1.8/|1|IF 5 A, di/dt 100 A/us, VDD 16 V, TJ 150 C
+is_A|5|//3|1|continuous body diode current
+id_100C_A|3|//2|1|continuous, board at 100 C, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+theta_ja_10s_K_W|3|//57|1|junction to the board as the sheet names it (Rthj-pcb), mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+ism_A|5|//12|1|pulsed body diode current
+
+# STN4NF20L
+file: lcsc/C183261
+polarity: N
+package: ST_SOT223_OUTLINE
+pkg_page: 10
+revision: Doc ID 17445 Rev 2, October 2010
+family: STMicroelectronics STN series STripFET II Power MOSFET
+ambiguity: figure|qg_nC qgs_nC qgd_nC|the table on p. 4 prints Qg 0.9, Qgs 2.6 and Qgd 6.9 nC, so that the total is less than its parts; the gate-charge figure on p. 7 reaches the plateau at 0.9 nC, leaves it 2.6 nC later and 10 V at 6.9 nC|the figure: 6.9 nC total, 0.9 nC gate-source, 2.6 nC gate-drain
+curves: {'ribbons': 'centre', 'skip': {'diode': 'The body-diode figure was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.', 'gate': 'No gate-charge figure of the sheet could be read.'}, 'temp': '10/?', 'gate_at': 'VDS 160 V, ID 1 A', 'figures': {'cap': (7, 0, 'Capacitance'), 'rds_t': (7, 1, 'On-Resistance vs. Temperature')}}
+vgs_max_V|3|//±20|1|temperature not stated
+id_A|3|//1|1|continuous, TC 25 C
+id_tc100_A|3|//0.63|1|continuous, TC 100 C
+idm_A|3|//4|1|pulsed
+tj_max_C|3|-55//150|1|operating junction temperature
+ias_A|3|//1|1|single pulse
+eas_J|3|//90|0.001|single pulse
+bvdss_V|4|200//|1|VGS 0 V, ID 1 mA
+vgs_th_V|4|1/2/3|1|VDS = VGS, ID 250 uA
+igss_nA|4|//100|1|VGS 20 V, VDS 0 V
+idss_uA|4|//1|1|VDS 200 V (maximum rating), VGS 0 V
+idss_125C_uA|4|//50|1|VDS 200 V (maximum rating), VGS 0 V, TJ 125 C
+rds_on_mohm|4|/1.1/1.5|1000|VGS 10 V, ID 0.5 A, TJ 25 C
+rds_on_5V_mohm|4|/1.13/1.55|1000|VGS 5 V, ID 0.5 A, TJ 25 C
+body_diode_vf_V|5|//1.6|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|4|/150/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|4|/30/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|4|/4/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|4|/6.9/|1|VDS 160 V, ID 1 A, VGS 10 V (printed in the row of Qgd)
+qgs_nC|4|/0.9/|1|VDS 160 V, ID 1 A, VGS 10 V (printed in the row of Qg)
+qgd_nC|4|/2.6/|1|VDS 160 V, ID 1 A, VGS 10 V (printed in the row of Qgs)
+trr_ns|5|/51/|1|IF 1 A, di/dt 100 A/us, VDD 60 V
+qrr_nC|5|/90/|1|IF 1 A, di/dt 100 A/us, VDD 60 V
+irrm_A|5|/3.5/|1|IF 1 A, di/dt 100 A/us, VDD 60 V
+rg_ohm|4|/5.5/|1|f 1 MHz
+is_A|5|//1|1|continuous body diode current
+vds_max_V|1|//200|1|temperature not stated
+pd_10s_W|3|//3.3|1|junction to ambient, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s; printed with TC 25 C
+theta_ja_10s_K_W|3|//38|1|junction to ambient, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+theta_ja_K_W|3|//62.5|1|junction to ambient, mounted on 1 in2 FR-4 board, 2 oz Cu, t > 10 s
+ism_A|5|//4|1|pulsed body diode current
+
+# STP55NF06
+file: lcsc/C10657
+polarity: N
+package: ST_TO220
+pkg_page: 8
+revision: March 2003
+family: STMicroelectronics STP series STripFET II Power MOSFET
+curves: {'ends': {(5, 186, 204): (('linear!', 0, 50), ('linear!', 0, 15)), (5, 426, 204): (('linear!', 0, 50), ('linear!', 0, 3000)), (5, 426, 420): (('linear!', -75, 175), ('linear!', 0, 2.5))}, 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'temp': '10/27.5', 'gate_at': 'VDS 48 V, ID 55 A', 'figures': {'gate': (5, 0, 'Gate Charge'), 'cap': (5, 1, 'Capacitance'), 'rds_t': (5, 3, 'Normalized on Resistance vs Temperature')}, 'accept': {'gate': 'its axis titles are drawn as lines, read by eye'}}
+vds_max_V|1|//60|1|temperature not stated
+vgs_max_V|1|//± 20|1|temperature not stated
+eas_J|1|//350|0.001|single pulse
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+is_A|1|//25|1|continuous body diode current
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2/3/4|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V
+idss_uA|2|//1|1|VDS 60 V (maximum rating), VGS 0 V
+idss_125C_uA|2|//10|1|VDS 60 V (maximum rating), VGS 0 V, TJ 125 C
+rds_on_mohm|2|/0.015/0.018|1000|VGS 10 V, ID 27.5 A, TJ 25 C
+gfs_S|2|/18/|1|VDS 15 V, ID 27.5 A
+body_diode_vf_V|3|//1.5|1|IS 55 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1530/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/300/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/105/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|3|/44.5/60|1|VDS 48 V, ID 55 A, VGS 10 V
+qgs_nC|3|/10.5/|1|VDS 48 V, ID 55 A, VGS 10 V
+qgd_nC|3|/17.5/|1|VDS 48 V, ID 55 A, VGS 10 V
+td_on_ns|3|/16/|1|VDS 30 V, VGS 10 V, ID 27.5 A, RG 4.7 ohm
+tr_ns|3|/8/|1|VDS 30 V, VGS 10 V, ID 27.5 A, RG 4.7 ohm
+trr_ns|3|/75/|1|IF 55 A, di/dt 100 A/us, VDD 30 V, TJ 150 C
+qrr_nC|3|/170/|1|IF 55 A, di/dt 100 A/us, VDD 30 V, TJ 150 C
+irrm_A|3|/4.5/|1|IF 55 A, di/dt 100 A/us, VDD 30 V, TJ 150 C
+theta_jc_K_W|2|//1.36|1|junction to case
+theta_ja_K_W|2|//62.5|1|junction to ambient
+td_off_ns|3|/36/|1|VDS 30 V, VGS 10 V, ID 27.5 A, RG 4.7 ohm
+tf_ns|3|/15/|1|VDS 30 V, VGS 10 V, ID 27.5 A, RG 4.7 ohm
+ism_A|3|//200|1|pulsed body diode current
+id_A|1|//50|1|continuous, TC 25 C
+id_tc100_A|1|//35|1|continuous, TC 100 C
+idm_A|1|//200|1|pulsed
+pd_tc25_W|1|//110|1|TC 25 C
+
+# STP55NF06L
+file: lcsc/C77582
+polarity: N
+package: ST_TO220
+pkg_page: 11
+revision: Rev 4, November 2006
+family: STMicroelectronics STP series STripFET II Power MOSFET
+curves: {'ends': {(7, 194, 197): (('linear!', 0, 50), ('linear!', 0, 10)), (7, 424, 197): (('linear!', 0, 50), ('linear!', 0, 2500))}, 'diode_t': (None,), 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.', 'rds_t': 'The on-resistance figure on p. 7 is labelled normalized and its axis runs from 5 to 29; it was left out.'}, 'temp': '10/27.5', 'gate_at': 'VDS 48 V, ID 55 A', 'figures': {'gate': (7, 0, 'Gate Charge'), 'cap': (7, 1, 'Capacitance')}}
+vds_max_V|3|//60|1|temperature not stated
+vgs_max_V|3|//±16|1|temperature not stated
+id_A|3|//55|1|continuous, TC 25 C
+id_tc100_A|3|//39|1|continuous, TC 100 C
+idm_A|3|//220|1|pulsed
+pd_tc25_W|3|//95|1|TC 25 C
+eas_J|3|//300|0.001|single pulse
+tj_max_C|3|-55//175|1|operating junction temperature
+theta_jc_K_W|3|//1.58|1|junction to case
+theta_ja_K_W|3|//62.5|1|junction to ambient
+bvdss_V|4|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|4|1/1.7/|1|VDS = VGS, ID 250 uA
+igss_nA|4|//100|1|VGS 16 V, VDS 0 V
+idss_uA|4|//1|1|VDS 60 V (maximum rating), VGS 0 V
+rds_on_mohm|4|/0.016/0.020|1000|VGS 5 V, ID 27.5 A, TJ 25 C
+body_diode_vf_V|5|//1.6|1|IS 55 A, VGS 0 V, TJ 25 C
+td_on_ns|5|/20/|1|VDS 30 V, VGS 4.5 V, ID 27.5 A, RG 4.7 ohm
+tr_ns|5|/100/|1|VDS 30 V, VGS 4.5 V, ID 27.5 A, RG 4.7 ohm
+td_off_ns|5|/40/|1|VDS 30 V, VGS 4.5 V, ID 27.5 A, RG 4.7 ohm
+tf_ns|5|/20/|1|VDS 30 V, VGS 4.5 V, ID 27.5 A, RG 4.7 ohm
+trr_ns|5|/80/|1|IF 55 A, di/dt 100 A/us, VDD 30 V, TJ 150 C
+qrr_nC|5|/200/|1|IF 55 A, di/dt 100 A/us, VDD 30 V, TJ 150 C
+irrm_A|5|/5/|1|IF 55 A, di/dt 100 A/us, VDD 30 V, TJ 150 C
+is_A|5|//12|1|continuous body diode current
+idss_125C_uA|4|//10|1|VDS 60 V (maximum rating), VGS 0 V, TJ 125 C
+gfs_S|4|/30/|1|VDS 15 V, ID 27.5 A
+ciss_pF|4|/1700/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|4|/300/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|4|/105/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qgs_nC|4|/7/|1|VDS 48 V, ID 55 A, VGS 4.5 V
+qgd_nC|4|/10/|1|VDS 48 V, ID 55 A, VGS 4.5 V
+qg_nC|4|/27/37|1|VDS 48 V, ID 55 A, VGS 4.5 V
+rds_on_10V_mohm|4|/0.014/0.018|1000|VGS 10 V, ID 27.5 A, TJ 25 C
+
+# STP75NF75
+file: lcsc/C13678
+polarity: N
+package: ST_TO220
+pkg_page: 11
+revision: Rev 8, February 2007
+family: STMicroelectronics STP series STripFET II Power MOSFET
+curves: {'ends': {(7, 195, 393): (('linear!', 0, 150), ('linear!', 0, 15)), (7, 424, 393): (('linear!', 0, 50), ('linear!', 0, 10000)), (7, 427, 589): (('linear!', -75, 175), ('linear!', 0.2, 2.2))}, 'diode_t': (None,), 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'temp': '10/40', 'gate_at': 'VDS 60 V, ID 80 A', 'figures': {'rds_t': (7, 5, 'On-Resistance vs. Temperature'), 'gate': (7, 2, 'Gate Charge'), 'cap': (7, 3, 'Capacitance')}}
+bvdss_V|4|75//|1|VGS 0 V, ID 250 uA
+vgs_th_V|4|2/3/4|1|VDS = VGS, ID 250 uA
+igss_nA|4|//100|1|VGS 20 V, VDS 0 V
+idss_uA|4|//1|1|VDS 75 V (maximum rating), VGS 0 V
+rds_on_mohm|4|/0.0095/0.011|1000|VGS 10 V, ID 40 A, TJ 25 C
+body_diode_vf_V|5|//1.5|1|IS 80 A, VGS 0 V, TJ 25 C
+td_on_ns|5|/25/|1|VDS 37.5 V, VGS 10 V, ID 45 A, RG 4.7 ohm
+tr_ns|5|/100/|1|VDS 37.5 V, VGS 10 V, ID 45 A, RG 4.7 ohm
+td_off_ns|5|/66/|1|VDS 37.5 V, VGS 10 V, ID 45 A, RG 4.7 ohm
+tf_ns|5|/30/|1|VDS 37.5 V, VGS 10 V, ID 45 A, RG 4.7 ohm
+trr_ns|5|/132/|1|IF 80 A, di/dt 100 A/us, VDD 25 V, TJ 150 C
+qrr_nC|5|/660/|1|IF 80 A, di/dt 100 A/us, VDD 25 V, TJ 150 C
+irrm_A|5|/10/|1|IF 80 A, di/dt 100 A/us, VDD 25 V, TJ 150 C
+is_A|5|//80|1|continuous body diode current
+vds_max_V|3|//75|1|temperature not stated
+vgs_max_V|3|//± 20|1|temperature not stated
+id_A|3|//80|1|continuous, TC 25 C, package limited
+id_tc100_A|3|//70|1|continuous, TC 100 C
+idm_A|3|//320|1|pulsed
+pd_tc25_W|3|//300|1|TC 25 C
+eas_J|3|//700|0.001|single pulse
+tj_max_C|3|-55//175|1|operating junction and storage temperature
+theta_jc_K_W|3|//0.5|1|junction to case
+theta_ja_K_W|3|//62.5|1|junction to ambient
+idss_125C_uA|4|//10|1|VDS 75 V (maximum rating), VGS 0 V, TJ 125 C
+gfs_S|4|/20/|1|VDS 15 V, ID 40 A
+ciss_pF|4|/3700/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|4|/730/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|4|/240/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|4|/117/160|1|VDS 60 V, ID 80 A, VGS 10 V
+qgs_nC|4|/27/|1|VDS 60 V, ID 80 A, VGS 10 V
+qgd_nC|4|/47/|1|VDS 60 V, ID 80 A, VGS 10 V
+ism_A|5|//320|1|pulsed body diode current
+
+# STS1DNC45
+file: lcsc/C501060
+ambiguity: condition|pd_tc25_W theta_ja_K_W|p. 1 gives 2 W at TC 25 C, which is (150 - 25) / 62.5 K/W, the junction-to-ambient resistance|as printed; read it as a rating for TA 25 C, no junction-to-case resistance follows from it
+polarity: N
+package: ST_SO8_DUAL_OUTLINE
+pkg_page: 7
+revision: June 2003
+family: STMicroelectronics STS series SuperMESH Power MOSFET
+dual: Current, power dissipation and thermal resistance are given for one transistor and for both, as each condition says.
+curves: {'ends': {(4, 190, 630): (('linear!', 0, 12), ('linear!', 0, 15)), (4, 430, 630): (('linear!', 0, 50), ('linear!', 0, 500)), (5, 430, 200): (('linear!', -100, 200), ('linear!', 0, 3))}, 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'temp': '10/0.5', 'gate_at': 'VDS 360 V, ID 1.5 A', 'cap_limit': 1.0, 'figures': {'gate': (4, 4, 'Gate Charge vs Gate-source Voltage'), 'cap': (4, 5, 'Capacitance Variations'), 'rds_t': (5, 1, 'Normalized On Resistance vs Temperature')}}
+vds_max_V|1|//450|1|temperature not stated
+vgs_max_V|1|//± 30|1|temperature not stated
+id_A|1|//0.40|1|continuous, TC 25 C
+idm_A|1|//1.6|1|pulsed
+pd_tc25_W|1|//2|1|TC 25 C, one transistor in operation
+ias_A|2|//0.4|1|single pulse
+eas_J|2|//30|0.001|single pulse
+bvdss_V|2|450//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.3/3/3.7|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 30 V, VDS 0 V
+idss_uA|2|//1|1|VDS 450 V (maximum rating), VGS 0 V
+rds_on_mohm|2|/4.1/4.5|1000|VGS 10 V, ID 0.5 A, TJ 25 C
+gfs_S|2|/1.1/|1|VDS 25 V, ID 0.5 A
+body_diode_vf_V|3|//1.6|1|IS 0.4 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/160/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/27.5/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/4.7/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|3|/7/10|1|VDS 360 V, ID 1.5 A, VGS 10 V
+qgs_nC|3|/1.3/|1|VDS 360 V, ID 1.5 A, VGS 10 V
+qgd_nC|3|/3.2/|1|VDS 360 V, ID 1.5 A, VGS 10 V
+td_on_ns|3|/6.7/|1|VDS 225 V, VGS 10 V, ID 0.5 A, RG 4.7 ohm
+tr_ns|3|/4/|1|VDS 225 V, VGS 10 V, ID 0.5 A, RG 4.7 ohm
+trr_ns|3|/225/|1|IF 0.4 A, di/dt 100 A/us, VDD 100 V, TJ 150 C
+qrr_nC|3|/530/|1|IF 0.4 A, di/dt 100 A/us, VDD 100 V, TJ 150 C
+irrm_A|3|/4.7/|1|IF 0.4 A, di/dt 100 A/us, VDD 100 V, TJ 150 C
+is_A|3|//0.4|1|continuous body diode current
+id_tc100_A|1|//0.25|1|continuous, TC 100 C
+pd_dual_W|1|//1.6|1|TC 25 C, both transistors in operation
+theta_ja_K_W|2|//62.5|1|junction to ambient, on FR-4 board, steady state, one transistor in operation
+theta_ja_dual_K_W|2|//78|1|junction to ambient, on FR-4 board, steady state, both transistors in operation
+tj_max_C|2|//150|1|maximum operating junction temperature (storage -65 C to 150 C)
+idss_125C_uA|2|//50|1|VDS 450 V (maximum rating), VGS 0 V, TJ 125 C
+tf_ns|3|/12/|1|inductive: VDD 360 V, VGS 10 V, ID 1.5 A, RG 4.7 ohm
+ism_A|3|//1.6|1|pulsed body diode current
+
+# STS2DNF30L
+file: lcsc/C361046
+ambiguity: condition|pd_tc25_W theta_ja_K_W|p. 3 gives 2 W at TC 25 C, which is (150 - 25) / 62.5 K/W, the junction-to-ambient resistance|as printed; read it as a rating for TA 25 C, no junction-to-case resistance follows from it
+polarity: N
+package: ST_SO8_DUAL_OUTLINE
+pkg_page: 10
+revision: Doc ID 7200 Rev 7, November 2009
+family: STMicroelectronics STS series STripFET Power MOSFET
+dual: Current, power dissipation and thermal resistance are given for one transistor and for both, as each condition says.
+curves: {'ends': {(7, 190, 195): (('linear!', 0, 5), ('linear!', 0, 10)), (7, 420, 195): (('linear!', 0, 25), ('linear!', 0, 500)), (7, 420, 390): (('linear!', -75, 175), ('linear!', 0.7, 1.7))}, 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'temp': '10/1', 'gate_at': 'VDS 24 V, ID 2 A', 'figures': {'gate': (7, 0, 'Gate charge vs. gate-source voltage (Figure 8)'), 'cap': (7, 1, 'Capacitance variations (Figure 9)'), 'rds_t': (7, 3, 'Normalized on resistance vs. temperature (Figure 11)')}}
+vds_max_V|3|//30|1|temperature not stated
+vgs_max_V|3|//±18|1|temperature not stated
+id_A|3|//3|1|continuous, TC 25 C
+id_tc100_A|3|//1.9|1|continuous, TC 100 C
+idm_A|3|//9|1|pulsed
+pd_tc25_W|3|//2|1|TC 25 C, one transistor in operation
+tj_max_C|3|-55//150|1|operating junction and storage temperature
+bvdss_V|4|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|4|1/1.7/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|4|//100|1|VGS 18 V, VDS 0 V
+idss_uA|4|//1|1|VDS 30 V (maximum rating), VGS 0 V
+idss_125C_uA|4|//10|1|VDS 30 V (maximum rating), VGS 0 V, TJ 125 C
+rds_on_mohm|4|/0.09/0.11|1000|VGS 10 V, ID 1 A, TJ 25 C
+rds_on_5V_mohm|4|/0.13/0.15|1000|VGS 5 V, ID 1 A, TJ 25 C
+body_diode_vf_V|5|//1.3|1|IS 2 A, VGS 0 V, TJ 25 C
+td_on_ns|4|/19/|1|VDS 15 V, VGS 4.5 V, ID 1 A, RG 4.7 ohm
+tr_ns|4|/20/|1|VDS 15 V, VGS 4.5 V, ID 1 A, RG 4.7 ohm
+td_off_ns|4|/12/|1|VDS 15 V, VGS 4.5 V, ID 1 A, RG 4.7 ohm
+tf_ns|4|/8/|1|VDS 15 V, VGS 4.5 V, ID 1 A, RG 4.7 ohm
+trr_ns|5|/19/|1|IF 2 A, di/dt 100 A/us, VDD 30 V, TJ 150 C
+qrr_nC|5|/8.1/|1|IF 2 A, di/dt 100 A/us, VDD 30 V, TJ 150 C
+irrm_A|5|/0.85/|1|IF 2 A, di/dt 100 A/us, VDD 30 V, TJ 150 C
+is_A|5|//3|1|continuous body diode current
+pd_dual_W|3|//1.6|1|TC 25 C, both transistors in operation
+theta_ja_K_W|3|//62.5|1|junction to ambient, one transistor in operation
+theta_ja_dual_K_W|3|//78|1|junction to ambient, both transistors in operation
+gfs_S|4|/2.5/|1|ID 2.5 A (VDS above ID(on) times the maximum RDS(on))
+ciss_pF|4|/121/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|4|/45/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|4|/11/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|4|/4.5/|1|VDS 24 V, ID 2 A, VGS 10 V
+qgs_nC|4|/1.7/|1|VDS 24 V, ID 2 A, VGS 10 V
+qgd_nC|4|/0.9/|1|VDS 24 V, ID 2 A, VGS 10 V
+ism_A|5|//12|1|pulsed body diode current
+
+# STS5DNF60L
+file: lcsc/C5269560
+polarity: N
+package: ST_SO8_DUAL
+pkg_page: 9
+revision: DS5750 - Rev 4, March 2021
+family: STMicroelectronics STS series STripFET II Power MOSFET
+dual: The thermal resistance is for both transistors in operation, and the power dissipation is given for one and for both.
+curves: {'ends': {(6, 170, 210): (('linear!', 0, 35), ('linear!', 0, 10)), (6, 425, 210): (('linear!', 0, 50), ('linear!', 0, 2000)), (6, 425, 430): (('linear!', -75, 175), ('linear!', 0, 2.5))}, 'diode_t': (None,), 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'temp': '4.5/2', 'gate_at': 'VDS 48 V, ID 4 A', 'figures': {'gate': (6, 1, 'Gate Charge (Figure 7)'), 'cap': (6, 2, 'Capacitance (Figure 8)'), 'rds_t': (6, 5, 'On-Resistance vs. Temperature')}}
+vds_max_V|2|//60|1|temperature not stated
+vgs_max_V|2|//±15|1|temperature not stated
+id_A|2|//5|1|continuous, TA 25 C
+idm_A|2|//16|1|pulsed
+pd_W|2|//2|1|TA 25 C, both transistors in operation (1.6 W for one)
+tj_max_C|2|-55//150|1|operating junction temperature
+bvdss_V|3|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|1.0/1.7/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 15 V, VDS 0 V
+idss_uA|3|//1|1|VDS 60 V, VGS 0 V
+idss_125C_uA|3|//10|1|VDS 60 V, VGS 0 V, TJ 125 C
+rds_on_10V_mohm|3|/35/45|1|VGS 10 V, ID 2 A, TJ 25 C
+rds_on_mohm|3|/45/55|1|VGS 4.5 V, ID 2 A, TJ 25 C
+body_diode_vf_V|4|//1.2|1|IS 4 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/1030/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/140/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/40/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|3|/15/|1|VDS 48 V, ID 4 A, VGS 4.5 V
+qgs_nC|3|/4/|1|VDS 48 V, ID 4 A, VGS 4.5 V
+qgd_nC|3|/4/|1|VDS 48 V, ID 4 A, VGS 4.5 V
+td_on_ns|3|/15/|1|VDS 30 V, VGS 4.5 V, ID 2.2 A, RG 4.7 ohm
+tr_ns|3|/28/|1|VDS 30 V, VGS 4.5 V, ID 2.2 A, RG 4.7 ohm
+td_off_ns|3|/45/|1|VDS 30 V, VGS 4.5 V, ID 2.2 A, RG 4.7 ohm
+tf_ns|3|/10/|1|VDS 30 V, VGS 4.5 V, ID 2.2 A, RG 4.7 ohm
+trr_ns|4|/85/|1|IF 4 A, di/dt 100 A/us, VDD 20 V
+qrr_nC|4|/85/|1|IF 4 A, di/dt 100 A/us, VDD 20 V
+irrm_A|4|/2/|1|IF 4 A, di/dt 100 A/us, VDD 20 V
+is_A|4|//5|1|continuous body diode current
+id_ta100_A|2|//3|1|continuous, TA 100 C
+theta_ja_10s_K_W|2|//62.5|1|junction to the board as the sheet names it (RthJB), mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s, both transistors in operation
+ism_A|4|//16|1|pulsed body diode current
+
+# STS8DN3LLH5
+file: lcsc/C2970954
+polarity: N
+package: ST_SO8_DUAL_OUTLINE
+pkg_page: 10
+revision: Doc ID 16967 Rev 1, January 2010
+family: STMicroelectronics STS series STripFET V Power MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'temp': '10/5.5', 'diode_t': (175, 25, -50), 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'gate_at': 'VDS 15 V, ID 11 A', 'figures': {'gate': (7, 0, 'Gate charge vs gate-source voltage'), 'cap': (7, 1, 'Capacitance variations'), 'rds_t': (7, 3, 'Normalized on resistance vs temperature (Figure 11)')}}
+vds_max_V|3|//30|1|temperature not stated
+vgs_max_V|3|//±22|1|temperature not stated
+id_A|3|//10|1|continuous, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s; printed with TC 25 C
+idm_A|3|//40|1|pulsed
+pd_tc25_W|3|//2.7|1|TC 25 C
+tj_max_C|3|-55//150|1|operating junction temperature
+bvdss_V|4|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|4|1//|1|VDS = VGS, ID 250 uA
+igss_nA|4|//100|1|VGS 22 V, VDS 0 V
+idss_uA|4|//1|1|VDS 30 V (maximum rating), VGS 0 V
+rds_on_10V_mohm|4|/0.0155/0.019|1000|VGS 10 V, ID 5 A, TJ 25 C
+rds_on_mohm|4|/0.020/0.022|1000|VGS 4.5 V, ID 5 A, TJ 25 C
+body_diode_vf_V|5|//1.1|1|IS 10 A, VGS 0 V, TJ 25 C
+ciss_pF|4|/724/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|4|/132/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|4|/21/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|4|/5.4/|1|VDS 15 V, ID 10 A, VGS 4.5 V
+qgs_nC|4|/2/|1|VDS 15 V, ID 10 A, VGS 4.5 V
+qgd_nC|4|/2.1/|1|VDS 15 V, ID 10 A, VGS 4.5 V
+td_on_ns|5|/4/|1|VDS 15 V, VGS 10 V, ID 5 A, RG 4.7 ohm
+tr_ns|5|/4.2/|1|VDS 15 V, VGS 10 V, ID 5 A, RG 4.7 ohm
+td_off_ns|5|/21.1/|1|VDS 15 V, VGS 10 V, ID 5 A, RG 4.7 ohm
+tf_ns|5|/3.5/|1|VDS 15 V, VGS 10 V, ID 5 A, RG 4.7 ohm
+trr_ns|5|/20.8/|1|IF 10 A, di/dt 100 A/us, VDD 25 V, TJ 150 C
+qrr_nC|5|/10.5/|1|IF 10 A, di/dt 100 A/us, VDD 25 V, TJ 150 C
+irrm_A|5|/1/|1|IF 10 A, di/dt 100 A/us, VDD 25 V, TJ 150 C
+rg_ohm|4|//3.3|1|f 1 MHz
+is_A|5|//10|1|continuous body diode current
+id_100C_A|3|//9|1|continuous, mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s; printed with TC 100 C
+idss_125C_uA|4|//10|1|VDS 30 V (maximum rating), VGS 0 V, TJ 125 C
+theta_ja_10s_K_W|3|//47|1|junction to the board as the sheet names it (Rthj-pcb), mounted on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+ism_A|5|//40|1|pulsed body diode current
+
+# STS8DNF3LL
+file: lcsc/C2971469
+ambiguity: condition|pd_tc25_W theta_ja_K_W|p. 3 gives 1.6 W at TC 25 C, which is (150 - 25) / 78 K/W, the junction-to-ambient resistance|as printed; read it as a rating for TA 25 C, no junction-to-case resistance follows from it
+polarity: N
+package: ST_SO8_DUAL
+pkg_page: 10
+revision: DocID7410 Rev 12, July 2013
+family: STMicroelectronics STS series STripFET II Power MOSFET
+note: The sheet rates 1.6 W and 78 K/W for one transistor in operation and 2 W and 62.5 K/W for both.
+dual: Current, power dissipation and thermal resistance are given for one transistor and for both, as each condition says.
+curves: {'ends': {(7, 190, 190): (('linear!', 0, 20), ('linear!', 0, 10)), (7, 420, 190): (('linear!', 0, 30), ('linear!', 0, 2000)), (7, 420, 380): (('linear!', -75, 175), ('linear!', 0.4, 2.4))}, 'diode_t': (None,), 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'temp': '10/4', 'gate_at': 'VDS 15 V, ID 8 A', 'figures': {'gate': (7, 0, 'Gate Charge'), 'cap': (7, 1, 'Capacitance (Figure 9)'), 'rds_t': (7, 3, 'On-Resistance vs. Temperature')}}
+vds_max_V|3|//30|1|temperature not stated
+vgs_max_V|3|//±16|1|temperature not stated
+id_A|3|//8|1|continuous, TC 25 C, one transistor in operation
+id_tc100_A|3|//5|1|continuous, TC 100 C, one transistor in operation
+idm_A|3|//32|1|pulsed
+pd_tc25_W|3|//1.6|1|TC 25 C, one transistor in operation
+tj_max_C|3|-55//150|1|operating junction and storage temperature
+bvdss_V|4|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|4|1//|1|VDS = VGS, ID 250 uA
+igss_nA|4|//100|1|VGS 16 V, VDS 0 V
+idss_uA|4|//1|1|VDS 30 V, VGS 0 V
+idss_125C_uA|4|//10|1|VDS 30 V, VGS 0 V, TJ 125 C
+gfs_S|4|/12.5/|1|VDS 15 V, ID 4 A
+body_diode_vf_V|5|//1.2|1|IS 8 A, VGS 0 V, TJ 25 C
+ciss_pF|4|/800/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|4|/250/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|4|/60/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|4|/12.5/17|1|VDS 15 V, ID 8 A, VGS 5 V
+qgs_nC|4|/3.2/|1|VDS 15 V, ID 8 A, VGS 5 V
+qgd_nC|4|/4.5/|1|VDS 15 V, ID 8 A, VGS 5 V
+td_on_ns|4|/18/|1|VDS 15 V, VGS 4.5 V, ID 4 A, RG 4.7 ohm
+tr_ns|4|/32/|1|VDS 15 V, VGS 4.5 V, ID 4 A, RG 4.7 ohm
+td_off_ns|4|/21/|1|VDS 15 V, VGS 4.5 V, ID 4 A, RG 4.7 ohm
+tf_ns|4|/11/|1|VDS 15 V, VGS 4.5 V, ID 4 A, RG 4.7 ohm
+trr_ns|5|/23/|1|IF 8 A, di/dt 100 A/us, VDD 15 V, TJ 150 C
+qrr_nC|5|/17/|1|IF 8 A, di/dt 100 A/us, VDD 15 V, TJ 150 C
+irrm_A|5|/1.5/|1|IF 8 A, di/dt 100 A/us, VDD 15 V, TJ 150 C
+is_A|5|//8|1|continuous body diode current
+pd_dual_W|3|//2|1|TC 25 C, both transistors in operation
+theta_ja_K_W|3|//78|1|junction to ambient, on FR-4 board with 0.5 in2 Cu, one transistor in operation
+theta_ja_dual_K_W|3|//62.5|1|junction to ambient, on FR-4 board with 0.5 in2 Cu, both transistors in operation
+rds_on_mohm|4|/0.020/0.024|1000|VGS 4.5 V, ID 4 A, TJ 25 C
+rds_on_10V_mohm|4|/0.017/0.020|1000|VGS 10 V, ID 4 A, TJ 25 C
+ism_A|5|//32|1|pulsed body diode current
+
+# STW11NK100Z
+file: lcsc/C126636
+polarity: N
+package: ST_TO247
+pkg_page: 12
+revision: Rev 2, July 2006
+family: STMicroelectronics STW series SuperMESH Power MOSFET
+curves: {'ends': {(8, 188, 198): (('linear!', 0, 180), ('linear!', 0, 15)), (8, 421, 197): (('linear!', 0, 50), ('linear!', 0, 6666.667)), (8, 423, 394): (('linear!', -100, 200), ('linear!', 0, 3))}, 'diode_t': (None,), 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'temp': '10/4.15', 'gate_at': 'VDS 800 V, ID 8 A', 'cap_limit': 1.0, 'figures': {'rds_t': (8, 3, 'On-Resistance vs. Temperature'), 'gate': (8, 0, 'Gate Charge'), 'cap': (8, 1, 'Capacitance')}}
+vds_max_V|3|//1000|1|temperature not stated
+vgs_max_V|3|//±30|1|temperature not stated
+id_A|3|//8.3|1|continuous, TC 25 C
+id_tc100_A|3|//5.2|1|continuous, TC 100 C
+idm_A|3|//33.2|1|pulsed
+pd_tc25_W|3|//230|1|TC 25 C
+tj_max_C|3|-55//150|1|operating junction temperature
+theta_jc_K_W|3|//0.54|1|junction to case
+theta_ja_K_W|3|//50|1|junction to ambient
+ias_A|3|//8.3|1|single pulse
+eas_J|3|//550|0.001|single pulse
+bvdss_V|5|1000//|1|VGS 0 V, ID 1 mA
+vgs_th_V|5|3/3.75/4.5|1|VDS = VGS, ID 100 uA
+igss_nA|5|//10|1000|VGS 20 V
+idss_uA|5|//1|1|VDS 1000 V (maximum rating), VGS 0 V
+idss_125C_uA|5|//50|1|VDS 1000 V (maximum rating), VGS 0 V, TJ 125 C
+rds_on_mohm|5|/1.1/1.38|1000|VGS 10 V, ID 4.15 A, TJ 25 C
+gfs_S|5|/9/|1|VDS 15 V, ID 4.15 A
+body_diode_vf_V|6|//1.6|1|IS 8.3 A, VGS 0 V, TJ 25 C
+ciss_pF|5|/3500/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|5|/270/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|5|/60/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|5|/113/162|1|VDS 800 V, ID 8 A, VGS 10 V
+qgs_nC|5|/18/|1|VDS 800 V, ID 8 A, VGS 10 V
+qgd_nC|5|/60/|1|VDS 800 V, ID 8 A, VGS 10 V
+td_on_ns|5|/27/|1|VDS 800 V, VGS 10 V, ID 8 A, RG 4.7 ohm
+tr_ns|5|/18/|1|VDS 800 V, VGS 10 V, ID 8 A, RG 4.7 ohm
+td_off_ns|5|/98/|1|VDS 800 V, VGS 10 V, ID 8 A, RG 4.7 ohm
+tf_ns|5|/55/|1|VDS 800 V, VGS 10 V, ID 8 A, RG 4.7 ohm
+trr_ns|6|/560/|1|IF 8.3 A, di/dt 100 A/us, VDD 80 V, TJ 25 C
+qrr_nC|6|/4.48/|1000|IF 8.3 A, di/dt 100 A/us, VDD 80 V, TJ 25 C
+irrm_A|6|/16/|1|IF 8 A, di/dt 100 A/us, VDD 80 V, TJ 25 C
+is_A|6|//8.3|1|continuous body diode current
+co_tr_pF|5|/170/|1|constant capacitance with the same charging time, VGS 0 V, VDS 0 V to 500 V
+ism_A|6|//33.2|1|pulsed body diode current
+
+# STW20N95K5
+file: lcsc/C501078
+polarity: N
+package: ST_TO247
+pkg_page: 17
+revision: DocID16825 Rev 5, January 2017
+family: STMicroelectronics STW series MDmesh K5 Power MOSFET
+curves: {'ends': {(7, 187, 379): (('linear!', 0, 60), ('linear!', 0, 12)), (7, 190, 583): (('log!', 0.1, 1000), ('log!', 0.1, 100000.0)), (8, 431, 191): (('linear!', -100, 200), ('linear!', 0, 3))}, 'diode_t': (None,), 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'temp': '10/9', 'gate_at': 'VDS 760 V, ID 17.5 A', 'figures': {'gate': (7, 2, 'Gate Charge'), 'cap': (7, 3, 'Capacitance (Figure 12)'), 'rds_t': (8, 1, 'On-Resistance vs. Temperature (Figure 15)')}}
+ias_A|3|//6|1|single pulse
+eas_J|3|//200|0.001|single pulse
+bvdss_V|4|950//|1|VGS 0 V, ID 1 mA
+vgs_th_V|4|3/4/5|1|VDS = VGS, ID 100 uA
+igss_nA|4|//10|1000|VGS 20 V, VDS 0 V
+idss_uA|4|//1|1|VDS 950 V, VGS 0 V
+idss_125C_uA|4|//50|1|VDS 950 V, VGS 0 V, TJ 125 C
+rds_on_mohm|4|/0.275/0.330|1000|VGS 10 V, ID 9 A, TJ 25 C
+body_diode_vf_V|5|//1.5|1|IS 17.5 A, VGS 0 V, TJ 25 C
+ciss_pF|4|/1550/|1|VDS 100 V, VGS 0 V, f 1 MHz
+coss_pF|4|/140/|1|VDS 100 V, VGS 0 V, f 1 MHz
+crss_pF|4|/1/|1|VDS 100 V, VGS 0 V, f 1 MHz
+qg_nC|4|/48/|1|VDS 760 V, ID 17.5 A, VGS 10 V
+qgs_nC|4|/9/|1|VDS 760 V, ID 17.5 A, VGS 10 V
+qgd_nC|4|/32.5/|1|VDS 760 V, ID 17.5 A, VGS 10 V
+td_on_ns|5|/18/|1|VDS 475 V, VGS 10 V, ID 9 A, RG 4.7 ohm
+tr_ns|5|/9/|1|VDS 475 V, VGS 10 V, ID 9 A, RG 4.7 ohm
+td_off_ns|5|/65/|1|VDS 475 V, VGS 10 V, ID 9 A, RG 4.7 ohm
+tf_ns|5|/18/|1|VDS 475 V, VGS 10 V, ID 9 A, RG 4.7 ohm
+trr_ns|5|/513/|1|IF 17.5 A, di/dt 100 A/us, VDD 60 V
+qrr_nC|5|/12/|1000|IF 17.5 A, di/dt 100 A/us, VDD 60 V
+irrm_A|5|/46/|1|IF 17.5 A, di/dt 100 A/us, VDD 60 V
+rg_ohm|4|/3.5/|1|f 1 MHz
+is_A|5|//17.5|1|continuous body diode current
+vds_max_V|1|//950|1|temperature not stated
+vgs_max_V|3|//±30|1|temperature not stated
+id_A|3|//17.5|1|continuous, TC 25 C
+id_tc100_A|3|//11|1|continuous, TC 100 C
+idm_A|3|//70|1|pulsed
+pd_tc25_W|3|//250|1|TC 25 C
+tj_max_C|3|-55//150|1|operating junction and storage temperature
+theta_jc_K_W|3|//0.5|1|junction to case
+theta_ja_K_W|3|//50|1|junction to ambient
+co_er_pF|4|/65/|1|constant capacitance with the same energy, VGS 0 V, VDS 0 V to 760 V
+co_tr_pF|4|/178/|1|constant capacitance with the same charging time, VGS 0 V, VDS 0 V to 760 V
+ism_A|5|//70|1|pulsed body diode current
+
+# STW70N60DM2
+file: lcsc/C165943
+polarity: N
+package: ST_TO247
+pkg_page: 9
+revision: DocID026843 Rev 4, December 2015
+family: STMicroelectronics STW series MDmesh DM2 Power MOSFET
+curves: {'ends': {(6, 220, 556): (('linear!', 0, 140), ('linear!', 0, 14)), (7, 220, 170): (('log!', 0.1, 1000), ('log!', 1, 100000.0)), (7, 220, 370): (('linear!', -75, 175), ('linear!', 0.2, 2.6))}, 'diode_t': (None,), 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'temp': '10/33', 'gate_at': 'VDS 480 V, ID 66 A', 'figures': {'gate': (6, 3, 'Gate Charge'), 'cap': (7, 0, 'Capacitance (Figure 8)'), 'rds_t': (7, 2, 'On-Resistance vs. Temperature (Figure 10)')}}
+vgs_max_V|3|//±25|1|temperature not stated
+id_A|3|//66|1|continuous, TC 25 C
+idm_A|3|//264|1|pulsed
+tj_max_C|3|-55//150|1|operating junction temperature
+theta_jc_K_W|3|//0.28|1|junction to case
+ias_A|3|//10|1|single pulse
+eas_J|3|//1500|0.001|single pulse
+bvdss_V|4|600//|1|VGS 0 V, ID 1 mA
+vgs_th_V|4|3/4/5|1|VDS = VGS, ID 250 uA
+igss_nA|4|//5|1000|VGS 25 V, VDS 0 V
+idss_uA|4|//10|1|VDS 600 V, VGS 0 V
+rds_on_mohm|4|/0.037/0.042|1000|VGS 10 V, ID 33 A, TJ 25 C
+body_diode_vf_V|5|//1.6|1|IS 66 A, VGS 0 V, TJ 25 C
+ciss_pF|4|/5508/|1|VDS 100 V, f 1 MHz (gate voltage not stated)
+coss_pF|4|/241/|1|VDS 100 V, f 1 MHz (gate voltage not stated)
+crss_pF|4|/2.8/|1|VDS 100 V, f 1 MHz (gate voltage not stated)
+qg_nC|4|/121/|1|VDS 480 V, ID 66 A, VGS 10 V
+qgs_nC|4|/26/|1|VDS 480 V, ID 66 A, VGS 10 V
+qgd_nC|4|/61/|1|VDS 480 V, ID 66 A, VGS 10 V
+td_on_ns|4|/32/|1|VDS 300 V, VGS 10 V, ID 33 A, RG 4.7 ohm
+tr_ns|4|/67/|1|VDS 300 V, VGS 10 V, ID 33 A, RG 4.7 ohm
+td_off_ns|4|/112/|1|VDS 300 V, VGS 10 V, ID 33 A, RG 4.7 ohm
+tf_ns|4|/10.4/|1|VDS 300 V, VGS 10 V, ID 33 A, RG 4.7 ohm
+trr_ns|5|/150/|1|IF 66 A, di/dt 100 A/us, VDD 60 V
+qrr_nC|5|/0.75/|1000|IF 66 A, di/dt 100 A/us, VDD 60 V
+irrm_A|5|/10.5/|1|IF 66 A, di/dt 100 A/us, VDD 60 V
+rg_ohm|4|/2/|1|f 1 MHz
+is_A|5|//66|1|continuous body diode current
+vds_max_V|1|//600|1|temperature not stated
+id_tc100_A|3|//42|1|continuous, TC 100 C
+pd_tc25_W|3|//446|1|TC 25 C
+theta_ja_K_W|3|//50|1|junction to ambient
+idss_125C_uA|4|//100|1|VDS 600 V, VGS 0 V, TJ 125 C
+co_tr_pF|4|/470/|1|constant capacitance with the same charging time, VGS 0 V, VDS 0 V to 480 V
+ism_A|5|//264|1|pulsed body diode current
+
+# STS10DN3LH5
+file: lcsc/C2970902
+polarity: N
+package: ST_SO8_DUAL_OUTLINE
+pkg_page: 11
+revision: Doc ID 15624 Rev 1, May 2009
+family: STMicroelectronics STS series STripFET V Power MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+ambiguity: document|theta_ja_K_W theta_jc_K_W|Table 3 calls both RthJC (50 C/W) and RthJA (100 C/W) "Thermal resistance junction-case max"|by symbol: 50 to the case, 100 to ambient
+curves: {'temp_drive': 'the figure states no VGS or ID', 'diode_t': (None,), 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'gate_at': 'VDS 15 V, ID 27 A', 'figures': {'gate': (7, 0, 'Gate charge vs gate-source voltage'), 'cap': (7, 1, 'Capacitance variations'), 'rds_t': (7, 3, 'Normalized on resistance vs temperature')}}
+vds_max_V|3|//30|1|temperature not stated
+vgs_max_V|3|//±22|1|temperature not stated
+id_A|3|//10|1|continuous, TC 25 C, limited by wire bonding
+id_tc100_A|3|//7|1|continuous, TC 100 C
+idm_A|3|//40|1|pulsed, pulse width limited by the safe operating area
+pd_tc25_W|3|//2.5|1|TC 25 C
+eas_J|3|//50|0.001|single pulse, starting TJ 25 C, ID 21 A, L 0.2 mH
+tj_max_C|3|-55//150|1|operating junction temperature
+theta_jc_K_W|3|//50|1|junction to case
+theta_ja_K_W|3|//100|1|junction to ambient (RthJA), board not stated
+bvdss_V|4|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|4|1//|1|VDS = VGS, ID 250 uA
+igss_nA|4|//100|1|VGS 22 V, VDS 0 V
+idss_uA|4|//1|1|VDS 30 V, VGS 0 V
+idss_125C_uA|4|//10|1|VDS 30 V, VGS 0 V, TC 125 C
+rds_on_mohm|4|/0.019/0.021|1000|VGS 10 V, ID 5 A, TJ 25 C
+rds_on_4V5_mohm|4|/0.023/0.028|1000|VGS 4.5 V, ID 5 A, TJ 25 C
+ciss_pF|4|/475/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|4|/97/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|4|/19/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|4|/4.6/|1|VDS 15 V, ID 10 A, VGS 5 V
+qgs_nC|4|/1.7/|1|VDS 15 V, ID 10 A, VGS 5 V
+qgd_nC|4|/1.9/|1|VDS 15 V, ID 10 A, VGS 5 V
+rg_ohm|4|/2.5/|1|f 1 MHz, open drain
+td_on_ns|5|/4/|1|VDS 15 V, VGS 10 V, ID 5 A, RG 4.7 ohm
+tr_ns|5|/22/|1|VDS 15 V, VGS 10 V, ID 5 A, RG 4.7 ohm
+td_off_ns|5|/13/|1|VDS 15 V, VGS 10 V, ID 5 A, RG 4.7 ohm
+tf_ns|5|/2.8/|1|VDS 15 V, VGS 10 V, ID 5 A, RG 4.7 ohm
+is_A|5|//10|1|continuous body diode current
+ism_A|5|//40|1|pulsed body diode current
+body_diode_vf_V|5|//1.1|1|IS 5 A, VGS 0 V, TJ 25 C
+trr_ns|5|/16.2/|1|IF 10 A, di/dt 100 A/us, VDD 25 V
+qrr_nC|5|/7.8/|1|IF 10 A, di/dt 100 A/us, VDD 25 V
+irrm_A|5|/1/|1|IF 10 A, di/dt 100 A/us, VDD 25 V
+
+# STS8DN6LF6AG
+file: lcsc/C155609
+polarity: N
+package: ST_SO8_DUAL
+pkg_page: 10
+revision: DocID030121 Rev 1, December 2016
+family: STMicroelectronics STS series STripFET F6 Power MOSFET
+dual: Power dissipation is for one transistor in operation; the sheet does not say for which the thermal resistance is.
+curves: {'ends': {(6, 179, 610): (('linear!', 0, 28), ('linear!', 0, 12)), (7, 176, 182): (('linear!', 0, 70), ('log!', 10, 10000.0)), (7, 179, 397): (('linear!', -75, 225), ('linear!', 0, 3))}, 'temp': '10/?', 'diode_t': (None,), 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'gate_at': 'VDS 30 V, ID 8 A', 'figures': {'gate': (6, 4, 'Gate charge vs gate-source voltage'), 'cap': (7, 0, 'Capacitance variations'), 'rds_t': (7, 2, 'Normalized on-resistance vs temperature')}}
+vds_max_V|3|//60|1|temperature not stated
+vgs_max_V|3|//±20|1|temperature not stated
+id_A|3|//8|1|continuous, TA 25 C, on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+id_100C_A|3|//5.8|1|continuous, TA 100 C, on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+idm_A|3|//32|1|pulsed, pulse width limited by the safe operating area
+pd_W|3|//3.2|1|TA 25 C, one transistor in operation
+tj_max_C|3|-55//175|1|operating junction temperature
+theta_ja_10s_K_W|3|//47|1|junction to ambient, on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+ias_A|3|//6|1|avalanche current, not repetitive
+eas_J|3|//72|0.001|single pulse, starting TJ 25 C, ID 6 A, VDD 43.5 V
+bvdss_V|4|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|4|1//2.5|1|VDS = VGS, ID 250 uA
+igss_nA|4|//100|1|VGS 20 V, VDS 0 V
+idss_uA|4|//1|1|VDS 60 V, VGS 0 V
+rds_on_mohm|4|/21/24|1|VGS 10 V, ID 4 A, TJ 25 C
+rds_on_4V5_mohm|4|/22/26|1|VGS 4.5 V, ID 4 A, TJ 25 C
+ciss_pF|4|/1340/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|4|/90/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|4|/60/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|4|/27/|1|VDS 30 V, ID 8 A, VGS 10 V
+qgs_nC|4|/4.6/|1|VDS 30 V, ID 8 A, VGS 10 V
+qgd_nC|4|/4.3/|1|VDS 30 V, ID 8 A, VGS 10 V
+td_on_ns|4|/9.6/|1|VDS 30 V, VGS 10 V, ID 4 A, RG 4.7 ohm
+tr_ns|4|/20/|1|VDS 30 V, VGS 10 V, ID 4 A, RG 4.7 ohm
+td_off_ns|4|/56/|1|VDS 30 V, VGS 10 V, ID 4 A, RG 4.7 ohm
+tf_ns|4|/7/|1|VDS 30 V, VGS 10 V, ID 4 A, RG 4.7 ohm
+is_A|5|//8|1|continuous body diode current
+ism_A|5|//32|1|pulsed body diode current
+body_diode_vf_V|5|//1.3|1|IS 8 A, VGS 0 V, TJ 25 C
+trr_ns|5|/22.5/|1|IF 8 A, di/dt 100 A/us, VDD 48 V, TJ 25 C
+qrr_nC|5|/22.2/|1|IF 8 A, di/dt 100 A/us, VDD 48 V, TJ 25 C
+irrm_A|5|/2.0/|1|IF 8 A, di/dt 100 A/us, VDD 48 V, TJ 25 C
+
+# STS4DNF60L
+file: lcsc/C190867
+polarity: N
+package: ST_SO8_DUAL_OUTLINE
+pkg_page: 10
+revision: Doc ID 6121 Rev 9, March 2010
+family: STMicroelectronics STS series STripFET Power MOSFET
+dual: The thermal resistance is for both transistors in operation, and the power dissipation is given for one and for both.
+curves: {'ends': {(7, 191, 197): (('linear!', 0, 35), ('linear!', 0, 10)), (7, 420, 197): (('linear!', 0, 50), ('linear!', 0, 2000)), (7, 423, 393): (('linear!', -75, 175), ('linear!', 0, 2.5))}, 'temp': '4.5/2', 'diode_t': (None,), 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'gate_at': 'VDS 48 V, ID 4 A', 'figures': {'gate': (7, 0, 'Gate charge vs gate-source voltage'), 'cap': (7, 1, 'Capacitance variations'), 'rds_t': (7, 3, 'Normalized on resistance vs temperature')}}
+vds_max_V|3|//60|1|temperature not stated
+vgs_max_V|3|//±15|1|temperature not stated
+id_A|3|//4|1|continuous, TC 25 C
+id_tc100_A|3|//2.5|1|continuous, TC 100 C
+idm_A|3|//16|1|pulsed, pulse width limited by the safe operating area
+pd_tc25_W|3|//2|1|TC 25 C, both transistors in operation (1.6 W for one)
+eas_J|3|//80|0.001|single pulse, starting TJ 25 C, ID 4 A, VDD 30 V
+tj_max_C|3|-55//150|1|operating junction temperature
+theta_ja_10s_K_W|3|//62.5|1|junction to the board as the sheet names it (Rthj-pcb), both transistors in operation, on 1 in2 FR-4 board, 2 oz Cu, t < 10 s
+bvdss_V|4|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|4|1/1.7/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|4|//100|1|VGS 15 V, VDS 0 V
+idss_uA|4|//1|1|VDS 60 V (maximum rating), VGS 0 V
+idss_125C_uA|4|//10|1|VDS 60 V (maximum rating), VGS 0 V, TC 125 C
+rds_on_10V_mohm|4|/0.045/0.055|1000|VGS 10 V, ID 2 A, TJ 25 C
+rds_on_mohm|4|/0.050/0.065|1000|VGS 4.5 V, ID 2 A, TJ 25 C
+gfs_S|4|/25/|1|VDS 25 V, ID 2 A
+ciss_pF|4|/1030/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|4|/140/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|4|/40/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|4|/15/|1|VDS 48 V, ID 4 A, VGS 4.5 V
+qgs_nC|4|/4/|1|VDS 48 V, ID 4 A, VGS 4.5 V
+qgd_nC|4|/4/|1|VDS 48 V, ID 4 A, VGS 4.5 V
+td_on_ns|5|/15/|1|VDS 30 V, VGS 10 V, ID 2.2 A, RG 4.7 ohm
+tr_ns|5|/28/|1|VDS 30 V, VGS 10 V, ID 2.2 A, RG 4.7 ohm
+td_off_ns|5|/45/|1|VDS 30 V, VGS 10 V, ID 2.2 A, RG 4.7 ohm
+tf_ns|5|/10/|1|VDS 30 V, VGS 10 V, ID 2.2 A, RG 4.7 ohm
+is_A|5|//4|1|continuous body diode current
+ism_A|5|//16|1|pulsed body diode current
+body_diode_vf_V|5|//1.2|1|IS 4 A, VGS 0 V, TJ 25 C
+trr_ns|5|/85/|1|IF 4 A, di/dt 100 A/us, VDD 20 V
+qrr_nC|5|/85/|1|IF 4 A, di/dt 100 A/us, VDD 20 V
+irrm_A|5|/2/|1|IF 4 A, di/dt 100 A/us, VDD 20 V
+
+# STD13N60M2
+file: lcsc/C457506
+polarity: N
+package: ST_DPAK
+pkg_page: 17
+revision: DS9632 - Rev 5 - February 2019
+family: STMicroelectronics STD series MDmesh M2 Power MOSFET
+note_variant: The sheet covers STB13N60M2 in D2PAK as well; its thermal resistance to the board is 30 K/W.
+curves: {'temp': '10/5.5', 'diode_t': (None,), 'skip': {'diode': 'The body-diode figure draws the voltage against the current for each temperature and was not digitized.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.', 'gate': 'The gate-charge figure draws the drain voltage on a second axis over the gate voltage; not read.'}, 'figures': {'cap': (6, 4, 'Figure 10. Capacitance variations'), 'rds_t': (6, 7, 'Figure 12. Normalized on-resistance vs. temperature')}}
+vds_max_V|3|//600|1|the least breakdown voltage; the ratings give no drain-source voltage, p. 1 names 650 V at TJ max
+vgs_max_V|2|//±25|1|temperature not stated
+id_A|2|//11|1|continuous, TC 25 C
+id_tc100_A|2|//7|1|continuous, TC 100 C
+idm_A|2|//44|1|pulsed
+pd_tc25_W|2|//110|1|TC 25 C
+tj_max_C|2|-55//150|1|operating junction temperature
+theta_jc_K_W|2|//1.14|1|junction to case, face not stated
+theta_ja_K_W|2|//50|1|junction to the board as the sheet names it (Rthj-pcb), on 1 in2 FR-4 board, 2 oz Cu
+ias_A|2|//2.8|1|avalanche current, repetitive or not
+eas_J|2|//125|0.001|single pulse, starting TJ 25 C, ID 2.8 A, VDD 50 V
+bvdss_V|3|600//|1|VGS 0 V, ID 1 mA
+vgs_th_V|3|2/3/4|1|VDS = VGS, ID 250 uA
+igss_nA|3|//10|1000|VGS 25 V, VDS 0 V
+idss_uA|3|//1|1|VDS 600 V, VGS 0 V
+idss_125C_uA|3|//100|1|VDS 600 V, VGS 0 V, TC 125 C
+rds_on_mohm|3|/0.35/0.38|1000|VGS 10 V, ID 5.5 A, TJ 25 C
+ciss_pF|3|/580/|1|VDS 100 V, VGS 0 V, f 1 MHz
+coss_pF|3|/32/|1|VDS 100 V, VGS 0 V, f 1 MHz
+crss_pF|3|/1.1/|1|VDS 100 V, VGS 0 V, f 1 MHz
+co_tr_pF|3|/120/|1|constant capacitance with the same charging time, VGS 0 V, VDS 0 V to 480 V
+rg_ohm|3|/6.6/|1|f 1 MHz
+qg_nC|3|/17/|1|VDS 480 V, ID 11 A, VGS 10 V
+qgs_nC|3|/2.5/|1|VDS 480 V, ID 11 A, VGS 10 V
+qgd_nC|3|/9/|1|VDS 480 V, ID 11 A, VGS 10 V
+td_on_ns|3|/11/|1|VDS 300 V, VGS 10 V, ID 5.5 A, RG 4.7 ohm
+tr_ns|3|/10/|1|VDS 300 V, VGS 10 V, ID 5.5 A, RG 4.7 ohm
+td_off_ns|3|/41/|1|VDS 300 V, VGS 10 V, ID 5.5 A, RG 4.7 ohm
+tf_ns|3|/9.5/|1|VDS 300 V, VGS 10 V, ID 5.5 A, RG 4.7 ohm
+is_A|4|//11|1|continuous body diode current
+ism_A|4|//44|1|pulsed body diode current
+body_diode_vf_V|4|//1.6|1|IS 11 A, VGS 0 V, TJ 25 C
+trr_ns|4|/297/|1|IF 11 A, di/dt 100 A/us, VDD 60 V
+qrr_nC|4|/2.8/|1000|IF 11 A, di/dt 100 A/us, VDD 60 V
+irrm_A|4|/18.5/|1|IF 11 A, di/dt 100 A/us, VDD 60 V

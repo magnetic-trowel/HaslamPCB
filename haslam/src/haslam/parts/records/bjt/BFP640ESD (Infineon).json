@@ -1,0 +1,790 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BFP640ESD (Infineon)",
+ "manufacturer": "Infineon",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "BFP640ESD (Infineon): 4.1 V 50 mA NPN SiGe radio-frequency transistor in SOT-343; hFE 110-270 (IC 30 mA), no saturation voltage in the sheet, no SPICE model.",
+ "family": "Infineon BFP640ESD (Infineon)",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/edc86141060b8a955d05dd9f983cb713.pdf?productCode=C672126",
+   "revision": "Revision 3.0, 2024-07-01",
+   "retrieved": "2026-12-25",
+   "sha256": "ac5170b0255cb5e010165b6973b766601b92aea73757907403fa63bf790c1be4"
+  }
+ ],
+ "package": {
+  "name": "SOT-343 (Infineon SOT343)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.0
+  ],
+  "pins": {
+   "1": "B",
+   "2": "E",
+   "3": "C",
+   "4": "E"
+  },
+  "loc": "p. 1 pin configuration; p. 19 outline; the height is the nominal value plus its tolerance",
+  "note": "Both emitter leads belong to the same transistor. The sheet refers to a web page for the footprint.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 4.1,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 4.8,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "vces_max_V": {
+   "max": 4.1,
+   "cond": "collector to emitter, base shorted",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "ic_max_A": {
+   "max": 0.05,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "ib_max_A": {
+   "max": 0.006,
+   "cond": "base current",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "pd_solder_W": {
+   "max": 0.2,
+   "cond": "TS 88 C, on the emitter lead at the soldering point",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "theta_js_K_W": {
+   "typ": 310.0,
+   "cond": "junction to soldering point",
+   "src": "ds",
+   "loc": "p. 4 Thermal characteristics"
+  },
+  "hfe_ratio": {
+   "min": 110.0,
+   "typ": 180.0,
+   "max": 270.0,
+   "cond": "IC 30 mA, VCE 3 V, pulsed",
+   "src": "ds",
+   "loc": "p. 5 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.03,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 5 Electrical characteristics",
+   "method": "text"
+  },
+  "ft_MHz": {
+   "typ": 45000.0,
+   "cond": "IC 30 mA, VCE 3 V, f 1 GHz",
+   "src": "ds",
+   "loc": "p. 5 Electrical characteristics"
+  },
+  "cob_pF": {
+   "typ": 0.08,
+   "cond": "collector to base, VCB 3 V, VBE 0, 1 MHz, emitter grounded",
+   "src": "ds",
+   "loc": "p. 5 Electrical characteristics"
+  },
+  "cib_pF": {
+   "typ": 0.7,
+   "cond": "emitter to base, VEB 0.4 V, VCB 0, 1 MHz, collector grounded",
+   "src": "ds",
+   "loc": "p. 5 Electrical characteristics"
+  },
+  "nf_900MHz_dB": {
+   "typ": 0.6,
+   "cond": "IC 6 mA, VCE 3 V, ZS for least noise, 900 MHz",
+   "src": "ds",
+   "loc": "p. 7 Electrical characteristics"
+  },
+  "icbo_nA": {
+   "max": 500.0,
+   "cond": "VCB 2 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Electrical characteristics"
+  }
+ },
+ "curves": {
+  "hfe_vs_ic": {
+   "x": "ic_A",
+   "y": "hfe_ratio",
+   "points": [
+    [
+     0.000289,
+     290.6
+    ],
+    [
+     0.0005233,
+     286.5
+    ],
+    [
+     0.0008505,
+     283.3
+    ],
+    [
+     0.001275,
+     275.4
+    ],
+    [
+     0.001382,
+     273.8
+    ],
+    [
+     0.001877,
+     267.0
+    ],
+    [
+     0.002329,
+     260.3
+    ],
+    [
+     0.00239,
+     259.6
+    ],
+    [
+     0.003278,
+     251.6
+    ],
+    [
+     0.004142,
+     243.2
+    ],
+    [
+     0.004531,
+     241.2
+    ],
+    [
+     0.004958,
+     237.1
+    ],
+    [
+     0.005424,
+     235.1
+    ],
+    [
+     0.005829,
+     231.2
+    ],
+    [
+     0.006153,
+     229.2
+    ],
+    [
+     0.006611,
+     227.3
+    ],
+    [
+     0.008205,
+     219.7
+    ],
+    [
+     0.008817,
+     216.1
+    ],
+    [
+     0.009306,
+     216.1
+    ],
+    [
+     0.01037,
+     210.6
+    ],
+    [
+     0.01075,
+     210.6
+    ],
+    [
+     0.01114,
+     208.9
+    ],
+    [
+     0.01134,
+     207.1
+    ],
+    [
+     0.01176,
+     207.1
+    ],
+    [
+     0.01219,
+     205.4
+    ],
+    [
+     0.01241,
+     203.6
+    ],
+    [
+     0.01286,
+     203.6
+    ],
+    [
+     0.0131,
+     201.9
+    ],
+    [
+     0.01358,
+     201.9
+    ],
+    [
+     0.01407,
+     198.5
+    ],
+    [
+     0.01459,
+     198.5
+    ],
+    [
+     0.01486,
+     196.8
+    ],
+    [
+     0.01512,
+     196.8
+    ],
+    [
+     0.0154,
+     195.2
+    ],
+    [
+     0.01568,
+     195.2
+    ],
+    [
+     0.01625,
+     193.5
+    ],
+    [
+     0.01685,
+     193.5
+    ],
+    [
+     0.01715,
+     191.9
+    ],
+    [
+     0.01747,
+     191.9
+    ],
+    [
+     0.01778,
+     190.3
+    ],
+    [
+     0.0181,
+     190.3
+    ],
+    [
+     0.01843,
+     188.7
+    ],
+    [
+     0.01877,
+     188.7
+    ],
+    [
+     0.01911,
+     187.1
+    ],
+    [
+     0.01946,
+     187.1
+    ],
+    [
+     0.01981,
+     185.5
+    ],
+    [
+     0.02053,
+     185.5
+    ],
+    [
+     0.02091,
+     184.0
+    ],
+    [
+     0.02129,
+     184.0
+    ],
+    [
+     0.02207,
+     182.4
+    ],
+    [
+     0.02247,
+     180.9
+    ],
+    [
+     0.02288,
+     180.9
+    ],
+    [
+     0.02329,
+     179.3
+    ],
+    [
+     0.02371,
+     179.3
+    ],
+    [
+     0.02414,
+     177.8
+    ],
+    [
+     0.02503,
+     177.8
+    ],
+    [
+     0.02548,
+     176.3
+    ],
+    [
+     0.02595,
+     176.3
+    ],
+    [
+     0.02788,
+     173.4
+    ],
+    [
+     0.0289,
+     170.5
+    ],
+    [
+     0.02996,
+     170.5
+    ],
+    [
+     0.0322,
+     167.6
+    ],
+    [
+     0.03338,
+     164.8
+    ],
+    [
+     0.03398,
+     164.8
+    ],
+    [
+     0.03523,
+     163.4
+    ],
+    [
+     0.03587,
+     162.0
+    ],
+    [
+     0.03652,
+     162.0
+    ],
+    [
+     0.03785,
+     160.6
+    ],
+    [
+     0.03924,
+     158.0
+    ],
+    [
+     0.03995,
+     158.0
+    ],
+    [
+     0.04142,
+     156.6
+    ],
+    [
+     0.04293,
+     154.0
+    ],
+    [
+     0.04371,
+     154.0
+    ],
+    [
+     0.04531,
+     152.7
+    ],
+    [
+     0.04614,
+     151.4
+    ],
+    [
+     0.04783,
+     150.1
+    ],
+    [
+     0.04958,
+     147.6
+    ]
+   ],
+   "cond": "VCE 3 V, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 10 Figure 4",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.2% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "vbe_on_vs_ic": {
+   "x": "ic_A",
+   "y": "vbe_V",
+   "points": [
+    [
+     9.781e-09,
+     0.4227
+    ],
+    [
+     1.593e-08,
+     0.4354
+    ],
+    [
+     2.442e-08,
+     0.4465
+    ],
+    [
+     3.559e-08,
+     0.4564
+    ],
+    [
+     4.894e-08,
+     0.4646
+    ],
+    [
+     6.728e-08,
+     0.4729
+    ],
+    [
+     8.68e-08,
+     0.4796
+    ],
+    [
+     1.355e-07,
+     0.4912
+    ],
+    [
+     1.863e-07,
+     0.4994
+    ],
+    [
+     2.117e-07,
+     0.5029
+    ],
+    [
+     3.102e-07,
+     0.5131
+    ],
+    [
+     4.264e-07,
+     0.5216
+    ],
+    [
+     5.863e-07,
+     0.5301
+    ],
+    [
+     8.062e-07,
+     0.5386
+    ],
+    [
+     1.04e-06,
+     0.5454
+    ],
+    [
+     1.625e-06,
+     0.5574
+    ],
+    [
+     2.383e-06,
+     0.5677
+    ],
+    [
+     3.495e-06,
+     0.578
+    ],
+    [
+     4.808e-06,
+     0.5866
+    ],
+    [
+     6.615e-06,
+     0.5951
+    ],
+    [
+     9.102e-06,
+     0.6037
+    ],
+    [
+     1.175e-05,
+     0.6106
+    ],
+    [
+     1.836e-05,
+     0.6226
+    ],
+    [
+     2.693e-05,
+     0.6329
+    ],
+    [
+     3.949e-05,
+     0.6431
+    ],
+    [
+     5.792e-05,
+     0.6534
+    ],
+    [
+     7.969e-05,
+     0.662
+    ],
+    [
+     0.0001029,
+     0.6689
+    ],
+    [
+     0.0001714,
+     0.6826
+    ],
+    [
+     0.0002679,
+     0.6946
+    ],
+    [
+     0.0003245,
+     0.6997
+    ],
+    [
+     0.000419,
+     0.7068
+    ],
+    [
+     0.0006151,
+     0.7175
+    ],
+    [
+     0.0008469,
+     0.7264
+    ],
+    [
+     0.001166,
+     0.7352
+    ],
+    [
+     0.001605,
+     0.7441
+    ],
+    [
+     0.002192,
+     0.7531
+    ],
+    [
+     0.002783,
+     0.7605
+    ],
+    [
+     0.003328,
+     0.7653
+    ],
+    [
+     0.005366,
+     0.7782
+    ],
+    [
+     0.005696,
+     0.7798
+    ],
+    [
+     0.007232,
+     0.7854
+    ],
+    [
+     0.00865,
+     0.7895
+    ],
+    [
+     0.01238,
+     0.8005
+    ],
+    [
+     0.01668,
+     0.8075
+    ],
+    [
+     0.02854,
+     0.8199
+    ],
+    [
+     0.04885,
+     0.8296
+    ]
+   ],
+   "cond": "VCE 2 V, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 11 Figure 5",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.2% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "cob_vs_vcb": {
+   "x": "vcb_V",
+   "y": "c_pF",
+   "points": [
+    [
+     8.03e-10,
+     0.118
+    ],
+    [
+     9.984e-05,
+     0.112
+    ],
+    [
+     0.0001996,
+     0.1071
+    ],
+    [
+     0.0002994,
+     0.1031
+    ],
+    [
+     0.0003992,
+     0.09986
+    ],
+    [
+     0.000499,
+     0.0972
+    ],
+    [
+     0.0006998,
+     0.09321
+    ],
+    [
+     0.0008998,
+     0.09019
+    ],
+    [
+     0.0009996,
+     0.08905
+    ],
+    [
+     0.001199,
+     0.08712
+    ],
+    [
+     0.0014,
+     0.08576
+    ],
+    [
+     0.0022,
+     0.08125
+    ],
+    [
+     0.002399,
+     0.08059
+    ],
+    [
+     0.0028,
+     0.07996
+    ],
+    [
+     0.003,
+     0.07904
+    ],
+    [
+     0.004,
+     0.07702
+    ]
+   ],
+   "cond": "25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 14 Figure 10",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.1% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "vebo_max_V",
+   "reason": "The rating table gives no reverse base voltage, only a base current of -10 mA to 6 mA."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives the resistance to the soldering point only (theta_js_K_W) and refers to an application note for the rest."
+  },
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "vce_sat_V",
+   "reason": "The sheet of this radio-frequency transistor gives no saturation voltage."
+  },
+  {
+   "key": "vce_sat_at_A",
+   "reason": "The sheet of this radio-frequency transistor gives no saturation voltage."
+  },
+  {
+   "key": "vce_sat_beta_ratio",
+   "reason": "The sheet of this radio-frequency transistor gives no saturation voltage."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The sheet of this radio-frequency transistor gives no saturation voltage."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "Not in the table; the typical curve is in vbe_on_vs_ic."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "The data sheet gives no pad layout."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "pd_W",
+   "reason": "The sheet rates the power at the soldering point only (pd_solder_W), not at an ambient temperature."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the junction limit as a rating only, not as an operating limit (tj_abs_max_C)."
+  }
+ ],
+ "notes": [
+  "The collector to emitter limit is 3.6 V at -55 C (p. 3)."
+ ]
+}

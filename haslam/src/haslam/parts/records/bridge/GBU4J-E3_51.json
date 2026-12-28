@@ -1,0 +1,294 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "GBU4J-E3/51",
+ "manufacturer": "Vishay General Semiconductor",
+ "class": "bridge",
+ "status": "research record",
+ "summary": "GBU4J-E3/51: bridge rectifier, 4 A with a heat sink, 600 V, GBU.",
+ "family": "Vishay GBU4A to GBU4M, glass passivated silicon bridge",
+ "variants": [
+  {
+   "mpn": "GBU4G-E3/51",
+   "note": "own record"
+  },
+  {
+   "mpn": "GBU4J-E3/51",
+   "note": "this record"
+  },
+  {
+   "mpn": "GBU4M-E3/51",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/bcf6e43d59b90e13e3b5db97ac095f39.pdf?productCode=C511081",
+   "revision": "05-Aug-15",
+   "retrieved": "2026-12-25",
+   "sha256": "73df813f7d3d9230f9d6713dd4a7fe2c1f167f443f6285ba194de4a332969794",
+   "note": "copy of the maker's sheet kept by LCSC under C511081"
+  }
+ ],
+ "package": {
+  "name": "GBU",
+  "body_mm": [
+   22.3,
+   3.56,
+   18.8
+  ],
+  "pins": {
+   "1": "MINUS",
+   "2": "AC1",
+   "3": "AC2",
+   "4": "PLUS"
+  },
+  "src": "ds",
+  "loc": "p. 3 package outline"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 600.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "io_avg_A": {
+   "max": 4.0,
+   "cond": "output of the bridge, case at 100 C, on an aluminum plate of 4 x 4 x 0.15 cm",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ifsm_A": {
+   "max": 150.0,
+   "cond": "one half sine wave of 8.3 ms, superimposed on rated load",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "i2t_A2s": {
+   "max": 93.0,
+   "cond": "t < 8.3 ms",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 1.0,
+   "cond": "4.0 A, 25 C, per diode",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 4.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 5.0,
+   "cond": "rated VRRM, 25 C, per diode",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 57.0,
+   "cond": "4 V, 1 MHz, per diode",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "theta_K_W": {
+   "typ": 22.0,
+   "cond": "junction to ambient, 12 x 12 mm copper pads, 9.5 mm leads",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "ir_125C_uA": {
+   "max": 500.0,
+   "cond": "rated VRRM, 125 C, per diode",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 4.2,
+   "cond": "junction to case, aluminum plate of 4 x 4 x 0.15 cm; face not stated",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "io_avg_free_air_A": {
+   "max": 3.0,
+   "cond": "output of the bridge, TA 40 C, 12 x 12 mm copper pads, 9.5 mm leads",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.01067,
+     0.5972
+    ],
+    [
+     0.2039,
+     0.7545
+    ],
+    [
+     0.6399,
+     0.8212
+    ],
+    [
+     1.972,
+     0.898
+    ],
+    [
+     6.507,
+     1.019
+    ],
+    [
+     20.21,
+     1.158
+    ],
+    [
+     52.72,
+     1.325
+    ],
+    [
+     99.12,
+     1.445
+    ]
+   ],
+   "cond": "25 C, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 3",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     59.95,
+     0.04928
+    ],
+    [
+     120.0,
+     0.06152
+    ],
+    [
+     239.9,
+     0.09287
+    ],
+    [
+     360.0,
+     0.1288
+    ],
+    [
+     479.8,
+     0.1732
+    ],
+    [
+     600.1,
+     0.2507
+    ]
+   ],
+   "cond": "25 C, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 4",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.1001,
+     107.0
+    ],
+    [
+     0.2008,
+     101.3
+    ],
+    [
+     0.5003,
+     90.0
+    ],
+    [
+     0.9986,
+     78.95
+    ],
+    [
+     1.46,
+     72.69
+    ],
+    [
+     2.13,
+     66.54
+    ],
+    [
+     3.102,
+     60.62
+    ],
+    [
+     4.511,
+     55.0
+    ],
+    [
+     6.553,
+     49.75
+    ],
+    [
+     9.51,
+     44.9
+    ],
+    [
+     13.79,
+     40.46
+    ],
+    [
+     19.99,
+     36.44
+    ],
+    [
+     49.84,
+     28.52
+    ],
+    [
+     99.99,
+     21.04
+    ]
+   ],
+   "cond": "25 C, 1 MHz, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 5",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "notes": [
+  "The sheet marks the leads with signs only; numbered here from left to right, seen from the marked side."
+ ],
+ "gaps": [
+  {
+   "key": "package.lands_mm",
+   "reason": "Through hole: the sheet gives no hole pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

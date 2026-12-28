@@ -1,0 +1,515 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "2SC5200 (Toshiba)",
+ "manufacturer": "Toshiba",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "2SC5200 (Toshiba): 230 V 15 A NPN audio power transistor in TO-3PL; hFE 55-160 (IC 1 A), VCE(sat) 3 V max (IC 8 A, IB 800 mA), no SPICE model.",
+ "family": "Toshiba 2SC5200 (Toshiba)",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6c38e4d5cb600abda2092802135e677d.pdf?productCode=C559174",
+   "revision": "2016-01-07",
+   "retrieved": "2026-12-25",
+   "sha256": "3803856e873a3fba82ebca8c212517482f3569cfcee28e93a29b8912c4d73eaa"
+  }
+ ],
+ "package": {
+  "name": "TO-3PL (Toshiba 2-21F1A, TO-264)",
+  "body_mm": [
+   26.0,
+   20.5,
+   5.2
+  ],
+  "pins": {
+   "1": "B",
+   "2": "C",
+   "3": "E"
+  },
+  "loc": "p. 1 drawing and pin list (width and thickness are maxima, height 25.5-26.5)",
+  "note": "Through-hole; the collector is also the heat sink; 1 to 3 from left to right in the front view, pitch 5.45.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 230.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 230.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 5.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 15.0,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ib_max_A": {
+   "max": 1.5,
+   "cond": "base current",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_case_W": {
+   "max": 150.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "hfe_ratio": {
+   "min": 55.0,
+   "max": 160.0,
+   "cond": "IC 1 A, VCE 5 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 1.0,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "hfe_7A_ratio": {
+   "min": 35.0,
+   "typ": 60.0,
+   "cond": "IC 7 A, VCE 5 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_V": {
+   "typ": 0.4,
+   "max": 3.0,
+   "cond": "IC 8 A, IB 800 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 8.0,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 10.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "computed"
+  },
+  "vbe_on_V": {
+   "typ": 1.0,
+   "max": 1.5,
+   "cond": "IC 7 A, VCE 5 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "typ": 30.0,
+   "cond": "IC 1 A, VCE 5 V; the sheet states no frequency",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cob_pF": {
+   "typ": 200.0,
+   "cond": "VCB 10 V, IE 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "icbo_nA": {
+   "max": 5000.0,
+   "cond": "VCB 230 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "iebo_nA": {
+   "max": 5000.0,
+   "cond": "VEB 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  }
+ },
+ "curves": {
+  "hfe_vs_ic_100C": {
+   "x": "ic_A",
+   "y": "hfe_ratio",
+   "points": [
+    [
+     0.01017,
+     148.9
+    ],
+    [
+     0.1017,
+     164.7
+    ],
+    [
+     0.3442,
+     169.5
+    ],
+    [
+     0.4651,
+     170.3
+    ],
+    [
+     3.728,
+     163.6
+    ],
+    [
+     5.422,
+     135.6
+    ],
+    [
+     7.105,
+     100.3
+    ],
+    [
+     8.521,
+     76.32
+    ],
+    [
+     10.31,
+     55.32
+    ],
+    [
+     11.26,
+     45.86
+    ],
+    [
+     13.02,
+     32.7
+    ],
+    [
+     14.33,
+     26.12
+    ]
+   ],
+   "cond": "VCE 5 V, 100 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 hFE - IC",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.7% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "hfe_vs_ic": {
+   "x": "ic_A",
+   "y": "hfe_ratio",
+   "points": [
+    [
+     0.01003,
+     74.44
+    ],
+    [
+     0.05178,
+     84.7
+    ],
+    [
+     0.1658,
+     93.89
+    ],
+    [
+     0.3282,
+     100.0
+    ],
+    [
+     0.5523,
+     103.2
+    ],
+    [
+     1.667,
+     110.1
+    ],
+    [
+     3.559,
+     108.5
+    ],
+    [
+     4.955,
+     100.9
+    ],
+    [
+     6.966,
+     84.58
+    ],
+    [
+     10.74,
+     59.01
+    ],
+    [
+     12.14,
+     50.6
+    ],
+    [
+     15.14,
+     36.89
+    ]
+   ],
+   "cond": "VCE 5 V, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 hFE - IC",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.7% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "hfe_vs_ic_m25C": {
+   "x": "ic_A",
+   "y": "hfe_ratio",
+   "points": [
+    [
+     0.01035,
+     33.07
+    ],
+    [
+     0.04628,
+     38.55
+    ],
+    [
+     0.1374,
+     43.79
+    ],
+    [
+     0.5547,
+     50.9
+    ],
+    [
+     0.7288,
+     52.29
+    ],
+    [
+     1.874,
+     57.05
+    ],
+    [
+     4.004,
+     59.3
+    ],
+    [
+     6.02,
+     56.84
+    ],
+    [
+     6.543,
+     55.3
+    ],
+    [
+     12.3,
+     39.91
+    ],
+    [
+     15.44,
+     34.53
+    ]
+   ],
+   "cond": "VCE 5 V, -25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 hFE - IC",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.7% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "vbe_on_vs_ic_100C": {
+   "x": "ic_A",
+   "y": "vbe_V",
+   "points": [
+    [
+     0.1011,
+     0.4209
+    ],
+    [
+     0.2827,
+     0.473
+    ],
+    [
+     0.4791,
+     0.4994
+    ],
+    [
+     1.423,
+     0.5697
+    ],
+    [
+     7.803,
+     0.8346
+    ],
+    [
+     8.671,
+     0.8834
+    ],
+    [
+     9.838,
+     0.9855
+    ],
+    [
+     12.46,
+     1.266
+    ],
+    [
+     15.06,
+     1.516
+    ]
+   ],
+   "cond": "VCE 5 V, 100 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 IC - VBE",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "vbe_on_vs_ic": {
+   "x": "ic_A",
+   "y": "vbe_V",
+   "points": [
+    [
+     0.1196,
+     0.5891
+    ],
+    [
+     0.2672,
+     0.6321
+    ],
+    [
+     0.3973,
+     0.6501
+    ],
+    [
+     1.521,
+     0.7181
+    ],
+    [
+     9.198,
+     0.9718
+    ],
+    [
+     11.74,
+     1.081
+    ],
+    [
+     13.66,
+     1.216
+    ],
+    [
+     15.24,
+     1.384
+    ]
+   ],
+   "cond": "VCE 5 V, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 IC - VBE",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "vbe_on_vs_ic_m25C": {
+   "x": "ic_A",
+   "y": "vbe_V",
+   "points": [
+    [
+     0.1301,
+     0.7196
+    ],
+    [
+     0.2401,
+     0.7436
+    ],
+    [
+     0.5963,
+     0.7749
+    ],
+    [
+     1.465,
+     0.8163
+    ],
+    [
+     9.694,
+     1.079
+    ],
+    [
+     15.28,
+     1.325
+    ]
+   ],
+   "cond": "VCE 5 V, -25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 IC - VBE",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives a power rating at the case only."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The sheet draws no capacitance curve."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "Drawn (p. 3), the curves cross and cannot be told apart; not taken over."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "Through-hole part: the data sheet gives no hole pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "pd_W",
+   "reason": "The sheet rates the power at the case only (pd_case_W), not at an ambient temperature."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the junction limit as a rating only, not as an operating limit (tj_abs_max_C)."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "hfe_7A_ratio",
+    "hfe_vs_ic"
+   ],
+   "says": "hfe_7A_ratio: the typical curve (VCE 5 V, 25 C, typical) reads 84.3, the table 60 typical (IC 7 A, VCE 5 V): hfe_vs_ic, the figure and the table disagree.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "Sold in the gain groups R (55 to 110) and O (80 to 160); the limits here are those of the whole type."
+ ]
+}

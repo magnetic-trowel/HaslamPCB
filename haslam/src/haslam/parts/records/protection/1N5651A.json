@@ -1,0 +1,182 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "1N5651A",
+ "manufacturer": "Microchip (Microsemi)",
+ "class": "protection",
+ "status": "research record",
+ "summary": "1N5651A: 47.8 V 1500 W unidirectional TVS diode in DO-13; stand-off 47.8 V, clamps at 77 V max at 19.5 A (10/1000 us pulse).",
+ "family": "Microchip (Microsemi) 1N5629A to 1N5665A, TVS diode, 1500 W 10/1000 us",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8d490d6302af53e11c0025a6ce88bf0a.pdf?productCode=C2630103",
+   "revision": "1N5629 thru 1N5665A, T4-LDS-0096 Rev. 2 (101572)",
+   "retrieved": "2026-12-25",
+   "sha256": "46bf7bcc4d7533bf9ba267dbfbec66448ad483ff0ca04d884c218e4494040a2a"
+  }
+ ],
+ "package": {
+  "name": "DO-13 (DO-202AA) (Microsemi)",
+  "body_mm": [
+   8.255,
+   5.715,
+   5.97
+  ],
+  "loc": "p. 6 outline: body 7.44-9.07 mm long, 5.46-5.97 mm in diameter, leads 0.64-0.89 mm; axial leads, no hole pattern is printed",
+  "note": "The cathode is joined to the metal case; the type print shows the diode symbol.",
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 47.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 53.2,
+   "max": 58.8,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 5.0,
+   "cond": "47.8 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 19.5,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 1500.0,
+   "cond": "10/1000 us pulse, leads at 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 1.0,
+   "cond": "leads at 125 C, 10 mm from the body",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "tj_max_C": {
+   "min": -65.0,
+   "max": 175.0,
+   "cond": "operating and storage temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 110.0,
+   "cond": "on FR4 with 4 mm2 copper pads (1 oz) and tracks 1 mm wide, 25 mm long",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "ifsm_A": {
+   "max": 200.0,
+   "cond": "8.3 ms half sine wave",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 77.0,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 19.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     58.8
+    ],
+    [
+     19.5,
+     77.0
+    ]
+   ],
+   "cond": "10/1000 us pulse, maxima; the first point is the highest VBR at its test current",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "esd_contact_kV",
+   "reason": "The sheet gives no ESD rating in its tables."
+  },
+  {
+   "key": "vf_V",
+   "reason": "The sheet gives no forward voltage."
+  },
+  {
+   "key": "cj_pF",
+   "reason": "The sheet gives no capacitance."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet gives no capacitance."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "P. 6 outline: body 7.44-9.07 mm long, 5.46-5.97 mm in diameter, leads 0.64-0.89 mm; axial leads, no hole pattern is printed."
+  }
+ ],
+ "notes": [
+  "JAN, JANTX and JANTXV before the number mark the military levels of the same type."
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "VLMTG1500-GS08",
+ "manufacturer": "Vishay",
+ "class": "led",
+ "chips": {
+  "green": [
+   "2",
+   "1"
+  ]
+ },
+ "status": "research record",
+ "summary": "VLMTG1500-GS08: LED, true green, InGaN, 0402 (1005 metric).",
+ "family": "Vishay VLMx1500, 0402 ChipLED",
+ "variants": [
+  {
+   "mpn": "VLMS1500-GS08",
+   "note": "own record"
+  },
+  {
+   "mpn": "VLMO1500-GS08",
+   "note": "own record"
+  },
+  {
+   "mpn": "VLMY1500-GS08",
+   "note": "own record"
+  },
+  {
+   "mpn": "VLMG1500-GS08",
+   "note": "own record"
+  },
+  {
+   "mpn": "VLMTG1500-GS08",
+   "note": "this record"
+  },
+  {
+   "mpn": "VLMB1500-GS08",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/24be012d80cea23784b93b1ba4590d7f.pdf?productCode=C20346084",
+   "revision": "Rev. 1.5, 19-Mar-2021",
+   "retrieved": "2026-12-25",
+   "sha256": "1816c903c87cb49a5853fd2fff48117edaed584f96e59f8f1258d3747771cb0f",
+   "note": "copy of the maker's sheet kept by LCSC under C20346084"
+  }
+ ],
+ "package": {
+  "name": "0402 (1005 metric)",
+  "body_mm": [
+   1.0,
+   0.5,
+   0.45
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.475,
+    0,
+    0.6,
+    0.7
+   ],
+   [
+    2,
+    0.475,
+    0,
+    0.6,
+    0.7
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.; the sheet prints 1.55 over all, and marks the cathode without a number: 1 here",
+  "pins": {
+   "1": "K",
+   "2": "A"
+  },
+  "src": "ds",
+  "loc": "p. 10 recommended pads, length, width and gap 0.6 0.7 0.35 mm; nominal body, height with its tolerance of 0.1"
+ },
+ "params": {
+  "vf_V": {
+   "min": 2.5,
+   "max": 3.1,
+   "cond": "5 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "typ": 5.0,
+   "cond": "of the values of vf_V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "if_max_mA": {
+   "max": 20.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "ifp_max_mA": {
+   "max": 100.0,
+   "cond": "1/10 duty, 0.1 ms pulses",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "ir_uA": {
+   "max": 10.0,
+   "cond": "VR = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.076,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "temperature_min_C": {
+   "min": -20.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "temperature_max_C": {
+   "max": 80.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "viewing_angle_deg": {
+   "typ": 130.0,
+   "cond": "full angle between the directions of half intensity",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "wavelength_nm": {
+   "min": 520.0,
+   "max": 535.0,
+   "cond": "dominant, 5 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "wavelength_peak_nm": {
+   "typ": 525.0,
+   "cond": "5 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "intensity_mcd": {
+   "min": 28.0,
+   "max": 280.0,
+   "cond": "5 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "if_max_vs_temperature": {
+   "x": "T_C",
+   "y": "if_max_mA",
+   "points": [
+    [
+     0.02037,
+     20.01
+    ],
+    [
+     25.0,
+     20.01
+    ],
+    [
+     80.0,
+     6.024
+    ]
+   ],
+   "cond": "continuous current against the ambient temperature",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Fig. 1",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale",
+   "same_as": "VLMB1500-GS08"
+  }
+ },
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range, no junction temperature."
+  },
+  {
+   "key": "vf_tempco_mV_K",
+   "reason": "The sheet prints no temperature coefficient."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet prints no thermal resistance."
+  },
+  {
+   "key": "cj_pF",
+   "reason": "The sheet prints no capacitance."
+  },
+  {
+   "key": "vr_max_V",
+   "reason": "The sheet rates no reverse voltage for the InGaN parts; 5 V is that of the leakage test."
+  },
+  {
+   "key": "vf_vs_if",
+   "reason": "Fig. 6 draws one line for true green and blue, 3.13 V at 5 mA: that is above the 3.10 V at most of true green and the 2.80 V typical of blue in the table, so the line is not kept."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}
