@@ -1,0 +1,347 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CBW100505U470T",
+ "manufacturer": "Fenghua",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Fenghua CBW multilayer chip ferrite high-current bead, 47 ohm at 100 MHz, 1 A, 130 mohm maximum, 0402 (1005 metric)",
+ "family": "Fenghua CBW multilayer chip ferrite high-current bead",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/291665d275b6a0ba4f069e03b6373f33.pdf?productCode=C124083",
+   "retrieved": "2026-12-25",
+   "sha256": "b13a6d7d51d35be295635aa31eee22216fea56d29c62e1be066318566e086e7c",
+   "revision": "Fenghua \"Multilayer Chip Ferrite High Current Beads\", CBW series, version A1 (2025-03-10), 31 pages (file of 2025-03)"
+  }
+ ],
+ "package": {
+  "name": "0402 (1005 metric)",
+  "body_mm": [
+   1.0,
+   0.5,
+   0.65
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "src": "sheet",
+  "loc": "p. 2 Dimension, type 100505; body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 35.25,
+   "typ": 47.0,
+   "max": 58.75,
+   "cond": "100 MHz, 50 mV, 15 °C to 35 °C",
+   "src": "sheet",
+   "loc": "p. 3 Electrical Characteristics, row CBW100505U470T"
+  },
+  "dcr_mohm": {
+   "max": 130.0,
+   "cond": "DC, 15 °C to 35 °C",
+   "src": "sheet",
+   "loc": "p. 3 Electrical Characteristics, row CBW100505U470T"
+  },
+  "rated_current_A": {
+   "max": 1.0,
+   "cond": "DC; surface temperature rise at most 40 °C, board not stated",
+   "src": "sheet",
+   "loc": "p. 3 Electrical Characteristics, row CBW100505U470T; meaning: p. 2 Rated current"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature, including the temperature rise of the surface",
+   "src": "sheet",
+   "loc": "Reliability Test Method, item 1 Operating Temperature Range"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, including the temperature rise of the surface",
+   "src": "sheet",
+   "loc": "Reliability Test Method, item 1 Operating Temperature Range"
+  },
+  "body_length_mm": {
+   "min": 0.85,
+   "typ": 1.0,
+   "max": 1.15,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 2 Dimension, type 100505"
+  },
+  "body_width_mm": {
+   "min": 0.35,
+   "typ": 0.5,
+   "max": 0.65,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 2 Dimension, type 100505"
+  },
+  "body_thickness_mm": {
+   "min": 0.35,
+   "typ": 0.5,
+   "max": 0.65,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 2 Dimension, type 100505"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     7.777,
+     4.94
+    ],
+    [
+     14.81,
+     9.66
+    ],
+    [
+     27.3,
+     18.4
+    ],
+    [
+     44.13,
+     28.3
+    ],
+    [
+     65.21,
+     38.1
+    ],
+    [
+     85.3,
+     45.5
+    ],
+    [
+     108.2,
+     52.2
+    ],
+    [
+     140.4,
+     59.5
+    ],
+    [
+     178.0,
+     65.9
+    ],
+    [
+     235.7,
+     73.4
+    ],
+    [
+     293.4,
+     79.4
+    ],
+    [
+     373.7,
+     86.1
+    ],
+    [
+     441.3,
+     90.5
+    ],
+    [
+     601.8,
+     97.1
+    ],
+    [
+     777.3,
+     99.8
+    ],
+    [
+     1000.0,
+     99.7
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 4.8 ohm not read",
+   "src": "sheet",
+   "loc": "p. 18 figure CBW100505U470T, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-1.2 ohm (1 % of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     31.36,
+     4.89
+    ],
+    [
+     44.64,
+     11.0
+    ],
+    [
+     59.09,
+     17.3
+    ],
+    [
+     93.7,
+     30.4
+    ],
+    [
+     124.1,
+     39.8
+    ],
+    [
+     163.0,
+     49.3
+    ],
+    [
+     205.6,
+     57.4
+    ],
+    [
+     258.3,
+     65.5
+    ],
+    [
+     311.0,
+     72.4
+    ],
+    [
+     386.1,
+     80.6
+    ],
+    [
+     497.7,
+     89.7
+    ],
+    [
+     581.3,
+     94.3
+    ],
+    [
+     652.1,
+     97.1
+    ],
+    [
+     815.0,
+     99.9
+    ],
+    [
+     1000.0,
+     99.5
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 4.8 ohm not read",
+   "src": "sheet",
+   "loc": "p. 18 figure CBW100505U470T, curve R",
+   "method": "digitized",
+   "uncertainty": "+-1.2 ohm (1 % of the axis)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     7.777,
+     4.93
+    ],
+    [
+     11.67,
+     7.48
+    ],
+    [
+     16.31,
+     10.8
+    ],
+    [
+     25.08,
+     16.8
+    ],
+    [
+     36.12,
+     22.8
+    ],
+    [
+     50.17,
+     28.3
+    ],
+    [
+     67.43,
+     33.1
+    ],
+    [
+     82.78,
+     36.0
+    ],
+    [
+     102.3,
+     38.2
+    ],
+    [
+     155.5,
+     40.1
+    ],
+    [
+     253.3,
+     38.4
+    ],
+    [
+     361.2,
+     34.1
+    ],
+    [
+     421.4,
+     30.8
+    ],
+    [
+     501.6,
+     25.9
+    ],
+    [
+     620.7,
+     17.5
+    ],
+    [
+     702.1,
+     11.9
+    ],
+    [
+     752.3,
+     8.66
+    ],
+    [
+     802.5,
+     5.52
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 4.8 ohm not read",
+   "src": "sheet",
+   "loc": "p. 18 figure CBW100505U470T, curve X",
+   "method": "digitized",
+   "uncertainty": "+-1.2 ohm (1 % of the axis)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R."
+  }
+ },
+ "gaps": [
+  {
+   "key": "lands_mm",
+   "reason": "the sheet recommends no land pattern"
+  },
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the sheet has no curve or value under DC current"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "rated_current_A"
+   ],
+   "says": "Above 85 °C the English text on p. 15 derates beads of \"1A and over\", the Chinese text those above 1 A; the chart draws the 1 A line flat up to 125 °C.",
+   "used": "the chart and the Chinese text: 1 A up to 125 °C"
+  }
+ ],
+ "notes": [
+  "The sheet prints the same curves for CBW100505U600T.",
+  "Generated by partgen_fenghua_bead.py."
+ ]
+}

@@ -1,0 +1,598 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "1206USB-372MLC",
+ "manufacturer": "Coilcraft",
+ "class": "common_mode_choke",
+ "status": "research record",
+ "summary": "Common-mode choke, two equal windings, wire-wound chip, ferrite, for USB 2.0 lines (1206USB), turns 1:1, 0.226 µH, 260 mohm each winding, 0.6 A, 250 V between windings.",
+ "family": "Coilcraft 1206USB, wire-wound chip, ferrite, for USB 2.0 lines",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/cddf4f03-0777-4649-94b4-814c6a51571d/1206usb.pdf",
+   "revision": "Document 386-1 Revised 12/01/21",
+   "retrieved": "2026-12-25",
+   "sha256": "c22e0ffa5f86f03c1840d0c858a9246eee20455a16b0b34e65f35d548672bca1"
+  }
+ ],
+ "package": {
+  "name": "1206 (3.2 x 1.6 mm, 1206USB)",
+  "body_mm": [
+   3.2,
+   1.6,
+   1.93
+  ],
+  "lands_mm": [
+   [
+    "2",
+    -1.3,
+    -0.52,
+    0.97,
+    0.66
+   ],
+   [
+    "1",
+    1.3,
+    -0.52,
+    0.97,
+    0.66
+   ],
+   [
+    "4",
+    1.3,
+    0.52,
+    0.97,
+    0.66
+   ],
+   [
+    "3",
+    -1.3,
+    0.52,
+    0.97,
+    0.66
+   ]
+  ],
+  "pins": {
+   "1": "n1 start (dot)",
+   "2": "n1 end",
+   "3": "n2 end",
+   "4": "n2 start (dot)"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing: 3.20 +-0.10 x 1.60 mm, height 1.83 +-0.10 mm (body_mm holds the maximum); land pattern: pads 0.97 x 0.66 mm, 1.63 mm and 0.38 mm between them; pins numbered in the land pattern"
+ },
+ "windings": {
+  "rows": [
+   [
+    "n1",
+    "1",
+    "2",
+    1
+   ],
+   [
+    "n2",
+    "4",
+    "3",
+    1
+   ]
+  ],
+  "measured": [
+   "n1"
+  ],
+  "dots": "printed",
+  "loc": "p. 1 schematic: N1 between 1 and 2, N2 between 4 and 3, dots at 1 and 4",
+  "src": "ds"
+ },
+ "params": {
+  "dcr_mohm": {
+   "max": 260.0,
+   "cond": "each winding, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row 1206USB-372ML"
+  },
+  "rated_current_A": {
+   "max": 0.6,
+   "cond": "in each winding, 20 C rise from 25 C ambient",
+   "src": "ds",
+   "loc": "p. 1 table, row 1206USB-372ML"
+  },
+  "isolation_kV": {
+   "min": 0.25,
+   "cond": "Vrms, one minute, winding to winding",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 105.0,
+   "cond": "part temperature, ambient plus temperature rise",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "common_mode_impedance_peak_ohm": {
+   "typ": 1110.0,
+   "cond": "typical highest common-mode impedance",
+   "src": "ds",
+   "loc": "p. 1 table, row 1206USB-372ML"
+  },
+  "common_mode_impedance_peak_MHz": {
+   "typ": 1100.0,
+   "cond": "where the common-mode impedance is highest",
+   "src": "ds",
+   "loc": "p. 1 table, row 1206USB-372ML"
+  },
+  "differential_mode_cutoff_MHz": {
+   "typ": 1200.0,
+   "cond": "where the differential attenuation is 3 dB",
+   "src": "ds",
+   "loc": "p. 1 table, row 1206USB-372ML"
+  },
+  "common_mode_inductance_uH": {
+   "min": 0.226,
+   "cond": "each winding, 100 MHz",
+   "src": "ds",
+   "loc": "p. 1 table, row 1206USB-372ML"
+  },
+  "ambient_temperature_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "with rated current",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "common_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "common_mode_impedance_ohm",
+   "points": [
+    [
+     0.998,
+     15.18
+    ],
+    [
+     1.2932,
+     18.89
+    ],
+    [
+     1.5232,
+     21.69
+    ],
+    [
+     1.6531,
+     23.24
+    ],
+    [
+     1.9471,
+     26.68
+    ],
+    [
+     2.0563,
+     27.93
+    ],
+    [
+     2.5231,
+     33.2
+    ],
+    [
+     2.6296,
+     34.33
+    ],
+    [
+     3.6098,
+     44.36
+    ],
+    [
+     3.6599,
+     44.86
+    ],
+    [
+     5.0241,
+     57.98
+    ],
+    [
+     5.457,
+     61.99
+    ],
+    [
+     6.7067,
+     72.46
+    ],
+    [
+     6.9891,
+     74.76
+    ],
+    [
+     8.9513,
+     90.17
+    ],
+    [
+     9.2008,
+     92.06
+    ],
+    [
+     11.003,
+     105.0
+    ],
+    [
+     12.983,
+     117.6
+    ],
+    [
+     14.103,
+     124.4
+    ],
+    [
+     18.076,
+     147.4
+    ],
+    [
+     19.874,
+     155.8
+    ],
+    [
+     28.652,
+     193.3
+    ],
+    [
+     29.439,
+     196.5
+    ],
+    [
+     46.39,
+     245.0
+    ],
+    [
+     61.027,
+     272.8
+    ],
+    [
+     72.935,
+     292.6
+    ],
+    [
+     79.204,
+     300.5
+    ],
+    [
+     111.68,
+     336.1
+    ],
+    [
+     126.19,
+     349.5
+    ],
+    [
+     196.85,
+     404.6
+    ],
+    [
+     225.35,
+     424.9
+    ],
+    [
+     383.48,
+     541.0
+    ],
+    [
+     469.51,
+     615.2
+    ],
+    [
+     608.54,
+     744.1
+    ],
+    [
+     704.46,
+     817.4
+    ],
+    [
+     804.01,
+     878.3
+    ],
+    [
+     903.97,
+     926.1
+    ],
+    [
+     1014.4,
+     966.0
+    ],
+    [
+     1187.7,
+     992.1
+    ],
+    [
+     1373.7,
+     978.3
+    ],
+    [
+     1563.6,
+     920.5
+    ],
+    [
+     1745.3,
+     821.4
+    ],
+    [
+     1917.8,
+     716.2
+    ],
+    [
+     2294.2,
+     592.7
+    ],
+    [
+     2382.6,
+     568.1
+    ],
+    [
+     2756.4,
+     481.0
+    ],
+    [
+     3115.7,
+     417.6
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure of impedance against frequency, 1206USB-372ML",
+   "uncertainty": "read from the vector drawing to 0.4% of the frame height, 4.7% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  },
+  "differential_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "differential_mode_impedance_ohm",
+   "points": [
+    [
+     1.0328,
+     1.611
+    ],
+    [
+     3.0137,
+     1.624
+    ],
+    [
+     4.5737,
+     1.698
+    ],
+    [
+     7.1655,
+     1.879
+    ],
+    [
+     11.6,
+     2.247
+    ],
+    [
+     14.809,
+     2.563
+    ],
+    [
+     19.425,
+     2.968
+    ],
+    [
+     24.207,
+     3.481
+    ],
+    [
+     24.883,
+     3.551
+    ],
+    [
+     32.764,
+     4.335
+    ],
+    [
+     37.551,
+     4.843
+    ],
+    [
+     40.195,
+     5.126
+    ],
+    [
+     52.056,
+     6.36
+    ],
+    [
+     54.968,
+     6.655
+    ],
+    [
+     66.551,
+     7.821
+    ],
+    [
+     79.611,
+     9.137
+    ],
+    [
+     91.376,
+     10.3
+    ],
+    [
+     109.31,
+     12.03
+    ],
+    [
+     125.42,
+     13.63
+    ],
+    [
+     152.03,
+     16.26
+    ],
+    [
+     154.14,
+     16.47
+    ],
+    [
+     197.39,
+     20.67
+    ],
+    [
+     208.6,
+     21.83
+    ],
+    [
+     249.61,
+     26.08
+    ],
+    [
+     260.16,
+     27.17
+    ],
+    [
+     324.47,
+     33.82
+    ],
+    [
+     392.44,
+     41.69
+    ],
+    [
+     397.81,
+     42.31
+    ],
+    [
+     501.15,
+     54.55
+    ],
+    [
+     565.56,
+     63.61
+    ],
+    [
+     588.82,
+     66.95
+    ],
+    [
+     720.27,
+     86.49
+    ],
+    [
+     811.23,
+     104.3
+    ],
+    [
+     820.05,
+     106.0
+    ],
+    [
+     954.05,
+     134.5
+    ],
+    [
+     1045.0,
+     164.5
+    ],
+    [
+     1153.4,
+     204.7
+    ],
+    [
+     1248.1,
+     259.0
+    ],
+    [
+     1350.5,
+     328.1
+    ],
+    [
+     1422.1,
+     373.8
+    ],
+    [
+     1483.6,
+     394.0
+    ],
+    [
+     1543.5,
+     381.8
+    ],
+    [
+     1612.2,
+     338.2
+    ],
+    [
+     1701.8,
+     272.1
+    ],
+    [
+     1740.5,
+     246.1
+    ],
+    [
+     1813.7,
+     204.6
+    ],
+    [
+     1908.9,
+     160.3
+    ],
+    [
+     1970.1,
+     133.8
+    ],
+    [
+     2063.8,
+     102.6
+    ],
+    [
+     2131.4,
+     85.33
+    ],
+    [
+     2138.7,
+     83.88
+    ],
+    [
+     2274.0,
+     61.63
+    ],
+    [
+     2438.9,
+     47.09
+    ],
+    [
+     2627.0,
+     39.93
+    ],
+    [
+     2839.2,
+     39.4
+    ],
+    [
+     3076.3,
+     47.43
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure of impedance against frequency, 1206USB-372ML, normal mode",
+   "uncertainty": "read from the vector drawing to 0.4% of the frame height, 4.7% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  }
+ },
+ "gaps": [
+  {
+   "key": "rated_V",
+   "reason": "The data sheet rates the isolation between the windings but no working voltage."
+  },
+  {
+   "key": "leakage_inductance_uH",
+   "reason": "The data sheet gives no leakage (stray) inductance."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

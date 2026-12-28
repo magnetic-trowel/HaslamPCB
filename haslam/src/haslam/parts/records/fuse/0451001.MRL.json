@@ -1,0 +1,241 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "0451001.MRL",
+ "manufacturer": "Littelfuse",
+ "class": "fuse",
+ "status": "research record",
+ "summary": "0451001.MRL: fuse, very fast acting, ceramic body with caps, 1 A, 125 V, 2410.",
+ "family": "Littelfuse 451/453, NANO2 very fast acting fuse",
+ "variants": [
+  {
+   "mpn": "0451001.MRL",
+   "note": "this record"
+  },
+  {
+   "mpn": "0451002.MRL",
+   "note": "own record"
+  },
+  {
+   "mpn": "0451005.MRL",
+   "note": "own record"
+  },
+  {
+   "mpn": "0451010.MRL",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/64ff7c9a3f50498894e4bc5a89970379.pdf?productCode=C48467",
+   "revision": "July 13, 2010",
+   "retrieved": "2026-12-25",
+   "sha256": "41be7c770dbb21817bf23f21f908fd07b6f20e2cfac66b876302cba3c75c767f",
+   "note": "copy of the maker's sheet kept by LCSC under C48467"
+  }
+ ],
+ "package": {
+  "name": "2410",
+  "body_mm": [
+   6.1,
+   2.69,
+   2.69
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.455,
+    0,
+    1.96,
+    3.15
+   ],
+   [
+    2,
+    2.455,
+    0,
+    1.96,
+    3.15
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 4 recommended pads, length, width and gap 1.96 3.15 2.95 mm; nominal body, no tolerance given"
+ },
+ "params": {
+  "rated_current_A": {
+   "typ": 1.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rated_V": {
+   "max": 125.0,
+   "cond": "DC and AC",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "breaking_A": {
+   "max": 50,
+   "cond": "DC, 125 V",
+   "src": "ds",
+   "loc": "p. 2 electrical specifications by item, read from the rendered page, its text layer is garbled",
+   "method": "table"
+  },
+  "resistance_mohm": {
+   "typ": 153.0,
+   "cond": "cold, at a tenth of the rated current or less, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "i2t_A2s": {
+   "typ": 0.459,
+   "cond": "melting, nominal, taken at 8 ms",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "open_at_pct": {
+   "typ": 200.0,
+   "cond": "percent of the rated current, opens within open_s",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "open_s": {
+   "max": 5.0,
+   "cond": "at open_at_pct, longest, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "curves": {
+  "time_vs_current": {
+   "x": "I_A",
+   "y": "time_s",
+   "points": [
+    [
+     1.4,
+     4.0
+    ],
+    [
+     1.434,
+     2.366
+    ],
+    [
+     1.519,
+     1.054
+    ],
+    [
+     1.543,
+     0.8002
+    ],
+    [
+     1.573,
+     0.6107
+    ],
+    [
+     1.614,
+     0.4677
+    ],
+    [
+     1.67,
+     0.3587
+    ],
+    [
+     1.748,
+     0.275
+    ],
+    [
+     1.855,
+     0.2103
+    ],
+    [
+     2.0,
+     0.16
+    ],
+    [
+     2.178,
+     0.123
+    ],
+    [
+     2.4,
+     0.09501
+    ],
+    [
+     2.798,
+     0.06711
+    ],
+    [
+     3.284,
+     0.04744
+    ],
+    [
+     3.874,
+     0.03355
+    ],
+    [
+     4.586,
+     0.02375
+    ],
+    [
+     5.438,
+     0.01682
+    ],
+    [
+     6.448,
+     0.01192
+    ],
+    [
+     7.632,
+     0.008453
+    ],
+    [
+     9.001,
+     0.005999
+    ],
+    [
+     14.15,
+     0.002443
+    ],
+    [
+     22.49,
+     0.001
+    ]
+   ],
+   "cond": "average, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Average Time Current Curves",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "gaps": [
+  {
+   "key": "drop_mV",
+   "reason": "The sheet gives no voltage drop at the rated current."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

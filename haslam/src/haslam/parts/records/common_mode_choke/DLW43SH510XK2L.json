@@ -1,0 +1,132 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DLW43SH510XK2L",
+ "manufacturer": "Murata",
+ "class": "common_mode_choke",
+ "status": "research record",
+ "summary": "Common-mode choke, two equal windings, wire-wound chip, ferrite, for CAN bus and FlexRay (DLW43SH_XK2), turns 1:1, 51 µH, 1000 mohm each winding, 0.23 A, 125 V between windings.",
+ "family": "Murata DLW43SH_XK2, wire-wound chip, ferrite, for CAN bus and FlexRay",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9ba22cf3da184e6d95747b56ae61dd27.pdf?productCode=C91595",
+   "revision": "2016/12/21",
+   "retrieved": "2026-12-25",
+   "sha256": "8b1e026091a822923a17a11eb5eb3adbba01d29215a2953d3a665db1a609d604",
+   "note": "copy of the maker's sheet kept by LCSC under C91595"
+  }
+ ],
+ "package": {
+  "name": "1812 (4.5 x 3.2 mm, DLW43SH)",
+  "body_mm": [
+   4.5,
+   3.2,
+   2.8
+  ],
+  "pins": {
+   "1": "n1 start (dot)",
+   "2": "n1 end",
+   "3": "n2 end",
+   "4": "n2 start (dot)"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing and p. 2 table: 4.5 +-0.2 x 3.2 +-0.2 mm, height 2.6 +-0.2 mm (body_mm holds the maximum)"
+ },
+ "windings": {
+  "rows": [
+   [
+    "n1",
+    "1",
+    "2",
+    1
+   ],
+   [
+    "n2",
+    "4",
+    "3",
+    1
+   ]
+  ],
+  "measured": [
+   "n1"
+  ],
+  "dots": "printed",
+  "loc": "p. 3 equivalent circuit: 1 to 2 and 4 to 3, dots at 1 and 4 and \"No polarity\"",
+  "src": "ds"
+ },
+ "params": {
+  "dcr_mohm": {
+   "max": 1000.0,
+   "cond": "each winding",
+   "src": "ds",
+   "loc": "p. 2 table"
+  },
+  "rated_current_A": {
+   "max": 0.23,
+   "cond": "in each winding",
+   "src": "ds",
+   "loc": "p. 2 table"
+  },
+  "rated_V": {
+   "max": 50.0,
+   "cond": "Vdc",
+   "src": "ds",
+   "loc": "p. 2 table"
+  },
+  "isolation_kV": {
+   "min": 0.125,
+   "cond": "Vdc, withstanding voltage",
+   "src": "ds",
+   "loc": "p. 2 table"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "common_mode_inductance_uH": {
+   "typ": 51.0,
+   "cond": "each winding, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 table"
+  },
+  "common_mode_inductance_tolerance_pct": {
+   "min": -30,
+   "max": 50,
+   "cond": "each winding, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 table"
+  }
+ },
+ "notes": [
+  "The table gives the DC resistance without saying of what; read as that of each winding, an assumption."
+ ],
+ "gaps": [
+  {
+   "key": "leakage_inductance_uH",
+   "reason": "The data sheet gives no leakage (stray) inductance."
+  },
+  {
+   "key": "common_mode_impedance_vs_frequency",
+   "reason": "The sheet draws it on p. 3 as a bitmap, not as a vector figure; not digitized."
+  },
+  {
+   "key": "differential_mode_impedance_vs_frequency",
+   "reason": "The sheet draws it on p. 3 as a bitmap, not as a vector figure; not digitized."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet draws no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

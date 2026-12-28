@@ -1,0 +1,121 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FMF06FTHR005-LH",
+ "manufacturer": "PSA (Prosperity Dielectrics)",
+ "class": "sense_resistor",
+ "status": "research record",
+ "summary": "FMF06FTHR005-LH: current-sense resistor, molded metal strip, 5 mohm, 1206.",
+ "family": "PSA FMF, metal strip sense resistors",
+ "variants": [
+  {
+   "mpn": "FMF06FTHR005-LH",
+   "note": "this record"
+  },
+  {
+   "mpn": "FMF25FPJR010-LH",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e927f00c2cec7f21f12dafb44164cea1.pdf?productCode=C464975",
+   "revision": "FMF-Rev.14.0.G20",
+   "retrieved": "2026-12-25",
+   "sha256": "1d15e82c90ee24898c89f258a2af33582ee9ee7f0b118734a4f055a740302206",
+   "note": "copy of the maker's sheet kept by LCSC under C464975"
+  }
+ ],
+ "package": {
+  "name": "1206",
+  "body_mm": [
+   3.1,
+   1.65,
+   0.8
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 3 dimensions, body nominal, height maximum"
+ },
+ "params": {
+  "resistance_mohm": {
+   "typ": 5,
+   "cond": "nominal at 25 C, the value code of the part number",
+   "src": "ds",
+   "loc": "p. 5 part number",
+   "method": "computed"
+  },
+  "resistance_tolerance_pct": {
+   "max": 1.0,
+   "min": -1.0,
+   "cond": "at 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tempco_ppm_C": {
+   "max": 70.0,
+   "min": -70.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "esl_nH": {
+   "max": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 1.0,
+   "cond": "continuous, at power_at_C and below",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "power_at_C": {
+   "max": 70.0,
+   "cond": "ambient, full power up to here",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "power_zero_C": {
+   "max": 170.0,
+   "cond": "the derating line reaches no power",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 170.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "emf_uV_C",
+   "reason": "The sheet gives no thermal EMF."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

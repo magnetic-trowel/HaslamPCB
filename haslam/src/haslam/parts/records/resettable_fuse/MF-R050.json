@@ -1,0 +1,245 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MF-R050",
+ "manufacturer": "Bourns",
+ "class": "resettable_fuse",
+ "status": "research record",
+ "summary": "MF-R050: resettable fuse, polymer PTC, 0.5 A hold, 60 V, Radial, 5.1 mm pitch.",
+ "family": "Bourns MF-R, radial leaded resettable fuse",
+ "variants": [
+  {
+   "mpn": "MF-R010",
+   "note": "own record"
+  },
+  {
+   "mpn": "MF-R050",
+   "note": "this record"
+  },
+  {
+   "mpn": "MF-R110",
+   "note": "own record"
+  },
+  {
+   "mpn": "MF-R250",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/mf-r.pdf",
+   "revision": "REV. AR, 09/26",
+   "retrieved": "2026-12-25",
+   "sha256": "d22f0f06c89097844c15e7b29d9aa5704334f4aa76778b6bc2b11aa0d7db2c72"
+  }
+ ],
+ "package": {
+  "name": "Radial, 5.1 mm pitch",
+  "body_mm": [
+   7.9,
+   3.1,
+   13.7
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 3 dimensions, largest body"
+ },
+ "params": {
+  "ihold_A": {
+   "typ": 0.5,
+   "cond": "23 C, still air",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "itrip_A": {
+   "typ": 1.0,
+   "cond": "23 C, still air",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "rated_V": {
+   "max": 60.0,
+   "cond": "DC",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "fault_max_A": {
+   "max": 40.0,
+   "cond": "at the rated voltage",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "resistance_mohm": {
+   "min": 410.0,
+   "max": 770.0,
+   "cond": "new part, 23 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "r1_mohm": {
+   "max": 1170.0,
+   "cond": "1 h after a trip, 23 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "trip_at_A": {
+   "typ": 2.5,
+   "cond": "23 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "trip_s": {
+   "max": 4.0,
+   "cond": "at trip_at_A, 23 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "typ": 0.75,
+   "cond": "tripped, 23 C, still air",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "time_vs_current": {
+   "x": "I_A",
+   "y": "time_s",
+   "points": [
+    [
+     0.8294,
+     1005.0
+    ],
+    [
+     0.8439,
+     275.9
+    ],
+    [
+     0.8755,
+     151.0
+    ],
+    [
+     0.9322,
+     78.39
+    ],
+    [
+     1.025,
+     39.79
+    ],
+    [
+     1.172,
+     20.34
+    ],
+    [
+     1.258,
+     15.7
+    ],
+    [
+     1.322,
+     13.29
+    ],
+    [
+     1.402,
+     11.03
+    ],
+    [
+     1.497,
+     9.102
+    ],
+    [
+     1.607,
+     7.562
+    ],
+    [
+     1.73,
+     6.407
+    ],
+    [
+     40.47,
+     0.001169
+    ]
+   ],
+   "cond": "typical, 23 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Typical Time to Trip at 23 C",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "ihold_vs_temperature": {
+   "x": "T_C",
+   "y": "ihold_A",
+   "points": [
+    [
+     -40,
+     0.78
+    ],
+    [
+     -20,
+     0.68
+    ],
+    [
+     0,
+     0.6
+    ],
+    [
+     23,
+     0.5
+    ],
+    [
+     40,
+     0.41
+    ],
+    [
+     50,
+     0.36
+    ],
+    [
+     60,
+     0.32
+    ],
+    [
+     70,
+     0.27
+    ],
+    [
+     85,
+     0.2
+    ]
+   ],
+   "cond": "still air",
+   "method": "table",
+   "loc": "p. 4 thermal derating table",
+   "src": "ds"
+  }
+ },
+ "gaps": [
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives lead pitch and diameter, no holes."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,553 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SRR1210A-102M",
+ "manufacturer": "Bourns",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "1000 µH ±20 % shielded ferrite drum power inductor (Bourns SRR1210A), 12 × 12 × 10 mm (height max), DCR 1650 mΩ max, Isat at 20 % drop 0.7 A, Irms at 40 °C rise 0.75 A; saturation and heating curves from the sheet.",
+ "family": "Bourns SRR1210A, shielded ferrite drum power inductor",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/srr1210a.pdf",
+   "revision": "Bourns SRR1210A series data sheet, REV. 09/24",
+   "retrieved": "2026-12-25",
+   "sha256": "43134643f380988d2c4923d5482db80c002f88c4db7d55e232f991971e83dd2f"
+  }
+ ],
+ "package": {
+  "name": "1210A (12 x 12 mm, SRR1210A)",
+  "body_mm": [
+   12.0,
+   12.0,
+   10.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -5.05,
+    0,
+    2.8,
+    5.3
+   ],
+   [
+    2,
+    5.05,
+    0,
+    2.8,
+    5.3
+   ]
+  ],
+  "loc": "p. 1 Product Dimensions: 12.0 ±0.5 × 12.0 ±0.5 mm, height 10.0 mm max (body_mm: height maximum) and Recommended Layout (the terminal axis is put on x); land pattern: two 2.8 × 5.3 mm pads, 12.9 mm overall, 7.3 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 1000.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1210A-102M, Inductance",
+   "cond": "1 kHz; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1210A-102M, Inductance, tolerance",
+   "cond": "1 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1210A-102M, table header and General Specifications",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 1650.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1210A-102M, RDC / DCR",
+   "cond": "measuring temperature not stated"
+  },
+  "isat_A": {
+   "typ": 0.7,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1210A-102M, I sat",
+   "cond": "DC current at which the inductance falls 20 % from its initial (0 A) value, at 25 °C; column not marked typ or max"
+  },
+  "irms_A": {
+   "typ": 0.75,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1210A-102M, I rms",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; column not marked typ or max; test board not stated"
+  },
+  "q_ratio": {
+   "typ": 22.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1210A-102M, Q",
+   "cond": "at 796 kHz"
+  },
+  "q_test_frequency_kHz": {
+   "typ": 796.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1210A-102M, Test Frequency",
+   "cond": "test frequency of q_ratio"
+  },
+  "srf_MHz": {
+   "typ": 0.85,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1210A-102M, SRF",
+   "cond": "self-resonant frequency; column not marked typ or min"
+  },
+  "core_flux_k_factor_G_per_uH_A": {
+   "typ": 3.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1210A-102M, K-Factor",
+   "cond": "Bp-p (gauss) = K x L (µH) x ΔI (A, peak to peak)"
+  },
+  "isat_20pct_A": {
+   "typ": 0.7,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1210A-102M, I sat",
+   "cond": "DC current at which the inductance falls 20 % from its initial (0 A) value, at 25 °C; column not marked typ or max"
+  },
+  "irms_40K_rise_A": {
+   "typ": 0.75,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1210A-102M, I rms",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; column not marked typ or max; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 20,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1210A-102M, I sat"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1210A-102M, I rms"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Operating Temperature",
+   "cond": "temperature rise included"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Operating Temperature",
+   "cond": "temperature rise included"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Storage Temperature",
+   "cond": "storage"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.7,
+     0.2
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, at 25 °C",
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1210A-102M, I sat",
+   "method": "table"
+  },
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     938.5
+    ],
+    [
+     0.3584,
+     938.5
+    ],
+    [
+     0.4067,
+     932.7
+    ],
+    [
+     0.5014,
+     929.7
+    ],
+    [
+     0.6081,
+     920.9
+    ],
+    [
+     0.7007,
+     909.2
+    ],
+    [
+     0.7611,
+     891.5
+    ],
+    [
+     0.8175,
+     853.4
+    ],
+    [
+     0.8497,
+     803.5
+    ],
+    [
+     0.8719,
+     762.4
+    ],
+    [
+     0.888,
+     735.9
+    ],
+    [
+     0.9041,
+     688.9
+    ],
+    [
+     0.9383,
+     577.3
+    ],
+    [
+     0.9443,
+     559.7
+    ],
+    [
+     0.9565,
+     530.4
+    ],
+    [
+     0.9625,
+     521.5
+    ],
+    [
+     0.9766,
+     515.7
+    ],
+    [
+     0.9988,
+     498.0
+    ]
+   ],
+   "cond": "DC bias; 25 °C (legend of the panel); the sheet does not mark the curves typical",
+   "src": "ds",
+   "loc": "p. 2, Inductance vs. IDC, the panel under the name of the part",
+   "method": "digitized",
+   "uncertainty": "±7.2 µH and ±0.006 A: vector path, 0.6% of the length of each axis taken as the accuracy",
+   "note": "Curve ends at 0.9988 A, 498 µH (46.9% below its own low-current value of 938.5 µH, which is -6.1% from nominal). 10 % below at 0.823 A. 20 % below at 0.879 A. 30 % below at 0.914 A. At the table's saturation current (0.7 A for 20 %, the column) the curve is 3.1% down."
+  },
+  "inductance_vs_current_125C": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     970.9
+    ],
+    [
+     0.1006,
+     970.9
+    ],
+    [
+     0.2617,
+     959.1
+    ],
+    [
+     0.4007,
+     932.7
+    ],
+    [
+     0.4409,
+     929.7
+    ],
+    [
+     0.4631,
+     915.0
+    ],
+    [
+     0.4671,
+     923.9
+    ],
+    [
+     0.4751,
+     909.2
+    ],
+    [
+     0.4792,
+     915.0
+    ],
+    [
+     0.4893,
+     900.3
+    ],
+    [
+     0.4933,
+     909.2
+    ],
+    [
+     0.5014,
+     885.7
+    ],
+    [
+     0.5033,
+     894.5
+    ],
+    [
+     0.5094,
+     871.0
+    ],
+    [
+     0.5154,
+     873.9
+    ],
+    [
+     0.5235,
+     844.6
+    ],
+    [
+     0.5275,
+     844.6
+    ],
+    [
+     0.5295,
+     850.5
+    ],
+    [
+     0.5336,
+     844.6
+    ],
+    [
+     0.5416,
+     812.3
+    ],
+    [
+     0.5476,
+     815.2
+    ],
+    [
+     0.5497,
+     785.8
+    ],
+    [
+     0.5557,
+     791.7
+    ],
+    [
+     0.5618,
+     756.5
+    ],
+    [
+     0.5678,
+     762.4
+    ],
+    [
+     0.5758,
+     727.1
+    ],
+    [
+     0.5799,
+     733.0
+    ],
+    [
+     0.5819,
+     727.1
+    ],
+    [
+     0.5879,
+     694.8
+    ],
+    [
+     0.594,
+     697.8
+    ],
+    [
+     0.596,
+     674.3
+    ],
+    [
+     0.602,
+     677.2
+    ],
+    [
+     0.6141,
+     627.3
+    ],
+    [
+     0.6161,
+     615.6
+    ],
+    [
+     0.6201,
+     633.2
+    ],
+    [
+     0.6282,
+     580.3
+    ],
+    [
+     0.6342,
+     586.1
+    ],
+    [
+     0.6363,
+     556.8
+    ],
+    [
+     0.6423,
+     559.7
+    ],
+    [
+     0.6484,
+     527.4
+    ],
+    [
+     0.6544,
+     530.4
+    ],
+    [
+     0.6604,
+     506.9
+    ],
+    [
+     0.6665,
+     509.8
+    ],
+    [
+     0.6765,
+     486.3
+    ],
+    [
+     0.6806,
+     489.3
+    ],
+    [
+     0.6967,
+     459.9
+    ],
+    [
+     0.7007,
+     462.8
+    ],
+    [
+     0.7027,
+     459.9
+    ]
+   ],
+   "cond": "DC bias; 125 °C (legend of the panel); the sheet does not mark the curves typical",
+   "src": "ds",
+   "loc": "p. 2, Inductance vs. IDC, the panel under the name of the part, red dashes",
+   "method": "digitized",
+   "uncertainty": "±7.2 µH and ±0.006 A: vector path, 0.6% of the length of each axis taken as the accuracy",
+   "note": "Curve ends at 0.7027 A, 459.9 µH (52.6% below its own low-current value of 970.9 µH). 10 % below at 0.509 A. 20 % below at 0.558 A. 30 % below at 0.596 A."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.2295,
+     3.32
+    ],
+    [
+     0.298,
+     5.09
+    ],
+    [
+     0.3563,
+     7.05
+    ],
+    [
+     0.4356,
+     11.3
+    ],
+    [
+     0.4993,
+     15.1
+    ],
+    [
+     0.6061,
+     22.4
+    ],
+    [
+     0.7007,
+     29.6
+    ],
+    [
+     0.7591,
+     35.5
+    ],
+    [
+     0.7994,
+     40.4
+    ],
+    [
+     0.8397,
+     44.5
+    ],
+    [
+     0.9403,
+     58.5
+    ],
+    [
+     0.9766,
+     66.7
+    ],
+    [
+     1.0,
+     73.0
+    ]
+   ],
+   "cond": "DC; 25 °C (legend of the panel); test board not stated; the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 2, Temperature Rise vs. IDC, the panel under the name of the part",
+   "method": "digitized",
+   "uncertainty": "±0.48 °C and ±0.006 A: vector path, 0.6% of the length of each axis taken as the accuracy",
+   "note": "Curve ends at 1 A, 73 °C. The 0 A point is definitional. At the table's heating current (0.75 A for 40 °C) the curve shows 34.6 °C."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "loss_model",
+   "reason": "The sheet has a core loss against flux density figure and a K-factor per part (core_flux_k_factor_G_per_uH_A); the figure was not digitized. No AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "isat_A",
+    "inductance_vs_current"
+   ],
+   "says": "At the table's saturation current (0.7 A, defined at 20 % drop) the plotted curve is 3.1% below its own low-current value.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ]
+}

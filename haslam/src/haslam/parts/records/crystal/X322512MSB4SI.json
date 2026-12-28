@@ -1,0 +1,164 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "X322512MSB4SI",
+ "manufacturer": "YXC",
+ "class": "crystal",
+ "status": "research record",
+ "summary": "X322512MSB4SI: quartz crystal, 12 MHz, 20 pF, series YSX321SL, 3225 ceramic, 4 pads.",
+ "family": "YXC YSX321SL",
+ "variants": [
+  {
+   "mpn": "X322512MSB4SI",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a84bd8d530dd46e4b0f6d0ee59d8a89c.pdf?productCode=C9002",
+   "revision": "undated",
+   "retrieved": "2026-12-25",
+   "sha256": "7bc18549e407d8e381075b0f5fc696e48cf0fa060aeee67971925f43cfdfbb8b",
+   "note": "copy of the maker's sheet kept by LCSC under C9002"
+  },
+  {
+   "id": "web",
+   "kind": "web",
+   "url": "https://www.lcsc.com/product-detail/C9002.html",
+   "revision": "undated",
+   "retrieved": "2026-12-25",
+   "sha256": "57ea1d23098ffcbc498be20a3d25040734418643dafedecffca273f7f2eefdcc",
+   "note": "parameters on the distributor's product page"
+  }
+ ],
+ "package": {
+  "name": "3225 ceramic, 4 pads",
+  "body_mm": [
+   3.2,
+   2.5,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.1,
+    0.85,
+    1.4,
+    1.2
+   ],
+   [
+    2,
+    1.1,
+    0.85,
+    1.4,
+    1.2
+   ],
+   [
+    3,
+    1.1,
+    -0.85,
+    1.4,
+    1.2
+   ],
+   [
+    4,
+    -1.1,
+    -0.85,
+    1.4,
+    1.2
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "XTAL1",
+   "2": "GND",
+   "3": "XTAL2",
+   "4": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawings, land pattern pads 1.4 x 1.2, gaps 0.8 and 0.5 mm; nominal body, maximum height"
+ },
+ "params": {
+  "frequency_Hz": {
+   "typ": 12000000,
+   "cond": "",
+   "src": "web",
+   "loc": "product page, Frequency: 12MHz",
+   "method": "table"
+  },
+  "load_capacitance_pF": {
+   "typ": 20.0,
+   "cond": "",
+   "src": "web",
+   "loc": "product page, Load Capacitance: 20pF",
+   "method": "table"
+  },
+  "esr_ohm": {
+   "max": 80.0,
+   "cond": "the sheet gives 80 ohm from 12 to 15 MHz",
+   "src": "web",
+   "loc": "product page, Equivalent Series Resistance(ESR): 80Ω",
+   "method": "table"
+  },
+  "shunt_capacitance_pF": {
+   "max": 3.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 specifications, read from the rendered page, which is an image",
+   "method": "table"
+  },
+  "drive_level_uW": {
+   "typ": 100.0,
+   "max": 200.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 specifications, read from the rendered page, which is an image",
+   "method": "table"
+  },
+  "frequency_tolerance_ppm": {
+   "min": -10.0,
+   "max": 10.0,
+   "cond": "25 C",
+   "src": "web",
+   "loc": "product page, Normal temperature Frequency Tolerance: ±10ppm",
+   "method": "table"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "web",
+   "loc": "product page, Operating Temperature: -40℃~+85℃",
+   "method": "table"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "web",
+   "loc": "product page, Operating Temperature: -40℃~+85℃",
+   "method": "table"
+  },
+  "frequency_stability_ppm": {
+   "min": -20.0,
+   "max": 20.0,
+   "cond": "over the operating range",
+   "src": "web",
+   "loc": "product page, Frequency Stability: ±20ppm",
+   "method": "table"
+  }
+ },
+ "gaps": [
+  {
+   "key": "motional_capacitance_fF",
+   "reason": "The sheet prints no motional capacitance."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

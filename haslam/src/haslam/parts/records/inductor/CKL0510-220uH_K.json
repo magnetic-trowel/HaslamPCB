@@ -1,0 +1,118 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CKL0510-220uH/K",
+ "manufacturer": "CENKER",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "220 µH ±10 % unshielded ferrite core axial leaded inductor, epoxy coated (CENKER CKL0510), 11 × 5 × 5 mm (height max), DCR 2100 mΩ max, rated 0.18 A (10 % drop or 40 °C rise, whichever is lower); table values only.",
+ "family": "CENKER CKL0510, CKL series axial fixed inductor, epoxy coated",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f0e1220fd54f1e22a1485928ca8f1dd1.pdf?productCode=C354661",
+   "revision": "CENKER CKL series, distributor copy, undated",
+   "retrieved": "2026-12-25",
+   "sha256": "df83ccae905c74257b572aec7ab496665c7efde441c7555f6e0c364aa573a256"
+  }
+ ],
+ "package": {
+  "name": "axial (11 x 5 mm body, CKL0510)",
+  "body_mm": [
+   11.0,
+   5.0,
+   5.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 2 Appearance Dimensions, CKL0510: axial leaded, body 11 mm long max, diameter 5.0 mm max (body_mm: length and width or diameter twice, height maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 220.0,
+   "src": "ds",
+   "loc": "p. 12, specification table, row CKL0510-220uH/K, Inductance",
+   "cond": "test frequency not stated; no DC bias; tolerance ±10 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "src": "ds",
+   "loc": "p. 12, specification table, row CKL0510-220uH/K, Inductance, tolerance",
+   "cond": "test frequency not stated"
+  },
+  "dcr_mohm": {
+   "max": 2100.0,
+   "src": "ds",
+   "loc": "p. 12, specification table, row CKL0510-220uH/K, DCR (Max)",
+   "cond": "measuring temperature not stated"
+  },
+  "rated_current_A": {
+   "max": 0.18,
+   "src": "ds",
+   "loc": "p. 12, specification table, row CKL0510-220uH/K, Rated Current (Max)",
+   "cond": "DC current at which the inductance falls 10 % or the temperature rises 40 °C, whichever is lower; ambient 25 °C"
+  },
+  "q_ratio": {
+   "min": 30.0,
+   "src": "ds",
+   "loc": "p. 12, specification table, row CKL0510-220uH/K, Q (Min)",
+   "cond": "at 796 kHz"
+  },
+  "q_test_frequency_kHz": {
+   "typ": 796.0,
+   "src": "ds",
+   "loc": "p. 12, specification table, row CKL0510-220uH/K, Frequency",
+   "cond": "test frequency of q_ratio"
+  },
+  "srf_MHz": {
+   "min": 2.6,
+   "src": "ds",
+   "loc": "p. 12, specification table, row CKL0510-220uH/K, SRF (Min)",
+   "cond": "self-resonant frequency; minimum"
+  },
+  "temperature_min_C": {
+   "min": -25.0,
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (4)",
+   "cond": "operating temperature"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (4)",
+   "cond": "operating temperature"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives one rated current only (10 % drop or 40 °C rise, whichever is lower): rated_current_A."
+  },
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives one rated current only (10 % drop or 40 °C rise, whichever is lower): rated_current_A."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The data sheet has no L against current figure."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives the leads, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

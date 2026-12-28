@@ -1,0 +1,204 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DA2303-ALD",
+ "manufacturer": "Coilcraft",
+ "class": "transformer",
+ "status": "research record",
+ "summary": "Push-pull transformer for the SN6501 and isolated RS-485 transceivers, center-tapped windings, 7.2 W at 150 kHz, ferrite (DA230x), turns 1:1.5, 182.4 µH, 34.4 V us, 2500 V between windings.",
+ "family": "Coilcraft DA230x, ferrite core, push-pull transformer",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/8faba866-5f2d-4cdc-8b4e-33b8f8cedbfa/da2303.pdf",
+   "revision": "Document 550 Revised 03/11/22",
+   "retrieved": "2026-12-25",
+   "sha256": "1310c460d01f1ae8bef069a65b1beb3451ca91e2cce79ea9a5757c0f069e14eb"
+  }
+ ],
+ "package": {
+  "name": "SMT-8 (10.30 x 8.1 mm, DA230x)",
+  "body_mm": [
+   10.3,
+   8.1,
+   5.97
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -5.4,
+    -3.0,
+    1.7,
+    1.6
+   ],
+   [
+    "2",
+    -5.4,
+    -1.0,
+    1.7,
+    1.6
+   ],
+   [
+    "3",
+    -5.4,
+    1.0,
+    1.7,
+    1.6
+   ],
+   [
+    "4",
+    -5.4,
+    3.0,
+    1.7,
+    1.6
+   ],
+   [
+    "8",
+    5.4,
+    -3.0,
+    1.7,
+    1.6
+   ],
+   [
+    "7",
+    5.4,
+    -1.0,
+    1.7,
+    1.6
+   ],
+   [
+    "6",
+    5.4,
+    1.0,
+    1.7,
+    1.6
+   ],
+   [
+    "5",
+    5.4,
+    3.0,
+    1.7,
+    1.6
+   ]
+  ],
+  "pins": {
+   "1": "primary b end",
+   "2": "primary b start (dot)",
+   "3": "primary a end",
+   "4": "primary a start (dot)",
+   "5": "secondary b end",
+   "6": "secondary b start (dot)",
+   "7": "secondary a end",
+   "8": "secondary a start (dot)"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing: 10.30 mm max x 8.1 +-0.1 mm, height 5.97 mm max, 12.07 mm max over the leads; land pattern: pads 1.70 x 1.60 mm, pitch 2.00 mm, 9.10 mm between the columns"
+ },
+ "windings": {
+  "rows": [
+   [
+    "primary_a",
+    "4",
+    "3",
+    0.5
+   ],
+   [
+    "primary_b",
+    "2",
+    "1",
+    0.5
+   ],
+   [
+    "secondary_a",
+    "8",
+    "7",
+    0.75
+   ],
+   [
+    "secondary_b",
+    "6",
+    "5",
+    0.75
+   ]
+  ],
+  "measured": [
+   "primary_a",
+   "primary_b"
+  ],
+  "dots": "printed",
+  "loc": "p. 1 schematic: primary 4 to 3 and 2 to 1, secondary 8 to 7 and 6 to 5, dots at 4, 2, 8 and 6. The halves are joined on the board: 3 with 2, 7 with 6",
+  "src": "ds"
+ },
+ "params": {
+  "magnetizing_inductance_uH": {
+   "min": 182.4,
+   "cond": "both halves of the primary in series; 500 kHz, 0.5 Vrms, 0 Adc, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row DA2303-AL",
+   "method": "computed",
+   "note": "4 times the 45.6 uH of one half, pins 4 to 3"
+  },
+  "leakage_inductance_uH": {
+   "max": 1.0,
+   "cond": "both halves of the primary in series, secondaries shorted",
+   "src": "ds",
+   "loc": "p. 1 table, row DA2303-AL"
+  },
+  "isolation_kV": {
+   "min": 2.5,
+   "cond": "Vrms, one minute, between the windings",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "ambient temperature; no limit of the part itself is given",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "dcr_primary_a_mohm": {
+   "max": 130.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row DA2303-AL"
+  },
+  "dcr_primary_b_mohm": {
+   "max": 130.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row DA2303-AL"
+  },
+  "dcr_secondary_a_mohm": {
+   "max": 260.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row DA2303-AL"
+  },
+  "dcr_secondary_b_mohm": {
+   "max": 260.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row DA2303-AL"
+  },
+  "volt_time_V_us": {
+   "max": 34.4,
+   "cond": "primary, pins 4 to 1 with 2 and 3 connected; the sheet does not say minimum or maximum",
+   "src": "ds",
+   "loc": "p. 1 table, row DA2303-AL"
+  }
+ },
+ "gaps": [
+  {
+   "key": "isolation_capacitance_pF",
+   "reason": "The data sheet does not give it."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "5717-RC",
+ "manufacturer": "Bourns",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "500 µH ±15 % toroid power inductor (Bourns 5700), 46.02 × 19.05 × 46.02 mm (height max), DCR 150 mΩ max, rated 4 A (limit not stated); table values only.",
+ "family": "Bourns 5700 (former J. W. Miller), high current toroid inductor",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/5700_series.pdf",
+   "revision": "Bourns 5700 series data sheet, REV. 07/16",
+   "retrieved": "2026-12-25",
+   "sha256": "850184edc3082b9a4a21857dd1fcdb54ffdfafc67b0059f0f6cc9edb54ca1b4a"
+  }
+ ],
+ "package": {
+  "name": "toroid (5700 series)",
+  "body_mm": [
+   46.02,
+   19.05,
+   46.02
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing, vertical mount: toroid 1.812 in diameter max, 0.75 in thick max; dimensions printed in inches, turned to mm here (body_mm: diameter, thickness, height, all maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 500.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 5717-RC, L (µH)",
+   "cond": "1 kHz; no DC bias; tolerance ±15 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -15,
+   "max": 15,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 5717-RC, Inductance, tolerance",
+   "cond": "1 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 5717-RC, test condition of the inductance",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 150.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 5717-RC, DCR max",
+   "cond": "measuring temperature not stated"
+  },
+  "rated_current_A": {
+   "max": 4.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 5717-RC, rated current",
+   "cond": "I max. of the table; the sheet does not say what limits it"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "src": "ds",
+   "loc": "p. 1 Features",
+   "cond": "operating temperature"
+  },
+  "temperature_max_C": {
+   "max": 105.0,
+   "src": "ds",
+   "loc": "p. 1 Features",
+   "cond": "operating temperature"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     500.0
+    ],
+    [
+     4.0,
+     275.0
+    ]
+   ],
+   "cond": "ambient temperature not stated; the two values of the table, nothing known between them; the biased value is the sheet's minimum",
+   "src": "ds",
+   "loc": "p. 1, specification table, row 5717-RC, L columns",
+   "method": "table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives one rated current only (limit not stated): rated_current_A."
+  },
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives one rated current only (limit not stated): rated_current_A."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives the leads, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

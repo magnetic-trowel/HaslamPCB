@@ -1,0 +1,363 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RCH855NP-102K",
+ "manufacturer": "Sumida",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "1000 µH ±10 % magnetically unshielded ferrite drum core radial leaded power inductor (Sumida RCH855), 7.8 × 7.8 × 5.5 mm (height max), DCR 5280 mΩ max, Isat at 10 % drop 0.25 A, Irms at 20 °C rise 0.12 A; saturation and heating curves from the sheet.",
+ "family": "Sumida RCH855, magnetically unshielded ferrite drum core radial leaded power inductor (RCH-855 data sheet)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://products.sumida.com/products/pdf/RCH-855.pdf",
+   "revision": "Sumida RCH-855 type data sheet, revision date 10-Jan-17",
+   "retrieved": "2026-12-25",
+   "sha256": "fb38e353f7b1dd898fcf8dcc9e97ec06ea1da3d96d4541aeb2428d0356564a1a"
+  }
+ ],
+ "package": {
+  "name": "radial (7.8 mm body, RCH-855)",
+  "body_mm": [
+   7.8,
+   7.8,
+   5.5
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 1 Dimensions: radial leaded, body φ7.8 ±0.5 mm, height 5.5 mm max, two leads at 5.0 mm pitch (body_mm: length and width nominal, height maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 1000.0,
+   "src": "ds",
+   "loc": "p. 3, specification table, row RCH855NP-102K, Inductance",
+   "cond": "1 kHz; no DC bias; tolerance ±10 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "src": "ds",
+   "loc": "p. 3, specification table, row RCH855NP-102K, Inductance, tolerance",
+   "cond": "1 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1,
+   "src": "ds",
+   "loc": "p. 3, specification table, row RCH855NP-102K, note 1 (measuring frequency)",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 5280.0,
+   "src": "ds",
+   "loc": "p. 3, specification table, row RCH855NP-102K, D.C.R.",
+   "cond": "at 20 °C"
+  },
+  "isat_A": {
+   "typ": 0.25,
+   "src": "ds",
+   "loc": "p. 3, specification table, row RCH855NP-102K, Saturation current (note 2)",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, at 20 °C; column not marked typ or max"
+  },
+  "irms_A": {
+   "typ": 0.12,
+   "src": "ds",
+   "loc": "p. 3, specification table, row RCH855NP-102K, Temperature rise current (note 3)",
+   "cond": "DC current for a temperature rise of 20 °C, at 20 °C; column not marked typ or max; test board not stated"
+  },
+  "isat_10pct_A": {
+   "typ": 0.25,
+   "src": "ds",
+   "loc": "p. 3, specification table, row RCH855NP-102K, Saturation current (note 2)",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, at 20 °C; column not marked typ or max"
+  },
+  "irms_20K_rise_A": {
+   "typ": 0.12,
+   "src": "ds",
+   "loc": "p. 3, specification table, row RCH855NP-102K, Temperature rise current (note 3)",
+   "cond": "DC current for a temperature rise of 20 °C, at 20 °C; column not marked typ or max; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 3, specification table, row RCH855NP-102K, Saturation current (note 2)"
+  },
+  "irms_rise_K": {
+   "typ": 20,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 3, specification table, row RCH855NP-102K, Temperature rise current (note 3)"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1, Operating temperature range",
+   "cond": "including the coil's own temperature rise"
+  },
+  "temperature_max_C": {
+   "max": 100.0,
+   "src": "ds",
+   "loc": "p. 1, Operating temperature range",
+   "cond": "including the coil's own temperature rise"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 100.0,
+   "src": "ds",
+   "loc": "p. 1, Storage temperature range",
+   "cond": "storage"
+  },
+  "mass_g": {
+   "typ": 0.9,
+   "src": "ds",
+   "loc": "p. 1, Product weight",
+   "cond": "reference value"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.25,
+     0.1
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, at 20 °C",
+   "src": "ds",
+   "loc": "p. 3, specification table, row RCH855NP-102K, Saturation current (note 2)",
+   "method": "table"
+  },
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     1072.0
+    ],
+    [
+     0.05421,
+     1072.0
+    ],
+    [
+     0.06157,
+     1068.0
+    ],
+    [
+     0.13,
+     1061.0
+    ],
+    [
+     0.1995,
+     1040.0
+    ],
+    [
+     0.23,
+     1019.0
+    ],
+    [
+     0.2595,
+     980.6
+    ],
+    [
+     0.27,
+     963.1
+    ],
+    [
+     0.2795,
+     942.1
+    ],
+    [
+     0.289,
+     917.5
+    ],
+    [
+     0.31,
+     850.8
+    ],
+    [
+     0.3248,
+     777.2
+    ],
+    [
+     0.3395,
+     682.5
+    ],
+    [
+     0.349,
+     612.3
+    ],
+    [
+     0.3595,
+     542.0
+    ]
+   ],
+   "cond": "DC bias, 20 °C (legend of the page); the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 6, panel RCH855NP-102K, red curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±9.6 µH and ±0.0032 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 0.3595 A, 542 µH (49.4% below its own 0 A value of 1072 µH, which is +7.2% from nominal). 10 % below at 0.269 A. 20 % below at 0.308 A. 30 % below at 0.329 A. At the table's saturation current (0.25 A for 10 %) the curve is 7.3% down."
+  },
+  "inductance_vs_current_100C": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     1072.0
+    ],
+    [
+     0.05421,
+     1075.0
+    ],
+    [
+     0.09423,
+     1068.0
+    ],
+    [
+     0.1405,
+     1054.0
+    ],
+    [
+     0.1795,
+     1016.0
+    ],
+    [
+     0.19,
+     998.3
+    ],
+    [
+     0.1995,
+     970.1
+    ],
+    [
+     0.209,
+     935.1
+    ],
+    [
+     0.2195,
+     889.5
+    ],
+    [
+     0.23,
+     836.8
+    ],
+    [
+     0.2447,
+     731.6
+    ],
+    [
+     0.249,
+     686.0
+    ],
+    [
+     0.2542,
+     640.3
+    ],
+    [
+     0.2595,
+     587.7
+    ],
+    [
+     0.269,
+     485.9
+    ],
+    [
+     0.2795,
+     384.2
+    ]
+   ],
+   "cond": "DC bias, 100 °C (legend of the page); the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 6, panel RCH855NP-102K, green curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±9.6 µH and ±0.0032 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 0.2795 A, 384.2 µH (64.2% below its own 0 A value of 1072 µH). 10 % below at 0.201 A. 20 % below at 0.226 A. 30 % below at 0.242 A."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.04999,
+     1.31
+    ],
+    [
+     0.09948,
+     3.59
+    ],
+    [
+     0.15,
+     8.16
+    ],
+    [
+     0.1995,
+     18.5
+    ],
+    [
+     0.2248,
+     26.1
+    ],
+    [
+     0.25,
+     33.8
+    ],
+    [
+     0.2995,
+     52.7
+    ]
+   ],
+   "cond": "DC; ambient and test board of the figure not stated",
+   "src": "ds",
+   "loc": "p. 6, panel RCH855NP-102K, blue curve, right axis",
+   "method": "digitized",
+   "uncertainty": "±0.48 °C and ±0.0032 A: vector path, axes running evenly between the frame edges",
+   "note": "Curve ends at 0.2995 A, 52.7 °C. The 0 A point is definitional. At the table's heating current (0.12 A for 20 °C) the curve shows 5.45 °C."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives the leads, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "irms_A",
+    "temperature_rise_vs_current"
+   ],
+   "says": "At the table's heating current (0.12 A, defined at 20 °C rise) the plotted temperature rise is 5.45 °C.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ]
+}

@@ -1,0 +1,431 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FBMJ2125HS420-TV",
+ "manufacturer": "Taiyo Yuden",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Taiyo Yuden FBMJ chip bead for power lines, 42 ohm at 100 MHz, 4 A, 8 mohm maximum, 0805 (2012 metric)",
+ "family": "Taiyo Yuden FB series M type chip bead for power lines, FBMJ, material HS",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ae371c50a977fe05dd38f2651b631d38.pdf?productCode=C515365",
+   "retrieved": "2026-12-24",
+   "sha256": "114d376d1fa60467ccd35764628b61a3f669d59a85c41328c107bbf22f07d9c3",
+   "revision": "Taiyo Yuden catalogue section \"Chip bead inductors for power lines (FB series M type)\", hq_chipbeads_e-E07R01"
+  }
+ ],
+ "package": {
+  "name": "0805 (2012 metric)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.3,
+    0,
+    1.4,
+    1.65
+   ],
+   [
+    2,
+    1.3,
+    0,
+    1.4,
+    1.65
+   ]
+  ],
+  "src": "sheet",
+  "loc": "p. 3 recommended land patterns, row FB MJ2125: pads A 1.4 long and C 1.65 wide, gap B 1.2 mm; body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 31.5,
+   "typ": 42.0,
+   "max": 52.5,
+   "cond": "100 MHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 4 part number table, row FB MJ2125HS420-TV"
+  },
+  "dcr_mohm": {
+   "max": 8.0,
+   "cond": "DC, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 4 part number table, row FB MJ2125HS420-TV"
+  },
+  "rated_current_A": {
+   "max": 4.0,
+   "cond": "DC, current that heats the bead by 40 °C; ambient up to 85 °C, derated above",
+   "src": "sheet",
+   "loc": "p. 4 part number table, row FB MJ2125HS420-TV, and the note under the table; p. 9 derating chart"
+  },
+  "rated_current_125C_A": {
+   "max": 2.0,
+   "cond": "DC, ambient temperature 125 °C; the chart ends there at 50 % of the rated current",
+   "src": "sheet",
+   "loc": "p. 9 \"Derating of rated current\"",
+   "method": "computed"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 3 \"Operating Temp.\""
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, self-heating included; the operating environment is limited to 85 °C on the same page",
+   "src": "sheet",
+   "loc": "p. 3 \"Operating Temp.\""
+  },
+  "srf_MHz": {
+   "typ": 479.0,
+   "cond": "frequency of the largest |Z|, 47.5 ohm",
+   "src": "sheet",
+   "loc": "p. 6 \"Electrical characteristics\", figure FB MJ2125HS420-TV, maximum of curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 % (flat maximum)"
+  },
+  "impedance_1GHz_ohm": {
+   "typ": 45.9,
+   "cond": "1 GHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 6 \"Electrical characteristics\", figure FB MJ2125HS420-TV, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-0.25 ohm (0.5% of the axis)"
+  },
+  "body_length_mm": {
+   "min": 1.8,
+   "typ": 2.0,
+   "max": 2.2,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 external dimensions, row FB MJ2125"
+  },
+  "body_width_mm": {
+   "min": 1.05,
+   "typ": 1.25,
+   "max": 1.45,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 external dimensions, row FB MJ2125"
+  },
+  "body_thickness_mm": {
+   "min": 0.65,
+   "typ": 0.85,
+   "max": 1.05,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 external dimensions, row FB MJ2125"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     1.0,
+     5.22
+    ],
+    [
+     1.561,
+     7.74
+    ],
+    [
+     2.754,
+     12.0
+    ],
+    [
+     3.744,
+     14.6
+    ],
+    [
+     5.089,
+     17.4
+    ],
+    [
+     7.025,
+     20.6
+    ],
+    [
+     9.404,
+     23.7
+    ],
+    [
+     13.8,
+     27.8
+    ],
+    [
+     19.05,
+     31.0
+    ],
+    [
+     24.36,
+     32.9
+    ],
+    [
+     34.15,
+     35.4
+    ],
+    [
+     43.65,
+     37.2
+    ],
+    [
+     55.8,
+     38.8
+    ],
+    [
+     74.7,
+     40.4
+    ],
+    [
+     127.8,
+     43.4
+    ],
+    [
+     190.5,
+     45.5
+    ],
+    [
+     259.0,
+     46.6
+    ],
+    [
+     386.1,
+     47.4
+    ],
+    [
+     524.8,
+     47.5
+    ],
+    [
+     670.9,
+     47.2
+    ],
+    [
+     940.4,
+     46.2
+    ],
+    [
+     1491.0,
+     43.3
+    ],
+    [
+     2362.0,
+     38.7
+    ],
+    [
+     3020.0,
+     36.7
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 2 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 6 \"Electrical characteristics\", figure FB MJ2125HS420-TV, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-0.25 ohm (0.5% of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     1.445,
+     2.23
+    ],
+    [
+     2.392,
+     4.87
+    ],
+    [
+     4.234,
+     9.37
+    ],
+    [
+     7.411,
+     15.0
+    ],
+    [
+     10.14,
+     18.8
+    ],
+    [
+     12.59,
+     21.6
+    ],
+    [
+     17.51,
+     25.9
+    ],
+    [
+     22.78,
+     28.9
+    ],
+    [
+     29.32,
+     31.4
+    ],
+    [
+     38.25,
+     33.8
+    ],
+    [
+     49.72,
+     36.2
+    ],
+    [
+     63.94,
+     38.0
+    ],
+    [
+     88.1,
+     40.1
+    ],
+    [
+     147.8,
+     43.5
+    ],
+    [
+     206.1,
+     45.4
+    ],
+    [
+     278.3,
+     46.6
+    ],
+    [
+     360.4,
+     47.3
+    ],
+    [
+     485.7,
+     47.5
+    ],
+    [
+     686.3,
+     47.2
+    ],
+    [
+     934.0,
+     46.2
+    ],
+    [
+     1392.0,
+     43.7
+    ],
+    [
+     2206.0,
+     39.3
+    ],
+    [
+     2670.0,
+     37.4
+    ],
+    [
+     3013.0,
+     36.6
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 2 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 6 \"Electrical characteristics\", figure FB MJ2125HS420-TV, curve R",
+   "method": "digitized",
+   "uncertainty": "+-0.25 ohm (0.5% of the axis)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     1.0,
+     5.05
+    ],
+    [
+     1.739,
+     7.93
+    ],
+    [
+     2.476,
+     9.91
+    ],
+    [
+     3.528,
+     11.8
+    ],
+    [
+     4.8,
+     13.1
+    ],
+    [
+     6.817,
+     14.6
+    ],
+    [
+     8.875,
+     15.4
+    ],
+    [
+     13.24,
+     16.0
+    ],
+    [
+     20.62,
+     15.1
+    ],
+    [
+     29.39,
+     13.8
+    ],
+    [
+     51.96,
+     11.8
+    ],
+    [
+     81.15,
+     10.1
+    ],
+    [
+     150.3,
+     7.89
+    ],
+    [
+     228.9,
+     5.65
+    ],
+    [
+     295.5,
+     4.11
+    ],
+    [
+     411.3,
+     2.07
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 2 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 6 \"Electrical characteristics\", figure FB MJ2125HS420-TV, curve X",
+   "method": "digitized",
+   "uncertainty": "+-0.25 ohm (0.5% of the axis)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R."
+  }
+ },
+ "gaps": [
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the catalogue section has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "Generated by partgen_taiyo_bead.py."
+ ]
+}

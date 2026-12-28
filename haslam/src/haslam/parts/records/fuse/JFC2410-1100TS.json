@@ -1,0 +1,224 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "JFC2410-1100TS",
+ "manufacturer": "JDT Fuse",
+ "class": "fuse",
+ "status": "research record",
+ "summary": "JFC2410-1100TS: fuse, time lag, ceramic body with caps, 1 A, 250 V, 2410.",
+ "family": "JDT JFC2410TS, 2410 time lag fuse",
+ "variants": [
+  {
+   "mpn": "JFC2410-1100TS",
+   "note": "this record"
+  },
+  {
+   "mpn": "JFC2410-1200TS",
+   "note": "own record"
+  },
+  {
+   "mpn": "JFC2410-2100TS",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/78acb872b56e3af54129cd832fc9e10b.pdf?productCode=C136391",
+   "revision": "01/17/22",
+   "retrieved": "2026-12-25",
+   "sha256": "1187ca96837c370f0ea2e39c1fddd95d5915aaa44f2bfb88847b854ed07d0b58",
+   "note": "copy of the maker's sheet kept by LCSC under C136391"
+  }
+ ],
+ "package": {
+  "name": "2410",
+  "body_mm": [
+   6.3,
+   2.6,
+   2.6
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.75,
+    0,
+    2.5,
+    3.0
+   ],
+   [
+    2,
+    2.75,
+    0,
+    2.5,
+    3.0
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 4 recommended pads, length, width and gap 2.5 3.0 3.0 mm; largest body"
+ },
+ "params": {
+  "rated_current_A": {
+   "typ": 1.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rated_V": {
+   "max": 250.0,
+   "cond": "the sheet does not say AC or DC",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "breaking_A": {
+   "max": 50.0,
+   "cond": "250 V; 100 A at 125 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "resistance_mohm": {
+   "typ": 126.0,
+   "cond": "cold, nominal",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "i2t_A2s": {
+   "typ": 4.059,
+   "cond": "melting, nominal",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "open_at_pct": {
+   "typ": 200.0,
+   "cond": "percent of the rated current, opens within open_s",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "open_s": {
+   "max": 60.0,
+   "cond": "at open_at_pct, longest, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "curves": {
+  "time_vs_current": {
+   "x": "I_A",
+   "y": "time_s",
+   "points": [
+    [
+     1.444,
+     100.9
+    ],
+    [
+     1.491,
+     44.38
+    ],
+    [
+     1.672,
+     7.537
+    ],
+    [
+     1.896,
+     3.186
+    ],
+    [
+     2.057,
+     1.994
+    ],
+    [
+     2.248,
+     1.408
+    ],
+    [
+     2.716,
+     0.7786
+    ],
+    [
+     3.181,
+     0.5275
+    ],
+    [
+     4.052,
+     0.3373
+    ],
+    [
+     5.408,
+     0.1793
+    ],
+    [
+     6.888,
+     0.09721
+    ],
+    [
+     7.537,
+     0.07859
+    ],
+    [
+     8.63,
+     0.05667
+    ],
+    [
+     9.667,
+     0.04293
+    ],
+    [
+     10.29,
+     0.03693
+    ],
+    [
+     11.09,
+     0.031
+    ],
+    [
+     12.15,
+     0.0251
+    ],
+    [
+     18.05,
+     0.01107
+    ],
+    [
+     25.48,
+     0.005666
+    ]
+   ],
+   "cond": "average, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Average Time-Current Curve",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "gaps": [
+  {
+   "key": "drop_mV",
+   "reason": "The sheet gives no voltage drop at the rated current."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

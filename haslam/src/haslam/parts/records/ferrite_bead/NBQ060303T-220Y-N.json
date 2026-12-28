@@ -1,0 +1,497 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NBQ060303T-220Y-N",
+ "manufacturer": "Chilisin",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Chilisin NBQ multilayer chip ferrite bead, 22 ohm at 100 MHz, 0.2 A, 500 mohm maximum, 0201 (0603 metric)",
+ "family": "Chilisin NBQ multilayer chip ferrite bead",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://static.chipdip.ru/lib/052/DOC027052360.pdf",
+   "retrieved": "2026-12-25",
+   "sha256": "0681c86f5e883ac6b9ac9165cd225a464d83605079ea2d2b93bf5f62eaafe6bf",
+   "revision": "Chilisin \"SMD Multilayer Ferrite Chip Beads\", NBQ series, 5 pages, no revision printed (file of 2012-10)"
+  }
+ ],
+ "package": {
+  "name": "0201 (0603 metric)",
+  "body_mm": [
+   0.6,
+   0.3,
+   0.33
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.2875,
+    0,
+    0.325,
+    0.3
+   ],
+   [
+    2,
+    0.2875,
+    0,
+    0.325,
+    0.3
+   ]
+  ],
+  "src": "sheet",
+  "loc": "p. 1 Shape and Dimensions, type 060303; Recommended Pattern: gap A 0.2 to 0.3, overall B 0.75 to 1.05, width C 0.3 mm (middle of the ranges); body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 16.5,
+   "typ": 22.0,
+   "max": 27.5,
+   "cond": "100 MHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 2 table, row NBQ060303T-220Y-N"
+  },
+  "dcr_mohm": {
+   "max": 500.0,
+   "cond": "DC, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 2 table, row NBQ060303T-220Y-N"
+  },
+  "rated_current_A": {
+   "max": 0.2,
+   "cond": "DC; temperature rise at most 30 °C, board and ambient temperature not stated",
+   "src": "sheet",
+   "loc": "p. 2 table, row NBQ060303T-220Y-N and note Rate Current"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature, including self-heating",
+   "src": "sheet",
+   "loc": "p. 2 note Operating temperature range"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, including self-heating",
+   "src": "sheet",
+   "loc": "p. 2 note Operating temperature range"
+  },
+  "srf_MHz": {
+   "typ": 2140.0,
+   "cond": "frequency of the largest |Z|, 170 ohm",
+   "src": "sheet",
+   "loc": "p. 2 figure NBQ060303T-220Y-N, maximum of curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 % (flat maximum)"
+  },
+  "body_length_mm": {
+   "min": 0.57,
+   "typ": 0.6,
+   "max": 0.63,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Shape and Dimensions, type 060303"
+  },
+  "body_width_mm": {
+   "min": 0.27,
+   "typ": 0.3,
+   "max": 0.33,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Shape and Dimensions, type 060303"
+  },
+  "body_thickness_mm": {
+   "min": 0.27,
+   "typ": 0.3,
+   "max": 0.33,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Shape and Dimensions, type 060303"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     39.08,
+     8.68
+    ],
+    [
+     47.32,
+     12.1
+    ],
+    [
+     60.45,
+     13.8
+    ],
+    [
+     80.75,
+     19.1
+    ],
+    [
+     107.4,
+     27.8
+    ],
+    [
+     118.4,
+     29.6
+    ],
+    [
+     183.2,
+     45.1
+    ],
+    [
+     191.6,
+     48.7
+    ],
+    [
+     221.9,
+     53.8
+    ],
+    [
+     243.7,
+     60.9
+    ],
+    [
+     268.8,
+     66.0
+    ],
+    [
+     296.4,
+     71.3
+    ],
+    [
+     325.5,
+     74.7
+    ],
+    [
+     377.1,
+     83.5
+    ],
+    [
+     415.8,
+     86.9
+    ],
+    [
+     434.7,
+     90.4
+    ],
+    [
+     479.5,
+     94.0
+    ],
+    [
+     580.8,
+     104.0
+    ],
+    [
+     640.5,
+     110.0
+    ],
+    [
+     672.8,
+     111.0
+    ],
+    [
+     738.7,
+     118.0
+    ],
+    [
+     775.8,
+     120.0
+    ],
+    [
+     943.8,
+     134.0
+    ],
+    [
+     986.7,
+     136.0
+    ],
+    [
+     1036.0,
+     141.0
+    ],
+    [
+     1143.0,
+     146.0
+    ],
+    [
+     1318.0,
+     156.0
+    ],
+    [
+     1454.0,
+     162.0
+    ],
+    [
+     1676.0,
+     167.0
+    ],
+    [
+     2141.0,
+     170.0
+    ],
+    [
+     2351.0,
+     169.0
+    ],
+    [
+     2594.0,
+     165.0
+    ],
+    [
+     2860.0,
+     158.0
+    ],
+    [
+     2991.0,
+     153.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 8 ohm not read",
+   "src": "sheet",
+   "loc": "p. 2 figure NBQ060303T-220Y-N, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-2 ohm (1 % of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     166.1,
+     8.68
+    ],
+    [
+     201.2,
+     15.6
+    ],
+    [
+     211.3,
+     19.1
+    ],
+    [
+     233.1,
+     24.3
+    ],
+    [
+     268.8,
+     31.3
+    ],
+    [
+     296.4,
+     38.2
+    ],
+    [
+     311.3,
+     40.0
+    ],
+    [
+     359.0,
+     50.4
+    ],
+    [
+     415.8,
+     57.4
+    ],
+    [
+     456.6,
+     64.3
+    ],
+    [
+     479.5,
+     66.0
+    ],
+    [
+     555.4,
+     76.5
+    ],
+    [
+     580.8,
+     78.2
+    ],
+    [
+     775.8,
+     99.1
+    ],
+    [
+     814.6,
+     104.0
+    ],
+    [
+     986.7,
+     120.0
+    ],
+    [
+     1088.0,
+     132.0
+    ],
+    [
+     1143.0,
+     136.0
+    ],
+    [
+     1261.0,
+     146.0
+    ],
+    [
+     1577.0,
+     162.0
+    ],
+    [
+     1849.0,
+     169.0
+    ],
+    [
+     2073.0,
+     170.0
+    ],
+    [
+     2351.0,
+     165.0
+    ],
+    [
+     2470.0,
+     162.0
+    ],
+    [
+     2594.0,
+     156.0
+    ],
+    [
+     2723.0,
+     153.0
+    ],
+    [
+     2991.0,
+     139.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 8 ohm not read",
+   "src": "sheet",
+   "loc": "p. 2 figure NBQ060303T-220Y-N, curve R",
+   "method": "digitized",
+   "uncertainty": "+-2 ohm (1 % of the axis)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     39.08,
+     8.68
+    ],
+    [
+     60.45,
+     13.8
+    ],
+    [
+     93.12,
+     22.5
+    ],
+    [
+     107.4,
+     27.8
+    ],
+    [
+     118.4,
+     29.6
+    ],
+    [
+     143.4,
+     36.5
+    ],
+    [
+     158.2,
+     38.2
+    ],
+    [
+     204.5,
+     47.5
+    ],
+    [
+     268.8,
+     57.4
+    ],
+    [
+     369.7,
+     63.3
+    ],
+    [
+     503.7,
+     66.0
+    ],
+    [
+     738.7,
+     67.8
+    ],
+    [
+     814.6,
+     67.8
+    ],
+    [
+     986.7,
+     64.3
+    ],
+    [
+     1036.0,
+     60.9
+    ],
+    [
+     1143.0,
+     57.4
+    ],
+    [
+     1200.0,
+     52.2
+    ],
+    [
+     1318.0,
+     45.1
+    ],
+    [
+     1454.0,
+     36.5
+    ],
+    [
+     1577.0,
+     24.9
+    ],
+    [
+     1676.0,
+     17.4
+    ],
+    [
+     1760.0,
+     10.4
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 8 ohm not read",
+   "src": "sheet",
+   "loc": "p. 2 figure NBQ060303T-220Y-N, curve X",
+   "method": "digitized",
+   "uncertainty": "+-2 ohm (1 % of the axis)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R."
+  }
+ },
+ "gaps": [
+  {
+   "key": "rated_current_vs_temperature",
+   "reason": "the sheet gives no derating of the rated current"
+  },
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the sheet has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "The |Z| curve gives 25.1 ohm at 100 MHz, the table 22 ohm: both are from the sheet, the difference is inside the tolerance.",
+  "Generated by partgen_chilisin_bead.py."
+ ]
+}

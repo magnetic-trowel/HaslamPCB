@@ -1,0 +1,114 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD43-470MT",
+ "manufacturer": "Me-TECH",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "47 µH ±20 % unshielded ferrite drum core power inductor (Me-TECH CD43), 4.5 × 4 × 3.5 mm (height max), DCR 844 mΩ max, rated 0.44 A (10 % drop or 40 °C rise, not said which); table values only.",
+ "family": "Me-TECH CD43, unshielded SMD power inductor, ferrite drum core",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cee16e3562bf3c7b5320a70b42f179f3.pdf?productCode=C501729",
+   "revision": "Me-TECH CD series, Rev.01, distributor copy",
+   "retrieved": "2026-12-25",
+   "sha256": "1efe60447891c9809fe9aa5c898646454bd3e939b127ee4d84840ee7c29e67fe"
+  }
+ ],
+ "package": {
+  "name": "43 (4.5 x 4 mm, CD43)",
+  "body_mm": [
+   4.5,
+   4.0,
+   3.5
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -1.65,
+    0,
+    1.8,
+    4.5
+   ],
+   [
+    2,
+    1.65,
+    0,
+    1.8,
+    4.5
+   ]
+  ],
+  "loc": "Dimensions table, CD series, CD43: 4.5 × 4 mm, height 3.2 ±0.3 mm (body_mm: height maximum); land pattern: two 1.8 × 4.5 mm pads, 5.1 mm overall, 1.5 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 47.0,
+   "src": "ds",
+   "loc": "p. 3, specification table, row CD43-470MT, L",
+   "cond": "100 kHz; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 3, specification table, row CD43-470MT, Inductance, tolerance",
+   "cond": "100 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100.0,
+   "src": "ds",
+   "loc": "p. 3, specification table, row CD43-470MT, test condition of the inductance",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 844.0,
+   "src": "ds",
+   "loc": "p. 3, specification table, row CD43-470MT, DCR max",
+   "cond": "measuring temperature not stated"
+  },
+  "rated_current_A": {
+   "max": 0.44,
+   "src": "ds",
+   "loc": "p. 3, specification table, row CD43-470MT, rated current",
+   "cond": "rated current of the table; the sheet's note: inductance drop 10 % typ. at rated Isat and temperature rise 40 °C typ. at Irms, without saying which of the two the column is; it is not marked typ or max"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives one rated current only (10 % drop or 40 °C rise, not said which): rated_current_A."
+  },
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives one rated current only (10 % drop or 40 °C rise, not said which): rated_current_A."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "temperature_max_C",
+   "reason": "The data sheet states no operating temperature range."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The data sheet has no L against current figure."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

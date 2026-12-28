@@ -1,0 +1,174 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "T58W9476M6R3C0300",
+ "manufacturer": "Vishay",
+ "class": "capacitor",
+ "technology": "tantalum polymer",
+ "status": "research record",
+ "summary": "Vishay T58 tantalum polymer chip, leadframeless molded, 47 uF +-20 % 6.3 V (5 V at 105 °C), 0805 (2012-09 metric, Vishay case W9, bottom terminals), 300 mohm ESR at 100 kHz, 0.365 A ripple at 100kHz, 45 °C, 1000 h",
+ "family": "Vishay T58 tantalum polymer chip, leadframeless molded",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://www.ttieurope.com/content/dam/tti-europe/manufacturers/vishay/resources/T58-Datasheet.pdf",
+   "retrieved": "2026-12-25",
+   "sha256": "50ed450f3472836f5feec163cef3b58bacc63891a2ebea9993912bc9e320abf0",
+   "revision": "Vishay T58 data sheet, document 40189, 30-Mar-16"
+  }
+ ],
+ "package": {
+  "name": "0805 (2012-09 metric, Vishay case W9, bottom terminals)",
+  "body_mm": [
+   2.0,
+   1.25,
+   0.9
+  ],
+  "pins": {
+   "1": "anode (+), polarity bar",
+   "2": "cathode (-)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.9,
+    0,
+    0.8,
+    1.5
+   ],
+   [
+    2,
+    0.9,
+    0,
+    0.8,
+    1.5
+   ]
+  ],
+  "src": "sheet",
+  "loc": "p. 1 \"Dimensions\", case W9; body height: the maximum; pads p. 14 \"Pad Dimensions\": A 1.5 (minimum), B 0.8, C 1, D 2.6 mm; pin 1 is the anode by this record"
+ },
+ "params": {
+  "capacitance_uF": {
+   "min": 37.6,
+   "typ": 47.0,
+   "max": 56.4,
+   "cond": "limits computed as nominal x (1 +- tolerance)",
+   "src": "sheet",
+   "loc": "p. 3 \"Standard Ratings\", row T58W9476M6R3C0300",
+   "method": "computed"
+  },
+  "capacitance_tolerance_pct": {
+   "min": -20.0,
+   "max": 20.0,
+   "cond": "tolerance code of the part number",
+   "src": "sheet",
+   "loc": "p. 1 \"Ordering Information\""
+  },
+  "rated_V": {
+   "max": 6.3,
+   "cond": "rated voltage up to 85 °C",
+   "src": "sheet",
+   "loc": "p. 3 \"Standard Ratings\", row T58W9476M6R3C0300"
+  },
+  "category_V": {
+   "max": 5.0,
+   "cond": "category voltage at 105 °C",
+   "src": "sheet",
+   "loc": "p. 3 heading of the group"
+  },
+  "surge_V": {
+   "max": 8.19,
+   "cond": "surge test, 1.3 x rated voltage at 85 °C, 1000 cycles through 1 kohm",
+   "src": "sheet",
+   "loc": "p. 5 \"Performance Characteristics\"",
+   "method": "computed"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 1 \"Performance / Electrical Characteristics\""
+  },
+  "temperature_max_C": {
+   "max": 105.0,
+   "cond": "operating temperature, at a reduced voltage above 85 °C",
+   "src": "sheet",
+   "loc": "p. 1 \"Performance / Electrical Characteristics\""
+  },
+  "rated_temperature_C": {
+   "max": 85.0,
+   "cond": "highest temperature at the rated voltage",
+   "src": "sheet",
+   "loc": "p. 1 \"Performance / Electrical Characteristics\""
+  },
+  "dissipation_factor_fraction": {
+   "max": 0.1,
+   "cond": "120 Hz, 25 °C",
+   "src": "sheet",
+   "loc": "p. 3 \"Standard Ratings\", row T58W9476M6R3C0300"
+  },
+  "esr_100kHz_mohm": {
+   "max": 300.0,
+   "cond": "100 kHz, 25 °C",
+   "src": "sheet",
+   "loc": "p. 3 \"Standard Ratings\", row T58W9476M6R3C0300"
+  },
+  "ripple_current_100kHz_45C_A": {
+   "max": 0.365,
+   "cond": "100 kHz, 45 °C, rms",
+   "src": "sheet",
+   "loc": "p. 3 \"Standard Ratings\", row T58W9476M6R3C0300; temperature: p. 15 derating factors"
+  },
+  "ripple_current_100kHz_55C_A": {
+   "max": 0.292,
+   "cond": "100 kHz, 55 °C, rms; 0.8 x the value at 45 °C",
+   "src": "sheet",
+   "loc": "p. 3 \"Standard Ratings\", row T58W9476M6R3C0300; temperature: p. 15 derating factors",
+   "method": "computed"
+  },
+  "ripple_current_100kHz_85C_A": {
+   "max": 0.219,
+   "cond": "100 kHz, 85 °C, rms; 0.6 x the value at 45 °C",
+   "src": "sheet",
+   "loc": "p. 3 \"Standard Ratings\", row T58W9476M6R3C0300; temperature: p. 15 derating factors",
+   "method": "computed"
+  },
+  "ripple_current_100kHz_105C_A": {
+   "max": 0.146,
+   "cond": "100 kHz, 105 °C, rms; 0.4 x the value at 45 °C",
+   "src": "sheet",
+   "loc": "p. 3 \"Standard Ratings\", row T58W9476M6R3C0300; temperature: p. 15 derating factors",
+   "method": "computed"
+  },
+  "leakage_current_uA": {
+   "max": 30.0,
+   "cond": "25 °C",
+   "src": "sheet",
+   "loc": "p. 3 \"Standard Ratings\", row T58W9476M6R3C0300"
+  },
+  "endurance_s": {
+   "min": 3600000.0,
+   "cond": "1000 h, rated voltage at 85 °C",
+   "src": "sheet",
+   "loc": "p. 5 life test"
+  },
+  "msl_count": {
+   "typ": 3,
+   "cond": "moisture sensitivity level",
+   "src": "sheet",
+   "loc": "p. 1 \"Features\""
+  },
+  "body_thickness_mm": {
+   "max": 0.9,
+   "cond": "maximum",
+   "src": "sheet",
+   "loc": "p. 1 \"Dimensions\", case W9"
+  }
+ },
+ "notes": [
+  "The sheet shows typical curves of impedance and ESR over frequency for a few parts only (p. 4); they are not read into this record.",
+  "The power limit behind the ripple current is headed 25 °C on p. 4, the guide in the same file gives it for 45 °C (p. 15).",
+  "The sheet recommends to use at most 5 V below 85 °C (p. 3).",
+  "Generated by partgen_tantalum.py."
+ ]
+}

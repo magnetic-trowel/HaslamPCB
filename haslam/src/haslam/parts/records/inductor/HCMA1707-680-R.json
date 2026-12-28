@@ -1,0 +1,182 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HCMA1707-680-R",
+ "manufacturer": "Eaton",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "68 µH ±20 % magnetically shielded powder iron high current power inductor, automotive grade (Eaton HCMA1707), 17.2 × 16.85 × 7 mm (height max), DCR 74/85 mΩ typ/max, Isat at 20 % drop 6.5 A, Irms at 40 °C rise 5.2 A; table values only.",
+ "family": "Eaton HCMA1707, Coiltronics high current power inductor, automotive grade, powder iron core",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/dcdf4da7e694004c51f8f2413d00f170.pdf?productCode=C445486",
+   "revision": "Eaton Technical Data 10296, August 2014, distributor copy",
+   "retrieved": "2026-12-25",
+   "sha256": "ad6e36916dadd63c9ad82c4b9f736cde39004e75fa822c06016606168a49c52f"
+  }
+ ],
+ "package": {
+  "name": "1707 (17.2 x 16.9 mm, HCMA1707)",
+  "body_mm": [
+   17.2,
+   16.85,
+   7.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -7.35,
+    0,
+    3.5,
+    12.8
+   ],
+   [
+    2,
+    7.35,
+    0,
+    3.5,
+    12.8
+   ]
+  ],
+  "loc": "p. 2 Dimensions: 17.20 ±0.30 × 16.85 ±0.30 mm, height 7.0 mm max (body_mm: height maximum); land pattern: two 3.5 × 12.8 mm pads, 18.2 mm overall, 11.2 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 68.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row HCMA1707-680-R, OCL ±20 %",
+   "cond": "100 kHz, 0.25 V; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 2, specification table, row HCMA1707-680-R, Inductance, tolerance",
+   "cond": "100 kHz, 0.25 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 2, specification table, row HCMA1707-680-R, note 1",
+   "cond": "0.25 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.25,
+   "src": "ds",
+   "loc": "p. 2, specification table, row HCMA1707-680-R, note 1",
+   "cond": "rms, at 100 kHz"
+  },
+  "dcr_mohm": {
+   "typ": 74.0,
+   "max": 85.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row HCMA1707-680-R, DCR @ 20 °C (typical, maximum)",
+   "cond": "at 20 °C"
+  },
+  "isat_A": {
+   "typ": 6.5,
+   "src": "ds",
+   "loc": "p. 2, specification table, row HCMA1707-680-R, Isat",
+   "cond": "DC current at which the inductance falls 20 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_A": {
+   "typ": 5.2,
+   "src": "ds",
+   "loc": "p. 2, specification table, row HCMA1707-680-R, Irms",
+   "cond": "DC current for a temperature rise of 40 °C, ambient temperature not stated; typical; test board not stated"
+  },
+  "inductance_at_isat_uH": {
+   "min": 43.5,
+   "src": "ds",
+   "loc": "p. 2, specification table, row HCMA1707-680-R, FLL min.",
+   "cond": "full load inductance: 100 kHz, 0.25 Vrms, at Isat, 25 °C"
+  },
+  "core_flux_k_factor_G_per_uH_A": {
+   "typ": 20.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row HCMA1707-680-R, K-factor",
+   "cond": "Bp-p (gauss) = K x L (µH) x ΔI (A, peak to peak)"
+  },
+  "isat_20pct_A": {
+   "typ": 6.5,
+   "src": "ds",
+   "loc": "p. 2, specification table, row HCMA1707-680-R, Isat",
+   "cond": "DC current at which the inductance falls 20 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_40K_rise_A": {
+   "typ": 5.2,
+   "src": "ds",
+   "loc": "p. 2, specification table, row HCMA1707-680-R, Irms",
+   "cond": "DC current for a temperature rise of 40 °C, ambient temperature not stated; typical; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 20,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 2, specification table, row HCMA1707-680-R, Isat"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 2, specification table, row HCMA1707-680-R, Irms"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "src": "ds",
+   "loc": "p. 1 Environmental data",
+   "cond": "ambient plus self-temperature rise"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 Environmental data",
+   "cond": "ambient plus self-temperature rise"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     6.5,
+     0.2
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, at 25 °C",
+   "src": "ds",
+   "loc": "p. 2, specification table, row HCMA1707-680-R, Isat",
+   "method": "table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The sheet draws a common per-cent curve of inductance against per cent of Isat; it was not read. Known: the 20 % drop point of the table."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The sheet has a core loss against flux density figure and a K-factor per part (core_flux_k_factor_G_per_uH_A); the figure was not digitized. No AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CSM2512FT1L00",
+ "manufacturer": "Stackpole",
+ "class": "sense_resistor",
+ "status": "research record",
+ "summary": "CSM2512FT1L00: current-sense resistor, molded metal plate, 1 mohm, 2512.",
+ "family": "Stackpole CSM, molded metal plate sense resistors",
+ "variants": [
+  {
+   "mpn": "CSM2512FT1L00",
+   "note": "this record"
+  },
+  {
+   "mpn": "CSM2512FT10L0",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/24ccea4e5c5d4a5651967772140347d5.pdf?productCode=C346863",
+   "revision": "06/28/2018",
+   "retrieved": "2026-12-25",
+   "sha256": "e983af8121350f2c5f59224451caabf05a71144f94251ddb76a4c5881686c19d",
+   "note": "copy of the maker's sheet kept by LCSC under C346863"
+  }
+ ],
+ "package": {
+  "name": "2512",
+  "body_mm": [
+   6.4,
+   3.2,
+   0.9
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 2 dimensions, body nominal, height maximum"
+ },
+ "params": {
+  "resistance_mohm": {
+   "typ": 1,
+   "cond": "nominal at 25 C, the value code of the part number",
+   "src": "ds",
+   "loc": "p. 3 how to order",
+   "method": "computed"
+  },
+  "resistance_tolerance_pct": {
+   "max": 1.0,
+   "min": -1.0,
+   "cond": "at 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tempco_ppm_C": {
+   "max": 75.0,
+   "min": -75.0,
+   "cond": "25 to 125 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esl_nH": {
+   "max": 5.0,
+   "cond": "the sheet says typical, below this",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 3.0,
+   "cond": "continuous, at power_at_C and below",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "power_at_C": {
+   "max": 70.0,
+   "cond": "ambient, full power up to here",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "power_zero_C": {
+   "max": 170.0,
+   "cond": "the derating line reaches no power",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 170.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "emf_uV_C",
+   "reason": "The sheet gives no thermal EMF."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The recommended pads are one set for all values, with a gap of 4.10 mm; the terminals of the values up to 4 mohm leave 2.40 mm."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

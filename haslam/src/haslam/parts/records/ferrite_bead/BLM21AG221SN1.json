@@ -1,0 +1,1059 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BLM21AG221SN1",
+ "manufacturer": "Murata",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Murata BLM21AG chip ferrite bead, 220 ohm at 100 MHz, 0.9 A, 120 mohm maximum, 0805 (2012 metric) (for general use)",
+ "family": "Murata BLM21AG multilayer chip ferrite bead",
+ "variants": [
+  "BLM21AG221SN1D"
+ ],
+ "sources": [
+  {
+   "id": "list",
+   "kind": "web",
+   "url": "https://ds.murata.co.jp/simsurfing_data/data/fb.zip",
+   "retrieved": "2026-12-24",
+   "sha256": "da8b8a44b94138c0c7f6768a8fb8dce4111feb825814fdaad4ba6095dbed9166",
+   "revision": "SimSurfing ferrite bead product list fb.csv inside fb.zip, as served 2026-12-24; row BLM21AG221SN1"
+  },
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://pim.murata.com/asset/pim4/ferriteBeadInductortypefilter/ENFA0005_PDF_FERRITEBEADINDUCTORTYPEFILTER",
+   "retrieved": "2026-12-24",
+   "sha256": "423ebf03ae5b5550b7f2f86b4832111972705d0ef721c650ec44a2129b5d6034",
+   "revision": "Murata reference specification JENF243A_0005AE-01 (13 pages)"
+  },
+  {
+   "id": "ss_z",
+   "kind": "characterization",
+   "url": "https://ds.murata.co.jp/simserve/characteristics?callback=nothing&ReqType=Characteristics&ReqChara=%5B%7B%22partnumber%22%3A%22BLM21AG221SN1%22%2C%22chara_type%22%3A%22z%22%2C%22parameter%22%3A%7B%7D%2C%22WorkInfo%22%3A%7B%22color%22%3A%22%23EA002A%22%2C%22graph_set_y_name%22%3A%22%22%7D%7D%5D&CallBack=&WorkInfo=0",
+   "retrieved": "2026-12-24",
+   "sha256": "9f528a34acb93a6bde6d9a619fe4ff4d1818620e8e3bfe0deef34c9986bb4c8c",
+   "revision": "Murata SimSurfing characteristics service, BLM21AG221SN1, |Z| against frequency"
+  },
+  {
+   "id": "ss_r",
+   "kind": "characterization",
+   "url": "https://ds.murata.co.jp/simserve/characteristics?callback=nothing&ReqType=Characteristics&ReqChara=%5B%7B%22partnumber%22%3A%22BLM21AG221SN1%22%2C%22chara_type%22%3A%22r%22%2C%22parameter%22%3A%7B%7D%2C%22WorkInfo%22%3A%7B%22color%22%3A%22%23EA002A%22%2C%22graph_set_y_name%22%3A%22%22%7D%7D%5D&CallBack=&WorkInfo=0",
+   "retrieved": "2026-12-24",
+   "sha256": "15d32c7aae6d5e7fdfd9ed13299f118eaed1cde415f416f192f949e6b102322a",
+   "revision": "Murata SimSurfing characteristics service, BLM21AG221SN1, R against frequency"
+  },
+  {
+   "id": "ss_x",
+   "kind": "characterization",
+   "url": "https://ds.murata.co.jp/simserve/characteristics?callback=nothing&ReqType=Characteristics&ReqChara=%5B%7B%22partnumber%22%3A%22BLM21AG221SN1%22%2C%22chara_type%22%3A%22x%22%2C%22parameter%22%3A%7B%7D%2C%22WorkInfo%22%3A%7B%22color%22%3A%22%23EA002A%22%2C%22graph_set_y_name%22%3A%22%22%7D%7D%5D&CallBack=&WorkInfo=0",
+   "retrieved": "2026-12-24",
+   "sha256": "01b5803e30ef3a5d4869c8ac736a290457e801421e5126e041c846e5c3eca806",
+   "revision": "Murata SimSurfing characteristics service, BLM21AG221SN1, |X| against frequency"
+  },
+  {
+   "id": "net",
+   "kind": "model",
+   "url": "https://ds.murata.co.jp/simserve/characteristics?ReqType=GetNetList&partnumbers=BLM21AG221SN1",
+   "retrieved": "2026-12-24",
+   "sha256": "280a1272b2edf6d9e2ca40bc7bc3c81b00b287e4d1eac7849d160db659fed96e",
+   "revision": "Murata SPICE netlist BLM21AG221SN1.mod (no date in the file)"
+  }
+ ],
+ "package": {
+  "name": "0805 (2012 metric)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.9,
+    0,
+    0.6,
+    1.25
+   ],
+   [
+    2,
+    0.9,
+    0,
+    0.6,
+    1.25
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 9 section 12.1 Land dimensions, reflow: gap a 1.2, overall length b 2.4, width c 1.25 mm; body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "typ": 220.0,
+   "min": 165.0,
+   "max": 275.0,
+   "cond": "100 MHz, no DC bias, room temperature",
+   "src": "ds",
+   "loc": "p. 3 section 3 Part Number and Rating, row BLM21AG221SN1*; list column Z100"
+  },
+  "dcr_mohm": {
+   "typ": 100.0,
+   "max": 120.0,
+   "cond": "DC, room temperature, as delivered",
+   "src": "ds",
+   "loc": "p. 3 section 3 Part Number and Rating, row BLM21AG221SN1*; typical value from list column Rdc_Typ"
+  },
+  "dcr_after_test_mohm": {
+   "max": 220.0,
+   "cond": "limit after the mechanical and environmental tests",
+   "src": "ds",
+   "loc": "p. 3 section 3 Part Number and Rating, row BLM21AG221SN1*"
+  },
+  "rated_current_A": {
+   "max": 0.9,
+   "cond": "DC, ambient temperature up to 125 °C",
+   "src": "ds",
+   "loc": "p. 3 section 3 Part Number and Rating, row BLM21AG221SN1*"
+  },
+  "rated_current_125C_A": {
+   "max": 0.9,
+   "cond": "DC, ambient temperature 125 °C",
+   "src": "ds",
+   "loc": "p. 3 section 3 Part Number and Rating, row BLM21AG221SN1*"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 1 section 3 Operating temperature range"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 1 section 3 Operating temperature range"
+  },
+  "srf_MHz": {
+   "typ": 222.0,
+   "cond": "frequency of the largest |Z|, 257 ohm, no DC bias",
+   "src": "ss_z",
+   "loc": "|Z| curve maximum",
+   "method": "vendor-data"
+  },
+  "body_length_mm": {
+   "min": 1.8,
+   "typ": 2.0,
+   "max": 2.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "section 5 Appearance and Dimensions"
+  },
+  "body_width_mm": {
+   "min": 1.05,
+   "typ": 1.25,
+   "max": 1.45,
+   "cond": "",
+   "src": "ds",
+   "loc": "section 5 Appearance and Dimensions"
+  },
+  "body_thickness_mm": {
+   "min": 0.65,
+   "typ": 0.85,
+   "max": 1.05,
+   "cond": "",
+   "src": "ds",
+   "loc": "section 5 Appearance and Dimensions"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     1.0,
+     9.584
+    ],
+    [
+     1.1276,
+     10.8
+    ],
+    [
+     1.27149,
+     12.16
+    ],
+    [
+     1.40533,
+     13.42
+    ],
+    [
+     1.58465,
+     15.11
+    ],
+    [
+     1.78686,
+     16.99
+    ],
+    [
+     2.01488,
+     19.1
+    ],
+    [
+     2.27198,
+     21.46
+    ],
+    [
+     2.51113,
+     23.62
+    ],
+    [
+     2.83156,
+     26.47
+    ],
+    [
+     3.19288,
+     29.62
+    ],
+    [
+     3.60031,
+     33.08
+    ],
+    [
+     4.05972,
+     36.86
+    ],
+    [
+     4.48704,
+     40.26
+    ],
+    [
+     5.05961,
+     44.61
+    ],
+    [
+     5.70524,
+     49.26
+    ],
+    [
+     6.43325,
+     54.16
+    ],
+    [
+     7.25417,
+     59.28
+    ],
+    [
+     8.01773,
+     63.68
+    ],
+    [
+     9.04083,
+     69.08
+    ],
+    [
+     10.1945,
+     74.56
+    ],
+    [
+     11.4953,
+     80.09
+    ],
+    [
+     12.9622,
+     85.65
+    ],
+    [
+     14.3266,
+     90.32
+    ],
+    [
+     16.1547,
+     96.0
+    ],
+    [
+     18.2161,
+     101.8
+    ],
+    [
+     20.5406,
+     107.8
+    ],
+    [
+     23.1617,
+     114.1
+    ],
+    [
+     25.5997,
+     119.6
+    ],
+    [
+     28.8663,
+     126.6
+    ],
+    [
+     32.5498,
+     134.0
+    ],
+    [
+     36.7033,
+     142.0
+    ],
+    [
+     41.3868,
+     150.6
+    ],
+    [
+     45.7431,
+     158.2
+    ],
+    [
+     51.5801,
+     167.7
+    ],
+    [
+     58.162,
+     177.7
+    ],
+    [
+     65.5837,
+     187.9
+    ],
+    [
+     72.487,
+     196.6
+    ],
+    [
+     81.7366,
+     206.8
+    ],
+    [
+     92.1666,
+     216.7
+    ],
+    [
+     103.927,
+     226.0
+    ],
+    [
+     117.189,
+     234.4
+    ],
+    [
+     129.524,
+     240.5
+    ],
+    [
+     146.052,
+     246.7
+    ],
+    [
+     164.689,
+     251.6
+    ],
+    [
+     185.704,
+     254.8
+    ],
+    [
+     209.401,
+     256.5
+    ],
+    [
+     231.442,
+     256.7
+    ],
+    [
+     260.975,
+     255.3
+    ],
+    [
+     294.277,
+     252.3
+    ],
+    [
+     331.828,
+     247.6
+    ],
+    [
+     374.171,
+     241.2
+    ],
+    [
+     413.555,
+     234.7
+    ],
+    [
+     466.327,
+     225.6
+    ],
+    [
+     525.832,
+     215.1
+    ],
+    [
+     592.931,
+     203.5
+    ],
+    [
+     668.592,
+     191.0
+    ],
+    [
+     738.967,
+     180.3
+    ],
+    [
+     833.263,
+     167.1
+    ],
+    [
+     939.591,
+     153.9
+    ],
+    [
+     1059.49,
+     141.1
+    ],
+    [
+     1194.68,
+     128.7
+    ],
+    [
+     1320.43,
+     118.9
+    ],
+    [
+     1488.93,
+     107.8
+    ],
+    [
+     1678.92,
+     97.58
+    ],
+    [
+     1893.16,
+     88.21
+    ],
+    [
+     2134.73,
+     79.72
+    ],
+    [
+     2359.43,
+     73.31
+    ],
+    [
+     2660.51,
+     66.37
+    ],
+    [
+     3000.0,
+     60.21
+    ]
+   ],
+   "cond": "no DC bias, temperature not stated; at most 70 log-spaced of 401 vendor points",
+   "src": "ss_z",
+   "loc": "|Z| curve",
+   "method": "vendor-data"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     1.0,
+     0.7924
+    ],
+    [
+     1.1276,
+     0.9793
+    ],
+    [
+     1.27149,
+     1.216
+    ],
+    [
+     1.40533,
+     1.461
+    ],
+    [
+     1.58465,
+     1.825
+    ],
+    [
+     1.78686,
+     2.284
+    ],
+    [
+     2.01488,
+     2.862
+    ],
+    [
+     2.27198,
+     3.586
+    ],
+    [
+     2.51113,
+     4.326
+    ],
+    [
+     2.83156,
+     5.409
+    ],
+    [
+     3.19288,
+     6.747
+    ],
+    [
+     3.60031,
+     8.386
+    ],
+    [
+     4.05972,
+     10.38
+    ],
+    [
+     4.48704,
+     12.34
+    ],
+    [
+     5.05961,
+     15.09
+    ],
+    [
+     5.70524,
+     18.31
+    ],
+    [
+     6.43325,
+     22.02
+    ],
+    [
+     7.25417,
+     26.21
+    ],
+    [
+     8.01773,
+     30.05
+    ],
+    [
+     9.04083,
+     35.04
+    ],
+    [
+     10.1945,
+     40.35
+    ],
+    [
+     11.4953,
+     45.93
+    ],
+    [
+     12.9622,
+     51.7
+    ],
+    [
+     14.3266,
+     56.6
+    ],
+    [
+     16.1547,
+     62.57
+    ],
+    [
+     18.2161,
+     68.64
+    ],
+    [
+     20.5406,
+     74.85
+    ],
+    [
+     23.1617,
+     81.27
+    ],
+    [
+     25.5997,
+     86.85
+    ],
+    [
+     28.8663,
+     93.92
+    ],
+    [
+     32.5498,
+     101.5
+    ],
+    [
+     36.7033,
+     109.7
+    ],
+    [
+     41.3868,
+     118.7
+    ],
+    [
+     45.7431,
+     126.9
+    ],
+    [
+     51.5801,
+     137.5
+    ],
+    [
+     58.162,
+     149.0
+    ],
+    [
+     65.5837,
+     161.3
+    ],
+    [
+     72.487,
+     172.1
+    ],
+    [
+     81.7366,
+     185.4
+    ],
+    [
+     92.1666,
+     198.8
+    ],
+    [
+     103.927,
+     211.9
+    ],
+    [
+     117.189,
+     224.0
+    ],
+    [
+     129.524,
+     233.1
+    ],
+    [
+     146.052,
+     242.4
+    ],
+    [
+     164.689,
+     249.6
+    ],
+    [
+     185.704,
+     254.4
+    ],
+    [
+     209.401,
+     256.5
+    ],
+    [
+     231.442,
+     256.1
+    ],
+    [
+     260.975,
+     253.1
+    ],
+    [
+     294.277,
+     247.1
+    ],
+    [
+     331.828,
+     238.5
+    ],
+    [
+     374.171,
+     227.2
+    ],
+    [
+     413.555,
+     216.1
+    ],
+    [
+     466.327,
+     201.2
+    ],
+    [
+     525.832,
+     184.8
+    ],
+    [
+     592.931,
+     167.7
+    ],
+    [
+     668.592,
+     150.5
+    ],
+    [
+     738.967,
+     136.5
+    ],
+    [
+     833.263,
+     120.4
+    ],
+    [
+     939.591,
+     105.7
+    ],
+    [
+     1059.49,
+     92.37
+    ],
+    [
+     1194.68,
+     80.69
+    ],
+    [
+     1320.43,
+     72.19
+    ],
+    [
+     1488.93,
+     63.41
+    ],
+    [
+     1678.92,
+     56.06
+    ],
+    [
+     1893.16,
+     49.98
+    ],
+    [
+     2134.73,
+     45.0
+    ],
+    [
+     2359.43,
+     41.56
+    ],
+    [
+     2660.51,
+     38.17
+    ],
+    [
+     3000.0,
+     35.45
+    ]
+   ],
+   "cond": "no DC bias, temperature not stated; at most 70 log-spaced of 401 vendor points",
+   "src": "ss_r",
+   "loc": "R curve",
+   "method": "vendor-data"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     1.0,
+     9.551
+    ],
+    [
+     1.1276,
+     10.75
+    ],
+    [
+     1.27149,
+     12.1
+    ],
+    [
+     1.40533,
+     13.34
+    ],
+    [
+     1.58465,
+     15.0
+    ],
+    [
+     1.78686,
+     16.84
+    ],
+    [
+     2.01488,
+     18.89
+    ],
+    [
+     2.27198,
+     21.16
+    ],
+    [
+     2.51113,
+     23.22
+    ],
+    [
+     2.83156,
+     25.91
+    ],
+    [
+     3.19288,
+     28.84
+    ],
+    [
+     3.60031,
+     32.0
+    ],
+    [
+     4.05972,
+     35.37
+    ],
+    [
+     4.48704,
+     38.32
+    ],
+    [
+     5.05961,
+     41.98
+    ],
+    [
+     5.70524,
+     45.73
+    ],
+    [
+     6.43325,
+     49.48
+    ],
+    [
+     7.25417,
+     53.17
+    ],
+    [
+     8.01773,
+     56.14
+    ],
+    [
+     9.04083,
+     59.53
+    ],
+    [
+     10.1945,
+     62.69
+    ],
+    [
+     11.4953,
+     65.6
+    ],
+    [
+     12.9622,
+     68.29
+    ],
+    [
+     14.3266,
+     70.39
+    ],
+    [
+     16.1547,
+     72.81
+    ],
+    [
+     18.2161,
+     75.18
+    ],
+    [
+     20.5406,
+     77.58
+    ],
+    [
+     23.1617,
+     80.06
+    ],
+    [
+     25.5997,
+     82.19
+    ],
+    [
+     28.8663,
+     84.85
+    ],
+    [
+     32.5498,
+     87.55
+    ],
+    [
+     36.7033,
+     90.21
+    ],
+    [
+     41.3868,
+     92.69
+    ],
+    [
+     45.7431,
+     94.48
+    ],
+    [
+     51.5801,
+     96.1
+    ],
+    [
+     58.162,
+     96.86
+    ],
+    [
+     65.5837,
+     96.45
+    ],
+    [
+     72.487,
+     94.97
+    ],
+    [
+     81.7366,
+     91.58
+    ],
+    [
+     92.1666,
+     86.18
+    ],
+    [
+     103.927,
+     78.64
+    ],
+    [
+     117.189,
+     68.93
+    ],
+    [
+     129.524,
+     59.24
+    ],
+    [
+     146.052,
+     45.88
+    ],
+    [
+     164.689,
+     30.92
+    ],
+    [
+     185.704,
+     14.73
+    ],
+    [
+     209.401,
+     -2.275
+    ],
+    [
+     231.442,
+     -16.75
+    ],
+    [
+     260.975,
+     -34.07
+    ],
+    [
+     294.277,
+     -50.89
+    ],
+    [
+     331.828,
+     -66.71
+    ],
+    [
+     374.171,
+     -81.05
+    ],
+    [
+     413.555,
+     -91.54
+    ],
+    [
+     466.327,
+     -102.0
+    ],
+    [
+     525.832,
+     -110.0
+    ],
+    [
+     592.931,
+     -115.2
+    ],
+    [
+     668.592,
+     -117.6
+    ],
+    [
+     738.967,
+     -117.8
+    ],
+    [
+     833.263,
+     -115.8
+    ],
+    [
+     939.591,
+     -112.0
+    ],
+    [
+     1059.49,
+     -106.6
+    ],
+    [
+     1194.68,
+     -100.3
+    ],
+    [
+     1320.43,
+     -94.46
+    ],
+    [
+     1488.93,
+     -87.19
+    ],
+    [
+     1678.92,
+     -79.87
+    ],
+    [
+     1893.16,
+     -72.69
+    ],
+    [
+     2134.73,
+     -65.81
+    ],
+    [
+     2359.43,
+     -60.39
+    ],
+    [
+     2660.51,
+     -54.29
+    ],
+    [
+     3000.0,
+     -48.67
+    ]
+   ],
+   "cond": "no DC bias, temperature not stated; at most 70 log-spaced of 401 vendor points",
+   "src": "ss_x",
+   "loc": "X curve",
+   "method": "vendor-data",
+   "note": "The service serves |X|; negative (capacitive) where the netlist is."
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://ds.murata.co.jp/simserve/characteristics?ReqType=GetNetList&partnumbers=BLM21AG221SN1",
+   "note": "Murata SPICE netlist (.mod, R, L and C between port1 and port2, \"Copyright(C) Murata Manufacturing Co., Ltd.\"), no DC bias. It gives the recorded curves; haslam.parts.bead fits its own network to them. File not committed."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "SimSurfing serves no bias data for this part (fb.csv column bias_characteristic is empty) and the sheet has none"
+  }
+ ],
+ "notes": [
+  "Generated by partgen_murata_bead.py."
+ ]
+}

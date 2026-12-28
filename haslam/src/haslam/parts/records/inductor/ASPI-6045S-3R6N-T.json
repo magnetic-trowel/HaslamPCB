@@ -1,0 +1,613 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ASPI-6045S-3R6N-T",
+ "manufacturer": "Abracon",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "3.6 µH ±30 % magnetically shielded wire wound power inductor (Abracon ASPI-6045S), 6 × 6 × 4.5 mm (height max), DCR 21 mΩ typ, Isat at 30 % drop 5.25 A, Irms at 40 °C rise 3.7 A; saturation and heating curves from the sheet.",
+ "family": "Abracon ASPI-6045S, wire wound magnetically shielded SMD power inductor",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/74fde652dacecf3c4999115cb8868595.pdf?productCode=C187458",
+   "revision": "Abracon ASPI-6045S data sheet, revised 06/22/2016, distributor copy",
+   "retrieved": "2026-12-25",
+   "sha256": "c50d9e437bf0588c5fdf9bbceaf54fd1b8b40de8ade77bc552b717c73b98fc4f"
+  }
+ ],
+ "package": {
+  "name": "6045 (6 x 6 mm, ASPI-6045S)",
+  "body_mm": [
+   6.0,
+   6.0,
+   4.5
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -2.25,
+    0,
+    1.7,
+    5.7
+   ],
+   [
+    2,
+    2.25,
+    0,
+    1.7,
+    5.7
+   ]
+  ],
+  "loc": "p. 3 Outline dimensions and Recommended Land Pattern: 6.0 ±0.3 mm square, height 4.5 mm max (body_mm: height maximum); land pattern: two 1.7 × 5.7 mm pads, 6.2 mm overall, 2.8 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 3.6,
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-6045S-3R6N-T, Inductance",
+   "cond": "test frequency not stated; no DC bias; tolerance ±30 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -30,
+   "max": 30,
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-6045S-3R6N-T, Inductance, tolerance",
+   "cond": "test frequency not stated"
+  },
+  "dcr_mohm": {
+   "typ": 21.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-6045S-3R6N-T, DC Resistance (±30%)",
+   "cond": "measuring temperature not stated"
+  },
+  "isat_A": {
+   "typ": 5.25,
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-6045S-3R6N-T, Saturation Current",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, ambient temperature not stated; column not marked typ or max"
+  },
+  "irms_A": {
+   "typ": 3.7,
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-6045S-3R6N-T, Temperature Rise Current",
+   "cond": "DC current for a temperature rise of 40 °C, test conditions 20 ±15 °C; column not marked typ or max; test board not stated"
+  },
+  "srf_MHz": {
+   "min": 28.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-6045S-3R6N-T, Min. Self resonant frequency",
+   "cond": "self-resonant frequency; minimum"
+  },
+  "isat_30pct_A": {
+   "typ": 5.25,
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-6045S-3R6N-T, Saturation Current",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, ambient temperature not stated; column not marked typ or max"
+  },
+  "irms_40K_rise_A": {
+   "typ": 3.7,
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-6045S-3R6N-T, Temperature Rise Current",
+   "cond": "DC current for a temperature rise of 40 °C, test conditions 20 ±15 °C; column not marked typ or max; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-6045S-3R6N-T, Saturation Current"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-6045S-3R6N-T, Temperature Rise Current"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1 Operating Temperature",
+   "cond": "operating"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 Operating Temperature",
+   "cond": "operating"
+  },
+  "dcr_tolerance_pct": {
+   "min": -30.0,
+   "max": 30.0,
+   "src": "ds",
+   "loc": "p. 1 table head, DC Resistance",
+   "cond": "about the table value"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     5.25,
+     0.3
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, ambient temperature not stated",
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-6045S-3R6N-T, Saturation Current",
+   "method": "table"
+  },
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     3.427
+    ],
+    [
+     0.9809,
+     3.427
+    ],
+    [
+     0.9904,
+     3.318
+    ],
+    [
+     3.89,
+     3.318
+    ],
+    [
+     3.928,
+     3.213
+    ],
+    [
+     4.043,
+     3.213
+    ],
+    [
+     4.082,
+     3.112
+    ],
+    [
+     4.538,
+     3.112
+    ],
+    [
+     4.582,
+     3.013
+    ],
+    [
+     5.144,
+     3.013
+    ],
+    [
+     5.194,
+     2.918
+    ],
+    [
+     5.503,
+     2.918
+    ],
+    [
+     5.556,
+     2.826
+    ],
+    [
+     5.664,
+     2.826
+    ],
+    [
+     5.719,
+     2.737
+    ],
+    [
+     5.887,
+     2.737
+    ],
+    [
+     5.944,
+     2.65
+    ],
+    [
+     6.059,
+     2.65
+    ],
+    [
+     6.118,
+     2.566
+    ],
+    [
+     6.177,
+     2.566
+    ],
+    [
+     6.237,
+     2.485
+    ],
+    [
+     6.297,
+     2.485
+    ],
+    [
+     6.358,
+     2.407
+    ],
+    [
+     6.42,
+     2.407
+    ],
+    [
+     6.482,
+     2.33
+    ],
+    [
+     6.545,
+     2.33
+    ],
+    [
+     6.737,
+     2.116
+    ],
+    [
+     7.001,
+     1.861
+    ],
+    [
+     7.138,
+     1.69
+    ],
+    [
+     7.207,
+     1.637
+    ],
+    [
+     7.418,
+     1.416
+    ],
+    [
+     7.562,
+     1.246
+    ],
+    [
+     7.71,
+     1.095
+    ],
+    [
+     7.784,
+     1.044
+    ],
+    [
+     7.86,
+     1.011
+    ],
+    [
+     8.012,
+     0.8889
+    ]
+   ],
+   "cond": "DC bias; temperature not stated in the figure; the sheet does not mark the curves typical",
+   "src": "ds",
+   "loc": "p. 2, Inductance vs. DC Current Characteristics, the curve labelled 3.6 µH",
+   "method": "digitized",
+   "uncertainty": "±3.2% of the inductance and ±1.0% of the current: picture, one pixel taken as the accuracy",
+   "note": "Curve ends at 8.012 A, 0.8889 µH (74.1% below its own low-current value of 3.427 µH, which is -4.8% from nominal). The figure's current axis is logarithmic and starts at 0.1 A; the 0 A point repeats the value there. 10 % below at 4.55 A. 20 % below at 5.72 A. 30 % below at 6.43 A. At the table's saturation current (5.25 A for 30 %, the column) the curve is 14.8% down."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0547,
+     0.0
+    ],
+    [
+     0.06565,
+     0.381
+    ],
+    [
+     0.372,
+     0.762
+    ],
+    [
+     0.3829,
+     1.14
+    ],
+    [
+     0.547,
+     1.14
+    ],
+    [
+     0.558,
+     1.52
+    ],
+    [
+     0.7002,
+     1.52
+    ],
+    [
+     0.7112,
+     1.9
+    ],
+    [
+     0.93,
+     2.67
+    ],
+    [
+     0.9409,
+     3.05
+    ],
+    [
+     0.9737,
+     3.05
+    ],
+    [
+     0.9956,
+     3.81
+    ],
+    [
+     1.258,
+     4.19
+    ],
+    [
+     1.269,
+     4.57
+    ],
+    [
+     1.313,
+     4.57
+    ],
+    [
+     1.324,
+     4.95
+    ],
+    [
+     1.477,
+     5.71
+    ],
+    [
+     1.488,
+     6.1
+    ],
+    [
+     1.532,
+     6.1
+    ],
+    [
+     1.575,
+     6.86
+    ],
+    [
+     1.74,
+     8.0
+    ],
+    [
+     1.751,
+     8.38
+    ],
+    [
+     1.805,
+     8.76
+    ],
+    [
+     1.827,
+     9.52
+    ],
+    [
+     1.882,
+     9.52
+    ],
+    [
+     1.991,
+     11.0
+    ],
+    [
+     2.013,
+     11.0
+    ],
+    [
+     2.046,
+     11.8
+    ],
+    [
+     2.068,
+     11.8
+    ],
+    [
+     2.101,
+     12.6
+    ],
+    [
+     2.177,
+     13.3
+    ],
+    [
+     2.21,
+     14.1
+    ],
+    [
+     2.232,
+     14.1
+    ],
+    [
+     2.341,
+     16.0
+    ],
+    [
+     2.363,
+     16.8
+    ],
+    [
+     2.44,
+     17.9
+    ],
+    [
+     2.495,
+     19.4
+    ],
+    [
+     2.516,
+     19.4
+    ],
+    [
+     2.56,
+     20.2
+    ],
+    [
+     2.779,
+     24.0
+    ],
+    [
+     2.801,
+     24.8
+    ],
+    [
+     2.976,
+     27.8
+    ],
+    [
+     2.998,
+     28.6
+    ],
+    [
+     3.02,
+     28.6
+    ],
+    [
+     3.042,
+     29.3
+    ],
+    [
+     3.063,
+     29.3
+    ],
+    [
+     3.129,
+     30.5
+    ],
+    [
+     3.206,
+     32.4
+    ],
+    [
+     3.381,
+     35.4
+    ],
+    [
+     3.435,
+     37.0
+    ],
+    [
+     3.512,
+     38.5
+    ],
+    [
+     3.545,
+     39.6
+    ],
+    [
+     3.556,
+     39.6
+    ],
+    [
+     3.589,
+     40.8
+    ],
+    [
+     3.6,
+     40.8
+    ],
+    [
+     3.632,
+     41.9
+    ],
+    [
+     3.643,
+     41.9
+    ],
+    [
+     3.676,
+     43.0
+    ],
+    [
+     3.72,
+     43.8
+    ],
+    [
+     3.764,
+     45.3
+    ],
+    [
+     3.818,
+     46.5
+    ],
+    [
+     3.928,
+     49.9
+    ],
+    [
+     3.972,
+     50.7
+    ],
+    [
+     4.07,
+     53.7
+    ],
+    [
+     4.081,
+     53.7
+    ],
+    [
+     4.475,
+     66.7
+    ],
+    [
+     4.508,
+     67.0
+    ]
+   ],
+   "cond": "DC; ambient and test board of the figure not stated; the sheet does not mark the curves typical",
+   "src": "ds",
+   "loc": "p. 2, Temperature vs. DC Current Characteristics, the curve labelled 3.6 µH",
+   "method": "digitized",
+   "uncertainty": "±0.38 °C and ±0.011 A: picture, one pixel taken as the accuracy",
+   "note": "Curve ends at 4.508 A, 67 °C. The 0 A point is definitional. At the table's heating current (3.7 A for 40 °C) the curve shows 43.5 °C."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "isat_A",
+    "inductance_vs_current"
+   ],
+   "says": "At the table's saturation current (5.25 A, defined at 30 % drop) the plotted curve is 14.8% below its own low-current value.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ]
+}

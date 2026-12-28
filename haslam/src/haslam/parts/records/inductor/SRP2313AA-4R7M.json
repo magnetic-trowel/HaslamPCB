@@ -1,0 +1,301 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SRP2313AA-4R7M",
+ "manufacturer": "Bourns",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "4.7 µH ±20 % shielded metal alloy powder power inductor (Bourns SRP2313AA), 23.5 × 22 × 13 mm (height max), DCR 1.9/2.2 mΩ typ/max, Isat at 30 % drop 38 A, Irms at 40 °C rise 47 A; saturation and heating curves from the sheet.",
+ "family": "Bourns SRP2313AA, shielded metal alloy powder power inductor",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/srp2313aa.pdf",
+   "revision": "Bourns SRP2313AA series data sheet, REV. 11/26",
+   "retrieved": "2026-12-25",
+   "sha256": "4a15c952a1f8ecdea346c580b1bcc33347f27989574f84beabe8e2baf5ebe134"
+  }
+ ],
+ "package": {
+  "name": "2313AA (23.5 x 22 mm, SRP2313AA)",
+  "body_mm": [
+   23.5,
+   22.0,
+   13.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -9.125,
+    0,
+    5.75,
+    19.6
+   ],
+   [
+    2,
+    9.125,
+    0,
+    5.75,
+    19.6
+   ]
+  ],
+  "loc": "p. 1 Product Dimensions: 23.5 ±0.5 × 22.0 ±0.3 mm, height 12.6 ±0.4 mm (body_mm: height maximum) and Recommended Layout (the terminal axis is put on x); land pattern: two 5.75 × 19.6 mm pads, 24 mm overall, 12.5 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 4.7,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRP2313AA-4R7M, Inductance",
+   "cond": "100 kHz, 1 V; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRP2313AA-4R7M, Inductance, tolerance",
+   "cond": "100 kHz, 1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRP2313AA-4R7M, table header and General Specifications",
+   "cond": "1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 1.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRP2313AA-4R7M, table header and General Specifications",
+   "cond": "rms not stated, at 100 kHz"
+  },
+  "dcr_mohm": {
+   "typ": 1.9,
+   "max": 2.2,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRP2313AA-4R7M, RDC / DCR",
+   "cond": "measuring temperature not stated"
+  },
+  "isat_A": {
+   "typ": 38.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRP2313AA-4R7M, I sat",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_A": {
+   "typ": 47.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRP2313AA-4R7M, I rms",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; typical; test board not stated"
+  },
+  "q_ratio": {
+   "min": 40.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRP2313AA-4R7M, Q",
+   "cond": "test frequency not stated"
+  },
+  "srf_MHz": {
+   "typ": 11.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRP2313AA-4R7M, SRF",
+   "cond": "self-resonant frequency; typical"
+  },
+  "isat_30pct_A": {
+   "typ": 38.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRP2313AA-4R7M, I sat",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_40K_rise_A": {
+   "typ": 47.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRP2313AA-4R7M, I rms",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; typical; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRP2313AA-4R7M, I sat"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRP2313AA-4R7M, I rms"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Operating Temperature",
+   "cond": "temperature rise included"
+  },
+  "temperature_max_C": {
+   "max": 155.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Operating Temperature",
+   "cond": "temperature rise included"
+  },
+  "storage_temperature_C": {
+   "min": -55.0,
+   "max": 155.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Storage Temperature",
+   "cond": "storage"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     38.0,
+     0.3
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, at 25 °C",
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRP2313AA-4R7M, I sat",
+   "method": "table"
+  },
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     4.617
+    ],
+    [
+     2.28,
+     4.612
+    ],
+    [
+     6.33,
+     4.564
+    ],
+    [
+     12.27,
+     4.437
+    ],
+    [
+     20.01,
+     4.193
+    ],
+    [
+     24.52,
+     4.016
+    ],
+    [
+     29.45,
+     3.796
+    ],
+    [
+     34.79,
+     3.528
+    ],
+    [
+     40.52,
+     3.207
+    ],
+    [
+     46.62,
+     2.83
+    ],
+    [
+     53.1,
+     2.39
+    ],
+    [
+     59.94,
+     1.884
+    ]
+   ],
+   "cond": "DC bias; the figure states no temperature; the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 2, panel SRP2313AA-4R7M, blue curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±0.04 µH and ±0.48 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 59.94 A, 1.884 µH (59.2% below its own 0 A value of 4.617 µH, which is -1.8% from nominal). 10 % below at 21 A. 20 % below at 31.5 A. 30 % below at 40.1 A. At the table's saturation current (38 A for 30 %) the curve is 27.5% down."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     5.812,
+     0.907
+    ],
+    [
+     11.21,
+     2.24
+    ],
+    [
+     16.25,
+     4.42
+    ],
+    [
+     20.95,
+     7.36
+    ],
+    [
+     25.33,
+     11.0
+    ],
+    [
+     29.43,
+     15.2
+    ],
+    [
+     33.26,
+     19.9
+    ],
+    [
+     36.84,
+     25.0
+    ],
+    [
+     43.38,
+     36.2
+    ],
+    [
+     49.24,
+     48.1
+    ],
+    [
+     59.65,
+     71.1
+    ]
+   ],
+   "cond": "DC; ambient and test board of the figure not stated",
+   "src": "ds",
+   "loc": "p. 2, panel SRP2313AA-4R7M, red curve, right axis",
+   "method": "digitized",
+   "uncertainty": "±0.8 °C and ±0.48 A: vector path, axes running evenly between the frame edges",
+   "note": "Curve ends at 59.65 A, 71.1 °C. The 0 A point is definitional. At the table's heating current (47 A for 40 °C) the curve shows 43.4 °C."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

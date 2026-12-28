@@ -1,0 +1,173 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "P0926NL",
+ "manufacturer": "Pulse",
+ "class": "transformer",
+ "status": "research record",
+ "summary": "Gate drive transformer, from 50 kHz (P0926NL), turns 1:1:1, 300 µH, 23.8 V us, 1500 V between windings.",
+ "family": "Pulse P0926NL, gate drive transformer",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/df4b2de17405f676f8b077f9dbe6edbb.pdf?productCode=C6730198",
+   "revision": "SPM2007_61 (01/20)",
+   "retrieved": "2026-12-25",
+   "sha256": "2016524a6d6370a9dab6776e1512738545ac25198b15b6c973d509899bcc31d9",
+   "note": "copy of the maker's sheet kept by LCSC under C6730198"
+  }
+ ],
+ "package": {
+  "name": "SMT-6 (8.00 x 6.60 mm with the leads, P0926)",
+  "lands_mm": [
+   [
+    "1",
+    -3.555,
+    -1.85,
+    1.27,
+    1.27
+   ],
+   [
+    "2",
+    -3.555,
+    0.0,
+    1.27,
+    1.27
+   ],
+   [
+    "3",
+    -3.555,
+    1.85,
+    1.27,
+    1.27
+   ],
+   [
+    "6",
+    3.555,
+    -1.85,
+    1.27,
+    1.27
+   ],
+   [
+    "5",
+    3.555,
+    0.0,
+    1.27,
+    1.27
+   ],
+   [
+    "4",
+    3.555,
+    1.85,
+    1.27,
+    1.27
+   ]
+  ],
+  "pins": {
+   "1": "primary start (dot)",
+   "2": "secondary1 start (dot)",
+   "3": "secondary2 start (dot)",
+   "4": "secondary2 end",
+   "5": "secondary1 end",
+   "6": "primary end"
+  },
+  "src": "ds",
+  "loc": "p. 2 drawing: 8.00 mm max over the leads x 6.60 mm max, height 5.33 mm max; pad layout with pin numbers: pads 1.27 x 1.27 mm with 0.58 mm between them (pitch 1.85 mm), 8.38 mm over both columns"
+ },
+ "windings": {
+  "rows": [
+   [
+    "primary",
+    "1",
+    "6",
+    1.0
+   ],
+   [
+    "secondary1",
+    "2",
+    "5",
+    1.0
+   ],
+   [
+    "secondary2",
+    "3",
+    "4",
+    1.0
+   ]
+  ],
+  "measured": [
+   "primary"
+  ],
+  "dots": "printed",
+  "loc": "p. 2 schematic: primary 1 to 6, secondaries 2 to 5 and 3 to 4, dots at 1, 2 and 3; ratio of the table",
+  "src": "ds"
+ },
+ "params": {
+  "magnetizing_inductance_uH": {
+   "min": 300.0,
+   "cond": "primary, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table"
+  },
+  "leakage_inductance_uH": {
+   "max": 0.5,
+   "cond": "primary, all secondaries shorted",
+   "src": "ds",
+   "loc": "p. 1 table"
+  },
+  "isolation_kV": {
+   "min": 1.5,
+   "cond": "Vdc, primary to secondary",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 130.0,
+   "cond": "temperature of the part, ambient plus rise",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "volt_time_V_us": {
+   "max": 23.8,
+   "cond": "primary, unipolar drive, to 2200 gauss; twice this for bipolar drive",
+   "src": "ds",
+   "loc": "p. 1 table"
+  },
+  "dcr_primary_mohm": {
+   "max": 2000.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 table"
+  },
+  "dcr_secondary1_mohm": {
+   "max": 2000.0,
+   "cond": "each secondary, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table"
+  },
+  "dcr_secondary2_mohm": {
+   "max": 2000.0,
+   "cond": "each secondary, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table"
+  }
+ },
+ "gaps": [
+  {
+   "key": "isolation_capacitance_pF",
+   "reason": "The data sheet does not give it."
+  },
+  {
+   "key": "package.body_mm",
+   "reason": "The sheet gives 8.00 mm max over the leads x 6.60 mm max and a height of 5.33 mm max, no length of the body without the leads."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,228 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SRF0703-R33M",
+ "manufacturer": "Bourns",
+ "class": "coupled_inductor",
+ "status": "research record",
+ "summary": "Coupled inductor with two equal windings, shielded, ferrite (SRF0703), turns 1:1, 0.33 µH, 20 mohm each winding, 14.4 A Isat, 500 V between windings.",
+ "family": "Bourns SRF0703, shielded, ferrite core, dual-winding inductor",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/srf0703.pdf",
+   "revision": "REV. 06/19",
+   "retrieved": "2026-12-25",
+   "sha256": "7b20a48eb20c8af6b49db85f70682471fca4c224c80130febd6fa8b0ab0bac6f"
+  }
+ ],
+ "package": {
+  "name": "0703 (7.6 x 7.6 mm, SRF0703)",
+  "body_mm": [
+   7.6,
+   7.6,
+   3.6
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -0.9,
+    -2.45,
+    1.4,
+    3.0
+   ],
+   [
+    "2",
+    0.9,
+    -2.45,
+    1.4,
+    3.0
+   ],
+   [
+    "3",
+    0.9,
+    2.45,
+    1.4,
+    3.0
+   ],
+   [
+    "4",
+    -0.9,
+    2.45,
+    1.4,
+    3.0
+   ]
+  ],
+  "pins": {
+   "1": "n1 start (dot)",
+   "2": "n2 start (dot)",
+   "3": "n1 end",
+   "4": "n2 end"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing: body 7.6 x 7.6 mm max, height 3.4 +-0.2 mm (body_mm holds the maximum); land pattern: pads 1.4 x 3.0 mm, 0.4 mm between the two of a pair, 7.9 mm over both rows"
+ },
+ "windings": {
+  "rows": [
+   [
+    "n1",
+    "1",
+    "3",
+    1
+   ],
+   [
+    "n2",
+    "2",
+    "4",
+    1
+   ]
+  ],
+  "measured": [
+   "n1"
+  ],
+  "dots": "printed",
+  "loc": "p. 2 schematic: N1 between 1 and 3, N2 between 2 and 4, dots at 1 and 2",
+  "src": "ds"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 0.33,
+   "cond": "each winding; windings in parallel, 100 kHz, 0.25 V, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF0703-R33M",
+   "method": "computed",
+   "note": "The value with both windings in parallel, (L+M)/2, which a winding has at full coupling. The sheet gives no coupling; at a coupling of 0.97 a winding has 1.5 % more."
+  },
+  "dcr_mohm": {
+   "max": 20.0,
+   "cond": "each winding; windings in series, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF0703-R33M",
+   "method": "computed",
+   "note": "half of the value with both windings in series"
+  },
+  "isat_A": {
+   "typ": 14.4,
+   "cond": "current into both windings in parallel; 30 % inductance drop, 25 C",
+   "type": "sum of the windings",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF0703-R33M"
+  },
+  "irms_A": {
+   "typ": 3.1,
+   "cond": "the same current in both windings (series rating); 40 C temperature rise",
+   "type": "each winding",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF0703-R33M"
+  },
+  "isolation_kV": {
+   "min": 0.5,
+   "cond": "Vrms, 3 mA, 3 s",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, temperature rise included",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "inductance_parallel_uH": {
+   "typ": 0.33,
+   "cond": "windings in parallel, 100 kHz, 0.25 V, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF0703-R33M"
+  },
+  "dcr_parallel_mohm": {
+   "max": 9.2,
+   "cond": "windings in parallel, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF0703-R33M"
+  },
+  "irms_parallel_A": {
+   "typ": 6.19,
+   "cond": "40 C temperature rise",
+   "type": "sum of the windings",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF0703-R33M"
+  },
+  "isat_parallel_A": {
+   "typ": 14.4,
+   "cond": "30 % inductance drop, 25 C",
+   "type": "sum of the windings",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF0703-R33M"
+  },
+  "inductance_series_uH": {
+   "typ": 1.34,
+   "cond": "windings in series, 100 kHz, 0.25 V, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF0703-R33M"
+  },
+  "dcr_series_mohm": {
+   "max": 40.0,
+   "cond": "windings in series, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF0703-R33M"
+  },
+  "irms_series_A": {
+   "typ": 3.1,
+   "cond": "40 C temperature rise",
+   "type": "each winding",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF0703-R33M"
+  },
+  "isat_series_A": {
+   "typ": 7.18,
+   "cond": "30 % inductance drop, 25 C",
+   "type": "each winding",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF0703-R33M"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "cond": "each winding; windings in parallel, 100 kHz, 0.25 V, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF0703-R33M"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF0703-R33M"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF0703-R33M"
+  }
+ },
+ "gaps": [
+  {
+   "key": "leakage_inductance_uH",
+   "reason": "The data sheet gives neither leakage inductance nor coupling."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "The data sheet does not give it."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core loss."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The data sheet has no figure of it; the one point it gives is isat_A at isat_drop_pct."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SBCP-47HY4R7B",
+ "manufacturer": "KEMET",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "4.7 µH ±20 % unshielded NiZn ferrite drum core radial leaded inductor (KEMET SBCP-47HY), 5 × 5 × 7.5 mm (height max), DCR 43 mΩ max, Isat at 10 % drop 2.3 A, Irms at 20 °C rise 2.1 A, rated 2.1 A (definition not stated); table values only.",
+ "family": "KEMET SBCP-47HY, SBCP coils, through-hole inductors, nickel-zinc ferrite drum core",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://content.kemet.com/datasheets/KEM_L9008_SBCP.pdf",
+   "revision": "KEMET L9008_SBCP, 3/12/2025",
+   "retrieved": "2026-12-25",
+   "sha256": "10ce0131b4e6ef1f7f3b08be47bae361f394201f0a1b448c2b6c727afa1fb15a"
+  }
+ ],
+ "package": {
+  "name": "radial (5 mm diameter, SBCP-47HY)",
+  "body_mm": [
+   5.0,
+   5.0,
+   7.5
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 2 Dimensions, SBCP-47HY: radial leaded, diameter 5 mm max, height 7.5 mm max, lead pitch 2.5 ±0.5 mm (body_mm: diameter twice, all maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 4.7,
+   "src": "ds",
+   "loc": "p. 5, specification table, row SBCP-47HY4R7B, Inductance at 10 kHz, 1 mA",
+   "cond": "10 kHz, 1 mA; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 5, specification table, row SBCP-47HY4R7B, Inductance, tolerance",
+   "cond": "10 kHz, 1 mA"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 10,
+   "src": "ds",
+   "loc": "p. 5, specification table, row SBCP-47HY4R7B, test condition of the inductance",
+   "cond": "1 mA"
+  },
+  "dcr_mohm": {
+   "max": 43.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row SBCP-47HY4R7B, DC Resistance Maximum",
+   "cond": "measuring temperature not stated"
+  },
+  "isat_A": {
+   "typ": 2.3,
+   "src": "ds",
+   "loc": "p. 5, specification table, row SBCP-47HY4R7B, L - 10% (85 °C)",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, at 85 °C; column not marked typ or max"
+  },
+  "irms_A": {
+   "typ": 2.1,
+   "src": "ds",
+   "loc": "p. 5, specification table, row SBCP-47HY4R7B, Current (Reference Value) ΔT = 20 °C",
+   "cond": "DC current for a temperature rise of 20 °C, ambient temperature not stated; column not marked typ or max; test board not stated"
+  },
+  "rated_current_A": {
+   "max": 2.1,
+   "src": "ds",
+   "loc": "p. 5, specification table, row SBCP-47HY4R7B, Rated Current",
+   "cond": "rated current column of the table, its definition not stated"
+  },
+  "irms_40K_rise_A": {
+   "typ": 2.96,
+   "src": "ds",
+   "loc": "p. 5, specification table, row SBCP-47HY4R7B, Current (Reference Value) ΔT = 40 °C",
+   "cond": "DC current for a temperature rise of 40 °C, ambient temperature not stated; reference value"
+  },
+  "mass_g": {
+   "typ": 0.5,
+   "src": "ds",
+   "loc": "p. 5, specification table, row SBCP-47HY4R7B, Weight",
+   "cond": "column not marked typ or max"
+  },
+  "isat_10pct_A": {
+   "typ": 2.3,
+   "src": "ds",
+   "loc": "p. 5, specification table, row SBCP-47HY4R7B, L - 10% (85 °C)",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, at 85 °C; column not marked typ or max"
+  },
+  "irms_20K_rise_A": {
+   "typ": 2.1,
+   "src": "ds",
+   "loc": "p. 5, specification table, row SBCP-47HY4R7B, Current (Reference Value) ΔT = 20 °C",
+   "cond": "DC current for a temperature rise of 20 °C, ambient temperature not stated; column not marked typ or max; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 5, specification table, row SBCP-47HY4R7B, L - 10% (85 °C)"
+  },
+  "irms_rise_K": {
+   "typ": 20,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 5, specification table, row SBCP-47HY4R7B, Current (Reference Value) ΔT = 20 °C"
+  },
+  "temperature_min_C": {
+   "min": -20.0,
+   "src": "ds",
+   "loc": "p. 4 Performance Characteristics, including self-temperature rise",
+   "cond": "operating temperature"
+  },
+  "temperature_max_C": {
+   "max": 105.0,
+   "src": "ds",
+   "loc": "p. 4 Performance Characteristics, including self-temperature rise",
+   "cond": "operating temperature"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     2.3,
+     0.1
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, at 85 °C",
+   "src": "ds",
+   "loc": "p. 5, specification table, row SBCP-47HY4R7B, L - 10% (85 °C)",
+   "method": "table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The sheet draws L against current for 10, 22, 33, 47, 68, 100 µH only (p. 8). Known: the 10 % drop point of the table."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives the leads, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

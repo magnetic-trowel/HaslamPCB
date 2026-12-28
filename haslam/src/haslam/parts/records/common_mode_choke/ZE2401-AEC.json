@@ -1,0 +1,562 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ZE2401-AEC",
+ "manufacturer": "Coilcraft",
+ "class": "common_mode_choke",
+ "status": "research record",
+ "summary": "Common-mode choke, two equal windings, wire-wound chip, ferrite, low profile, for USB and FPD-Link lines (ZE2401), turns 1:1, 0.03 µH, 350 mohm each winding, 0.1 A, 250 V between windings.",
+ "family": "Coilcraft ZE2401, wire-wound chip, ferrite, low profile, for USB and FPD-Link lines",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/8c118370-388e-48bf-acce-d2a63ce447d7/ze2401.pdf",
+   "revision": "Document 1270B-1 Revised 08/23/23",
+   "retrieved": "2026-12-25",
+   "sha256": "ea654db45b2caf2446d62ae91dac773dbb9ecb79db4379d538de870b895523de"
+  }
+ ],
+ "package": {
+  "name": "0805 (2.03 x 1.27 mm, ZE2401)",
+  "body_mm": [
+   2.03,
+   1.27,
+   1.4
+  ],
+  "lands_mm": [
+   [
+    "2",
+    -0.835,
+    -0.435,
+    0.76,
+    0.51
+   ],
+   [
+    "1",
+    0.835,
+    -0.435,
+    0.76,
+    0.51
+   ],
+   [
+    "4",
+    0.835,
+    0.435,
+    0.76,
+    0.51
+   ],
+   [
+    "3",
+    -0.835,
+    0.435,
+    0.76,
+    0.51
+   ]
+  ],
+  "pins": {
+   "1": "n1 start (dot)",
+   "2": "n1 end",
+   "3": "n2 end",
+   "4": "n2 start (dot)"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing: 2.03 +-0.10 x 1.27 +-0.10 mm, height 1.40 mm max; land pattern: pads 0.76 x 0.51 mm, 0.91 mm and 0.36 mm between them; pins numbered in the land pattern"
+ },
+ "windings": {
+  "rows": [
+   [
+    "n1",
+    "1",
+    "2",
+    1
+   ],
+   [
+    "n2",
+    "4",
+    "3",
+    1
+   ]
+  ],
+  "measured": [
+   "n1"
+  ],
+  "dots": "printed",
+  "loc": "p. 1 schematic: N1 between 1 and 2, N2 between 4 and 3, dots at 1 and 4",
+  "src": "ds"
+ },
+ "params": {
+  "dcr_mohm": {
+   "max": 350.0,
+   "cond": "each winding, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row ZE2401-AE"
+  },
+  "rated_current_A": {
+   "max": 0.1,
+   "cond": "in each winding, 15 C rise from 25 C ambient",
+   "src": "ds",
+   "loc": "p. 1 table, row ZE2401-AE"
+  },
+  "isolation_kV": {
+   "min": 0.25,
+   "cond": "Vrms, one minute, winding to winding",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 140.0,
+   "cond": "part temperature, ambient plus temperature rise",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "common_mode_impedance_peak_ohm": {
+   "min": 160.0,
+   "cond": "typical highest common-mode impedance",
+   "src": "ds",
+   "loc": "p. 1 table, row ZE2401-AE"
+  },
+  "common_mode_impedance_peak_MHz": {
+   "min": 3000.0,
+   "cond": "where the common-mode impedance is highest",
+   "src": "ds",
+   "loc": "p. 1 table, row ZE2401-AE"
+  },
+  "differential_mode_cutoff_MHz": {
+   "min": 5000.0,
+   "cond": "where the differential attenuation is 3 dB",
+   "src": "ds",
+   "loc": "p. 1 table, row ZE2401-AE"
+  },
+  "common_mode_inductance_uH": {
+   "min": 0.03,
+   "cond": "each winding, 100 MHz",
+   "src": "ds",
+   "loc": "p. 1 table, row ZE2401-AE"
+  },
+  "ambient_temperature_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "with rated current",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "common_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "common_mode_impedance_ohm",
+   "points": [
+    [
+     0.10045,
+     0.2931
+    ],
+    [
+     0.14155,
+     0.3534
+    ],
+    [
+     0.16803,
+     0.3881
+    ],
+    [
+     0.21707,
+     0.4685
+    ],
+    [
+     0.24463,
+     0.5115
+    ],
+    [
+     0.29017,
+     0.5798
+    ],
+    [
+     0.35116,
+     0.683
+    ],
+    [
+     0.3925,
+     0.7514
+    ],
+    [
+     0.45289,
+     0.8496
+    ],
+    [
+     0.55387,
+     1.015
+    ],
+    [
+     0.59646,
+     1.087
+    ],
+    [
+     0.69172,
+     1.248
+    ],
+    [
+     0.73396,
+     1.318
+    ],
+    [
+     0.90316,
+     1.598
+    ],
+    [
+     1.0907,
+     1.912
+    ],
+    [
+     1.2245,
+     2.135
+    ],
+    [
+     1.5432,
+     2.661
+    ],
+    [
+     1.7845,
+     3.054
+    ],
+    [
+     2.0665,
+     3.504
+    ],
+    [
+     2.3238,
+     3.91
+    ],
+    [
+     2.7308,
+     4.548
+    ],
+    [
+     3.1623,
+     5.217
+    ],
+    [
+     3.4702,
+     5.661
+    ],
+    [
+     4.5857,
+     7.231
+    ],
+    [
+     5.8749,
+     8.989
+    ],
+    [
+     7.8613,
+     11.28
+    ],
+    [
+     8.4189,
+     11.9
+    ],
+    [
+     10.886,
+     14.54
+    ],
+    [
+     11.454,
+     15.04
+    ],
+    [
+     16.352,
+     19.1
+    ],
+    [
+     16.632,
+     19.32
+    ],
+    [
+     20.025,
+     21.55
+    ],
+    [
+     24.109,
+     24.03
+    ],
+    [
+     25.361,
+     24.76
+    ],
+    [
+     30.977,
+     27.42
+    ],
+    [
+     38.473,
+     30.63
+    ],
+    [
+     53.157,
+     35.28
+    ],
+    [
+     66.442,
+     38.52
+    ],
+    [
+     86.063,
+     42.35
+    ],
+    [
+     117.99,
+     46.51
+    ],
+    [
+     126.09,
+     47.44
+    ],
+    [
+     181.44,
+     51.52
+    ],
+    [
+     201.09,
+     52.34
+    ],
+    [
+     346.33,
+     56.95
+    ],
+    [
+     448.31,
+     60.94
+    ],
+    [
+     567.53,
+     66.73
+    ],
+    [
+     719.22,
+     74.97
+    ],
+    [
+     819.63,
+     80.61
+    ],
+    [
+     1272.5,
+     103.4
+    ],
+    [
+     1861.7,
+     127.5
+    ],
+    [
+     1958.9,
+     131.0
+    ],
+    [
+     2994.0,
+     163.3
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure of impedance against frequency, ZE2401-AE",
+   "uncertainty": "read from the vector drawing to 0.4% of the frame height, 3.7% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  },
+  "differential_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "differential_mode_impedance_ohm",
+   "points": [
+    [
+     0.09999,
+     0.5146
+    ],
+    [
+     2.029,
+     0.5138
+    ],
+    [
+     4.778,
+     0.5528
+    ],
+    [
+     7.2665,
+     0.6114
+    ],
+    [
+     12.805,
+     0.7824
+    ],
+    [
+     15.738,
+     0.8831
+    ],
+    [
+     21.445,
+     1.059
+    ],
+    [
+     25.915,
+     1.215
+    ],
+    [
+     34.132,
+     1.483
+    ],
+    [
+     38.152,
+     1.629
+    ],
+    [
+     47.668,
+     1.966
+    ],
+    [
+     51.614,
+     2.102
+    ],
+    [
+     64.147,
+     2.575
+    ],
+    [
+     75.159,
+     2.988
+    ],
+    [
+     84.88,
+     3.368
+    ],
+    [
+     95.86,
+     3.797
+    ],
+    [
+     105.41,
+     4.167
+    ],
+    [
+     131.14,
+     5.151
+    ],
+    [
+     161.38,
+     6.138
+    ],
+    [
+     172.41,
+     6.478
+    ],
+    [
+     202.47,
+     7.463
+    ],
+    [
+     208.3,
+     7.656
+    ],
+    [
+     255.49,
+     9.264
+    ],
+    [
+     294.81,
+     10.62
+    ],
+    [
+     321.24,
+     11.53
+    ],
+    [
+     400.06,
+     14.27
+    ],
+    [
+     422.55,
+     15.05
+    ],
+    [
+     536.19,
+     19.02
+    ],
+    [
+     575.16,
+     20.38
+    ],
+    [
+     693.31,
+     24.54
+    ],
+    [
+     702.62,
+     24.87
+    ],
+    [
+     847.67,
+     30.01
+    ],
+    [
+     906.8,
+     32.12
+    ],
+    [
+     1066.1,
+     37.81
+    ],
+    [
+     1153.3,
+     41.01
+    ],
+    [
+     1416.4,
+     51.01
+    ],
+    [
+     1451.7,
+     52.44
+    ],
+    [
+     1701.2,
+     62.71
+    ],
+    [
+     2099.3,
+     80.36
+    ],
+    [
+     2170.4,
+     83.74
+    ],
+    [
+     2476.0,
+     98.67
+    ],
+    [
+     2988.4,
+     125.8
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure of impedance against frequency, ZE2401-AE, normal mode",
+   "uncertainty": "read from the vector drawing to 0.4% of the frame height, 3.7% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  }
+ },
+ "gaps": [
+  {
+   "key": "rated_V",
+   "reason": "The data sheet rates the isolation between the windings but no working voltage."
+  },
+  {
+   "key": "leakage_inductance_uH",
+   "reason": "The data sheet gives no leakage (stray) inductance."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

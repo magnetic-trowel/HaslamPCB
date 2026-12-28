@@ -1,0 +1,202 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "0452002.MRL",
+ "manufacturer": "Littelfuse",
+ "class": "fuse",
+ "status": "research record",
+ "summary": "0452002.MRL: fuse, slow blow, ceramic body with caps, 2 A, 125 V, 2410.",
+ "family": "Littelfuse 452/454, NANO2 Slo-Blo fuse",
+ "variants": [
+  {
+   "mpn": "0452002.MRL",
+   "note": "this record"
+  },
+  {
+   "mpn": "0452005.MRL",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/607305244c5246049beba7738b19c097.pdf?productCode=C142852",
+   "revision": "November 4, 2008",
+   "retrieved": "2026-12-25",
+   "sha256": "070cc72e4403b68ace5730d9414ad678d5d55769ffa52c91ecc635b69a0ac2b6",
+   "note": "copy of the maker's sheet kept by LCSC under C142852"
+  }
+ ],
+ "package": {
+  "name": "2410",
+  "body_mm": [
+   6.1,
+   2.69,
+   2.69
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.455,
+    0,
+    1.96,
+    3.15
+   ],
+   [
+    2,
+    2.455,
+    0,
+    1.96,
+    3.15
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 3 recommended pads, length, width and gap 1.96 3.15 2.95 mm; nominal body, no tolerance given"
+ },
+ "params": {
+  "rated_current_A": {
+   "typ": 2.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "rated_V": {
+   "max": 125,
+   "cond": "DC and AC",
+   "src": "ds",
+   "loc": "p. 1 electrical specifications by item, read from the rendered page, its text layer is garbled",
+   "method": "table"
+  },
+  "breaking_A": {
+   "max": 50,
+   "cond": "DC, 125 V and AC",
+   "src": "ds",
+   "loc": "p. 1 electrical specifications by item, read from the rendered page, its text layer is garbled",
+   "method": "table"
+  },
+  "resistance_mohm": {
+   "typ": 62.5,
+   "cond": "cold, nominal",
+   "src": "ds",
+   "loc": "p. 1 electrical specifications by item, read from the rendered page, its text layer is garbled",
+   "method": "table"
+  },
+  "i2t_A2s": {
+   "typ": 8.2,
+   "cond": "melting, nominal",
+   "src": "ds",
+   "loc": "p. 1 electrical specifications by item, read from the rendered page, its text layer is garbled",
+   "method": "table"
+  },
+  "open_at_pct": {
+   "typ": 200.0,
+   "cond": "percent of the rated current, opens within open_s",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "open_s": {
+   "max": 60.0,
+   "cond": "at open_at_pct, longest, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -55,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 product characteristics, read from the rendered page, its text layer is garbled",
+   "method": "table"
+  },
+  "temperature_max_C": {
+   "max": 125,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 product characteristics, read from the rendered page, its text layer is garbled",
+   "method": "table"
+  }
+ },
+ "curves": {
+  "time_vs_current": {
+   "x": "I_A",
+   "y": "time_s",
+   "points": [
+    [
+     3.0,
+     999.9
+    ],
+    [
+     3.434,
+     173.1
+    ],
+    [
+     4.0,
+     30.0
+    ],
+    [
+     4.418,
+     10.18
+    ],
+    [
+     4.999,
+     3.464
+    ],
+    [
+     5.571,
+     1.686
+    ],
+    [
+     6.361,
+     0.8234
+    ],
+    [
+     7.457,
+     0.4044
+    ],
+    [
+     8.999,
+     0.2
+    ],
+    [
+     11.47,
+     0.09275
+    ],
+    [
+     15.16,
+     0.04353
+    ],
+    [
+     20.72,
+     0.02071
+    ],
+    [
+     29.24,
+     0.01
+    ]
+   ],
+   "cond": "average, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Average Time Current Curves",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "gaps": [
+  {
+   "key": "drop_mV",
+   "reason": "The sheet gives no voltage drop at the rated current."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

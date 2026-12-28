@@ -1,0 +1,528 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SBK201209T-272Y-N",
+ "manufacturer": "Chilisin",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Chilisin SBK multilayer chip ferrite bead, 2700 ohm at 100 MHz, 0.2 A, 700 mohm maximum, 0805 (2012 metric)",
+ "family": "Chilisin SBK multilayer chip ferrite bead",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://atta.szlcsc.com/upload/public/pdf/source/20170415/1492238390250.pdf",
+   "retrieved": "2026-12-25",
+   "sha256": "b433f7baad3ea393528f80232b09133890cac6eb0261f5fdc76fd3b8b229ac18",
+   "revision": "Chilisin \"SMD Multilayer Ferrite Chip Beads\", SBY/SBK series, 11 pages, no revision printed (file of 2012-10)"
+  }
+ ],
+ "package": {
+  "name": "0805 (2012 metric)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.1
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.1,
+    0,
+    1.1,
+    1.1
+   ],
+   [
+    2,
+    1.1,
+    0,
+    1.1,
+    1.1
+   ]
+  ],
+  "src": "sheet",
+  "loc": "p. 1 Shape and Dimensions, type 201209; Recommended Pattern: gap A 1 to 1.2, overall B 2.6 to 4, width C 1 to 1.2 mm (middle of the ranges); body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 2025.0,
+   "typ": 2700.0,
+   "max": 3375.0,
+   "cond": "100 MHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 8 table, row SBK201209T-272Y-N"
+  },
+  "dcr_mohm": {
+   "max": 700.0,
+   "cond": "DC, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 8 table, row SBK201209T-272Y-N"
+  },
+  "rated_current_A": {
+   "max": 0.2,
+   "cond": "DC; temperature rise at most 30 °C, board and ambient temperature not stated",
+   "src": "sheet",
+   "loc": "p. 8 table, row SBK201209T-272Y-N and note Rate Current"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature, including self-heating",
+   "src": "sheet",
+   "loc": "p. 8 note Operating temperature range"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, including self-heating",
+   "src": "sheet",
+   "loc": "p. 8 note Operating temperature range"
+  },
+  "srf_MHz": {
+   "typ": 113.0,
+   "cond": "frequency of the largest |Z|, 3890 ohm",
+   "src": "sheet",
+   "loc": "p. 9 figure SBK201209T-272Y-N, maximum of curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 % (flat maximum)"
+  },
+  "body_length_mm": {
+   "min": 1.8,
+   "typ": 2.0,
+   "max": 2.2,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Shape and Dimensions, type 201209"
+  },
+  "body_width_mm": {
+   "min": 1.05,
+   "typ": 1.25,
+   "max": 1.45,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Shape and Dimensions, type 201209"
+  },
+  "body_thickness_mm": {
+   "min": 0.7,
+   "typ": 0.9,
+   "max": 1.1,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Shape and Dimensions, type 201209"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     25.7,
+     188.0
+    ],
+    [
+     37.63,
+     303.0
+    ],
+    [
+     38.91,
+     343.0
+    ],
+    [
+     41.74,
+     343.0
+    ],
+    [
+     47.87,
+     458.0
+    ],
+    [
+     51.36,
+     458.0
+    ],
+    [
+     58.91,
+     609.0
+    ],
+    [
+     60.9,
+     687.0
+    ],
+    [
+     65.33,
+     724.0
+    ],
+    [
+     74.93,
+     1030.0
+    ],
+    [
+     80.38,
+     1300.0
+    ],
+    [
+     86.22,
+     1490.0
+    ],
+    [
+     89.17,
+     1720.0
+    ],
+    [
+     92.19,
+     1980.0
+    ],
+    [
+     95.65,
+     2330.0
+    ],
+    [
+     98.89,
+     2780.0
+    ],
+    [
+     102.3,
+     3280.0
+    ],
+    [
+     109.7,
+     3740.0
+    ],
+    [
+     113.4,
+     3890.0
+    ],
+    [
+     117.7,
+     3770.0
+    ],
+    [
+     121.7,
+     3280.0
+    ],
+    [
+     125.8,
+     2820.0
+    ],
+    [
+     130.5,
+     2440.0
+    ],
+    [
+     135.0,
+     2250.0
+    ],
+    [
+     139.6,
+     2100.0
+    ],
+    [
+     144.8,
+     1830.0
+    ],
+    [
+     154.8,
+     1450.0
+    ],
+    [
+     166.1,
+     1180.0
+    ],
+    [
+     184.2,
+     1070.0
+    ],
+    [
+     190.5,
+     915.0
+    ],
+    [
+     197.6,
+     875.0
+    ],
+    [
+     219.2,
+     687.0
+    ],
+    [
+     234.3,
+     646.0
+    ],
+    [
+     259.9,
+     532.0
+    ],
+    [
+     309.3,
+     458.0
+    ],
+    [
+     343.1,
+     380.0
+    ],
+    [
+     368.0,
+     380.0
+    ],
+    [
+     408.2,
+     303.0
+    ],
+    [
+     519.3,
+     266.0
+    ],
+    [
+     576.0,
+     229.0
+    ],
+    [
+     595.6,
+     188.0
+    ],
+    [
+     685.4,
+     188.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 180 ohm not read",
+   "src": "sheet",
+   "loc": "p. 9 figure SBK201209T-272Y-N, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-45 ohm (1 % of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     77.74,
+     188.0
+    ],
+    [
+     86.22,
+     343.0
+    ],
+    [
+     89.17,
+     495.0
+    ],
+    [
+     92.19,
+     724.0
+    ],
+    [
+     95.65,
+     1070.0
+    ],
+    [
+     97.26,
+     1350.0
+    ],
+    [
+     98.89,
+     1640.0
+    ],
+    [
+     100.6,
+     2020.0
+    ],
+    [
+     102.3,
+     2400.0
+    ],
+    [
+     106.1,
+     2860.0
+    ],
+    [
+     109.7,
+     3130.0
+    ],
+    [
+     113.4,
+     3660.0
+    ],
+    [
+     117.7,
+     3700.0
+    ],
+    [
+     121.7,
+     3200.0
+    ],
+    [
+     123.7,
+     2760.0
+    ],
+    [
+     125.8,
+     2330.0
+    ],
+    [
+     128.2,
+     2040.0
+    ],
+    [
+     130.5,
+     1750.0
+    ],
+    [
+     139.6,
+     1370.0
+    ],
+    [
+     144.8,
+     1220.0
+    ],
+    [
+     149.7,
+     875.0
+    ],
+    [
+     154.8,
+     724.0
+    ],
+    [
+     166.1,
+     495.0
+    ],
+    [
+     190.5,
+     343.0
+    ],
+    [
+     197.6,
+     266.0
+    ],
+    [
+     204.3,
+     266.0
+    ],
+    [
+     219.2,
+     188.0
+    ],
+    [
+     243.1,
+     188.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 180 ohm not read",
+   "src": "sheet",
+   "loc": "p. 9 figure SBK201209T-272Y-N, curve R",
+   "method": "digitized",
+   "uncertainty": "+-45 ohm (1 % of the axis)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     25.7,
+     188.0
+    ],
+    [
+     37.63,
+     303.0
+    ],
+    [
+     38.91,
+     343.0
+    ],
+    [
+     41.74,
+     343.0
+    ],
+    [
+     47.87,
+     458.0
+    ],
+    [
+     51.36,
+     458.0
+    ],
+    [
+     58.91,
+     609.0
+    ],
+    [
+     60.9,
+     687.0
+    ],
+    [
+     65.33,
+     724.0
+    ],
+    [
+     67.55,
+     801.0
+    ],
+    [
+     70.08,
+     838.0
+    ],
+    [
+     72.47,
+     953.0
+    ],
+    [
+     77.74,
+     1140.0
+    ],
+    [
+     80.38,
+     1300.0
+    ],
+    [
+     86.22,
+     1450.0
+    ],
+    [
+     93.91,
+     1950.0
+    ],
+    [
+     98.89,
+     2250.0
+    ],
+    [
+     102.3,
+     2210.0
+    ],
+    [
+     109.7,
+     1870.0
+    ],
+    [
+     111.6,
+     1540.0
+    ],
+    [
+     113.4,
+     1220.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 180 ohm not read",
+   "src": "sheet",
+   "loc": "p. 9 figure SBK201209T-272Y-N, curve X",
+   "method": "digitized",
+   "uncertainty": "+-45 ohm (1 % of the axis)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R."
+  }
+ },
+ "gaps": [
+  {
+   "key": "rated_current_vs_temperature",
+   "reason": "the sheet gives no derating of the rated current"
+  },
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the sheet has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "Generated by partgen_chilisin_bead.py."
+ ]
+}

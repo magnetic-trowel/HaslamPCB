@@ -1,0 +1,280 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "45102C",
+ "manufacturer": "Murata",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "1 µH ±30 % shielded ferrite drum core power inductor (Murata 4500 series), 7.3 × 7.3 × 3.55 mm (height max), DCR 14 mΩ max, rated 6 A (25 % drop or 40 °C rise, whichever comes first); saturation and heating curves from the sheet.",
+ "family": "Murata 4500 series, shielded surface mount power inductors, bobbin wound with integral shield",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://pim.murata.com/asset/pim4/inductor/KMP_4500_PDF_INDUCTOR",
+   "revision": "Murata 4500 series data sheet, KMP_4500C_D01",
+   "retrieved": "2026-12-25",
+   "sha256": "0651322be3ed3c8012da276e30c9f716cc59843908803db20fb54d171b20cd4b"
+  }
+ ],
+ "package": {
+  "name": "7.3x7.3 (3.55 mm high, 45xxxC)",
+  "body_mm": [
+   7.3,
+   7.3,
+   3.55
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -3.0,
+    0,
+    2.5,
+    3.25
+   ],
+   [
+    2,
+    3.0,
+    0,
+    2.5,
+    3.25
+   ]
+  ],
+  "loc": "p. 3 Mechanical Dimensions: 7.3 ±0.2 mm square, height 3.55 mm max (body_mm: height maximum) and recommended footprint; land pattern: two 2.5 × 3.25 mm pads, 8.5 mm overall, 3.5 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 1.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 45102C, Inductance",
+   "cond": "10 kHz, 0.1 V; no DC bias; tolerance ±30 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -30,
+   "max": 30,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 45102C, Inductance, tolerance",
+   "cond": "10 kHz, 0.1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 10,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 45102C, test condition of the inductance",
+   "cond": "0.1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.1,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 45102C, test condition of the inductance",
+   "cond": "rms not stated, at 10 kHz"
+  },
+  "dcr_mohm": {
+   "max": 14.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 45102C, DC Resistance Max.",
+   "cond": "measuring temperature not stated"
+  },
+  "rated_current_A": {
+   "max": 6.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 45102C, DC Current Max.",
+   "cond": "maximum DC current: the inductance falls to 75 % of its nominal value or the temperature rises by 40 °C, whichever is sooner, at 25 °C"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1, temperature ratings",
+   "cond": "operating temperature"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1, temperature ratings",
+   "cond": "operating temperature"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "src": "ds",
+   "loc": "p. 1, temperature ratings",
+   "cond": "storage"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     0.9823
+    ],
+    [
+     2.393,
+     0.9815
+    ],
+    [
+     3.535,
+     0.9867
+    ],
+    [
+     5.19,
+     0.9872
+    ],
+    [
+     7.057,
+     0.9761
+    ],
+    [
+     7.504,
+     0.9652
+    ],
+    [
+     7.794,
+     0.948
+    ],
+    [
+     8.194,
+     0.9113
+    ],
+    [
+     8.426,
+     0.8813
+    ],
+    [
+     8.654,
+     0.8437
+    ],
+    [
+     8.996,
+     0.7829
+    ],
+    [
+     9.127,
+     0.7538
+    ],
+    [
+     9.254,
+     0.714
+    ],
+    [
+     9.404,
+     0.6516
+    ],
+    [
+     9.499,
+     0.6156
+    ]
+   ],
+   "cond": "DC bias; temperature not stated in the figure; the sheet does not mark the curves typical",
+   "src": "ds",
+   "loc": "p. 2, Inductance vs current, the curve labelled 1 µH",
+   "method": "digitized",
+   "uncertainty": "±6.9% of the inductance and ±5.5% of the current: vector path, 0.6% of the length of each axis taken as the accuracy",
+   "note": "Curve ends at 9.499 A, 0.6156 µH (37.3% below its own low-current value of 0.9823 µH, which is -1.8% from nominal). The figure's current axis is logarithmic and starts at 0.001 A; the 0 A point repeats the value there. 10 % below at 8.41 A. 20 % below at 8.98 A. 30 % below at 9.32 A."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.674,
+     2.47
+    ],
+    [
+     2.25,
+     3.82
+    ],
+    [
+     2.867,
+     5.55
+    ],
+    [
+     3.376,
+     7.26
+    ],
+    [
+     3.875,
+     9.33
+    ],
+    [
+     4.352,
+     11.7
+    ],
+    [
+     4.912,
+     14.9
+    ],
+    [
+     5.456,
+     18.5
+    ],
+    [
+     6.0,
+     22.5
+    ],
+    [
+     6.532,
+     26.9
+    ],
+    [
+     7.13,
+     32.5
+    ],
+    [
+     7.611,
+     37.4
+    ],
+    [
+     8.031,
+     42.0
+    ],
+    [
+     8.359,
+     46.2
+    ],
+    [
+     9.001,
+     55.0
+    ]
+   ],
+   "cond": "DC; ambient and test board of the figure not stated; the sheet does not mark the curves typical",
+   "src": "ds",
+   "loc": "p. 2, Temperature vs current, the curve labelled 1 µH",
+   "method": "digitized",
+   "uncertainty": "±0.36 °C and ±0.06 A: vector path, 0.6% of the length of each axis taken as the accuracy",
+   "note": "Curve ends at 9.001 A, 55 °C. The 0 A point is definitional."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives one rated current only (25 % drop or 40 °C rise, whichever comes first): rated_current_A."
+  },
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives one rated current only (25 % drop or 40 °C rise, whichever comes first): rated_current_A."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

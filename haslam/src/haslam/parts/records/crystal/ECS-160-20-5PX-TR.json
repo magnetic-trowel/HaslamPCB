@@ -1,0 +1,141 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ECS-160-20-5PX-TR",
+ "manufacturer": "ECS Inc.",
+ "class": "crystal",
+ "status": "research record",
+ "summary": "ECS-160-20-5PX-TR: quartz crystal, 16 MHz, 20 pF, HC-49/US SMD.",
+ "family": "ECS CSM-7X",
+ "variants": [
+  {
+   "mpn": "ECS-80-20-5PX-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "ECS-120-20-5PX-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "ECS-160-20-5PX-TR",
+   "note": "this record"
+  },
+  {
+   "mpn": "ECS-200-20-5PX-TR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://ecsxtal.com/store/pdf/csm-7x.pdf",
+   "revision": "Rev.2020",
+   "retrieved": "2026-12-25",
+   "sha256": "3c37399dc16c468c4fbc03b701a2534970e5f29474d51bfc916d0736f2579918"
+  }
+ ],
+ "package": {
+  "name": "HC-49/US SMD",
+  "body_mm": [
+   11.35,
+   4.8,
+   4.3
+  ],
+  "lands_mm": [
+   [
+    1,
+    -4.75,
+    0,
+    5.5,
+    2.0
+   ],
+   [
+    2,
+    4.75,
+    0,
+    5.5,
+    2.0
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "XTAL1",
+   "2": "XTAL2"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawings, land pattern pads 5.5 x 2.0, gap 4.0 mm; maximum body"
+ },
+ "params": {
+  "frequency_Hz": {
+   "typ": 16000000,
+   "cond": "frequency code 160 of the part number, in units of 0.1 MHz",
+   "src": "ds",
+   "loc": "p. 1 part numbering guide",
+   "method": "computed"
+  },
+  "load_capacitance_pF": {
+   "typ": 20.0,
+   "cond": "chosen by the part number",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esr_ohm": {
+   "max": 40.0,
+   "cond": "13.000 to 19.999 MHz, fundamental",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "shunt_capacitance_pF": {
+   "max": 7.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "drive_level_uW": {
+   "max": 500.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "frequency_tolerance_ppm": {
+   "max": 30.0,
+   "min": -30.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -10.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 70.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "frequency_stability_ppm": {
+   "max": 50.0,
+   "min": -50.0,
+   "cond": "-10 to 70 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "motional_capacitance_fF",
+   "reason": "The sheet prints no motional capacitance."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

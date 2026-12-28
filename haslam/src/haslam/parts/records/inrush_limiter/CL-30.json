@@ -1,0 +1,250 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CL-30",
+ "manufacturer": "Amphenol",
+ "class": "inrush_limiter",
+ "status": "research record",
+ "summary": "CL-30: NTC thermistor for inrush current, leaded disc, 2.5 ohm, 8 A, Radial disc.",
+ "family": "Amphenol Thermometrics CL, inrush current limiter",
+ "variants": [
+  {
+   "mpn": "CL-30",
+   "note": "this record"
+  },
+  {
+   "mpn": "CL-60",
+   "note": "own record"
+  },
+  {
+   "mpn": "CL-70",
+   "note": "own record"
+  },
+  {
+   "mpn": "CL-110",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f6def67be28de6868323b7ded82a6b5d.pdf?productCode=C3762063",
+   "revision": "10/2022",
+   "retrieved": "2026-12-25",
+   "sha256": "4fb94742ea090a59015f64a2f78db91e275fece8a53eee8b908ee8d38fa01a1c",
+   "note": "copy of the maker's sheet kept by LCSC under C3762063"
+  }
+ ],
+ "package": {
+  "name": "Radial disc",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 3 dimensions, disc of 19.56 x 5.59 mm"
+ },
+ "params": {
+  "resistance_ohm": {
+   "typ": 2.5,
+   "cond": "25 C, zero power",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "resistance_tolerance_pct": {
+   "max": 25.0,
+   "min": -25.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "imax_A": {
+   "max": 8.0,
+   "cond": "still air at 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "r_hot_ohm": {
+   "typ": 0.06,
+   "cond": "at imax_A, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cload_max_uF": {
+   "max": 1500.0,
+   "cond": "at cload_at_V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cload_at_V": {
+   "typ": 240.0,
+   "cond": "AC",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "dissipation_mW_K": {
+   "typ": 25.0,
+   "cond": "in air",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "time_constant_s": {
+   "typ": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -50.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 175.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "energy_J": {
+   "max": 43.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "cload_vs_voltage": {
+   "x": "V_V",
+   "y": "cload_uF",
+   "points": [
+    [
+     120,
+     6000.0
+    ],
+    [
+     240,
+     1500.0
+    ]
+   ],
+   "cond": "largest capacitance to charge at this r.m.s. mains voltage",
+   "method": "table",
+   "loc": "p. 3 table",
+   "src": "ds"
+  },
+  "imax_vs_temperature": {
+   "x": "T_C",
+   "y": "imax_A",
+   "points": [
+    [
+     25,
+     8.0
+    ],
+    [
+     35,
+     7.769
+    ],
+    [
+     45,
+     7.53
+    ],
+    [
+     55,
+     7.284
+    ],
+    [
+     65,
+     7.029
+    ],
+    [
+     75,
+     6.765
+    ],
+    [
+     85,
+     6.489
+    ],
+    [
+     95,
+     6.202
+    ],
+    [
+     105,
+     5.901
+    ],
+    [
+     115,
+     5.583
+    ],
+    [
+     125,
+     5.246
+    ],
+    [
+     135,
+     4.886
+    ],
+    [
+     145,
+     4.497
+    ],
+    [
+     155,
+     4.071
+    ],
+    [
+     165,
+     3.596
+    ],
+    [
+     175,
+     3.046
+    ]
+   ],
+   "cond": "still air at this temperature: imax_A times sqrt(1.1425 - 0.0057 T)",
+   "method": "computed",
+   "loc": "p. 2 equation for elevated ambient temperatures",
+   "src": "ds"
+  },
+  "resistance_vs_current": {
+   "x": "I_A",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     2.0,
+     0.34
+    ],
+    [
+     4.0,
+     0.14
+    ],
+    [
+     6.0,
+     0.09
+    ],
+    [
+     8.0,
+     0.06
+    ]
+   ],
+   "cond": "25 C, settled",
+   "method": "computed",
+   "loc": "p. 3 resistance at 25, 50, 75 and 100 % of the largest current",
+   "src": "ds"
+  }
+ },
+ "gaps": [
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives only diameter and thickness of the disc."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

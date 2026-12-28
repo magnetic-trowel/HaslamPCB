@@ -1,0 +1,379 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FBMJ3216HM600-TV",
+ "manufacturer": "Taiyo Yuden",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Taiyo Yuden FBMJ chip bead for power lines, 60 ohm at 100 MHz, 4 A, 10 mohm maximum, 1206 (3216 metric)",
+ "family": "Taiyo Yuden FB series M type chip bead for power lines, FBMJ, material HM",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ae371c50a977fe05dd38f2651b631d38.pdf?productCode=C515365",
+   "retrieved": "2026-12-24",
+   "sha256": "114d376d1fa60467ccd35764628b61a3f669d59a85c41328c107bbf22f07d9c3",
+   "revision": "Taiyo Yuden catalogue section \"Chip bead inductors for power lines (FB series M type)\", hq_chipbeads_e-E07R01"
+  }
+ ],
+ "package": {
+  "name": "1206 (3216 metric)",
+  "body_mm": [
+   3.2,
+   1.6,
+   1.3
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.8,
+    0,
+    1.4,
+    2.0
+   ],
+   [
+    2,
+    1.8,
+    0,
+    1.4,
+    2.0
+   ]
+  ],
+  "src": "sheet",
+  "loc": "p. 3 recommended land patterns, row FB MJ3216: pads A 1.4 long and C 2 wide, gap B 2.2 mm; body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 45.0,
+   "typ": 60.0,
+   "max": 75.0,
+   "cond": "100 MHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 4 part number table, row FB MJ3216HM600-TV"
+  },
+  "dcr_mohm": {
+   "max": 10.0,
+   "cond": "DC, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 4 part number table, row FB MJ3216HM600-TV"
+  },
+  "rated_current_A": {
+   "max": 4.0,
+   "cond": "DC, current that heats the bead by 40 °C; ambient up to 85 °C, derated above",
+   "src": "sheet",
+   "loc": "p. 4 part number table, row FB MJ3216HM600-TV, and the note under the table; p. 9 derating chart"
+  },
+  "rated_current_125C_A": {
+   "max": 2.0,
+   "cond": "DC, ambient temperature 125 °C; the chart ends there at 50 % of the rated current",
+   "src": "sheet",
+   "loc": "p. 9 \"Derating of rated current\"",
+   "method": "computed"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 3 \"Operating Temp.\""
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, self-heating included; the operating environment is limited to 85 °C on the same page",
+   "src": "sheet",
+   "loc": "p. 3 \"Operating Temp.\""
+  },
+  "srf_MHz": {
+   "typ": 1910.0,
+   "cond": "frequency of the largest |Z|, 101 ohm",
+   "src": "sheet",
+   "loc": "p. 6 \"Electrical characteristics\", figure FB MJ3216HM600-TV, maximum of curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 % (flat maximum)"
+  },
+  "impedance_1GHz_ohm": {
+   "typ": 99.8,
+   "cond": "1 GHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 6 \"Electrical characteristics\", figure FB MJ3216HM600-TV, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-0.6 ohm (0.5% of the axis)"
+  },
+  "body_length_mm": {
+   "min": 2.9,
+   "typ": 3.2,
+   "max": 3.5,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 external dimensions, row FB MJ3216"
+  },
+  "body_width_mm": {
+   "min": 1.4,
+   "typ": 1.6,
+   "max": 1.8,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 external dimensions, row FB MJ3216"
+  },
+  "body_thickness_mm": {
+   "min": 0.9,
+   "typ": 1.1,
+   "max": 1.3,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 external dimensions, row FB MJ3216"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     4.365,
+     4.8
+    ],
+    [
+     7.586,
+     8.54
+    ],
+    [
+     12.98,
+     15.6
+    ],
+    [
+     17.65,
+     22.1
+    ],
+    [
+     25.9,
+     32.5
+    ],
+    [
+     35.75,
+     41.3
+    ],
+    [
+     42.33,
+     45.4
+    ],
+    [
+     52.48,
+     49.7
+    ],
+    [
+     81.91,
+     57.0
+    ],
+    [
+     124.0,
+     64.2
+    ],
+    [
+     160.9,
+     69.9
+    ],
+    [
+     251.2,
+     80.5
+    ],
+    [
+     352.1,
+     88.1
+    ],
+    [
+     464.2,
+     92.9
+    ],
+    [
+     691.8,
+     97.5
+    ],
+    [
+     940.4,
+     99.5
+    ],
+    [
+     1131.0,
+     100.0
+    ],
+    [
+     1905.0,
+     101.0
+    ],
+    [
+     3020.0,
+     100.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 4.8 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 6 \"Electrical characteristics\", figure FB MJ3216HM600-TV, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-0.6 ohm (0.5% of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     19.3,
+     4.97
+    ],
+    [
+     24.84,
+     10.3
+    ],
+    [
+     31.31,
+     17.5
+    ],
+    [
+     41.41,
+     27.0
+    ],
+    [
+     49.72,
+     32.9
+    ],
+    [
+     61.63,
+     38.9
+    ],
+    [
+     74.45,
+     43.4
+    ],
+    [
+     92.68,
+     48.2
+    ],
+    [
+     147.8,
+     58.7
+    ],
+    [
+     234.9,
+     71.4
+    ],
+    [
+     331.6,
+     81.4
+    ],
+    [
+     449.6,
+     88.8
+    ],
+    [
+     550.1,
+     92.7
+    ],
+    [
+     775.3,
+     97.2
+    ],
+    [
+     1165.0,
+     100.0
+    ],
+    [
+     2038.0,
+     101.0
+    ],
+    [
+     3013.0,
+     99.5
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 4.8 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 6 \"Electrical characteristics\", figure FB MJ3216HM600-TV, curve R",
+   "method": "digitized",
+   "uncertainty": "+-0.6 ohm (0.5% of the axis)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     4.625,
+     5.14
+    ],
+    [
+     7.169,
+     8.07
+    ],
+    [
+     11.69,
+     13.8
+    ],
+    [
+     20.28,
+     24.9
+    ],
+    [
+     26.38,
+     30.8
+    ],
+    [
+     35.58,
+     35.1
+    ],
+    [
+     46.09,
+     36.0
+    ],
+    [
+     93.1,
+     34.0
+    ],
+    [
+     175.7,
+     34.4
+    ],
+    [
+     251.2,
+     33.1
+    ],
+    [
+     338.8,
+     30.0
+    ],
+    [
+     459.1,
+     24.9
+    ],
+    [
+     678.1,
+     17.1
+    ],
+    [
+     876.0,
+     11.8
+    ],
+    [
+     1198.0,
+     5.5
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 4.8 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 6 \"Electrical characteristics\", figure FB MJ3216HM600-TV, curve X",
+   "method": "digitized",
+   "uncertainty": "+-0.6 ohm (0.5% of the axis)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R."
+  }
+ },
+ "gaps": [
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the catalogue section has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "Generated by partgen_taiyo_bead.py."
+ ]
+}

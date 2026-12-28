@@ -1,0 +1,142 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ABM7-25.000MHZ-D2Y-T",
+ "manufacturer": "Abracon",
+ "class": "crystal",
+ "status": "research record",
+ "summary": "ABM7-25.000MHZ-D2Y-T: quartz crystal, 25 MHz, 18 pF, 6035 ceramic, 2 pads.",
+ "family": "Abracon ABM7",
+ "variants": [
+  {
+   "mpn": "ABM7-8.000MHZ-D2Y-T",
+   "note": "own record"
+  },
+  {
+   "mpn": "ABM7-12.000MHZ-D2Y-T",
+   "note": "own record"
+  },
+  {
+   "mpn": "ABM7-16.000MHZ-D2Y-T",
+   "note": "own record"
+  },
+  {
+   "mpn": "ABM7-25.000MHZ-D2Y-T",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://abracon.com/Resonators/ABM7.pdf",
+   "revision": "Revision: T",
+   "retrieved": "2026-12-25",
+   "sha256": "315f0b06ceae950f16f99ab592bcb3e478438db5ed367571fbcb0be836f4fcd3"
+  }
+ ],
+ "package": {
+  "name": "6035 ceramic, 2 pads",
+  "body_mm": [
+   6.0,
+   3.5,
+   1.4
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.15,
+    0,
+    1.9,
+    2.6
+   ],
+   [
+    2,
+    2.15,
+    0,
+    1.9,
+    2.6
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "XTAL1",
+   "2": "XTAL2"
+  },
+  "src": "ds",
+  "loc": "p. 3 drawings, land pattern pads 1.90 x 2.60, gap 2.40 mm; nominal body, maximum height"
+ },
+ "params": {
+  "frequency_Hz": {
+   "typ": 25000000.0,
+   "cond": "the frequency in the part number, in MHz",
+   "src": "ds",
+   "loc": "p. 2 part identification",
+   "method": "computed"
+  },
+  "load_capacitance_pF": {
+   "typ": 18.0,
+   "cond": "standard",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esr_ohm": {
+   "max": 50.0,
+   "cond": "16.000 to 48.000 MHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "shunt_capacitance_pF": {
+   "max": 7.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "drive_level_uW": {
+   "typ": 10.0,
+   "max": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "frequency_tolerance_ppm": {
+   "max": 20.0,
+   "min": -20.0,
+   "cond": "25 C, option 2",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating, option D",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating, option D",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "frequency_stability_ppm": {
+   "max": 30.0,
+   "min": -30.0,
+   "cond": "over the operating range against 25 C, option Y",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "motional_capacitance_fF",
+   "reason": "The sheet prints no motional capacitance."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

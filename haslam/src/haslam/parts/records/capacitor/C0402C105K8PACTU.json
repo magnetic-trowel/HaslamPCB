@@ -1,0 +1,1932 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "C0402C105K8PACTU",
+ "manufacturer": "KEMET (YAGEO)",
+ "class": "capacitor",
+ "status": "research record",
+ "summary": "KEMET X5R MLCC, 1 uF +-10 % 10 V, 0402 (1005 metric)",
+ "family": "KEMET C0402 X5R multilayer ceramic capacitor",
+ "variants": [
+  "C0402C105K8PAC7867"
+ ],
+ "sources": [
+  {
+   "id": "spec",
+   "kind": "datasheet",
+   "url": "https://search.kemet.com/component-documentation/download/specsheet/C0402C105K8PACTU",
+   "retrieved": "2026-12-25",
+   "sha256": "1bd8c9209c599365e3842d13b12f3f63981e9798a04a1bbd8ed00542246ecdbc",
+   "revision": "KEMET (YAGEO) specification sheet of C0402C105K8PACTU, \"Generated 12/25/2026\""
+  },
+  {
+   "id": "family",
+   "kind": "datasheet",
+   "url": "https://content.kemet.com/datasheets/KEM_C1006_X5R_SMD.pdf",
+   "retrieved": "2026-12-24",
+   "sha256": "9847c2d168995a12120b7d3c0c9b94a0f85d4ca669bc47618949ca87ec103b76",
+   "revision": "KEMET family data sheet C1006_X5R (2026-09-07)"
+  }
+ ],
+ "package": {
+  "name": "0402 (1005 metric)",
+  "body_mm": [
+   1.0,
+   0.5,
+   0.55
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.45,
+    0,
+    0.62,
+    0.62
+   ],
+   [
+    2,
+    0.45,
+    0,
+    0.62,
+    0.62
+   ]
+  ],
+  "src": "family",
+  "loc": "p. 9 Table 3 land pattern, density level B, size 0402: pad centre C 0.45 from the middle, pad length Y 0.62, width X 0.62 mm; body from the specification sheet p. 1; body height: the maximum"
+ },
+ "params": {
+  "capacitance_uF": {
+   "min": 0.9,
+   "typ": 1.0,
+   "max": 1.1,
+   "cond": "1 kHz 1.0Vrms, no DC bias; limits computed as nominal x (1 +- tolerance)",
+   "src": "spec",
+   "loc": "p. 1 Specifications \"Capacitance\", \"Tolerance\"",
+   "method": "computed"
+  },
+  "capacitance_tolerance_pct": {
+   "min": -10.0,
+   "max": 10.0,
+   "cond": "1 kHz 1.0Vrms, no DC bias",
+   "src": "spec",
+   "loc": "p. 1 Specifications \"Tolerance\""
+  },
+  "rated_V": {
+   "max": 10.0,
+   "cond": "rated DC voltage",
+   "src": "spec",
+   "loc": "p. 1 Specifications \"Voltage DC\""
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature",
+   "src": "spec",
+   "loc": "p. 1 Specifications \"Temperature Range\""
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating temperature",
+   "src": "spec",
+   "loc": "p. 1 Specifications \"Temperature Range\""
+  },
+  "dissipation_factor_fraction": {
+   "max": 0.1,
+   "cond": "1 kHz 1.0Vrms",
+   "src": "spec",
+   "loc": "p. 1 Specifications \"Dissipation Factor\""
+  },
+  "dielectric_strength_test_pct": {
+   "typ": 250.0,
+   "cond": "25 VDC against the rated voltage",
+   "src": "spec",
+   "loc": "p. 1 Specifications \"Dielectric Withstanding Voltage\"",
+   "method": "computed"
+  },
+  "insulation_resistance_Mohm": {
+   "min": 100.0,
+   "cond": "rated voltage for 120 +-5 s, 25 °C (family sheet p. 3)",
+   "src": "spec",
+   "loc": "p. 1 Specifications \"Insulation Resistance\""
+  },
+  "capacitance_change_temp_pct": {
+   "min": -15.0,
+   "max": 15.0,
+   "cond": "-55 to 85 °C, relative to 25 °C and no DC bias",
+   "src": "spec",
+   "loc": "p. 1 Specifications \"Capacitance Change with\""
+  },
+  "aging_rate_pct": {
+   "max": 5.0,
+   "cond": "loss per decade of hours",
+   "src": "spec",
+   "loc": "p. 1 Specifications \"Aging Rate\""
+  },
+  "body_length_mm": {
+   "min": 0.95,
+   "typ": 1.0,
+   "max": 1.05,
+   "cond": "",
+   "src": "spec",
+   "loc": "p. 1 Dimensions"
+  },
+  "body_width_mm": {
+   "min": 0.45,
+   "typ": 0.5,
+   "max": 0.55,
+   "cond": "",
+   "src": "spec",
+   "loc": "p. 1 Dimensions"
+  },
+  "body_thickness_mm": {
+   "min": 0.45,
+   "typ": 0.5,
+   "max": 0.55,
+   "cond": "",
+   "src": "spec",
+   "loc": "p. 1 Dimensions"
+  },
+  "esr_100kHz_mohm": {
+   "typ": 120.0,
+   "cond": "100 kHz, simulated typical part",
+   "src": "spec",
+   "loc": "p. 2 \"Impedance and ESR\"",
+   "method": "digitized",
+   "uncertainty": "+-5.1 % (1.5 pixel)"
+  },
+  "esr_400kHz_mohm": {
+   "typ": 31.9,
+   "cond": "400 kHz, simulated typical part",
+   "src": "spec",
+   "loc": "p. 2 \"Impedance and ESR\"",
+   "method": "digitized",
+   "uncertainty": "+-5.1 % (1.5 pixel)"
+  },
+  "esr_500kHz_mohm": {
+   "typ": 25.5,
+   "cond": "500 kHz, simulated typical part",
+   "src": "spec",
+   "loc": "p. 2 \"Impedance and ESR\"",
+   "method": "digitized",
+   "uncertainty": "+-5.1 % (1.5 pixel)"
+  },
+  "esr_600kHz_mohm": {
+   "typ": 21.8,
+   "cond": "600 kHz, simulated typical part",
+   "src": "spec",
+   "loc": "p. 2 \"Impedance and ESR\"",
+   "method": "digitized",
+   "uncertainty": "+-5.1 % (1.5 pixel)"
+  },
+  "esr_1MHz_mohm": {
+   "typ": 13.6,
+   "cond": "1000 kHz, simulated typical part",
+   "src": "spec",
+   "loc": "p. 2 \"Impedance and ESR\"",
+   "method": "digitized",
+   "uncertainty": "+-5.1 % (1.5 pixel)"
+  },
+  "esr_2MHz_mohm": {
+   "typ": 7.78,
+   "cond": "2000 kHz, simulated typical part",
+   "src": "spec",
+   "loc": "p. 2 \"Impedance and ESR\"",
+   "method": "digitized",
+   "uncertainty": "+-5.1 % (1.5 pixel)"
+  },
+  "srf_MHz": {
+   "typ": 8.69,
+   "cond": "frequency at which the reactance of the impedance curve goes through zero; |Z| there is the ESR, 3.6 mohm (the dip is narrower than the drawn line); simulated typical part",
+   "src": "spec",
+   "loc": "p. 2 \"Impedance and ESR\"",
+   "method": "digitized",
+   "uncertainty": "+-5 % (two flanks, 1 pixel is 4 %)"
+  },
+  "esl_nH": {
+   "typ": 0.356,
+   "src": "spec",
+   "method": "computed",
+   "cond": "series inductance just above resonance, bias and temperature not on the sheet, component only: L = (Im Z + 1/(2 pi f C))/(2 pi f), median of the 4 curve points from 10.8 to 16.4 MHz (0.354 to 0.361 nH), C = 0.906 uF from the same curve at 0.2 to 0.5 x SRF; 1/(2 pi sqrt(L C)) = 8.86 MHz against the SRF of 8.69 MHz",
+   "loc": "computed from impedance_vs_frequency and esr_vs_frequency, Im Z = sqrt(|Z|^2 - ESR^2)",
+   "uncertainty": "+-6 % (reading error of the two curves and of the resonance)"
+  },
+  "esl_100MHz_nH": {
+   "typ": 0.356,
+   "src": "spec",
+   "method": "computed",
+   "loc": "computed from impedance_vs_frequency and esr_vs_frequency, Im Z = sqrt(|Z|^2 - ESR^2)",
+   "cond": "series inductance at 100 MHz, bias and temperature not on the sheet, component only: (Im Z + 1/(2 pi f C))/(2 pi f) with C = 0.906 uF",
+   "uncertainty": "+-5 % (reading error of the two curves and of the resonance)"
+  },
+  "capacitance_bias_3p3V_uF": {
+   "typ": 0.654,
+   "cond": "3.3 V DC",
+   "src": "spec",
+   "loc": "nominal capacitance x (1 + change at 3.3 V / 100) from p. 2 \"Capacitance Change vs. DC Voltage Bias\"",
+   "method": "computed"
+  },
+  "capacitance_bias_5V_uF": {
+   "typ": 0.432,
+   "cond": "5 V DC",
+   "src": "spec",
+   "loc": "nominal capacitance x (1 + change at 5 V / 100) from p. 2 \"Capacitance Change vs. DC Voltage Bias\"",
+   "method": "computed"
+  },
+  "capacitance_bias_9V_uF": {
+   "typ": 0.24,
+   "cond": "9 V DC",
+   "src": "spec",
+   "loc": "nominal capacitance x (1 + change at 9 V / 100) from p. 2 \"Capacitance Change vs. DC Voltage Bias\"",
+   "method": "computed"
+  }
+ },
+ "curves": {
+  "esr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "esr_mohm",
+   "points": [
+    [
+     106.4,
+     107000.0
+    ],
+    [
+     124.1,
+     93800.0
+    ],
+    [
+     150.4,
+     79500.0
+    ],
+    [
+     175.4,
+     66300.0
+    ],
+    [
+     212.5,
+     54400.0
+    ],
+    [
+     247.8,
+     46900.0
+    ],
+    [
+     289.0,
+     40500.0
+    ],
+    [
+     350.2,
+     33200.0
+    ],
+    [
+     408.4,
+     28600.0
+    ],
+    [
+     476.2,
+     25100.0
+    ],
+    [
+     577.1,
+     20200.0
+    ],
+    [
+     672.9,
+     17500.0
+    ],
+    [
+     815.4,
+     14100.0
+    ],
+    [
+     950.9,
+     12800.0
+    ],
+    [
+     988.1,
+     11600.0
+    ],
+    [
+     1109.0,
+     10600.0
+    ],
+    [
+     1344.0,
+     8740.0
+    ],
+    [
+     1508.0,
+     8050.0
+    ],
+    [
+     1567.0,
+     7290.0
+    ],
+    [
+     1899.0,
+     6390.0
+    ],
+    [
+     1973.0,
+     5790.0
+    ],
+    [
+     2214.0,
+     5330.0
+    ],
+    [
+     2582.0,
+     4450.0
+    ],
+    [
+     3011.0,
+     4030.0
+    ],
+    [
+     3129.0,
+     3650.0
+    ],
+    [
+     3648.0,
+     3250.0
+    ],
+    [
+     4255.0,
+     2760.0
+    ],
+    [
+     5156.0,
+     2220.0
+    ],
+    [
+     6012.0,
+     2020.0
+    ],
+    [
+     6247.0,
+     1830.0
+    ],
+    [
+     7285.0,
+     1630.0
+    ],
+    [
+     8495.0,
+     1400.0
+    ],
+    [
+     9907.0,
+     1170.0
+    ],
+    [
+     12000.0,
+     992.0
+    ],
+    [
+     14000.0,
+     855.0
+    ],
+    [
+     16960.0,
+     702.0
+    ],
+    [
+     19780.0,
+     586.0
+    ],
+    [
+     23070.0,
+     522.0
+    ],
+    [
+     27950.0,
+     428.0
+    ],
+    [
+     32600.0,
+     363.0
+    ],
+    [
+     38010.0,
+     313.0
+    ],
+    [
+     46060.0,
+     261.0
+    ],
+    [
+     53710.0,
+     221.0
+    ],
+    [
+     65090.0,
+     185.0
+    ],
+    [
+     75900.0,
+     159.0
+    ],
+    [
+     88510.0,
+     135.0
+    ],
+    [
+     107300.0,
+     111.0
+    ],
+    [
+     125100.0,
+     95.6
+    ],
+    [
+     151600.0,
+     81.0
+    ],
+    [
+     176700.0,
+     69.9
+    ],
+    [
+     206100.0,
+     58.3
+    ],
+    [
+     249700.0,
+     49.4
+    ],
+    [
+     291200.0,
+     42.6
+    ],
+    [
+     339600.0,
+     36.7
+    ],
+    [
+     411500.0,
+     31.2
+    ],
+    [
+     479900.0,
+     27.3
+    ],
+    [
+     581500.0,
+     22.4
+    ],
+    [
+     678100.0,
+     19.6
+    ],
+    [
+     790700.0,
+     16.7
+    ],
+    [
+     958200.0,
+     14.6
+    ],
+    [
+     1117000.0,
+     12.8
+    ],
+    [
+     1354000.0,
+     10.9
+    ],
+    [
+     1579000.0,
+     9.67
+    ],
+    [
+     1841000.0,
+     8.62
+    ],
+    [
+     2231000.0,
+     7.31
+    ],
+    [
+     2602000.0,
+     6.51
+    ],
+    [
+     3153000.0,
+     5.9
+    ],
+    [
+     3677000.0,
+     5.25
+    ],
+    [
+     4287000.0,
+     4.92
+    ],
+    [
+     5195000.0,
+     4.38
+    ],
+    [
+     6058000.0,
+     4.04
+    ],
+    [
+     7065000.0,
+     3.97
+    ],
+    [
+     7341000.0,
+     4.04
+    ],
+    [
+     7928000.0,
+     3.54
+    ],
+    [
+     9983000.0,
+     3.78
+    ],
+    [
+     12100000.0,
+     4.17
+    ],
+    [
+     14110000.0,
+     4.61
+    ],
+    [
+     16450000.0,
+     5.0
+    ],
+    [
+     19930000.0,
+     5.61
+    ],
+    [
+     23240000.0,
+     6.3
+    ],
+    [
+     28170000.0,
+     7.19
+    ],
+    [
+     32850000.0,
+     8.07
+    ],
+    [
+     38300000.0,
+     8.9
+    ],
+    [
+     46420000.0,
+     10.3
+    ],
+    [
+     54130000.0,
+     11.8
+    ],
+    [
+     63120000.0,
+     13.0
+    ],
+    [
+     76480000.0,
+     15.6
+    ],
+    [
+     89190000.0,
+     18.1
+    ],
+    [
+     108100000.0,
+     21.3
+    ],
+    [
+     126000000.0,
+     25.1
+    ],
+    [
+     147000000.0,
+     28.2
+    ],
+    [
+     178100000.0,
+     33.3
+    ],
+    [
+     207700000.0,
+     40.6
+    ],
+    [
+     251700000.0,
+     47.8
+    ],
+    [
+     293500000.0,
+     53.7
+    ],
+    [
+     342200000.0,
+     65.4
+    ],
+    [
+     414700000.0,
+     83.7
+    ],
+    [
+     483600000.0,
+     97.1
+    ],
+    [
+     542600000.0,
+     115.0
+    ],
+    [
+     563900000.0,
+     129.0
+    ],
+    [
+     632800000.0,
+     144.0
+    ],
+    [
+     683300000.0,
+     167.0
+    ],
+    [
+     796800000.0,
+     218.0
+    ],
+    [
+     894200000.0,
+     288.0
+    ],
+    [
+     965600000.0,
+     308.0
+    ],
+    [
+     1126000000.0,
+     401.0
+    ],
+    [
+     1313000000.0,
+     505.0
+    ],
+    [
+     1591000000.0,
+     657.0
+    ],
+    [
+     1855000000.0,
+     762.0
+    ],
+    [
+     2248000000.0,
+     944.0
+    ],
+    [
+     2622000000.0,
+     1080.0
+    ],
+    [
+     3057000000.0,
+     1250.0
+    ],
+    [
+     3705000000.0,
+     1520.0
+    ],
+    [
+     4320000000.0,
+     1740.0
+    ],
+    [
+     5038000000.0,
+     2080.0
+    ],
+    [
+     6105000000.0,
+     2420.0
+    ],
+    [
+     7119000000.0,
+     2850.0
+    ],
+    [
+     8627000000.0,
+     3420.0
+    ],
+    [
+     10060000000.0,
+     4090.0
+    ]
+   ],
+   "cond": "simulated typical part (\"These are simulations\"); temperature and DC bias not stated on the sheet",
+   "src": "spec",
+   "loc": "p. 2 \"Impedance and ESR\", light line",
+   "method": "digitized",
+   "uncertainty": "+-5.1 % (1.5 pixel)"
+  },
+  "impedance_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "impedance_mohm",
+   "points": [
+    [
+     106.4,
+     1440000.0
+    ],
+    [
+     124.1,
+     1260000.0
+    ],
+    [
+     150.4,
+     1050000.0
+    ],
+    [
+     175.4,
+     893000.0
+    ],
+    [
+     212.5,
+     745000.0
+    ],
+    [
+     247.8,
+     642000.0
+    ],
+    [
+     289.0,
+     544000.0
+    ],
+    [
+     350.2,
+     446000.0
+    ],
+    [
+     408.4,
+     384000.0
+    ],
+    [
+     476.2,
+     331000.0
+    ],
+    [
+     577.1,
+     272000.0
+    ],
+    [
+     672.9,
+     234000.0
+    ],
+    [
+     784.7,
+     209000.0
+    ],
+    [
+     815.4,
+     189000.0
+    ],
+    [
+     950.9,
+     168000.0
+    ],
+    [
+     1109.0,
+     145000.0
+    ],
+    [
+     1344.0,
+     117000.0
+    ],
+    [
+     1567.0,
+     102000.0
+    ],
+    [
+     1899.0,
+     85400.0
+    ],
+    [
+     2214.0,
+     72400.0
+    ],
+    [
+     2582.0,
+     62400.0
+    ],
+    [
+     3129.0,
+     52900.0
+    ],
+    [
+     3648.0,
+     44100.0
+    ],
+    [
+     4255.0,
+     38000.0
+    ],
+    [
+     5156.0,
+     31700.0
+    ],
+    [
+     6012.0,
+     26800.0
+    ],
+    [
+     7285.0,
+     22000.0
+    ],
+    [
+     8495.0,
+     19000.0
+    ],
+    [
+     9907.0,
+     16600.0
+    ],
+    [
+     12000.0,
+     13600.0
+    ],
+    [
+     14000.0,
+     11500.0
+    ],
+    [
+     16960.0,
+     9470.0
+    ],
+    [
+     19780.0,
+     8430.0
+    ],
+    [
+     23070.0,
+     7150.0
+    ],
+    [
+     27950.0,
+     5960.0
+    ],
+    [
+     32600.0,
+     5140.0
+    ],
+    [
+     38010.0,
+     4350.0
+    ],
+    [
+     46060.0,
+     3570.0
+    ],
+    [
+     53710.0,
+     3080.0
+    ],
+    [
+     65090.0,
+     2650.0
+    ],
+    [
+     67640.0,
+     2400.0
+    ],
+    [
+     75900.0,
+     2210.0
+    ],
+    [
+     88510.0,
+     1870.0
+    ],
+    [
+     107300.0,
+     1540.0
+    ],
+    [
+     125100.0,
+     1370.0
+    ],
+    [
+     151600.0,
+     1120.0
+    ],
+    [
+     176700.0,
+     935.0
+    ],
+    [
+     206100.0,
+     833.0
+    ],
+    [
+     249700.0,
+     683.0
+    ],
+    [
+     291200.0,
+     579.0
+    ],
+    [
+     339600.0,
+     499.0
+    ],
+    [
+     411500.0,
+     416.0
+    ],
+    [
+     479900.0,
+     353.0
+    ],
+    [
+     581500.0,
+     294.0
+    ],
+    [
+     678100.0,
+     258.0
+    ],
+    [
+     790700.0,
+     215.0
+    ],
+    [
+     958200.0,
+     176.0
+    ],
+    [
+     1117000.0,
+     152.0
+    ],
+    [
+     1354000.0,
+     127.0
+    ],
+    [
+     1579000.0,
+     107.0
+    ],
+    [
+     1841000.0,
+     92.4
+    ],
+    [
+     2231000.0,
+     73.3
+    ],
+    [
+     2602000.0,
+     62.1
+    ],
+    [
+     3153000.0,
+     48.5
+    ],
+    [
+     3677000.0,
+     39.8
+    ],
+    [
+     4287000.0,
+     31.0
+    ],
+    [
+     5195000.0,
+     22.7
+    ],
+    [
+     6058000.0,
+     15.8
+    ],
+    [
+     6296000.0,
+     14.5
+    ],
+    [
+     6542000.0,
+     11.5
+    ],
+    [
+     7065000.0,
+     9.28
+    ],
+    [
+     7629000.0,
+     6.24
+    ],
+    [
+     8238000.0,
+     4.3
+    ],
+    [
+     8561000.0,
+     3.66
+    ],
+    [
+     8688000.0,
+     3.61
+    ],
+    [
+     8896000.0,
+     3.8
+    ],
+    [
+     9983000.0,
+     6.34
+    ],
+    [
+     10780000.0,
+     8.69
+    ],
+    [
+     12100000.0,
+     13.6
+    ],
+    [
+     14110000.0,
+     19.5
+    ],
+    [
+     16450000.0,
+     26.7
+    ],
+    [
+     19930000.0,
+     37.2
+    ],
+    [
+     23240000.0,
+     46.1
+    ],
+    [
+     28170000.0,
+     58.2
+    ],
+    [
+     32850000.0,
+     70.9
+    ],
+    [
+     38300000.0,
+     83.7
+    ],
+    [
+     44670000.0,
+     93.9
+    ],
+    [
+     46420000.0,
+     104.0
+    ],
+    [
+     54130000.0,
+     118.0
+    ],
+    [
+     63120000.0,
+     140.0
+    ],
+    [
+     76480000.0,
+     170.0
+    ],
+    [
+     89190000.0,
+     198.0
+    ],
+    [
+     108100000.0,
+     241.0
+    ],
+    [
+     126000000.0,
+     280.0
+    ],
+    [
+     147000000.0,
+     325.0
+    ],
+    [
+     178100000.0,
+     396.0
+    ],
+    [
+     207700000.0,
+     475.0
+    ],
+    [
+     251700000.0,
+     570.0
+    ],
+    [
+     293500000.0,
+     640.0
+    ],
+    [
+     316900000.0,
+     742.0
+    ],
+    [
+     342200000.0,
+     767.0
+    ],
+    [
+     414700000.0,
+     951.0
+    ],
+    [
+     483600000.0,
+     1140.0
+    ],
+    [
+     563900000.0,
+     1320.0
+    ],
+    [
+     683300000.0,
+     1590.0
+    ],
+    [
+     737900000.0,
+     1670.0
+    ],
+    [
+     796800000.0,
+     1940.0
+    ],
+    [
+     965600000.0,
+     2280.0
+    ],
+    [
+     1126000000.0,
+     2610.0
+    ],
+    [
+     1313000000.0,
+     3080.0
+    ],
+    [
+     1591000000.0,
+     3630.0
+    ],
+    [
+     1855000000.0,
+     4280.0
+    ],
+    [
+     2248000000.0,
+     5050.0
+    ],
+    [
+     2622000000.0,
+     5860.0
+    ],
+    [
+     3057000000.0,
+     6800.0
+    ],
+    [
+     3705000000.0,
+     8160.0
+    ],
+    [
+     4320000000.0,
+     9310.0
+    ],
+    [
+     5038000000.0,
+     11200.0
+    ],
+    [
+     6105000000.0,
+     13600.0
+    ],
+    [
+     7119000000.0,
+     15600.0
+    ],
+    [
+     8627000000.0,
+     19300.0
+    ],
+    [
+     10060000000.0,
+     20900.0
+    ]
+   ],
+   "cond": "simulated typical part (\"These are simulations\"); temperature and DC bias not stated on the sheet",
+   "src": "spec",
+   "loc": "p. 2 \"Impedance and ESR\", dark line",
+   "method": "digitized",
+   "uncertainty": "+-5.1 % (1.5 pixel)",
+   "note": "The dip at the resonance is narrower than the drawn line, both flanks show at once from 7.93 to 9.24 MHz (lowest reading 3.99 mohm). Between them |Z| is computed: sqrt(ESR^2 + X^2) with the ESR of the light line and the reactance X on a straight line from flank to flank, so the lowest |Z| is the ESR."
+  },
+  "capacitance_vs_dc_bias": {
+   "x": "dc_bias_V",
+   "y": "capacitance_uF",
+   "points": [
+    [
+     0.02821,
+     0.9979
+    ],
+    [
+     0.2143,
+     0.9979
+    ],
+    [
+     0.4003,
+     0.9949
+    ],
+    [
+     0.5864,
+     0.9899
+    ],
+    [
+     0.7725,
+     0.984
+    ],
+    [
+     0.9585,
+     0.9731
+    ],
+    [
+     1.145,
+     0.9642
+    ],
+    [
+     1.331,
+     0.9514
+    ],
+    [
+     1.517,
+     0.9356
+    ],
+    [
+     1.703,
+     0.9187
+    ],
+    [
+     1.889,
+     0.9
+    ],
+    [
+     2.075,
+     0.8802
+    ],
+    [
+     2.261,
+     0.8594
+    ],
+    [
+     2.447,
+     0.8347
+    ],
+    [
+     2.633,
+     0.809
+    ],
+    [
+     2.819,
+     0.7645
+    ],
+    [
+     3.005,
+     0.717
+    ],
+    [
+     3.191,
+     0.6755
+    ],
+    [
+     3.377,
+     0.6369
+    ],
+    [
+     3.563,
+     0.6062
+    ],
+    [
+     3.75,
+     0.5736
+    ],
+    [
+     3.936,
+     0.5469
+    ],
+    [
+     4.122,
+     0.5232
+    ],
+    [
+     4.308,
+     0.5014
+    ],
+    [
+     4.494,
+     0.4806
+    ],
+    [
+     4.68,
+     0.4609
+    ],
+    [
+     4.866,
+     0.4441
+    ],
+    [
+     5.052,
+     0.4263
+    ],
+    [
+     5.238,
+     0.4124
+    ],
+    [
+     5.424,
+     0.3986
+    ],
+    [
+     5.61,
+     0.3847
+    ],
+    [
+     5.796,
+     0.3729
+    ],
+    [
+     5.982,
+     0.36
+    ],
+    [
+     6.168,
+     0.3501
+    ],
+    [
+     6.354,
+     0.3402
+    ],
+    [
+     6.541,
+     0.3303
+    ],
+    [
+     6.727,
+     0.3204
+    ],
+    [
+     6.913,
+     0.3135
+    ],
+    [
+     7.099,
+     0.3046
+    ],
+    [
+     7.285,
+     0.2977
+    ],
+    [
+     7.471,
+     0.2888
+    ],
+    [
+     7.657,
+     0.2829
+    ],
+    [
+     7.843,
+     0.2759
+    ],
+    [
+     8.029,
+     0.27
+    ],
+    [
+     8.215,
+     0.2631
+    ],
+    [
+     8.401,
+     0.2562
+    ],
+    [
+     8.587,
+     0.2522
+    ],
+    [
+     8.773,
+     0.2463
+    ],
+    [
+     8.959,
+     0.2403
+    ],
+    [
+     9.145,
+     0.2364
+    ],
+    [
+     9.332,
+     0.2314
+    ],
+    [
+     9.518,
+     0.2275
+    ],
+    [
+     9.704,
+     0.2225
+    ],
+    [
+     9.89,
+     0.2196
+    ]
+   ],
+   "cond": "simulated typical part; frequency, AC level and temperature not stated on the sheet",
+   "src": "spec",
+   "loc": "p. 2 \"Capacitance Change vs. DC Voltage Bias\"",
+   "method": "digitized",
+   "uncertainty": "+-0.003 uF (1.5 pixel)",
+   "note": "KEMET draws the change from the 0 V value in percent; converted to uF with the nominal 1 uF at 0 V. The curve carries one number of this part, 2.69 V at -20 %: the bias pictures of all KEMET class 2 ceramics are one shape stretched along the voltage axis. It is a simulation, not a measured curve."
+  },
+  "capacitance_vs_temperature": {
+   "x": "temperature_C",
+   "y": "capacitance_change_pct",
+   "points": [
+    [
+     -54.61,
+     2.55
+    ],
+    [
+     -51.98,
+     2.37
+    ],
+    [
+     -49.35,
+     2.3
+    ],
+    [
+     -46.72,
+     2.35
+    ],
+    [
+     -44.08,
+     2.51
+    ],
+    [
+     -41.45,
+     2.68
+    ],
+    [
+     -38.82,
+     2.88
+    ],
+    [
+     -36.19,
+     3.1
+    ],
+    [
+     -33.56,
+     3.28
+    ],
+    [
+     -30.92,
+     3.43
+    ],
+    [
+     -28.29,
+     3.56
+    ],
+    [
+     -25.66,
+     3.59
+    ],
+    [
+     -23.03,
+     3.59
+    ],
+    [
+     -20.4,
+     3.59
+    ],
+    [
+     -17.76,
+     3.52
+    ],
+    [
+     -15.13,
+     3.39
+    ],
+    [
+     -12.5,
+     3.25
+    ],
+    [
+     -9.869,
+     3.05
+    ],
+    [
+     -7.237,
+     2.83
+    ],
+    [
+     -4.606,
+     2.57
+    ],
+    [
+     -1.974,
+     2.33
+    ],
+    [
+     0.658,
+     2.06
+    ],
+    [
+     3.29,
+     1.76
+    ],
+    [
+     5.922,
+     1.53
+    ],
+    [
+     8.554,
+     1.25
+    ],
+    [
+     11.19,
+     0.996
+    ],
+    [
+     13.82,
+     0.758
+    ],
+    [
+     16.45,
+     0.557
+    ],
+    [
+     19.08,
+     0.356
+    ],
+    [
+     21.71,
+     0.173
+    ],
+    [
+     24.34,
+     0.03
+    ],
+    [
+     26.98,
+     -0.102
+    ],
+    [
+     29.61,
+     -0.212
+    ],
+    [
+     32.24,
+     -0.322
+    ],
+    [
+     34.87,
+     -0.413
+    ],
+    [
+     37.5,
+     -0.523
+    ],
+    [
+     40.14,
+     -0.633
+    ],
+    [
+     42.77,
+     -0.761
+    ],
+    [
+     45.4,
+     -0.889
+    ],
+    [
+     48.03,
+     -1.07
+    ],
+    [
+     50.66,
+     -1.31
+    ],
+    [
+     53.29,
+     -1.57
+    ],
+    [
+     55.93,
+     -1.91
+    ],
+    [
+     58.56,
+     -2.3
+    ],
+    [
+     61.19,
+     -2.79
+    ],
+    [
+     63.82,
+     -3.32
+    ],
+    [
+     66.45,
+     -3.95
+    ],
+    [
+     69.09,
+     -4.68
+    ],
+    [
+     71.72,
+     -5.48
+    ],
+    [
+     74.35,
+     -6.42
+    ],
+    [
+     76.98,
+     -7.39
+    ],
+    [
+     79.61,
+     -8.48
+    ],
+    [
+     82.25,
+     -9.62
+    ],
+    [
+     84.88,
+     -10.7
+    ],
+    [
+     85.17,
+     -10.7
+    ]
+   ],
+   "cond": "simulated typical part; frequency, AC level and temperature not stated on the sheet",
+   "src": "spec",
+   "loc": "p. 3 \"Capacitance Change vs. Temperature\"",
+   "method": "digitized",
+   "uncertainty": "+-0.055 percentage points (1.5 pixel)"
+  },
+  "capacitance_vs_ac_voltage": {
+   "x": "ac_rms_V",
+   "y": "capacitance_change_pct",
+   "points": [
+    [
+     0.007704,
+     -32.8
+    ],
+    [
+     0.05465,
+     -29.4
+    ],
+    [
+     0.1016,
+     -26.3
+    ],
+    [
+     0.1485,
+     -23.5
+    ],
+    [
+     0.1955,
+     -21.0
+    ],
+    [
+     0.2424,
+     -18.7
+    ],
+    [
+     0.2894,
+     -16.6
+    ],
+    [
+     0.3363,
+     -14.8
+    ],
+    [
+     0.3833,
+     -13.1
+    ],
+    [
+     0.4302,
+     -11.6
+    ],
+    [
+     0.4772,
+     -10.3
+    ],
+    [
+     0.5241,
+     -8.93
+    ],
+    [
+     0.571,
+     -7.7
+    ],
+    [
+     0.618,
+     -6.62
+    ],
+    [
+     0.6649,
+     -5.59
+    ],
+    [
+     0.7119,
+     -4.61
+    ],
+    [
+     0.7588,
+     -3.72
+    ],
+    [
+     0.8058,
+     -2.89
+    ],
+    [
+     0.8527,
+     -2.1
+    ],
+    [
+     0.8997,
+     -1.42
+    ],
+    [
+     0.9466,
+     -0.728
+    ],
+    [
+     0.9935,
+     -0.04
+    ],
+    [
+     1.04,
+     0.548
+    ],
+    [
+     1.087,
+     1.09
+    ],
+    [
+     1.134,
+     1.58
+    ],
+    [
+     1.181,
+     2.02
+    ],
+    [
+     1.228,
+     2.51
+    ],
+    [
+     1.275,
+     2.9
+    ],
+    [
+     1.322,
+     3.25
+    ],
+    [
+     1.369,
+     3.59
+    ],
+    [
+     1.416,
+     3.84
+    ],
+    [
+     1.463,
+     4.08
+    ],
+    [
+     1.51,
+     4.38
+    ],
+    [
+     1.557,
+     4.53
+    ],
+    [
+     1.604,
+     4.67
+    ],
+    [
+     1.651,
+     4.82
+    ],
+    [
+     1.698,
+     4.92
+    ],
+    [
+     1.745,
+     5.02
+    ],
+    [
+     1.792,
+     5.02
+    ],
+    [
+     1.839,
+     5.07
+    ],
+    [
+     1.885,
+     5.07
+    ],
+    [
+     1.932,
+     5.07
+    ],
+    [
+     1.979,
+     5.07
+    ],
+    [
+     2.026,
+     5.07
+    ],
+    [
+     2.073,
+     5.07
+    ],
+    [
+     2.12,
+     5.02
+    ],
+    [
+     2.167,
+     5.02
+    ],
+    [
+     2.214,
+     4.97
+    ],
+    [
+     2.261,
+     4.87
+    ],
+    [
+     2.308,
+     4.77
+    ],
+    [
+     2.355,
+     4.57
+    ],
+    [
+     2.402,
+     4.38
+    ],
+    [
+     2.449,
+     4.18
+    ],
+    [
+     2.496,
+     3.89
+    ]
+   ],
+   "cond": "simulated typical part; frequency not stated on the sheet; volts as on the axis \"Applied AC Voltage\", taken as rms",
+   "src": "spec",
+   "loc": "p. 3 \"Capacitance Change vs. AC Voltage\"",
+   "method": "digitized",
+   "uncertainty": "+-0.15 percentage points (1.5 pixel)"
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://ksim3.kemet.com/?pn=C0402C105K8PACTU",
+   "note": "K-SIM, the simulator behind the pictures; its numbers and models are served to a form (HTTP POST) and were not read."
+  }
+ ],
+ "gaps": [],
+ "notes": [
+  "The pictures are KEMET's simulations of a typical part, read by colour; compared with the numbers KEMET serves for C1206C106K3RACAUTO the reading is within 7 %, 1 to 2 % rms.",
+  "Generated by partgen_kemet.py."
+ ]
+}

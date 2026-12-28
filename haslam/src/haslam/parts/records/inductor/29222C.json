@@ -1,0 +1,139 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "29222C",
+ "manufacturer": "Murata",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "2.2 µH ±30 % shielded ferrite drum core power inductor (Murata 2900 series), 7.2 × 7.2 × 4 mm (height max), DCR 20 mΩ max, rated 5 A (25 % drop or 40 °C rise, whichever comes first); table values only.",
+ "family": "Murata 2900 series, shielded surface mount inductors, bobbin wound with integral shield",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://pim.murata.com/asset/pim4/inductor/KMP_2900_PDF_INDUCTOR",
+   "revision": "Murata 2900 series data sheet, KMP_2900C_D01",
+   "retrieved": "2026-12-25",
+   "sha256": "110e5e0c899a020230fc36e2002bc529f08ffe7d36502223d554056528ea7124"
+  }
+ ],
+ "package": {
+  "name": "7.2x7.2 (4 mm high, 29xxxC)",
+  "body_mm": [
+   7.2,
+   7.2,
+   4.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -2.3,
+    0,
+    2.6,
+    7.2
+   ],
+   [
+    2,
+    2.3,
+    0,
+    2.6,
+    7.2
+   ]
+  ],
+  "loc": "p. 1 Mechanical Dimensions: 7.2 mm max square, height 4.0 mm max (body_mm: all maximum) and recommended footprint; land pattern: two 2.6 × 7.2 mm pads, 7.2 mm overall, 2 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 2.2,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 29222C, Inductance",
+   "cond": "10 kHz, 0.1 V; no DC bias; tolerance ±30 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -30,
+   "max": 30,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 29222C, Inductance Min. - Max.",
+   "cond": "10 kHz, 0.1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 10,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 29222C, test condition of the inductance",
+   "cond": "0.1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.1,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 29222C, test condition of the inductance",
+   "cond": "rms not stated, at 10 kHz"
+  },
+  "dcr_mohm": {
+   "max": 20.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 29222C, DC Resistance Max.",
+   "cond": "measuring temperature not stated"
+  },
+  "rated_current_A": {
+   "max": 5.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 29222C, DC Current Max.",
+   "cond": "maximum DC current: the inductance falls to 75 % of its nominal value or the temperature rises by 40 °C, whichever is sooner, at 25 °C"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1, temperature ratings",
+   "cond": "operating free air temperature"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "src": "ds",
+   "loc": "p. 1, temperature ratings",
+   "cond": "operating free air temperature"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1, temperature ratings",
+   "cond": "storage"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives one rated current only (25 % drop or 40 °C rise, whichever comes first): rated_current_A."
+  },
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives one rated current only (25 % drop or 40 °C rise, whichever comes first): rated_current_A."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The sheet draws L against current for 1, 10, 100, 1000 µH only (p. 2)."
+  },
+  {
+   "key": "temperature_rise_vs_current",
+   "reason": "The sheet draws the temperature rise against current for 1, 10, 100, 1000 µH only (p. 2)."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

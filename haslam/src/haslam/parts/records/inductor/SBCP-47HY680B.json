@@ -1,0 +1,221 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SBCP-47HY680B",
+ "manufacturer": "KEMET",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "68 µH ±10 % unshielded NiZn ferrite drum core radial leaded inductor (KEMET SBCP-47HY), 5 × 5 × 7.5 mm (height max), DCR 397 mΩ max, Isat at 10 % drop 0.6 A, Irms at 20 °C rise 0.61 A, rated 0.6 A (definition not stated); saturation curve from the sheet.",
+ "family": "KEMET SBCP-47HY, SBCP coils, through-hole inductors, nickel-zinc ferrite drum core",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://content.kemet.com/datasheets/KEM_L9008_SBCP.pdf",
+   "revision": "KEMET L9008_SBCP, 3/12/2025",
+   "retrieved": "2026-12-25",
+   "sha256": "10ce0131b4e6ef1f7f3b08be47bae361f394201f0a1b448c2b6c727afa1fb15a"
+  }
+ ],
+ "package": {
+  "name": "radial (5 mm diameter, SBCP-47HY)",
+  "body_mm": [
+   5.0,
+   5.0,
+   7.5
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 2 Dimensions, SBCP-47HY: radial leaded, diameter 5 mm max, height 7.5 mm max, lead pitch 2.5 ±0.5 mm (body_mm: diameter twice, all maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 68.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row SBCP-47HY680B, Inductance at 10 kHz, 1 mA",
+   "cond": "10 kHz, 1 mA; no DC bias; tolerance ±10 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "src": "ds",
+   "loc": "p. 5, specification table, row SBCP-47HY680B, Inductance, tolerance",
+   "cond": "10 kHz, 1 mA"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 10,
+   "src": "ds",
+   "loc": "p. 5, specification table, row SBCP-47HY680B, test condition of the inductance",
+   "cond": "1 mA"
+  },
+  "dcr_mohm": {
+   "max": 397.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row SBCP-47HY680B, DC Resistance Maximum",
+   "cond": "measuring temperature not stated"
+  },
+  "isat_A": {
+   "typ": 0.6,
+   "src": "ds",
+   "loc": "p. 5, specification table, row SBCP-47HY680B, L - 10% (85 °C)",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, at 85 °C; column not marked typ or max"
+  },
+  "irms_A": {
+   "typ": 0.61,
+   "src": "ds",
+   "loc": "p. 5, specification table, row SBCP-47HY680B, Current (Reference Value) ΔT = 20 °C",
+   "cond": "DC current for a temperature rise of 20 °C, ambient temperature not stated; column not marked typ or max; test board not stated"
+  },
+  "rated_current_A": {
+   "max": 0.6,
+   "src": "ds",
+   "loc": "p. 5, specification table, row SBCP-47HY680B, Rated Current",
+   "cond": "rated current column of the table, its definition not stated"
+  },
+  "irms_40K_rise_A": {
+   "typ": 0.81,
+   "src": "ds",
+   "loc": "p. 5, specification table, row SBCP-47HY680B, Current (Reference Value) ΔT = 40 °C",
+   "cond": "DC current for a temperature rise of 40 °C, ambient temperature not stated; reference value"
+  },
+  "mass_g": {
+   "typ": 0.5,
+   "src": "ds",
+   "loc": "p. 5, specification table, row SBCP-47HY680B, Weight",
+   "cond": "column not marked typ or max"
+  },
+  "isat_10pct_A": {
+   "typ": 0.6,
+   "src": "ds",
+   "loc": "p. 5, specification table, row SBCP-47HY680B, L - 10% (85 °C)",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, at 85 °C; column not marked typ or max"
+  },
+  "irms_20K_rise_A": {
+   "typ": 0.61,
+   "src": "ds",
+   "loc": "p. 5, specification table, row SBCP-47HY680B, Current (Reference Value) ΔT = 20 °C",
+   "cond": "DC current for a temperature rise of 20 °C, ambient temperature not stated; column not marked typ or max; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 5, specification table, row SBCP-47HY680B, L - 10% (85 °C)"
+  },
+  "irms_rise_K": {
+   "typ": 20,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 5, specification table, row SBCP-47HY680B, Current (Reference Value) ΔT = 20 °C"
+  },
+  "temperature_min_C": {
+   "min": -20.0,
+   "src": "ds",
+   "loc": "p. 4 Performance Characteristics, including self-temperature rise",
+   "cond": "operating temperature"
+  },
+  "temperature_max_C": {
+   "max": 105.0,
+   "src": "ds",
+   "loc": "p. 4 Performance Characteristics, including self-temperature rise",
+   "cond": "operating temperature"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.6,
+     0.1
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, at 85 °C",
+   "src": "ds",
+   "loc": "p. 5, specification table, row SBCP-47HY680B, L - 10% (85 °C)",
+   "method": "table"
+  },
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     70.09
+    ],
+    [
+     0.5732,
+     69.68
+    ],
+    [
+     0.6318,
+     69.18
+    ],
+    [
+     0.6802,
+     68.24
+    ],
+    [
+     0.7293,
+     66.81
+    ],
+    [
+     0.7656,
+     65.42
+    ],
+    [
+     0.7853,
+     64.42
+    ],
+    [
+     0.807,
+     62.9
+    ],
+    [
+     0.8245,
+     60.98
+    ],
+    [
+     0.8456,
+     57.2
+    ],
+    [
+     0.909,
+     47.45
+    ]
+   ],
+   "cond": "DC bias; 10 kHz, 1 mA, 25 °C; the sheet does not mark the curves typical",
+   "src": "ds",
+   "loc": "p. 8, DC-Superposed Characteristics, SBCP-47HY, the curve labelled 68 µH",
+   "method": "digitized",
+   "uncertainty": "±0.66 µH and ±0.015 A: vector path, 0.6% of the length of each axis taken as the accuracy",
+   "note": "Curve ends at 0.909 A, 47.45 µH (32.3% below its own low-current value of 70.09 µH, which is +3.1% from nominal). 10 % below at 0.805 A. 20 % below at 0.853 A. 30 % below at 0.898 A. At the table's saturation current (0.6 A for 10 %, the column) the curve is 0.8% down. The table gives that current for 85 °C, the figure is measured at 25 °C."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives the leads, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

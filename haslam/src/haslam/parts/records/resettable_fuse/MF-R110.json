@@ -1,0 +1,261 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MF-R110",
+ "manufacturer": "Bourns",
+ "class": "resettable_fuse",
+ "status": "research record",
+ "summary": "MF-R110: resettable fuse, polymer PTC, 1.1 A hold, 30 V, Radial, 5.1 mm pitch.",
+ "family": "Bourns MF-R, radial leaded resettable fuse",
+ "variants": [
+  {
+   "mpn": "MF-R010",
+   "note": "own record"
+  },
+  {
+   "mpn": "MF-R050",
+   "note": "own record"
+  },
+  {
+   "mpn": "MF-R110",
+   "note": "this record"
+  },
+  {
+   "mpn": "MF-R250",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/mf-r.pdf",
+   "revision": "REV. AR, 09/26",
+   "retrieved": "2026-12-25",
+   "sha256": "d22f0f06c89097844c15e7b29d9aa5704334f4aa76778b6bc2b11aa0d7db2c72"
+  }
+ ],
+ "package": {
+  "name": "Radial, 5.1 mm pitch",
+  "body_mm": [
+   8.9,
+   3.1,
+   14.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 3 dimensions, largest body"
+ },
+ "params": {
+  "ihold_A": {
+   "typ": 1.1,
+   "cond": "23 C, still air",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "itrip_A": {
+   "typ": 2.2,
+   "cond": "23 C, still air",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "rated_V": {
+   "max": 30.0,
+   "cond": "DC",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "fault_max_A": {
+   "max": 40.0,
+   "cond": "at the rated voltage",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "resistance_mohm": {
+   "min": 100.0,
+   "max": 180.0,
+   "cond": "new part, 23 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "r1_mohm": {
+   "max": 270.0,
+   "cond": "1 h after a trip, 23 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "trip_at_A": {
+   "typ": 5.5,
+   "cond": "23 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "trip_s": {
+   "max": 6.6,
+   "cond": "at trip_at_A, 23 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "typ": 0.7,
+   "cond": "tripped, 23 C, still air",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "time_vs_current": {
+   "x": "I_A",
+   "y": "time_s",
+   "points": [
+    [
+     2.58,
+     965.5
+    ],
+    [
+     2.592,
+     848.2
+    ],
+    [
+     2.626,
+     598.1
+    ],
+    [
+     2.686,
+     359.2
+    ],
+    [
+     2.772,
+     194.9
+    ],
+    [
+     2.888,
+     101.4
+    ],
+    [
+     3.038,
+     53.63
+    ],
+    [
+     3.227,
+     30.6
+    ],
+    [
+     3.462,
+     19.99
+    ],
+    [
+     4.454,
+     7.402
+    ],
+    [
+     6.274,
+     2.292
+    ],
+    [
+     9.314,
+     0.6533
+    ],
+    [
+     14.02,
+     0.1886
+    ],
+    [
+     20.61,
+     0.06073
+    ],
+    [
+     28.45,
+     0.024
+    ],
+    [
+     35.51,
+     0.01282
+    ],
+    [
+     38.55,
+     0.01018
+    ]
+   ],
+   "cond": "typical, 23 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Typical Time to Trip at 23 C",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "ihold_vs_temperature": {
+   "x": "T_C",
+   "y": "ihold_A",
+   "points": [
+    [
+     -40,
+     1.6
+    ],
+    [
+     -20,
+     1.43
+    ],
+    [
+     0,
+     1.27
+    ],
+    [
+     23,
+     1.1
+    ],
+    [
+     40,
+     0.91
+    ],
+    [
+     50,
+     0.85
+    ],
+    [
+     60,
+     0.75
+    ],
+    [
+     70,
+     0.67
+    ],
+    [
+     85,
+     0.57
+    ]
+   ],
+   "cond": "still air",
+   "method": "table",
+   "loc": "p. 4 thermal derating table",
+   "src": "ds"
+  }
+ },
+ "gaps": [
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives lead pitch and diameter, no holes."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,433 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CBG160808U471T",
+ "manufacturer": "Fenghua",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Fenghua CBG multilayer chip ferrite bead, 470 ohm at 100 MHz, 0.2 A, 450 mohm maximum, 0603 (1608 metric)",
+ "family": "Fenghua CBG multilayer chip ferrite bead",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f4aa01f96a358be5dacb22bd45ce350c.pdf?productCode=C92619",
+   "retrieved": "2026-12-25",
+   "sha256": "50f94ce3df76024c1898669aff248d4b80d6b3d42c81bd11431d6f9af378b4c7",
+   "revision": "Fenghua \"Multilayer Chip Ferrite Beads\", CBG series, version A3 (2025-12-01), 26 pages (file of 2025-12)"
+  }
+ ],
+ "package": {
+  "name": "0603 (1608 metric)",
+  "body_mm": [
+   1.6,
+   0.8,
+   1.0
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "src": "sheet",
+  "loc": "p. 2 Dimension, type 160808; body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 352.5,
+   "typ": 470.0,
+   "max": 587.5,
+   "cond": "100 MHz, 50 mV, 15 °C to 35 °C",
+   "src": "sheet",
+   "loc": "p. 4 Electrical Characteristics, row CBG160808U471T"
+  },
+  "dcr_mohm": {
+   "max": 450.0,
+   "cond": "DC, 15 °C to 35 °C",
+   "src": "sheet",
+   "loc": "p. 4 Electrical Characteristics, row CBG160808U471T"
+  },
+  "rated_current_A": {
+   "max": 0.2,
+   "cond": "DC; surface temperature rise at most 40 °C, board not stated",
+   "src": "sheet",
+   "loc": "p. 4 Electrical Characteristics, row CBG160808U471T; meaning: p. 2 Rated current"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature, including the temperature rise of the surface",
+   "src": "sheet",
+   "loc": "Reliability Test Method, item 1 Operating Temperature Range"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, including the temperature rise of the surface",
+   "src": "sheet",
+   "loc": "Reliability Test Method, item 1 Operating Temperature Range"
+  },
+  "srf_MHz": {
+   "typ": 203.0,
+   "cond": "frequency of the largest |Z|, 668 ohm",
+   "src": "sheet",
+   "loc": "p. 20 figure CBG160808U471T, maximum of curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 % (flat maximum)"
+  },
+  "body_length_mm": {
+   "min": 1.4,
+   "typ": 1.6,
+   "max": 1.8,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 2 Dimension, type 160808"
+  },
+  "body_width_mm": {
+   "min": 0.6,
+   "typ": 0.8,
+   "max": 1.0,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 2 Dimension, type 160808"
+  },
+  "body_thickness_mm": {
+   "min": 0.6,
+   "typ": 0.8,
+   "max": 1.0,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 2 Dimension, type 160808"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     5.769,
+     32.1
+    ],
+    [
+     9.038,
+     50.4
+    ],
+    [
+     13.3,
+     75.9
+    ],
+    [
+     18.07,
+     108.0
+    ],
+    [
+     24.76,
+     154.0
+    ],
+    [
+     36.12,
+     222.0
+    ],
+    [
+     51.57,
+     298.0
+    ],
+    [
+     77.6,
+     408.0
+    ],
+    [
+     105.7,
+     507.0
+    ],
+    [
+     130.4,
+     578.0
+    ],
+    [
+     153.0,
+     625.0
+    ],
+    [
+     175.5,
+     655.0
+    ],
+    [
+     200.6,
+     668.0
+    ],
+    [
+     220.7,
+     664.0
+    ],
+    [
+     238.2,
+     653.0
+    ],
+    [
+     260.9,
+     630.0
+    ],
+    [
+     281.0,
+     604.0
+    ],
+    [
+     326.1,
+     540.0
+    ],
+    [
+     381.1,
+     465.0
+    ],
+    [
+     416.3,
+     424.0
+    ],
+    [
+     488.8,
+     355.0
+    ],
+    [
+     552.5,
+     310.0
+    ],
+    [
+     639.5,
+     263.0
+    ],
+    [
+     739.8,
+     225.0
+    ],
+    [
+     852.4,
+     194.0
+    ],
+    [
+     1000.0,
+     164.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 32 ohm not read",
+   "src": "sheet",
+   "loc": "p. 20 figure CBG160808U471T, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-8 ohm (1 % of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     26.76,
+     32.1
+    ],
+    [
+     36.12,
+     80.8
+    ],
+    [
+     44.13,
+     122.0
+    ],
+    [
+     63.09,
+     212.0
+    ],
+    [
+     76.23,
+     277.0
+    ],
+    [
+     87.81,
+     334.0
+    ],
+    [
+     108.2,
+     433.0
+    ],
+    [
+     124.1,
+     503.0
+    ],
+    [
+     140.4,
+     567.0
+    ],
+    [
+     160.5,
+     625.0
+    ],
+    [
+     178.0,
+     656.0
+    ],
+    [
+     195.6,
+     666.0
+    ],
+    [
+     210.7,
+     660.0
+    ],
+    [
+     225.7,
+     642.0
+    ],
+    [
+     243.3,
+     611.0
+    ],
+    [
+     260.9,
+     571.0
+    ],
+    [
+     281.0,
+     521.0
+    ],
+    [
+     300.9,
+     470.0
+    ],
+    [
+     338.5,
+     382.0
+    ],
+    [
+     373.7,
+     315.0
+    ],
+    [
+     428.9,
+     237.0
+    ],
+    [
+     491.0,
+     179.0
+    ],
+    [
+     588.5,
+     127.0
+    ],
+    [
+     664.6,
+     103.0
+    ],
+    [
+     815.0,
+     75.1
+    ],
+    [
+     1000.0,
+     57.4
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 32 ohm not read",
+   "src": "sheet",
+   "loc": "p. 20 figure CBG160808U471T, curve R",
+   "method": "digitized",
+   "uncertainty": "+-8 ohm (1 % of the axis)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     5.769,
+     32.1
+    ],
+    [
+     9.659,
+     54.0
+    ],
+    [
+     14.81,
+     85.5
+    ],
+    [
+     19.32,
+     116.0
+    ],
+    [
+     28.1,
+     171.0
+    ],
+    [
+     39.39,
+     219.0
+    ],
+    [
+     49.8,
+     249.0
+    ],
+    [
+     63.04,
+     277.0
+    ],
+    [
+     85.3,
+     297.0
+    ],
+    [
+     100.4,
+     290.0
+    ],
+    [
+     112.3,
+     273.0
+    ],
+    [
+     122.9,
+     252.0
+    ],
+    [
+     132.9,
+     224.0
+    ],
+    [
+     145.5,
+     182.0
+    ],
+    [
+     153.0,
+     154.0
+    ],
+    [
+     160.5,
+     123.0
+    ],
+    [
+     168.1,
+     90.5
+    ],
+    [
+     173.1,
+     68.0
+    ],
+    [
+     180.6,
+     34.1
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 32 ohm not read",
+   "src": "sheet",
+   "loc": "p. 20 figure CBG160808U471T, curve X",
+   "method": "digitized",
+   "uncertainty": "+-8 ohm (1 % of the axis)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R."
+  }
+ },
+ "gaps": [
+  {
+   "key": "lands_mm",
+   "reason": "the sheet recommends no land pattern"
+  },
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the sheet has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "The sheet prints the same curves for CBG160808U501T.",
+  "Generated by partgen_fenghua_bead.py."
+ ]
+}

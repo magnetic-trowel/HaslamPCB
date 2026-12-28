@@ -1,0 +1,172 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RLB0912-470KL",
+ "manufacturer": "Bourns",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "47 µH ±10 % unshielded ferrite drum core radial leaded inductor (Bourns RLB0912), 8.7 × 8.7 × 11 mm (height max), DCR 170 mΩ max, Isat at 10 % drop 1.7 A, Irms at 40 °C rise 1.5 A; table values only.",
+ "family": "Bourns RLB0912, RLB series radial lead inductors, ferrite drum core with shrink tube",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://izoteh.perm.ru/GoodsRes/105750_1876.pdf",
+   "revision": "Bourns RLB series data sheet, REV. 08/17, distributor copy",
+   "retrieved": "2026-12-25",
+   "sha256": "d8c966c31ad1130e855cce225688be2d907b8f5044d1e0d9c820a7b465988556"
+  }
+ ],
+ "package": {
+  "name": "radial (8.7 mm diameter, RLB0912)",
+  "body_mm": [
+   8.7,
+   8.7,
+   11.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 1 Product Dimensions, RLB0912: radial leaded, diameter 8.7 mm nominal, height 11.0 mm max, lead pitch 5.0 mm (body_mm: diameter twice, height maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 47.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row RLB0912-470KL, Inductance",
+   "cond": "1 kHz; no DC bias; tolerance ±10 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "src": "ds",
+   "loc": "p. 5, specification table, row RLB0912-470KL, Inductance, tolerance",
+   "cond": "1 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row RLB0912-470KL, test condition of the inductance",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 170.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row RLB0912-470KL, RDC max",
+   "cond": "measuring temperature not stated"
+  },
+  "isat_A": {
+   "typ": 1.7,
+   "src": "ds",
+   "loc": "p. 5, specification table, row RLB0912-470KL, Isat",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, ambient temperature not stated; typical"
+  },
+  "irms_A": {
+   "typ": 1.5,
+   "src": "ds",
+   "loc": "p. 5, specification table, row RLB0912-470KL, Irms",
+   "cond": "DC current for a temperature rise of 40 °C, ambient temperature not stated; typical; test board not stated"
+  },
+  "q_ratio": {
+   "typ": 40.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row RLB0912-470KL, Q",
+   "cond": "at 2520 kHz"
+  },
+  "q_test_frequency_kHz": {
+   "typ": 2520.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row RLB0912-470KL, Test Freq.",
+   "cond": "test frequency of q_ratio"
+  },
+  "srf_MHz": {
+   "min": 11.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row RLB0912-470KL, SRF min",
+   "cond": "self-resonant frequency; minimum"
+  },
+  "isat_10pct_A": {
+   "typ": 1.7,
+   "src": "ds",
+   "loc": "p. 5, specification table, row RLB0912-470KL, Isat",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, ambient temperature not stated; typical"
+  },
+  "irms_40K_rise_A": {
+   "typ": 1.5,
+   "src": "ds",
+   "loc": "p. 5, specification table, row RLB0912-470KL, Irms",
+   "cond": "DC current for a temperature rise of 40 °C, ambient temperature not stated; typical; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 5, specification table, row RLB0912-470KL, Isat"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 5, specification table, row RLB0912-470KL, Irms"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications",
+   "cond": "operating temperature"
+  },
+  "temperature_max_C": {
+   "max": 105.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications",
+   "cond": "operating temperature"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 105.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications",
+   "cond": "storage"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.7,
+     0.1
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, ambient temperature not stated",
+   "src": "ds",
+   "loc": "p. 5, specification table, row RLB0912-470KL, Isat",
+   "method": "table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "inductance_vs_current",
+   "reason": "The data sheet has no L against current figure. Known: the 10 % drop point of the table."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives the leads, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

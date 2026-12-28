@@ -1,0 +1,285 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DA2034-ALD",
+ "manufacturer": "Coilcraft",
+ "class": "transformer",
+ "status": "research record",
+ "summary": "Flyback transformer for capacitor chargers (LT3750, LT3751), ferrite (DA203x), turns 1:1:1:1:10, 10 µH, 10 A Isat, 1500 V between windings.",
+ "family": "Coilcraft DA203x, ferrite core, flyback transformer for capacitor chargers (LT3750, LT3751)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/88ef6a9b-3558-4004-8c5f-af97c95c7e8c/da2032.pdf",
+   "revision": "Document 510-1 Revised 03/07/25",
+   "retrieved": "2026-12-25",
+   "sha256": "494b8a5da118e5b95ac15df75a48ea974c129855b39bc93c1a03953c77fb9f92"
+  }
+ ],
+ "package": {
+  "name": "SMT-12 (30 x 20.57 mm with the leads, DA2034-AL)",
+  "lands_mm": [
+   [
+    "1",
+    -13.46,
+    -7.5,
+    3.3,
+    1.27
+   ],
+   [
+    "2",
+    -13.46,
+    -4.5,
+    3.3,
+    1.27
+   ],
+   [
+    "3",
+    -13.46,
+    -1.5,
+    3.3,
+    1.27
+   ],
+   [
+    "4",
+    -13.46,
+    1.5,
+    3.3,
+    1.27
+   ],
+   [
+    "5",
+    -13.46,
+    4.5,
+    3.3,
+    1.27
+   ],
+   [
+    "6",
+    -13.46,
+    7.5,
+    3.3,
+    1.27
+   ],
+   [
+    "12",
+    13.46,
+    -7.5,
+    3.3,
+    1.27
+   ],
+   [
+    "11",
+    13.46,
+    -4.5,
+    3.3,
+    1.27
+   ],
+   [
+    "10",
+    13.46,
+    -1.5,
+    3.3,
+    1.27
+   ],
+   [
+    "9",
+    13.46,
+    1.5,
+    3.3,
+    1.27
+   ],
+   [
+    "8",
+    13.46,
+    4.5,
+    3.3,
+    1.27
+   ],
+   [
+    "7",
+    13.46,
+    7.5,
+    3.3,
+    1.27
+   ]
+  ],
+  "pins": {
+   "1": "secondary start (dot)",
+   "2": "not connected in the schematic",
+   "3": "primary1 end",
+   "4": "primary2 end",
+   "5": "primary3 end",
+   "6": "primary4 end",
+   "7": "primary4 start (dot)",
+   "8": "primary3 start (dot)",
+   "9": "primary2 start (dot)",
+   "10": "primary1 start (dot)",
+   "11": "not connected in the schematic",
+   "12": "secondary end"
+  },
+  "src": "ds",
+  "loc": "p. 2 drawing DA2034-AL: 30 mm max over the leads x 20.57 mm max, height 11.43 mm max; land pattern: pads 3.3 x 1.27 mm, 23.62 mm between the columns, pitch 3 mm; pins as in the view from above"
+ },
+ "windings": {
+  "rows": [
+   [
+    "primary1",
+    "10",
+    "3",
+    1.0
+   ],
+   [
+    "primary2",
+    "9",
+    "4",
+    1.0
+   ],
+   [
+    "primary3",
+    "8",
+    "5",
+    1.0
+   ],
+   [
+    "primary4",
+    "7",
+    "6",
+    1.0
+   ],
+   [
+    "secondary",
+    "1",
+    "12",
+    10.0
+   ]
+  ],
+  "measured": [
+   "primary1"
+  ],
+  "dots": "printed",
+  "loc": "p. 1 schematic: primaries 10 to 3, 9 to 4, 8 to 5 and 7 to 6, secondary 1 to 12, dots at 10, 9, 8, 7 and 1",
+  "parallel": [
+   [
+    "primary1",
+    "primary2",
+    "primary3",
+    "primary4"
+   ]
+  ],
+  "src": "ds"
+ },
+ "params": {
+  "magnetizing_inductance_uH": {
+   "typ": 10.0,
+   "cond": "primary, 100 kHz, 0.1 Vrms, 0 Adc, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row DA2034-AL"
+  },
+  "leakage_inductance_uH": {
+   "max": 0.25,
+   "cond": "primary, all secondaries shorted",
+   "src": "ds",
+   "loc": "p. 1 table, row DA2034-AL"
+  },
+  "isolation_kV": {
+   "min": 1.5,
+   "cond": "Vrms, one minute, primary to secondary",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "isolation_capacitance_pF": {
+   "typ": 128.0,
+   "cond": "pin 3 to pin 1 with all other pins shorted, 100 kHz, 0.1 Vrms",
+   "src": "ds",
+   "loc": "p. 1 table, row DA2034-AL"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "ambient temperature; no limit of the part itself is given",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "magnetizing_inductance_at_isat_uH": {
+   "min": 9.0,
+   "cond": "primary, at the peak current Ipk (isat_A)",
+   "src": "ds",
+   "loc": "p. 1 table, row DA2034-AL"
+  },
+  "dcr_secondary_mohm": {
+   "max": 1750.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row DA2034-AL"
+  },
+  "isat_A": {
+   "min": 10.0,
+   "cond": "Ipk of the primary at the least input voltage; the inductance there is at least 90 % of the value without current",
+   "type": "one winding",
+   "src": "ds",
+   "loc": "p. 1 table, row DA2034-AL"
+  },
+  "dcr_primary1_mohm": {
+   "max": 72.0,
+   "cond": "one of the windings that go in parallel, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row DA2034-AL",
+   "method": "computed",
+   "note": "4 times the 18 mohm of the table, which is with the 4 windings in parallel as the sheet has them connected on the board"
+  },
+  "dcr_primary2_mohm": {
+   "max": 72.0,
+   "cond": "one of the windings that go in parallel, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row DA2034-AL",
+   "method": "computed",
+   "note": "4 times the 18 mohm of the table, which is with the 4 windings in parallel as the sheet has them connected on the board"
+  },
+  "dcr_primary3_mohm": {
+   "max": 72.0,
+   "cond": "one of the windings that go in parallel, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row DA2034-AL",
+   "method": "computed",
+   "note": "4 times the 18 mohm of the table, which is with the 4 windings in parallel as the sheet has them connected on the board"
+  },
+  "dcr_primary4_mohm": {
+   "max": 72.0,
+   "cond": "one of the windings that go in parallel, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row DA2034-AL",
+   "method": "computed",
+   "note": "4 times the 18 mohm of the table, which is with the 4 windings in parallel as the sheet has them connected on the board"
+  },
+  "magnetizing_inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "cond": "primary, 100 kHz, 0.1 Vrms, 0 Adc, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row DA2034-AL"
+  },
+  "isat_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1 table, row DA2034-AL"
+  }
+ },
+ "notes": [
+  "The isolation to the core is 750 Vrms (p. 1)."
+ ],
+ "gaps": [
+  {
+   "key": "package.body_mm",
+   "reason": "The sheet gives 30 mm max over the leads x 20.57 mm max and a height of 11.43 mm max, no length of the body without the leads."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

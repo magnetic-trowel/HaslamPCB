@@ -1,0 +1,3958 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "GRM155R71A104KA01",
+ "manufacturer": "Murata",
+ "class": "capacitor",
+ "status": "research record",
+ "summary": "Murata 0.1 uF +-10 % 10 V X7R MLCC in 0402 (1005M). Vendor curves and per-bias netlists from SimSurfing; lands from Murata's GRM land table.",
+ "family": "Murata GRM (1005M) X7R 10 V",
+ "sources": [
+  {
+   "id": "list",
+   "kind": "web",
+   "url": "https://ds.murata.co.jp/simsurfing_data/data/mlcc.zip",
+   "revision": "SimSurfing MLCC product list mlcc.csv inside mlcc.zip, as served 2026-12-22",
+   "retrieved": "2026-12-22",
+   "sha256": "bd61c359011486c078c602306955e56abd376539746c043adb1a23e4628d7030"
+  },
+  {
+   "id": "spec",
+   "kind": "datasheet",
+   "url": "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R71A104KA01-01A-EN_PDF_CERAMICCAPACITORSMD",
+   "revision": "Murata reference sheet GRM155R71A104KA01-01A (33 pages); printed: \"Product specifications in this catalog are as of Jun.16,2026\"",
+   "retrieved": "2026-12-24",
+   "sha256": "c416346770c487375635af86563aa5d421d017a6e209bf5f68e599b443e3728e"
+  },
+  {
+   "id": "tech",
+   "kind": "characterization",
+   "url": "https://ds.murata.co.jp/simserve/characteristics?ReqType=TechPDF&partnumber=GRM155R71A104KA01&techpdfname=technical_pdf_Capacitor01&lang=en",
+   "revision": "Murata \"Chip Multilayer Ceramic Capacitor Electrical Characteristics Data\" (generated PDF, 1 page); printed: \"Product specifications in this PDF are as of Dec. 2026\"",
+   "retrieved": "2026-12-24",
+   "sha256": "95abe3dfdc64cda37b312b06a0ff1378bf20291600e93d712726974318a7febd"
+  },
+  {
+   "id": "meas",
+   "kind": "application-note",
+   "url": "https://ds.murata.co.jp/simsurfing_data/pdf/en-us/mlcc/sim_mlcc_measuringcond_e.pdf",
+   "revision": "SimSurfing Multilayer Ceramic Capacitors Characteristics Viewer Measurement Conditions, September 2022",
+   "retrieved": "2026-12-24",
+   "sha256": "487b3281b6015f8c865d502c594e12f07cf0bccdeeefcd042cd068c6a0e51027"
+  },
+  {
+   "id": "ss_dcbias_abs",
+   "kind": "characterization",
+   "url": "https://ds.murata.co.jp/simserve/characteristics?callback=nothing&ReqType=Characteristics&ReqChara=%5B%7B%22partnumber%22%3A%22GRM155R71A104KA01%22%2C%22chara_type%22%3A%22c_dcbias_capacitance%22%2C%22parameter%22%3A%7B%22tc%22%3A%2225%22%2C%22ac%22%3A%221%22%7D%2C%22WorkInfo%22%3A%7B%22color%22%3A%22%23EA002A%22%2C%22graph_set_y_name%22%3A%22%22%7D%7D%5D&CallBack=&WorkInfo=0",
+   "retrieved": "2026-12-24",
+   "sha256": "05d836d8daf4d32b4e0db89bcde6d0a7f921f758e6e571d4eac80b32f4c7528e",
+   "revision": "SimSurfing characteristics service JSON, caption \"capacitance, 25.0degC, AC1Vrms\""
+  },
+  {
+   "id": "ss_dcbias_abs_ac0p01",
+   "kind": "characterization",
+   "url": "https://ds.murata.co.jp/simserve/characteristics?callback=nothing&ReqType=Characteristics&ReqChara=%5B%7B%22partnumber%22%3A%22GRM155R71A104KA01%22%2C%22chara_type%22%3A%22c_dcbias_capacitance%22%2C%22parameter%22%3A%7B%22tc%22%3A%2225%22%2C%22ac%22%3A%220.01%22%7D%2C%22WorkInfo%22%3A%7B%22color%22%3A%22%23EA002A%22%2C%22graph_set_y_name%22%3A%22%22%7D%7D%5D&CallBack=&WorkInfo=0",
+   "retrieved": "2026-12-24",
+   "sha256": "146e8713faf2e538f5d30208a1081604c7c441ff4082940fe29c820419551cbc",
+   "revision": "SimSurfing characteristics service JSON, caption \"capacitance, 25.0degC, AC0.01Vrms\""
+  },
+  {
+   "id": "ss_dcbias_abs_ac0p01_85C",
+   "kind": "characterization",
+   "url": "https://ds.murata.co.jp/simserve/characteristics?callback=nothing&ReqType=Characteristics&ReqChara=%5B%7B%22partnumber%22%3A%22GRM155R71A104KA01%22%2C%22chara_type%22%3A%22c_dcbias_capacitance%22%2C%22parameter%22%3A%7B%22tc%22%3A%2285%22%2C%22ac%22%3A%220.01%22%7D%2C%22WorkInfo%22%3A%7B%22color%22%3A%22%23EA002A%22%2C%22graph_set_y_name%22%3A%22%22%7D%7D%5D&CallBack=&WorkInfo=0",
+   "retrieved": "2026-12-24",
+   "sha256": "f8b8832bc9a69ab05e9da9d1e89813d7aaac219d84616ca2297bf15d0ef0242e",
+   "revision": "SimSurfing characteristics service JSON, caption \"capacitance, 85.0degC, AC0.01Vrms\""
+  },
+  {
+   "id": "ss_temp_abs",
+   "kind": "characterization",
+   "url": "https://ds.murata.co.jp/simserve/characteristics?callback=nothing&ReqType=Characteristics&ReqChara=%5B%7B%22partnumber%22%3A%22GRM155R71A104KA01%22%2C%22chara_type%22%3A%22c_temp_capacitance%22%2C%22parameter%22%3A%7B%22dc%22%3A%220%22%2C%22ac%22%3A%220.1%22%7D%2C%22WorkInfo%22%3A%7B%22color%22%3A%22%23EA002A%22%2C%22graph_set_y_name%22%3A%22%22%7D%7D%5D&CallBack=&WorkInfo=0",
+   "retrieved": "2026-12-24",
+   "sha256": "fa4816af3cfcd476c777d83254a315d1bdbea4a93a6829394370155ebfadba4f",
+   "revision": "SimSurfing characteristics service JSON, caption \"capacitance, DC0.0V, AC0.1Vrms\""
+  },
+  {
+   "id": "ss_temp_abs_dc5",
+   "kind": "characterization",
+   "url": "https://ds.murata.co.jp/simserve/characteristics?callback=nothing&ReqType=Characteristics&ReqChara=%5B%7B%22partnumber%22%3A%22GRM155R71A104KA01%22%2C%22chara_type%22%3A%22c_temp_capacitance%22%2C%22parameter%22%3A%7B%22dc%22%3A%225%22%2C%22ac%22%3A%220.1%22%7D%2C%22WorkInfo%22%3A%7B%22color%22%3A%22%23EA002A%22%2C%22graph_set_y_name%22%3A%22%22%7D%7D%5D&CallBack=&WorkInfo=0",
+   "retrieved": "2026-12-24",
+   "sha256": "0a25860d10b6b2b068b5aab84c45c1a4fa13ead5f651d0c75f9860769daa1956",
+   "revision": "SimSurfing characteristics service JSON, caption \"capacitance, DC5.0V, AC0.1Vrms\""
+  },
+  {
+   "id": "ss_temprise",
+   "kind": "characterization",
+   "url": "https://ds.murata.co.jp/simserve/characteristics?callback=nothing&ReqType=Characteristics&ReqChara=%5B%7B%22partnumber%22%3A%22GRM155R71A104KA01%22%2C%22chara_type%22%3A%22temp_rise%22%2C%22parameter%22%3A%7B%7D%2C%22WorkInfo%22%3A%7B%22color%22%3A%22%23EA002A%22%2C%22graph_set_y_name%22%3A%22%22%7D%7D%5D&CallBack=&WorkInfo=0",
+   "retrieved": "2026-12-24",
+   "sha256": "f099fad7d06bc99b46caf9942ab97a4a25e295a09bdd1f616c3326f042e22953",
+   "revision": "SimSurfing characteristics service JSON, caption \"500kHz; 1MHz\""
+  },
+  {
+   "id": "net_dc0",
+   "kind": "model",
+   "url": "https://ds.murata.co.jp/simserve/characteristics?ReqType=GetNetList&partnumbers=GRM155R71A104KA01&dc=0&tc=25",
+   "revision": "Murata SPICE netlist GRM155R71A104KA01_DC0V_25degC.mod, \"Data Generated on Feb 4, 2025\"",
+   "retrieved": "2026-12-24",
+   "sha256": "3a1b621b98148f7ea844616ab1f55c4faed6b5ed46522853a3845905a4f60a29"
+  },
+  {
+   "id": "ss_z_dc0",
+   "kind": "characterization",
+   "url": "https://ds.murata.co.jp/simserve/characteristics?callback=nothing&ReqType=Characteristics&ReqChara=%5B%7B%22partnumber%22%3A%22GRM155R71A104KA01%22%2C%22chara_type%22%3A%22z%22%2C%22parameter%22%3A%7B%22dc%22%3A%220%22%2C%22tc%22%3A%2225%22%2C%22form%22%3A%22series%22%2C%22modeltype%22%3A%22precise%22%7D%2C%22WorkInfo%22%3A%7B%22color%22%3A%22%23EA002A%22%2C%22graph_set_y_name%22%3A%22%22%7D%7D%5D&CallBack=&WorkInfo=0",
+   "retrieved": "2026-12-24",
+   "sha256": "56514513aae41eed1617774e36d64c7cfc21c057288c9856aa3412ebc96adacf",
+   "revision": "SimSurfing characteristics service JSON, caption \"DC0V,25degC\""
+  },
+  {
+   "id": "ss_r_dc0",
+   "kind": "characterization",
+   "url": "https://ds.murata.co.jp/simserve/characteristics?callback=nothing&ReqType=Characteristics&ReqChara=%5B%7B%22partnumber%22%3A%22GRM155R71A104KA01%22%2C%22chara_type%22%3A%22r%22%2C%22parameter%22%3A%7B%22dc%22%3A%220%22%2C%22tc%22%3A%2225%22%2C%22form%22%3A%22series%22%2C%22modeltype%22%3A%22precise%22%7D%2C%22WorkInfo%22%3A%7B%22color%22%3A%22%23EA002A%22%2C%22graph_set_y_name%22%3A%22%22%7D%7D%5D&CallBack=&WorkInfo=0",
+   "retrieved": "2026-12-24",
+   "sha256": "42c6a5b5e2e3fb14fb639bbb2d667569b2b0b571626945a0c734c75a9fd4a901",
+   "revision": "SimSurfing characteristics service JSON, caption \"DC0V,25degC\""
+  },
+  {
+   "id": "net_dc3p3",
+   "kind": "model",
+   "url": "https://ds.murata.co.jp/simserve/characteristics?ReqType=GetNetList&partnumbers=GRM155R71A104KA01&dc=3.3&tc=25",
+   "revision": "Murata SPICE netlist GRM155R71A104KA01_DC3V3_25degC.mod, \"Data Generated on Feb 4, 2025\"",
+   "retrieved": "2026-12-24",
+   "sha256": "69a26b9ba1f3d6502d8c0c94e6e50076c9b6bc139c0c940b5a36f7f0fb10ae2e"
+  },
+  {
+   "id": "net_dc5",
+   "kind": "model",
+   "url": "https://ds.murata.co.jp/simserve/characteristics?ReqType=GetNetList&partnumbers=GRM155R71A104KA01&dc=5&tc=25",
+   "revision": "Murata SPICE netlist GRM155R71A104KA01_DC5V_25degC.mod, \"Data Generated on Feb 4, 2025\"",
+   "retrieved": "2026-12-24",
+   "sha256": "a1459cc85daab2bbac15a31a27ded9302a1949f688926585e877ea2c94dc90d7"
+  }
+ ],
+ "package": {
+  "name": "0402 (1005 metric)",
+  "body_mm": [
+   1.0,
+   0.5,
+   0.55
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.4,
+    0,
+    0.4,
+    0.5
+   ],
+   [
+    2,
+    0.4,
+    0,
+    0.4,
+    0.5
+   ]
+  ],
+  "src": "spec",
+  "loc": "p. 27 \"2. Land Dimensions\" Table 2 Reflow Soldering Method, row 1.0×0.5 (within +/-0.10): a 0.3 to 0.5, b 0.35 to 0.45, c 0.4 to 0.6 mm; mid values; a = gap between lands, b = land length along L, c = land width; centre x = (a + b)/2; body height: the maximum"
+ },
+ "params": {
+  "capacitance_uF": {
+   "min": 0.09,
+   "typ": 0.1,
+   "max": 0.11,
+   "cond": "1kHz / 1Vrms, 25 C",
+   "src": "tech",
+   "loc": "section 2 \"Capacitance, D.F. and I.R.\""
+  },
+  "capacitance_tolerance_pct": {
+   "min": -10.0,
+   "max": 10.0,
+   "cond": "1kHz / 1Vrms",
+   "src": "list",
+   "loc": "mlcc.csv column tolerance"
+  },
+  "rated_V": {
+   "max": 10.0,
+   "cond": "rated DC voltage; with AC superimposed, V(peak-to-peak) or V(zero-to-peak), whichever is larger, within rating",
+   "src": "tech",
+   "loc": "header row \"Rated Volt.\"; mlcc.csv column rvol"
+  },
+  "endurance_test_voltage_pct": {
+   "typ": 200,
+   "cond": "durability (high-temperature load) test voltage as % of rated, at maximum operating temperature",
+   "src": "tech",
+   "loc": "header row \"Durability (%Rated Volt.)\""
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature, X7R",
+   "src": "list",
+   "loc": "mlcc.csv columns opetemp-min, tempchar"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, X7R",
+   "src": "list",
+   "loc": "mlcc.csv column opetemp-max"
+  },
+  "capacitance_temperature_change_pct": {
+   "min": -15,
+   "max": 15,
+   "cond": "X7R over its temperature range, no DC bias, reference 25 C",
+   "src": "spec",
+   "loc": "p. 2 \"Rated Value\" (Temp. coeff. or Cap. Change)"
+  },
+  "dissipation_factor_fraction": {
+   "max": 0.035,
+   "cond": "1kHz / 1Vrms",
+   "src": "tech",
+   "loc": "section 2 \"D.F.\""
+  },
+  "insulation_resistance_Mohm": {
+   "min": 5000.0,
+   "cond": "10.0V, 120s",
+   "src": "tech",
+   "loc": "section 2 \"I.R.\""
+  },
+  "srf_MHz": {
+   "typ": 27.8,
+   "cond": "self-resonant frequency, 0 V, 25 C (Murata list value)",
+   "src": "list",
+   "loc": "mlcc.csv column SRF(MHz)"
+  },
+  "capacitance_bias_3p3V_uF": {
+   "typ": 0.09692,
+   "src": "ss_dcbias_abs",
+   "method": "vendor-data",
+   "cond": "3.3 V DC, 25 C, 1kHz, 1 Vrms (catalogue condition)",
+   "loc": "C-DC bias (capacitance) curve, linear interpolation between vendor points"
+  },
+  "capacitance_bias_5V_uF": {
+   "typ": 0.09295,
+   "src": "ss_dcbias_abs",
+   "method": "vendor-data",
+   "cond": "5 V DC, 25 C, 1kHz, 1 Vrms (catalogue condition)",
+   "loc": "C-DC bias (capacitance) curve, linear interpolation between vendor points"
+  },
+  "capacitance_bias_9V_uF": {
+   "typ": 0.07946,
+   "src": "ss_dcbias_abs",
+   "method": "vendor-data",
+   "cond": "9 V DC, 25 C, 1kHz, 1 Vrms (catalogue condition)",
+   "loc": "C-DC bias (capacitance) curve, linear interpolation between vendor points"
+  },
+  "capacitance_bias_0V_smallsignal_uF": {
+   "typ": 0.09293,
+   "src": "ss_dcbias_abs_ac0p01",
+   "method": "vendor-data",
+   "cond": "0 V DC, 25 C, AC 0.01 Vrms (small signal)",
+   "loc": "C-DC bias (capacitance) curve, linear interpolation between vendor points"
+  },
+  "capacitance_bias_3p3V_smallsignal_uF": {
+   "typ": 0.09091,
+   "src": "ss_dcbias_abs_ac0p01",
+   "method": "vendor-data",
+   "cond": "3.3 V DC, 25 C, AC 0.01 Vrms (small signal)",
+   "loc": "C-DC bias (capacitance) curve, linear interpolation between vendor points"
+  },
+  "capacitance_bias_5V_smallsignal_uF": {
+   "typ": 0.0878,
+   "src": "ss_dcbias_abs_ac0p01",
+   "method": "vendor-data",
+   "cond": "5 V DC, 25 C, AC 0.01 Vrms (small signal)",
+   "loc": "C-DC bias (capacitance) curve, linear interpolation between vendor points"
+  },
+  "capacitance_bias_9V_smallsignal_uF": {
+   "typ": 0.0755,
+   "src": "ss_dcbias_abs_ac0p01",
+   "method": "vendor-data",
+   "cond": "9 V DC, 25 C, AC 0.01 Vrms (small signal)",
+   "loc": "C-DC bias (capacitance) curve, linear interpolation between vendor points"
+  },
+  "ripple_current_20K_500kHz_A": {
+   "typ": 0.884,
+   "cond": "500kHz sine ripple, DC bias 50 % of rated (5 V), base temperature 25 +- 3 C, part on a glass-epoxy board in an acrylic box, surface temperature by infrared thermometer (meas p. 12)",
+   "src": "ss_temprise",
+   "loc": "temperature rise vs ripple current, 500kHz curve, linear interpolation at 20 K",
+   "method": "computed"
+  },
+  "ripple_current_20K_1MHz_A": {
+   "typ": 1.2,
+   "cond": "1MHz sine ripple, DC bias 50 % of rated (5 V), base temperature 25 +- 3 C, part on a glass-epoxy board in an acrylic box, surface temperature by infrared thermometer (meas p. 12)",
+   "src": "ss_temprise",
+   "loc": "temperature rise vs ripple current, 1MHz curve, linear interpolation at 20 K",
+   "method": "computed"
+  },
+  "temperature_rise_max_K": {
+   "max": 20,
+   "cond": "Murata recommendation for self-heating by ripple current (no ripple-current rating is guaranteed)",
+   "src": "meas",
+   "loc": "p. 11 section 5"
+  },
+  "srf_model_MHz": {
+   "typ": 27.3,
+   "cond": "frequency of minimum |Z| (22.9 mohm), 0 V DC, 25 C, component only",
+   "src": "net_dc0",
+   "loc": "argmin |Z| on 5001 log-spaced points 10 kHz-1 GHz from the netlist",
+   "method": "model"
+  },
+  "esr_400kHz_mohm": {
+   "typ": 54.06,
+   "cond": "400 kHz, 0 V DC, 25 C",
+   "src": "net_dc0",
+   "loc": "Re Z of netlist",
+   "method": "model"
+  },
+  "esr_500kHz_mohm": {
+   "typ": 47.27,
+   "cond": "500 kHz, 0 V DC, 25 C",
+   "src": "net_dc0",
+   "loc": "Re Z of netlist",
+   "method": "model"
+  },
+  "esr_600kHz_mohm": {
+   "typ": 42.87,
+   "cond": "600 kHz, 0 V DC, 25 C",
+   "src": "net_dc0",
+   "loc": "Re Z of netlist",
+   "method": "model"
+  },
+  "esr_1MHz_mohm": {
+   "typ": 34.21,
+   "cond": "1000 kHz, 0 V DC, 25 C",
+   "src": "net_dc0",
+   "loc": "Re Z of netlist",
+   "method": "model"
+  },
+  "esr_2MHz_mohm": {
+   "typ": 25.82,
+   "cond": "2000 kHz, 0 V DC, 25 C",
+   "src": "net_dc0",
+   "loc": "Re Z of netlist",
+   "method": "model"
+  },
+  "esl_nH": {
+   "typ": 0.354,
+   "src": "net_dc0",
+   "method": "computed",
+   "cond": "series inductance just above resonance, 0 V, 25 C, component only (Murata removes land pattern and via holes, meas p. 4): L = (Im Z + 1/(2 pi f C))/(2 pi f), median of the 3 curve points from 36.5 to 48.7 MHz (0.347 to 0.36 nH), C = 0.0878 uF from the same curve at 0.2 to 0.5 x SRF; 1/(2 pi sqrt(L C)) = 28.5 MHz against the SRF of 27.3 MHz",
+   "loc": "computed from impedance_vs_frequency and esr_vs_frequency, Im Z = sqrt(|Z|^2 - ESR^2)"
+  },
+  "esl_100MHz_nH": {
+   "typ": 0.265,
+   "src": "net_dc0",
+   "method": "computed",
+   "loc": "computed from impedance_vs_frequency and esr_vs_frequency, Im Z = sqrt(|Z|^2 - ESR^2)",
+   "cond": "series inductance at 100 MHz, 0 V, 25 C, component only (Murata removes land pattern and via holes, meas p. 4): (Im Z + 1/(2 pi f C))/(2 pi f) with C = 0.0878 uF"
+  },
+  "srf_model_dc3p3V_MHz": {
+   "typ": 27.8,
+   "cond": "frequency of minimum |Z| (23.1 mohm), 3.3 V DC, 25 C, component only",
+   "src": "net_dc3p3",
+   "loc": "argmin |Z| on 5001 log-spaced points 10 kHz-1 GHz from the netlist",
+   "method": "model"
+  },
+  "esr_500kHz_dc3p3V_mohm": {
+   "typ": 54.54,
+   "cond": "500 kHz, 3.3 V DC, 25 C",
+   "src": "net_dc3p3",
+   "loc": "Re Z of netlist",
+   "method": "model"
+  },
+  "srf_model_dc5V_MHz": {
+   "typ": 28.4,
+   "cond": "frequency of minimum |Z| (23.2 mohm), 5 V DC, 25 C, component only",
+   "src": "net_dc5",
+   "loc": "argmin |Z| on 5001 log-spaced points 10 kHz-1 GHz from the netlist",
+   "method": "model"
+  },
+  "esr_500kHz_dc5V_mohm": {
+   "typ": 57.36,
+   "cond": "500 kHz, 5 V DC, 25 C",
+   "src": "net_dc5",
+   "loc": "Re Z of netlist",
+   "method": "model"
+  },
+  "body_length_mm": {
+   "min": 0.95,
+   "typ": 1.0,
+   "max": 1.05,
+   "cond": "",
+   "src": "tech",
+   "loc": "section 1 Dimension"
+  },
+  "body_width_mm": {
+   "min": 0.45,
+   "typ": 0.5,
+   "max": 0.55,
+   "cond": "",
+   "src": "tech",
+   "loc": "section 1 Dimension"
+  },
+  "body_thickness_mm": {
+   "min": 0.45,
+   "typ": 0.5,
+   "max": 0.55,
+   "cond": "",
+   "src": "tech",
+   "loc": "section 1 Dimension"
+  },
+  "land_gap_a_mm": {
+   "min": 0.3,
+   "max": 0.5,
+   "cond": "reflow soldering, chip 1.0×0.5 (within +/-0.10)",
+   "src": "spec",
+   "loc": "p. 27 Table 2 Reflow Soldering Method"
+  },
+  "land_length_b_mm": {
+   "min": 0.35,
+   "max": 0.45,
+   "cond": "reflow soldering, chip 1.0×0.5 (within +/-0.10)",
+   "src": "spec",
+   "loc": "p. 27 Table 2 Reflow Soldering Method"
+  },
+  "land_width_c_mm": {
+   "min": 0.4,
+   "max": 0.6,
+   "cond": "reflow soldering, chip 1.0×0.5 (within +/-0.10)",
+   "src": "spec",
+   "loc": "p. 27 Table 2 Reflow Soldering Method"
+  }
+ },
+ "curves": {
+  "capacitance_vs_dc_bias": {
+   "x": "dc_bias_V",
+   "y": "capacitance_uF",
+   "points": [
+    [
+     0.0,
+     0.0993
+    ],
+    [
+     0.2,
+     0.09941
+    ],
+    [
+     0.4,
+     0.09949
+    ],
+    [
+     0.6,
+     0.09953
+    ],
+    [
+     0.8,
+     0.09953
+    ],
+    [
+     1.0,
+     0.0995
+    ],
+    [
+     1.2,
+     0.09944
+    ],
+    [
+     1.4,
+     0.09934
+    ],
+    [
+     1.6,
+     0.09921
+    ],
+    [
+     1.8,
+     0.09904
+    ],
+    [
+     2.0,
+     0.09885
+    ],
+    [
+     2.2,
+     0.09863
+    ],
+    [
+     2.4,
+     0.09838
+    ],
+    [
+     2.6,
+     0.0981
+    ],
+    [
+     2.8,
+     0.09779
+    ],
+    [
+     3.0,
+     0.09746
+    ],
+    [
+     3.2,
+     0.09711
+    ],
+    [
+     3.4,
+     0.09673
+    ],
+    [
+     3.6,
+     0.09633
+    ],
+    [
+     3.8,
+     0.0959
+    ],
+    [
+     4.0,
+     0.09546
+    ],
+    [
+     4.2,
+     0.09499
+    ],
+    [
+     4.4,
+     0.09451
+    ],
+    [
+     4.6,
+     0.09401
+    ],
+    [
+     4.8,
+     0.09349
+    ],
+    [
+     5.0,
+     0.09295
+    ],
+    [
+     5.2,
+     0.09239
+    ],
+    [
+     5.4,
+     0.09182
+    ],
+    [
+     5.6,
+     0.09124
+    ],
+    [
+     5.8,
+     0.09064
+    ],
+    [
+     6.0,
+     0.09002
+    ],
+    [
+     6.2,
+     0.0894
+    ],
+    [
+     6.4,
+     0.08876
+    ],
+    [
+     6.6,
+     0.0881
+    ],
+    [
+     6.8,
+     0.08744
+    ],
+    [
+     7.0,
+     0.08676
+    ],
+    [
+     7.2,
+     0.08608
+    ],
+    [
+     7.4,
+     0.08538
+    ],
+    [
+     7.6,
+     0.08467
+    ],
+    [
+     7.8,
+     0.08396
+    ],
+    [
+     8.0,
+     0.08323
+    ],
+    [
+     8.2,
+     0.08249
+    ],
+    [
+     8.4,
+     0.08175
+    ],
+    [
+     8.6,
+     0.081
+    ],
+    [
+     8.8,
+     0.08023
+    ],
+    [
+     9.0,
+     0.07946
+    ],
+    [
+     9.2,
+     0.07869
+    ],
+    [
+     9.4,
+     0.0779
+    ],
+    [
+     9.6,
+     0.07711
+    ],
+    [
+     9.8,
+     0.07631
+    ],
+    [
+     10.0,
+     0.07551
+    ]
+   ],
+   "cond": "25 C, 1kHz, 1 Vrms, bias applied 60 s (LCR meter, meas p. 8)",
+   "src": "ss_dcbias_abs",
+   "loc": "SimSurfing C-DC bias (capacitance), every 4th vendor point",
+   "method": "vendor-data"
+  },
+  "capacitance_vs_dc_bias_ac10mV": {
+   "x": "dc_bias_V",
+   "y": "capacitance_uF",
+   "points": [
+    [
+     0.0,
+     0.09293
+    ],
+    [
+     0.2,
+     0.09317
+    ],
+    [
+     0.4,
+     0.09329
+    ],
+    [
+     0.6,
+     0.09334
+    ],
+    [
+     0.8,
+     0.09332
+    ],
+    [
+     1.0,
+     0.09325
+    ],
+    [
+     1.2,
+     0.09315
+    ],
+    [
+     1.4,
+     0.09301
+    ],
+    [
+     1.6,
+     0.09285
+    ],
+    [
+     1.8,
+     0.09267
+    ],
+    [
+     2.0,
+     0.09248
+    ],
+    [
+     2.2,
+     0.09227
+    ],
+    [
+     2.4,
+     0.09205
+    ],
+    [
+     2.6,
+     0.09182
+    ],
+    [
+     2.8,
+     0.09158
+    ],
+    [
+     3.0,
+     0.09132
+    ],
+    [
+     3.2,
+     0.09105
+    ],
+    [
+     3.4,
+     0.09076
+    ],
+    [
+     3.6,
+     0.09046
+    ],
+    [
+     3.8,
+     0.09014
+    ],
+    [
+     4.0,
+     0.0898
+    ],
+    [
+     4.2,
+     0.08944
+    ],
+    [
+     4.4,
+     0.08906
+    ],
+    [
+     4.6,
+     0.08866
+    ],
+    [
+     4.8,
+     0.08824
+    ],
+    [
+     5.0,
+     0.0878
+    ],
+    [
+     5.2,
+     0.08734
+    ],
+    [
+     5.4,
+     0.08685
+    ],
+    [
+     5.6,
+     0.08634
+    ],
+    [
+     5.8,
+     0.08581
+    ],
+    [
+     6.0,
+     0.08527
+    ],
+    [
+     6.2,
+     0.0847
+    ],
+    [
+     6.4,
+     0.08411
+    ],
+    [
+     6.6,
+     0.08351
+    ],
+    [
+     6.8,
+     0.08289
+    ],
+    [
+     7.0,
+     0.08225
+    ],
+    [
+     7.2,
+     0.08161
+    ],
+    [
+     7.4,
+     0.08095
+    ],
+    [
+     7.6,
+     0.08028
+    ],
+    [
+     7.8,
+     0.0796
+    ],
+    [
+     8.0,
+     0.07892
+    ],
+    [
+     8.2,
+     0.07824
+    ],
+    [
+     8.4,
+     0.07755
+    ],
+    [
+     8.6,
+     0.07687
+    ],
+    [
+     8.8,
+     0.07618
+    ],
+    [
+     9.0,
+     0.0755
+    ],
+    [
+     9.2,
+     0.07483
+    ],
+    [
+     9.4,
+     0.07417
+    ],
+    [
+     9.6,
+     0.07351
+    ],
+    [
+     9.8,
+     0.07287
+    ],
+    [
+     10.0,
+     0.07225
+    ]
+   ],
+   "cond": "25 C, AC 0.01 Vrms (small signal)",
+   "src": "ss_dcbias_abs_ac0p01",
+   "loc": "SimSurfing C-DC bias (capacitance), every 4th vendor point",
+   "method": "vendor-data"
+  },
+  "capacitance_vs_dc_bias_ac10mV_85C": {
+   "x": "dc_bias_V",
+   "y": "capacitance_uF",
+   "points": [
+    [
+     0.0,
+     0.08842
+    ],
+    [
+     0.2,
+     0.08815
+    ],
+    [
+     0.4,
+     0.08792
+    ],
+    [
+     0.6,
+     0.0877
+    ],
+    [
+     0.8,
+     0.08751
+    ],
+    [
+     1.0,
+     0.08732
+    ],
+    [
+     1.2,
+     0.08715
+    ],
+    [
+     1.4,
+     0.08697
+    ],
+    [
+     1.6,
+     0.08679
+    ],
+    [
+     1.8,
+     0.08661
+    ],
+    [
+     2.0,
+     0.08642
+    ],
+    [
+     2.2,
+     0.08621
+    ],
+    [
+     2.4,
+     0.08599
+    ],
+    [
+     2.6,
+     0.08574
+    ],
+    [
+     2.8,
+     0.08548
+    ],
+    [
+     3.0,
+     0.08519
+    ],
+    [
+     3.2,
+     0.08488
+    ],
+    [
+     3.4,
+     0.08454
+    ],
+    [
+     3.6,
+     0.08417
+    ],
+    [
+     3.8,
+     0.08378
+    ],
+    [
+     4.0,
+     0.08335
+    ],
+    [
+     4.2,
+     0.0829
+    ],
+    [
+     4.4,
+     0.08241
+    ],
+    [
+     4.6,
+     0.0819
+    ],
+    [
+     4.8,
+     0.08136
+    ],
+    [
+     5.0,
+     0.08079
+    ],
+    [
+     5.2,
+     0.08019
+    ],
+    [
+     5.4,
+     0.07957
+    ],
+    [
+     5.6,
+     0.07893
+    ],
+    [
+     5.8,
+     0.07826
+    ],
+    [
+     6.0,
+     0.07756
+    ],
+    [
+     6.2,
+     0.07685
+    ],
+    [
+     6.4,
+     0.07612
+    ],
+    [
+     6.6,
+     0.07538
+    ],
+    [
+     6.8,
+     0.07461
+    ],
+    [
+     7.0,
+     0.07384
+    ],
+    [
+     7.2,
+     0.07305
+    ],
+    [
+     7.4,
+     0.07226
+    ],
+    [
+     7.6,
+     0.07145
+    ],
+    [
+     7.8,
+     0.07064
+    ],
+    [
+     8.0,
+     0.06983
+    ],
+    [
+     8.2,
+     0.06901
+    ],
+    [
+     8.4,
+     0.0682
+    ],
+    [
+     8.6,
+     0.06738
+    ],
+    [
+     8.8,
+     0.06657
+    ],
+    [
+     9.0,
+     0.06576
+    ],
+    [
+     9.2,
+     0.06496
+    ],
+    [
+     9.4,
+     0.06417
+    ],
+    [
+     9.6,
+     0.06339
+    ],
+    [
+     9.8,
+     0.06262
+    ],
+    [
+     10.0,
+     0.06185
+    ]
+   ],
+   "cond": "85 C, AC 0.01 Vrms",
+   "src": "ss_dcbias_abs_ac0p01_85C",
+   "loc": "SimSurfing C-DC bias (capacitance), every 4th vendor point",
+   "method": "vendor-data"
+  },
+  "capacitance_vs_temperature": {
+   "x": "temperature_C",
+   "y": "capacitance_uF",
+   "points": [
+    [
+     -55.0,
+     0.08488
+    ],
+    [
+     -50.0,
+     0.0862
+    ],
+    [
+     -45.0,
+     0.0873
+    ],
+    [
+     -40.0,
+     0.08823
+    ],
+    [
+     -35.0,
+     0.08902
+    ],
+    [
+     -30.0,
+     0.08971
+    ],
+    [
+     -25.0,
+     0.09032
+    ],
+    [
+     -20.0,
+     0.09086
+    ],
+    [
+     -15.0,
+     0.09135
+    ],
+    [
+     -10.0,
+     0.09178
+    ],
+    [
+     -5.0,
+     0.09217
+    ],
+    [
+     0.0,
+     0.0925
+    ],
+    [
+     5.0,
+     0.09278
+    ],
+    [
+     10.0,
+     0.09299
+    ],
+    [
+     15.0,
+     0.09313
+    ],
+    [
+     20.0,
+     0.0932
+    ],
+    [
+     25.0,
+     0.0932
+    ],
+    [
+     30.0,
+     0.09311
+    ],
+    [
+     35.0,
+     0.09293
+    ],
+    [
+     40.0,
+     0.09268
+    ],
+    [
+     45.0,
+     0.09234
+    ],
+    [
+     50.0,
+     0.09193
+    ],
+    [
+     55.0,
+     0.09145
+    ],
+    [
+     60.0,
+     0.09091
+    ],
+    [
+     65.0,
+     0.09033
+    ],
+    [
+     70.0,
+     0.08972
+    ],
+    [
+     75.0,
+     0.08909
+    ],
+    [
+     80.0,
+     0.08845
+    ],
+    [
+     85.0,
+     0.08783
+    ],
+    [
+     90.0,
+     0.08724
+    ],
+    [
+     95.0,
+     0.08669
+    ],
+    [
+     100.0,
+     0.08619
+    ],
+    [
+     105.0,
+     0.08576
+    ],
+    [
+     110.0,
+     0.0854
+    ],
+    [
+     115.0,
+     0.08511
+    ],
+    [
+     120.0,
+     0.08489
+    ],
+    [
+     125.0,
+     0.08474
+    ]
+   ],
+   "cond": "0 V DC, 1kHz, 0.1 Vrms",
+   "src": "ss_temp_abs",
+   "loc": "SimSurfing C-Temp. (capacitance), every 10th vendor point",
+   "method": "vendor-data"
+  },
+  "capacitance_vs_temperature_dc5V": {
+   "x": "temperature_C",
+   "y": "capacitance_uF",
+   "points": [
+    [
+     -55.0,
+     0.0801
+    ],
+    [
+     -50.0,
+     0.08136
+    ],
+    [
+     -45.0,
+     0.08239
+    ],
+    [
+     -40.0,
+     0.08323
+    ],
+    [
+     -35.0,
+     0.08394
+    ],
+    [
+     -30.0,
+     0.08455
+    ],
+    [
+     -25.0,
+     0.08508
+    ],
+    [
+     -20.0,
+     0.08556
+    ],
+    [
+     -15.0,
+     0.08598
+    ],
+    [
+     -10.0,
+     0.08637
+    ],
+    [
+     -5.0,
+     0.08671
+    ],
+    [
+     0.0,
+     0.087
+    ],
+    [
+     5.0,
+     0.08724
+    ],
+    [
+     10.0,
+     0.08742
+    ],
+    [
+     15.0,
+     0.08753
+    ],
+    [
+     20.0,
+     0.08756
+    ],
+    [
+     25.0,
+     0.0875
+    ],
+    [
+     30.0,
+     0.08736
+    ],
+    [
+     35.0,
+     0.08713
+    ],
+    [
+     40.0,
+     0.08681
+    ],
+    [
+     45.0,
+     0.0864
+    ],
+    [
+     50.0,
+     0.08591
+    ],
+    [
+     55.0,
+     0.08535
+    ],
+    [
+     60.0,
+     0.08472
+    ],
+    [
+     65.0,
+     0.08404
+    ],
+    [
+     70.0,
+     0.08332
+    ],
+    [
+     75.0,
+     0.08257
+    ],
+    [
+     80.0,
+     0.08181
+    ],
+    [
+     85.0,
+     0.08104
+    ],
+    [
+     90.0,
+     0.08026
+    ],
+    [
+     95.0,
+     0.0795
+    ],
+    [
+     100.0,
+     0.07873
+    ],
+    [
+     105.0,
+     0.07796
+    ],
+    [
+     110.0,
+     0.07717
+    ],
+    [
+     115.0,
+     0.07635
+    ],
+    [
+     120.0,
+     0.07546
+    ],
+    [
+     125.0,
+     0.07446
+    ]
+   ],
+   "cond": "5 V DC (50 % of rated), 1kHz, 0.1 Vrms",
+   "src": "ss_temp_abs_dc5",
+   "loc": "SimSurfing C-Temp. (capacitance), every 10th vendor point",
+   "method": "vendor-data"
+  },
+  "temperature_rise_vs_ripple_current_500kHz": {
+   "x": "ripple_current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.32525,
+     1.0
+    ],
+    [
+     0.37331,
+     1.775
+    ],
+    [
+     0.42137,
+     2.712
+    ],
+    [
+     0.46943,
+     3.809
+    ],
+    [
+     0.51749,
+     5.068
+    ],
+    [
+     0.56555,
+     6.489
+    ],
+    [
+     0.61361,
+     8.071
+    ],
+    [
+     0.66167,
+     9.814
+    ],
+    [
+     0.70973,
+     11.72
+    ],
+    [
+     0.75779,
+     13.79
+    ],
+    [
+     0.80585,
+     16.01
+    ],
+    [
+     0.85391,
+     18.4
+    ],
+    [
+     0.90197,
+     20.95
+    ],
+    [
+     0.95003,
+     23.66
+    ],
+    [
+     0.99809,
+     26.54
+    ],
+    [
+     1.0461,
+     29.57
+    ],
+    [
+     1.0942,
+     32.77
+    ],
+    [
+     1.1262,
+     34.99
+    ]
+   ],
+   "cond": "500kHz sine, RMS current, DC bias 50 % of rated (5 V), base temperature 25 +- 3 C, part on a glass-epoxy board in an acrylic box, surface temperature by infrared thermometer (meas p. 12)",
+   "src": "ss_temprise",
+   "loc": "SimSurfing Temp.rise, 500kHz curve, every 3th vendor point",
+   "method": "vendor-data"
+  },
+  "temperature_rise_vs_ripple_current_1MHz": {
+   "x": "ripple_current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.47125,
+     1.002
+    ],
+    [
+     0.53424,
+     1.805
+    ],
+    [
+     0.59722,
+     2.766
+    ],
+    [
+     0.66021,
+     3.885
+    ],
+    [
+     0.72319,
+     5.162
+    ],
+    [
+     0.78618,
+     6.596
+    ],
+    [
+     0.84916,
+     8.189
+    ],
+    [
+     0.91215,
+     9.939
+    ],
+    [
+     0.97513,
+     11.85
+    ],
+    [
+     1.0381,
+     13.91
+    ],
+    [
+     1.1011,
+     16.14
+    ],
+    [
+     1.1641,
+     18.52
+    ],
+    [
+     1.2271,
+     21.06
+    ],
+    [
+     1.2901,
+     23.76
+    ],
+    [
+     1.353,
+     26.61
+    ],
+    [
+     1.416,
+     29.62
+    ],
+    [
+     1.479,
+     32.79
+    ],
+    [
+     1.521,
+     35.0
+    ]
+   ],
+   "cond": "1MHz sine, RMS current, DC bias 50 % of rated (5 V), base temperature 25 +- 3 C, part on a glass-epoxy board in an acrylic box, surface temperature by infrared thermometer (meas p. 12)",
+   "src": "ss_temprise",
+   "loc": "SimSurfing Temp.rise, 1MHz curve, every 3th vendor point",
+   "method": "vendor-data"
+  },
+  "esr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "esr_mohm",
+   "points": [
+    [
+     1000.0,
+     9289.0
+    ],
+    [
+     1155.0,
+     8181.0
+    ],
+    [
+     1334.0,
+     7227.0
+    ],
+    [
+     1540.0,
+     6389.0
+    ],
+    [
+     1778.0,
+     5642.0
+    ],
+    [
+     2054.0,
+     4969.0
+    ],
+    [
+     2371.0,
+     4363.0
+    ],
+    [
+     2738.0,
+     3821.0
+    ],
+    [
+     3162.0,
+     3341.0
+    ],
+    [
+     3652.0,
+     2921.0
+    ],
+    [
+     4217.0,
+     2556.0
+    ],
+    [
+     4870.0,
+     2239.0
+    ],
+    [
+     5623.0,
+     1963.0
+    ],
+    [
+     6494.0,
+     1721.0
+    ],
+    [
+     7499.0,
+     1505.0
+    ],
+    [
+     8660.0,
+     1312.0
+    ],
+    [
+     10000.0,
+     1138.0
+    ],
+    [
+     11550.0,
+     982.9
+    ],
+    [
+     13340.0,
+     845.1
+    ],
+    [
+     15400.0,
+     725.0
+    ],
+    [
+     17780.0,
+     622.2
+    ],
+    [
+     20540.0,
+     535.8
+    ],
+    [
+     23710.0,
+     464.3
+    ],
+    [
+     27380.0,
+     405.6
+    ],
+    [
+     31620.0,
+     357.8
+    ],
+    [
+     36520.0,
+     318.6
+    ],
+    [
+     42170.0,
+     286.1
+    ],
+    [
+     48700.0,
+     258.5
+    ],
+    [
+     56230.0,
+     234.4
+    ],
+    [
+     64940.0,
+     212.8
+    ],
+    [
+     74990.0,
+     192.8
+    ],
+    [
+     86600.0,
+     174.1
+    ],
+    [
+     100000.0,
+     156.4
+    ],
+    [
+     115500.0,
+     139.9
+    ],
+    [
+     133400.0,
+     124.6
+    ],
+    [
+     154000.0,
+     110.8
+    ],
+    [
+     177800.0,
+     98.49
+    ],
+    [
+     205400.0,
+     87.67
+    ],
+    [
+     237100.0,
+     78.3
+    ],
+    [
+     273800.0,
+     70.22
+    ],
+    [
+     316200.0,
+     63.29
+    ],
+    [
+     365200.0,
+     57.36
+    ],
+    [
+     421700.0,
+     52.3
+    ],
+    [
+     487000.0,
+     47.99
+    ],
+    [
+     562300.0,
+     44.33
+    ],
+    [
+     649400.0,
+     41.22
+    ],
+    [
+     749900.0,
+     38.56
+    ],
+    [
+     866000.0,
+     36.25
+    ],
+    [
+     1000000.0,
+     34.21
+    ],
+    [
+     1155000.0,
+     32.34
+    ],
+    [
+     1334000.0,
+     30.57
+    ],
+    [
+     1540000.0,
+     28.86
+    ],
+    [
+     1778000.0,
+     27.17
+    ],
+    [
+     2054000.0,
+     25.51
+    ],
+    [
+     2371000.0,
+     23.9
+    ],
+    [
+     2738000.0,
+     22.36
+    ],
+    [
+     3162000.0,
+     20.93
+    ],
+    [
+     3652000.0,
+     19.66
+    ],
+    [
+     4217000.0,
+     18.57
+    ],
+    [
+     4870000.0,
+     17.66
+    ],
+    [
+     5623000.0,
+     16.95
+    ],
+    [
+     6494000.0,
+     16.42
+    ],
+    [
+     7499000.0,
+     16.07
+    ],
+    [
+     8660000.0,
+     15.9
+    ],
+    [
+     10000000.0,
+     15.91
+    ],
+    [
+     11550000.0,
+     16.09
+    ],
+    [
+     13340000.0,
+     16.47
+    ],
+    [
+     15400000.0,
+     17.08
+    ],
+    [
+     17780000.0,
+     17.95
+    ],
+    [
+     20540000.0,
+     19.14
+    ],
+    [
+     23710000.0,
+     20.71
+    ],
+    [
+     27380000.0,
+     22.74
+    ],
+    [
+     31620000.0,
+     25.32
+    ],
+    [
+     36520000.0,
+     28.57
+    ],
+    [
+     42170000.0,
+     32.69
+    ],
+    [
+     48700000.0,
+     38.05
+    ],
+    [
+     56230000.0,
+     45.49
+    ],
+    [
+     64940000.0,
+     55.53
+    ],
+    [
+     74990000.0,
+     61.87
+    ],
+    [
+     86600000.0,
+     60.67
+    ],
+    [
+     100000000.0,
+     60.43
+    ],
+    [
+     115500000.0,
+     62.12
+    ],
+    [
+     133400000.0,
+     64.63
+    ],
+    [
+     154000000.0,
+     67.43
+    ],
+    [
+     177800000.0,
+     70.34
+    ],
+    [
+     205400000.0,
+     73.38
+    ],
+    [
+     237100000.0,
+     76.66
+    ],
+    [
+     273800000.0,
+     80.34
+    ],
+    [
+     316200000.0,
+     84.59
+    ],
+    [
+     365200000.0,
+     89.63
+    ],
+    [
+     421700000.0,
+     95.66
+    ],
+    [
+     487000000.0,
+     102.9
+    ],
+    [
+     562300000.0,
+     111.4
+    ],
+    [
+     649400000.0,
+     121.3
+    ],
+    [
+     749900000.0,
+     132.5
+    ],
+    [
+     866000000.0,
+     145.1
+    ],
+    [
+     1000000000.0,
+     158.9
+    ]
+   ],
+   "cond": "0 V DC, 25 C, small signal, series connection, component only (land pattern and via holes removed, meas p. 4)",
+   "src": "net_dc0",
+   "loc": "Re Z(f) from the Murata netlist for this DC bias, all elements",
+   "method": "model",
+   "uncertainty": "model of the measured part; checked against the SimSurfing |Z| and R curves at the same bias, 0.1-100 MHz: max deviation |Z| 0.041 % (at 57 MHz), ESR 0.21 % (at 5.81 MHz)"
+  },
+  "impedance_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "impedance_mohm",
+   "points": [
+    [
+     1000.0,
+     1722000.0
+    ],
+    [
+     1155.0,
+     1492000.0
+    ],
+    [
+     1334.0,
+     1292000.0
+    ],
+    [
+     1540.0,
+     1120000.0
+    ],
+    [
+     1778.0,
+     970200.0
+    ],
+    [
+     2054.0,
+     840700.0
+    ],
+    [
+     2371.0,
+     728400.0
+    ],
+    [
+     2738.0,
+     631100.0
+    ],
+    [
+     3162.0,
+     546800.0
+    ],
+    [
+     3652.0,
+     473800.0
+    ],
+    [
+     4217.0,
+     410500.0
+    ],
+    [
+     4870.0,
+     355700.0
+    ],
+    [
+     5623.0,
+     308200.0
+    ],
+    [
+     6494.0,
+     267100.0
+    ],
+    [
+     7499.0,
+     231400.0
+    ],
+    [
+     8660.0,
+     200500.0
+    ],
+    [
+     10000.0,
+     173800.0
+    ],
+    [
+     11550.0,
+     150600.0
+    ],
+    [
+     13340.0,
+     130500.0
+    ],
+    [
+     15400.0,
+     113000.0
+    ],
+    [
+     17780.0,
+     97950.0
+    ],
+    [
+     20540.0,
+     84860.0
+    ],
+    [
+     23710.0,
+     73520.0
+    ],
+    [
+     27380.0,
+     63690.0
+    ],
+    [
+     31620.0,
+     55180.0
+    ],
+    [
+     36520.0,
+     47810.0
+    ],
+    [
+     42170.0,
+     41420.0
+    ],
+    [
+     48700.0,
+     35880.0
+    ],
+    [
+     56230.0,
+     31090.0
+    ],
+    [
+     64940.0,
+     26940.0
+    ],
+    [
+     74990.0,
+     23350.0
+    ],
+    [
+     86600.0,
+     20230.0
+    ],
+    [
+     100000.0,
+     17540.0
+    ],
+    [
+     115500.0,
+     15200.0
+    ],
+    [
+     133400.0,
+     13170.0
+    ],
+    [
+     154000.0,
+     11420.0
+    ],
+    [
+     177800.0,
+     9894.0
+    ],
+    [
+     205400.0,
+     8574.0
+    ],
+    [
+     237100.0,
+     7431.0
+    ],
+    [
+     273800.0,
+     6439.0
+    ],
+    [
+     316200.0,
+     5580.0
+    ],
+    [
+     365200.0,
+     4835.0
+    ],
+    [
+     421700.0,
+     4190.0
+    ],
+    [
+     487000.0,
+     3631.0
+    ],
+    [
+     562300.0,
+     3146.0
+    ],
+    [
+     649400.0,
+     2726.0
+    ],
+    [
+     749900.0,
+     2362.0
+    ],
+    [
+     866000.0,
+     2047.0
+    ],
+    [
+     1000000.0,
+     1774.0
+    ],
+    [
+     1155000.0,
+     1537.0
+    ],
+    [
+     1334000.0,
+     1332.0
+    ],
+    [
+     1540000.0,
+     1155.0
+    ],
+    [
+     1778000.0,
+     1000.0
+    ],
+    [
+     2054000.0,
+     866.7
+    ],
+    [
+     2371000.0,
+     750.6
+    ],
+    [
+     2738000.0,
+     649.5
+    ],
+    [
+     3162000.0,
+     561.6
+    ],
+    [
+     3652000.0,
+     484.9
+    ],
+    [
+     4217000.0,
+     418.0
+    ],
+    [
+     4870000.0,
+     359.6
+    ],
+    [
+     5623000.0,
+     308.4
+    ],
+    [
+     6494000.0,
+     263.4
+    ],
+    [
+     7499000.0,
+     223.9
+    ],
+    [
+     8660000.0,
+     188.9
+    ],
+    [
+     10000000.0,
+     157.9
+    ],
+    [
+     11550000.0,
+     130.1
+    ],
+    [
+     13340000.0,
+     105.2
+    ],
+    [
+     15400000.0,
+     82.62
+    ],
+    [
+     17780000.0,
+     62.2
+    ],
+    [
+     20540000.0,
+     44.01
+    ],
+    [
+     23710000.0,
+     29.29
+    ],
+    [
+     27380000.0,
+     22.87
+    ],
+    [
+     31620000.0,
+     29.6
+    ],
+    [
+     36520000.0,
+     43.67
+    ],
+    [
+     42170000.0,
+     60.41
+    ],
+    [
+     48700000.0,
+     78.68
+    ],
+    [
+     56230000.0,
+     98.07
+    ],
+    [
+     64940000.0,
+     116.4
+    ],
+    [
+     74990000.0,
+     128.2
+    ],
+    [
+     86600000.0,
+     140.7
+    ],
+    [
+     100000000.0,
+     160.3
+    ],
+    [
+     115500000.0,
+     184.0
+    ],
+    [
+     133400000.0,
+     210.8
+    ],
+    [
+     154000000.0,
+     241.1
+    ],
+    [
+     177800000.0,
+     275.6
+    ],
+    [
+     205400000.0,
+     315.1
+    ],
+    [
+     237100000.0,
+     360.4
+    ],
+    [
+     273800000.0,
+     412.7
+    ],
+    [
+     316200000.0,
+     472.8
+    ],
+    [
+     365200000.0,
+     542.0
+    ],
+    [
+     421700000.0,
+     621.5
+    ],
+    [
+     487000000.0,
+     712.7
+    ],
+    [
+     562300000.0,
+     817.1
+    ],
+    [
+     649400000.0,
+     936.5
+    ],
+    [
+     749900000.0,
+     1073.0
+    ],
+    [
+     866000000.0,
+     1229.0
+    ],
+    [
+     1000000000.0,
+     1408.0
+    ]
+   ],
+   "cond": "0 V DC, 25 C, small signal, series connection, component only (land pattern and via holes removed, meas p. 4)",
+   "src": "net_dc0",
+   "loc": "|Z(f)| from the Murata netlist for this DC bias, all elements",
+   "method": "model",
+   "uncertainty": "model of the measured part; checked against the SimSurfing |Z| and R curves at the same bias, 0.1-100 MHz: max deviation |Z| 0.041 % (at 57 MHz), ESR 0.21 % (at 5.81 MHz)"
+  },
+  "esr_vs_frequency_dc3p3V": {
+   "x": "frequency_Hz",
+   "y": "esr_mohm",
+   "points": [
+    [
+     1000.0,
+     11230.0
+    ],
+    [
+     1155.0,
+     9896.0
+    ],
+    [
+     1334.0,
+     8744.0
+    ],
+    [
+     1540.0,
+     7731.0
+    ],
+    [
+     1778.0,
+     6827.0
+    ],
+    [
+     2054.0,
+     6013.0
+    ],
+    [
+     2371.0,
+     5279.0
+    ],
+    [
+     2738.0,
+     4624.0
+    ],
+    [
+     3162.0,
+     4043.0
+    ],
+    [
+     3652.0,
+     3535.0
+    ],
+    [
+     4217.0,
+     3093.0
+    ],
+    [
+     4870.0,
+     2709.0
+    ],
+    [
+     5623.0,
+     2375.0
+    ],
+    [
+     6494.0,
+     2081.0
+    ],
+    [
+     7499.0,
+     1820.0
+    ],
+    [
+     8660.0,
+     1586.0
+    ],
+    [
+     10000.0,
+     1375.0
+    ],
+    [
+     11550.0,
+     1186.0
+    ],
+    [
+     13340.0,
+     1019.0
+    ],
+    [
+     15400.0,
+     873.8
+    ],
+    [
+     17780.0,
+     749.5
+    ],
+    [
+     20540.0,
+     645.1
+    ],
+    [
+     23710.0,
+     558.6
+    ],
+    [
+     27380.0,
+     487.9
+    ],
+    [
+     31620.0,
+     430.1
+    ],
+    [
+     36520.0,
+     382.8
+    ],
+    [
+     42170.0,
+     343.6
+    ],
+    [
+     48700.0,
+     310.3
+    ],
+    [
+     56230.0,
+     281.2
+    ],
+    [
+     64940.0,
+     255.1
+    ],
+    [
+     74990.0,
+     230.9
+    ],
+    [
+     86600.0,
+     208.2
+    ],
+    [
+     100000.0,
+     186.9
+    ],
+    [
+     115500.0,
+     166.8
+    ],
+    [
+     133400.0,
+     148.4
+    ],
+    [
+     154000.0,
+     131.6
+    ],
+    [
+     177800.0,
+     116.7
+    ],
+    [
+     205400.0,
+     103.6
+    ],
+    [
+     237100.0,
+     92.18
+    ],
+    [
+     273800.0,
+     82.39
+    ],
+    [
+     316200.0,
+     73.99
+    ],
+    [
+     365200.0,
+     66.79
+    ],
+    [
+     421700.0,
+     60.65
+    ],
+    [
+     487000.0,
+     55.41
+    ],
+    [
+     562300.0,
+     50.96
+    ],
+    [
+     649400.0,
+     47.18
+    ],
+    [
+     749900.0,
+     43.94
+    ],
+    [
+     866000.0,
+     41.13
+    ],
+    [
+     1000000.0,
+     38.64
+    ],
+    [
+     1155000.0,
+     36.36
+    ],
+    [
+     1334000.0,
+     34.2
+    ],
+    [
+     1540000.0,
+     32.12
+    ],
+    [
+     1778000.0,
+     30.07
+    ],
+    [
+     2054000.0,
+     28.05
+    ],
+    [
+     2371000.0,
+     26.08
+    ],
+    [
+     2738000.0,
+     24.21
+    ],
+    [
+     3162000.0,
+     22.47
+    ],
+    [
+     3652000.0,
+     20.92
+    ],
+    [
+     4217000.0,
+     19.58
+    ],
+    [
+     4870000.0,
+     18.46
+    ],
+    [
+     5623000.0,
+     17.58
+    ],
+    [
+     6494000.0,
+     16.91
+    ],
+    [
+     7499000.0,
+     16.45
+    ],
+    [
+     8660000.0,
+     16.19
+    ],
+    [
+     10000000.0,
+     16.12
+    ],
+    [
+     11550000.0,
+     16.25
+    ],
+    [
+     13340000.0,
+     16.59
+    ],
+    [
+     15400000.0,
+     17.16
+    ],
+    [
+     17780000.0,
+     18.0
+    ],
+    [
+     20540000.0,
+     19.16
+    ],
+    [
+     23710000.0,
+     20.71
+    ],
+    [
+     27380000.0,
+     22.71
+    ],
+    [
+     31620000.0,
+     25.27
+    ],
+    [
+     36520000.0,
+     28.5
+    ],
+    [
+     42170000.0,
+     32.58
+    ],
+    [
+     48700000.0,
+     37.87
+    ],
+    [
+     56230000.0,
+     45.17
+    ],
+    [
+     64940000.0,
+     55.25
+    ],
+    [
+     74990000.0,
+     62.42
+    ],
+    [
+     86600000.0,
+     61.35
+    ],
+    [
+     100000000.0,
+     60.84
+    ],
+    [
+     115500000.0,
+     62.42
+    ],
+    [
+     133400000.0,
+     64.91
+    ],
+    [
+     154000000.0,
+     67.7
+    ],
+    [
+     177800000.0,
+     70.63
+    ],
+    [
+     205400000.0,
+     73.69
+    ],
+    [
+     237100000.0,
+     76.99
+    ],
+    [
+     273800000.0,
+     80.68
+    ],
+    [
+     316200000.0,
+     84.95
+    ],
+    [
+     365200000.0,
+     90.0
+    ],
+    [
+     421700000.0,
+     96.03
+    ],
+    [
+     487000000.0,
+     103.2
+    ],
+    [
+     562300000.0,
+     111.8
+    ],
+    [
+     649400000.0,
+     121.7
+    ],
+    [
+     749900000.0,
+     132.9
+    ],
+    [
+     866000000.0,
+     145.5
+    ],
+    [
+     1000000000.0,
+     159.3
+    ]
+   ],
+   "cond": "3.3 V DC, 25 C, small signal, series connection, component only (land pattern and via holes removed, meas p. 4)",
+   "src": "net_dc3p3",
+   "loc": "Re Z(f) from the Murata netlist for this DC bias, all elements",
+   "method": "model",
+   "uncertainty": "model of the measured part; not compared with SimSurfing curves at this bias"
+  },
+  "impedance_vs_frequency_dc3p3V": {
+   "x": "frequency_Hz",
+   "y": "impedance_mohm",
+   "points": [
+    [
+     1000.0,
+     1767000.0
+    ],
+    [
+     1155.0,
+     1531000.0
+    ],
+    [
+     1334.0,
+     1326000.0
+    ],
+    [
+     1540.0,
+     1149000.0
+    ],
+    [
+     1778.0,
+     995800.0
+    ],
+    [
+     2054.0,
+     862900.0
+    ],
+    [
+     2371.0,
+     747800.0
+    ],
+    [
+     2738.0,
+     648000.0
+    ],
+    [
+     3162.0,
+     561500.0
+    ],
+    [
+     3652.0,
+     486600.0
+    ],
+    [
+     4217.0,
+     421600.0
+    ],
+    [
+     4870.0,
+     365400.0
+    ],
+    [
+     5623.0,
+     316600.0
+    ],
+    [
+     6494.0,
+     274400.0
+    ],
+    [
+     7499.0,
+     237800.0
+    ],
+    [
+     8660.0,
+     206100.0
+    ],
+    [
+     10000.0,
+     178600.0
+    ],
+    [
+     11550.0,
+     154800.0
+    ],
+    [
+     13340.0,
+     134100.0
+    ],
+    [
+     15400.0,
+     116200.0
+    ],
+    [
+     17780.0,
+     100700.0
+    ],
+    [
+     20540.0,
+     87250.0
+    ],
+    [
+     23710.0,
+     75600.0
+    ],
+    [
+     27380.0,
+     65500.0
+    ],
+    [
+     31620.0,
+     56750.0
+    ],
+    [
+     36520.0,
+     49170.0
+    ],
+    [
+     42170.0,
+     42600.0
+    ],
+    [
+     48700.0,
+     36910.0
+    ],
+    [
+     56230.0,
+     31990.0
+    ],
+    [
+     64940.0,
+     27720.0
+    ],
+    [
+     74990.0,
+     24030.0
+    ],
+    [
+     86600.0,
+     20830.0
+    ],
+    [
+     100000.0,
+     18050.0
+    ],
+    [
+     115500.0,
+     15650.0
+    ],
+    [
+     133400.0,
+     13560.0
+    ],
+    [
+     154000.0,
+     11760.0
+    ],
+    [
+     177800.0,
+     10190.0
+    ],
+    [
+     205400.0,
+     8833.0
+    ],
+    [
+     237100.0,
+     7656.0
+    ],
+    [
+     273800.0,
+     6635.0
+    ],
+    [
+     316200.0,
+     5750.0
+    ],
+    [
+     365200.0,
+     4984.0
+    ],
+    [
+     421700.0,
+     4319.0
+    ],
+    [
+     487000.0,
+     3743.0
+    ],
+    [
+     562300.0,
+     3244.0
+    ],
+    [
+     649400.0,
+     2811.0
+    ],
+    [
+     749900.0,
+     2437.0
+    ],
+    [
+     866000.0,
+     2112.0
+    ],
+    [
+     1000000.0,
+     1830.0
+    ],
+    [
+     1155000.0,
+     1587.0
+    ],
+    [
+     1334000.0,
+     1375.0
+    ],
+    [
+     1540000.0,
+     1192.0
+    ],
+    [
+     1778000.0,
+     1033.0
+    ],
+    [
+     2054000.0,
+     895.6
+    ],
+    [
+     2371000.0,
+     775.8
+    ],
+    [
+     2738000.0,
+     671.7
+    ],
+    [
+     3162000.0,
+     581.0
+    ],
+    [
+     3652000.0,
+     501.9
+    ],
+    [
+     4217000.0,
+     432.8
+    ],
+    [
+     4870000.0,
+     372.5
+    ],
+    [
+     5623000.0,
+     319.6
+    ],
+    [
+     6494000.0,
+     273.2
+    ],
+    [
+     7499000.0,
+     232.4
+    ],
+    [
+     8660000.0,
+     196.3
+    ],
+    [
+     10000000.0,
+     164.3
+    ],
+    [
+     11550000.0,
+     135.6
+    ],
+    [
+     13340000.0,
+     109.9
+    ],
+    [
+     15400000.0,
+     86.72
+    ],
+    [
+     17780000.0,
+     65.68
+    ],
+    [
+     20540000.0,
+     46.85
+    ],
+    [
+     23710000.0,
+     31.25
+    ],
+    [
+     27380000.0,
+     23.22
+    ],
+    [
+     31620000.0,
+     28.58
+    ],
+    [
+     36520000.0,
+     42.34
+    ],
+    [
+     42170000.0,
+     59.14
+    ],
+    [
+     48700000.0,
+     77.54
+    ],
+    [
+     56230000.0,
+     97.15
+    ],
+    [
+     64940000.0,
+     116.1
+    ],
+    [
+     74990000.0,
+     128.5
+    ],
+    [
+     86600000.0,
+     140.5
+    ],
+    [
+     100000000.0,
+     159.9
+    ],
+    [
+     115500000.0,
+     183.6
+    ],
+    [
+     133400000.0,
+     210.5
+    ],
+    [
+     154000000.0,
+     240.9
+    ],
+    [
+     177800000.0,
+     275.4
+    ],
+    [
+     205400000.0,
+     315.0
+    ],
+    [
+     237100000.0,
+     360.4
+    ],
+    [
+     273800000.0,
+     412.6
+    ],
+    [
+     316200000.0,
+     472.8
+    ],
+    [
+     365200000.0,
+     542.0
+    ],
+    [
+     421700000.0,
+     621.5
+    ],
+    [
+     487000000.0,
+     712.7
+    ],
+    [
+     562300000.0,
+     817.1
+    ],
+    [
+     649400000.0,
+     936.5
+    ],
+    [
+     749900000.0,
+     1073.0
+    ],
+    [
+     866000000.0,
+     1229.0
+    ],
+    [
+     1000000000.0,
+     1408.0
+    ]
+   ],
+   "cond": "3.3 V DC, 25 C, small signal, series connection, component only (land pattern and via holes removed, meas p. 4)",
+   "src": "net_dc3p3",
+   "loc": "|Z(f)| from the Murata netlist for this DC bias, all elements",
+   "method": "model",
+   "uncertainty": "model of the measured part; not compared with SimSurfing curves at this bias"
+  },
+  "esr_vs_frequency_dc5V": {
+   "x": "frequency_Hz",
+   "y": "esr_mohm",
+   "points": [
+    [
+     1000.0,
+     12050.0
+    ],
+    [
+     1155.0,
+     10620.0
+    ],
+    [
+     1334.0,
+     9387.0
+    ],
+    [
+     1540.0,
+     8303.0
+    ],
+    [
+     1778.0,
+     7335.0
+    ],
+    [
+     2054.0,
+     6462.0
+    ],
+    [
+     2371.0,
+     5676.0
+    ],
+    [
+     2738.0,
+     4972.0
+    ],
+    [
+     3162.0,
+     4348.0
+    ],
+    [
+     3652.0,
+     3801.0
+    ],
+    [
+     4217.0,
+     3325.0
+    ],
+    [
+     4870.0,
+     2912.0
+    ],
+    [
+     5623.0,
+     2552.0
+    ],
+    [
+     6494.0,
+     2235.0
+    ],
+    [
+     7499.0,
+     1954.0
+    ],
+    [
+     8660.0,
+     1702.0
+    ],
+    [
+     10000.0,
+     1476.0
+    ],
+    [
+     11550.0,
+     1273.0
+    ],
+    [
+     13340.0,
+     1094.0
+    ],
+    [
+     15400.0,
+     937.5
+    ],
+    [
+     17780.0,
+     804.0
+    ],
+    [
+     20540.0,
+     691.8
+    ],
+    [
+     23710.0,
+     598.9
+    ],
+    [
+     27380.0,
+     522.8
+    ],
+    [
+     31620.0,
+     460.7
+    ],
+    [
+     36520.0,
+     409.9
+    ],
+    [
+     42170.0,
+     367.7
+    ],
+    [
+     48700.0,
+     331.9
+    ],
+    [
+     56230.0,
+     300.6
+    ],
+    [
+     64940.0,
+     272.5
+    ],
+    [
+     74990.0,
+     246.5
+    ],
+    [
+     86600.0,
+     222.1
+    ],
+    [
+     100000.0,
+     199.2
+    ],
+    [
+     115500.0,
+     177.7
+    ],
+    [
+     133400.0,
+     157.8
+    ],
+    [
+     154000.0,
+     139.8
+    ],
+    [
+     177800.0,
+     123.8
+    ],
+    [
+     205400.0,
+     109.8
+    ],
+    [
+     237100.0,
+     97.62
+    ],
+    [
+     273800.0,
+     87.14
+    ],
+    [
+     316200.0,
+     78.15
+    ],
+    [
+     365200.0,
+     70.46
+    ],
+    [
+     421700.0,
+     63.89
+    ],
+    [
+     487000.0,
+     58.3
+    ],
+    [
+     562300.0,
+     53.54
+    ],
+    [
+     649400.0,
+     49.5
+    ],
+    [
+     749900.0,
+     46.05
+    ],
+    [
+     866000.0,
+     43.05
+    ],
+    [
+     1000000.0,
+     40.39
+    ],
+    [
+     1155000.0,
+     37.96
+    ],
+    [
+     1334000.0,
+     35.66
+    ],
+    [
+     1540000.0,
+     33.44
+    ],
+    [
+     1778000.0,
+     31.25
+    ],
+    [
+     2054000.0,
+     29.09
+    ],
+    [
+     2371000.0,
+     26.98
+    ],
+    [
+     2738000.0,
+     24.98
+    ],
+    [
+     3162000.0,
+     23.12
+    ],
+    [
+     3652000.0,
+     21.45
+    ],
+    [
+     4217000.0,
+     20.0
+    ],
+    [
+     4870000.0,
+     18.8
+    ],
+    [
+     5623000.0,
+     17.83
+    ],
+    [
+     6494000.0,
+     17.1
+    ],
+    [
+     7499000.0,
+     16.58
+    ],
+    [
+     8660000.0,
+     16.28
+    ],
+    [
+     10000000.0,
+     16.17
+    ],
+    [
+     11550000.0,
+     16.26
+    ],
+    [
+     13340000.0,
+     16.56
+    ],
+    [
+     15400000.0,
+     17.09
+    ],
+    [
+     17780000.0,
+     17.89
+    ],
+    [
+     20540000.0,
+     19.01
+    ],
+    [
+     23710000.0,
+     20.5
+    ],
+    [
+     27380000.0,
+     22.44
+    ],
+    [
+     31620000.0,
+     24.93
+    ],
+    [
+     36520000.0,
+     28.07
+    ],
+    [
+     42170000.0,
+     32.05
+    ],
+    [
+     48700000.0,
+     37.2
+    ],
+    [
+     56230000.0,
+     44.29
+    ],
+    [
+     64940000.0,
+     54.39
+    ],
+    [
+     74990000.0,
+     62.84
+    ],
+    [
+     86600000.0,
+     62.03
+    ],
+    [
+     100000000.0,
+     61.09
+    ],
+    [
+     115500000.0,
+     62.49
+    ],
+    [
+     133400000.0,
+     64.97
+    ],
+    [
+     154000000.0,
+     67.81
+    ],
+    [
+     177800000.0,
+     70.8
+    ],
+    [
+     205400000.0,
+     73.92
+    ],
+    [
+     237100000.0,
+     77.27
+    ],
+    [
+     273800000.0,
+     81.01
+    ],
+    [
+     316200000.0,
+     85.32
+    ],
+    [
+     365200000.0,
+     90.4
+    ],
+    [
+     421700000.0,
+     96.46
+    ],
+    [
+     487000000.0,
+     103.7
+    ],
+    [
+     562300000.0,
+     112.2
+    ],
+    [
+     649400000.0,
+     122.1
+    ],
+    [
+     749900000.0,
+     133.4
+    ],
+    [
+     866000000.0,
+     146.0
+    ],
+    [
+     1000000000.0,
+     159.8
+    ]
+   ],
+   "cond": "5 V DC, 25 C, small signal, series connection, component only (land pattern and via holes removed, meas p. 4)",
+   "src": "net_dc5",
+   "loc": "Re Z(f) from the Murata netlist for this DC bias, all elements",
+   "method": "model",
+   "uncertainty": "model of the measured part; not compared with SimSurfing curves at this bias"
+  },
+  "impedance_vs_frequency_dc5V": {
+   "x": "frequency_Hz",
+   "y": "impedance_mohm",
+   "points": [
+    [
+     1000.0,
+     1830000.0
+    ],
+    [
+     1155.0,
+     1585000.0
+    ],
+    [
+     1334.0,
+     1374000.0
+    ],
+    [
+     1540.0,
+     1190000.0
+    ],
+    [
+     1778.0,
+     1031000.0
+    ],
+    [
+     2054.0,
+     893800.0
+    ],
+    [
+     2371.0,
+     774500.0
+    ],
+    [
+     2738.0,
+     671200.0
+    ],
+    [
+     3162.0,
+     581600.0
+    ],
+    [
+     3652.0,
+     504000.0
+    ],
+    [
+     4217.0,
+     436800.0
+    ],
+    [
+     4870.0,
+     378500.0
+    ],
+    [
+     5623.0,
+     328000.0
+    ],
+    [
+     6494.0,
+     284200.0
+    ],
+    [
+     7499.0,
+     246300.0
+    ],
+    [
+     8660.0,
+     213500.0
+    ],
+    [
+     10000.0,
+     185000.0
+    ],
+    [
+     11550.0,
+     160300.0
+    ],
+    [
+     13340.0,
+     139000.0
+    ],
+    [
+     15400.0,
+     120400.0
+    ],
+    [
+     17780.0,
+     104300.0
+    ],
+    [
+     20540.0,
+     90410.0
+    ],
+    [
+     23710.0,
+     78340.0
+    ],
+    [
+     27380.0,
+     67870.0
+    ],
+    [
+     31620.0,
+     58810.0
+    ],
+    [
+     36520.0,
+     50950.0
+    ],
+    [
+     42170.0,
+     44150.0
+    ],
+    [
+     48700.0,
+     38250.0
+    ],
+    [
+     56230.0,
+     33150.0
+    ],
+    [
+     64940.0,
+     28730.0
+    ],
+    [
+     74990.0,
+     24900.0
+    ],
+    [
+     86600.0,
+     21580.0
+    ],
+    [
+     100000.0,
+     18710.0
+    ],
+    [
+     115500.0,
+     16220.0
+    ],
+    [
+     133400.0,
+     14060.0
+    ],
+    [
+     154000.0,
+     12190.0
+    ],
+    [
+     177800.0,
+     10560.0
+    ],
+    [
+     205400.0,
+     9156.0
+    ],
+    [
+     237100.0,
+     7936.0
+    ],
+    [
+     273800.0,
+     6878.0
+    ],
+    [
+     316200.0,
+     5962.0
+    ],
+    [
+     365200.0,
+     5167.0
+    ],
+    [
+     421700.0,
+     4478.0
+    ],
+    [
+     487000.0,
+     3881.0
+    ],
+    [
+     562300.0,
+     3363.0
+    ],
+    [
+     649400.0,
+     2915.0
+    ],
+    [
+     749900.0,
+     2526.0
+    ],
+    [
+     866000.0,
+     2190.0
+    ],
+    [
+     1000000.0,
+     1898.0
+    ],
+    [
+     1155000.0,
+     1645.0
+    ],
+    [
+     1334000.0,
+     1426.0
+    ],
+    [
+     1540000.0,
+     1237.0
+    ],
+    [
+     1778000.0,
+     1072.0
+    ],
+    [
+     2054000.0,
+     929.1
+    ],
+    [
+     2371000.0,
+     805.0
+    ],
+    [
+     2738000.0,
+     697.1
+    ],
+    [
+     3162000.0,
+     603.0
+    ],
+    [
+     3652000.0,
+     521.1
+    ],
+    [
+     4217000.0,
+     449.5
+    ],
+    [
+     4870000.0,
+     387.0
+    ],
+    [
+     5623000.0,
+     332.2
+    ],
+    [
+     6494000.0,
+     284.2
+    ],
+    [
+     7499000.0,
+     241.9
+    ],
+    [
+     8660000.0,
+     204.6
+    ],
+    [
+     10000000.0,
+     171.4
+    ],
+    [
+     11550000.0,
+     141.9
+    ],
+    [
+     13340000.0,
+     115.4
+    ],
+    [
+     15400000.0,
+     91.39
+    ],
+    [
+     17780000.0,
+     69.67
+    ],
+    [
+     20540000.0,
+     50.13
+    ],
+    [
+     23710000.0,
+     33.57
+    ],
+    [
+     27380000.0,
+     23.69
+    ],
+    [
+     31620000.0,
+     27.22
+    ],
+    [
+     36520000.0,
+     40.54
+    ],
+    [
+     42170000.0,
+     57.39
+    ],
+    [
+     48700000.0,
+     75.98
+    ],
+    [
+     56230000.0,
+     95.9
+    ],
+    [
+     64940000.0,
+     115.6
+    ],
+    [
+     74990000.0,
+     129.1
+    ],
+    [
+     86600000.0,
+     140.4
+    ],
+    [
+     100000000.0,
+     159.4
+    ],
+    [
+     115500000.0,
+     183.2
+    ],
+    [
+     133400000.0,
+     210.3
+    ],
+    [
+     154000000.0,
+     240.8
+    ],
+    [
+     177800000.0,
+     275.5
+    ],
+    [
+     205400000.0,
+     315.0
+    ],
+    [
+     237100000.0,
+     360.5
+    ],
+    [
+     273800000.0,
+     412.7
+    ],
+    [
+     316200000.0,
+     472.9
+    ],
+    [
+     365200000.0,
+     542.1
+    ],
+    [
+     421700000.0,
+     621.7
+    ],
+    [
+     487000000.0,
+     712.8
+    ],
+    [
+     562300000.0,
+     817.2
+    ],
+    [
+     649400000.0,
+     936.6
+    ],
+    [
+     749900000.0,
+     1073.0
+    ],
+    [
+     866000000.0,
+     1229.0
+    ],
+    [
+     1000000000.0,
+     1408.0
+    ]
+   ],
+   "cond": "5 V DC, 25 C, small signal, series connection, component only (land pattern and via holes removed, meas p. 4)",
+   "src": "net_dc5",
+   "loc": "|Z(f)| from the Murata netlist for this DC bias, all elements",
+   "method": "model",
+   "uncertainty": "model of the measured part; not compared with SimSurfing curves at this bias"
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://ds.murata.co.jp/simserve/characteristics?ReqType=GetNetList&partnumbers=GRM155R71A104KA01&dc=0&tc=25",
+   "note": "Murata SPICE netlist (.mod, series R-L-C ladder, \"Copyright(C) Murata Manufacturing Co., Ltd.\"); static small-signal, one per dc=<V> and tc=<degC>. First series capacitor per bias at 25 C: 0 V 0.094 uF, 3.3 V 0.0919 uF, 5 V 0.0888 uF. Files not committed."
+  }
+ ],
+ "gaps": [],
+ "notes": [
+  "Class II AC-level dependence: at 0 V and 25 C the catalogue condition (1kHz, 1 Vrms) curve gives 0.0993 uF, the 0.01 Vrms curve 0.09293 uF. Converter ripple of tens of mV is nearer the small-signal condition (engineering judgement, not a vendor statement): use the *_smallsignal_uF params and the netlist ESR/|Z| curves for ripple.",
+  "Small-signal capacitance at DC bias (25 C, 0.01 Vrms): 3.3 V 0.09091 uF, 5 V 0.0878 uF, 9 V 0.0755 uF.",
+  "Netlists are static small-signal models per DC bias and temperature; they do not model large-signal ripple, ageing or tolerance. They describe the component alone: add the land, via and plane inductance of the real board.",
+  "Murata guarantees no ripple-current rating and recommends a self-heating limit of 20 K (meas p. 11); ripple_current_20K_* are the currents at that limit on Murata's board.",
+  "Generated by partgen_murata.py."
+ ]
+}

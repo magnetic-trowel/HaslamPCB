@@ -1,0 +1,130 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ASPI-0804T-221M-T",
+ "manufacturer": "Abracon",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "220 µH ±20 % unshielded drum core power inductor (Abracon ASPI-0804T), 13.5 × 9.5 × 5.5 mm (height max), DCR 610 mΩ max, Isat at 10 % drop 0.8 A; table values only.",
+ "family": "Abracon ASPI-0804T, SMD power inductor, drum core on a base",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d07a37ce441479ee9f9d2eb98bec9421.pdf?productCode=C187394",
+   "revision": "Abracon ASPI-0804T data sheet, revised 10.21.11, distributor copy",
+   "retrieved": "2026-12-25",
+   "sha256": "1dbb0714ca6b580188d28af6c3f7f02f9f84447112eee4ce12fd0d3d6b32d38d"
+  }
+ ],
+ "package": {
+  "name": "3316 (13.5 x 9.5 mm, ASPI-0804T)",
+  "body_mm": [
+   13.5,
+   9.5,
+   5.5
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -5.145,
+    0,
+    2.92,
+    2.79
+   ],
+   [
+    2,
+    5.145,
+    0,
+    2.92,
+    2.79
+   ]
+  ],
+  "loc": "p. 2 Outline dimensions and Recommended Land Pattern: 13.5 mm max × 9.5 mm max, height 5.5 mm max (body_mm: all maximum); land pattern: two 2.92 × 2.79 mm pads, 13.21 mm overall, 7.37 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 220.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-0804T-221M-T, INDUCTANCE",
+   "cond": "100 kHz; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-0804T-221M-T, Inductance, tolerance",
+   "cond": "100 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-0804T-221M-T, test condition of the inductance",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 610.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-0804T-221M-T, DCR max",
+   "cond": "measuring temperature not stated"
+  },
+  "isat_A": {
+   "max": 0.8,
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-0804T-221M-T, IDC max",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, ambient temperature not stated"
+  },
+  "isat_10pct_A": {
+   "max": 0.8,
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-0804T-221M-T, IDC max",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, ambient temperature not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-0804T-221M-T, IDC max"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1 Operating Temperature",
+   "cond": "operating"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "src": "ds",
+   "loc": "p. 1 Operating Temperature",
+   "cond": "operating"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives one current, IDC, defined by the inductance drop, and no heating current."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The data sheet has no L against current figure."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

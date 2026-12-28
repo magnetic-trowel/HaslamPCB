@@ -1,0 +1,834 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SRF3225TAC-101Y",
+ "manufacturer": "Bourns",
+ "class": "common_mode_choke",
+ "status": "research record",
+ "summary": "Common-mode choke, two equal windings, wire-wound chip, ferrite, for CAN FD bus (SRF3225TAC), turns 1:1, 100 µH, 1500 mohm each winding, 0.15 A.",
+ "family": "Bourns SRF3225TAC, wire-wound chip, ferrite, for CAN FD bus",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/Product-Datasheets/SRF3225TAC.pdf",
+   "revision": "REV. 07/25",
+   "retrieved": "2026-12-25",
+   "sha256": "4bb6a6fa0a85c4462b4b26702446c4ef65b867cab4d9e2a3e67385c6bcb9c4f4"
+  }
+ ],
+ "package": {
+  "name": "1210 (3.2 x 2.5 mm, SRF3225TAC)",
+  "body_mm": [
+   3.2,
+   2.5,
+   2.5
+  ],
+  "lands_mm": [
+   [
+    "4",
+    -1.525,
+    -1.0,
+    0.65,
+    0.8
+   ],
+   [
+    "3",
+    1.525,
+    -1.0,
+    0.65,
+    0.8
+   ],
+   [
+    "2",
+    1.525,
+    1.0,
+    0.65,
+    0.8
+   ],
+   [
+    "1",
+    -1.525,
+    1.0,
+    0.65,
+    0.8
+   ]
+  ],
+  "pins": {
+   "1": "n1 start (dot)",
+   "2": "n1 end",
+   "3": "n2 end",
+   "4": "n2 start (dot)"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing: 3.2 +-0.2 x 2.5 +-0.2 mm, height 2.5 mm max; land pattern: 3.7 mm over all, 2.4 mm between the columns, 2.8 mm over the rows, 1.2 mm between them; pins numbered in the view from below"
+ },
+ "windings": {
+  "rows": [
+   [
+    "n1",
+    "1",
+    "2",
+    1
+   ],
+   [
+    "n2",
+    "4",
+    "3",
+    1
+   ]
+  ],
+  "measured": [
+   "n1"
+  ],
+  "dots": "printed",
+  "loc": "p. 1 schematic: N1 between 1 and 2, N2 between 4 and 3, dots at 1 and 4",
+  "src": "ds"
+ },
+ "params": {
+  "dcr_mohm": {
+   "max": 1500.0,
+   "cond": "each winding, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF3225TAC-101Y"
+  },
+  "rated_current_A": {
+   "max": 0.15,
+   "cond": "DC, 20 C rise",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF3225TAC-101Y"
+  },
+  "rated_V": {
+   "max": 80.0,
+   "cond": "Vdc",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "leakage_inductance_uH": {
+   "max": 0.22,
+   "cond": "100 kHz, 0.1 V",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF3225TAC-101Y"
+  },
+  "temperature_max_C": {
+   "max": 150.0,
+   "cond": "operating temperature, temperature rise included",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "common_mode_inductance_uH": {
+   "typ": 100.0,
+   "cond": "each winding, 100 kHz, 0.1 V",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF3225TAC-101Y"
+  },
+  "isolation_capacitance_pF": {
+   "typ": 15.0,
+   "max": 20.0,
+   "cond": "between pins 1 and 4, the starts of the two windings, 100 kHz, 0.1 V",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF3225TAC-101Y"
+  },
+  "common_mode_impedance_10MHz_ohm": {
+   "min": 2200.0,
+   "typ": 5100.0,
+   "cond": "10 MHz",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF3225TAC-101Y"
+  },
+  "ambient_temperature_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating range, temperature rise included",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "common_mode_inductance_tolerance_pct": {
+   "min": -30,
+   "max": 50,
+   "cond": "each winding, 100 kHz, 0.1 V",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF3225TAC-101Y"
+  }
+ },
+ "curves": {
+  "common_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "common_mode_impedance_ohm",
+   "points": [
+    [
+     1.0,
+     506.6
+    ],
+    [
+     1.2617,
+     650.3
+    ],
+    [
+     1.4076,
+     731.4
+    ],
+    [
+     1.549,
+     810.6
+    ],
+    [
+     1.8275,
+     954.8
+    ],
+    [
+     2.2163,
+     1156.0
+    ],
+    [
+     2.4407,
+     1272.0
+    ],
+    [
+     3.0411,
+     1557.0
+    ],
+    [
+     3.0831,
+     1577.0
+    ],
+    [
+     3.8947,
+     1956.0
+    ],
+    [
+     4.1685,
+     2075.0
+    ],
+    [
+     4.8405,
+     2361.0
+    ],
+    [
+     5.6978,
+     2719.0
+    ],
+    [
+     6.1818,
+     2918.0
+    ],
+    [
+     7.3861,
+     3378.0
+    ],
+    [
+     7.8021,
+     3533.0
+    ],
+    [
+     9.7141,
+     4228.0
+    ],
+    [
+     10.122,
+     4372.0
+    ],
+    [
+     12.092,
+     5025.0
+    ],
+    [
+     13.308,
+     5415.0
+    ],
+    [
+     15.47,
+     6091.0
+    ],
+    [
+     18.71,
+     7038.0
+    ],
+    [
+     18.965,
+     7110.0
+    ],
+    [
+     26.25,
+     9078.0
+    ],
+    [
+     28.886,
+     9733.0
+    ],
+    [
+     41.779,
+     12730.0
+    ],
+    [
+     51.995,
+     13710.0
+    ],
+    [
+     64.693,
+     13260.0
+    ],
+    [
+     80.374,
+     11770.0
+    ],
+    [
+     99.583,
+     9819.0
+    ],
+    [
+     107.76,
+     9036.0
+    ],
+    [
+     126.3,
+     7621.0
+    ],
+    [
+     137.1,
+     6926.0
+    ],
+    [
+     154.92,
+     6004.0
+    ],
+    [
+     184.02,
+     4900.0
+    ],
+    [
+     213.81,
+     4164.0
+    ],
+    [
+     222.73,
+     3983.0
+    ],
+    [
+     282.82,
+     3049.0
+    ],
+    [
+     286.49,
+     2999.0
+    ],
+    [
+     353.05,
+     2214.0
+    ],
+    [
+     388.75,
+     2301.0
+    ],
+    [
+     410.01,
+     2302.0
+    ],
+    [
+     456.59,
+     2224.0
+    ],
+    [
+     480.36,
+     2152.0
+    ],
+    [
+     561.0,
+     1833.0
+    ],
+    [
+     696.44,
+     1322.0
+    ],
+    [
+     749.56,
+     1197.0
+    ],
+    [
+     806.58,
+     1120.0
+    ],
+    [
+     867.3,
+     1101.0
+    ],
+    [
+     931.42,
+     1156.0
+    ],
+    [
+     1131.5,
+     900.3
+    ],
+    [
+     1291.1,
+     758.6
+    ],
+    [
+     1338.7,
+     723.3
+    ],
+    [
+     1539.0,
+     600.5
+    ],
+    [
+     1739.6,
+     506.6
+    ],
+    [
+     1815.6,
+     515.0
+    ],
+    [
+     1976.2,
+     495.2
+    ],
+    [
+     2137.0,
+     446.2
+    ],
+    [
+     2341.2,
+     366.1
+    ],
+    [
+     2414.1,
+     405.7
+    ],
+    [
+     2496.7,
+     425.0
+    ],
+    [
+     2587.8,
+     425.5
+    ],
+    [
+     2685.6,
+     411.9
+    ],
+    [
+     3104.0,
+     323.1
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure of impedance against frequency, SRF3225TAC-101Y",
+   "uncertainty": "read from the vector drawing to 0.7% of the frame height, 8.8% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  },
+  "differential_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "differential_mode_impedance_ohm",
+   "points": [
+    [
+     1.0,
+     2.712
+    ],
+    [
+     1.5048,
+     3.116
+    ],
+    [
+     1.846,
+     3.34
+    ],
+    [
+     2.6044,
+     3.931
+    ],
+    [
+     2.8287,
+     4.087
+    ],
+    [
+     3.8293,
+     4.718
+    ],
+    [
+     4.5173,
+     5.198
+    ],
+    [
+     5.4028,
+     5.773
+    ],
+    [
+     5.7879,
+     6.011
+    ],
+    [
+     8.5106,
+     7.536
+    ],
+    [
+     10.305,
+     8.621
+    ],
+    [
+     12.142,
+     9.675
+    ],
+    [
+     14.904,
+     11.18
+    ],
+    [
+     19.324,
+     13.42
+    ],
+    [
+     23.087,
+     15.59
+    ],
+    [
+     27.582,
+     18.12
+    ],
+    [
+     30.355,
+     19.65
+    ],
+    [
+     37.787,
+     23.65
+    ],
+    [
+     42.74,
+     26.24
+    ],
+    [
+     54.578,
+     33.87
+    ],
+    [
+     58.414,
+     36.35
+    ],
+    [
+     70.65,
+     44.33
+    ],
+    [
+     73.588,
+     46.25
+    ],
+    [
+     87.801,
+     55.6
+    ],
+    [
+     107.19,
+     72.99
+    ],
+    [
+     119.92,
+     85.06
+    ],
+    [
+     129.23,
+     94.2
+    ],
+    [
+     159.74,
+     125.8
+    ],
+    [
+     189.04,
+     176.7
+    ],
+    [
+     202.21,
+     202.5
+    ],
+    [
+     207.39,
+     213.1
+    ],
+    [
+     231.38,
+     265.8
+    ],
+    [
+     245.42,
+     299.5
+    ],
+    [
+     254.2,
+     390.9
+    ],
+    [
+     265.91,
+     440.5
+    ],
+    [
+     279.9,
+     440.5
+    ],
+    [
+     295.4,
+     402.1
+    ],
+    [
+     311.45,
+     344.3
+    ],
+    [
+     326.85,
+     284.4
+    ],
+    [
+     340.19,
+     233.0
+    ],
+    [
+     349.89,
+     194.7
+    ],
+    [
+     376.36,
+     164.5
+    ],
+    [
+     416.12,
+     116.8
+    ],
+    [
+     436.6,
+     92.7
+    ],
+    [
+     443.21,
+     83.77
+    ],
+    [
+     452.32,
+     77.37
+    ],
+    [
+     474.95,
+     55.69
+    ],
+    [
+     476.15,
+     54.74
+    ],
+    [
+     486.38,
+     49.21
+    ],
+    [
+     499.71,
+     45.44
+    ],
+    [
+     517.52,
+     43.67
+    ],
+    [
+     541.46,
+     44.29
+    ],
+    [
+     559.05,
+     50.69
+    ],
+    [
+     572.78,
+     61.12
+    ],
+    [
+     584.57,
+     75.96
+    ],
+    [
+     596.57,
+     95.22
+    ],
+    [
+     611.13,
+     117.8
+    ],
+    [
+     630.83,
+     140.7
+    ],
+    [
+     658.67,
+     158.8
+    ],
+    [
+     698.32,
+     165.7
+    ],
+    [
+     726.13,
+     135.2
+    ],
+    [
+     752.59,
+     112.3
+    ],
+    [
+     797.98,
+     82.82
+    ],
+    [
+     874.61,
+     65.12
+    ],
+    [
+     931.46,
+     68.86
+    ],
+    [
+     1021.1,
+     100.1
+    ],
+    [
+     1078.7,
+     100.6
+    ],
+    [
+     1166.5,
+     72.6
+    ],
+    [
+     1211.9,
+     55.36
+    ],
+    [
+     1241.2,
+     46.74
+    ],
+    [
+     1277.3,
+     38.14
+    ],
+    [
+     1308.1,
+     32.2
+    ],
+    [
+     1372.1,
+     30.16
+    ],
+    [
+     1426.7,
+     31.95
+    ],
+    [
+     1472.9,
+     36.97
+    ],
+    [
+     1511.7,
+     45.16
+    ],
+    [
+     1544.7,
+     56.28
+    ],
+    [
+     1573.6,
+     69.11
+    ],
+    [
+     1600.5,
+     80.83
+    ],
+    [
+     1627.5,
+     86.97
+    ],
+    [
+     1737.2,
+     91.19
+    ],
+    [
+     1835.8,
+     99.34
+    ],
+    [
+     1922.4,
+     111.4
+    ],
+    [
+     1996.6,
+     127.6
+    ],
+    [
+     2058.4,
+     147.9
+    ],
+    [
+     2108.4,
+     171.9
+    ],
+    [
+     2147.4,
+     198.7
+    ],
+    [
+     2176.8,
+     226.3
+    ],
+    [
+     2252.9,
+     249.1
+    ],
+    [
+     2323.9,
+     241.0
+    ],
+    [
+     2396.4,
+     213.0
+    ],
+    [
+     2478.3,
+     178.5
+    ],
+    [
+     2578.3,
+     147.4
+    ],
+    [
+     2706.8,
+     124.5
+    ],
+    [
+     2876.5,
+     111.9
+    ],
+    [
+     3104.0,
+     111.0
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure of impedance against frequency, SRF3225TAC-101Y, normal mode",
+   "uncertainty": "read from the vector drawing to 0.7% of the frame height, 8.8% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  }
+ },
+ "notes": [
+  "The table gives the DC resistance without saying of what; read as that of each winding, an assumption."
+ ],
+ "gaps": [
+  {
+   "key": "isolation_kV",
+   "reason": "The data sheet gives an insulation resistance but no withstanding voltage."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

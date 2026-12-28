@@ -1,0 +1,266 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "B82477G4104M000",
+ "manufacturer": "TDK Electronics (EPCOS)",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "100 µH ±20 % shielded ferrite drum core power inductor (TDK Electronics (EPCOS) B82477G4), 12.8 × 12.8 × 8 mm (height max), DCR 165 mΩ max, Isat at 10 % drop 1.95 A, Irms at 40 °C rise 1.7 A; saturation curve from the sheet.",
+ "family": "TDK Electronics (EPCOS) B82477G4, SMT power inductor, ferrite core",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.tdk-electronics.tdk.com/inf/30/db/ind_2008/b82477g4.pdf",
+   "revision": "TDK Electronics B82477G4 data sheet, June 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "237d4767bf558f38bdaeffda2cedf203aa5ce3e208bb5c708acf175002f25127"
+  }
+ ],
+ "package": {
+  "name": "12.8x12.8 (8 mm high, B82477G4)",
+  "body_mm": [
+   12.8,
+   12.8,
+   8.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -5.05,
+    0,
+    3.1,
+    5.6
+   ],
+   [
+    2,
+    5.05,
+    0,
+    3.1,
+    5.6
+   ]
+  ],
+  "loc": "p. 3 Dimensional drawing and layout recommendation: 12.8 mm max square, height 8 mm max (body_mm: height maximum); land pattern: two 3.1 × 5.6 mm pads, 13.2 mm overall, 7 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 100.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82477G4104M000, LR",
+   "cond": "100 kHz, 0.1 V; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82477G4104M000, Tolerance and ordering code",
+   "cond": "100 kHz, 0.1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82477G4104M000, fL and the measuring conditions on p. 4",
+   "cond": "0.1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.1,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82477G4104M000, fL and the measuring conditions on p. 4",
+   "cond": "rms not stated, at 100 kHz"
+  },
+  "dcr_mohm": {
+   "max": 165.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82477G4104M000, Rmax",
+   "cond": "at 20 °C"
+  },
+  "isat_A": {
+   "max": 1.95,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82477G4104M000, Isat",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, ambient temperature not stated"
+  },
+  "irms_A": {
+   "max": 1.7,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82477G4104M000, IR",
+   "cond": "DC current for a temperature rise of 40 °C, at 85 °C; test board not stated"
+  },
+  "isat_10pct_A": {
+   "max": 1.95,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82477G4104M000, Isat",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, ambient temperature not stated"
+  },
+  "irms_40K_rise_A": {
+   "max": 1.7,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82477G4104M000, IR",
+   "cond": "DC current for a temperature rise of 40 °C, at 85 °C; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82477G4104M000, Isat"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82477G4104M000, IR"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "src": "ds",
+   "loc": "p. 4 Storage conditions (mounted) and Climatic category",
+   "cond": "lower category temperature"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 4 Climatic category and p. 2 Features",
+   "cond": "upper category temperature, above 85 °C with derated current"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     100.0
+    ],
+    [
+     1.934,
+     99.81
+    ],
+    [
+     2.566,
+     98.01
+    ],
+    [
+     2.713,
+     97.1
+    ],
+    [
+     2.861,
+     95.48
+    ],
+    [
+     3.08,
+     91.91
+    ],
+    [
+     3.22,
+     88.9
+    ],
+    [
+     3.352,
+     85.49
+    ],
+    [
+     3.524,
+     79.81
+    ],
+    [
+     3.574,
+     77.81
+    ],
+    [
+     3.748,
+     69.76
+    ],
+    [
+     3.856,
+     65.3
+    ],
+    [
+     3.995,
+     60.12
+    ],
+    [
+     4.138,
+     55.42
+    ],
+    [
+     4.311,
+     50.3
+    ],
+    [
+     4.489,
+     45.63
+    ],
+    [
+     4.67,
+     41.38
+    ],
+    [
+     4.878,
+     37.1
+    ],
+    [
+     5.241,
+     30.96
+    ],
+    [
+     5.497,
+     27.45
+    ],
+    [
+     5.765,
+     24.33
+    ],
+    [
+     6.046,
+     21.57
+    ],
+    [
+     6.341,
+     19.12
+    ],
+    [
+     6.973,
+     15.02
+    ]
+   ],
+   "cond": "DC bias; 20 °C; typical values",
+   "src": "ds",
+   "loc": "p. 6, Inductance L versus DC load current, the curve labelled 100 µH",
+   "method": "digitized",
+   "uncertainty": "±5.5% of the inductance and ±4.1% of the current: vector path, 0.6% of the length of each axis taken as the accuracy",
+   "note": "Curve ends at 6.973 A, 15.02 µH (85.0% below its own low-current value of 100 µH, which is +0.0% from nominal). The figure's current axis is logarithmic and starts at 0.1 A; the 0 A point repeats the value there. 10 % below at 3.17 A. 20 % below at 3.52 A. 30 % below at 3.74 A. At the table's saturation current (1.95 A for 10 %, maximum column) the curve is 0.2% down."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data; it draws |Z| against frequency for a few values of the series."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "isat_A",
+    "inductance_vs_current"
+   ],
+   "says": "At the table's saturation current (1.95 A, defined at 10 % drop) the plotted curve is 0.2% below its own low-current value.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ]
+}

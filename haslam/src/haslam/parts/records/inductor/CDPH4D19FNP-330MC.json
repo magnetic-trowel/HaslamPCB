@@ -1,0 +1,344 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CDPH4D19FNP-330MC",
+ "manufacturer": "Sumida",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "33 µH ±20 % magnetically shielded ferrite drum core power inductor (Sumida CDPH4D19F), 4.9 × 4.9 × 2 mm (height max), DCR 160/200 mΩ typ/max, Isat at 35 % drop 0.43 A, Irms at 40 °C rise 1.25 A; saturation and heating curves from the sheet.",
+ "family": "Sumida CDPH4D19F, magnetically shielded ferrite drum core power inductor (CDPH4D19F data sheet)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://products.sumida.com/products/pdf/CDPH4D19F.pdf",
+   "revision": "Sumida CDPH4D19F type data sheet, revision date 6-Jan-17",
+   "retrieved": "2026-12-25",
+   "sha256": "04fb7a74084583100c3652fdf1ab5f421461b0723318eee2f8cf31bf74c82c46"
+  }
+ ],
+ "package": {
+  "name": "4D19F (4.9 x 4.9 mm, CDPH4D19F)",
+  "body_mm": [
+   4.9,
+   4.9,
+   2.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 1 Dimensions: body 4.9 × 4.9 mm nominal, height 2 mm max (body_mm: length and width nominal, height maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 33.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row CDPH4D19FNP-330MC, Inductance",
+   "cond": "100 kHz; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 1, specification table, row CDPH4D19FNP-330MC, Inductance, tolerance",
+   "cond": "100 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 1, specification table, row CDPH4D19FNP-330MC, note 1 (measuring frequency)",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 200.0,
+   "typ": 160.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row CDPH4D19FNP-330MC, D.C.R.",
+   "cond": "at 20 °C"
+  },
+  "isat_A": {
+   "typ": 0.43,
+   "src": "ds",
+   "loc": "p. 1, specification table, row CDPH4D19FNP-330MC, Saturation current (note 2)",
+   "cond": "DC current at which the inductance falls 35 % from its nominal value, at 20 °C; column not marked typ or max"
+  },
+  "irms_A": {
+   "typ": 1.25,
+   "src": "ds",
+   "loc": "p. 1, specification table, row CDPH4D19FNP-330MC, Temperature rise current (note 3)",
+   "cond": "DC current for a temperature rise of 40 °C, at 20 °C; column not marked typ or max; test board not stated"
+  },
+  "isat_35pct_A": {
+   "typ": 0.43,
+   "src": "ds",
+   "loc": "p. 1, specification table, row CDPH4D19FNP-330MC, Saturation current (note 2)",
+   "cond": "DC current at which the inductance falls 35 % from its nominal value, at 20 °C; column not marked typ or max"
+  },
+  "irms_40K_rise_A": {
+   "typ": 1.25,
+   "src": "ds",
+   "loc": "p. 1, specification table, row CDPH4D19FNP-330MC, Temperature rise current (note 3)",
+   "cond": "DC current for a temperature rise of 40 °C, at 20 °C; column not marked typ or max; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 35,
+   "cond": "inductance drop that defines isat_A, from the nominal value",
+   "src": "ds",
+   "loc": "p. 1, specification table, row CDPH4D19FNP-330MC, Saturation current (note 2)"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1, specification table, row CDPH4D19FNP-330MC, Temperature rise current (note 3)"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1, Operating temperature range",
+   "cond": "including the coil's own temperature rise"
+  },
+  "temperature_max_C": {
+   "max": 105.0,
+   "src": "ds",
+   "loc": "p. 1, Operating temperature range",
+   "cond": "including the coil's own temperature rise"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 105.0,
+   "src": "ds",
+   "loc": "p. 1, Storage temperature range",
+   "cond": "storage"
+  },
+  "mass_g": {
+   "typ": 0.16,
+   "src": "ds",
+   "loc": "p. 1, Product weight",
+   "cond": "reference value"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.43,
+     0.35
+    ]
+   ],
+   "cond": "drop relative to the nominal inductance, at 20 °C",
+   "src": "ds",
+   "loc": "p. 1, specification table, row CDPH4D19FNP-330MC, Saturation current (note 2)",
+   "method": "table"
+  },
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     29.01
+    ],
+    [
+     0.0485,
+     29.18
+    ],
+    [
+     0.09974,
+     29.18
+    ],
+    [
+     0.197,
+     28.68
+    ],
+    [
+     0.3967,
+     26.88
+    ],
+    [
+     0.4991,
+     25.56
+    ],
+    [
+     0.5451,
+     24.74
+    ],
+    [
+     0.5964,
+     23.59
+    ],
+    [
+     0.6476,
+     22.11
+    ],
+    [
+     0.6989,
+     20.3
+    ],
+    [
+     0.75,
+     18.0
+    ],
+    [
+     0.7961,
+     15.37
+    ]
+   ],
+   "cond": "DC bias, 20 °C (legend of the page); the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 2, panel CDPH4D19FNP-330MC, red curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±0.29 µH and ±0.012 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 0.7961 A, 15.37 µH (47.0% below its own 0 A value of 29.01 µH, which is -12.1% from nominal). 10 % below at 0.456 A. 20 % below at 0.61 A. 30 % below at 0.699 A. At the table's saturation current (0.43 A for 35 %) the curve is 8.8% down."
+  },
+  "inductance_vs_current_100C": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     31.81
+    ],
+    [
+     0.197,
+     30.49
+    ],
+    [
+     0.2995,
+     29.5
+    ],
+    [
+     0.3967,
+     28.19
+    ],
+    [
+     0.4224,
+     27.7
+    ],
+    [
+     0.4479,
+     27.37
+    ],
+    [
+     0.4734,
+     26.71
+    ],
+    [
+     0.4991,
+     25.89
+    ],
+    [
+     0.5247,
+     24.74
+    ],
+    [
+     0.5451,
+     23.43
+    ],
+    [
+     0.5709,
+     21.94
+    ],
+    [
+     0.5964,
+     20.14
+    ],
+    [
+     0.6221,
+     18.16
+    ],
+    [
+     0.6989,
+     11.26
+    ]
+   ],
+   "cond": "DC bias, 100 °C (legend of the page); the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 2, panel CDPH4D19FNP-330MC, green curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±0.29 µH and ±0.012 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 0.6989 A, 11.26 µH (64.6% below its own 0 A value of 31.81 µH). 10 % below at 0.363 A. 20 % below at 0.509 A. 30 % below at 0.565 A."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.197,
+     0.955
+    ],
+    [
+     0.3967,
+     4.24
+    ],
+    [
+     0.5964,
+     9.18
+    ],
+    [
+     0.7961,
+     16.0
+    ],
+    [
+     0.9958,
+     25.6
+    ],
+    [
+     1.195,
+     37.7
+    ],
+    [
+     1.395,
+     51.6
+    ]
+   ],
+   "cond": "DC; ambient and test board of the figure not stated",
+   "src": "ds",
+   "loc": "p. 2, panel CDPH4D19FNP-330MC, blue curve, right axis",
+   "method": "digitized",
+   "uncertainty": "±0.48 °C and ±0.012 A: vector path, axes running evenly between the frame edges",
+   "note": "Curve ends at 1.395 A, 51.6 °C. The 0 A point is definitional. At the table's heating current (1.25 A for 40 °C) the curve shows 41.5 °C."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The land pattern is drawn at 45° to the body; records hold axis-aligned rectangles only."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "isat_A",
+    "inductance_vs_current"
+   ],
+   "says": "At the table's saturation current (0.43 A, defined at 35 % drop) the plotted curve is 8.8% below its own 0 A value.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ]
+}

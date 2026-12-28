@@ -1,0 +1,130 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RL250-120",
+ "manufacturer": "RUILON",
+ "class": "resettable_fuse",
+ "status": "research record",
+ "summary": "RL250-120: resettable fuse, polymer PTC, 0.12 A hold, 250 V, Radial, 5.1 mm pitch.",
+ "family": "RUILON RL250, radial leaded resettable fuse for 250 V",
+ "variants": [
+  {
+   "mpn": "RL250-120",
+   "note": "this record"
+  },
+  {
+   "mpn": "RL250-180",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1d7cc3096ed8725956cec754a9475f35.pdf?productCode=C21035",
+   "revision": "A3/2025-12-05",
+   "retrieved": "2026-12-25",
+   "sha256": "ddd438debdb13cd2e5580585c615aee5e32fc117be915cdfccec2d85f98f76f4",
+   "note": "copy of the maker's sheet kept by LCSC under C21035"
+  }
+ ],
+ "package": {
+  "name": "Radial, 5.1 mm pitch",
+  "body_mm": [
+   7.1,
+   4.5,
+   12.6
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 4 dimensions, largest body"
+ },
+ "params": {
+  "ihold_A": {
+   "typ": 0.12,
+   "cond": "25 C, still air",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "itrip_A": {
+   "typ": 0.24,
+   "cond": "25 C, still air",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rated_V": {
+   "max": 250.0,
+   "cond": "DC",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "fault_max_A": {
+   "max": 1.0,
+   "cond": "at the rated voltage",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "resistance_mohm": {
+   "min": 5000.0,
+   "cond": "new part, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "r1_mohm": {
+   "max": 18000.0,
+   "cond": "1 h after reflow soldering, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "trip_at_A": {
+   "typ": 3.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "trip_s": {
+   "max": 1.0,
+   "cond": "at trip_at_A, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "typ": 2.0,
+   "cond": "tripped, 25 C, still air",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "time_vs_current",
+   "reason": "The sheet has no such figure."
+  },
+  {
+   "key": "ihold_vs_temperature",
+   "reason": "The sheet gives it as a figure in percent only, not as a table."
+  },
+  {
+   "key": "temperature_min_C",
+   "reason": "The sheet states no operating range."
+  },
+  {
+   "key": "temperature_max_C",
+   "reason": "The sheet states no operating range."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives lead pitch and diameter, no holes."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

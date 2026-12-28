@@ -1,0 +1,301 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CDRH5D18NP-220NC",
+ "manufacturer": "Sumida",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "22 µH ±30 % magnetically shielded ferrite drum core power inductor (Sumida CDRH5D18), 5.7 × 5.7 × 2 mm (height max), DCR 215/290 mΩ typ/max, rated 0.8 A (the lower of 35 % inductance drop and 30 °C rise); saturation and heating curves from the sheet.",
+ "family": "Sumida CDRH5D18, magnetically shielded ferrite drum core power inductor (CDRH5D18 data sheet)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://products.sumida.com/products/pdf/CDRH5D18.pdf",
+   "revision": "Sumida CDRH5D18 type data sheet, revision date 9-Jan-17",
+   "retrieved": "2026-12-25",
+   "sha256": "f34edfbcba905d2b8bafcdc0c4d122d48d992dedabaab3fa3115ba1970e7755b"
+  }
+ ],
+ "package": {
+  "name": "5D18 (5.7 x 5.7 mm, CDRH5D18)",
+  "body_mm": [
+   5.7,
+   5.7,
+   2.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -2.075,
+    0,
+    2.15,
+    6.3
+   ],
+   [
+    2,
+    2.075,
+    0,
+    2.15,
+    6.3
+   ]
+  ],
+  "loc": "p. 1 Dimensions: body 5.7 × 5.7 mm nominal, height 2 mm max (body_mm: length and width nominal, height maximum) and Land Pattern (the terminal axis is put on x); land pattern: two 2.15 × 6.3 mm pads, 6.3 mm overall, 2 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 22.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH5D18NP-220NC, Inductance",
+   "cond": "10 kHz; no DC bias; tolerance ±30 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -30,
+   "max": 30,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH5D18NP-220NC, Inductance, tolerance",
+   "cond": "10 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 10,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH5D18NP-220NC, note 1 (measuring frequency)",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 290.0,
+   "typ": 215.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH5D18NP-220NC, D.C.R.",
+   "cond": "at 20 °C"
+  },
+  "rated_current_A": {
+   "max": 0.8,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH5D18NP-220NC, Rated current (note 2)",
+   "cond": "DC current at which the inductance falls to 65 % of its nominal value or the temperature rise is 30 °C, whichever is lower; Ta = 20 °C (note 2)"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1, Operating temperature range",
+   "cond": "including the coil's own temperature rise"
+  },
+  "temperature_max_C": {
+   "max": 100.0,
+   "src": "ds",
+   "loc": "p. 1, Operating temperature range",
+   "cond": "including the coil's own temperature rise"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 100.0,
+   "src": "ds",
+   "loc": "p. 1, Storage temperature range",
+   "cond": "storage"
+  },
+  "mass_g": {
+   "typ": 0.22,
+   "src": "ds",
+   "loc": "p. 1, Product weight",
+   "cond": "reference value"
+  },
+  "irms_30K_figure_A": {
+   "typ": 1.08,
+   "src": "ds",
+   "loc": "p. 3, panel CDRH5D18NP-220NC, blue curve, right axis",
+   "method": "digitized",
+   "cond": "where the plotted temperature rise is 30 °C; the rise of the sheet's current rating, which gives no heating current of its own",
+   "note": "±0.0096 A reading accuracy"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     21.3
+    ],
+    [
+     0.2371,
+     21.3
+    ],
+    [
+     0.4762,
+     21.02
+    ],
+    [
+     0.5979,
+     20.73
+    ],
+    [
+     0.6608,
+     20.45
+    ],
+    [
+     0.7197,
+     20.02
+    ],
+    [
+     0.7784,
+     19.46
+    ],
+    [
+     0.8077,
+     19.03
+    ],
+    [
+     0.8371,
+     18.47
+    ],
+    [
+     0.8664,
+     17.62
+    ],
+    [
+     0.9588,
+     14.22
+    ]
+   ],
+   "cond": "DC bias, 20 °C (legend of the page); the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 3, panel CDRH5D18NP-220NC, red curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±0.24 µH and ±0.0096 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 0.9588 A, 14.22 µH (33.2% below its own 0 A value of 21.3 µH, which is -3.2% from nominal). 10 % below at 0.798 A. 20 % below at 0.881 A. 30 % below at 0.941 A."
+  },
+  "inductance_vs_current_105C": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     22.43
+    ],
+    [
+     0.2958,
+     22.28
+    ],
+    [
+     0.4174,
+     22.0
+    ],
+    [
+     0.4762,
+     21.72
+    ],
+    [
+     0.5518,
+     21.58
+    ],
+    [
+     0.5853,
+     21.02
+    ],
+    [
+     0.6147,
+     19.6
+    ],
+    [
+     0.6273,
+     18.47
+    ],
+    [
+     0.644,
+     17.19
+    ],
+    [
+     0.6566,
+     15.92
+    ],
+    [
+     0.6902,
+     12.95
+    ],
+    [
+     0.7028,
+     11.53
+    ],
+    [
+     0.7197,
+     10.12
+    ]
+   ],
+   "cond": "DC bias, 105 °C (legend of the page); the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 3, panel CDRH5D18NP-220NC, green curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±0.24 µH and ±0.0096 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 0.7197 A, 10.12 µH (54.9% below its own 0 A value of 22.43 µH). 10 % below at 0.603 A. 20 % below at 0.634 A. 30 % below at 0.659 A."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.3965,
+     2.69
+    ],
+    [
+     0.5979,
+     6.08
+    ],
+    [
+     0.791,
+     11.7
+    ],
+    [
+     0.9965,
+     23.3
+    ],
+    [
+     1.117,
+     33.5
+    ],
+    [
+     1.208,
+     41.3
+    ]
+   ],
+   "cond": "DC; ambient and test board of the figure not stated",
+   "src": "ds",
+   "loc": "p. 3, panel CDRH5D18NP-220NC, blue curve, right axis",
+   "method": "digitized",
+   "uncertainty": "±0.48 °C and ±0.0096 A: vector path, axes running evenly between the frame edges",
+   "note": "Curve ends at 1.208 A, 41.3 °C. The 0 A point is definitional."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives one rated current only (the lower of 35 % inductance drop and 30 °C rise): rated_current_A."
+  },
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives one rated current only (the lower of 35 % inductance drop and 30 °C rise): rated_current_A. The figure puts the 30 °C rise at irms_30K_figure_A."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

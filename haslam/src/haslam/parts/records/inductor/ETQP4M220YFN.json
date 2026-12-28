@@ -1,0 +1,383 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ETQP4M220YFN",
+ "manufacturer": "Panasonic",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "22 µH ±20 % magnetically shielded metal composite power choke coil, automotive grade (Panasonic PCC-M0645M), 6.5 × 6 × 4.5 mm (height max), DCR 126/138.6 mΩ typ/max, Isat at 30 % drop 6 A, Irms at 40 °C rise 2.3 A; saturation and heating curves from the sheet.",
+ "family": "Panasonic PCC-M0645M, high saturation M series, power choke coil (automotive grade), metal composite core",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://industrial.panasonic.com/cdbs/www-data/pdf/AGL0000/AGL0000C59.pdf",
+   "revision": "Panasonic AGL0000C59, 6-Nov-26",
+   "retrieved": "2026-12-25",
+   "sha256": "9588ab7f81de0a016f2282e1098c8a64bf20a571667325c0b99176ea69ee916f"
+  }
+ ],
+ "package": {
+  "name": "0645 (6.5 x 6 mm, PCC-M0645M)",
+  "body_mm": [
+   6.5,
+   6.0,
+   4.5
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -2.9,
+    0,
+    3.0,
+    3.6
+   ],
+   [
+    2,
+    2.9,
+    0,
+    3.0,
+    3.6
+   ]
+  ],
+  "loc": "Dimensions page, PCC-M0645M: 6.5 × 6 mm, height 4.5 mm max (body_mm: height maximum); Recommended land pattern page; land pattern: two 3 × 3.6 mm pads, 8.8 mm overall, 2.8 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 22.0,
+   "src": "ds",
+   "loc": "p. 4, specification table, row ETQP4M220YFN, Inductance L0",
+   "cond": "100 kHz; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 4, specification table, row ETQP4M220YFN, Inductance, tolerance",
+   "cond": "100 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 4, specification table, row ETQP4M220YFN, note *1",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "typ": 126.0,
+   "max": 138.6,
+   "src": "ds",
+   "loc": "p. 4, specification table, row ETQP4M220YFN, DCR Typ. (max.)",
+   "cond": "at 20 °C"
+  },
+  "isat_A": {
+   "typ": 6.0,
+   "src": "ds",
+   "loc": "p. 4, specification table, row ETQP4M220YFN, Rated current △L = -30 %",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, ambient temperature not stated; typical"
+  },
+  "irms_A": {
+   "typ": 2.3,
+   "src": "ds",
+   "loc": "p. 4, specification table, row ETQP4M220YFN, Rated current △T = 40 K, in brackets",
+   "cond": "DC current for a temperature rise of 40 °C, ambient temperature not stated; typical; 4-layer FR4 board, 1.6 mm (condition A), note *3"
+  },
+  "irms_40K_rise_multilayer_board_A": {
+   "typ": 2.9,
+   "src": "ds",
+   "loc": "p. 4, specification table, row ETQP4M220YFN, Rated current △T = 40 K",
+   "cond": "DC current for a temperature rise of 40 °C, ambient temperature not stated; typical; multilayer board with high heat dissipation (condition B), note *2"
+  },
+  "isat_30pct_A": {
+   "typ": 6.0,
+   "src": "ds",
+   "loc": "p. 4, specification table, row ETQP4M220YFN, Rated current △L = -30 %",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, ambient temperature not stated; typical"
+  },
+  "irms_40K_rise_A": {
+   "typ": 2.3,
+   "src": "ds",
+   "loc": "p. 4, specification table, row ETQP4M220YFN, Rated current △T = 40 K, in brackets",
+   "cond": "DC current for a temperature rise of 40 °C, ambient temperature not stated; typical; 4-layer FR4 board, 1.6 mm (condition A), note *3"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 4, specification table, row ETQP4M220YFN, Rated current △L = -30 %"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 4, specification table, row ETQP4M220YFN, Rated current △T = 40 K, in brackets"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1 Temperature rating",
+   "cond": "case temperature, including self-temperature rise"
+  },
+  "temperature_max_C": {
+   "max": 170.0,
+   "src": "ds",
+   "loc": "p. 1 Temperature rating",
+   "cond": "case temperature, including self-temperature rise"
+  },
+  "thermal_resistance_K_W": {
+   "typ": 37.0,
+   "src": "ds",
+   "loc": "note *2 below the table",
+   "cond": "approximate; multilayer board with high heat dissipation (condition B)"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.3
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, ambient temperature not stated",
+   "src": "ds",
+   "loc": "p. 4, specification table, row ETQP4M220YFN, Rated current △L = -30 %",
+   "method": "table"
+  },
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     22.01
+    ],
+    [
+     1.242,
+     21.07
+    ],
+    [
+     1.99,
+     20.38
+    ],
+    [
+     2.788,
+     19.3
+    ],
+    [
+     4.098,
+     17.5
+    ],
+    [
+     4.99,
+     16.48
+    ],
+    [
+     6.063,
+     15.4
+    ],
+    [
+     6.98,
+     14.64
+    ],
+    [
+     9.0,
+     13.21
+    ],
+    [
+     10.99,
+     11.98
+    ],
+    [
+     12.0,
+     11.47
+    ]
+   ],
+   "cond": "DC bias; the figure states no temperature; the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 4, panel ETQP4M220YFN, blue curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±0.24 µH and ±0.096 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 12 A, 11.47 µH (47.9% below its own 0 A value of 22.01 µH, which is +0.1% from nominal). 10 % below at 2.42 A. 20 % below at 4.01 A. 30 % below at 6.06 A. At the table's saturation current (6 A for 30 %) the curve is 29.8% down."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.4292,
+     1.46
+    ],
+    [
+     0.6469,
+     3.17
+    ],
+    [
+     0.8365,
+     5.24
+    ],
+    [
+     0.9924,
+     7.37
+    ],
+    [
+     1.247,
+     11.7
+    ],
+    [
+     1.432,
+     15.5
+    ],
+    [
+     1.654,
+     20.7
+    ],
+    [
+     1.841,
+     25.6
+    ],
+    [
+     2.06,
+     32.0
+    ],
+    [
+     2.218,
+     37.2
+    ],
+    [
+     2.404,
+     43.8
+    ],
+    [
+     2.657,
+     53.3
+    ],
+    [
+     2.847,
+     61.1
+    ],
+    [
+     3.008,
+     68.0
+    ],
+    [
+     3.253,
+     79.7
+    ]
+   ],
+   "cond": "DC; 4-layer FR4 board, 1.6 mm (condition A); ambient not stated; for reference",
+   "src": "ds",
+   "loc": "p. 5, temperature rise panel ETQP4M220YFN",
+   "method": "digitized",
+   "uncertainty": "±0.64 °C and ±0.032 A: vector path, axes running evenly between the frame edges",
+   "note": "Curve ends at 3.253 A, 79.7 °C. The 0 A point is definitional. At the table's heating current (2.3 A for 40 °C) the curve shows 40 °C."
+  },
+  "temperature_rise_vs_current_multilayer_board": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.3273,
+     0.275
+    ],
+    [
+     0.8286,
+     3.01
+    ],
+    [
+     1.34,
+     8.19
+    ],
+    [
+     1.841,
+     15.6
+    ],
+    [
+     2.107,
+     20.8
+    ],
+    [
+     2.169,
+     21.6
+    ],
+    [
+     2.435,
+     27.3
+    ],
+    [
+     2.67,
+     33.0
+    ],
+    [
+     2.68,
+     33.0
+    ],
+    [
+     2.967,
+     41.0
+    ],
+    [
+     3.028,
+     42.3
+    ],
+    [
+     3.304,
+     50.5
+    ],
+    [
+     3.509,
+     57.1
+    ],
+    [
+     3.836,
+     68.0
+    ],
+    [
+     3.959,
+     72.6
+    ]
+   ],
+   "cond": "DC; multilayer board with high heat dissipation (condition B); ambient not stated; for reference",
+   "src": "ds",
+   "loc": "p. 5, temperature rise panel ETQP4M220YFN",
+   "method": "digitized",
+   "uncertainty": "±0.64 °C and ±0.032 A: vector path, axes running evenly between the frame edges",
+   "note": "Curve ends at 3.959 A, 72.6 °C. The 0 A point is definitional. At the table's heating current (2.9 A for 40 °C) the curve shows 38.9 °C."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The catalogue gives no core-loss or AC-resistance data."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ],
+ "notes": [
+  "The code in the part number is rounded; inductance_uH is the table's L0."
+ ]
+}

@@ -1,0 +1,475 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SRF4530A-101Y",
+ "manufacturer": "Bourns",
+ "class": "common_mode_choke",
+ "status": "research record",
+ "summary": "Common-mode choke, two equal windings, wire-wound chip, ferrite, for CAN bus (SRF4530A), turns 1:1, 100 µH, 1500 mohm each winding, 0.2 A.",
+ "family": "Bourns SRF4530A, wire-wound chip, ferrite, for CAN bus",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/Product-Datasheets/SRF4530A.pdf",
+   "revision": "08/24",
+   "retrieved": "2026-12-25",
+   "sha256": "6927313dc62e5c4fbdad7d7abe68de6ac6aa49dc556c7747c3aadd04e2a73a17"
+  }
+ ],
+ "package": {
+  "name": "1812 (4.5 x 3.2 mm, SRF4530A)",
+  "body_mm": [
+   4.5,
+   3.2,
+   3.0
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.225,
+    -1.25,
+    1.45,
+    0.9
+   ],
+   [
+    "4",
+    2.225,
+    -1.25,
+    1.45,
+    0.9
+   ],
+   [
+    "3",
+    2.225,
+    1.25,
+    1.45,
+    0.9
+   ],
+   [
+    "2",
+    -2.225,
+    1.25,
+    1.45,
+    0.9
+   ]
+  ],
+  "pins": {
+   "1": "n1 start (dot)",
+   "2": "n2 start (dot)",
+   "3": "n2 end",
+   "4": "n1 end"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing: 4.5 x 3.2 x 3.00 mm max; land pattern: 5.90 mm over all, 3.00 mm between the columns, 3.40 mm over the rows, 1.60 mm between them; pins numbered in the view from below"
+ },
+ "windings": {
+  "rows": [
+   [
+    "n1",
+    "1",
+    "4",
+    1
+   ],
+   [
+    "n2",
+    "2",
+    "3",
+    1
+   ]
+  ],
+  "measured": [
+   "n1"
+  ],
+  "dots": "printed",
+  "loc": "p. 1 schematic: N1 between 1 and 4, N2 between 2 and 3, dots at 1 and 2",
+  "src": "ds"
+ },
+ "params": {
+  "dcr_mohm": {
+   "max": 1500.0,
+   "cond": "each winding, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF4530A-101Y"
+  },
+  "rated_current_A": {
+   "max": 0.2,
+   "cond": "rms, 40 C rise",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF4530A-101Y"
+  },
+  "rated_V": {
+   "max": 50.0,
+   "cond": "Vdc",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "leakage_inductance_uH": {
+   "typ": 0.3,
+   "cond": "100 kHz, 0.1 V",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF4530A-101Y"
+  },
+  "temperature_max_C": {
+   "max": 150.0,
+   "cond": "operating temperature, temperature rise included",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "common_mode_inductance_uH": {
+   "typ": 100.0,
+   "cond": "each winding, 100 kHz, 0.1 V",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF4530A-101Y"
+  },
+  "common_mode_impedance_10MHz_ohm": {
+   "min": 3000.0,
+   "typ": 7500.0,
+   "cond": "10 MHz",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF4530A-101Y"
+  },
+  "ambient_temperature_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating range, temperature rise included",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "common_mode_inductance_tolerance_pct": {
+   "min": -30,
+   "max": 50,
+   "cond": "each winding, 100 kHz, 0.1 V",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF4530A-101Y"
+  }
+ },
+ "curves": {
+  "common_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "common_mode_impedance_ohm",
+   "points": [
+    [
+     1.0,
+     821.5
+    ],
+    [
+     1.2619,
+     1042.0
+    ],
+    [
+     1.3329,
+     1101.0
+    ],
+    [
+     1.447,
+     1179.0
+    ],
+    [
+     1.8013,
+     1415.0
+    ],
+    [
+     2.215,
+     1772.0
+    ],
+    [
+     2.6769,
+     2155.0
+    ],
+    [
+     3.2897,
+     2540.0
+    ],
+    [
+     4.0427,
+     3127.0
+    ],
+    [
+     4.5178,
+     3553.0
+    ],
+    [
+     6.022,
+     4563.0
+    ],
+    [
+     7.0488,
+     5381.0
+    ],
+    [
+     7.5206,
+     5860.0
+    ],
+    [
+     8.9475,
+     6621.0
+    ],
+    [
+     10.001,
+     7526.0
+    ],
+    [
+     12.492,
+     9260.0
+    ],
+    [
+     14.189,
+     10920.0
+    ],
+    [
+     18.866,
+     14020.0
+    ],
+    [
+     21.429,
+     16640.0
+    ],
+    [
+     23.947,
+     18010.0
+    ],
+    [
+     27.201,
+     20470.0
+    ],
+    [
+     28.102,
+     19610.0
+    ],
+    [
+     33.434,
+     17360.0
+    ],
+    [
+     37.977,
+     14630.0
+    ],
+    [
+     43.837,
+     12410.0
+    ],
+    [
+     45.332,
+     12000.0
+    ],
+    [
+     49.794,
+     10920.0
+    ],
+    [
+     59.001,
+     8740.0
+    ],
+    [
+     62.311,
+     8128.0
+    ],
+    [
+     68.11,
+     7229.0
+    ],
+    [
+     77.419,
+     6120.0
+    ],
+    [
+     78.464,
+     6015.0
+    ],
+    [
+     89.483,
+     5155.0
+    ],
+    [
+     92.43,
+     4763.0
+    ],
+    [
+     100.0,
+     4373.0
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure of impedance against frequency, SRF4530A-101Y",
+   "uncertainty": "read from the vector drawing to 0.5% of the frame height, 6.3% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  },
+  "differential_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "differential_mode_impedance_ohm",
+   "points": [
+    [
+     1.0,
+     2.839
+    ],
+    [
+     1.3329,
+     3.348
+    ],
+    [
+     1.5495,
+     3.713
+    ],
+    [
+     1.8013,
+     4.119
+    ],
+    [
+     1.9432,
+     4.315
+    ],
+    [
+     2.47,
+     5.013
+    ],
+    [
+     2.6769,
+     5.29
+    ],
+    [
+     3.2453,
+     6.166
+    ],
+    [
+     3.5675,
+     6.509
+    ],
+    [
+     4.0427,
+     7.4
+    ],
+    [
+     4.9798,
+     8.722
+    ],
+    [
+     6.022,
+     10.35
+    ],
+    [
+     7.5206,
+     12.2
+    ],
+    [
+     8.138,
+     13.29
+    ],
+    [
+     8.9475,
+     14.39
+    ],
+    [
+     10.001,
+     16.36
+    ],
+    [
+     11.176,
+     17.7
+    ],
+    [
+     13.409,
+     21.08
+    ],
+    [
+     14.657,
+     22.74
+    ],
+    [
+     16.807,
+     25.42
+    ],
+    [
+     20.128,
+     29.2
+    ],
+    [
+     23.239,
+     34.63
+    ],
+    [
+     26.767,
+     37.5
+    ],
+    [
+     29.912,
+     42.61
+    ],
+    [
+     34.024,
+     47.99
+    ],
+    [
+     34.487,
+     48.62
+    ],
+    [
+     40.423,
+     57.13
+    ],
+    [
+     45.182,
+     64.54
+    ],
+    [
+     49.794,
+     73.37
+    ],
+    [
+     54.757,
+     82.89
+    ],
+    [
+     60.214,
+     90.28
+    ],
+    [
+     65.146,
+     102.6
+    ],
+    [
+     70.482,
+     121.0
+    ],
+    [
+     77.689,
+     148.8
+    ],
+    [
+     87.229,
+     201.9
+    ],
+    [
+     88.359,
+     208.9
+    ],
+    [
+     100.0,
+     289.5
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure of impedance against frequency, SRF4530A-101Y, normal mode",
+   "uncertainty": "read from the vector drawing to 0.5% of the frame height, 6.3% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  }
+ },
+ "notes": [
+  "The table gives the DC resistance without saying of what; read as that of each winding, an assumption."
+ ],
+ "gaps": [
+  {
+   "key": "isolation_kV",
+   "reason": "The data sheet gives an insulation resistance but no withstanding voltage."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

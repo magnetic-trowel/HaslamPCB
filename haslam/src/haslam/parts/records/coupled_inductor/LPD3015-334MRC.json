@@ -1,0 +1,212 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LPD3015-334MRC",
+ "manufacturer": "Coilcraft",
+ "class": "coupled_inductor",
+ "status": "research record",
+ "summary": "Coupled inductor with two equal windings, shielded, ferrite (LPD3015), turns 1:1, 330 µH, 2.77e+04 mohm each winding, 0.12 A Isat, 100 V between windings.",
+ "family": "Coilcraft LPD3015, shielded, ferrite core, coupled inductor 1:1",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/81b2725b-1f41-4d9f-a844-3f3d93c694d5/lpd3015.pdf",
+   "revision": "Document 661-1 Revised 12/22/21",
+   "retrieved": "2026-12-25",
+   "sha256": "a7e18763548e173e1a88b6d9a076816696c226fa5bc30ae867ba734b2d45ab03"
+  }
+ ],
+ "package": {
+  "name": "3015 (3 x 3 mm, LPD3015)",
+  "body_mm": [
+   3.0,
+   3.0,
+   1.63
+  ],
+  "pins": {
+   "1": "l1 start (dot)",
+   "2": "l1 end",
+   "3": "l2 end",
+   "4": "l2 start (dot)"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing: case 3.00 +-0.076 x 3.00 +-0.076 x 1.4 +-0.1 mm without the terminations, which add up to 0.13 mm (body_mm: length and width of the case, height the maximum with both)"
+ },
+ "windings": {
+  "rows": [
+   [
+    "l1",
+    "1",
+    "2",
+    1
+   ],
+   [
+    "l2",
+    "4",
+    "3",
+    1
+   ]
+  ],
+  "measured": [
+   "l1"
+  ],
+  "dots": "printed",
+  "loc": "p. 1 schematic: L1 between 1 and 2, L2 between 4 and 3, dots at 1 and 4",
+  "src": "ds"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 330.0,
+   "cond": "each winding, 100 kHz, 0.1 Vrms, 0 Adc, 25 C",
+   "src": "ds",
+   "loc": "p. 2 table, row LPD3015-334MR"
+  },
+  "dcr_mohm": {
+   "max": 27700.0,
+   "cond": "each winding, 25 C",
+   "src": "ds",
+   "loc": "p. 2 table, row LPD3015-334MR"
+  },
+  "isat_A": {
+   "typ": 0.12,
+   "cond": "DC, 25 C, 30 % inductance drop; same value as isat_30pct_A",
+   "type": "sum of the windings",
+   "src": "ds",
+   "loc": "p. 2 table, row LPD3015-334MR"
+  },
+  "irms_A": {
+   "typ": 0.07,
+   "cond": "equal current in both windings, 40 C rise from 25 C ambient; reference only",
+   "type": "each winding",
+   "src": "ds",
+   "loc": "p. 2 table, row LPD3015-334MR"
+  },
+  "srf_MHz": {
+   "typ": 5.0,
+   "cond": "typical; with the windings in parallel the same value",
+   "src": "ds",
+   "loc": "p. 2 table, row LPD3015-334MR"
+  },
+  "isolation_kV": {
+   "min": 0.1,
+   "cond": "Vrms, one minute, winding to winding",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "part temperature, ambient plus temperature rise",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "coupling_ratio": {
+   "typ": 0.99,
+   "cond": "typical",
+   "src": "ds",
+   "loc": "p. 2 table, row LPD3015-334MR"
+  },
+  "leakage_inductance_uH": {
+   "typ": 5.18,
+   "cond": "typical, L1 with L2 shorted",
+   "src": "ds",
+   "loc": "p. 2 table, row LPD3015-334MR"
+  },
+  "isat_10pct_A": {
+   "typ": 0.11,
+   "cond": "DC, 25 C, 10 % inductance drop",
+   "type": "sum of the windings",
+   "src": "ds",
+   "loc": "p. 2 table, row LPD3015-334MR"
+  },
+  "isat_20pct_A": {
+   "typ": 0.12,
+   "cond": "DC, 25 C, 20 % inductance drop",
+   "type": "sum of the windings",
+   "src": "ds",
+   "loc": "p. 2 table, row LPD3015-334MR"
+  },
+  "isat_30pct_A": {
+   "typ": 0.12,
+   "cond": "DC, 25 C, 30 % inductance drop",
+   "type": "sum of the windings",
+   "src": "ds",
+   "loc": "p. 2 table, row LPD3015-334MR"
+  },
+  "irms_one_winding_A": {
+   "typ": 0.1,
+   "cond": "current in one winding only, 40 C rise from 25 C ambient; reference only",
+   "type": "one winding",
+   "src": "ds",
+   "loc": "p. 2 table, row LPD3015-334MR"
+  },
+  "ambient_temperature_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "with the Irms current that gives 40 C rise",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "cond": "each winding, 100 kHz, 0.1 Vrms, 0 Adc, 25 C",
+   "src": "ds",
+   "loc": "p. 2 table, row LPD3015-334MR"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 2 table, row LPD3015-334MR"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 2 table, row LPD3015-334MR"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0,
+     330.0
+    ],
+    [
+     0.11,
+     297.0
+    ],
+    [
+     0.12,
+     264.0
+    ]
+   ],
+   "cond": "DC, 25 C, 30 % inductance drop",
+   "method": "computed",
+   "src": "ds",
+   "loc": "p. 2 table, row LPD3015-334MR",
+   "note": "Computed: nominal inductance x (1 - drop) at the Isat currents of the table; the shape between the points was not read. The sheet draws the inductance over the current for example values on p. 3. The current is the sum of the windings."
+  }
+ },
+ "gaps": [
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core loss; Coilcraft offers an online calculator only."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The land pattern has four corner pads with their corners cut at 45 degrees (outer size 3.30 x 3.30 mm); rectangles do not describe them. See the drawing."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

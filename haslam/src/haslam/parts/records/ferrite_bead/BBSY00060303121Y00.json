@@ -1,0 +1,422 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BBSY00060303121Y00",
+ "manufacturer": "Yageo",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Yageo BBSY chip ferrite bead, 120 ohm at 100 MHz, 0.2 A, 500 mohm maximum, 0201 (0603 metric)",
+ "family": "Yageo BBSY multilayer chip ferrite bead",
+ "variants": [
+  "BBSY00060303121T00 (tolerance ±30 %)"
+ ],
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://yageogroup.com/content/Resource%20Library/Datasheet/DATASHEET_BBSY00060303_SERIES.pdf",
+   "retrieved": "2026-12-25",
+   "sha256": "c3b04817fdc2b55353a681dfc86b857a7a5afca07a2a326d768a7ade2efe7499",
+   "revision": "Yageo Group \"BBSY00060303 Series Specification\", 9 pages, no revision printed"
+  }
+ ],
+ "package": {
+  "name": "0201 (0603 metric)",
+  "body_mm": [
+   0.6,
+   0.3,
+   0.33
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.2875,
+    0,
+    0.325,
+    0.3
+   ],
+   [
+    2,
+    0.2875,
+    0,
+    0.325,
+    0.3
+   ]
+  ],
+  "src": "sheet",
+  "loc": "p. 3 Configuration and Dimensions; p. 8 Recommended Land Pattern: gap A 0.2 to 0.3, overall B 0.75 to 1.05, width C 0.3 mm, mid values; body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 90.0,
+   "typ": 120.0,
+   "max": 150.0,
+   "cond": "100 MHz, 200 mV, temperature not stated; tolerance code Y",
+   "src": "sheet",
+   "loc": "p. 3 Electrical Characteristics, row BBSY00060303121"
+  },
+  "dcr_mohm": {
+   "max": 500.0,
+   "cond": "DC, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 3 Electrical Characteristics, row BBSY00060303121"
+  },
+  "rated_current_A": {
+   "max": 0.2,
+   "cond": "DC; temperature rise at most 30 °C, board not stated",
+   "src": "sheet",
+   "loc": "p. 3 Electrical Characteristics, row BBSY00060303121; note 2"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature, self-heating included",
+   "src": "sheet",
+   "loc": "p. 3 note 1"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, self-heating included",
+   "src": "sheet",
+   "loc": "p. 3 note 1"
+  },
+  "srf_MHz": {
+   "typ": 611.0,
+   "cond": "frequency of the largest |Z|, 187 ohm",
+   "src": "sheet",
+   "loc": "p. 9 Graph, figure BBSY00060303121Y00, maximum of curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 % (flat maximum)"
+  },
+  "impedance_1GHz_ohm": {
+   "typ": 178.0,
+   "cond": "1 GHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 9 Graph, figure BBSY00060303121Y00, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-2.4 ohm (1.2% of the axis)"
+  },
+  "body_length_mm": {
+   "min": 0.57,
+   "typ": 0.6,
+   "max": 0.63,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 Configuration and Dimensions, A"
+  },
+  "body_width_mm": {
+   "min": 0.27,
+   "typ": 0.3,
+   "max": 0.33,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 Configuration and Dimensions, B"
+  },
+  "body_thickness_mm": {
+   "min": 0.27,
+   "typ": 0.3,
+   "max": 0.33,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 Configuration and Dimensions, C"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     14.07,
+     37.1
+    ],
+    [
+     15.68,
+     38.6
+    ],
+    [
+     23.16,
+     50.8
+    ],
+    [
+     36.51,
+     69.0
+    ],
+    [
+     55.1,
+     88.0
+    ],
+    [
+     69.43,
+     99.1
+    ],
+    [
+     110.2,
+     122.0
+    ],
+    [
+     157.6,
+     138.0
+    ],
+    [
+     235.4,
+     157.0
+    ],
+    [
+     340.2,
+     174.0
+    ],
+    [
+     387.5,
+     179.0
+    ],
+    [
+     396.0,
+     176.0
+    ],
+    [
+     450.9,
+     182.0
+    ],
+    [
+     524.8,
+     187.0
+    ],
+    [
+     695.6,
+     186.0
+    ],
+    [
+     902.2,
+     178.0
+    ],
+    [
+     921.9,
+     181.0
+    ],
+    [
+     1073.0,
+     176.0
+    ],
+    [
+     1805.0,
+     154.0
+    ],
+    [
+     2471.0,
+     137.0
+    ],
+    [
+     2908.0,
+     129.0
+    ]
+   ],
+   "cond": "temperature not stated, DC bias not stated; parts of the curve below 8 ohm not read; where another curve covers it, R near the peak and sqrt(R^2+X^2) elsewhere",
+   "src": "sheet",
+   "loc": "p. 9 Graph, figure BBSY00060303121Y00, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-2.4 ohm (1.2% of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     8.184,
+     8.04
+    ],
+    [
+     11.33,
+     11.3
+    ],
+    [
+     18.65,
+     20.4
+    ],
+    [
+     23.67,
+     26.1
+    ],
+    [
+     36.51,
+     40.8
+    ],
+    [
+     48.38,
+     53.7
+    ],
+    [
+     58.8,
+     62.5
+    ],
+    [
+     65.53,
+     70.5
+    ],
+    [
+     104.4,
+     96.7
+    ],
+    [
+     149.3,
+     118.0
+    ],
+    [
+     189.5,
+     132.0
+    ],
+    [
+     286.1,
+     158.0
+    ],
+    [
+     371.0,
+     173.0
+    ],
+    [
+     450.9,
+     182.0
+    ],
+    [
+     536.3,
+     187.0
+    ],
+    [
+     637.8,
+     187.0
+    ],
+    [
+     710.8,
+     185.0
+    ],
+    [
+     882.8,
+     178.0
+    ],
+    [
+     1073.0,
+     169.0
+    ],
+    [
+     1438.0,
+     151.0
+    ],
+    [
+     1655.0,
+     142.0
+    ],
+    [
+     2101.0,
+     124.0
+    ],
+    [
+     2609.0,
+     107.0
+    ],
+    [
+     3036.0,
+     99.5
+    ]
+   ],
+   "cond": "temperature not stated, DC bias not stated; parts of the curve below 8 ohm not read",
+   "src": "sheet",
+   "loc": "p. 9 Graph, figure BBSY00060303121Y00, curve R",
+   "method": "digitized",
+   "uncertainty": "+-2.4 ohm (1.2% of the axis)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     2.485,
+     8.01
+    ],
+    [
+     6.881,
+     19.1
+    ],
+    [
+     12.9,
+     31.1
+    ],
+    [
+     18.25,
+     38.7
+    ],
+    [
+     28.76,
+     49.9
+    ],
+    [
+     38.96,
+     57.0
+    ],
+    [
+     50.53,
+     63.0
+    ],
+    [
+     65.53,
+     67.7
+    ],
+    [
+     96.8,
+     69.4
+    ],
+    [
+     149.3,
+     67.4
+    ],
+    [
+     193.7,
+     63.6
+    ],
+    [
+     235.4,
+     58.2
+    ],
+    [
+     271.0,
+     53.5
+    ],
+    [
+     336.6,
+     43.7
+    ],
+    [
+     404.6,
+     32.1
+    ],
+    [
+     455.9,
+     22.7
+    ],
+    [
+     491.8,
+     16.3
+    ],
+    [
+     536.3,
+     8.63
+    ]
+   ],
+   "cond": "temperature not stated, DC bias not stated; parts of the curve below 8 ohm not read",
+   "src": "sheet",
+   "loc": "p. 9 Graph, figure BBSY00060303121Y00, curve X",
+   "method": "digitized",
+   "uncertainty": "+-2.4 ohm (1.2% of the axis)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the sheet has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "Generated by partgen_yageo_bead.py."
+ ]
+}

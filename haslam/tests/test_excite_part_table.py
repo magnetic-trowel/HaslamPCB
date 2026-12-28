@@ -414,6 +414,18 @@ UNREAD = library.WOUND+('bridge','igbt','jfet','sense_resistor','fuse','resettab
                         'led','crystal','resonator','photodiode','phototransistor')
 
 
+@pytest.mark.parametrize('kind',UNREAD)
+def test_a_class_the_evaluator_does_not_read_changes_no_lookup(kind):
+    paths = sorted((library.ROOT/kind).glob('*.json'))
+    assert paths and kind not in board.FULL_CLASSES
+    names,at = board._names()
+    assert {p.parent.name for p in at.values()}==set(board.FULL_CLASSES)
+    for p in paths:
+        r = library.load(p)
+        assert board.facts(r)=={} and board._sources(r)=={}
+        assert p not in board.full(r['mpn'])[0]
+
+
 # board records whose mpn field names a family, a module board or a placeholder instead of an order code: {record: an order code of the family, or the
 # module as boards write it}, which has to find the record
 FAMILY_NAMES = {

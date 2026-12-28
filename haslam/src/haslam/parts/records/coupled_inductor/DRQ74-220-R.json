@@ -1,0 +1,235 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DRQ74-220-R",
+ "manufacturer": "Eaton",
+ "class": "coupled_inductor",
+ "status": "research record",
+ "summary": "Coupled inductor with two equal windings, shielded drum core, ferrite (DRQ74), turns 1:1, 21.73 µH, 185.5 mohm each winding, 2.13 A Isat, 200 V between windings.",
+ "family": "Eaton Coiltronics DRQ74, shielded drum core, ferrite, dual-winding inductor",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8f0aa17c5ebaeccf88c95f7578a6353d.pdf?productCode=C3273462",
+   "revision": "Effective September 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "c4afe8b3ec84e56c7f54819d6c4d810d23c05f1d53caa9e264f6820a742141e1",
+   "note": "copy of the maker's sheet kept by LCSC under C3273462"
+  }
+ ],
+ "package": {
+  "name": "74 (7.6 x 7.6 mm, DRQ74)",
+  "body_mm": [
+   7.6,
+   7.6,
+   4.45
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -3.085,
+    -0.7,
+    1.73,
+    1.0
+   ],
+   [
+    "4",
+    3.085,
+    -0.7,
+    1.73,
+    1.0
+   ],
+   [
+    "3",
+    3.085,
+    0.7,
+    1.73,
+    1.0
+   ],
+   [
+    "2",
+    -3.085,
+    0.7,
+    1.73,
+    1.0
+   ]
+  ],
+  "pins": {
+   "1": "l1 start (dot)",
+   "2": "l2 start (dot)",
+   "3": "l1 end",
+   "4": "l2 end"
+  },
+  "src": "ds",
+  "loc": "p. 6 DRQ74 drawing: body 7.6 x 7.6 mm max, height 4.45 mm max; land pattern: pads 1.73 x 1.00 mm, 0.40 mm between the two of a pair, 7.9 mm over both columns"
+ },
+ "windings": {
+  "rows": [
+   [
+    "l1",
+    "1",
+    "3",
+    1
+   ],
+   [
+    "l2",
+    "2",
+    "4",
+    1
+   ]
+  ],
+  "measured": [
+   "l1"
+  ],
+  "dots": "printed",
+  "loc": "p. 6 DRQ74 schematic: L1 between 1 and 3, L2 between 2 and 4, dots at 1 and 2",
+  "src": "ds"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 21.73,
+   "cond": "each winding; windings in parallel, 100 kHz, 0.25 Vrms, 0 Adc",
+   "src": "ds",
+   "loc": "p. 3 table, row DRQ74-220-R",
+   "method": "computed",
+   "note": "The value with both windings in parallel, (L+M)/2, which a winding has at full coupling. The sheet gives no coupling; at a coupling of 0.97 a winding has 1.5 % more."
+  },
+  "dcr_mohm": {
+   "typ": 185.5,
+   "cond": "each winding; windings in series, 20 C",
+   "src": "ds",
+   "loc": "p. 3 table, row DRQ74-220-R",
+   "method": "computed",
+   "note": "half of the value with both windings in series"
+  },
+  "isat_A": {
+   "typ": 2.13,
+   "cond": "current into both windings in parallel; peak current, approximately 30 % roll-off, 20 C",
+   "type": "sum of the windings",
+   "src": "ds",
+   "loc": "p. 3 table, row DRQ74-220-R"
+  },
+  "irms_A": {
+   "typ": 0.874,
+   "cond": "the same current in both windings (series rating); approximately 40 C temperature rise, without core loss",
+   "type": "each winding",
+   "src": "ds",
+   "loc": "p. 3 table, row DRQ74-220-R"
+  },
+  "isolation_kV": {
+   "min": 0.2,
+   "cond": "Vrms (200 Vac), between the windings",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, ambient plus self-heating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "inductance_parallel_uH": {
+   "typ": 21.73,
+   "cond": "windings in parallel, 100 kHz, 0.25 Vrms, 0 Adc",
+   "src": "ds",
+   "loc": "p. 3 table, row DRQ74-220-R"
+  },
+  "irms_parallel_A": {
+   "typ": 1.75,
+   "cond": "approximately 40 C temperature rise, without core loss",
+   "type": "sum of the windings",
+   "src": "ds",
+   "loc": "p. 3 table, row DRQ74-220-R"
+  },
+  "isat_parallel_A": {
+   "typ": 2.13,
+   "cond": "peak current, approximately 30 % roll-off, 20 C",
+   "type": "sum of the windings",
+   "src": "ds",
+   "loc": "p. 3 table, row DRQ74-220-R"
+  },
+  "dcr_parallel_mohm": {
+   "typ": 92.5,
+   "cond": "windings in parallel, 20 C",
+   "src": "ds",
+   "loc": "p. 3 table, row DRQ74-220-R"
+  },
+  "volt_time_10pct_core_loss_V_us": {
+   "typ": 14.7,
+   "cond": "across each winding (the parallel rating), 100 kHz, that gives a core loss of 10 % of the total losses for 40 C rise",
+   "src": "ds",
+   "loc": "p. 3 table, row DRQ74-220-R"
+  },
+  "inductance_series_uH": {
+   "typ": 86.92,
+   "cond": "windings in series, 100 kHz, 0.25 Vrms, 0 Adc",
+   "src": "ds",
+   "loc": "p. 3 table, row DRQ74-220-R"
+  },
+  "irms_series_A": {
+   "typ": 0.874,
+   "cond": "approximately 40 C temperature rise, without core loss",
+   "type": "each winding",
+   "src": "ds",
+   "loc": "p. 3 table, row DRQ74-220-R"
+  },
+  "isat_series_A": {
+   "typ": 1.07,
+   "cond": "peak current, approximately 30 % roll-off, 20 C",
+   "type": "each winding",
+   "src": "ds",
+   "loc": "p. 3 table, row DRQ74-220-R"
+  },
+  "dcr_series_mohm": {
+   "typ": 371.0,
+   "cond": "windings in series, 20 C",
+   "src": "ds",
+   "loc": "p. 3 table, row DRQ74-220-R"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "cond": "each winding; windings in parallel, 100 kHz, 0.25 Vrms, 0 Adc",
+   "src": "ds",
+   "loc": "p. 3 table, row DRQ74-220-R"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 3 table, row DRQ74-220-R"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 3 table, row DRQ74-220-R"
+  }
+ },
+ "gaps": [
+  {
+   "key": "inductance_vs_current",
+   "reason": "The sheet draws it on p. 9 in percent of the inductance over percent of Isat, one line for each size; it was not digitized. The point of the table is isat_A at isat_drop_pct."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The sheet gives one point, volt_time_10pct_core_loss_V_us, and a chart of the derating of Irms for core loss (p. 9), no fit."
+  },
+  {
+   "key": "leakage_inductance_uH",
+   "reason": "The data sheet gives neither leakage inductance nor coupling."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "The data sheet does not give it."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

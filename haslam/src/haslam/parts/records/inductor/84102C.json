@@ -1,0 +1,280 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "84102C",
+ "manufacturer": "Murata",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "1 µH ±20 % unshielded ferrite I-core power inductor (Murata 8400 series), 4.5 × 3.3 × 2.9 mm (height max), DCR 80 mΩ max, rated 2.8 A (25 % drop or 40 °C rise, whichever comes first); saturation and heating curves from the sheet.",
+ "family": "Murata 8400 series, miniature surface mount power inductors, I-core",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://pim.murata.com/asset/pim4/inductor/KMP_8400_PDF_INDUCTOR",
+   "revision": "Murata 8400 series data sheet, KMP_8400C_B01",
+   "retrieved": "2026-12-25",
+   "sha256": "e7c7af73dfc9fb5101f68315d27dd4f873e20a6cf8efa6925aa370cc6397758b"
+  }
+ ],
+ "package": {
+  "name": "4532 (4.5 x 3.3 mm, 84xxxC)",
+  "body_mm": [
+   4.5,
+   3.3,
+   2.9
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -1.6,
+    0,
+    2.0,
+    3.5
+   ],
+   [
+    2,
+    1.6,
+    0,
+    2.0,
+    3.5
+   ]
+  ],
+  "loc": "p. 1 Mechanical Dimensions: 4.5 ±0.3 × 3.3 ±0.3 mm, height 2.6 ±0.3 mm (body_mm: height maximum) and Recommended Footprint Details (pads 2.0 × 3.5 mm, 1.2 mm apart); land pattern: two 2 × 3.5 mm pads, 5.2 mm overall, 1.2 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 1.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 84102C, Inductance",
+   "cond": "test frequency not stated; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 84102C, Inductance, tolerance",
+   "cond": "test frequency not stated"
+  },
+  "dcr_mohm": {
+   "max": 80.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 84102C, DC Resistance Max.",
+   "cond": "measuring temperature not stated"
+  },
+  "rated_current_A": {
+   "max": 2.8,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 84102C, DC Current Max.",
+   "cond": "maximum DC current: the inductance falls to 75 % of its nominal value or the temperature rises by 40 °C, whichever is sooner, at 25 °C"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1, temperature ratings",
+   "cond": "operating temperature"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1, temperature ratings",
+   "cond": "operating temperature"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "src": "ds",
+   "loc": "p. 1, temperature ratings",
+   "cond": "storage"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     0.9786
+    ],
+    [
+     2.623,
+     0.9786
+    ],
+    [
+     2.748,
+     0.9833
+    ],
+    [
+     3.257,
+     0.9833
+    ],
+    [
+     3.382,
+     0.9786
+    ],
+    [
+     4.12,
+     0.9783
+    ],
+    [
+     4.275,
+     0.9732
+    ],
+    [
+     4.497,
+     0.9607
+    ],
+    [
+     4.643,
+     0.9386
+    ],
+    [
+     4.779,
+     0.9124
+    ],
+    [
+     5.052,
+     0.8469
+    ],
+    [
+     5.161,
+     0.8043
+    ],
+    [
+     5.198,
+     0.7678
+    ],
+    [
+     5.208,
+     0.7466
+    ],
+    [
+     5.25,
+     0.6619
+    ],
+    [
+     5.313,
+     0.5167
+    ],
+    [
+     5.332,
+     0.4757
+    ],
+    [
+     5.363,
+     0.4208
+    ],
+    [
+     5.398,
+     0.3742
+    ],
+    [
+     5.449,
+     0.3274
+    ],
+    [
+     5.484,
+     0.3004
+    ],
+    [
+     5.594,
+     0.2346
+    ]
+   ],
+   "cond": "DC bias; temperature not stated in the figure; the sheet does not mark the curves typical",
+   "src": "ds",
+   "loc": "p. 2, Inductance vs current, the curve labelled 1 µH",
+   "method": "digitized",
+   "uncertainty": "±6.9% of the inductance and ±5.5% of the current: vector path, 0.6% of the length of each axis taken as the accuracy",
+   "note": "Curve ends at 5.594 A, 0.2346 µH (76.0% below its own low-current value of 0.9786 µH, which is -2.1% from nominal). The figure's current axis is logarithmic and starts at 0.001 A; the 0 A point repeats the value there. 10 % below at 4.91 A. 20 % below at 5.18 A. 30 % below at 5.24 A."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.75,
+     2.16
+    ],
+    [
+     1.125,
+     3.74
+    ],
+    [
+     1.762,
+     7.79
+    ],
+    [
+     1.938,
+     9.2
+    ],
+    [
+     2.158,
+     11.4
+    ],
+    [
+     2.562,
+     16.7
+    ],
+    [
+     2.799,
+     20.4
+    ],
+    [
+     3.0,
+     24.0
+    ],
+    [
+     3.227,
+     28.4
+    ],
+    [
+     3.5,
+     34.3
+    ],
+    [
+     3.84,
+     43.1
+    ]
+   ],
+   "cond": "DC; ambient and test board of the figure not stated; the sheet does not mark the curves typical",
+   "src": "ds",
+   "loc": "p. 2, Temperature vs current, the curve labelled 1 µH",
+   "method": "digitized",
+   "uncertainty": "±0.42 °C and ±0.027 A: vector path, 0.6% of the length of each axis taken as the accuracy",
+   "note": "Curve ends at 3.84 A, 43.1 °C. The 0 A point is definitional."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives one rated current only (25 % drop or 40 °C rise, whichever comes first): rated_current_A."
+  },
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives one rated current only (25 % drop or 40 °C rise, whichever comes first): rated_current_A."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

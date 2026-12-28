@@ -1,0 +1,167 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "EXC14CE900U",
+ "manufacturer": "Panasonic",
+ "class": "common_mode_choke",
+ "status": "research record",
+ "summary": "Common-mode choke, two equal windings, multilayer chip, ferrite, for high-speed differential data lines (EXC14CE), turns 1:1, 90 ohm at 100 MHz, 2500 mohm each winding, 0.13 A.",
+ "family": "Panasonic EXC14CE, multilayer chip, ferrite, for high-speed differential data lines",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9b3ecf96d57bb92f19035298b35f4352.pdf?productCode=C178761",
+   "revision": "04 Jun. 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "1d844e04e4f10a8597e955e16c0656d1e68dd0326f4ee385922eba54563d7689",
+   "note": "copy of the maker's sheet kept by LCSC under C178761"
+  }
+ ],
+ "package": {
+  "name": "0302 (0.85 x 0.65 mm, EXC14CE)",
+  "body_mm": [
+   0.85,
+   0.65,
+   0.5
+  ],
+  "lands_mm": [
+   [
+    "4",
+    -0.25,
+    -0.3,
+    0.3,
+    0.3
+   ],
+   [
+    "3",
+    0.25,
+    -0.3,
+    0.3,
+    0.3
+   ],
+   [
+    "2",
+    0.25,
+    0.3,
+    0.3,
+    0.3
+   ],
+   [
+    "1",
+    -0.25,
+    0.3,
+    0.3,
+    0.3
+   ]
+  ],
+  "pins": {
+   "1": "n1 start",
+   "2": "n2 start",
+   "3": "n2 end",
+   "4": "n1 end"
+  },
+  "src": "ds",
+  "loc": "p. 14 drawing: 0.85 +-0.05 x 0.65 +-0.05 mm, height 0.45 +-0.05 mm (body_mm holds the maximum); p. 40 land pattern: 0.80 to 1.00 x 0.80 mm over all, pads 0.25 to 0.35 mm long and 0.30 mm wide, middle of the ranges; pins as in the circuit configuration"
+ },
+ "windings": {
+  "rows": [
+   [
+    "n1",
+    "1",
+    "4",
+    1
+   ],
+   [
+    "n2",
+    "2",
+    "3",
+    1
+   ]
+  ],
+  "measured": [
+   "n1"
+  ],
+  "dots": "by function",
+  "loc": "p. 14 circuit configuration: 1 to 4 and 2 to 3, \"No Polarity\"; the two run side by side, so 1 and 2 are the starts for common-mode current",
+  "src": "ds"
+ },
+ "params": {
+  "dcr_mohm": {
+   "max": 2500.0,
+   "cond": "each winding",
+   "src": "ds",
+   "loc": "p. 15 table, row EXC14CE900U"
+  },
+  "rated_current_A": {
+   "max": 0.13,
+   "cond": "DC",
+   "src": "ds",
+   "loc": "p. 15 table, row EXC14CE900U"
+  },
+  "rated_V": {
+   "max": 5.0,
+   "cond": "Vdc",
+   "src": "ds",
+   "loc": "p. 15 table, row EXC14CE900U"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "category temperature",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "common_mode_impedance_100MHz_ohm": {
+   "typ": 90.0,
+   "cond": "100 MHz",
+   "src": "ds",
+   "loc": "p. 15 table, row EXC14CE900U"
+  },
+  "common_mode_impedance_100MHz_tolerance_pct": {
+   "min": -20.0,
+   "max": 20.0,
+   "cond": "100 MHz",
+   "src": "ds",
+   "loc": "p. 15 table, row EXC14CE900U"
+  },
+  "differential_mode_impedance_100MHz_ohm": {
+   "max": 20.0,
+   "cond": "100 MHz",
+   "src": "ds",
+   "loc": "p. 15 table, row EXC14CE900U"
+  }
+ },
+ "notes": [
+  "The table gives the DC resistance without saying of what; read as that of each winding, an assumption.",
+  "The sheet gives the pin numbers for reference only; the part is symmetrical and has no polarity."
+ ],
+ "gaps": [
+  {
+   "key": "common_mode_inductance_uH",
+   "reason": "The data sheet gives the impedance only."
+  },
+  {
+   "key": "leakage_inductance_uH",
+   "reason": "The data sheet gives no leakage (stray) inductance."
+  },
+  {
+   "key": "isolation_kV",
+   "reason": "The data sheet gives no withstanding voltage."
+  },
+  {
+   "key": "common_mode_impedance_vs_frequency",
+   "reason": "The figure printed for this part on p. 15 is the one of EXC14CE650U, line for line: 66 ohm at 100 MHz, outside the 90 ohm +-20 % of the table. Not taken."
+  },
+  {
+   "key": "differential_mode_impedance_vs_frequency",
+   "reason": "The figure printed for this part on p. 15 is the one of EXC14CE650U, line for line: 66 ohm at 100 MHz, outside the 90 ohm +-20 % of the table. Not taken."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

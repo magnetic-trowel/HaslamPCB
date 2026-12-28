@@ -1,0 +1,210 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ECS-MPIP0420-1R0MC",
+ "manufacturer": "ECS",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "1 µH ±20 % magnetically shielded moulded power inductor (ECS ECS-MPIP0420), 4.4 × 4.2 × 2 mm (height max), DCR 24/27 mΩ typ/max, Isat at 30 % drop 7.5 A typ, 6.5 A rated, Irms at 40 °C rise 6 A typ, 5.2 A rated; table values only.",
+ "family": "ECS-MPIP0420, high current, high frequency miniature power inductor",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://ecsxtal.com/store/pdf/ECS-MPIP0420.pdf",
+   "revision": "ECS-MPIP0420 specification, version A, 12/4/2025",
+   "retrieved": "2026-12-25",
+   "sha256": "173377453b7211bbfe0d0ab4f1213120acbd8ade1aec89b75f0826be9f59f451"
+  }
+ ],
+ "package": {
+  "name": "0420 (4.4 x 4.2 mm, MPIP0420)",
+  "body_mm": [
+   4.4,
+   4.2,
+   2.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -1.85,
+    0,
+    1.26,
+    2.5
+   ],
+   [
+    2,
+    1.85,
+    0,
+    1.26,
+    2.5
+   ]
+  ],
+  "loc": "p. 4 Dimension: 4.4 ±0.4 × 4.2 ±0.2 mm, height 1.8 ±0.2 mm (body_mm: height maximum) and Recommended patterns (pads 1.26 × 2.5 mm, centres 3.7 mm apart); land pattern: two 1.26 × 2.5 mm pads, 4.96 mm overall, 2.44 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 1.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row ECS-MPIP0420-1R0MC, Inductance",
+   "cond": "100 kHz, 1 V; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 5, specification table, row ECS-MPIP0420-1R0MC, Inductance, tolerance",
+   "cond": "100 kHz, 1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 5, specification table, row ECS-MPIP0420-1R0MC, test condition of the figures, p. 6",
+   "cond": "1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 1.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row ECS-MPIP0420-1R0MC, test condition of the figures, p. 6",
+   "cond": "rms, at 100 kHz"
+  },
+  "dcr_mohm": {
+   "typ": 24.0,
+   "max": 27.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row ECS-MPIP0420-1R0MC, DCR Typ, Max",
+   "cond": "measuring temperature not stated"
+  },
+  "isat_A": {
+   "typ": 7.5,
+   "src": "ds",
+   "loc": "p. 5, specification table, row ECS-MPIP0420-1R0MC, Isat Typ",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "isat_rated_A": {
+   "max": 6.5,
+   "src": "ds",
+   "loc": "p. 5, specification table, row ECS-MPIP0420-1R0MC, Isat Max",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, at 25 °C; the column's rated (maximum) figure"
+  },
+  "irms_A": {
+   "typ": 6.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row ECS-MPIP0420-1R0MC, Irms Typ",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; typical; test board not stated"
+  },
+  "irms_rated_A": {
+   "max": 5.2,
+   "src": "ds",
+   "loc": "p. 5, specification table, row ECS-MPIP0420-1R0MC, Irms Max",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; the column's rated (maximum) figure"
+  },
+  "isat_30pct_A": {
+   "typ": 7.5,
+   "src": "ds",
+   "loc": "p. 5, specification table, row ECS-MPIP0420-1R0MC, Isat Typ",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_40K_rise_A": {
+   "typ": 6.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row ECS-MPIP0420-1R0MC, Irms Typ",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; typical; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 5, specification table, row ECS-MPIP0420-1R0MC, Isat Typ"
+  },
+  "isat_rated_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_rated_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 5, specification table, row ECS-MPIP0420-1R0MC, Isat Max"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 5, specification table, row ECS-MPIP0420-1R0MC, Irms Typ"
+  },
+  "irms_rated_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_rated_A",
+   "src": "ds",
+   "loc": "p. 5, specification table, row ECS-MPIP0420-1R0MC, Irms Max"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "src": "ds",
+   "loc": "p. 4 Temperature rating",
+   "cond": "operating, including self-temperature rise"
+  },
+  "temperature_max_C": {
+   "max": 150.0,
+   "src": "ds",
+   "loc": "p. 4 Temperature rating",
+   "cond": "operating, including self-temperature rise"
+  },
+  "storage_temperature_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "src": "ds",
+   "loc": "p. 4 Temperature rating",
+   "cond": "storage"
+  },
+  "voltage_max_V": {
+   "max": 75.0,
+   "src": "ds",
+   "loc": "p. 5 below the table",
+   "cond": "absolute maximum voltage, DC"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     7.5,
+     0.3
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, at 25 °C",
+   "src": "ds",
+   "loc": "p. 5, specification table, row ECS-MPIP0420-1R0MC, Isat Typ",
+   "method": "table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The specification draws L against DC bias per part as a picture; it was not read. Known: the 30 % drop point of the table."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The specification has a core loss figure; it was not digitized."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ],
+ "notes": [
+  "The sheet gives each rated current as Typ and Max; the values under Max. are the lower ones and stand in isat_rated_A and irms_rated_A."
+ ]
+}

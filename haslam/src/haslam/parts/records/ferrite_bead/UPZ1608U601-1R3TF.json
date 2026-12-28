@@ -1,0 +1,368 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UPZ1608U601-1R3TF",
+ "manufacturer": "Sunlord",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Sunlord UPZ chip ferrite bead for large currents, 600 ohm at 100 MHz, 1.3 A, 150 mohm maximum, 0603 (1608 metric)",
+ "family": "Sunlord UPZ multilayer chip ferrite bead, material U",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://atta.szlcsc.com/upload/public/pdf/source/20160702/1467448300194.pdf",
+   "retrieved": "2026-12-24",
+   "sha256": "33ea2c7c32371367b1d2330fe602df5cb9808fe18f8a087101f0a6a034cae1bc",
+   "revision": "Sunlord specification of the UPZ series, SPEC No. UPZ09150000, revision 01, 12 pages"
+  }
+ ],
+ "package": {
+  "name": "0603 (1608 metric)",
+  "body_mm": [
+   1.65,
+   0.8,
+   0.95
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.7,
+    0,
+    0.7,
+    0.7
+   ],
+   [
+    2,
+    0.7,
+    0,
+    0.7,
+    0.7
+   ]
+  ],
+  "src": "sheet",
+  "loc": "p. 3 Fig. 4-2 and Table 4-1, middle of the ranges: gap A 0.6 to 0.8, pad length B 0.6 to 0.8, pad width C 0.6 to 0.8 mm; body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 450.0,
+   "typ": 600.0,
+   "max": 750.0,
+   "cond": "100 MHz, ambient 20±15 °C (p. 4 section 5.1)",
+   "src": "sheet",
+   "loc": "p. 9 Appendix A, row UPZ1608U601-1R3TF"
+  },
+  "dcr_mohm": {
+   "max": 150.0,
+   "cond": "DC, ambient 20±15 °C (p. 4 section 5.1)",
+   "src": "sheet",
+   "loc": "p. 9 Appendix A, row UPZ1608U601-1R3TF"
+  },
+  "rated_current_A": {
+   "max": 1.3,
+   "cond": "DC, current that heats the chip surface by 20 °C; up to 85 °C, derated above (rated_current_125C_A)",
+   "src": "sheet",
+   "loc": "p. 9 Appendix A, row UPZ1608U601-1R3TF; definition p. 4 section 5.3.3"
+  },
+  "rated_current_125C_A": {
+   "max": 0.8,
+   "cond": "DC, operating temperature 125 °C; straight line from the rated current at 85 °C; the chart has no line for 1.3 A, value of the lines for 1.2 and 1.5 A",
+   "src": "sheet",
+   "loc": "p. 4 section 5.3.3 e, derating chart, right end of the lines",
+   "method": "digitized",
+   "uncertainty": "+-0.05 A"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 3 section 3"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 3 section 3"
+  },
+  "srf_MHz": {
+   "typ": 143.0,
+   "cond": "frequency of the largest |Z|, 653 ohm",
+   "src": "sheet",
+   "loc": "p. 11 \"Impedance frequency characteristics\", figure UPZ1608U601-1R3TF, maximum of curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 % (flat maximum)"
+  },
+  "impedance_1GHz_ohm": {
+   "typ": 183.0,
+   "cond": "1 GHz, ambient 20±15 °C (p. 4 section 5.1)",
+   "src": "sheet",
+   "loc": "p. 11 \"Impedance frequency characteristics\", figure UPZ1608U601-1R3TF, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-8 ohm (1% of the axis)"
+  },
+  "body_length_mm": {
+   "min": 1.5,
+   "typ": 1.65,
+   "max": 1.8,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 Table 4-1, type 1608"
+  },
+  "body_width_mm": {
+   "min": 0.65,
+   "typ": 0.8,
+   "max": 0.95,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 Table 4-1, type 1608"
+  },
+  "body_thickness_mm": {
+   "min": 0.65,
+   "typ": 0.8,
+   "max": 0.95,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 Table 4-1, type 1608"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     1.385,
+     32.1
+    ],
+    [
+     4.92,
+     99.0
+    ],
+    [
+     8.79,
+     155.0
+    ],
+    [
+     13.63,
+     228.0
+    ],
+    [
+     23.67,
+     322.0
+    ],
+    [
+     36.37,
+     412.0
+    ],
+    [
+     50.69,
+     485.0
+    ],
+    [
+     65.4,
+     543.0
+    ],
+    [
+     88.68,
+     601.0
+    ],
+    [
+     111.6,
+     635.0
+    ],
+    [
+     142.8,
+     653.0
+    ],
+    [
+     184.7,
+     640.0
+    ],
+    [
+     250.0,
+     577.0
+    ],
+    [
+     306.1,
+     513.0
+    ],
+    [
+     394.5,
+     424.0
+    ],
+    [
+     529.1,
+     332.0
+    ],
+    [
+     724.7,
+     248.0
+    ],
+    [
+     910.8,
+     200.0
+    ],
+    [
+     1266.0,
+     146.0
+    ],
+    [
+     1717.0,
+     108.0
+    ],
+    [
+     2384.0,
+     76.9
+    ],
+    [
+     3050.0,
+     62.1
+    ]
+   ],
+   "cond": "ambient 20±15 °C (p. 4 section 5.1), DC bias not stated; parts of the curve below 32 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 11 \"Impedance frequency characteristics\", figure UPZ1608U601-1R3TF, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-8 ohm (1% of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     8.396,
+     41.8
+    ],
+    [
+     9.286,
+     46.4
+    ],
+    [
+     11.03,
+     79.0
+    ],
+    [
+     12.91,
+     103.0
+    ],
+    [
+     14.26,
+     111.0
+    ],
+    [
+     18.41,
+     162.0
+    ],
+    [
+     22.92,
+     192.0
+    ],
+    [
+     23.76,
+     211.0
+    ],
+    [
+     27.43,
+     234.0
+    ],
+    [
+     28.56,
+     253.0
+    ],
+    [
+     38.1,
+     316.0
+    ],
+    [
+     44.69,
+     374.0
+    ],
+    [
+     53.32,
+     417.0
+    ],
+    [
+     67.1,
+     499.0
+    ],
+    [
+     88.75,
+     581.0
+    ],
+    [
+     100.7,
+     611.0
+    ],
+    [
+     116.9,
+     638.0
+    ],
+    [
+     136.6,
+     652.0
+    ],
+    [
+     175.5,
+     620.0
+    ],
+    [
+     219.5,
+     543.0
+    ],
+    [
+     262.8,
+     458.0
+    ],
+    [
+     305.7,
+     380.0
+    ],
+    [
+     365.5,
+     295.0
+    ],
+    [
+     435.8,
+     226.0
+    ],
+    [
+     563.6,
+     149.0
+    ],
+    [
+     723.8,
+     99.6
+    ],
+    [
+     932.3,
+     67.3
+    ],
+    [
+     1553.0,
+     33.9
+    ]
+   ],
+   "cond": "ambient 20±15 °C (p. 4 section 5.1), DC bias not stated; parts of the curve below 32 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 11 \"Impedance frequency characteristics\", figure UPZ1608U601-1R3TF, curve R",
+   "method": "digitized",
+   "uncertainty": "+-8 ohm (1% of the axis)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the specification has no curve or value under DC current"
+  },
+  {
+   "key": "reactance_vs_frequency",
+   "reason": "the figure draws X in black over the black grid; not read. Its size follows from |Z| and R"
+  }
+ ],
+ "notes": [
+  "Generated by partgen_sunlord_bead.py."
+ ]
+}

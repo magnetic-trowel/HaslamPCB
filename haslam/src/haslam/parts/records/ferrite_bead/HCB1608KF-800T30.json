@@ -1,0 +1,364 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HCB1608KF-800T30",
+ "manufacturer": "Tai-Tech",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Tai-Tech HCB high-current multilayer chip ferrite bead, 80 ohm at 100 MHz, 3 A, 40 mohm maximum, 0603 (1608 metric)",
+ "family": "Tai-Tech HCB high-current multilayer chip ferrite bead",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://atta.szlcsc.com/upload/public/pdf/source/20250630/9357C7D7366542D314202A1305132D01.pdf",
+   "retrieved": "2026-12-25",
+   "sha256": "d329b8c82b24077f8a29c18b94aff639aa343c5c4ebba79a963d006d53fdfa0d",
+   "revision": "Tai-Tech \"High Current Ferrite Chip Bead (Lead Free)\", HCB1608-Series, 2 pages, no revision printed (file of 2019-06)"
+  }
+ ],
+ "package": {
+  "name": "0603 (1608 metric)",
+  "body_mm": [
+   1.6,
+   0.8,
+   0.95
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "src": "sheet",
+  "loc": "p. 1 chapter 2 Dimensions; body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 60.0,
+   "typ": 80.0,
+   "max": 100.0,
+   "cond": "100 MHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 1 table, row HCB1608KF-800T30"
+  },
+  "dcr_mohm": {
+   "max": 40.0,
+   "cond": "DC, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 1 table, row HCB1608KF-800T30"
+  },
+  "rated_current_A": {
+   "max": 3.0,
+   "cond": "DC; \"based on temperature rise test\", the rise is not stated",
+   "src": "sheet",
+   "loc": "p. 1 table, row HCB1608KF-800T30"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature, including self-heating",
+   "src": "sheet",
+   "loc": "p. 1 chapter 1"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, including self-heating",
+   "src": "sheet",
+   "loc": "p. 1 chapter 1"
+  },
+  "srf_MHz": {
+   "typ": 509.0,
+   "cond": "frequency of the largest |Z|, 118 ohm",
+   "src": "sheet",
+   "loc": "p. 2 figure HCB1608KF-800T30, maximum of curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 % (flat maximum)"
+  },
+  "body_length_mm": {
+   "min": 1.45,
+   "typ": 1.6,
+   "max": 1.75,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 chapter 2 Dimensions"
+  },
+  "body_width_mm": {
+   "min": 0.65,
+   "typ": 0.8,
+   "max": 0.95,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 chapter 2 Dimensions"
+  },
+  "body_thickness_mm": {
+   "min": 0.65,
+   "typ": 0.8,
+   "max": 0.95,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 chapter 2 Dimensions"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     5.28,
+     7.43
+    ],
+    [
+     8.055,
+     11.8
+    ],
+    [
+     11.71,
+     18.0
+    ],
+    [
+     20.86,
+     33.1
+    ],
+    [
+     31.15,
+     44.4
+    ],
+    [
+     49.01,
+     57.1
+    ],
+    [
+     61.21,
+     63.8
+    ],
+    [
+     76.94,
+     70.2
+    ],
+    [
+     102.5,
+     78.7
+    ],
+    [
+     134.4,
+     86.6
+    ],
+    [
+     194.6,
+     97.0
+    ],
+    [
+     251.6,
+     104.0
+    ],
+    [
+     352.9,
+     113.0
+    ],
+    [
+     508.9,
+     118.0
+    ],
+    [
+     646.1,
+     116.0
+    ],
+    [
+     688.6,
+     115.0
+    ],
+    [
+     709.8,
+     113.0
+    ],
+    [
+     761.7,
+     113.0
+    ],
+    [
+     853.8,
+     110.0
+    ],
+    [
+     938.1,
+     110.0
+    ],
+    [
+     1000.0,
+     107.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 7.2 ohm not read",
+   "src": "sheet",
+   "loc": "p. 2 figure HCB1608KF-800T30, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-1.8 ohm (1 % of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     18.98,
+     8.37
+    ],
+    [
+     25.07,
+     16.0
+    ],
+    [
+     29.22,
+     20.7
+    ],
+    [
+     40.31,
+     31.2
+    ],
+    [
+     67.93,
+     50.1
+    ],
+    [
+     98.66,
+     64.2
+    ],
+    [
+     129.3,
+     74.6
+    ],
+    [
+     175.4,
+     86.4
+    ],
+    [
+     224.9,
+     96.1
+    ],
+    [
+     285.5,
+     105.0
+    ],
+    [
+     351.9,
+     112.0
+    ],
+    [
+     382.4,
+     114.0
+    ],
+    [
+     472.6,
+     116.0
+    ],
+    [
+     542.4,
+     117.0
+    ],
+    [
+     665.9,
+     113.0
+    ],
+    [
+     709.8,
+     110.0
+    ],
+    [
+     820.1,
+     105.0
+    ],
+    [
+     1000.0,
+     98.4
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 7.2 ohm not read",
+   "src": "sheet",
+   "loc": "p. 2 figure HCB1608KF-800T30, curve R",
+   "method": "digitized",
+   "uncertainty": "+-1.8 ohm (1 % of the axis)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     5.339,
+     7.61
+    ],
+    [
+     9.832,
+     14.6
+    ],
+    [
+     14.39,
+     22.9
+    ],
+    [
+     19.65,
+     30.2
+    ],
+    [
+     28.47,
+     36.9
+    ],
+    [
+     38.63,
+     40.6
+    ],
+    [
+     50.66,
+     43.0
+    ],
+    [
+     74.03,
+     44.2
+    ],
+    [
+     130.4,
+     41.8
+    ],
+    [
+     177.7,
+     37.0
+    ],
+    [
+     218.7,
+     32.5
+    ],
+    [
+     262.1,
+     27.1
+    ],
+    [
+     314.7,
+     19.7
+    ],
+    [
+     351.3,
+     14.5
+    ],
+    [
+     396.8,
+     8.35
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 7.2 ohm not read",
+   "src": "sheet",
+   "loc": "p. 2 figure HCB1608KF-800T30, curve X",
+   "method": "digitized",
+   "uncertainty": "+-1.8 ohm (1 % of the axis)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R."
+  }
+ },
+ "gaps": [
+  {
+   "key": "lands_mm",
+   "reason": "the sheet recommends no land pattern"
+  },
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the sheet has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "Generated by partgen_chilisin_bead.py."
+ ]
+}

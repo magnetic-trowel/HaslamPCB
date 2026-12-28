@@ -1,0 +1,289 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP15WF104F03RC",
+ "manufacturer": "Murata",
+ "class": "ntc",
+ "status": "research record",
+ "summary": "NCP15WF104F03RC: NTC thermistor for sensing, chip, 100kohm, B 4250 K, 0402.",
+ "family": "Murata NCP, chip NTC thermistor",
+ "variants": [
+  {
+   "mpn": "NCP18XH103F03RB",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP15XH103F03RC",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP15WB473F03RC",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP15WF104F03RC",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d3311229bbd8423e9b8e18a78c95060b.pdf?productCode=C13564",
+   "revision": "R44E-15",
+   "retrieved": "2026-12-25",
+   "sha256": "64c596ad024de46289b51a89e946a6d70b162f496f9fe0821141af10c4e59ef5",
+   "note": "copy of the maker's sheet kept by LCSC under C13564"
+  }
+ ],
+ "package": {
+  "name": "0402",
+  "body_mm": [
+   1.05,
+   0.55,
+   0.55
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.425,
+    0,
+    0.45,
+    0.5
+   ],
+   [
+    2,
+    0.425,
+    0,
+    0.45,
+    0.5
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre. The sheet gives 0.4-0.5 mm for the length; this is its middle.",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 15 recommended pads, length, width and gap 0.45 0.5 0.4 mm; body p. 10, largest body"
+ },
+ "params": {
+  "resistance_ohm": {
+   "typ": 100000.0,
+   "cond": "25 C, zero power",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "resistance_tolerance_pct": {
+   "max": 1.0,
+   "min": -1.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "b25_50_K": {
+   "typ": 4250.0,
+   "cond": "25 to 50 C",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "b25_85_K": {
+   "typ": 4311.0,
+   "cond": "25 to 85 C",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "b_tolerance_pct": {
+   "max": 1.0,
+   "min": -1.0,
+   "cond": "b25_50_K",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "dissipation_mW_K": {
+   "typ": 1.0,
+   "cond": "in air",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.1,
+   "cond": "25 C, warms it to 125 C",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  }
+ },
+ "curves": {
+  "resistance_vs_temperature": {
+   "x": "T_C",
+   "y": "resistance_kohm",
+   "points": [
+    [
+     -40.0,
+     4397.119
+    ],
+    [
+     -35.0,
+     3088.599
+    ],
+    [
+     -30.0,
+     2197.225
+    ],
+    [
+     -25.0,
+     1581.881
+    ],
+    [
+     -20.0,
+     1151.037
+    ],
+    [
+     -15.0,
+     846.579
+    ],
+    [
+     -10.0,
+     628.988
+    ],
+    [
+     -5.0,
+     471.632
+    ],
+    [
+     0.0,
+     357.012
+    ],
+    [
+     5.0,
+     272.5
+    ],
+    [
+     10.0,
+     209.71
+    ],
+    [
+     15.0,
+     162.651
+    ],
+    [
+     20.0,
+     127.08
+    ],
+    [
+     25.0,
+     100.0
+    ],
+    [
+     30.0,
+     79.222
+    ],
+    [
+     35.0,
+     63.167
+    ],
+    [
+     40.0,
+     50.677
+    ],
+    [
+     45.0,
+     40.904
+    ],
+    [
+     50.0,
+     33.195
+    ],
+    [
+     55.0,
+     27.091
+    ],
+    [
+     60.0,
+     22.224
+    ],
+    [
+     65.0,
+     18.323
+    ],
+    [
+     70.0,
+     15.184
+    ],
+    [
+     75.0,
+     12.635
+    ],
+    [
+     80.0,
+     10.566
+    ],
+    [
+     85.0,
+     8.873
+    ],
+    [
+     90.0,
+     7.481
+    ],
+    [
+     95.0,
+     6.337
+    ],
+    [
+     100.0,
+     5.384
+    ],
+    [
+     105.0,
+     4.594
+    ],
+    [
+     110.0,
+     3.934
+    ],
+    [
+     115.0,
+     3.38
+    ],
+    [
+     120.0,
+     2.916
+    ],
+    [
+     125.0,
+     2.522
+    ]
+   ],
+   "cond": "zero power, centre value",
+   "method": "table",
+   "loc": "p. 18 resistance-temperature table",
+   "src": "ds"
+  }
+ },
+ "gaps": [
+  {
+   "key": "time_constant_s",
+   "reason": "The catalogue gives no time constant."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

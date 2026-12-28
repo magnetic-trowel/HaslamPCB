@@ -1,0 +1,334 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "GZ3216D121TFA99",
+ "manufacturer": "Sunlord",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Sunlord GZ chip ferrite bead for general use, material D, 120 ohm at 100 MHz, 1 A, 100 mohm maximum, 1206 (3216 metric)",
+ "family": "Sunlord GZ multilayer chip ferrite bead, material D",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2ee1ae86058050beca731857aa44a9ba.pdf?productCode=C2992327",
+   "retrieved": "2026-12-25",
+   "sha256": "2b129da517b7d40414bc7049720b27b7297d95168325b5a0c1a9a7f5ee10588b",
+   "revision": "Sunlord catalogue \"Multilayer Chip Ferrite Bead - GZ Series\", 12 pages, revised 2024/6/19"
+  }
+ ],
+ "package": {
+  "name": "1206 (3216 metric)",
+  "body_mm": [
+   3.2,
+   1.6,
+   1.3
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "src": "sheet",
+  "loc": "p. 1 Shape and Dimensions, GZ3216; body height: the maximum. The catalogue pages have no land pattern"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 90.0,
+   "typ": 120.0,
+   "max": 150.0,
+   "cond": "100 MHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 4 Specifications, row GZ3216D121TFA99"
+  },
+  "dcr_mohm": {
+   "max": 100.0,
+   "cond": "DC, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 4 Specifications, row GZ3216D121TFA99"
+  },
+  "rated_current_A": {
+   "max": 1.0,
+   "cond": "DC; the sheet does not say which temperature rise it stands for; up to 85 °C, to be derated above (p. 5)",
+   "src": "sheet",
+   "loc": "p. 4 Specifications, row GZ3216D121TFA99"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, end of the lines of the derating chart; the catalogue pages state no operating range",
+   "src": "sheet",
+   "loc": "p. 5 Rated Current, chart"
+  },
+  "srf_MHz": {
+   "typ": 527.0,
+   "cond": "frequency of the largest |Z|, 193 ohm",
+   "src": "sheet",
+   "loc": "p. 12 figure GZ3216D121TFA99, maximum of curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 % (flat maximum)"
+  },
+  "impedance_1GHz_ohm": {
+   "typ": 168.0,
+   "cond": "1 GHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 12 figure GZ3216D121TFA99, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-4 ohm (1.6% of the axis)"
+  },
+  "body_length_mm": {
+   "min": 3.0,
+   "typ": 3.2,
+   "max": 3.4,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Shape and Dimensions, GZ3216"
+  },
+  "body_width_mm": {
+   "min": 1.4,
+   "typ": 1.6,
+   "max": 1.8,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Shape and Dimensions, GZ3216"
+  },
+  "body_thickness_mm": {
+   "min": 0.9,
+   "typ": 1.1,
+   "max": 1.3,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 4 Specifications, thickness T"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     7.21,
+     10.0
+    ],
+    [
+     13.51,
+     19.8
+    ],
+    [
+     21.08,
+     32.7
+    ],
+    [
+     27.38,
+     45.7
+    ],
+    [
+     39.49,
+     71.3
+    ],
+    [
+     56.96,
+     94.2
+    ],
+    [
+     82.17,
+     115.0
+    ],
+    [
+     126.5,
+     138.0
+    ],
+    [
+     180.1,
+     157.0
+    ],
+    [
+     263.2,
+     174.0
+    ],
+    [
+     360.3,
+     186.0
+    ],
+    [
+     444.2,
+     191.0
+    ],
+    [
+     616.1,
+     191.0
+    ],
+    [
+     843.4,
+     179.0
+    ],
+    [
+     1201.0,
+     156.0
+    ],
+    [
+     1801.0,
+     125.0
+    ],
+    [
+     2309.0,
+     108.0
+    ],
+    [
+     2810.0,
+     96.2
+    ]
+   ],
+   "cond": "temperature not stated, DC bias not stated; parts of the curve below 10 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 12 figure GZ3216D121TFA99, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-4 ohm (1.6% of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     34.65,
+     10.8
+    ],
+    [
+     44.43,
+     26.9
+    ],
+    [
+     52.66,
+     39.7
+    ],
+    [
+     68.41,
+     60.8
+    ],
+    [
+     101.3,
+     92.5
+    ],
+    [
+     133.3,
+     114.0
+    ],
+    [
+     180.1,
+     137.0
+    ],
+    [
+     234.0,
+     156.0
+    ],
+    [
+     312.0,
+     175.0
+    ],
+    [
+     462.0,
+     192.0
+    ],
+    [
+     600.2,
+     192.0
+    ],
+    [
+     616.1,
+     188.0
+    ],
+    [
+     800.4,
+     176.0
+    ],
+    [
+     961.2,
+     161.0
+    ],
+    [
+     1232.0,
+     139.0
+    ],
+    [
+     1643.0,
+     114.0
+    ],
+    [
+     2220.0,
+     92.6
+    ],
+    [
+     2810.0,
+     80.5
+    ]
+   ],
+   "cond": "temperature not stated, DC bias not stated; parts of the curve below 10 ohm not read; under the line of |Z| near resonance, where the two agree; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 12 figure GZ3216D121TFA99, curve R",
+   "method": "digitized",
+   "uncertainty": "+-4 ohm (1.6% of the axis)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     37.48,
+     65.4
+    ],
+    [
+     48.69,
+     77.7
+    ],
+    [
+     68.41,
+     85.4
+    ],
+    [
+     98.68,
+     86.7
+    ],
+    [
+     135.1,
+     82.7
+    ],
+    [
+     184.9,
+     74.3
+    ],
+    [
+     240.2,
+     62.9
+    ],
+    [
+     320.3,
+     44.4
+    ],
+    [
+     379.7,
+     30.6
+    ],
+    [
+     416.1,
+     22.1
+    ],
+    [
+     462.0,
+     11.5
+    ]
+   ],
+   "cond": "temperature not stated, DC bias not stated; parts of the curve below 10 ohm not read; where it lies under the line of |Z| at low frequency it is not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 12 figure GZ3216D121TFA99, curve X",
+   "method": "digitized",
+   "uncertainty": "+-4 ohm (1.6% of the axis)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the catalogue pages have no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "The text on p. 5 asks for derating above 85 °C from 1 A on, but its chart has lines for 1.5, 2 and 2.2 A only, which end at 1 A at 125 °C.",
+  "Generated by partgen_sunlord_gz_bead.py."
+ ]
+}

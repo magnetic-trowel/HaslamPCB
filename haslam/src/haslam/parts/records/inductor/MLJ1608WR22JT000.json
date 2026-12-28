@@ -1,0 +1,239 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MLJ1608WR22JT000",
+ "manufacturer": "TDK",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "TDK MLJ1608 multilayer ferrite chip inductor, 220 nH ±5 %, Q at least 15 at 25 MHz, 0.55 A, 260 mohm maximum, 0603 (1608 metric)",
+ "family": "TDK MLJ1608 multilayer ferrite chip inductor",
+ "variants": [
+  "MLJ1608WR22JT000: tolerance code J"
+ ],
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/31ce5f8be780bd7b248216cf448d0c39.pdf?productCode=C434822",
+   "retrieved": "2026-12-25",
+   "sha256": "09f307e5c7d56ffa02ea818e1591cfa05ab324db7e95adf60b8398f19116a726",
+   "revision": "TDK MLJ1608 series data sheet, 20190111 (4 pages)"
+  }
+ ],
+ "package": {
+  "name": "0603 (1608 metric)",
+  "body_mm": [
+   1.6,
+   0.8,
+   0.95
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "src": "sheet",
+  "lands_mm": [
+   [
+    1,
+    -0.7,
+    0,
+    0.6,
+    0.8
+   ],
+   [
+    2,
+    0.7,
+    0,
+    0.6,
+    0.8
+   ]
+  ],
+  "loc": "p. 3 Shape & Dimensions, Recommended Land Pattern; body: nominal length and width, largest height"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 0.22,
+   "cond": "25 MHz, temperature not stated; nominal value, tolerance ±5 %",
+   "src": "sheet",
+   "loc": "p. 1 table, row MLJ1608WR22JT000"
+  },
+  "inductance_tolerance_pct": {
+   "min": -5.0,
+   "max": 5.0,
+   "cond": "±5 %, tolerance code J",
+   "src": "sheet",
+   "loc": "p. 1 table, row MLJ1608WR22JT000"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 25000.0,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 table, row MLJ1608WR22JT000"
+  },
+  "quality_factor_ratio": {
+   "min": 15.0,
+   "cond": "25 MHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 1 table, row MLJ1608WR22JT000"
+  },
+  "dcr_mohm": {
+   "max": 260.0,
+   "cond": "DC, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 1 table, row MLJ1608WR22JT000"
+  },
+  "srf_MHz": {
+   "min": 290.0,
+   "typ": 400.0,
+   "cond": "self-resonant frequency",
+   "src": "sheet",
+   "loc": "p. 1 table, row MLJ1608WR22JT000"
+  },
+  "rated_current_A": {
+   "max": 0.55,
+   "cond": "DC; the lower of the columns Isat max. and Itemp max.; the sheet does not say what the two are based on",
+   "src": "sheet",
+   "loc": "p. 1 table, row MLJ1608WR22JT000"
+  },
+  "rated_current_saturation_A": {
+   "max": 0.55,
+   "cond": "DC; the column Isat max.; the sheet does not say which loss of inductance it stands for",
+   "src": "sheet",
+   "loc": "p. 1 table, row MLJ1608WR22JT000"
+  },
+  "rated_current_saturation_typical_A": {
+   "typ": 0.7,
+   "cond": "DC; the column Isat typ., the current at which a typical part reaches the loss of inductance behind Isat max.",
+   "src": "sheet",
+   "loc": "p. 1 table, row MLJ1608WR22JT000"
+  },
+  "rated_current_temperature_A": {
+   "max": 0.6,
+   "cond": "DC; the column Itemp max.; the sheet does not say which temperature rise it stands for",
+   "src": "sheet",
+   "loc": "p. 1 table, row MLJ1608WR22JT000"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 1, operating temperature"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 1, operating temperature"
+  },
+  "body_thickness_mm": {
+   "min": 0.65,
+   "typ": 0.8,
+   "max": 0.95,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 Shape & Dimensions, height"
+  }
+ },
+ "curves": {
+  "inductance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "inductance_uH",
+   "points": [
+    [
+     1.0,
+     0.2328
+    ],
+    [
+     1.5,
+     0.2317
+    ],
+    [
+     2.0,
+     0.2306
+    ],
+    [
+     3.0,
+     0.2289
+    ],
+    [
+     5.0,
+     0.2268
+    ],
+    [
+     7.0,
+     0.2254
+    ],
+    [
+     10.0,
+     0.224
+    ],
+    [
+     15.0,
+     0.2229
+    ],
+    [
+     20.0,
+     0.2224
+    ],
+    [
+     30.0,
+     0.2224
+    ],
+    [
+     50.0,
+     0.2258
+    ],
+    [
+     70.0,
+     0.2326
+    ],
+    [
+     100.0,
+     0.2532
+    ],
+    [
+     150.0,
+     0.2885
+    ],
+    [
+     200.0,
+     0.3058
+    ],
+    [
+     245.2,
+     0.3141
+    ],
+    [
+     300.0,
+     0.2818
+    ]
+   ],
+   "cond": "typical, no DC current stated",
+   "src": "sheet",
+   "loc": "p. 2 figure, curve of MLJ1608WR22JT000",
+   "method": "digitized",
+   "uncertainty": "+-3 %"
+  }
+ },
+ "gaps": [
+  {
+   "key": "irms_A",
+   "reason": "the sheet gives a rated current (rated_current_A) without the temperature rise behind it"
+  },
+  {
+   "key": "isat_A",
+   "reason": "the table gives an Isat (rated_current_saturation_A), but not the loss of inductance it stands for"
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "the sheet has no curve of inductance against current"
+  },
+  {
+   "key": "loss_model",
+   "reason": "no loss at large signals is published"
+  }
+ ],
+ "notes": [
+  "The sheet also draws Q against frequency; those curves are not read.",
+  "Generated by partgen_small_inductors.py."
+ ]
+}

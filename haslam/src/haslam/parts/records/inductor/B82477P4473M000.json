@@ -1,0 +1,172 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "B82477P4473M000",
+ "manufacturer": "TDK Electronics (EPCOS)",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "47 µH ±20 % shielded ferrite drum core power inductor (TDK Electronics (EPCOS) B82477P4), 12.5 × 12.5 × 8.5 mm (height max), DCR 55.2/67 mΩ typ/max, Isat at 10 % drop 3.7 A, Irms at 40 °C rise 3.45 A; table values only.",
+ "family": "TDK Electronics (EPCOS) B82477P4, SMT power inductor, ferrite core",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.tdk-electronics.tdk.com/inf/30/db/ind_2008/b82477p4.pdf",
+   "revision": "TDK Electronics B82477P4 data sheet, June 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "c9c57ade1c0fb5cd3da4aae009a9acb9b87dc24ff52d2b7ae12ed1c787d97dfd"
+  }
+ ],
+ "package": {
+  "name": "12.5x12.5 (8.5 mm high, B82477P4)",
+  "body_mm": [
+   12.5,
+   12.5,
+   8.5
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -5.05,
+    0,
+    3.1,
+    5.6
+   ],
+   [
+    2,
+    5.05,
+    0,
+    3.1,
+    5.6
+   ]
+  ],
+  "loc": "p. 3 Dimensional drawing and layout recommendation: 12.5 mm max square, height 8.5 mm max (body_mm: height maximum); land pattern: two 3.1 × 5.6 mm pads, 13.2 mm overall, 7 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 47.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82477P4473M000, LR",
+   "cond": "100 kHz, 0.1 V; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82477P4473M000, Tolerance and ordering code",
+   "cond": "100 kHz, 0.1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82477P4473M000, fL and the measuring conditions on p. 4",
+   "cond": "0.1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.1,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82477P4473M000, fL and the measuring conditions on p. 4",
+   "cond": "rms not stated, at 100 kHz"
+  },
+  "dcr_mohm": {
+   "max": 67.0,
+   "typ": 55.2,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82477P4473M000, Rmax, Rtyp",
+   "cond": "at room temperature"
+  },
+  "isat_A": {
+   "min": 3.0,
+   "typ": 3.7,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82477P4473M000, Isat",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, ambient temperature not stated"
+  },
+  "irms_A": {
+   "max": 3.45,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82477P4473M000, Itemp",
+   "cond": "DC current for a temperature rise of 40 °C, ambient temperature not stated; measured to IEC 62024-2; test board not stated"
+  },
+  "isat_10pct_A": {
+   "min": 3.0,
+   "typ": 3.7,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82477P4473M000, Isat",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, ambient temperature not stated"
+  },
+  "irms_40K_rise_A": {
+   "max": 3.45,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82477P4473M000, Itemp",
+   "cond": "DC current for a temperature rise of 40 °C, ambient temperature not stated; measured to IEC 62024-2; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82477P4473M000, Isat"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82477P4473M000, Itemp"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "src": "ds",
+   "loc": "p. 4 Storage conditions (mounted) and Climatic category",
+   "cond": "lower category temperature"
+  },
+  "temperature_max_C": {
+   "max": 150.0,
+   "src": "ds",
+   "loc": "p. 4 Climatic category and p. 2 Features",
+   "cond": "upper category temperature, above 85 °C with derated current"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     3.7,
+     0.1
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, ambient temperature not stated",
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82477P4473M000, Isat",
+   "method": "table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The sheet draws L against current for 1, 10, 100, 1000 µH only (p. 6). Known: the 10 % drop point of the table."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data; it draws |Z| against frequency for a few values of the series."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

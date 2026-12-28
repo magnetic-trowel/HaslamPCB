@@ -1,0 +1,342 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CBG100505U360T",
+ "manufacturer": "Fenghua",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Fenghua CBG multilayer chip ferrite bead, 36 ohm at 100 MHz, 0.3 A, 200 mohm maximum, 0402 (1005 metric)",
+ "family": "Fenghua CBG multilayer chip ferrite bead",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f4aa01f96a358be5dacb22bd45ce350c.pdf?productCode=C92619",
+   "retrieved": "2026-12-25",
+   "sha256": "50f94ce3df76024c1898669aff248d4b80d6b3d42c81bd11431d6f9af378b4c7",
+   "revision": "Fenghua \"Multilayer Chip Ferrite Beads\", CBG series, version A3 (2025-12-01), 26 pages (file of 2025-12)"
+  }
+ ],
+ "package": {
+  "name": "0402 (1005 metric)",
+  "body_mm": [
+   1.0,
+   0.5,
+   0.65
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "src": "sheet",
+  "loc": "p. 2 Dimension, type 100505; body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 27.0,
+   "typ": 36.0,
+   "max": 45.0,
+   "cond": "100 MHz, 50 mV, 15 °C to 35 °C",
+   "src": "sheet",
+   "loc": "p. 3 Electrical Characteristics, row CBG100505U360T"
+  },
+  "dcr_mohm": {
+   "max": 200.0,
+   "cond": "DC, 15 °C to 35 °C",
+   "src": "sheet",
+   "loc": "p. 3 Electrical Characteristics, row CBG100505U360T"
+  },
+  "rated_current_A": {
+   "max": 0.3,
+   "cond": "DC; surface temperature rise at most 40 °C, board not stated",
+   "src": "sheet",
+   "loc": "p. 3 Electrical Characteristics, row CBG100505U360T; meaning: p. 2 Rated current"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature, including the temperature rise of the surface",
+   "src": "sheet",
+   "loc": "Reliability Test Method, item 1 Operating Temperature Range"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, including the temperature rise of the surface",
+   "src": "sheet",
+   "loc": "Reliability Test Method, item 1 Operating Temperature Range"
+  },
+  "body_length_mm": {
+   "min": 0.85,
+   "typ": 1.0,
+   "max": 1.15,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 2 Dimension, type 100505"
+  },
+  "body_width_mm": {
+   "min": 0.35,
+   "typ": 0.5,
+   "max": 0.65,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 2 Dimension, type 100505"
+  },
+  "body_thickness_mm": {
+   "min": 0.35,
+   "typ": 0.5,
+   "max": 0.65,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 2 Dimension, type 100505"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     6.785,
+     2.81
+    ],
+    [
+     13.55,
+     5.73
+    ],
+    [
+     17.82,
+     7.77
+    ],
+    [
+     24.76,
+     11.0
+    ],
+    [
+     36.37,
+     15.7
+    ],
+    [
+     56.29,
+     22.4
+    ],
+    [
+     73.57,
+     27.0
+    ],
+    [
+     93.7,
+     31.1
+    ],
+    [
+     121.6,
+     35.4
+    ],
+    [
+     153.0,
+     38.9
+    ],
+    [
+     188.1,
+     42.0
+    ],
+    [
+     243.3,
+     45.7
+    ],
+    [
+     328.6,
+     50.4
+    ],
+    [
+     411.3,
+     54.1
+    ],
+    [
+     491.4,
+     57.1
+    ],
+    [
+     574.3,
+     59.2
+    ],
+    [
+     752.3,
+     61.8
+    ],
+    [
+     1000.0,
+     62.8
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 2.8 ohm not read",
+   "src": "sheet",
+   "loc": "p. 17 figure CBG100505U360T, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-0.7 ohm (1 % of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     30.11,
+     2.84
+    ],
+    [
+     43.89,
+     7.3
+    ],
+    [
+     57.01,
+     11.3
+    ],
+    [
+     85.3,
+     18.6
+    ],
+    [
+     115.0,
+     24.8
+    ],
+    [
+     145.5,
+     29.6
+    ],
+    [
+     178.0,
+     33.6
+    ],
+    [
+     223.2,
+     37.9
+    ],
+    [
+     341.0,
+     46.4
+    ],
+    [
+     491.4,
+     54.4
+    ],
+    [
+     627.1,
+     59.0
+    ],
+    [
+     789.9,
+     61.7
+    ],
+    [
+     1000.0,
+     62.8
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 2.8 ohm not read",
+   "src": "sheet",
+   "loc": "p. 17 figure CBG100505U360T, curve R",
+   "method": "digitized",
+   "uncertainty": "+-0.7 ohm (1 % of the axis)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     6.785,
+     2.81
+    ],
+    [
+     10.92,
+     4.55
+    ],
+    [
+     16.31,
+     7.03
+    ],
+    [
+     25.08,
+     11.1
+    ],
+    [
+     33.36,
+     14.1
+    ],
+    [
+     44.39,
+     17.1
+    ],
+    [
+     57.74,
+     19.8
+    ],
+    [
+     72.34,
+     21.7
+    ],
+    [
+     90.34,
+     23.2
+    ],
+    [
+     135.5,
+     24.2
+    ],
+    [
+     245.8,
+     22.8
+    ],
+    [
+     376.3,
+     20.5
+    ],
+    [
+     459.0,
+     18.2
+    ],
+    [
+     545.5,
+     15.2
+    ],
+    [
+     608.2,
+     12.9
+    ],
+    [
+     677.2,
+     10.4
+    ],
+    [
+     764.8,
+     7.31
+    ],
+    [
+     827.6,
+     5.25
+    ],
+    [
+     902.8,
+     2.94
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 2.8 ohm not read",
+   "src": "sheet",
+   "loc": "p. 17 figure CBG100505U360T, curve X",
+   "method": "digitized",
+   "uncertainty": "+-0.7 ohm (1 % of the axis)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R."
+  }
+ },
+ "gaps": [
+  {
+   "key": "lands_mm",
+   "reason": "the sheet recommends no land pattern"
+  },
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the sheet has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "The sheet prints the same curves for CBG100505U300T, CBG100505U310T.",
+  "The |Z| curve gives 32.1 ohm at 100 MHz, the table 36 ohm: both are from the sheet, the difference is inside the tolerance.",
+  "Generated by partgen_fenghua_bead.py."
+ ]
+}

@@ -1,0 +1,242 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SRR6038-100Y",
+ "manufacturer": "Bourns",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "10 µH ±30 % shielded ferrite drum power inductor (Bourns SRR6038), 6.8 × 6.8 × 4 mm (height max), DCR 38 mΩ max, Isat at 35 % drop 2.05 A, Irms at 30 °C rise 2 A; saturation curve from the sheet.",
+ "family": "Bourns SRR6038, shielded ferrite drum power inductor",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/srr6038.pdf",
+   "revision": "Bourns SRR6038 series data sheet, REV. 03/18",
+   "retrieved": "2026-12-25",
+   "sha256": "41015c6c7799b552f1d7a604f483e3c8ded2bbfa50204c581a022e96739383f7"
+  }
+ ],
+ "package": {
+  "name": "6038 (6.8 x 6.8 mm, SRR6038)",
+  "body_mm": [
+   6.8,
+   6.8,
+   4.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 1 Product Dimensions: 6.80 ±0.20 × 6.80 ±0.20 mm, height 3.80 ±0.20 mm (body_mm: height maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 10.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR6038-100Y, Inductance",
+   "cond": "100 kHz, 0.1 V; no DC bias; tolerance ±30 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -30,
+   "max": 30,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR6038-100Y, Inductance, tolerance",
+   "cond": "100 kHz, 0.1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR6038-100Y, table header and General Specifications",
+   "cond": "0.1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.1,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR6038-100Y, table header and General Specifications",
+   "cond": "rms not stated, at 100 kHz"
+  },
+  "dcr_mohm": {
+   "max": 38.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR6038-100Y, RDC / DCR",
+   "cond": "measuring temperature not stated"
+  },
+  "isat_A": {
+   "typ": 2.05,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR6038-100Y, I sat",
+   "cond": "DC current at which the inductance falls 35 % from its initial (0 A) value, at 25 °C; column not marked typ or max"
+  },
+  "irms_A": {
+   "typ": 2.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR6038-100Y, I rms",
+   "cond": "DC current for a temperature rise of 30 °C, at 25 °C; column not marked typ or max; test board not stated"
+  },
+  "q_ratio": {
+   "typ": 8.8,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR6038-100Y, Q",
+   "cond": "at 2520 kHz"
+  },
+  "q_test_frequency_kHz": {
+   "typ": 2520.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR6038-100Y, Test Frequency",
+   "cond": "test frequency of q_ratio"
+  },
+  "srf_MHz": {
+   "typ": 24.9,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR6038-100Y, SRF",
+   "cond": "self-resonant frequency; typical"
+  },
+  "isat_35pct_A": {
+   "typ": 2.05,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR6038-100Y, I sat",
+   "cond": "DC current at which the inductance falls 35 % from its initial (0 A) value, at 25 °C; column not marked typ or max"
+  },
+  "irms_30K_rise_A": {
+   "typ": 2.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR6038-100Y, I rms",
+   "cond": "DC current for a temperature rise of 30 °C, at 25 °C; column not marked typ or max; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 35,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR6038-100Y, I sat"
+  },
+  "irms_rise_K": {
+   "typ": 30,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR6038-100Y, I rms"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Operating Temperature",
+   "cond": "temperature rise included"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Operating Temperature",
+   "cond": "temperature rise included"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Storage Temperature",
+   "cond": "storage"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     2.05,
+     0.35
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, at 25 °C",
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR6038-100Y, I sat",
+   "method": "table"
+  },
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     9.613
+    ],
+    [
+     0.204,
+     9.418
+    ],
+    [
+     0.5003,
+     9.27
+    ],
+    [
+     0.747,
+     9.1
+    ],
+    [
+     0.8387,
+     9.123
+    ],
+    [
+     0.9185,
+     9.056
+    ],
+    [
+     1.093,
+     9.013
+    ],
+    [
+     1.502,
+     8.371
+    ],
+    [
+     1.746,
+     7.6
+    ],
+    [
+     1.996,
+     6.957
+    ],
+    [
+     2.053,
+     6.657
+    ],
+    [
+     2.149,
+     6.058
+    ],
+    [
+     2.191,
+     5.972
+    ],
+    [
+     2.29,
+     5.501
+    ]
+   ],
+   "cond": "DC bias; temperature not stated in the figure; the sheet does not mark the curves typical",
+   "src": "ds",
+   "loc": "p. 2, Inductance vs. Current, the panel under the name of the part",
+   "method": "digitized",
+   "uncertainty": "±0.14 µH and ±0.036 A: vector path, 1.2% of the length of each axis taken as the accuracy",
+   "note": "Curve ends at 2.29 A, 5.501 µH (42.8% below its own low-current value of 9.613 µH, which is -3.9% from nominal). 10 % below at 1.32 A. 20 % below at 1.72 A. 30 % below at 2.04 A. At the table's saturation current (2.05 A for 35 %, the column) the curve is 30.6% down."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The recommended layout has two pads with a circular cut; records hold axis-aligned rectangles only."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

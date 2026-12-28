@@ -1,0 +1,120 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RL12FTNR200",
+ "manufacturer": "TA-I Technology",
+ "class": "sense_resistor",
+ "status": "research record",
+ "summary": "RL12FTNR200: current-sense resistor, alloy film chip, 200 mohm, 1206.",
+ "family": "TA-I RL, alloy film sense resistors",
+ "variants": [
+  {
+   "mpn": "RL25FENR100",
+   "note": "own record"
+  },
+  {
+   "mpn": "RL12FTNR200",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f4b52b48f0fda6edde2a41b3a87a3e4d.pdf?productCode=C160920",
+   "revision": "2014/08/06",
+   "retrieved": "2026-12-25",
+   "sha256": "de6bcf8fbd6e15784b1c1c82872c65ca4b0deec8d2e77e8b6f168cc50b01eaa1",
+   "note": "copy of the maker's sheet kept by LCSC under C160920"
+  }
+ ],
+ "package": {
+  "name": "1206",
+  "body_mm": [
+   3.1,
+   1.55,
+   0.65
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 2 dimensions, body nominal, height maximum"
+ },
+ "params": {
+  "resistance_mohm": {
+   "typ": 200,
+   "cond": "nominal at 25 C, the value code of the part number",
+   "src": "ds",
+   "loc": "p. 1 type designation",
+   "method": "computed"
+  },
+  "resistance_tolerance_pct": {
+   "max": 1.0,
+   "min": -1.0,
+   "cond": "at 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tempco_ppm_C": {
+   "max": 200.0,
+   "min": -200.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.5,
+   "cond": "continuous, at power_at_C and below",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics, printed as 1/2W",
+   "method": "computed"
+  },
+  "power_at_C": {
+   "max": 70.0,
+   "cond": "ambient, full power up to here",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "power_zero_C": {
+   "max": 155.0,
+   "cond": "the derating line reaches no power",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 155.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "esl_nH",
+   "reason": "The sheet gives no inductance."
+  },
+  {
+   "key": "emf_uV_C",
+   "reason": "The sheet gives no thermal EMF."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

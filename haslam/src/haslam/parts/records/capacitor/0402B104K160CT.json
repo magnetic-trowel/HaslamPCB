@@ -1,0 +1,154 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "0402B104K160CT",
+ "manufacturer": "Walsin Technology",
+ "class": "capacitor",
+ "status": "research record",
+ "summary": "Walsin 0.1 uF +-10 % 16 V X7R MLCC in 0402; catalogue facts only, no curves",
+ "family": "Walsin general-purpose series 0402 X7R multilayer ceramic capacitor",
+ "sources": [
+  {
+   "id": "cat",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3507744d9baccf941ed52b71c1def2c5.pdf?productCode=C2443252",
+   "retrieved": "2026-12-25",
+   "sha256": "51de8aec064c52b0078ac631e2f2be642bb816c339fdb244abe3ad16d5c3ed3d",
+   "revision": "Walsin \"Multilayer Ceramic Capacitors, General Purpose Series (4V to 100V), 0201 to 1812 Sizes\" Approval Sheet, footer \"ASC_General Purpose Series, Aug. 2023\", 21 pages; distributor mirror (LCSC product C2443252)"
+  }
+ ],
+ "package": {
+  "name": "0402 (1005 metric)",
+  "body_mm": [
+   1.0,
+   0.5,
+   0.55
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "src": "cat",
+  "loc": "p. 3 External Dimensions, 0402, thickness symbol N; body height: the maximum; no land pattern in the catalogue"
+ },
+ "params": {
+  "capacitance_uF": {
+   "min": 0.09,
+   "typ": 0.1,
+   "max": 0.11,
+   "cond": "25 °C, no DC bias; 1 kHz +-10 %, 1.0 +-0.2 Vrms, after 150 °C for 1 h (p. 12 item 2; it lists parts tested at 0.5 Vrms)",
+   "src": "cat",
+   "loc": "p. 7 capacitance range X7R, size 0402, 16 V, row (104): thickness symbol N; tolerance code K, p. 2 part number codes; limits computed from nominal and tolerance",
+   "method": "computed"
+  },
+  "capacitance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "cond": "25 °C, no DC bias",
+   "src": "cat",
+   "loc": "p. 2 part number codes, tolerance K = +-10 %"
+  },
+  "rated_V": {
+   "max": 16.0,
+   "cond": "rated DC voltage",
+   "src": "cat",
+   "loc": "p. 2 part number codes, voltage code; p. 7 capacitance range X7R, size 0402, 16 V, row (104): thickness symbol N"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature",
+   "src": "cat",
+   "loc": "p. 4 General Electrical Data, X7R"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature",
+   "src": "cat",
+   "loc": "p. 4 General Electrical Data, X7R"
+  },
+  "capacitance_change_temp_pct": {
+   "min": -15.0,
+   "max": 15.0,
+   "cond": "-55 to +125 °C, relative to 25 °C, no DC bias",
+   "src": "cat",
+   "loc": "p. 4 General Electrical Data, X7R"
+  },
+  "dielectric_strength_test_pct": {
+   "typ": 250,
+   "cond": "percent of the rated voltage, rated voltage up to 100 V",
+   "src": "cat",
+   "loc": "p. 13 item 4 Dielectric Strength"
+  },
+  "dissipation_factor_fraction": {
+   "max": 0.05,
+   "cond": "1 kHz +-10 %, 1.0 +-0.2 Vrms, room temperature, after 150 °C for 1 h",
+   "src": "cat",
+   "loc": "p. 12 item 3 Q/D.F., table X7R, 16 V: exception for 0402 0.1 uF"
+  },
+  "insulation_resistance_Mohm": {
+   "min": 5000.0,
+   "cond": "rated voltage for at most 120 s, room temperature",
+   "src": "cat",
+   "loc": "p. 14 item 5 Insulation Resistance: 10 Gohm or 500 s / C, the smaller",
+   "method": "computed"
+  },
+  "body_length_mm": {
+   "min": 0.95,
+   "typ": 1.0,
+   "max": 1.05,
+   "cond": "",
+   "src": "cat",
+   "loc": "p. 3 External Dimensions, 0402, thickness symbol N"
+  },
+  "body_width_mm": {
+   "min": 0.45,
+   "typ": 0.5,
+   "max": 0.55,
+   "cond": "",
+   "src": "cat",
+   "loc": "p. 3 External Dimensions, 0402, thickness symbol N"
+  },
+  "body_thickness_mm": {
+   "min": 0.45,
+   "typ": 0.5,
+   "max": 0.55,
+   "cond": "",
+   "src": "cat",
+   "loc": "p. 3 External Dimensions, 0402, thickness symbol N"
+  },
+  "band_width_mm": {
+   "min": 0.15,
+   "typ": 0.25,
+   "max": 0.3,
+   "cond": "termination band",
+   "src": "cat",
+   "loc": "p. 3 External Dimensions, 0402, thickness symbol N"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "esl_nH",
+   "reason": "not published: the Walsin approval sheet prints no characteristic curve and no inductance; no other Walsin data were found"
+  },
+  {
+   "key": "capacitance_vs_dc_bias",
+   "reason": "not published: the Walsin approval sheet prints no characteristic curve and no inductance; no other Walsin data were found. The loss under bias is unknown here, not zero."
+  },
+  {
+   "key": "esr_vs_frequency",
+   "reason": "not published: the Walsin approval sheet prints no characteristic curve and no inductance; no other Walsin data were found"
+  },
+  {
+   "key": "impedance_vs_frequency",
+   "reason": "not published: the Walsin approval sheet prints no characteristic curve and no inductance; no other Walsin data were found"
+  },
+  {
+   "key": "capacitance_vs_temperature",
+   "reason": "not published: the Walsin approval sheet prints no characteristic curve and no inductance; no other Walsin data were found"
+  }
+ ],
+ "notes": [
+  "Generated by partgen_mlcc_catalogue.py."
+ ]
+}

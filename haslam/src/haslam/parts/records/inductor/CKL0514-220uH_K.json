@@ -1,0 +1,140 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CKL0514-220uH/K",
+ "manufacturer": "CENKER",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "220 µH ±10 % unshielded ferrite core axial leaded inductor, epoxy coated (CENKER CKL0514), 15 × 5.5 × 5.5 mm (height max), DCR 1250 mΩ max, Isat at 10 % drop 0.44 A, Irms at 40 °C rise 0.39 A; table values only.",
+ "family": "CENKER CKL0514, CKL series axial fixed inductor, epoxy coated",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f0e1220fd54f1e22a1485928ca8f1dd1.pdf?productCode=C354661",
+   "revision": "CENKER CKL series, distributor copy, undated",
+   "retrieved": "2026-12-25",
+   "sha256": "df83ccae905c74257b572aec7ab496665c7efde441c7555f6e0c364aa573a256"
+  }
+ ],
+ "package": {
+  "name": "axial (15 x 5.5 mm body, CKL0514)",
+  "body_mm": [
+   15.0,
+   5.5,
+   5.5
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 2 Appearance Dimensions, CKL0514: axial leaded, body 15 mm long max, diameter 5.0 or 5.5 mm max (body_mm: length and width or diameter twice, height maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 220.0,
+   "src": "ds",
+   "loc": "p. 14, specification table, row CKL0514-220uH/K, Inductance",
+   "cond": "test frequency not stated; no DC bias; tolerance ±10 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "src": "ds",
+   "loc": "p. 14, specification table, row CKL0514-220uH/K, Inductance, tolerance",
+   "cond": "test frequency not stated"
+  },
+  "dcr_mohm": {
+   "max": 1250.0,
+   "src": "ds",
+   "loc": "p. 14, specification table, row CKL0514-220uH/K, DCR (Max)",
+   "cond": "measuring temperature not stated"
+  },
+  "isat_A": {
+   "max": 0.44,
+   "src": "ds",
+   "loc": "p. 14, specification table, row CKL0514-220uH/K, Isat. (Max)",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, at 25 °C"
+  },
+  "irms_A": {
+   "max": 0.39,
+   "src": "ds",
+   "loc": "p. 14, specification table, row CKL0514-220uH/K, Irms. (Max)",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; test board not stated"
+  },
+  "q_ratio": {
+   "min": 15.0,
+   "src": "ds",
+   "loc": "p. 14, specification table, row CKL0514-220uH/K, Q (Min)",
+   "cond": "at 796 kHz"
+  },
+  "q_test_frequency_kHz": {
+   "typ": 796.0,
+   "src": "ds",
+   "loc": "p. 14, specification table, row CKL0514-220uH/K, Frequency",
+   "cond": "test frequency of q_ratio"
+  },
+  "srf_MHz": {
+   "typ": 3.8,
+   "src": "ds",
+   "loc": "p. 14, specification table, row CKL0514-220uH/K, SRF (Ref.)",
+   "cond": "self-resonant frequency; reference value"
+  },
+  "isat_10pct_A": {
+   "max": 0.44,
+   "src": "ds",
+   "loc": "p. 14, specification table, row CKL0514-220uH/K, Isat. (Max)",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, at 25 °C"
+  },
+  "irms_40K_rise_A": {
+   "max": 0.39,
+   "src": "ds",
+   "loc": "p. 14, specification table, row CKL0514-220uH/K, Irms. (Max)",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 14, specification table, row CKL0514-220uH/K, Isat. (Max)"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 14, specification table, row CKL0514-220uH/K, Irms. (Max)"
+  },
+  "temperature_min_C": {
+   "min": -25.0,
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (4)",
+   "cond": "operating temperature"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (4)",
+   "cond": "operating temperature"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "inductance_vs_current",
+   "reason": "The data sheet has no L against current figure."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives the leads, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

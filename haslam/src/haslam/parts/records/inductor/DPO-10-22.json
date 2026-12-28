@@ -1,0 +1,140 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DPO-10-22",
+ "manufacturer": "Talema",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "28 µH ±15 % toroid power inductor (Talema DPO-10), 41 × 14 × 41 mm (height max), DCR 21 mΩ max, rated 10 A (limit not stated); table values only.",
+ "family": "Talema DP series, 10 A types, low cost toroid power inductor",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/26db9664e273a4588d0201420903140c.pdf?productCode=C17651067",
+   "revision": "Talema Group DP series data sheet, 07/18, distributor copy",
+   "retrieved": "2026-12-25",
+   "sha256": "2e52cadcf307d7f3727269202ac4609c0c3ccd2ed8aa50b4ec290a2c2440ca45"
+  }
+ ],
+ "package": {
+  "name": "toroid, open mount (DPO)",
+  "body_mm": [
+   41.0,
+   14.0,
+   41.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "specification table, Coil Size, and p. 4 Type O open mount: toroid 41 mm in diameter, 14 mm thick, standing on two leads 9.5 to 11.0 mm long; nominal, no tolerance given (body_mm: diameter, thickness, diameter)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 28.0,
+   "src": "ds",
+   "loc": "p. 3, specification table, row DPO-10-22, LO, no load, ±15 %",
+   "cond": "10 kHz, 0.1 V; no DC bias; tolerance ±15 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -15,
+   "max": 15,
+   "src": "ds",
+   "loc": "p. 3, specification table, row DPO-10-22, Inductance, tolerance",
+   "cond": "10 kHz, 0.1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 10,
+   "src": "ds",
+   "loc": "p. 3, specification table, row DPO-10-22, test condition of the inductance",
+   "cond": "0.1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.1,
+   "src": "ds",
+   "loc": "p. 3, specification table, row DPO-10-22, test condition of the inductance",
+   "cond": "rms, at 10 kHz"
+  },
+  "dcr_mohm": {
+   "max": 21.0,
+   "src": "ds",
+   "loc": "p. 3, specification table, row DPO-10-22, DCR max.",
+   "cond": "at 25 °C"
+  },
+  "rated_current_A": {
+   "max": 10.0,
+   "src": "ds",
+   "loc": "p. 3, specification table, row DPO-10-22, IDC",
+   "cond": "IDC of the table, to which the loaded inductance belongs; the sheet does not say what limits it; the column is not marked typ or max"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications, operating temperature",
+   "cond": "operating temperature"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications, operating temperature",
+   "cond": "operating temperature"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     28.0
+    ],
+    [
+     10.0,
+     22.0
+    ]
+   ],
+   "cond": "at 25 °C; the two values of the table, nothing known between them; typical; measured at 10 kHz, 0.25 V rms",
+   "src": "ds",
+   "loc": "p. 3, specification table, row DPO-10-22, L columns",
+   "method": "table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives one rated current only (limit not stated): rated_current_A."
+  },
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives one rated current only (limit not stated): rated_current_A."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives the leads, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ],
+ "notes": [
+  "The value in the part number is the typical inductance at the rated current; inductance_uH is the no-load value."
+ ],
+ "variants": [
+  "DPC-10-22 (clip mount, not made for every coil size)",
+  "DPB-10-22 (base mount, not made for every coil size)",
+  "DPV-10-22 (vertical encapsulated, not made for every coil size)",
+  "DPF-10-22 (flat encapsulated, not made for every coil size)"
+ ]
+}

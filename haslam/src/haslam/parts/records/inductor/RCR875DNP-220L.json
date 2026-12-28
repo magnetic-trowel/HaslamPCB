@@ -1,0 +1,296 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RCR875DNP-220L",
+ "manufacturer": "Sumida",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "22 µH ±15 % magnetically shielded ferrite drum core radial leaded power inductor (Sumida RCR875D), 7.8 × 7.8 × 7.5 mm (height max), DCR 80 mΩ max, rated 1.6 A (the lower of 10 % inductance drop and 40 °C rise); saturation and heating curves from the sheet.",
+ "family": "Sumida RCR875D, magnetically shielded ferrite drum core radial leaded power inductor (RCR875D data sheet)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://products.sumida.com/products/pdf/RCR875D.pdf",
+   "revision": "Sumida RCR875D type data sheet, revision date 19-Feb-24",
+   "retrieved": "2026-12-25",
+   "sha256": "89ed12ba015a5523b2a4da57dce65e48252eb4e732e9629d5d33ff206f0c5293"
+  }
+ ],
+ "package": {
+  "name": "radial (7.8 mm body, RCR875D)",
+  "body_mm": [
+   7.8,
+   7.8,
+   7.5
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 1 Dimensions: radial leaded, body φ7.8 ±0.5 mm, height 7.5 mm max, two leads at 5.0 mm pitch (body_mm: length and width nominal, height maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 22.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RCR875DNP-220L, Inductance",
+   "cond": "2520 kHz; no DC bias; tolerance ±15 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -15,
+   "max": 15,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RCR875DNP-220L, Inductance, tolerance",
+   "cond": "2520 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 2520,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RCR875DNP-220L, note 1 (measuring frequency)",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 80.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RCR875DNP-220L, D.C.R.",
+   "cond": "at 20 °C"
+  },
+  "rated_current_A": {
+   "max": 1.6,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RCR875DNP-220L, Rated current (note 2)",
+   "cond": "DC current at which the inductance falls to 90 % of its initial value or the temperature rise is 40 °C, whichever is lower; Ta = 20 °C (note 2)"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1, Operating temperature range",
+   "cond": "including the coil's own temperature rise"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "src": "ds",
+   "loc": "p. 1, Operating temperature range",
+   "cond": "including the coil's own temperature rise"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "src": "ds",
+   "loc": "p. 1, Storage temperature range",
+   "cond": "storage"
+  },
+  "mass_g": {
+   "typ": 1.3,
+   "src": "ds",
+   "loc": "p. 1, Product weight",
+   "cond": "reference value"
+  },
+  "isat_10pct_figure_A": {
+   "typ": 2.01,
+   "src": "ds",
+   "loc": "p. 4, panel RCR875DNP-220L, red curve, left axis",
+   "method": "digitized",
+   "cond": "where the plotted curve is 10 % below its own 0 A value, 20 °C; the drop of the sheet's current rating, which gives no saturation current of its own",
+   "note": "±0.032 A reading accuracy"
+  },
+  "irms_40K_figure_A": {
+   "typ": 2.42,
+   "src": "ds",
+   "loc": "p. 4, panel RCR875DNP-220L, blue curve, right axis",
+   "method": "digitized",
+   "cond": "where the plotted temperature rise is 40 °C; the rise of the sheet's current rating, which gives no heating current of its own",
+   "note": "±0.032 A reading accuracy"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     21.14
+    ],
+    [
+     0.5947,
+     21.07
+    ],
+    [
+     0.9909,
+     20.81
+    ],
+    [
+     1.396,
+     20.43
+    ],
+    [
+     1.498,
+     20.3
+    ],
+    [
+     1.802,
+     19.66
+    ],
+    [
+     2.097,
+     18.76
+    ],
+    [
+     2.392,
+     17.34
+    ],
+    [
+     2.595,
+     15.99
+    ],
+    [
+     2.899,
+     13.42
+    ],
+    [
+     3.194,
+     10.33
+    ]
+   ],
+   "cond": "DC bias, 20 °C (legend of the page); the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 4, panel RCR875DNP-220L, red curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±0.19 µH and ±0.032 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 3.194 A, 10.33 µH (51.1% below its own 0 A value of 21.14 µH, which is -3.9% from nominal). 10 % below at 2.01 A. 20 % below at 2.46 A. 30 % below at 2.74 A."
+  },
+  "inductance_vs_current_100C": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     21.33
+    ],
+    [
+     0.5947,
+     21.26
+    ],
+    [
+     0.7973,
+     21.01
+    ],
+    [
+     0.9909,
+     20.56
+    ],
+    [
+     1.295,
+     19.59
+    ],
+    [
+     1.498,
+     18.76
+    ],
+    [
+     1.701,
+     17.66
+    ],
+    [
+     1.802,
+     17.02
+    ],
+    [
+     2.097,
+     14.7
+    ],
+    [
+     2.29,
+     12.84
+    ],
+    [
+     2.493,
+     10.78
+    ],
+    [
+     2.797,
+     7.431
+    ]
+   ],
+   "cond": "DC bias, 100 °C (legend of the page); the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 4, panel RCR875DNP-220L, green curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±0.19 µH and ±0.032 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 2.797 A, 7.431 µH (65.2% below its own 0 A value of 21.33 µH). 10 % below at 1.4 A. 20 % below at 1.79 A. 30 % below at 2.07 A."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.3916,
+     1.2
+    ],
+    [
+     0.7973,
+     3.62
+    ],
+    [
+     1.194,
+     8.12
+    ],
+    [
+     1.599,
+     15.7
+    ],
+    [
+     1.995,
+     25.8
+    ],
+    [
+     2.392,
+     38.8
+    ],
+    [
+     2.797,
+     54.5
+    ]
+   ],
+   "cond": "DC; ambient and test board of the figure not stated",
+   "src": "ds",
+   "loc": "p. 4, panel RCR875DNP-220L, blue curve, right axis",
+   "method": "digitized",
+   "uncertainty": "±0.48 °C and ±0.032 A: vector path, axes running evenly between the frame edges",
+   "note": "Curve ends at 2.797 A, 54.5 °C. The 0 A point is definitional."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives one rated current only (the lower of 10 % inductance drop and 40 °C rise): rated_current_A. The figure puts the 10 % drop at isat_10pct_figure_A."
+  },
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives one rated current only (the lower of 10 % inductance drop and 40 °C rise): rated_current_A. The figure puts the 40 °C rise at irms_40K_figure_A."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives the leads, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "1206L050YR",
+ "manufacturer": "Littelfuse",
+ "class": "resettable_fuse",
+ "status": "research record",
+ "summary": "1206L050YR: resettable fuse, polymer PTC, 0.5 A hold, 6 V, 1206.",
+ "family": "Littelfuse 1206L, PolyFuse resettable fuse",
+ "variants": [
+  {
+   "mpn": "1206L012WR",
+   "note": "own record"
+  },
+  {
+   "mpn": "1206L050YR",
+   "note": "this record"
+  },
+  {
+   "mpn": "1206L110THYR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a54e5411abf1153e443b4b285981f895.pdf?productCode=C151160",
+   "revision": "Revised: 03/22/17",
+   "retrieved": "2026-12-25",
+   "sha256": "e7684db822499deed0d4cd78a519d79fc09dba208d531c4852e10f7b1e06ffe7",
+   "note": "copy of the maker's sheet kept by LCSC under C151160"
+  }
+ ],
+ "package": {
+  "name": "1206",
+  "body_mm": [
+   3.4,
+   1.8,
+   0.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.4,
+    0,
+    1.0,
+    1.8
+   ],
+   [
+    2,
+    1.4,
+    0,
+    1.0,
+    1.8
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 4 recommended pads, length, width and gap 1.00 1.80 1.80 mm; largest body"
+ },
+ "params": {
+  "ihold_A": {
+   "typ": 0.5,
+   "cond": "20 C, still air",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "itrip_A": {
+   "typ": 1.0,
+   "cond": "20 C, still air",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "rated_V": {
+   "max": 6.0,
+   "cond": "DC",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "fault_max_A": {
+   "max": 100.0,
+   "cond": "at the rated voltage",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "resistance_mohm": {
+   "min": 150.0,
+   "cond": "new part, 20 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "r1_mohm": {
+   "max": 700.0,
+   "cond": "1 h after a trip or after soldering, 20 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "trip_at_A": {
+   "typ": 8.0,
+   "cond": "20 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "trip_s": {
+   "max": 0.1,
+   "cond": "at trip_at_A, 20 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "typ": 0.6,
+   "cond": "tripped, 20 C, still air",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "ihold_vs_temperature": {
+   "x": "T_C",
+   "y": "ihold_A",
+   "points": [
+    [
+     -40,
+     0.71
+    ],
+    [
+     -20,
+     0.64
+    ],
+    [
+     0,
+     0.57
+    ],
+    [
+     20,
+     0.5
+    ],
+    [
+     40,
+     0.42
+    ],
+    [
+     50,
+     0.39
+    ],
+    [
+     60,
+     0.35
+    ],
+    [
+     70,
+     0.31
+    ],
+    [
+     85,
+     0.25
+    ]
+   ],
+   "cond": "still air",
+   "method": "table",
+   "loc": "p. 2 thermal derating table",
+   "src": "ds"
+  }
+ },
+ "gaps": [
+  {
+   "key": "time_vs_current",
+   "reason": "The curves of the figure are not told apart by a readable label."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

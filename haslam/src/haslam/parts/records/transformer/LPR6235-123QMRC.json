@@ -1,0 +1,143 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LPR6235-123QMRC",
+ "manufacturer": "Coilcraft",
+ "class": "transformer",
+ "status": "research record",
+ "summary": "Step-up transformer for energy harvesting and flyback transformer, shielded, ferrite (LPR6235), turns 1:50, 12.5 µH, 0.9 A Isat, 300 V between windings.",
+ "family": "Coilcraft LPR6235, shielded, ferrite core, step-up and flyback transformer",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/1aa7eee3-2e1c-41c5-a485-234fb57f5458/lpr6235.pdf",
+   "revision": "Document 752R-2 Revised 12/13/21",
+   "retrieved": "2026-12-25",
+   "sha256": "ba7969ed8da7a5fd125423aca1e5c296f4062204737b1aea3f43ca32d036db45"
+  }
+ ],
+ "package": {
+  "name": "6235 (6.00 x 6.00 mm, LPR6235)",
+  "body_mm": [
+   6.0,
+   6.0,
+   3.63
+  ],
+  "pins": {
+   "1": "primary start (dot)",
+   "2": "primary end",
+   "3": "secondary end",
+   "4": "secondary start (dot)"
+  },
+  "src": "ds",
+  "loc": "p. 2 drawing: case 6.00 +-0.08 x 6.00 +-0.08 x 3.50 mm max without the terminations, which add up to 0.13 mm (body_mm: length and width of the case, height the maximum with both)"
+ },
+ "windings": {
+  "rows": [
+   [
+    "primary",
+    "1",
+    "2",
+    1.0
+   ],
+   [
+    "secondary",
+    "4",
+    "3",
+    50.0
+   ]
+  ],
+  "measured": [
+   "primary"
+  ],
+  "dots": "printed",
+  "loc": "p. 2 schematic: L1 between 1 and 2, L2 between 4 and 3, dots at 1 and 4; ratio L1 : L2 of the table",
+  "src": "ds"
+ },
+ "params": {
+  "magnetizing_inductance_uH": {
+   "typ": 12.5,
+   "cond": "primary L1, 0.1 Vrms, 0 Adc, 10 kHz (100 kHz for LPR6235-253LMR)",
+   "src": "ds",
+   "loc": "p. 1 table, row LPR6235-123QMR"
+  },
+  "isolation_kV": {
+   "min": 0.3,
+   "cond": "Vrms, one minute, winding to winding",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "ambient temperature; no limit of the part itself is given",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "dcr_primary_mohm": {
+   "max": 85.0,
+   "cond": "L1, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row LPR6235-123QMR"
+  },
+  "dcr_secondary_mohm": {
+   "max": 200000.0,
+   "cond": "L2, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row LPR6235-123QMR"
+  },
+  "srf_MHz": {
+   "typ": 0.36,
+   "cond": "typical",
+   "src": "ds",
+   "loc": "p. 1 table, row LPR6235-123QMR"
+  },
+  "isat_A": {
+   "typ": 0.9,
+   "cond": "DC in L1, 10 % inductance drop",
+   "type": "one winding",
+   "src": "ds",
+   "loc": "p. 1 table, row LPR6235-123QMR"
+  },
+  "coupling_ratio": {
+   "typ": 0.95,
+   "cond": "the k of the features list, for the series",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "magnetizing_inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "cond": "primary L1, 0.1 Vrms, 0 Adc, 10 kHz (100 kHz for LPR6235-253LMR)",
+   "src": "ds",
+   "loc": "p. 1 table, row LPR6235-123QMR"
+  },
+  "isat_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1 table, row LPR6235-123QMR"
+  }
+ },
+ "gaps": [
+  {
+   "key": "isolation_capacitance_pF",
+   "reason": "The data sheet does not give it."
+  },
+  {
+   "key": "leakage_inductance_uH",
+   "reason": "The sheet gives only a coupling for the series: coupling_ratio."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The land pattern has four corner pads with their corners cut at 45 degrees (outer size 6.60 x 6.60 mm); rectangles do not describe them. See the drawing."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

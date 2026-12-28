@@ -1,0 +1,227 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ETQP3M2R2KVP",
+ "manufacturer": "Panasonic",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "2.2 µH ±20 % magnetically shielded metal composite power choke coil, automotive grade (Panasonic PCC-M0530M-LP), 5.5 × 5 × 3 mm (height max), DCR 20/22 mΩ typ/max, Isat at 30 % drop 10.1 A, Irms at 40 °C rise 5.2 A; saturation curve from the sheet.",
+ "family": "Panasonic PCC-M0530M-LP, low profile LP series, power choke coil (automotive grade), metal composite core",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://industrial.panasonic.com/cdbs/www-data/pdf/AGL0000/AGL0000C63.pdf",
+   "revision": "Panasonic AGL0000C63, 1-Jul-26",
+   "retrieved": "2026-12-25",
+   "sha256": "3181caa00e4f342cbcccd4adabed32e007abd62172fe56d5eab0e52c58b53ee2"
+  }
+ ],
+ "package": {
+  "name": "0530 (5.5 x 5 mm, PCC-M0530M-LP)",
+  "body_mm": [
+   5.5,
+   5.0,
+   3.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -2.4255,
+    0,
+    1.905,
+    2.79
+   ],
+   [
+    2,
+    2.4255,
+    0,
+    1.905,
+    2.79
+   ]
+  ],
+  "loc": "Dimensions page, PCC-M0530M-LP: 5.5 × 5 mm, height 3 mm max (body_mm: height maximum); Recommended land pattern page; land pattern: two 1.905 × 2.79 mm pads, 6.756 mm overall, 2.946 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 2.2,
+   "src": "ds",
+   "loc": "p. 2, specification table, row ETQP3M2R2KVP, Inductance L0",
+   "cond": "100 kHz; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 2, specification table, row ETQP3M2R2KVP, Inductance, tolerance",
+   "cond": "100 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 2, specification table, row ETQP3M2R2KVP, note *1",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "typ": 20.0,
+   "max": 22.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row ETQP3M2R2KVP, DCR Typ. (max.)",
+   "cond": "at 20 °C"
+  },
+  "isat_A": {
+   "typ": 10.1,
+   "src": "ds",
+   "loc": "p. 2, specification table, row ETQP3M2R2KVP, Rated current △L = -30 %",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, ambient temperature not stated; typical"
+  },
+  "irms_A": {
+   "typ": 5.2,
+   "src": "ds",
+   "loc": "p. 2, specification table, row ETQP3M2R2KVP, Rated current △T = 40 K, in brackets",
+   "cond": "DC current for a temperature rise of 40 °C, ambient temperature not stated; typical; 4-layer FR4 board, 1.6 mm (condition A), note *3"
+  },
+  "irms_40K_rise_multilayer_board_A": {
+   "typ": 6.3,
+   "src": "ds",
+   "loc": "p. 2, specification table, row ETQP3M2R2KVP, Rated current △T = 40 K",
+   "cond": "DC current for a temperature rise of 40 °C, ambient temperature not stated; typical; multilayer board with high heat dissipation (condition B), note *2"
+  },
+  "isat_30pct_A": {
+   "typ": 10.1,
+   "src": "ds",
+   "loc": "p. 2, specification table, row ETQP3M2R2KVP, Rated current △L = -30 %",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, ambient temperature not stated; typical"
+  },
+  "irms_40K_rise_A": {
+   "typ": 5.2,
+   "src": "ds",
+   "loc": "p. 2, specification table, row ETQP3M2R2KVP, Rated current △T = 40 K, in brackets",
+   "cond": "DC current for a temperature rise of 40 °C, ambient temperature not stated; typical; 4-layer FR4 board, 1.6 mm (condition A), note *3"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 2, specification table, row ETQP3M2R2KVP, Rated current △L = -30 %"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 2, specification table, row ETQP3M2R2KVP, Rated current △T = 40 K, in brackets"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "src": "ds",
+   "loc": "p. 1 Temperature rating",
+   "cond": "case temperature, including self-temperature rise"
+  },
+  "temperature_max_C": {
+   "max": 170.0,
+   "src": "ds",
+   "loc": "p. 1 Temperature rating",
+   "cond": "case temperature, including self-temperature rise"
+  },
+  "thermal_resistance_K_W": {
+   "typ": 51.0,
+   "src": "ds",
+   "loc": "note *2 below the table",
+   "cond": "approximate; multilayer board with high heat dissipation (condition B)"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     10.1,
+     0.3
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, ambient temperature not stated",
+   "src": "ds",
+   "loc": "p. 2, specification table, row ETQP3M2R2KVP, Rated current △L = -30 %",
+   "method": "table"
+  },
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     2.205
+    ],
+    [
+     1.725,
+     2.148
+    ],
+    [
+     2.595,
+     2.103
+    ],
+    [
+     4.561,
+     1.965
+    ],
+    [
+     6.153,
+     1.838
+    ],
+    [
+     7.865,
+     1.699
+    ],
+    [
+     11.8,
+     1.412
+    ],
+    [
+     15.73,
+     1.178
+    ],
+    [
+     17.7,
+     1.08
+    ]
+   ],
+   "cond": "DC bias; the figure states no temperature; the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 2, panel ETQP3M2R2KVP, blue curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±0.02 µH and ±0.14 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 17.7 A, 1.08 µH (51.0% below its own 0 A value of 2.205 µH, which is +0.2% from nominal). 10 % below at 4.28 A. 20 % below at 7.07 A. 30 % below at 9.99 A. At the table's saturation current (10.1 A for 30 %) the curve is 30.4% down."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "temperature_rise_vs_current",
+   "reason": "The temperature rise panel of this part was not taken; the reader refused it: axis labels [8.0, 0.0, 20.0, 40.0, 60.0, 80.0]; label 0 stands at -2.212 of 80."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The catalogue gives no core-loss or AC-resistance data."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ],
+ "notes": [
+  "The code in the part number is rounded; inductance_uH is the table's L0."
+ ]
+}

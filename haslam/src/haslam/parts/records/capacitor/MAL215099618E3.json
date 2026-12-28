@@ -1,0 +1,334 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAL215099618E3",
+ "manufacturer": "Vishay BCcomponents",
+ "class": "capacitor",
+ "technology": "aluminium electrolytic",
+ "status": "research record",
+ "summary": "Vishay 150 CRZ aluminium electrolytic can, surface mount, very low impedance, 3300 uF +-20 % 25 V, SMD can 18 x 21 mm, 35 mohm impedance at 100 kHz, 1.756 A ripple at 100kHz, 105 °C, 8000 h",
+ "family": "Vishay 150 CRZ aluminium electrolytic can, surface mount, very low impedance",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e15752b2416475a842ded48bb32e9eb9.pdf",
+   "retrieved": "2026-12-25",
+   "sha256": "fa90193d637e7a17df43d1eedc6f42a85031bf07d3ad5a8d21d004e580285d4e",
+   "revision": "Vishay 150 CRZ series data sheet, 12-Dec-16"
+  }
+ ],
+ "package": {
+  "name": "SMD can 18 x 21 mm",
+  "body_mm": [
+   19.0,
+   19.0,
+   22.0
+  ],
+  "pins": {
+   "1": "anode (+)",
+   "2": "cathode (-), side of the black mark on the can"
+  },
+  "src": "sheet",
+  "loc": "p. 3 Table 1: seat; body height: the maximum; lands from p. 4 Table 3: gap 4.7, length 8.8, width 9.6 mm; pin numbers are those of this record",
+  "lands_mm": [
+   [
+    1,
+    -6.75,
+    0,
+    8.8,
+    9.6
+   ],
+   [
+    2,
+    6.75,
+    0,
+    8.8,
+    9.6
+   ]
+  ]
+ },
+ "params": {
+  "capacitance_uF": {
+   "min": 2640.0,
+   "typ": 3300.0,
+   "max": 3960.0,
+   "cond": "100 Hz, 20 °C; limits computed as nominal x (1 +- tolerance)",
+   "src": "sheet",
+   "loc": "p. 8 Table 6, row MAL215099618E3",
+   "method": "computed"
+  },
+  "capacitance_tolerance_pct": {
+   "min": -20.0,
+   "max": 20.0,
+   "cond": "100 Hz, 20 °C",
+   "src": "sheet",
+   "loc": "p. 9 Table 7 and p. 1"
+  },
+  "rated_V": {
+   "max": 25.0,
+   "cond": "rated voltage",
+   "src": "sheet",
+   "loc": "p. 8 Table 6, row MAL215099618E3"
+  },
+  "surge_V": {
+   "max": 27.5,
+   "cond": "1.1 x rated voltage, for short periods",
+   "src": "sheet",
+   "loc": "p. 9 Table 7 and p. 1",
+   "method": "computed"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "category temperature",
+   "src": "sheet",
+   "loc": "p. 9 Table 7 and p. 1"
+  },
+  "temperature_max_C": {
+   "max": 105.0,
+   "cond": "category temperature",
+   "src": "sheet",
+   "loc": "p. 9 Table 7 and p. 1"
+  },
+  "dissipation_factor_fraction": {
+   "max": 0.2,
+   "cond": "100 Hz, 20 °C",
+   "src": "sheet",
+   "loc": "p. 8 Table 6, row MAL215099618E3"
+  },
+  "impedance_100kHz_mohm": {
+   "max": 35.0,
+   "cond": "100 kHz, 20 °C",
+   "src": "sheet",
+   "loc": "p. 8 Table 6, row MAL215099618E3"
+  },
+  "impedance_100kHz_m40C_mohm": {
+   "max": 280.0,
+   "cond": "100 kHz, -40 °C",
+   "src": "sheet",
+   "loc": "p. 8 Table 6, row MAL215099618E3"
+  },
+  "ripple_current_100kHz_105C_A": {
+   "max": 1.756,
+   "cond": "100 kHz, 105 °C, rms",
+   "src": "sheet",
+   "loc": "p. 8 Table 6, row MAL215099618E3"
+  },
+  "esl_nH": {
+   "typ": 11.0,
+   "cond": "20 °C, for this can diameter",
+   "src": "sheet",
+   "loc": "p. 9 Table 7"
+  },
+  "leakage_current_uA": {
+   "max": 825.0,
+   "cond": "after 2 minutes at the rated voltage, 20 °C",
+   "src": "sheet",
+   "loc": "p. 8 Table 6, row MAL215099618E3"
+  },
+  "endurance_s": {
+   "min": 28800000.0,
+   "cond": "8000 h, rated voltage at 105 °C",
+   "src": "sheet",
+   "loc": "p. 11 Table 8"
+  },
+  "ripple_factor_100Hz_fraction": {
+   "typ": 0.7,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 12 Table 9"
+  },
+  "ripple_factor_300Hz_fraction": {
+   "typ": 0.8,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 12 Table 9"
+  },
+  "ripple_factor_1kHz_fraction": {
+   "typ": 0.85,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 12 Table 9"
+  },
+  "ripple_factor_3kHz_fraction": {
+   "typ": 0.93,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 12 Table 9"
+  },
+  "ripple_factor_10kHz_fraction": {
+   "typ": 0.95,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 12 Table 9"
+  },
+  "ripple_factor_30kHz_fraction": {
+   "typ": 0.97,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 12 Table 9"
+  },
+  "ripple_factor_100kHz_fraction": {
+   "typ": 1.0,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 12 Table 9"
+  },
+  "body_height_mm": {
+   "typ": 21.0,
+   "max": 22.0,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 Table 1"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "impedance_mohm",
+   "points": [
+    [
+     10.0,
+     4855.0
+    ],
+    [
+     13.34,
+     3656.0
+    ],
+    [
+     17.79,
+     2762.0
+    ],
+    [
+     23.72,
+     2081.0
+    ],
+    [
+     31.63,
+     1566.0
+    ],
+    [
+     42.17,
+     1181.0
+    ],
+    [
+     56.24,
+     890.8
+    ],
+    [
+     75.0,
+     676.3
+    ],
+    [
+     100.0,
+     513.9
+    ],
+    [
+     133.4,
+     395.3
+    ],
+    [
+     177.8,
+     304.4
+    ],
+    [
+     237.2,
+     238.4
+    ],
+    [
+     316.2,
+     187.1
+    ],
+    [
+     421.7,
+     149.9
+    ],
+    [
+     562.4,
+     120.4
+    ],
+    [
+     749.9,
+     99.18
+    ],
+    [
+     1000.0,
+     81.81
+    ],
+    [
+     1334.0,
+     69.87
+    ],
+    [
+     1778.0,
+     59.95
+    ],
+    [
+     2371.0,
+     53.41
+    ],
+    [
+     3162.0,
+     47.87
+    ],
+    [
+     4217.0,
+     44.08
+    ],
+    [
+     5623.0,
+     40.88
+    ],
+    [
+     7498.0,
+     38.66
+    ],
+    [
+     9999.0,
+     36.8
+    ],
+    [
+     13330.0,
+     35.52
+    ],
+    [
+     17780.0,
+     34.47
+    ],
+    [
+     23710.0,
+     33.77
+    ],
+    [
+     31620.0,
+     33.2
+    ],
+    [
+     42160.0,
+     32.82
+    ],
+    [
+     56230.0,
+     32.5
+    ],
+    [
+     74980.0,
+     32.24
+    ],
+    [
+     99980.0,
+     32.03
+    ]
+   ],
+   "cond": "20 °C, typical",
+   "src": "sheet",
+   "loc": "p. 11 Fig. 12",
+   "method": "digitized",
+   "uncertainty": "+-3 % (half the drawn line)"
+  }
+ },
+ "notes": [
+  "Useful life at 105 °C with the rated ripple current: 10000 h (p. 11 Table 8).",
+  "The can stands on six pins; the land pattern has one wide land per side (p. 4 Fig. 3).",
+  "Generated by partgen_bulkcap.py."
+ ]
+}

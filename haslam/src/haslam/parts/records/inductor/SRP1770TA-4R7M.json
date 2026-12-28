@@ -1,0 +1,291 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SRP1770TA-4R7M",
+ "manufacturer": "Bourns",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "4.7 µH ±20 % shielded carbonyl powder power inductor (Bourns SRP1770TA), 17.6 × 16.9 × 7 mm (height max), DCR 4.8/5.5 mΩ typ/max, Isat at 20 % drop 41 A, Irms at 40 °C rise 25 A; saturation and heating curves from the sheet.",
+ "family": "Bourns SRP1770TA, shielded carbonyl powder power inductor",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/srp1770ta.pdf",
+   "revision": "Bourns SRP1770TA series data sheet, REV. 06/24",
+   "retrieved": "2026-12-25",
+   "sha256": "682d365dcabb172e863ffe13ba11d66b712b0a6610353149d6293e3f8ac38b95"
+  }
+ ],
+ "package": {
+  "name": "1770TA (17.6 x 16.9 mm, SRP1770TA)",
+  "body_mm": [
+   17.6,
+   16.9,
+   7.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -7.675,
+    0,
+    3.15,
+    12.5
+   ],
+   [
+    2,
+    7.675,
+    0,
+    3.15,
+    12.5
+   ]
+  ],
+  "loc": "p. 1 Product Dimensions: 17.6 ±0.4 × 16.9 ±0.3 mm, height 6.7 ±0.3 mm (body_mm: height maximum) and Recommended Layout (the terminal axis is put on x); land pattern: two 3.15 × 12.5 mm pads, 18.5 mm overall, 12.2 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 4.7,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRP1770TA-4R7M, Inductance",
+   "cond": "100 kHz, 1 V; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRP1770TA-4R7M, Inductance, tolerance",
+   "cond": "100 kHz, 1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRP1770TA-4R7M, table header and General Specifications",
+   "cond": "1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 1.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRP1770TA-4R7M, table header and General Specifications",
+   "cond": "rms not stated, at 100 kHz"
+  },
+  "dcr_mohm": {
+   "typ": 4.8,
+   "max": 5.5,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRP1770TA-4R7M, RDC / DCR",
+   "cond": "measuring temperature not stated"
+  },
+  "isat_A": {
+   "typ": 41.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRP1770TA-4R7M, I sat",
+   "cond": "DC current at which the inductance falls 20 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_A": {
+   "typ": 25.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRP1770TA-4R7M, I rms",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; typical; test board not stated"
+  },
+  "q_ratio": {
+   "min": 20.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRP1770TA-4R7M, Q",
+   "cond": "test frequency not stated"
+  },
+  "srf_MHz": {
+   "typ": 15.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRP1770TA-4R7M, SRF",
+   "cond": "self-resonant frequency; typical"
+  },
+  "isat_30pct_A": {
+   "typ": 50.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRP1770TA-4R7M, isat_30pct",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, at 25 °C"
+  },
+  "isat_20pct_A": {
+   "typ": 41.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRP1770TA-4R7M, I sat",
+   "cond": "DC current at which the inductance falls 20 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_40K_rise_A": {
+   "typ": 25.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRP1770TA-4R7M, I rms",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; typical; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 20,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRP1770TA-4R7M, I sat"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRP1770TA-4R7M, I rms"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Operating Temperature",
+   "cond": "temperature rise included"
+  },
+  "temperature_max_C": {
+   "max": 150.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Operating Temperature",
+   "cond": "temperature rise included"
+  },
+  "storage_temperature_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Storage Temperature",
+   "cond": "storage"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     41.0,
+     0.2
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, at 25 °C",
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRP1770TA-4R7M, I sat",
+   "method": "table"
+  },
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     4.783
+    ],
+    [
+     10.62,
+     4.711
+    ],
+    [
+     17.32,
+     4.632
+    ],
+    [
+     23.81,
+     4.517
+    ],
+    [
+     30.08,
+     4.359
+    ],
+    [
+     36.11,
+     4.146
+    ],
+    [
+     41.88,
+     3.872
+    ],
+    [
+     47.37,
+     3.526
+    ],
+    [
+     50.0,
+     3.323
+    ]
+   ],
+   "cond": "DC bias; the figure states no temperature; the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 2, panel SRP1770TA-4R7M, blue curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±0.048 µH and ±0.4 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 50 A, 3.323 µH (30.5% below its own 0 A value of 4.783 µH, which is +1.8% from nominal). 10 % below at 31.7 A. 20 % below at 42.7 A. 30 % below at 49.7 A. At the table's saturation current (41 A for 20 %) the curve is 18.1% down."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     4.266,
+     2.85
+    ],
+    [
+     6.252,
+     4.67
+    ],
+    [
+     9.948,
+     8.98
+    ],
+    [
+     14.86,
+     16.7
+    ],
+    [
+     19.09,
+     25.5
+    ],
+    [
+     21.6,
+     31.5
+    ],
+    [
+     24.94,
+     40.2
+    ],
+    [
+     30.2,
+     55.6
+    ],
+    [
+     35.93,
+     74.8
+    ],
+    [
+     42.87,
+     100.0
+    ]
+   ],
+   "cond": "DC; ambient and test board of the figure not stated",
+   "src": "ds",
+   "loc": "p. 2, panel SRP1770TA-4R7M, red curve, right axis",
+   "method": "digitized",
+   "uncertainty": "±0.8 °C and ±0.4 A: vector path, axes running evenly between the frame edges",
+   "note": "Curve ends at 42.87 A, 100 °C. The 0 A point is definitional. At the table's heating current (25 A for 40 °C) the curve shows 40.4 °C."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

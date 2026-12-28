@@ -1,0 +1,135 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "32221C",
+ "manufacturer": "Murata",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "220 µH ±15 % toroid power inductor (Murata 3200 series), 21.5 × 10 × 24 mm (height max), DCR 141 mΩ max, rated 0.96 A (25 % drop or 40 °C rise, whichever comes first); table values only.",
+ "family": "Murata 3200 series, vertical mount toroidal inductors on a base, through hole",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://pim.murata.com/asset/pim4/inductor/KMP_3200_PDF_INDUCTOR",
+   "revision": "Murata 3200 series data sheet, KMP_3200C_B01",
+   "retrieved": "2026-12-25",
+   "sha256": "3c38d73ec78701c70f1cbcdfb5730b7dd01f01e6c36fcdfe337cec561c46af7b"
+  }
+ ],
+ "package": {
+  "name": "toroid vertical (21.5 x 10 mm, 32xxxC)",
+  "body_mm": [
+   21.5,
+   10.0,
+   24.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 1 Mechanical Dimensions: toroid on a base, vertical, 21.5 mm max wide, base 18.0 × 10.0 mm, height 24.0 mm max over the seating plane, pins 1 and 3 used, pin grid 12.7 × 5.08 mm (body_mm: length and height maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 220.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 32221C, Inductance",
+   "cond": "test frequency not stated; no DC bias; tolerance ±15 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -15,
+   "max": 15,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 32221C, Inductance, tolerance",
+   "cond": "test frequency not stated"
+  },
+  "dcr_mohm": {
+   "max": 141.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 32221C, DC Resistance Max.",
+   "cond": "measuring temperature not stated"
+  },
+  "rated_current_A": {
+   "max": 0.96,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 32221C, DC Current Max.",
+   "cond": "maximum DC current: the inductance falls to 75 % of its nominal value or the temperature rises by 40 °C, whichever is sooner, at 25 °C"
+  },
+  "q_ratio": {
+   "typ": 3.3,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 32221C, Q",
+   "cond": "at 800 kHz"
+  },
+  "q_test_frequency_kHz": {
+   "typ": 800.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 32221C, f",
+   "cond": "test frequency of q_ratio"
+  },
+  "srf_MHz": {
+   "typ": 2.8,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 32221C, SRF",
+   "cond": "self-resonant frequency; typical"
+  },
+  "mass_g": {
+   "typ": 9.8,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 32221C, mass",
+   "cond": "typical"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1, temperature ratings",
+   "cond": "operating temperature"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1, temperature ratings",
+   "cond": "operating temperature"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1, temperature ratings",
+   "cond": "storage"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives one rated current only (25 % drop or 40 °C rise, whichever comes first): rated_current_A."
+  },
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives one rated current only (25 % drop or 40 °C rise, whichever comes first): rated_current_A."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The sheet draws L against current for 10, 100, 1000 µH only (p. 2)."
+  },
+  {
+   "key": "temperature_rise_vs_current",
+   "reason": "The sheet draws the temperature rise against current for 10, 100, 1000 µH only (p. 2)."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives holes, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

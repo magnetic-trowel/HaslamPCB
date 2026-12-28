@@ -1,0 +1,174 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "GL101M050F160A",
+ "manufacturer": "CapXon",
+ "class": "capacitor",
+ "technology": "aluminium electrolytic",
+ "status": "research record",
+ "summary": "CapXon GL aluminium electrolytic, radial leads, low impedance, long life, 100 uF +-20 % 50 V, radial can 8 x 16 mm, 3.5 mm pitch, 180 mohm ESR at 100 kHz, 0.475 A ripple at 100kHz, 105 °C, 3000 h",
+ "family": "CapXon GL aluminium electrolytic, radial leads, low impedance, long life",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cf62fbdab226addcdfca99329b30d1c4.pdf",
+   "retrieved": "2026-12-25",
+   "sha256": "71dcce969645fd1d08ad2ec01481d619dcbf0476fc2706c03d32c7cc8a61ec72",
+   "revision": "CapXon catalogue 2018/2019, printed in May 2018, series GL"
+  }
+ ],
+ "package": {
+  "name": "radial can 8 x 16 mm, 3.5 mm pitch",
+  "body_mm": [
+   8.0,
+   8.0,
+   17.5
+  ],
+  "pins": {
+   "1": "anode (+)",
+   "2": "cathode (-)"
+  },
+  "src": "sheet",
+  "loc": "p. 175 \"Diagram of Dimensions\" and p. 177 ratings table, 50 V, 100 uF, 8 x 16 mm; diameter nominal, +0.5 mm at most; body height: the maximum, length +1.5 mm; the longer lead is the anode"
+ },
+ "params": {
+  "capacitance_uF": {
+   "min": 80.0,
+   "typ": 100.0,
+   "max": 120.0,
+   "cond": "120 Hz, 20 °C; limits computed as nominal x (1 +- tolerance)",
+   "src": "sheet",
+   "loc": "p. 177 ratings table, 50 V, 100 uF, 8 x 16 mm",
+   "method": "computed"
+  },
+  "capacitance_tolerance_pct": {
+   "min": -20.0,
+   "max": 20.0,
+   "cond": "120 Hz, 20 °C",
+   "src": "sheet",
+   "loc": "p. 175 \"Specifications\""
+  },
+  "rated_V": {
+   "max": 50.0,
+   "cond": "rated voltage",
+   "src": "sheet",
+   "loc": "p. 177 ratings table, 50 V, 100 uF, 8 x 16 mm"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "category temperature",
+   "src": "sheet",
+   "loc": "p. 175 \"Specifications\""
+  },
+  "temperature_max_C": {
+   "max": 105.0,
+   "cond": "category temperature",
+   "src": "sheet",
+   "loc": "p. 175 \"Specifications\""
+  },
+  "dissipation_factor_fraction": {
+   "max": 0.1,
+   "cond": "120 Hz, 20 °C, value for 50 V",
+   "src": "sheet",
+   "loc": "p. 175 \"Specifications\""
+  },
+  "esr_100kHz_mohm": {
+   "max": 180.0,
+   "cond": "100 kHz, 20 °C",
+   "src": "sheet",
+   "loc": "p. 177 ratings table, 50 V, 100 uF, 8 x 16 mm"
+  },
+  "ripple_current_100kHz_105C_A": {
+   "max": 0.475,
+   "cond": "100 kHz, 105 °C, rms",
+   "src": "sheet",
+   "loc": "p. 177 ratings table, 50 V, 100 uF, 8 x 16 mm"
+  },
+  "leakage_current_uA": {
+   "max": 50.0,
+   "cond": "I = 0.01 CV or 3 uA, whichever is greater, after 2 minutes, 20 °C",
+   "src": "sheet",
+   "loc": "p. 175 \"Specifications\"",
+   "method": "computed"
+  },
+  "endurance_s": {
+   "min": 10800000.0,
+   "cond": "3000 h, rated voltage at 105 °C",
+   "src": "sheet",
+   "loc": "p. 175 \"Specifications\""
+  },
+  "ripple_factor_50Hz_fraction": {
+   "typ": 0.52,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 175 \"Multiplier for Ripple Current vs. Frequency\""
+  },
+  "ripple_factor_120Hz_fraction": {
+   "typ": 0.65,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 175 \"Multiplier for Ripple Current vs. Frequency\""
+  },
+  "ripple_factor_400Hz_fraction": {
+   "typ": 0.8,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 175 \"Multiplier for Ripple Current vs. Frequency\""
+  },
+  "ripple_factor_1kHz_fraction": {
+   "typ": 0.89,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 175 \"Multiplier for Ripple Current vs. Frequency\""
+  },
+  "ripple_factor_10kHz_fraction": {
+   "typ": 0.97,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 175 \"Multiplier for Ripple Current vs. Frequency\""
+  },
+  "ripple_factor_50kHz_fraction": {
+   "typ": 1.0,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 175 \"Multiplier for Ripple Current vs. Frequency\""
+  },
+  "impedance_ratio_m25C_ratio": {
+   "max": 1.5,
+   "cond": "Z(-25 °C)/Z(+20 °C) at 120 Hz",
+   "src": "sheet",
+   "loc": "p. 175 \"Specifications\""
+  },
+  "impedance_ratio_m40C_ratio": {
+   "max": 2.0,
+   "cond": "Z(-40 °C)/Z(+20 °C) at 120 Hz",
+   "src": "sheet",
+   "loc": "p. 175 \"Specifications\""
+  },
+  "impedance_ratio_m55C_ratio": {
+   "max": 4.0,
+   "cond": "Z(-55 °C)/Z(+20 °C) at 120 Hz",
+   "src": "sheet",
+   "loc": "p. 175 \"Specifications\""
+  },
+  "lead_pitch_mm": {
+   "typ": 3.5,
+   "min": 3.0,
+   "max": 4.0,
+   "cond": "straight leads",
+   "src": "sheet",
+   "loc": "p. 175 \"Diagram of Dimensions\""
+  },
+  "body_height_mm": {
+   "typ": 16.0,
+   "max": 17.5,
+   "cond": "length without the leads",
+   "src": "sheet",
+   "loc": "p. 175 \"Diagram of Dimensions\" and p. 177 ratings table, 50 V, 100 uF, 8 x 16 mm"
+  }
+ },
+ "notes": [
+  "The part number is put together from the numbering page of the catalogue (p. 9); A is its code for a type without lead treatment.",
+  "Generated by partgen_bulkcap.py; the sheet gives no curve of impedance or ESR over frequency for this part."
+ ]
+}

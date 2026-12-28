@@ -1,0 +1,191 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PHV1VVA680MF80FVTSWXE3",
+ "manufacturer": "Jianghai",
+ "class": "capacitor",
+ "technology": "aluminium hybrid",
+ "status": "research record",
+ "summary": "Jianghai PH VA conductive polymer hybrid aluminium electrolytic, surface mount, 68 uF +-20 % 35 V, SMD can 6.3 x 7.7 mm, 35 mohm ESR at 100 kHz, 2 A ripple at 100kHz, 105 °C, 5000 h",
+ "family": "Jianghai PH VA conductive polymer hybrid aluminium electrolytic, surface mount",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://jianghai-europe.com/wp-content/uploads/JE26_PH_VA_VA.pdf",
+   "retrieved": "2026-12-25",
+   "sha256": "0c08864ecd955cea58378fec562760aaca4263211033a02b7c5d1988064240c8",
+   "revision": "Jianghai PH VA series data sheet, v2026.1"
+  }
+ ],
+ "package": {
+  "name": "SMD can 6.3 x 7.7 mm",
+  "body_mm": [
+   6.6,
+   6.6,
+   8.2
+  ],
+  "pins": {
+   "1": "anode (+)",
+   "2": "cathode (-)"
+  },
+  "src": "sheet",
+  "loc": "p. 5 \"Dimensions for SMT type\": seat; body height: the maximum; lands from p. 5 \"Recommended soldering pad dimensions\": gap 1.9, length 3.5, width 1.6 mm; pin numbers are those of this record",
+  "lands_mm": [
+   [
+    1,
+    -2.7,
+    0,
+    3.5,
+    1.6
+   ],
+   [
+    2,
+    2.7,
+    0,
+    3.5,
+    1.6
+   ]
+  ]
+ },
+ "params": {
+  "capacitance_uF": {
+   "min": 54.4,
+   "typ": 68.0,
+   "max": 81.6,
+   "cond": "120 Hz, 20 °C; limits computed as nominal x (1 +- tolerance)",
+   "src": "sheet",
+   "loc": "p. 3 ratings table, row PHV1VVA680MF80FVTSWXE3",
+   "method": "computed"
+  },
+  "capacitance_tolerance_pct": {
+   "min": -20.0,
+   "max": 20.0,
+   "cond": "120 Hz, 20 °C",
+   "src": "sheet",
+   "loc": "p. 2 \"Characteristics\""
+  },
+  "rated_V": {
+   "max": 35.0,
+   "cond": "rated voltage",
+   "src": "sheet",
+   "loc": "p. 3 ratings table, row PHV1VVA680MF80FVTSWXE3"
+  },
+  "surge_V": {
+   "max": 40.25,
+   "cond": "1.15 x rated voltage",
+   "src": "sheet",
+   "loc": "p. 2 \"Characteristics\"",
+   "method": "computed"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "category temperature",
+   "src": "sheet",
+   "loc": "p. 2 \"Characteristics\""
+  },
+  "temperature_max_C": {
+   "max": 105.0,
+   "cond": "category temperature",
+   "src": "sheet",
+   "loc": "p. 2 \"Characteristics\""
+  },
+  "dissipation_factor_fraction": {
+   "max": 0.12,
+   "cond": "120 Hz, 20 °C",
+   "src": "sheet",
+   "loc": "p. 3 ratings table, row PHV1VVA680MF80FVTSWXE3"
+  },
+  "esr_100kHz_mohm": {
+   "max": 35.0,
+   "cond": "100 kHz, 20 °C",
+   "src": "sheet",
+   "loc": "p. 3 ratings table, row PHV1VVA680MF80FVTSWXE3",
+   "shared_as": "AC680M035E077P"
+  },
+  "ripple_current_100kHz_105C_A": {
+   "max": 2.0,
+   "cond": "100 kHz, 105 °C, rms (100 kHz to 500 kHz)",
+   "src": "sheet",
+   "loc": "p. 3 ratings table, row PHV1VVA680MF80FVTSWXE3",
+   "same_as": "PHV1EVA101MF80FVTSWXE3",
+   "shared_as": "AA101M025E077P"
+  },
+  "leakage_current_uA": {
+   "max": 24.0,
+   "cond": "after 2 minutes, 20 °C",
+   "src": "sheet",
+   "loc": "p. 3 ratings table, row PHV1VVA680MF80FVTSWXE3"
+  },
+  "endurance_s": {
+   "min": 18000000.0,
+   "cond": "5000 h, rated voltage with the rated ripple current at 105 °C",
+   "src": "sheet",
+   "loc": "p. 2 lifetime table"
+  },
+  "ripple_factor_120Hz_fraction": {
+   "typ": 0.1,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 2 \"Multiplier for ripple current\""
+  },
+  "ripple_factor_1kHz_fraction": {
+   "typ": 0.4,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 2 \"Multiplier for ripple current\""
+  },
+  "ripple_factor_5kHz_fraction": {
+   "typ": 0.6,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 2 \"Multiplier for ripple current\""
+  },
+  "ripple_factor_10kHz_fraction": {
+   "typ": 0.7,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 2 \"Multiplier for ripple current\""
+  },
+  "ripple_factor_20kHz_fraction": {
+   "typ": 0.8,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 2 \"Multiplier for ripple current\""
+  },
+  "ripple_factor_30kHz_fraction": {
+   "typ": 0.8,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 2 \"Multiplier for ripple current\""
+  },
+  "ripple_factor_100kHz_fraction": {
+   "typ": 1.0,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 2 \"Multiplier for ripple current\""
+  },
+  "impedance_ratio_m25C_ratio": {
+   "max": 1.5,
+   "cond": "Z(-25 °C)/Z(+20 °C) at a frequency the sheet does not give",
+   "src": "sheet",
+   "loc": "p. 2 \"Characteristics\""
+  },
+  "impedance_ratio_m55C_ratio": {
+   "max": 2.0,
+   "cond": "Z(-55 °C)/Z(+20 °C) at a frequency the sheet does not give",
+   "src": "sheet",
+   "loc": "p. 2 \"Characteristics\""
+  },
+  "body_height_mm": {
+   "min": 7.2,
+   "typ": 7.7,
+   "max": 8.2,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 5 \"Dimensions for SMT type\""
+  }
+ },
+ "notes": [
+  "Generated by partgen_bulkcap.py; the sheet gives no curve of impedance or ESR over frequency for this part."
+ ]
+}

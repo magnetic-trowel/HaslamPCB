@@ -1,0 +1,138 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NTCS0805E3103FHT",
+ "manufacturer": "Vishay",
+ "class": "ntc",
+ "status": "research record",
+ "summary": "NTCS0805E3103FHT: NTC thermistor for sensing, chip, 10 kohm, B25/85 3940 K, 0805.",
+ "family": "Vishay NTCS0805E3, glass protected chip NTC thermistor",
+ "variants": [
+  {
+   "mpn": "NTCS0805E3103JMT",
+   "note": "own record"
+  },
+  {
+   "mpn": "NTCS0805E3103FHT",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6a65076119badda3773d1ce601e49388.pdf?productCode=C3153983",
+   "revision": "21-Sep-2021",
+   "retrieved": "2026-12-25",
+   "sha256": "b31d2e4a3f55c0372b75efbb47651d7e6691cc7bc05c2a9ace3e45a169e605bb",
+   "note": "copy of the maker's sheet kept by LCSC under C3153983"
+  }
+ ],
+ "package": {
+  "name": "0805",
+  "body_mm": [
+   2.2,
+   1.4,
+   0.95
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.0,
+    0,
+    1.0,
+    1.3
+   ],
+   [
+    2,
+    1.0,
+    0,
+    1.0,
+    1.3
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 2 recommended pads, length, width and gap 1.0 1.3 1.0 mm; body p. 2, largest body"
+ },
+ "params": {
+  "resistance_ohm": {
+   "typ": 10000,
+   "cond": "25 C, zero power",
+   "src": "ds",
+   "loc": "p. 1 ordering table, printed with a space",
+   "method": "computed"
+  },
+  "resistance_tolerance_pct": {
+   "max": 1.0,
+   "min": -1.0,
+   "cond": "25 C, code F",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "b25_85_K": {
+   "typ": 3940.0,
+   "cond": "25 to 85 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "b_tolerance_pct": {
+   "max": 1.0,
+   "min": -1.0,
+   "cond": "b25_85_K",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "dissipation_mW_K": {
+   "typ": 3.5,
+   "cond": "in air",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "time_constant_s": {
+   "typ": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.21,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating, zero power",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 150.0,
+   "cond": "operating, zero power",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "b25_50_K",
+   "reason": "The sheet gives B between 25 and 85 C only."
+  },
+  {
+   "key": "resistance_vs_temperature",
+   "reason": "The sheet refers to a calculator on the web site of the maker."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

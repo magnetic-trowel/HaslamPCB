@@ -1,0 +1,395 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CDRH129HF-220MC",
+ "manufacturer": "Sumida",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "22 µH ±20 % magnetically shielded ferrite drum core power inductor (Sumida CDRH129), 12 × 12 × 10 mm (height max), DCR 23/29 mΩ typ/max, Isat at 10 % drop 6.4 A typ, 5.12 A rated, Irms at 40 °C rise 5.7 A typ, 4.95 A rated; saturation and heating curves from the sheet.",
+ "family": "Sumida CDRH129, magnetically shielded ferrite drum core power inductor (CDRH129 data sheet)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://products.sumida.com/products/pdf/CDRH129.pdf",
+   "revision": "Sumida CDRH129 type data sheet, revision date 7-Jan-14",
+   "retrieved": "2026-12-25",
+   "sha256": "6359c51c25e1e5f39dcd20a4a18ad13f776c70e0a035d5741b0d9ca5c6a0741c"
+  }
+ ],
+ "package": {
+  "name": "129 (12 x 12 mm, CDRH129)",
+  "body_mm": [
+   12.0,
+   12.0,
+   10.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -4.95,
+    0,
+    2.9,
+    5.4
+   ],
+   [
+    2,
+    4.95,
+    0,
+    2.9,
+    5.4
+   ]
+  ],
+  "loc": "p. 1 Dimensions: body 12 × 12 mm nominal, height 10 mm max (body_mm: length and width nominal, height maximum) and Land Pattern (the terminal axis is put on x); land pattern: two 2.9 × 5.4 mm pads, 12.8 mm overall, 7 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 22.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH129HF-220MC, Inductance",
+   "cond": "1 kHz, 1 V; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH129HF-220MC, Inductance, tolerance",
+   "cond": "1 kHz, 1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH129HF-220MC, note 1 (measuring frequency)",
+   "cond": "1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 1.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH129HF-220MC, note 1 (measuring frequency)",
+   "cond": "rms not stated, at 1 kHz"
+  },
+  "dcr_mohm": {
+   "max": 29.0,
+   "typ": 23.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH129HF-220MC, D.C.R.",
+   "cond": "at 20 °C"
+  },
+  "isat_A": {
+   "typ": 6.4,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH129HF-220MC, Saturation current (note 2)",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, at 20 °C; typical"
+  },
+  "isat_rated_A": {
+   "max": 5.12,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH129HF-220MC, Saturation current (note 2)",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, at 20 °C; the column's rated (maximum) figure"
+  },
+  "irms_A": {
+   "typ": 5.7,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH129HF-220MC, Temperature rise current (note 3)",
+   "cond": "DC current for a temperature rise of 40 °C, at 20 °C; typical; test board not stated"
+  },
+  "irms_rated_A": {
+   "max": 4.95,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH129HF-220MC, Temperature rise current (note 3)",
+   "cond": "DC current for a temperature rise of 40 °C, at 20 °C; the column's rated (maximum) figure"
+  },
+  "isat_rated_125C_A": {
+   "max": 3.92,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH129HF-220MC, Saturation current at 125 °C (note 2)",
+   "cond": "DC current at which the inductance falls to 90 % of its initial value, at 125 °C"
+  },
+  "isat_125C_A": {
+   "typ": 4.9,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH129HF-220MC, Saturation current at 125 °C (note 2)",
+   "cond": "DC current at which the inductance falls to 90 % of its initial value, at 125 °C; typical"
+  },
+  "isat_10pct_A": {
+   "typ": 6.4,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH129HF-220MC, Saturation current (note 2)",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, at 20 °C; typical"
+  },
+  "irms_40K_rise_A": {
+   "typ": 5.7,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH129HF-220MC, Temperature rise current (note 3)",
+   "cond": "DC current for a temperature rise of 40 °C, at 20 °C; typical; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH129HF-220MC, Saturation current (note 2)"
+  },
+  "isat_rated_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_rated_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH129HF-220MC, Saturation current (note 2)"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH129HF-220MC, Temperature rise current (note 3)"
+  },
+  "irms_rated_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_rated_A",
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH129HF-220MC, Temperature rise current (note 3)"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1, Operating temperature range",
+   "cond": "including the coil's own temperature rise"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1, Operating temperature range",
+   "cond": "including the coil's own temperature rise"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 1255.0,
+   "src": "ds",
+   "loc": "p. 1, Storage temperature range",
+   "cond": "storage"
+  },
+  "mass_g": {
+   "typ": 4.4,
+   "src": "ds",
+   "loc": "p. 1, Product weight",
+   "cond": "reference value"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     6.4,
+     0.1
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, at 20 °C",
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH129HF-220MC, Saturation current (note 2)",
+   "method": "table"
+  },
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     21.51
+    ],
+    [
+     3.002,
+     21.42
+    ],
+    [
+     4.0,
+     21.19
+    ],
+    [
+     5.485,
+     20.53
+    ],
+    [
+     5.76,
+     20.33
+    ],
+    [
+     6.271,
+     19.78
+    ],
+    [
+     7.19,
+     17.84
+    ],
+    [
+     7.811,
+     15.89
+    ],
+    [
+     8.0,
+     15.14
+    ]
+   ],
+   "cond": "DC bias, 20 °C (legend of the page); the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 3, panel CDRH129HF-220MC, red curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±0.19 µH and ±0.064 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 8 A, 15.14 µH (29.6% below its own 0 A value of 21.51 µH, which is -2.2% from nominal). 10 % below at 6.46 A. 20 % below at 7.39 A. At the table's saturation current (6.4 A for 10 %) the curve is 9.3% down."
+  },
+  "inductance_vs_current_125C": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     22.39
+    ],
+    [
+     0.9979,
+     22.39
+    ],
+    [
+     2.491,
+     22.28
+    ],
+    [
+     3.002,
+     22.16
+    ],
+    [
+     3.489,
+     21.94
+    ],
+    [
+     3.756,
+     21.74
+    ],
+    [
+     4.487,
+     21.08
+    ],
+    [
+     4.754,
+     20.65
+    ],
+    [
+     4.998,
+     19.9
+    ],
+    [
+     5.139,
+     19.36
+    ],
+    [
+     5.242,
+     18.7
+    ],
+    [
+     5.383,
+     17.95
+    ],
+    [
+     5.485,
+     17.09
+    ],
+    [
+     5.76,
+     15.34
+    ],
+    [
+     5.862,
+     14.48
+    ],
+    [
+     6.004,
+     13.74
+    ],
+    [
+     6.491,
+     10.81
+    ],
+    [
+     7.002,
+     8.0
+    ]
+   ],
+   "cond": "DC bias, 125 °C (legend of the page); the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 3, panel CDRH129HF-220MC, green curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±0.19 µH and ±0.064 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 7.002 A, 8 µH (64.3% below its own 0 A value of 22.39 µH). 10 % below at 4.92 A. 20 % below at 5.39 A. 30 % below at 5.71 A."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.8094,
+     0.215
+    ],
+    [
+     1.595,
+     2.15
+    ],
+    [
+     2.405,
+     5.95
+    ],
+    [
+     3.191,
+     11.3
+    ],
+    [
+     4.0,
+     18.6
+    ],
+    [
+     4.809,
+     27.8
+    ],
+    [
+     5.595,
+     38.9
+    ],
+    [
+     6.405,
+     52.7
+    ]
+   ],
+   "cond": "DC; ambient and test board of the figure not stated",
+   "src": "ds",
+   "loc": "p. 3, panel CDRH129HF-220MC, blue curve, right axis",
+   "method": "digitized",
+   "uncertainty": "±0.48 °C and ±0.064 A: vector path, axes running evenly between the frame edges",
+   "note": "Curve ends at 6.405 A, 52.7 °C. The 0 A point is definitional. At the table's heating current (5.7 A for 40 °C) the curve shows 40.7 °C."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

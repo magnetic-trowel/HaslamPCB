@@ -1,0 +1,361 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD75NP-471KC",
+ "manufacturer": "Sumida",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "470 µH ±10 % magnetically unshielded ferrite drum core power inductor (Sumida CD75), 7.8 × 7 × 5.5 mm (height max), DCR 1960 mΩ max, rated 0.34 A (the lower of 10 % inductance drop and 40 °C rise); saturation and heating curves from the sheet.",
+ "family": "Sumida CD75, magnetically unshielded ferrite drum core power inductor (CD75 data sheet)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://products.sumida.com/products/pdf/CD75.pdf",
+   "revision": "Sumida CD75 type data sheet, revision date 6-Jan-17",
+   "retrieved": "2026-12-25",
+   "sha256": "d36a64600518dc79fb1c2854cc3eef9062edb8c4566e059c98c3905a68723abc"
+  }
+ ],
+ "package": {
+  "name": "75 (7.8 x 7 mm, CD75)",
+  "body_mm": [
+   7.8,
+   7.0,
+   5.5
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -2.5,
+    0,
+    3.0,
+    7.5
+   ],
+   [
+    2,
+    2.5,
+    0,
+    3.0,
+    7.5
+   ]
+  ],
+  "loc": "p. 1 Dimensions: body 7.8 × 7 mm nominal, height 5.5 mm max (body_mm: length and width nominal, height maximum) and Land Pattern (the terminal axis is put on x); land pattern: two 3 × 7.5 mm pads, 8 mm overall, 2 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 470.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CD75NP-471KC, Inductance",
+   "cond": "1 kHz; no DC bias; tolerance ±10 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CD75NP-471KC, Inductance, tolerance",
+   "cond": "1 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CD75NP-471KC, note 1 (measuring frequency)",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 1960.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CD75NP-471KC, D.C.R.",
+   "cond": "at 20 °C",
+   "shared_as": "CD75-471KT"
+  },
+  "rated_current_A": {
+   "max": 0.34,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CD75NP-471KC, Rated current (note 2)",
+   "cond": "DC current at which the inductance falls to 90 % of its initial value or the temperature rise is 40 °C, whichever is lower; Ta = 20 °C (note 2)",
+   "shared_as": "CD75-471KT"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1, Operating temperature range",
+   "cond": "including the coil's own temperature rise"
+  },
+  "temperature_max_C": {
+   "max": 100.0,
+   "src": "ds",
+   "loc": "p. 1, Operating temperature range",
+   "cond": "including the coil's own temperature rise"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 100.0,
+   "src": "ds",
+   "loc": "p. 1, Storage temperature range",
+   "cond": "storage"
+  },
+  "mass_g": {
+   "typ": 0.76,
+   "src": "ds",
+   "loc": "p. 1, Product weight",
+   "cond": "reference value"
+  },
+  "isat_10pct_figure_A": {
+   "typ": 0.435,
+   "src": "ds",
+   "loc": "p. 4, panel CD75NP-471KC, red curve, left axis",
+   "method": "digitized",
+   "cond": "where the plotted curve is 10 % below its own 0 A value, 20 °C; the drop of the sheet's current rating, which gives no saturation current of its own",
+   "note": "±0.0064 A reading accuracy"
+  },
+  "irms_40K_figure_A": {
+   "typ": 0.599,
+   "src": "ds",
+   "loc": "p. 4, panel CD75NP-471KC, blue curve, right axis",
+   "method": "digitized",
+   "cond": "where the plotted temperature rise is 40 °C; the rise of the sheet's current rating, which gives no heating current of its own",
+   "note": "±0.0064 A reading accuracy"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     458.5
+    ],
+    [
+     0.04914,
+     461.2
+    ],
+    [
+     0.09961,
+     461.2
+    ],
+    [
+     0.2484,
+     455.9
+    ],
+    [
+     0.3495,
+     445.4
+    ],
+    [
+     0.3761,
+     440.1
+    ],
+    [
+     0.4,
+     432.2
+    ],
+    [
+     0.4479,
+     405.7
+    ],
+    [
+     0.4744,
+     384.6
+    ],
+    [
+     0.4984,
+     360.8
+    ],
+    [
+     0.5116,
+     344.9
+    ],
+    [
+     0.5223,
+     329.1
+    ],
+    [
+     0.5488,
+     286.7
+    ],
+    [
+     0.5754,
+     247.1
+    ],
+    [
+     0.586,
+     228.6
+    ],
+    [
+     0.6232,
+     178.4
+    ],
+    [
+     0.6498,
+     152.0
+    ],
+    [
+     0.6977,
+     99.16
+    ]
+   ],
+   "cond": "DC bias, 20 °C (legend of the page); the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 4, panel CD75NP-471KC, red curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±4.8 µH and ±0.0064 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 0.6977 A, 99.16 µH (78.4% below its own 0 A value of 458.5 µH, which is -2.4% from nominal). 10 % below at 0.435 A. 20 % below at 0.492 A. 30 % below at 0.527 A."
+  },
+  "inductance_vs_current_105C": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     477.0
+    ],
+    [
+     0.09961,
+     477.0
+    ],
+    [
+     0.2219,
+     469.1
+    ],
+    [
+     0.2484,
+     469.1
+    ],
+    [
+     0.2724,
+     463.9
+    ],
+    [
+     0.299,
+     453.3
+    ],
+    [
+     0.3256,
+     437.5
+    ],
+    [
+     0.3627,
+     405.7
+    ],
+    [
+     0.3761,
+     389.8
+    ],
+    [
+     0.4,
+     352.9
+    ],
+    [
+     0.4133,
+     329.1
+    ],
+    [
+     0.4506,
+     239.2
+    ],
+    [
+     0.4744,
+     173.1
+    ],
+    [
+     0.4851,
+     141.4
+    ],
+    [
+     0.4984,
+     109.7
+    ]
+   ],
+   "cond": "DC bias, 105 °C (legend of the page); the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 4, panel CD75NP-471KC, green curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±4.8 µH and ±0.0064 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 0.4984 A, 109.7 µH (77.0% below its own 0 A value of 477 µH). 10 % below at 0.335 A. 20 % below at 0.382 A. 30 % below at 0.411 A."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0784,
+     0.659
+    ],
+    [
+     0.1581,
+     1.98
+    ],
+    [
+     0.2379,
+     5.68
+    ],
+    [
+     0.3176,
+     10.2
+    ],
+    [
+     0.4,
+     16.8
+    ],
+    [
+     0.4798,
+     24.4
+    ],
+    [
+     0.5595,
+     34.2
+    ],
+    [
+     0.6392,
+     45.9
+    ],
+    [
+     0.719,
+     60.1
+    ]
+   ],
+   "cond": "DC; ambient and test board of the figure not stated",
+   "src": "ds",
+   "loc": "p. 4, panel CD75NP-471KC, blue curve, right axis",
+   "method": "digitized",
+   "uncertainty": "±0.48 °C and ±0.0064 A: vector path, axes running evenly between the frame edges",
+   "note": "Curve ends at 0.719 A, 60.1 °C. The 0 A point is definitional."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives one rated current only (the lower of 10 % inductance drop and 40 °C rise): rated_current_A. The figure puts the 10 % drop at isat_10pct_figure_A."
+  },
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives one rated current only (the lower of 10 % inductance drop and 40 °C rise): rated_current_A. The figure puts the 40 °C rise at irms_40K_figure_A."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ],
+ "notes": [
+  "Equal to the table of another maker: dcr_mohm, rated_current_A as CD75-471KT (Me-TECH). One of them took it over, or both sell one chip: it is one piece of evidence (shared_as, same_as)."
+ ]
+}

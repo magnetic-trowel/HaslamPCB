@@ -1,0 +1,234 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SLF7045T-6R8M1R7-PF",
+ "manufacturer": "TDK",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "6.8 µH ±20 % magnetically shielded ferrite wound power inductor (TDK SLF7045T), 7 × 7 × 4.8 mm (height max), DCR 39 mΩ typ, Isat at 10 % drop 1.7 A, Irms at 20 °C rise 1.74 A; saturation curve from the sheet.",
+ "family": "TDK SLF7045, SLF series, wound ferrite inductor for power circuits, magnetic shield type",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/423f3cf3682a4f17c8bd6ae5d9947847.pdf?productCode=C136201",
+   "revision": "TDK SLF7045 type data sheet, 20190820, distributor copy",
+   "retrieved": "2026-12-25",
+   "sha256": "039f7cc819692da9c78833f5d62d3c25bfb0e2c286a412e13e62bf29e25e2f6e"
+  }
+ ],
+ "package": {
+  "name": "7045 (7 x 7 mm, SLF7045)",
+  "body_mm": [
+   7.0,
+   7.0,
+   4.8
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -3.15,
+    0,
+    1.5,
+    2.2
+   ],
+   [
+    2,
+    3.15,
+    0,
+    1.5,
+    2.2
+   ]
+  ],
+  "loc": "p. 4 Shape & dimensions and Recommended land pattern: 7 ±0.2 mm square, height 4.5 ±0.3 mm (body_mm: height maximum); land pattern: two 1.5 × 2.2 mm pads, 7.8 mm overall, 4.8 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 6.8,
+   "src": "ds",
+   "loc": "p. 1, specification table, row SLF7045T-6R8M1R7-PF, L",
+   "cond": "100 kHz; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 1, specification table, row SLF7045T-6R8M1R7-PF, Inductance, tolerance",
+   "cond": "100 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row SLF7045T-6R8M1R7-PF, test condition of the inductance",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "typ": 39.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row SLF7045T-6R8M1R7-PF, DC resistance (Ω) ±20 %",
+   "cond": "measuring temperature not stated"
+  },
+  "isat_A": {
+   "max": 1.7,
+   "src": "ds",
+   "loc": "p. 1, specification table, row SLF7045T-6R8M1R7-PF, Rated current Isat max.",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, ambient temperature not stated"
+  },
+  "irms_A": {
+   "max": 1.74,
+   "src": "ds",
+   "loc": "p. 1, specification table, row SLF7045T-6R8M1R7-PF, Rated current Itemp max.",
+   "cond": "DC current for a temperature rise of 20 °C, ambient temperature not stated; test board not stated"
+  },
+  "isat_10pct_A": {
+   "max": 1.7,
+   "src": "ds",
+   "loc": "p. 1, specification table, row SLF7045T-6R8M1R7-PF, Rated current Isat max.",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, ambient temperature not stated"
+  },
+  "irms_20K_rise_A": {
+   "max": 1.74,
+   "src": "ds",
+   "loc": "p. 1, specification table, row SLF7045T-6R8M1R7-PF, Rated current Itemp max.",
+   "cond": "DC current for a temperature rise of 20 °C, ambient temperature not stated; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1, specification table, row SLF7045T-6R8M1R7-PF, Rated current Isat max."
+  },
+  "irms_rise_K": {
+   "typ": 20,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1, specification table, row SLF7045T-6R8M1R7-PF, Rated current Itemp max."
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 4 Temperature range",
+   "cond": "operating, including self-temperature rise"
+  },
+  "temperature_max_C": {
+   "max": 105.0,
+   "src": "ds",
+   "loc": "p. 4 Temperature range",
+   "cond": "operating, including self-temperature rise"
+  },
+  "dcr_tolerance_pct": {
+   "min": -20.0,
+   "max": 20.0,
+   "src": "ds",
+   "loc": "p. 1 table head, DC resistance",
+   "cond": "about the table value"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     6.774
+    ],
+    [
+     0.2104,
+     6.799
+    ],
+    [
+     0.4909,
+     6.784
+    ],
+    [
+     1.25,
+     6.685
+    ],
+    [
+     1.706,
+     6.555
+    ],
+    [
+     1.975,
+     6.429
+    ],
+    [
+     2.103,
+     6.342
+    ],
+    [
+     2.22,
+     6.235
+    ],
+    [
+     2.36,
+     6.065
+    ],
+    [
+     2.466,
+     5.897
+    ],
+    [
+     2.571,
+     5.691
+    ],
+    [
+     2.688,
+     5.414
+    ],
+    [
+     2.781,
+     5.158
+    ],
+    [
+     2.839,
+     4.969
+    ],
+    [
+     2.991,
+     4.428
+    ]
+   ],
+   "cond": "DC bias; temperature not stated in the figure; the sheet does not mark the curves typical",
+   "src": "ds",
+   "loc": "p. 3, Inductance vs. DC bias characteristics, the curve labelled 6.8 µH",
+   "method": "digitized",
+   "uncertainty": "±5.5% of the inductance and ±0.018 A: vector path, 0.6% of the length of each axis taken as the accuracy",
+   "note": "Curve ends at 2.991 A, 4.428 µH (34.6% below its own low-current value of 6.774 µH, which is -0.4% from nominal). 10 % below at 2.34 A. 20 % below at 2.69 A. 30 % below at 2.9 A. At the table's saturation current (1.7 A for 10 %, maximum column) the curve is 3.2% down."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data; it draws L against frequency."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "isat_A",
+    "inductance_vs_current"
+   ],
+   "says": "At the table's saturation current (1.7 A, defined at 10 % drop) the plotted curve is 3.2% below its own low-current value.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "The sheet is of 2019; TDK has since announced the end of the sister types SLF10145 and SLF12575 (last shipment December 2026). Check the status of this one."
+ ]
+}

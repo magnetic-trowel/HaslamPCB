@@ -1,0 +1,163 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "EXC34CE201U",
+ "manufacturer": "Panasonic",
+ "class": "common_mode_choke",
+ "status": "research record",
+ "summary": "Common-mode choke, two equal windings, multilayer chip, ferrite, for high-speed differential data lines (EXC34CE), turns 1:1, 200 ohm at 100 MHz, 1000 mohm each winding, 0.2 A, 125 V between windings.",
+ "family": "Panasonic EXC34CE, multilayer chip, ferrite, for high-speed differential data lines",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9b3ecf96d57bb92f19035298b35f4352.pdf?productCode=C178761",
+   "revision": "02 Mar. 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "1d844e04e4f10a8597e955e16c0656d1e68dd0326f4ee385922eba54563d7689",
+   "note": "copy of the maker's sheet kept by LCSC under C178761"
+  }
+ ],
+ "package": {
+  "name": "0805 (2 x 1.25 mm, EXC34CE)",
+  "body_mm": [
+   2.0,
+   1.25,
+   0.6
+  ],
+  "lands_mm": [
+   [
+    "4",
+    -0.4,
+    -0.925,
+    0.4,
+    0.75
+   ],
+   [
+    "3",
+    0.4,
+    -0.925,
+    0.4,
+    0.75
+   ],
+   [
+    "2",
+    0.4,
+    0.925,
+    0.4,
+    0.75
+   ],
+   [
+    "1",
+    -0.4,
+    0.925,
+    0.4,
+    0.75
+   ]
+  ],
+  "pins": {
+   "1": "n1 start",
+   "2": "n2 start",
+   "3": "n2 end",
+   "4": "n1 end"
+  },
+  "src": "ds",
+  "loc": "p. 29 drawing: 2.00 +-0.15 x 1.25 +-0.15 mm, height 0.50 +-0.10 mm (body_mm holds the maximum); p. 40 land pattern: 2.60 x 1.20 mm over all, pads 0.75 mm long and 0.40 mm wide; pins as in the circuit configuration"
+ },
+ "windings": {
+  "rows": [
+   [
+    "n1",
+    "1",
+    "4",
+    1
+   ],
+   [
+    "n2",
+    "2",
+    "3",
+    1
+   ]
+  ],
+  "measured": [
+   "n1"
+  ],
+  "dots": "by function",
+  "loc": "p. 29 circuit configuration: 1 to 4 and 2 to 3, \"No Polarity\"; the two run side by side, so 1 and 2 are the starts for common-mode current",
+  "src": "ds"
+ },
+ "params": {
+  "dcr_mohm": {
+   "max": 1000.0,
+   "cond": "each winding",
+   "src": "ds",
+   "loc": "p. 30 table, row EXC34CE201U"
+  },
+  "rated_current_A": {
+   "max": 0.2,
+   "cond": "DC",
+   "src": "ds",
+   "loc": "p. 30 table, row EXC34CE201U"
+  },
+  "rated_V": {
+   "max": 5.0,
+   "cond": "Vdc",
+   "src": "ds",
+   "loc": "p. 30 table, row EXC34CE201U"
+  },
+  "isolation_kV": {
+   "min": 0.125,
+   "cond": "Vdc, withstanding voltage",
+   "src": "ds",
+   "loc": "p. 30 table, row EXC34CE201U"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "category temperature",
+   "src": "ds",
+   "loc": "p. 30 electrical characteristics"
+  },
+  "common_mode_impedance_100MHz_ohm": {
+   "typ": 200.0,
+   "cond": "100 MHz",
+   "src": "ds",
+   "loc": "p. 30 table, row EXC34CE201U"
+  },
+  "common_mode_impedance_100MHz_tolerance_pct": {
+   "min": -25.0,
+   "max": 25.0,
+   "cond": "100 MHz",
+   "src": "ds",
+   "loc": "p. 30 table, row EXC34CE201U"
+  }
+ },
+ "notes": [
+  "The table gives the DC resistance without saying of what; read as that of each winding, an assumption.",
+  "The sheet gives the pin numbers for reference only; the part is symmetrical and has no polarity."
+ ],
+ "gaps": [
+  {
+   "key": "common_mode_inductance_uH",
+   "reason": "The data sheet gives the impedance only."
+  },
+  {
+   "key": "leakage_inductance_uH",
+   "reason": "The data sheet gives no leakage (stray) inductance."
+  },
+  {
+   "key": "common_mode_impedance_vs_frequency",
+   "reason": "The sheet draws it on p. 30, in a grid without the closed frame the curve reader needs; not digitized."
+  },
+  {
+   "key": "differential_mode_impedance_vs_frequency",
+   "reason": "The sheet draws it on p. 30, in a grid without the closed frame the curve reader needs; not digitized."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

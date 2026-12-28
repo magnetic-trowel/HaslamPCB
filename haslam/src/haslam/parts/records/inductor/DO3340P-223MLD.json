@@ -1,0 +1,172 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DO3340P-223MLD",
+ "manufacturer": "Coilcraft",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "22 µH ±20 % unshielded ferrite drum core power inductor (Coilcraft DO3340P), 12.95 × 9.4 × 11.43 mm (height max), DCR 66 mΩ max, Isat at 10 % drop 5.5 A, Irms at 20 °C rise 2.5 A; table values only.",
+ "family": "Coilcraft DO3340P, SMT power inductor, ferrite drum core on a base",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/253628d8-b3d6-4541-a414-4fbe40204b94/do3340p.pdf",
+   "revision": "Coilcraft Document 171-1 and -2, Revised 01/12/11",
+   "retrieved": "2026-12-24",
+   "sha256": "9696af6360959d0256fc2f7b6663cace04ad340f3af0f87452944c38fcc77eeb"
+  }
+ ],
+ "package": {
+  "name": "3340 (12.95 x 9.4 mm, DO3340P)",
+  "body_mm": [
+   12.95,
+   9.4,
+   11.43
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -5.145,
+    0,
+    2.92,
+    2.79
+   ],
+   [
+    2,
+    5.145,
+    0,
+    2.92,
+    2.79
+   ]
+  ],
+  "loc": "p. 2 drawing and Recommended Land Pattern: 12.95 mm max × 9.40 mm max, height 11.43 mm max (body_mm: height maximum); land pattern: two 2.92 × 2.79 mm pads, 13.21 mm overall, 7.37 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 22.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row DO3340P-223MLD, L",
+   "cond": "100 kHz, 0.1 V; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 1, specification table, row DO3340P-223MLD, Inductance, tolerance",
+   "cond": "100 kHz, 0.1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 1, specification table, row DO3340P-223MLD, note 2",
+   "cond": "0.1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.1,
+   "src": "ds",
+   "loc": "p. 1, specification table, row DO3340P-223MLD, note 2",
+   "cond": "rms, at 100 kHz"
+  },
+  "dcr_mohm": {
+   "max": 66.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row DO3340P-223MLD, DCR max",
+   "cond": "at 25 °C"
+  },
+  "isat_A": {
+   "typ": 5.5,
+   "src": "ds",
+   "loc": "p. 1, specification table, row DO3340P-223MLD, Isat",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_A": {
+   "typ": 2.5,
+   "src": "ds",
+   "loc": "p. 1, specification table, row DO3340P-223MLD, Irms",
+   "cond": "DC current for a temperature rise of 20 °C, at 25 °C; typical; test board not stated"
+  },
+  "srf_MHz": {
+   "typ": 13.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row DO3340P-223MLD, SRF typ",
+   "cond": "self-resonant frequency; typical"
+  },
+  "isat_10pct_A": {
+   "typ": 5.5,
+   "src": "ds",
+   "loc": "p. 1, specification table, row DO3340P-223MLD, Isat",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_20K_rise_A": {
+   "typ": 2.5,
+   "src": "ds",
+   "loc": "p. 1, specification table, row DO3340P-223MLD, Irms",
+   "cond": "DC current for a temperature rise of 20 °C, at 25 °C; typical; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1, specification table, row DO3340P-223MLD, Isat"
+  },
+  "irms_rise_K": {
+   "typ": 20,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1, specification table, row DO3340P-223MLD, Irms"
+  },
+  "ambient_temperature_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "src": "ds",
+   "loc": "p. 1 Ambient temperature",
+   "cond": "with Irms current"
+  },
+  "temperature_max_C": {
+   "max": 105.0,
+   "src": "ds",
+   "loc": "p. 1 Maximum part temperature",
+   "cond": "part temperature = ambient + self-heating"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     5.5,
+     0.1
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, at 25 °C",
+   "src": "ds",
+   "loc": "p. 1, specification table, row DO3340P-223MLD, Isat",
+   "method": "table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "inductance_vs_current",
+   "reason": "The sheet draws L against current for 10, 100, 1000 µH only (p. 2). Known: the 10 % drop point of the table."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data; it draws L against frequency for a few values."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

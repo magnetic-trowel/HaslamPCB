@@ -1,0 +1,130 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ECS-120-20-4X",
+ "manufacturer": "ECS Inc.",
+ "class": "crystal",
+ "status": "research record",
+ "summary": "ECS-120-20-4X: quartz crystal, 12 MHz, 20 pF, HC-49/US, radial, 4.88 mm pitch.",
+ "family": "ECS HC-49USX",
+ "variants": [
+  {
+   "mpn": "ECS-040-20-4X",
+   "note": "own record"
+  },
+  {
+   "mpn": "ECS-080-20-4X",
+   "note": "own record"
+  },
+  {
+   "mpn": "ECS-120-20-4X",
+   "note": "this record"
+  },
+  {
+   "mpn": "ECS-160-20-4X",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://ecsxtal.com/store/pdf/hc-49usx.pdf",
+   "revision": "Rev.2017",
+   "retrieved": "2026-12-25",
+   "sha256": "18fac5e8a1f6829ac1f8f807296c0e9a61f23779e09bc9a7d4b2b47e619c7a2c"
+  }
+ ],
+ "package": {
+  "name": "HC-49/US, radial, 4.88 mm pitch",
+  "body_mm": [
+   11.35,
+   4.65,
+   3.5
+  ],
+  "pins": {
+   "1": "XTAL1",
+   "2": "XTAL2"
+  },
+  "src": "ds",
+  "loc": "p. 1 dimensions; maximum body, height without leads"
+ },
+ "params": {
+  "frequency_Hz": {
+   "typ": 12000000.0,
+   "cond": "frequency code 120",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "load_capacitance_pF": {
+   "typ": 20.0,
+   "cond": "chosen by the part number",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esr_ohm": {
+   "max": 60.0,
+   "cond": "9.000 to 12.999 MHz, fundamental",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "shunt_capacitance_pF": {
+   "max": 7.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "drive_level_uW": {
+   "max": 500.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "frequency_tolerance_ppm": {
+   "max": 30.0,
+   "min": -30.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -10.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 70.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "frequency_stability_ppm": {
+   "max": 50.0,
+   "min": -50.0,
+   "cond": "-10 to 70 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "notes": [
+  "The leads carry no numbers in the sheet; the crystal is symmetrical."
+ ],
+ "gaps": [
+  {
+   "key": "motional_capacitance_fF",
+   "reason": "The sheet prints no motional capacitance."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives leads of 0.43 mm at 4.88 mm pitch, no pads."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

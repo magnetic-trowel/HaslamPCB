@@ -1,0 +1,142 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ABLS2-16.000MHZ-D4Y-T",
+ "manufacturer": "Abracon",
+ "class": "crystal",
+ "status": "research record",
+ "summary": "ABLS2-16.000MHZ-D4Y-T: quartz crystal, 16 MHz, 18 pF, HC-49/US SMD, low profile.",
+ "family": "Abracon ABLS2",
+ "variants": [
+  {
+   "mpn": "ABLS2-8.000MHZ-D4Y-T",
+   "note": "own record"
+  },
+  {
+   "mpn": "ABLS2-12.000MHZ-D4Y-T",
+   "note": "own record"
+  },
+  {
+   "mpn": "ABLS2-16.000MHZ-D4Y-T",
+   "note": "this record"
+  },
+  {
+   "mpn": "ABLS2-20.000MHZ-D4Y-T",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://abracon.com/Resonators/ABLS2.pdf",
+   "revision": "11.15.2016",
+   "retrieved": "2026-12-25",
+   "sha256": "c6226d91451c974bdd51acbc832403df71516409981425c599395151238251b3"
+  }
+ ],
+ "package": {
+  "name": "HC-49/US SMD, low profile",
+  "body_mm": [
+   11.4,
+   4.7,
+   3.3
+  ],
+  "lands_mm": [
+   [
+    1,
+    -4.75,
+    0,
+    5.6,
+    2.1
+   ],
+   [
+    2,
+    4.75,
+    0,
+    5.6,
+    2.1
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "XTAL1",
+   "2": "XTAL2"
+  },
+  "src": "ds",
+  "loc": "p. 3 drawings, land pattern pads 5.6 x 2.1, pitch 9.5 mm; nominal body, maximum height"
+ },
+ "params": {
+  "frequency_Hz": {
+   "typ": 16000000.0,
+   "cond": "the frequency in the part number, in MHz",
+   "src": "ds",
+   "loc": "p. 2 part identification",
+   "method": "computed"
+  },
+  "load_capacitance_pF": {
+   "typ": 18.0,
+   "cond": "standard",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esr_ohm": {
+   "max": 40.0,
+   "cond": "16.000 to 50.000 MHz, fundamental",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "shunt_capacitance_pF": {
+   "max": 7.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "drive_level_uW": {
+   "typ": 100.0,
+   "max": 1000.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "frequency_tolerance_ppm": {
+   "max": 30.0,
+   "min": -30.0,
+   "cond": "25 C, option 4",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating, option D",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating, option D",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "frequency_stability_ppm": {
+   "max": 30.0,
+   "min": -30.0,
+   "cond": "over the operating range against 25 C, option Y",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "motional_capacitance_fF",
+   "reason": "The sheet prints no motional capacitance."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,339 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MH2029-101Y",
+ "manufacturer": "Bourns",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Bourns MH high-current chip ferrite bead, 100 ohm at 100 MHz, 2 A, 100 mohm maximum, 0805 (2012 metric)",
+ "family": "Bourns MH high-current multilayer chip ferrite bead",
+ "variants": [
+  "Bourns calls the size 2029"
+ ],
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/Product-Datasheets/mh.pdf",
+   "retrieved": "2026-12-25",
+   "sha256": "f69bf75b28f61b1fbf2e624f4e79203a320b70bc79d697bccda720a08d7e989e",
+   "revision": "Bourns \"MH Series High Current Chip Ferrite Beads\", REV. 12/18"
+  }
+ ],
+ "package": {
+  "name": "0805 (2012 metric)",
+  "body_mm": [
+   2.0,
+   1.2,
+   1.1
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.0,
+    0,
+    1.0,
+    1.0
+   ],
+   [
+    2,
+    1.0,
+    0,
+    1.0,
+    1.0
+   ]
+  ],
+  "src": "sheet",
+  "loc": "p. 5 Product Dimensions, 2029; Recommended Land Pattern: gap G 1, land length I 1, land width H 1 mm; body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 75.0,
+   "typ": 100.0,
+   "max": 125.0,
+   "cond": "100 MHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 1 Electrical Specifications, row MH2029-101Y"
+  },
+  "dcr_mohm": {
+   "max": 100.0,
+   "cond": "DC, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 1 Electrical Specifications, row MH2029-101Y"
+  },
+  "rated_current_A": {
+   "max": 2.0,
+   "cond": "DC; temperature rise at most 40 °C, board and ambient temperature not stated",
+   "src": "sheet",
+   "loc": "p. 1 Electrical Specifications, row MH2029-101Y; meaning: General Specifications, Rated Current"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 1 General Specifications"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 1 General Specifications"
+  },
+  "srf_MHz": {
+   "typ": 179.0,
+   "cond": "frequency of the largest |Z|, 120 ohm",
+   "src": "sheet",
+   "loc": "p. 2 figure MH2029-101Y, maximum of curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 % (flat maximum)"
+  },
+  "body_length_mm": {
+   "min": 1.8,
+   "typ": 2.0,
+   "max": 2.2,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 5 Product Dimensions, 2029, A"
+  },
+  "body_width_mm": {
+   "min": 1.0,
+   "typ": 1.2,
+   "max": 1.4,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 5 Product Dimensions, 2029, B"
+  },
+  "body_thickness_mm": {
+   "min": 0.7,
+   "typ": 0.9,
+   "max": 1.1,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 5 Product Dimensions, 2029, C"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     8.127,
+     16.2
+    ],
+    [
+     13.1,
+     25.1
+    ],
+    [
+     23.69,
+     42.7
+    ],
+    [
+     37.02,
+     58.2
+    ],
+    [
+     54.37,
+     73.2
+    ],
+    [
+     81.91,
+     91.5
+    ],
+    [
+     111.0,
+     107.0
+    ],
+    [
+     126.0,
+     112.0
+    ],
+    [
+     148.2,
+     117.0
+    ],
+    [
+     178.8,
+     120.0
+    ],
+    [
+     219.5,
+     119.0
+    ],
+    [
+     271.6,
+     113.0
+    ],
+    [
+     335.8,
+     101.0
+    ],
+    [
+     428.7,
+     85.0
+    ],
+    [
+     587.6,
+     66.2
+    ],
+    [
+     763.8,
+     52.8
+    ],
+    [
+     1000.0,
+     41.9
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 12 ohm not read",
+   "src": "sheet",
+   "loc": "p. 2 figure MH2029-101Y, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-1.5 ohm (0.5 % of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     19.53,
+     12.5
+    ],
+    [
+     27.13,
+     21.4
+    ],
+    [
+     38.62,
+     34.2
+    ],
+    [
+     55.7,
+     51.7
+    ],
+    [
+     79.83,
+     74.4
+    ],
+    [
+     113.8,
+     98.5
+    ],
+    [
+     131.8,
+     108.0
+    ],
+    [
+     146.8,
+     113.0
+    ],
+    [
+     184.7,
+     120.0
+    ],
+    [
+     226.7,
+     116.0
+    ],
+    [
+     269.9,
+     106.0
+    ],
+    [
+     316.3,
+     91.8
+    ],
+    [
+     389.3,
+     74.2
+    ],
+    [
+     461.5,
+     60.3
+    ],
+    [
+     526.2,
+     50.8
+    ],
+    [
+     703.7,
+     37.8
+    ],
+    [
+     1000.0,
+     27.1
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 12 ohm not read",
+   "src": "sheet",
+   "loc": "p. 2 figure MH2029-101Y, curve R",
+   "method": "digitized",
+   "uncertainty": "+-1.5 ohm (0.5 % of the axis)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     7.565,
+     14.3
+    ],
+    [
+     17.31,
+     32.1
+    ],
+    [
+     31.35,
+     44.5
+    ],
+    [
+     50.54,
+     51.6
+    ],
+    [
+     70.85,
+     53.7
+    ],
+    [
+     86.99,
+     51.3
+    ],
+    [
+     107.5,
+     43.8
+    ],
+    [
+     129.4,
+     33.5
+    ],
+    [
+     139.1,
+     28.7
+    ],
+    [
+     158.5,
+     17.9
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 12 ohm not read",
+   "src": "sheet",
+   "loc": "p. 2 figure MH2029-101Y, curve X",
+   "method": "digitized",
+   "uncertainty": "+-1.5 ohm (0.5 % of the axis)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R."
+  }
+ },
+ "gaps": [
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the sheet has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "Generated by partgen_bourns_bead.py."
+ ]
+}

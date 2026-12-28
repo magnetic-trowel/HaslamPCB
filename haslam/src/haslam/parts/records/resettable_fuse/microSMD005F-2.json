@@ -1,0 +1,146 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "microSMD005F-2",
+ "manufacturer": "Littelfuse",
+ "class": "resettable_fuse",
+ "status": "research record",
+ "summary": "microSMD005F-2: resettable fuse, polymer PTC, 0.05 A hold, 30 V, 1210.",
+ "family": "Littelfuse microSMD005F, PolySwitch resettable fuse",
+ "variants": [
+  {
+   "mpn": "microSMD005F-2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e2ae90e5c3df8312276d3d01d86e9e3a.pdf?productCode=C2153917",
+   "revision": "JULY 26, 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "5b4ab67a29832f2599c30db0e1aa57d17a17b3bcabca1b74b98578586155a860",
+   "note": "copy of the maker's sheet kept by LCSC under C2153917"
+  }
+ ],
+ "package": {
+  "name": "1210",
+  "body_mm": [
+   3.43,
+   2.8,
+   0.85
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 1 dimensions, largest body"
+ },
+ "params": {
+  "ihold_A": {
+   "typ": 0.05,
+   "cond": "20 C, test board of 0.030 in, 1.5 oz copper",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "itrip_A": {
+   "typ": 0.15,
+   "cond": "20 C, test board of 0.030 in, 1.5 oz copper",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "rated_V": {
+   "max": 30.0,
+   "cond": "DC",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "fault_max_A": {
+   "max": 10.0,
+   "cond": "at the rated voltage",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "resistance_mohm": {
+   "min": 3600.0,
+   "cond": "new part, 20 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "r1_mohm": {
+   "max": 50000.0,
+   "cond": "1 h after reflow soldering, 20 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "trip_at_A": {
+   "typ": 0.25,
+   "cond": "20 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "trip_s": {
+   "max": 1.5,
+   "cond": "at trip_at_A, 20 C, test board of 0.030 in, 1.5 oz copper",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 1.0,
+   "cond": "tripped, 20 C, 30 V, maximum",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "ihold_vs_temperature": {
+   "x": "T_C",
+   "y": "ihold_A",
+   "points": [
+    [
+     0,
+     0.06
+    ],
+    [
+     20,
+     0.05
+    ],
+    [
+     60,
+     0.03
+    ]
+   ],
+   "cond": "on the test board of the sheet",
+   "method": "table",
+   "loc": "p. 1 performance ratings",
+   "src": "ds"
+  }
+ },
+ "gaps": [
+  {
+   "key": "time_vs_current",
+   "reason": "The sheet has no such figure."
+  },
+  {
+   "key": "temperature_min_C",
+   "reason": "The sheet gives no operating range."
+  },
+  {
+   "key": "temperature_max_C",
+   "reason": "The sheet gives no operating range."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

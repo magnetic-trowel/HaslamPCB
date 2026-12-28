@@ -1,0 +1,165 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "11P-221K-50",
+ "manufacturer": "Fastron",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "220 µH ±10 % ferrite drum core radial leaded power inductor (Fastron 11P), 10.5 × 10.5 × 15 mm (height max), DCR 320 mΩ max, Isat at 10 % drop 1 A, Irms at 40 °C rise 1.25 A; table values only.",
+ "family": "Fastron 11P, pluggable (pin type) inductor, ferrite drum core",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://static.chipdip.ru/lib/059/DOC027059874.pdf",
+   "revision": "Fastron 11P data sheet, revision date 12 Aug 2022, distributor copy",
+   "retrieved": "2026-12-25",
+   "sha256": "7ae15dcf92b6918c09e5a0d03b8dc315a0a857d9f4878e856a2519026985fcfe"
+  }
+ ],
+ "package": {
+  "name": "radial (10.5 mm diameter, 11P)",
+  "body_mm": [
+   10.5,
+   10.5,
+   15.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 4 drawing: radial leaded, diameter 10.5 mm max, height 15 mm max, lead pitch 5.0 mm (body_mm: diameter twice, all maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 220.0,
+   "src": "ds",
+   "loc": "p. 4, specification table, row 11P-221K-50, L",
+   "cond": "20 kHz; no DC bias; tolerance ±10 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "src": "ds",
+   "loc": "p. 4, specification table, row 11P-221K-50, Inductance, tolerance",
+   "cond": "20 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 20.0,
+   "src": "ds",
+   "loc": "p. 4, specification table, row 11P-221K-50, test condition of the inductance",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 320.0,
+   "src": "ds",
+   "loc": "p. 4, specification table, row 11P-221K-50, DCR max",
+   "cond": "at 25 °C"
+  },
+  "isat_A": {
+   "typ": 1.0,
+   "src": "ds",
+   "loc": "p. 4, specification table, row 11P-221K-50, Isat typ",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_A": {
+   "max": 1.25,
+   "src": "ds",
+   "loc": "p. 4, specification table, row 11P-221K-50, Imax",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; test board not stated"
+  },
+  "q_ratio": {
+   "min": 45.0,
+   "src": "ds",
+   "loc": "p. 4, specification table, row 11P-221K-50, Q min",
+   "cond": "at 796 kHz"
+  },
+  "q_test_frequency_kHz": {
+   "typ": 796.0,
+   "src": "ds",
+   "loc": "p. 4, specification table, row 11P-221K-50, fQ",
+   "cond": "test frequency of q_ratio"
+  },
+  "srf_MHz": {
+   "min": 2.3,
+   "src": "ds",
+   "loc": "p. 4, specification table, row 11P-221K-50, SRF min",
+   "cond": "self-resonant frequency; minimum"
+  },
+  "isat_10pct_A": {
+   "typ": 1.0,
+   "src": "ds",
+   "loc": "p. 4, specification table, row 11P-221K-50, Isat typ",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_40K_rise_A": {
+   "max": 1.25,
+   "src": "ds",
+   "loc": "p. 4, specification table, row 11P-221K-50, Imax",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 4, specification table, row 11P-221K-50, Isat typ"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 4, specification table, row 11P-221K-50, Imax"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "src": "ds",
+   "loc": "p. 1 Operating Temperature, including component self-heating",
+   "cond": "operating temperature"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 Operating Temperature, including component self-heating",
+   "cond": "operating temperature"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.1
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, at 25 °C",
+   "src": "ds",
+   "loc": "p. 4, specification table, row 11P-221K-50, Isat typ",
+   "method": "table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "inductance_vs_current",
+   "reason": "The sheet draws L against current for 100, 470, 10000, 18000, 100000 µH only (p. 4). Known: the 10 % drop point of the table."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data; it draws impedance and L against frequency for a few values."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives the leads, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

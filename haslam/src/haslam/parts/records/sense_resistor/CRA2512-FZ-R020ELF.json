@@ -1,0 +1,139 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CRA2512-FZ-R020ELF",
+ "manufacturer": "Bourns",
+ "class": "sense_resistor",
+ "status": "research record",
+ "summary": "CRA2512-FZ-R020ELF: current-sense resistor, metal alloy chip, 20 mohm, 2512.",
+ "family": "Bourns CRA2512, metal alloy sense resistors",
+ "variants": [
+  {
+   "mpn": "CRA2512-FZ-R010ELF",
+   "note": "own record"
+  },
+  {
+   "mpn": "CRA2512-FZ-R020ELF",
+   "note": "this record"
+  },
+  {
+   "mpn": "CRA2512-FZ-R100ELF",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/cra.pdf",
+   "revision": "REV. 07/26",
+   "retrieved": "2026-12-25",
+   "sha256": "1f164410b98c77f69adae78fea4fba158b47fd35c14c241f5af7321b380ee362"
+  }
+ ],
+ "package": {
+  "name": "2512",
+  "body_mm": [
+   6.4,
+   3.2,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -3.1,
+    0,
+    2.1,
+    4.0
+   ],
+   [
+    2,
+    3.1,
+    0,
+    2.1,
+    4.0
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 1 recommended solder pads, length, width and gap 2.1 4.0 4.1 mm. Body nominal, height maximum"
+ },
+ "params": {
+  "resistance_mohm": {
+   "typ": 20,
+   "cond": "nominal at 25 C, the value code of the part number",
+   "src": "ds",
+   "loc": "p. 1 how to order",
+   "method": "computed"
+  },
+  "resistance_tolerance_pct": {
+   "max": 1.0,
+   "min": -1.0,
+   "cond": "at 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tempco_ppm_C": {
+   "max": 50.0,
+   "min": -50.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esl_nH": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "emf_uV_C": {
+   "max": 40.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 3.0,
+   "cond": "continuous, at power_at_C and below",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "power_at_C": {
+   "max": 70.0,
+   "cond": "ambient, full power up to here",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "power_zero_C": {
+   "max": 170.0,
+   "cond": "the derating line reaches no power",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 170.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

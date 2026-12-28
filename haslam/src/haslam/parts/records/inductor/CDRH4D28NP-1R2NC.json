@@ -1,0 +1,333 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CDRH4D28NP-1R2NC",
+ "manufacturer": "Sumida",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "1.2 µH ±30 % magnetically shielded ferrite drum core power inductor (Sumida CDRH4D28), 4.7 × 4.7 × 3 mm (height max), DCR 17.5/23.6 mΩ typ/max, rated 2.56 A (the lower of 35 % inductance drop and 40 °C rise); saturation and heating curves from the sheet.",
+ "family": "Sumida CDRH4D28, magnetically shielded ferrite drum core power inductor (CDRH4D28 data sheet)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://products.sumida.com/products/pdf/CDRH4D28.pdf",
+   "revision": "Sumida CDRH4D28 type data sheet, revision date 9-Jan-17",
+   "retrieved": "2026-12-25",
+   "sha256": "3865c8989c68a414f9968b8c53664d9dcc2590666cbec638d4755bc3ee8da95d"
+  }
+ ],
+ "package": {
+  "name": "4D28 (4.7 x 4.7 mm, CDRH4D28)",
+  "body_mm": [
+   4.7,
+   4.7,
+   3.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -1.7,
+    0,
+    1.9,
+    5.3
+   ],
+   [
+    2,
+    1.7,
+    0,
+    1.9,
+    5.3
+   ]
+  ],
+  "loc": "p. 1 Dimensions: body 4.7 × 4.7 mm nominal, height 3 mm max (body_mm: length and width nominal, height maximum) and Land Pattern (the terminal axis is put on x); land pattern: two 1.9 × 5.3 mm pads, 5.3 mm overall, 1.5 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 1.2,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH4D28NP-1R2NC, Inductance",
+   "cond": "100 kHz; no DC bias; tolerance ±30 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -30,
+   "max": 30,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH4D28NP-1R2NC, Inductance, tolerance",
+   "cond": "100 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH4D28NP-1R2NC, note 1 (measuring frequency)",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 23.6,
+   "typ": 17.5,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH4D28NP-1R2NC, D.C.R.",
+   "cond": "at 20 °C"
+  },
+  "rated_current_A": {
+   "max": 2.56,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH4D28NP-1R2NC, Rated current (note 2)",
+   "cond": "DC current at which the inductance falls to 65 % of its nominal value or the temperature rise is 40 °C, whichever is lower; Ta = 20 °C (note 2)"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1, Operating temperature range",
+   "cond": "including the coil's own temperature rise"
+  },
+  "temperature_max_C": {
+   "max": 100.0,
+   "src": "ds",
+   "loc": "p. 1, Operating temperature range",
+   "cond": "including the coil's own temperature rise"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 100.0,
+   "src": "ds",
+   "loc": "p. 1, Storage temperature range",
+   "cond": "storage"
+  },
+  "mass_g": {
+   "typ": 0.2,
+   "src": "ds",
+   "loc": "p. 1, Product weight",
+   "cond": "reference value"
+  },
+  "isat_35pct_figure_A": {
+   "typ": 5.13,
+   "src": "ds",
+   "loc": "p. 3, panel CDRH4D28NP-1R2NC, red curve, left axis",
+   "method": "digitized",
+   "cond": "where the plotted curve is 35 % below its own 0 A value, 20 °C; the drop of the sheet's current rating, which gives no saturation current of its own",
+   "note": "±0.048 A reading accuracy"
+  },
+  "irms_40K_figure_A": {
+   "typ": 4.79,
+   "src": "ds",
+   "loc": "p. 3, panel CDRH4D28NP-1R2NC, blue curve, right axis",
+   "method": "digitized",
+   "cond": "where the plotted temperature rise is 40 °C; the rise of the sheet's current rating, which gives no heating current of its own",
+   "note": "±0.048 A reading accuracy"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     1.201
+    ],
+    [
+     1.794,
+     1.201
+    ],
+    [
+     2.381,
+     1.193
+    ],
+    [
+     3.294,
+     1.168
+    ],
+    [
+     3.598,
+     1.15
+    ],
+    [
+     3.881,
+     1.125
+    ],
+    [
+     4.033,
+     1.108
+    ],
+    [
+     4.337,
+     1.057
+    ],
+    [
+     4.641,
+     0.9889
+    ],
+    [
+     4.794,
+     0.9382
+    ],
+    [
+     4.946,
+     0.8787
+    ],
+    [
+     5.098,
+     0.8022
+    ],
+    [
+     5.228,
+     0.7173
+    ],
+    [
+     5.381,
+     0.6408
+    ]
+   ],
+   "cond": "DC bias, 20 °C (legend of the page); the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 3, panel CDRH4D28NP-1R2NC, red curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±0.014 µH and ±0.048 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 5.381 A, 0.6408 µH (46.7% below its own 0 A value of 1.201 µH, which is +0.1% from nominal). 10 % below at 4.19 A. 20 % below at 4.72 A. 30 % below at 5.02 A."
+  },
+  "inductance_vs_current_100C": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     1.261
+    ],
+    [
+     1.49,
+     1.261
+    ],
+    [
+     2.077,
+     1.244
+    ],
+    [
+     2.685,
+     1.21
+    ],
+    [
+     2.837,
+     1.193
+    ],
+    [
+     2.99,
+     1.159
+    ],
+    [
+     3.141,
+     1.116
+    ],
+    [
+     3.294,
+     1.065
+    ],
+    [
+     3.533,
+     0.9551
+    ],
+    [
+     3.598,
+     0.9128
+    ],
+    [
+     3.75,
+     0.7938
+    ],
+    [
+     3.903,
+     0.6581
+    ],
+    [
+     4.033,
+     0.5136
+    ],
+    [
+     4.185,
+     0.3692
+    ]
+   ],
+   "cond": "DC bias, 100 °C (legend of the page); the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 3, panel CDRH4D28NP-1R2NC, green curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±0.014 µH and ±0.048 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 4.185 A, 0.3692 µH (70.7% below its own 0 A value of 1.261 µH). 10 % below at 3.08 A. 20 % below at 3.42 A. 30 % below at 3.64 A."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.9896,
+     1.27
+    ],
+    [
+     1.989,
+     5.52
+    ],
+    [
+     2.99,
+     12.9
+    ],
+    [
+     3.489,
+     19.2
+    ],
+    [
+     3.989,
+     25.6
+    ],
+    [
+     4.49,
+     34.1
+    ],
+    [
+     4.99,
+     44.0
+    ],
+    [
+     5.489,
+     55.6
+    ]
+   ],
+   "cond": "DC; ambient and test board of the figure not stated",
+   "src": "ds",
+   "loc": "p. 3, panel CDRH4D28NP-1R2NC, blue curve, right axis",
+   "method": "digitized",
+   "uncertainty": "±0.48 °C and ±0.048 A: vector path, axes running evenly between the frame edges",
+   "note": "Curve ends at 5.489 A, 55.6 °C. The 0 A point is definitional."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives one rated current only (the lower of 35 % inductance drop and 40 °C rise): rated_current_A. The figure puts the 35 % drop at isat_35pct_figure_A."
+  },
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives one rated current only (the lower of 35 % inductance drop and 40 °C rise): rated_current_A. The figure puts the 40 °C rise at irms_40K_figure_A."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

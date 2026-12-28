@@ -1,0 +1,325 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MF-PSMF020X-2",
+ "manufacturer": "Bourns",
+ "class": "resettable_fuse",
+ "status": "research record",
+ "summary": "MF-PSMF020X-2: resettable fuse, polymer PTC, 0.2 A hold, 9 V, 0805.",
+ "family": "Bourns MF-PSMF, 0805 resettable fuse",
+ "variants": [
+  {
+   "mpn": "MF-PSMF020X-2",
+   "note": "this record"
+  },
+  {
+   "mpn": "MF-PSMF050X-2",
+   "note": "own record"
+  },
+  {
+   "mpn": "MF-PSMF110X-2",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/mf-psmf.pdf",
+   "revision": "REV. Q 09/26",
+   "retrieved": "2026-12-25",
+   "sha256": "8169931cf315787976c52f4531ac4db63af171ab19083f2d8bf5f8597d5fbf63"
+  }
+ ],
+ "package": {
+  "name": "0805",
+  "body_mm": [
+   2.3,
+   1.5,
+   0.85
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.1,
+    0,
+    1.0,
+    1.5
+   ],
+   [
+    2,
+    1.1,
+    0,
+    1.0,
+    1.5
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 2 recommended pads, length, width and gap 1.00 1.50 1.20 mm; largest body"
+ },
+ "params": {
+  "ihold_A": {
+   "typ": 0.2,
+   "cond": "23 C, still air",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "itrip_A": {
+   "typ": 0.5,
+   "cond": "23 C, still air",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "rated_V": {
+   "max": 9.0,
+   "cond": "DC",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "fault_max_A": {
+   "max": 40.0,
+   "cond": "at the rated voltage",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "resistance_mohm": {
+   "min": 650.0,
+   "cond": "new part, 23 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "r1_mohm": {
+   "max": 3500.0,
+   "cond": "the sheet does not say when it is measured, 23 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "trip_at_A": {
+   "typ": 8.0,
+   "cond": "23 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "trip_s": {
+   "max": 0.02,
+   "cond": "at trip_at_A, 23 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "typ": 0.5,
+   "cond": "tripped, 23 C, still air",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "time_vs_current": {
+   "x": "I_A",
+   "y": "time_s",
+   "points": [
+    [
+     0.4862,
+     5.515
+    ],
+    [
+     0.5754,
+     2.039
+    ],
+    [
+     0.6583,
+     1.022
+    ],
+    [
+     0.6885,
+     0.8569
+    ],
+    [
+     0.7003,
+     0.7329
+    ],
+    [
+     0.7845,
+     0.4394
+    ],
+    [
+     0.8057,
+     0.3879
+    ],
+    [
+     0.8079,
+     0.3767
+    ],
+    [
+     0.808,
+     0.3668
+    ],
+    [
+     0.9014,
+     0.251
+    ],
+    [
+     0.96,
+     0.2266
+    ],
+    [
+     0.9764,
+     0.2095
+    ],
+    [
+     1.044,
+     0.1718
+    ],
+    [
+     1.19,
+     0.1074
+    ],
+    [
+     1.252,
+     0.08547
+    ],
+    [
+     1.432,
+     0.05313
+    ],
+    [
+     1.532,
+     0.04304
+    ],
+    [
+     1.645,
+     0.03528
+    ],
+    [
+     1.68,
+     0.03147
+    ],
+    [
+     1.723,
+     0.03036
+    ],
+    [
+     1.767,
+     0.0274
+    ],
+    [
+     2.109,
+     0.01921
+    ],
+    [
+     2.635,
+     0.01166
+    ],
+    [
+     3.185,
+     0.008027
+    ],
+    [
+     4.811,
+     0.004531
+    ],
+    [
+     5.862,
+     0.003604
+    ],
+    [
+     8.707,
+     0.002482
+    ],
+    [
+     9.754,
+     0.002254
+    ],
+    [
+     13.49,
+     0.001916
+    ],
+    [
+     20.54,
+     0.001699
+    ],
+    [
+     38.94,
+     0.001571
+    ]
+   ],
+   "cond": "typical, 23 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Typical Time to Trip at 23 C",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "ihold_vs_temperature": {
+   "x": "T_C",
+   "y": "ihold_A",
+   "points": [
+    [
+     -40,
+     0.28
+    ],
+    [
+     -20,
+     0.25
+    ],
+    [
+     0,
+     0.23
+    ],
+    [
+     23,
+     0.2
+    ],
+    [
+     40,
+     0.17
+    ],
+    [
+     50,
+     0.14
+    ],
+    [
+     60,
+     0.12
+    ],
+    [
+     70,
+     0.1
+    ],
+    [
+     85,
+     0.07
+    ]
+   ],
+   "cond": "still air",
+   "method": "table",
+   "loc": "p. 2 thermal derating table",
+   "src": "ds"
+  }
+ },
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

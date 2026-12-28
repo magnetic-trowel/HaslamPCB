@@ -1,0 +1,173 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "5252-RC",
+ "manufacturer": "Bourns",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "125 µH ±20 % open core axial leaded hash choke (Bourns 5200), 31.75 × 12.7 × 12.7 mm (height max), DCR 80 mΩ max, rated 3.5 A (10 % drop or 35 °C rise, limit not said); saturation curve from the sheet.",
+ "family": "Bourns 5200 (former J. W. Miller) hash choke, axial leads",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/5200_series.pdf",
+   "revision": "Bourns 5200 series data sheet",
+   "retrieved": "2026-12-25",
+   "sha256": "cb068f72584b4c9d6653e539167077f81b9d1fe62e4556d913849dc6befe3927"
+  }
+ ],
+ "package": {
+  "name": "axial (31.75 x 12.7 mm body, 5200)",
+  "body_mm": [
+   31.75,
+   12.7,
+   12.7
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 1 table and figure: axial leaded, body 31.75 mm long (no tolerance), diameter 12.7 mm max (body_mm: length nominal, diameter twice, maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 125.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 5252-RC, Inductance",
+   "cond": "1 kHz; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 5252-RC, Inductance, tolerance",
+   "cond": "1 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 5252-RC, test condition of the inductance",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 80.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 5252-RC, DCR Max.",
+   "cond": "measuring temperature not stated"
+  },
+  "rated_current_A": {
+   "max": 3.5,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 5252-RC, I dc",
+   "cond": "DC current with 10 % inductance drop or 35 °C temperature rise"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications",
+   "cond": "operating temperature"
+  },
+  "temperature_max_C": {
+   "max": 105.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications",
+   "cond": "operating temperature"
+  },
+  "storage_temperature_C": {
+   "min": -55.0,
+   "max": 105.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications",
+   "cond": "storage"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     131.0
+    ],
+    [
+     1.128,
+     131.4
+    ],
+    [
+     1.9,
+     130.3
+    ],
+    [
+     2.227,
+     129.2
+    ],
+    [
+     2.502,
+     127.5
+    ],
+    [
+     2.749,
+     125.3
+    ],
+    [
+     3.249,
+     119.9
+    ],
+    [
+     3.499,
+     116.0
+    ],
+    [
+     3.622,
+     113.1
+    ],
+    [
+     3.873,
+     106.0
+    ],
+    [
+     4.5,
+     85.92
+    ]
+   ],
+   "cond": "DC bias; temperature not stated in the figure; the sheet does not mark the curves typical",
+   "src": "ds",
+   "loc": "p. 2, L vs I Graphs, the panel under the name of the part",
+   "method": "digitized",
+   "uncertainty": "±0.84 µH and ±0.03 A: vector path, 0.6% of the length of each axis taken as the accuracy",
+   "note": "Curve ends at 4.5 A, 85.92 µH (34.4% below its own low-current value of 131 µH, which is +4.8% from nominal). 10 % below at 3.38 A. 20 % below at 3.91 A. 30 % below at 4.32 A."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives one rated current only (10 % drop or 35 °C rise, limit not said): rated_current_A."
+  },
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives one rated current only (10 % drop or 35 °C rise, limit not said): rated_current_A."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives the leads, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ],
+ "notes": [
+  "Core: iron for 5218 and 5219, ferrite for the others (p. 1 Materials)."
+ ]
+}

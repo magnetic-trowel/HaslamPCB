@@ -1,0 +1,398 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CEP125NP-4R0MC-H",
+ "manufacturer": "Sumida",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "4 µH ±20 % magnetically shielded power inductor (Sumida CEP125), 12.5 × 12.5 × 5.6 mm (height max), DCR 6.6/8 mΩ typ/max, Isat at 25 % drop 10.3 A, Irms at 40 °C rise 9.9 A; saturation and heating curves from the sheet.",
+ "family": "Sumida CEP125, magnetically shielded power inductor (CEP125 data sheet)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://products.sumida.com/products/pdf/CEP125.pdf",
+   "revision": "Sumida CEP125 type data sheet, revision date 10-Jan-17",
+   "retrieved": "2026-12-25",
+   "sha256": "9248695fc0209d0641ea1536170895e6a9801e67ab5ef3a5df86d40515c48cf6"
+  }
+ ],
+ "package": {
+  "name": "125 (12.5 x 12.5 mm, CEP125)",
+  "body_mm": [
+   12.5,
+   12.5,
+   5.6
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 1 Dimensions: body 12.5 × 12.5 mm nominal, height 5.6 mm max (body_mm: length and width nominal, height maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 4.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CEP125NP-4R0MC-H, Inductance",
+   "cond": "100 kHz; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CEP125NP-4R0MC-H, Inductance, tolerance",
+   "cond": "100 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CEP125NP-4R0MC-H, note 1 (measuring frequency)",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 8.0,
+   "typ": 6.6,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CEP125NP-4R0MC-H, D.C.R.",
+   "cond": "at 20 °C"
+  },
+  "isat_A": {
+   "typ": 10.3,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CEP125NP-4R0MC-H, Saturation current (note 2)",
+   "cond": "DC current at which the inductance falls 25 % from its nominal value, at 20 °C; column not marked typ or max"
+  },
+  "irms_A": {
+   "typ": 9.9,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CEP125NP-4R0MC-H, Temperature rise current (note 3)",
+   "cond": "DC current for a temperature rise of 40 °C, at 20 °C; column not marked typ or max; test board not stated"
+  },
+  "isat_100C_A": {
+   "typ": 8.6,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CEP125NP-4R0MC-H, Saturation current at 100 °C (note 2)",
+   "cond": "DC current at which the inductance falls to 75 % of its nominal value, at 100 °C; column not marked typ or max"
+  },
+  "isat_25pct_A": {
+   "typ": 10.3,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CEP125NP-4R0MC-H, Saturation current (note 2)",
+   "cond": "DC current at which the inductance falls 25 % from its nominal value, at 20 °C; column not marked typ or max"
+  },
+  "irms_40K_rise_A": {
+   "typ": 9.9,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CEP125NP-4R0MC-H, Temperature rise current (note 3)",
+   "cond": "DC current for a temperature rise of 40 °C, at 20 °C; column not marked typ or max; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 25,
+   "cond": "inductance drop that defines isat_A, from the nominal value",
+   "src": "ds",
+   "loc": "p. 2, specification table, row CEP125NP-4R0MC-H, Saturation current (note 2)"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 2, specification table, row CEP125NP-4R0MC-H, Temperature rise current (note 3)"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1, Operating temperature range",
+   "cond": "including the coil's own temperature rise"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1, Operating temperature range",
+   "cond": "including the coil's own temperature rise"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1, Storage temperature range",
+   "cond": "storage"
+  },
+  "mass_g": {
+   "typ": 2.7,
+   "src": "ds",
+   "loc": "p. 1, Product weight",
+   "cond": "reference value"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     10.3,
+     0.25
+    ]
+   ],
+   "cond": "drop relative to the nominal inductance, at 20 °C",
+   "src": "ds",
+   "loc": "p. 2, specification table, row CEP125NP-4R0MC-H, Saturation current (note 2)",
+   "method": "table"
+  },
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     4.042
+    ],
+    [
+     4.538,
+     4.042
+    ],
+    [
+     5.299,
+     4.019
+    ],
+    [
+     6.55,
+     4.019
+    ],
+    [
+     7.963,
+     3.973
+    ],
+    [
+     9.539,
+     3.951
+    ],
+    [
+     10.3,
+     3.906
+    ],
+    [
+     10.52,
+     3.906
+    ],
+    [
+     11.44,
+     3.815
+    ],
+    [
+     11.98,
+     3.747
+    ],
+    [
+     12.96,
+     3.566
+    ],
+    [
+     13.45,
+     3.453
+    ],
+    [
+     14.0,
+     3.316
+    ],
+    [
+     14.27,
+     3.226
+    ],
+    [
+     14.48,
+     3.136
+    ],
+    [
+     14.76,
+     3.0
+    ],
+    [
+     14.97,
+     2.864
+    ]
+   ],
+   "cond": "DC bias, 20 °C (legend of the page); the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 3, panel CEP125NP-4R0MC-H, red curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±0.038 µH and ±0.12 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 14.97 A, 2.864 µH (29.1% below its own 0 A value of 4.042 µH, which is +1.0% from nominal). 10 % below at 12.6 A. 20 % below at 14.2 A. At the table's saturation current (10.3 A for 25 %) the curve is 3.4% down."
+  },
+  "inductance_vs_current_100C": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     4.087
+    ],
+    [
+     4.538,
+     4.087
+    ],
+    [
+     5.299,
+     4.064
+    ],
+    [
+     6.55,
+     4.064
+    ],
+    [
+     7.039,
+     4.042
+    ],
+    [
+     7.473,
+     4.042
+    ],
+    [
+     9.049,
+     3.973
+    ],
+    [
+     9.539,
+     3.928
+    ],
+    [
+     10.3,
+     3.883
+    ],
+    [
+     10.74,
+     3.838
+    ],
+    [
+     10.95,
+     3.747
+    ],
+    [
+     11.22,
+     3.589
+    ],
+    [
+     11.71,
+     3.181
+    ],
+    [
+     11.98,
+     2.91
+    ],
+    [
+     12.09,
+     2.751
+    ],
+    [
+     12.26,
+     2.592
+    ],
+    [
+     12.47,
+     2.253
+    ],
+    [
+     12.75,
+     1.868
+    ],
+    [
+     12.96,
+     1.505
+    ]
+   ],
+   "cond": "DC bias, 100 °C (legend of the page); the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 3, panel CEP125NP-4R0MC-H, green curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±0.038 µH and ±0.12 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 12.96 A, 1.505 µH (63.2% below its own 0 A value of 4.087 µH). 10 % below at 11.1 A. 20 % below at 11.6 A. 30 % below at 12 A."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.984,
+     1.84
+    ],
+    [
+     3.994,
+     5.52
+    ],
+    [
+     4.974,
+     8.91
+    ],
+    [
+     5.951,
+     13.2
+    ],
+    [
+     6.985,
+     18.3
+    ],
+    [
+     7.963,
+     24.5
+    ],
+    [
+     8.995,
+     31.6
+    ],
+    [
+     10.3,
+     43.3
+    ],
+    [
+     11.98,
+     58.7
+    ]
+   ],
+   "cond": "DC; ambient and test board of the figure not stated",
+   "src": "ds",
+   "loc": "p. 3, panel CEP125NP-4R0MC-H, blue curve, right axis",
+   "method": "digitized",
+   "uncertainty": "±0.48 °C and ±0.12 A: vector path, axes running evenly between the frame edges",
+   "note": "Curve ends at 11.98 A, 58.7 °C. The 0 A point is definitional. At the table's heating current (9.9 A for 40 °C) the curve shows 39.7 °C."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The land pattern has three pads (pin 3 is a dummy) that the sheet draws without a full set of positions."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "isat_A",
+    "inductance_vs_current"
+   ],
+   "says": "At the table's saturation current (10.3 A, defined at 25 % drop) the plotted curve is 3.4% below its own 0 A value.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ]
+}

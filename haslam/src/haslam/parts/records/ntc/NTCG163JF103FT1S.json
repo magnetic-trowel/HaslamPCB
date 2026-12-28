@@ -1,0 +1,280 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NTCG163JF103FT1S",
+ "manufacturer": "TDK",
+ "class": "ntc",
+ "status": "research record",
+ "summary": "NTCG163JF103FT1S: NTC thermistor for sensing, chip, 10 kohm, B25/85 3435 K, 0603.",
+ "family": "TDK NTCG16, chip NTC thermistor",
+ "variants": [
+  {
+   "mpn": "NTCG163JF103FT1S",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cfecd508281f77eac13323e26fb1960a.pdf?productCode=C406719",
+   "revision": "NTCG163JF103FT1S",
+   "retrieved": "2026-12-25",
+   "sha256": "08b9cf6d7857813d23725bc564179b98925f617d7cd3a4a9545228584d21003a",
+   "note": "copy of the maker's sheet kept by LCSC under C406719"
+  }
+ ],
+ "package": {
+  "name": "0603",
+  "body_mm": [
+   1.7,
+   0.9,
+   0.9
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 1 dimensions, largest body"
+ },
+ "params": {
+  "resistance_ohm": {
+   "typ": 10000.0,
+   "cond": "25 C, zero power",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "resistance_tolerance_pct": {
+   "max": 1.0,
+   "min": -1.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "b25_85_K": {
+   "typ": 3435.0,
+   "cond": "25 to 85 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "b_tolerance_pct": {
+   "max": 1.0,
+   "min": -1.0,
+   "cond": "b25_85_K",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.1,
+   "cond": "25 C, still air",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 150.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "resistance_vs_temperature": {
+   "x": "T_C",
+   "y": "resistance_kohm",
+   "points": [
+    [
+     -40.0,
+     188.5
+    ],
+    [
+     -35.0,
+     144.3
+    ],
+    [
+     -30.0,
+     111.3
+    ],
+    [
+     -25.0,
+     86.6
+    ],
+    [
+     -20.0,
+     67.8
+    ],
+    [
+     -15.0,
+     53.46
+    ],
+    [
+     -10.0,
+     42.45
+    ],
+    [
+     -5.0,
+     33.93
+    ],
+    [
+     0.0,
+     27.28
+    ],
+    [
+     5.0,
+     22.07
+    ],
+    [
+     10.0,
+     17.96
+    ],
+    [
+     15.0,
+     14.7
+    ],
+    [
+     20.0,
+     12.09
+    ],
+    [
+     25.0,
+     10.0
+    ],
+    [
+     30.0,
+     8.31
+    ],
+    [
+     35.0,
+     6.94
+    ],
+    [
+     40.0,
+     5.826
+    ],
+    [
+     45.0,
+     4.911
+    ],
+    [
+     50.0,
+     4.158
+    ],
+    [
+     55.0,
+     3.536
+    ],
+    [
+     60.0,
+     3.019
+    ],
+    [
+     65.0,
+     2.588
+    ],
+    [
+     70.0,
+     2.227
+    ],
+    [
+     75.0,
+     1.924
+    ],
+    [
+     80.0,
+     1.668
+    ],
+    [
+     85.0,
+     1.451
+    ],
+    [
+     90.0,
+     1.267
+    ],
+    [
+     95.0,
+     1.11
+    ],
+    [
+     100.0,
+     0.975
+    ],
+    [
+     105.0,
+     0.86
+    ],
+    [
+     110.0,
+     0.76
+    ],
+    [
+     115.0,
+     0.674
+    ],
+    [
+     120.0,
+     0.599
+    ],
+    [
+     125.0,
+     0.534
+    ],
+    [
+     130.0,
+     0.478
+    ],
+    [
+     135.0,
+     0.428
+    ],
+    [
+     140.0,
+     0.385
+    ],
+    [
+     145.0,
+     0.346
+    ],
+    [
+     150.0,
+     0.313
+    ]
+   ],
+   "cond": "zero power, centre value",
+   "method": "table",
+   "loc": "p. 1 resistance-temperature table",
+   "src": "ds"
+  }
+ },
+ "gaps": [
+  {
+   "key": "b25_50_K",
+   "reason": "The sheet gives B between 25 and 85 C only."
+  },
+  {
+   "key": "dissipation_mW_K",
+   "reason": "The sheet gives no dissipation constant."
+  },
+  {
+   "key": "time_constant_s",
+   "reason": "The sheet gives no time constant."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

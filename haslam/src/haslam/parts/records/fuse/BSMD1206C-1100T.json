@@ -1,0 +1,133 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BSMD1206C-1100T",
+ "manufacturer": "BHFUSE",
+ "class": "fuse",
+ "status": "research record",
+ "summary": "BSMD1206C-1100T: fuse, time lag, ceramic chip, 1 A, 72 V, 1206.",
+ "family": "BHFUSE BSMD1206CT, 1206 time lag chip fuse",
+ "variants": [
+  {
+   "mpn": "BSMD1206C-1100T",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/86a95d06fffe79299a74f0d60816952e.pdf?productCode=C41367222",
+   "revision": "Revision 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "664c66ddf6316ab22bec4d4d0b73b9d0342324f35ccc9fcadf79c014a3e319e5",
+   "note": "copy of the maker's sheet kept by LCSC under C41367222"
+  }
+ ],
+ "package": {
+  "name": "1206",
+  "body_mm": [
+   3.4,
+   1.8,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.52,
+    0,
+    1.52,
+    2.03
+   ],
+   [
+    2,
+    1.52,
+    0,
+    1.52,
+    2.03
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 3 recommended pads, length, width and gap 1.52 2.03 1.52 mm; largest body"
+ },
+ "params": {
+  "rated_current_A": {
+   "typ": 1.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rated_V": {
+   "max": 72.0,
+   "cond": "DC",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "breaking_A": {
+   "max": 50.0,
+   "cond": "DC, 72 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "resistance_mohm": {
+   "typ": 441.0,
+   "cond": "cold, at a tenth of the rated current or less, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "drop_mV": {
+   "typ": 457.0,
+   "cond": "at the rated current",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "i2t_A2s": {
+   "typ": 0.12,
+   "cond": "melting, at 10 times the rated current",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "open_at_pct": {
+   "typ": 250.0,
+   "cond": "percent of the rated current, opens within open_s",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "open_s": {
+   "max": 60.0,
+   "cond": "at open_at_pct, longest, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 150.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "time_vs_current",
+   "reason": "The figure is a picture without lines to read."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

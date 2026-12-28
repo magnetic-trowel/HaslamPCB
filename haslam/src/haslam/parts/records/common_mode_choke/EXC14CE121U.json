@@ -1,0 +1,623 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "EXC14CE121U",
+ "manufacturer": "Panasonic",
+ "class": "common_mode_choke",
+ "status": "research record",
+ "summary": "Common-mode choke, two equal windings, multilayer chip, ferrite, for high-speed differential data lines (EXC14CE), turns 1:1, 120 ohm at 100 MHz, 3800 mohm each winding, 0.1 A.",
+ "family": "Panasonic EXC14CE, multilayer chip, ferrite, for high-speed differential data lines",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9b3ecf96d57bb92f19035298b35f4352.pdf?productCode=C178761",
+   "revision": "04 Jun. 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "1d844e04e4f10a8597e955e16c0656d1e68dd0326f4ee385922eba54563d7689",
+   "note": "copy of the maker's sheet kept by LCSC under C178761"
+  }
+ ],
+ "package": {
+  "name": "0302 (0.85 x 0.65 mm, EXC14CE)",
+  "body_mm": [
+   0.85,
+   0.65,
+   0.5
+  ],
+  "lands_mm": [
+   [
+    "4",
+    -0.25,
+    -0.3,
+    0.3,
+    0.3
+   ],
+   [
+    "3",
+    0.25,
+    -0.3,
+    0.3,
+    0.3
+   ],
+   [
+    "2",
+    0.25,
+    0.3,
+    0.3,
+    0.3
+   ],
+   [
+    "1",
+    -0.25,
+    0.3,
+    0.3,
+    0.3
+   ]
+  ],
+  "pins": {
+   "1": "n1 start",
+   "2": "n2 start",
+   "3": "n2 end",
+   "4": "n1 end"
+  },
+  "src": "ds",
+  "loc": "p. 14 drawing: 0.85 +-0.05 x 0.65 +-0.05 mm, height 0.45 +-0.05 mm (body_mm holds the maximum); p. 40 land pattern: 0.80 to 1.00 x 0.80 mm over all, pads 0.25 to 0.35 mm long and 0.30 mm wide, middle of the ranges; pins as in the circuit configuration"
+ },
+ "windings": {
+  "rows": [
+   [
+    "n1",
+    "1",
+    "4",
+    1
+   ],
+   [
+    "n2",
+    "2",
+    "3",
+    1
+   ]
+  ],
+  "measured": [
+   "n1"
+  ],
+  "dots": "by function",
+  "loc": "p. 14 circuit configuration: 1 to 4 and 2 to 3, \"No Polarity\"; the two run side by side, so 1 and 2 are the starts for common-mode current",
+  "src": "ds"
+ },
+ "params": {
+  "dcr_mohm": {
+   "max": 3800.0,
+   "cond": "each winding",
+   "src": "ds",
+   "loc": "p. 15 table, row EXC14CE121U"
+  },
+  "rated_current_A": {
+   "max": 0.1,
+   "cond": "DC",
+   "src": "ds",
+   "loc": "p. 15 table, row EXC14CE121U"
+  },
+  "rated_V": {
+   "max": 5.0,
+   "cond": "Vdc",
+   "src": "ds",
+   "loc": "p. 15 table, row EXC14CE121U"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "category temperature",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "common_mode_impedance_100MHz_ohm": {
+   "typ": 120.0,
+   "cond": "100 MHz",
+   "src": "ds",
+   "loc": "p. 15 table, row EXC14CE121U"
+  },
+  "common_mode_impedance_100MHz_tolerance_pct": {
+   "min": -20.0,
+   "max": 20.0,
+   "cond": "100 MHz",
+   "src": "ds",
+   "loc": "p. 15 table, row EXC14CE121U"
+  },
+  "differential_mode_impedance_100MHz_ohm": {
+   "max": 20.0,
+   "cond": "100 MHz",
+   "src": "ds",
+   "loc": "p. 15 table, row EXC14CE121U"
+  }
+ },
+ "curves": {
+  "common_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "common_mode_impedance_ohm",
+   "points": [
+    [
+     1.0,
+     2.28
+    ],
+    [
+     1.4401,
+     2.93
+    ],
+    [
+     1.6809,
+     3.295
+    ],
+    [
+     1.7377,
+     3.407
+    ],
+    [
+     2.3159,
+     4.306
+    ],
+    [
+     2.7032,
+     5.006
+    ],
+    [
+     3.1902,
+     5.771
+    ],
+    [
+     3.2979,
+     6.017
+    ],
+    [
+     4.0234,
+     7.235
+    ],
+    [
+     4.3954,
+     7.8
+    ],
+    [
+     5.3623,
+     9.456
+    ],
+    [
+     5.5434,
+     9.859
+    ],
+    [
+     6.7778,
+     11.85
+    ],
+    [
+     7.0686,
+     12.46
+    ],
+    [
+     8.6237,
+     15.11
+    ],
+    [
+     9.0135,
+     15.62
+    ],
+    [
+     11.882,
+     20.42
+    ],
+    [
+     15.151,
+     25.6
+    ],
+    [
+     15.836,
+     26.47
+    ],
+    [
+     18.484,
+     30.77
+    ],
+    [
+     22.55,
+     36.68
+    ],
+    [
+     26.618,
+     42.29
+    ],
+    [
+     28.754,
+     45.6
+    ],
+    [
+     35.08,
+     54.37
+    ],
+    [
+     36.666,
+     56.21
+    ],
+    [
+     48.333,
+     72.24
+    ],
+    [
+     57.04,
+     82.6
+    ],
+    [
+     66.593,
+     95.24
+    ],
+    [
+     81.243,
+     113.5
+    ],
+    [
+     111.94,
+     148.4
+    ],
+    [
+     122.26,
+     158.7
+    ],
+    [
+     136.56,
+     175.4
+    ],
+    [
+     149.15,
+     186.0
+    ],
+    [
+     188.11,
+     227.4
+    ],
+    [
+     232.08,
+     266.6
+    ],
+    [
+     239.92,
+     275.6
+    ],
+    [
+     292.7,
+     323.2
+    ],
+    [
+     357.09,
+     375.7
+    ],
+    [
+     403.19,
+     405.0
+    ],
+    [
+     491.89,
+     440.4
+    ],
+    [
+     555.51,
+     447.9
+    ],
+    [
+     655.58,
+     433.1
+    ],
+    [
+     799.98,
+     385.3
+    ],
+    [
+     835.96,
+     372.6
+    ],
+    [
+     1054.3,
+     299.7
+    ],
+    [
+     1151.8,
+     278.0
+    ],
+    [
+     1286.2,
+     245.2
+    ],
+    [
+     1518.3,
+     210.9
+    ],
+    [
+     1772.2,
+     184.4
+    ],
+    [
+     2001.4,
+     168.2
+    ],
+    [
+     2284.9,
+     155.1
+    ],
+    [
+     2310.3,
+     154.1
+    ],
+    [
+     2881.5,
+     139.9
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 15 figure of impedance against frequency, EXC14CE121U",
+   "uncertainty": "read from the vector drawing to 0.5% of the frame height, 3.4% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  },
+  "differential_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "differential_mode_impedance_ohm",
+   "points": [
+    [
+     1.0,
+     4.801
+    ],
+    [
+     6.0559,
+     4.882
+    ],
+    [
+     7.3881,
+     4.924
+    ],
+    [
+     13.415,
+     5.176
+    ],
+    [
+     15.836,
+     5.308
+    ],
+    [
+     20.874,
+     5.628
+    ],
+    [
+     23.569,
+     5.82
+    ],
+    [
+     26.612,
+     6.069
+    ],
+    [
+     33.941,
+     6.709
+    ],
+    [
+     36.666,
+     6.938
+    ],
+    [
+     46.754,
+     7.932
+    ],
+    [
+     57.04,
+     8.993
+    ],
+    [
+     58.966,
+     9.298
+    ],
+    [
+     74.717,
+     11.03
+    ],
+    [
+     81.243,
+     11.85
+    ],
+    [
+     95.878,
+     13.44
+    ],
+    [
+     111.94,
+     15.49
+    ],
+    [
+     122.26,
+     16.57
+    ],
+    [
+     136.56,
+     18.47
+    ],
+    [
+     161.16,
+     21.3
+    ],
+    [
+     205.5,
+     26.69
+    ],
+    [
+     212.44,
+     27.83
+    ],
+    [
+     283.14,
+     36.38
+    ],
+    [
+     295.3,
+     38.25
+    ],
+    [
+     319.69,
+     40.9
+    ],
+    [
+     357.09,
+     46.37
+    ],
+    [
+     440.47,
+     57.15
+    ],
+    [
+     491.89,
+     65.35
+    ],
+    [
+     537.37,
+     71.65
+    ],
+    [
+     606.87,
+     82.6
+    ],
+    [
+     655.58,
+     91.32
+    ],
+    [
+     677.72,
+     96.83
+    ],
+    [
+     740.38,
+     108.0
+    ],
+    [
+     835.96,
+     129.8
+    ],
+    [
+     903.26,
+     148.4
+    ],
+    [
+     1020.1,
+     187.6
+    ],
+    [
+     1151.8,
+     251.4
+    ],
+    [
+     1190.7,
+     282.6
+    ],
+    [
+     1244.5,
+     317.8
+    ],
+    [
+     1286.2,
+     366.4
+    ],
+    [
+     1380.6,
+     462.3
+    ],
+    [
+     1405.2,
+     491.0
+    ],
+    [
+     1452.6,
+     566.1
+    ],
+    [
+     1518.3,
+     625.9
+    ],
+    [
+     1586.9,
+     647.1
+    ],
+    [
+     1640.5,
+     610.3
+    ],
+    [
+     1714.3,
+     525.0
+    ],
+    [
+     1772.2,
+     444.1
+    ],
+    [
+     1864.7,
+     366.2
+    ],
+    [
+     1936.0,
+     317.8
+    ],
+    [
+     2001.4,
+     273.4
+    ],
+    [
+     2072.1,
+     244.4
+    ],
+    [
+     2259.8,
+     182.9
+    ],
+    [
+     2361.9,
+     162.7
+    ],
+    [
+     2441.7,
+     143.5
+    ],
+    [
+     2756.9,
+     104.4
+    ],
+    [
+     2881.5,
+     92.87
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 15 figure of impedance against frequency, EXC14CE121U, normal mode",
+   "uncertainty": "read from the vector drawing to 0.5% of the frame height, 3.4% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  }
+ },
+ "notes": [
+  "The table gives the DC resistance without saying of what; read as that of each winding, an assumption.",
+  "The sheet gives the pin numbers for reference only; the part is symmetrical and has no polarity."
+ ],
+ "gaps": [
+  {
+   "key": "common_mode_inductance_uH",
+   "reason": "The data sheet gives the impedance only."
+  },
+  {
+   "key": "leakage_inductance_uH",
+   "reason": "The data sheet gives no leakage (stray) inductance."
+  },
+  {
+   "key": "isolation_kV",
+   "reason": "The data sheet gives no withstanding voltage."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

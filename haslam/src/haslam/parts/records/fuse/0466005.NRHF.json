@@ -1,0 +1,291 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "0466005.NRHF",
+ "manufacturer": "Littelfuse",
+ "class": "fuse",
+ "status": "research record",
+ "summary": "0466005.NRHF: fuse, very fast acting, thin film chip, 5 A, 32 V, 1206.",
+ "family": "Littelfuse 466, 1206 very fast acting thin film fuse",
+ "variants": [
+  {
+   "mpn": "0466001.NRHF",
+   "note": "own record"
+  },
+  {
+   "mpn": "0466002.NRHF",
+   "note": "own record"
+  },
+  {
+   "mpn": "0466005.NRHF",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6219a627c4d940b38430cad44a96cd77.pdf?productCode=C3105",
+   "revision": "July 7, 2009",
+   "retrieved": "2026-12-25",
+   "sha256": "33f71340c39d8991607a0be589732a29bb11fbfcae8565bc52f849703dfb0276",
+   "note": "copy of the maker's sheet kept by LCSC under C3105"
+  }
+ ],
+ "package": {
+  "name": "1206",
+  "body_mm": [
+   3.302,
+   1.651,
+   0.66
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.33,
+    0,
+    1.14,
+    2.03
+   ],
+   [
+    2,
+    1.33,
+    0,
+    1.14,
+    2.03
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre. Pads for reflow; the sheet has others for wave soldering.",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 3 recommended pads, length, width and gap 1.14 2.03 1.52 mm; largest body"
+ },
+ "params": {
+  "rated_current_A": {
+   "typ": 5.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "rated_V": {
+   "max": 32.0,
+   "cond": "DC and AC",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "breaking_A": {
+   "max": 50.0,
+   "cond": "DC, 32 V and AC",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "resistance_mohm": {
+   "typ": 11.0,
+   "cond": "cold, at a tenth of the rated current or less, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "drop_mV": {
+   "typ": 73.75,
+   "cond": "at the rated current",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "i2t_A2s": {
+   "typ": 1.6,
+   "cond": "melting, nominal",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "open_at_pct": {
+   "typ": 200.0,
+   "cond": "percent of the rated current, opens within open_s",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "open_s": {
+   "max": 5.0,
+   "cond": "at open_at_pct, longest, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -55,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 product characteristics, read from the rendered page, its text layer is garbled",
+   "method": "table"
+  },
+  "temperature_max_C": {
+   "max": 90,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 product characteristics, read from the rendered page, its text layer is garbled",
+   "method": "table"
+  }
+ },
+ "curves": {
+  "time_vs_current": {
+   "x": "I_A",
+   "y": "time_s",
+   "points": [
+    [
+     8.983,
+     98.13
+    ],
+    [
+     9.055,
+     84.38
+    ],
+    [
+     9.25,
+     56.29
+    ],
+    [
+     9.535,
+     31.32
+    ],
+    [
+     9.876,
+     15.62
+    ],
+    [
+     10.24,
+     7.511
+    ],
+    [
+     10.57,
+     3.742
+    ],
+    [
+     10.83,
+     2.077
+    ],
+    [
+     10.97,
+     1.38
+    ],
+    [
+     11.08,
+     1.008
+    ],
+    [
+     11.29,
+     0.715
+    ],
+    [
+     11.59,
+     0.4991
+    ],
+    [
+     11.96,
+     0.348
+    ],
+    [
+     12.38,
+     0.2458
+    ],
+    [
+     12.83,
+     0.1785
+    ],
+    [
+     13.28,
+     0.1351
+    ],
+    [
+     13.72,
+     0.1082
+    ],
+    [
+     14.27,
+     0.08594
+    ],
+    [
+     15.09,
+     0.06396
+    ],
+    [
+     16.15,
+     0.04564
+    ],
+    [
+     17.41,
+     0.03195
+    ],
+    [
+     18.82,
+     0.02246
+    ],
+    [
+     20.33,
+     0.01622
+    ],
+    [
+     21.84,
+     0.01232
+    ],
+    [
+     23.22,
+     0.01007
+    ],
+    [
+     26.06,
+     0.007213
+    ],
+    [
+     29.29,
+     0.005099
+    ],
+    [
+     30.94,
+     0.004324
+    ],
+    [
+     33.96,
+     0.003245
+    ],
+    [
+     36.52,
+     0.002571
+    ],
+    [
+     38.41,
+     0.002197
+    ],
+    [
+     43.17,
+     0.001536
+    ],
+    [
+     45.64,
+     0.001298
+    ],
+    [
+     49.94,
+     0.000989
+    ]
+   ],
+   "cond": "average, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Average Time Current Curves",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "notes": [
+  "The average curve opens after 12 s at twice the rated current, the table of the sheet says 5 s at most."
+ ],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}
