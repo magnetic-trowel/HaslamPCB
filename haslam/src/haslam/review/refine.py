@@ -83,36 +83,58 @@ def _requests(snapshot, edit, allowed, compact, changes):
             yield t,width
 
 
-def _allocate(board, candidates, changes):
+def _allocate(board, candidates, changes, *, added=False):
     """Share available space using a separable local loss estimate.
 
     Each pair of parallel or crossing centerlines imposes an upper bound on
     the sum of the two widths. At fixed split, minimizing p_i*w_i/new_i +
     p_j*w_j/new_j gives widths in proportion to sqrt(p*w). Pair projections
     shrink only. Restore slack left by later conflicts in marginal-loss order.
+    New tracks have no measured branch current yet. Share space in the
+    requested ratio, subject to process minimums and the individual caps.
     The exact sheet solve after refill decides whether the joint edit helped.
     """
     answer={}
     for layer,items in candidates.items():
+        if added:
+            items=sorted(items,key=lambda r:(r[0].net,min(r[0].start,r[0].end),
+                                             max(r[0].start,r[0].end),r[1],r[2]))
         spines=[sh.LineString((t.start,t.end)) for t,_,_ in items]
         radius=[width/2 for _,width,_ in items]
         gap=[_clearance(board,t.net) for t,_,_ in items]
         bounds=[2*r for r in radius]
         lower=[t.width for t,_,_ in items]
-        scores=[math.sqrt(max(0.,p)*t.width) for t,_,p in items]
+        scores=[p if added else math.sqrt(max(0.,p)*t.width) for t,_,p in items]
         original=list(bounds)
         tree=sh.STRtree(spines)
         edges=[]
+        omit=set()
         reach=max(radius)+max(gap)+2e-6
         for i,line in enumerate(spines):
             for j in sorted(tree.query(line,predicate="dwithin",distance=radius[i]+reach)):
                 if i>=j or items[i][0].net==items[j][0].net:
                     continue
-                cap=2*(line.distance(spines[j])-max(gap[i],gap[j])-2e-6)
+                distance=line.distance(spines[j])
+                clearance=max(gap[i],gap[j])
+                cap=2*(distance-clearance-2e-6)
                 if bounds[i]+bounds[j]>cap:
+                    if added:
+                        # Omit an irreconcilable pair, never silently choose
+                        # which new endpoint or path the designer can lose.
+                        feasible=cap>=lower[i]+lower[j]
+                        if not feasible:
+                            omit.update((i,int(j)))
+                        changes.append(dict(kind="tracks",
+                            indices=[int(items[n][0].uuid) for n in (i,j)],
+                            nets=[items[n][0].net for n in (i,j)], layer=items[i][0].layer,
+                            reason="share width" if feasible else "reroute both, no room at process minimum",
+                            center_distance_mm=distance,clearance_mm=clearance,
+                            max_sum_mm=2*(distance-clearance),requested_sum_mm=items[i][2]+items[j][2]))
                     edges.append((i,int(j),max(cap,lower[i]+lower[j])))
         adjacent=defaultdict(list)
         for i,j,cap in edges:
+            if i in omit or j in omit:
+                continue
             adjacent[i].append((j,cap))
             adjacent[j].append((i,cap))
             if bounds[i]+bounds[j]<=cap:
@@ -125,11 +147,14 @@ def _allocate(board, candidates, changes):
         for i in sorted(adjacent,key=lambda k:-scores[k]/bounds[k]):
             bounds[i]=min(original[i],min(cap-bounds[j] for j,cap in adjacent[i]))
         for i,(t,target,_) in enumerate(items):
+            if i in omit:
+                continue
             width=math.floor(bounds[i]*_GRID+1e-8)/_GRID
             if width<target-1e-8:
-                changes.append(dict(uuid=t.uuid,reason="space shared with another requested rail",
+                tag=dict(kind="tracks",index=int(t.uuid)) if added else dict(uuid=t.uuid)
+                changes.append(dict(tag,reason="space shared with another requested rail",
                                     target_mm=target,alternative_mm=max(width,t.width)))
-            if width>t.width:
+            if added or width>t.width:
                 answer[t.uuid]=width
     return answer
 
@@ -167,6 +192,8 @@ def _additions(snapshot,req,allowed,compact,widths,changes,space):
         if t.uuid in widths:
             reserve(replace(t,width=widths[t.uuid]))
     additions=defaultdict(list)
+    waiting=defaultdict(list)
+    pending={}
     for kind in ("tracks","pours","vias"):
         items=req.get(kind,[])
         if not isinstance(items,list):
@@ -212,8 +239,13 @@ def _additions(snapshot,req,allowed,compact,widths,changes,space):
                         raise ValueError("no room at process minimum")
                     if width<requested-1e-7:
                         changes.append(dict(tag,reason="limited room",by=blocker,alternative_mm=width))
-                    reserve(replace(t,width=width))
-                    additions[kind].append(dict(r,start=a,end=c,width=width))
+                    # Delay reservation until every new spine has an
+                    # independent cap. A wide first request must not starve
+                    # the next rail just because it appears earlier in JSON.
+                    floor=max(1,math.ceil(b.rules.track_min*_GRID-1e-8))/_GRID
+                    t=replace(t,uuid=str(index),width=floor)
+                    waiting[layer].append((t,width,requested))
+                    pending[t.uuid]=t
                 else:
                     if set(r)!={"net","layer","ring"} or not isinstance(r["ring"],list) or not 3<=len(r["ring"])<=513:
                         raise ValueError("expected pour ring")
@@ -231,6 +263,14 @@ def _additions(snapshot,req,allowed,compact,widths,changes,space):
                     additions[kind].append(dict(r,ring=cleaned))
             except (ValueError,sh.errors.GEOSException) as exc:
                 changes.append(dict(tag,reason=str(exc)))
+        if kind=="tracks":
+            answer=_allocate(b,waiting,changes,added=True)
+            for uid,t in pending.items():
+                if uid not in answer:
+                    continue
+                width=answer[uid]
+                reserve(replace(t,width=width))
+                additions[kind].append(dict(net=t.net,layer=t.layer,start=t.start,end=t.end,width=width))
     return dict(additions)
 
 

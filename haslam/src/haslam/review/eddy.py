@@ -203,6 +203,25 @@ def _aggregate(xyz, flow, cols, n, m, pitch, limit):
     np.divide(.1,kernel,out=kernel)
     return kernel, b, currents, h
 
+def _barrels(assemblies, bounds, alive, dc, modes):
+    """Map only physical barrel rows of the energy basis back to amperes."""
+    rows = []
+    for i, (_, (_, mesh, _)) in enumerate(assemblies):
+        pieces = mesh[3]
+        # _leg appends one row per barrel after all in-plane components.
+        for j, (_, _, area, length, x, y, layer) in enumerate(pieces):
+            k = bounds[i+1] - len(pieces) + j
+            if not alive[k]:
+                continue
+            root = math.sqrt(area/(length*RHO_CU_OHM_MM))
+            signals = [float(dc[k]*root)]
+            if modes is not None:
+                basis, rotation = modes
+                signals.extend(((basis[k] @ rotation)*root).tolist())
+            rows.append((i,x,y,layer,signals))
+    return rows
+
+
 def reduce_loop(assemblies, moments, pitch, *, passive=(), order=12, limit=960):
     """Make a passive rational one-port. Return the dissipation partition per leg."""
     n = 0
@@ -265,6 +284,7 @@ def reduce_loop(assemblies, moments, pitch, *, passive=(), order=12, limit=960):
     model = dict(order=len(flux), dc_nH=base, patches=len(k), patch_mm=h, kcl_residual=residual,
                  passive_nets=list(passive),local_model="continuous normal flux, triangle self correction")
     if not flux:
+        model["barrels"] = _barrels(assemblies,bounds,alive,dc,None)
         return model
     if not math.isfinite(base) or not base > 0 or not residual < 1.e-5:
         raise ValueError("unresolved circulation conservation")
@@ -287,10 +307,31 @@ def reduce_loop(assemblies, moments, pitch, *, passive=(), order=12, limit=960):
         leg = q[start:end,:len(flux)]
         leg_weights.append((rot.T @ (leg.T @ leg) @ rot).tolist())
     return dict(model, eigen_ns=eig.tolist(), coupling=coupling.tolist(), legs=leg_weights,
+                barrels=_barrels(assemblies,bounds,alive,dc,(basis,rot)),
                 high_frequency_nH=magnetic_min)
 
 
-def redistribution(model, f, harmonic_energy, factors):
+def _currents(barrels, energy, modes):
+    """AC RMS per unit step over the resolved harmonics, including phase.
+
+    The physical current is the linear combination *before* squaring.
+    Keep the real transport/circulation cross term at each conductor.
+    A thin QR avoids a large frequency by via array and cancellation in
+    the squared response of nearly idle parallel paths.
+    """
+    if not barrels:
+        return []
+    coefficients = np.asarray([row[-1] for row in barrels])
+    waves = np.column_stack((np.ones(len(energy)),modes))
+    weighted = waves*np.sqrt(energy[:,None])
+    factor = np.linalg.qr(np.vstack((weighted.real,weighted.imag)),mode="r")
+    rms = np.linalg.norm(factor @ coefficients.T,axis=0)
+    if not np.isfinite(rms).all():
+        raise ValueError("nonfinite via current")
+    return [(*row[:-1],float(a)) for row,a in zip(barrels,rms,strict=True)]
+
+
+def redistribution(model, f, harmonic_energy, factors, *, currents=None):
     """Dissipation above the least-loss transport current, for unit step.
 
     Project the thickness correction onto a common effective sheet factor.
@@ -299,6 +340,9 @@ def redistribution(model, f, harmonic_energy, factors):
     the terminal inductance at the carrier (excludes series slab reactance).
     """
     if not model["order"]:
+        if currents is not None:
+            currents.extend(_currents(model.get("barrels",()),harmonic_energy,
+                                      np.empty((len(harmonic_energy),0))))
         return [], model["dc_nH"]
     lam = np.array(model["eigen_ns"])
     n = np.arange(1, len(harmonic_energy)+1)
@@ -306,6 +350,8 @@ def redistribution(model, f, harmonic_energy, factors):
     z = 1j*omega*lam[None,:]+factors[:,None]
     coupling = np.asarray(model["coupling"])
     a = -1j*omega*coupling[None,:]/z
+    if currents is not None:
+        currents.extend(_currents(model.get("barrels",()),harmonic_energy,a))
     weighted = a*np.sqrt(harmonic_energy*factors.real)[:,None]
     gram = (weighted.T.conj() @ weighted).real
     terms = np.einsum("ij,kij->k",gram,model["legs"])

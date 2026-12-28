@@ -134,7 +134,12 @@ def pulse(legs, corner, thickness, model=None):
     induced = {}
     if model:
         from .eddy import redistribution
-        extras, inductance = redistribution(model, f, energy, effective)
+        currents = []
+        extras, inductance = redistribution(model, f, energy, effective, currents=currents)
+        if currents:
+            names = [leg["net"] for leg in legs] + list(model.get("passive_nets",()))
+            diagnostics["via_ac_rms_A"] = [(names[i], x, y, layer, step*rms)
+                                           for i,x,y,layer,rms in currents]
         diagnostics.update(carrier_nH=inductance)
         if extras:
             for net,extra in zip(model.get("passive_nets",[]),extras[len(parts):],strict=True):
@@ -292,6 +297,32 @@ def _layout_case(reading,operating):
                                      for name,item in reading["corners"].items()})
 
 
+def _transitions(report, case, fine):
+    """Loaded barrel sections in the measured copy, without assuming parallel paths."""
+    edges = case.get("via_ac_rms_A", ())
+    if not edges:
+        return {}
+    dc = {}
+    for net, original in report.get("results",{}).items():
+        measurement = original.get("refinement",{}) if fine else original
+        for x,y,l,amps,_ in measurement.get("vias",()):
+            key = net,x,y,l
+            dc[key] = amps if key not in dc else None
+    rows = []
+    for n,x,y,l,a in edges:
+        mean = dc.get((n,x,y,l))
+        amplitude = math.hypot(mean,a) if mean is not None else a
+        rows.append((amplitude,dict(net=n,xy_mm=[x,y],layer=l,
+            mean_A=float(f"{mean:.5g}") if mean is not None else None,
+            pulse_rms_A=float(f"{a:.5g}"))))
+    rows.sort(key=lambda r:-r[0])
+    shown = rows if len(rows)<=4 else [*rows[:3],rows[-1]]
+    return dict(via_sections=dict(count=len(rows),mesh="second" if fine else "first",
+        examples=[entry for _,entry in shown],
+        scope="Largest and smallest modeled sections by RMS. Signed mean toward increasing stack depth. "
+              "AC only over resolved harmonics of this drive. Missing mean unknown. Check actual paths."))
+
+
 def capture(report):
     """Retain post-refill evidence, not the geometry arrays or modal bases."""
     out = {}
@@ -301,6 +332,7 @@ def capture(report):
             continue
         op = reading["corners"][obs["operating"]]
         fields = out[net] = _layout_case(reading,obs["operating"])
+        fields.update(_transitions(report,op,True))
         if "injected_A" in op:
             fields["clamped_uA"] = {n:{k:float(f"{a*1e6:.5g}") for k,a in row.items()}
                                     for n,row in op["injected_A"].items()}
@@ -385,6 +417,7 @@ def brief(report):
                       costliest_pulse_leg=_leg(sample),
                       sensitivity_uW={k:uw(v["switching_W"]) for k,v in value["corners"].items()})
         fields["mesh"] = "second" if value is fine else "first"
+        fields.update(_transitions(report,sample,value is fine))
         if sample.get("induced_W"):
             fields["induced_uW"] = {k:uw(w) for k,w in sample["induced_W"].items()}
         if "corners" in fine:

@@ -75,6 +75,8 @@ def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False
                                              drop_V=fine["drop_V"], loss_W=fine["loss_W"],
                                              delta_V=fine["drop_V"]-row["drop_V"],
                                              delta_W=fine["loss_W"]-row["loss_W"])
+                    if fine.get("vias"):
+                        row["refinement"]["vias"] = fine["vias"]
                     if taps and net in taps:
                         row["refinement"]["pad_V"] = {k:v for k,v in fine["pad_V"].items() if k in taps[net]}
                         if fine.get("ideal_pad_groups"):
