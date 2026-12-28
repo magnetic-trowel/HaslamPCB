@@ -1,0 +1,71 @@
+{
+ "slug": "barkhausen-grinding-burn-checker",
+ "title": "Barkhausen noise board for spotting grinding burn",
+ "domain": "sensors-specialty",
+ "idea_id": "sensors-specialty-09",
+ "length_band": "medium",
+ "summary": "Bench board that drives a magnetising yoke at up to 1.5 A and records a microvolt 20-500 kHz Barkhausen signal from the same probe over USB.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://mdpi.com/1996-1944/16/5/2127",
+   "what": "Grinding burn on ball screw shafts: excitation below 50 Hz, band-pass centred at 150 kHz, U-yoke, pickup coil and Hall sensor, use of envelope"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Barkhausen_effect",
+   "what": "Origin of the noise and its use"
+  },
+  {
+   "url": "https://arxiv.org/pdf/2401.15580",
+   "what": "Homemade demonstration kit with 300-turn pickup coil and amplifier"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "microvolt",
+  "inductive-load",
+  "emi-sensitive",
+  "high-speed-adc",
+  "thermal"
+ ],
+ "distinct_because": "A clean ampere-level current drive into a variable inductive load and a microvolt wideband receiver share one probe and one iron core.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 4,
+ "voltages": "24 V in; analog rails, 5 V, 3.3 V",
+ "max_current_A": 2.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Yoke driver has no switching residue in 20-500 kHz and no crossover step: linear with real standing current, or switching far out of band with proven filtering",
+  "Current loop stable from 4 to 15 mH, with safe behaviour on open circuit and flyback energy handled",
+  "Compliance of about 15 V peak at the load at 100 Hz, so a bridged stage or bipolar rail from 24 V",
+  "Output stage and heatsinking sized for near-total supply power dissipated in the devices, at the 30 % duty, plus overtemperature protection",
+  "First stage about 2 nV/rtHz or better with low current noise (well under 1 pA/rtHz), with low-frequency magnetising pickup removed before high gain",
+  "On-board converters and the brick's ripple filtered out of the 20-500 kHz band",
+  "Anti-alias filtering for 2.5 MS/s and simultaneous current and Hall sampling",
+  "Buffer memory or USB rate that moves 5 MB within 3 s",
+  "Coil and cable resonance near 360 kHz handled (damping or correction) without its noise breaking the 3 uV limit"
+ ],
+ "traps": [
+  "Class-D drive",
+  "Crossover distortion that repeats each cycle like the signal",
+  "USB full speed without compression or buffering: 5 MB takes about 5 s",
+  "Heatsink sized for the I2R of the load only",
+  "Choosing the first stage on voltage noise alone: current noise into the 1 mH coil (3 kohm at 500 kHz) breaks the 3 uV limit"
+ ],
+ "left_open": [
+  "amplifier topology and supply split",
+  "USB speed and MCU or converter choice",
+  "USB isolation or other answer to the earthed shaft",
+  "probe connector type",
+  "gain steps and analog filter order"
+ ],
+ "arithmetic": [
+  "Peak yoke voltage at 100 Hz, 15 mH, 1.5 A: 14.1 V reactive, 4.5 V resistive, 14.8 V total",
+  "Bridged linear on 24 V: average supply current 0.955 A = 22.9 W, load takes 1.06^2 x 3 = 3.4 W, so 19.5 W in the amplifier during a burst, about 5.9 W average at 30 % duty",
+  "3 uV over 480 kHz (693 rtHz) = 4.3 nV/rtHz total; 150 ohm coil contributes 1.6 nV/rtHz = 1.1 uV",
+  "2.5 MS/s x 2 bytes = 5 MB per second of record; in 3 s = 1.7 MB/s, above full-speed USB payload of about 1 MB/s",
+  "1.5 A peak from a 2.5 A brick leaves 1 A for electronics",
+  "1 mH with 200 pF resonates near 356 kHz, inside the band. Modelled 20-500 kHz input noise: 10 kohm damping, 1.5 nV/rtHz and 0.1 pA/rtHz gives 2.1 uV; 3 kohm damping gives 3.4 uV; 1 nV/rtHz with 2 pA/rtHz gives 3.3 uV"
+ ]
+}

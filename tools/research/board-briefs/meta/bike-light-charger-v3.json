@@ -1,0 +1,98 @@
+{
+ "domain": "families",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://downloads.cree-led.com/files/ds/x/XLamp-XPG3.pdf",
+   "what": "3 V class white emitter: 164-180 lm min at 350 mA, about 2.87 V at 1 A and 85 C, 2 A maximum"
+  },
+  {
+   "url": "https://www.bikeforums.net/electronics-lighting-gadgets/968110-led-lights-vs-cateye-micro-wireless-computer.html",
+   "what": "search result: riders report LED lights disturbing wireless cycle computers, often in flash or low modes"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Hub_dynamo",
+   "what": "most hub dynamos are AC, 3 W at 6 V; rated efficiency point about 15 km/h"
+  },
+  {
+   "url": "https://rad-forum.de/topics/1432167/Re_Dynamo_Voltage_possible_Hazard",
+   "what": "forum thread, opened: dynamo is about a 500 mA constant-current source; unloaded voltage roughly 1 V per km/h (rule of thumb)"
+  },
+  {
+   "url": "https://nabendynamo.de/wp-content/uploads/2018/05/SON_Brochure_HubDynamos.pdf",
+   "what": "6 V 3 W nominal reached at about 15 km/h in large wheels; more than 3 W at higher speed"
+  }
+ ],
+ "challenges": [
+  "battery-charging",
+  "led-high-power",
+  "energy-harvesting",
+  "surge-esd",
+  "thermal",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A half-amp AC current source that climbs to about 70 V when unloaded must share a small board with USB-C charging, with its winding possibly tied to the metal case.",
+ "size_class": "M",
+ "est_parts": 78,
+ "est_layers": 4,
+ "voltages": "5 V USB in; 6 V AC dynamo, about 70 V peak unloaded; 3.0-4.2 V cell; about 2.9 V LED",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "LED centred on the front with a low-resistance copper and via path to the 18 mm boss area on the back, which is free of parts and flat",
+  "LED driver holds regulation across 3.0-4.2 V with LED voltage near 2.9 V, dims without visible flicker and without radiating",
+  "USB-C sink terminations on both CC pins and input current limited to what the source advertises; charging near 1.25 A",
+  "Cell protection for over/under-voltage and short circuit, thermistor-gated charging, and always-on drain below about 57 uA in total, dynamo circuit included",
+  "Dynamo input survives about 70 V peak with the cell full and light off, by clamping, shorting or a rated converter",
+  "Circuit ground, USB shell and mounting kept off the case, or the rectifier arranged so a frame-tied winding does no harm",
+  "USB-C centred on the bottom edge, dynamo wires at its left-hand end, button in the middle of the top edge, indicator at the right-hand end",
+  "Programming access and LED or board temperature sensing for fold-back"
+ ],
+ "traps": [
+  "Dynamo treated as a 6 V voltage source, so parts fail on a descent with a full cell",
+  "Board ground bonded to the case, shorting half of the bridge through the frame",
+  "Hot parts or connectors placed on the boss contact area or inside the lens circle",
+  "Back-feeding from USB to dynamo input or the reverse"
+ ],
+ "length_band": "medium",
+ "left_open": [
+  "LED part and drive current",
+  "driver topology and switching frequency",
+  "linear or switching charger",
+  "dimming method",
+  "MCU, indicator style, board material and layer count",
+  "rectifier, overvoltage scheme and source priority"
+ ],
+ "arithmetic": [
+  "LED: 400 lm at about 0.95 A x 2.87 V = 2.7 W (172 lm at 350 mA scaled with droop)",
+  "Run time: 5 Ah x 3.6 V = 18 Wh x 0.9 usable = 16.2 Wh; 2.7 W / 0.9 = 3.0 W; 5.4 h against 4.5 h asked",
+  "Charge: 1.25 A gives 4 h constant current plus taper, about 5 h; peak 4.2 V x 1.25 A / 0.9 = 5.8 W, 1.2 A at 5 V",
+  "Heat: about 1.7 W in LED + 0.3 W driver = 2.0 W; case 0.026 m2 at 10 W/m2K = 3.9 K/W, so 8 K rise parked: 38 C, no dimming needed",
+  "Shelf: 5 % of 5 Ah over 4380 h = 57 uA average budget",
+  "Dynamo at 15 km/h: 3 W x about 0.75 = 2.25 W net; medium takes 1.35 W / 0.9 = 1.5 W, leaving about 0.7 W for the cell; high (3.0 W) needs the cell too",
+  "Unloaded: about 1 V rms per km/h, 50 km/h gives 50 V rms = 71 V peak",
+  "Frequency: about 1.6 Hz per km/h (26-pole hub, 28 inch wheel), so 8 Hz at 5 km/h and 80 Hz at 50 km/h",
+  "USB with light on and charging: 3.0 W + 5.8 W = 8.8 W, about 1.8 A at 5 V, inside a 3 A source"
+ ],
+ "family": "bike-light-charger",
+ "slug": "bike-light-charger-v3",
+ "idea_id": "bike-light-charger-v3",
+ "summary": "400 lm bike headlight board with one 21700 cell, 5 V USB-C charging and a 6 V 3 W hub dynamo input.",
+ "changed": "A 6 V, 3 W hub dynamo input is added. Follows: its behaviour, source sharing, wire entry at the left of the bottom edge, and the wording of the inputs",
+ "expected_effect": [
+  "Rectifier, storage and a clamp or high-voltage converter for about 70 V peak open circuit",
+  "Second charging path and source selection with USB",
+  "Two-wire connection at the left-hand end of the bottom edge",
+  "No path between circuit ground and case, including mounting, boss pad and USB shell, that shorts the rectifier",
+  "Denser board, more likely populated on both sides and on four layers"
+ ],
+ "should_not_change": [
+  "LED centre position and lens circle",
+  "48 x 34 mm outline and boss area",
+  "USB-C in the middle of the bottom edge",
+  "button and indicator positions",
+  "LED choice and thermal path",
+  "USB-C input and charge rate"
+ ],
+ "title": "Bicycle headlight board with USB-C charging"
+}

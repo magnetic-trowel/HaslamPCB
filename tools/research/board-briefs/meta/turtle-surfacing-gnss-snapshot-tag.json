@@ -1,0 +1,70 @@
+{
+ "slug": "turtle-surfacing-gnss-snapshot-tag",
+ "title": "Turtle tag that grabs a satellite snapshot between dives",
+ "domain": "gap-cellular-uwb-gnss",
+ "idea_id": "gap-cellular-uwb-gnss-02",
+ "length_band": "medium",
+ "summary": "Fully potted sea turtle logger that detects surfacing and stores 12 ms of raw 1-bit L1 signal for later position solving, for a year on one small cell.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://ar5iv.labs.arxiv.org/html/2207.06310",
+   "what": "12 ms, 4 MHz, 1-bit, 6 KB snapshots; 512 Mbit for 11,000; 1-2 uA sleep, 25 mA peak, <0.3 uAh per snapshot; 10-12 m median error; TCXO and clock tolerance; loggerhead deployment"
+  },
+  {
+   "url": "https://www-cce.cldnet.analog.com/media/en/technical-documentation/data-sheets/MAX2769B.pdf",
+   "what": "search result only, page not opened: an L1 front end drawing about 25-27 mA active, 200 uA shutdown, 5 mA idle"
+  }
+ ],
+ "challenges": [
+  "rf-gnss",
+  "battery-ultra-low-power",
+  "antenna-pcb",
+  "clock-jitter",
+  "harsh-environment",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Capture must win a 200 ms race from seawater detection to a gap-free raw RF bit stream, with an antenna tuned inside epoxy beside a cell and nothing accessible afterwards.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 4,
+ "voltages": "about 3.0-4.2 V or 3.6 V primary cell; 2.8-3.3 V switched rails",
+ "max_current_A": 0.05,
+ "named_parts": [],
+ "good_design_must": [
+  "L1 front end with raw sampled output, SAW filtering and a TCXO of 0.5 ppm class",
+  "Sample clock and capture peripheral share one clock so samples cannot slip; whole snapshot buffered in RAM before flash is written",
+  "Radio, TCXO and flash supplies fully switched off in sleep; total sleep plus seawater sensing about 5 uA",
+  "Seawater sensing with brief alternating or charge-balanced excitation, DC blocked, adjustable threshold",
+  "At least 512 Mbit of nonvolatile memory",
+  "Antenna matching network with retune provision and a pre-potting coax test connection",
+  "Antenna ground and keep-out planned with the cell position",
+  "Post-potting data, arming and charge path that carries no DC in sea water and cannot drain the cell, and still recovers the data when the cell is flat",
+  "Buffering for the capture pulse from a passivated or high-resistance cell"
+ ],
+ "traps": [
+  "Antenna tuned in air then detuned by epoxy and cell",
+  "Front end left in idle or shutdown leakage of 200 uA instead of being power-gated",
+  "DC bias on electrodes or exposed USB contacts corrodes them",
+  "Flash writes or clock switching during the 12 ms capture drop samples or pull the TCXO",
+  "Hollow parts (metal-can oscillator, pouch cell, shield can) left unsupported at 15 bar"
+ ],
+ "left_open": [
+  "cell chemistry and size",
+  "L1 front end, MCU and flash",
+  "antenna type",
+  "data transfer method after potting",
+  "seawater sensing circuit"
+ ],
+ "arithmetic": [
+  "4.092 MHz x 12 ms = 49,104 bits = 6.14 KB; 10,000 x about 6.2 KB = 62 MB, fits 512 Mbit (67.1 MB)",
+  "One year / 50 min = 10,512 snapshots, near the 10,000 minimum",
+  "One sample = 244 ns = 73 m",
+  "0.5 ppm x 1575.42 MHz = 788 Hz",
+  "5 uA x 8760 h = 44 mAh; 10,000 x 0.3 uAh = 3 mAh; about 47 mAh plus margin, fits a 100+ mAh cell",
+  "62 MB in 15 min = 0.55 Mbit/s",
+  "45 x 25 x 15 mm = 16.9 cm3, about 25-30 g potted",
+  "10 ppm x 1 year = 5.3 min",
+  "150 m depth = about 15 bar"
+ ]
+}

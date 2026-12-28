@@ -1,0 +1,77 @@
+{
+ "slug": "powerchair-joystick-inline-game-tap",
+ "title": "Inline USB tap for a power-chair joystick",
+ "domain": "src-accessibility-care",
+ "summary": "Inline DB9 pass-through for a power-chair joystick with a high-impedance isolated tap that appears as a USB HID joystick and a mechanical drive/game lever.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/makersmakingchange/FreedomWing/main/README.md",
+   "what": "Opened. Existing adapter for DB9 joysticks and its redesign after parts went obsolete"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/makersmakingchange/FreedomWing/main/documentation/FreedomWing_Design_Rationale_v1.1.pdf",
+   "what": "Opened. DB9 pin table (1 speed, 2 direction, 3 reference, 4 none, 5 detect, 6 fifth switch, 7 and 9 12 V, 8 ground) and 12 V joystick supply"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/makersmakingchange/FreedomWing/main/documentation/FreedomWing_User_Guide_v1.1.pdf",
+   "what": "Opened. User must disable motors and disconnect the joystick from the chair before gaming"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/makersmakingchange/FreedomWing/main/documentation/FreedomWing_BOM_v1.1.csv",
+   "what": "Opened. The joystick plugs into a 9-way D-sub receptacle, so the joystick cable has a male plug"
+  }
+ ],
+ "challenges": [
+  "isolation-signal",
+  "high-impedance",
+  "safety-interlock",
+  "ground-partition",
+  "usb-fs",
+  "dense-connector-pinout"
+ ],
+ "distinct_because": "The board listens to live vehicle-control voltages and must be electrically invisible in every power state, with selection done by a mechanism rather than electronics.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 2,
+ "voltages": "5 V USB; isolated tap supply able to read 5-7 V signals; 12 V passed through",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "DB9 joystick connectors"
+ ],
+ "good_design_must": [
+  "All nine lines pass straight through; only speed, direction and detect go through the lever, with no semiconductor in series",
+  "Multi-pole mechanical lever switch, not a relay or analog switch",
+  "Input network whose leakage stays below 100 nA per line with the tap supply absent, including through clamp diodes",
+  "Fault-limiting impedance (tens of megohms in total, not lost by one part shorting) so a failed amplifier or ADC moves a line by less than 5 mV",
+  "Differential reading against the reference line, filtered for motor noise",
+  "Isolated supply and isolated data between chair side and USB side, with a clear barrier through connectors and copper",
+  "Tap input range covering about 4.5-7.5 V and tolerating 12 V on any signal",
+  "DB9 female on the joystick side and male on the chair side, pins 1 to 9 matched despite the mirrored footprints"
+ ],
+ "traps": [
+  "Unpowered op-amp or ADC inputs clamping the joystick lines through protection diodes",
+  "Resistive dividers straight across the lines",
+  "A relay that drops back to DRIVE while the stick is held over",
+  "Mirroring the DB9 pinout between male and female connectors"
+ ],
+ "length_band": "terse",
+ "idea_id": "src-accessibility-care-18",
+ "left_open": [
+  "USB report rate",
+  "where the isolation barrier falls (USB or ADC link)",
+  "MCU",
+  "ADC and buffer",
+  "isolated supply",
+  "how single faults are kept off the lines",
+  "ability-switch input protection",
+  "lever switch type"
+ ],
+ "arithmetic": [
+  "1 mV across 10 kohm = 100 nA total loading per line",
+  "0.5 % of a 2 V total travel = 10 mV; a 12-bit converter over 7.5 V gives 1.8 mV steps, enough before averaging",
+  "125 reports/s = 8 ms, matching full-speed HID polling",
+  "Line at about 6 V, failed input at 0 V: 5 mV across 10 kohm is 0.5 uA, so about 12 Mohm must remain after any single failure; 1 Mohm would give about 60 mV"
+ ],
+ "notes": "The idea assumed 5 V joysticks; the documented DB9 interface uses 12 V with a reference line. The 6 V centre and about +/-1 V swing are general knowledge and vary by maker. That opening detect, speed and direction gives a latched stop is a customer-stated chair behaviour to confirm on the actual chair. JLCPCB stock seen: ADUM3160BRWZ-RL 2134, ADUM4160BRWZ-RL 1904. Size raised from S to M."
+}

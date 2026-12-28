@@ -1,0 +1,59 @@
+{
+ "slug": "hub-motor-hall-signal-cleaner",
+ "title": "In-line hall signal cleaner for hub motors",
+ "domain": "motor-bldc",
+ "idea_id": "motor-bldc-15",
+ "length_band": "short",
+ "audience": "professional",
+ "summary": "Thumb-size in-line conditioner that rejects PWM-coupled spikes on three open-collector hall lines, redrives them at 3.3 or 5 V and flags illegal states.",
+ "sources": [
+  {
+   "url": "https://discourse.odriverobotics.com/t/encoder-error-error-illegal-hall-state/1047",
+   "what": "Illegal hall state on the second motor only when the first runs; diagnosis of capacitive coupling through the frame; 47 nF then 22 nF fixes, one user not cured with long leads; 3.3k controller pull-ups"
+  }
+ ],
+ "challenges": [
+  "emi-sensitive",
+  "long-cable",
+  "level-shifting",
+  "surge-esd"
+ ],
+ "distinct_because": "The filter must be long enough to swallow PWM bursts yet symmetric and short enough not to shift commutation, on asymmetric open-collector lines with a bouncing ground.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 2,
+ "voltages": "5 V from controller; 3.3 V or 5 V output level; 42 V fault on hall wires",
+ "max_current_A": 0.05,
+ "named_parts": [],
+ "good_design_must": [
+  "Pull-ups stiff enough to resist coupling but within open-collector sink ability and the supply budget",
+  "Filter plus Schmitt thresholds giving equal rising and falling delay within 5 us and total at most 20 us",
+  "Full-swing 3 us pulses of either polarity rejected at the Schmitt input",
+  "Push-pull outputs selectable 3.3 V or 5 V that tolerate a controller pull-up to 5 V in the 3.3 V setting",
+  "Series resistance and clamping so that 42 V on a hall wire neither lifts the shared 5 V nor reaches an output",
+  "111/000 detection from the cleaned signals with a pulse stretcher of roughly 100 ms or more",
+  "Local decoupling and filtering of the sensor 5 V feed"
+ ],
+ "traps": [
+  "A plain capacitor on a pulled-up line gives a slow rising edge and a fast falling one, so commutation goes asymmetric",
+  "Clamping a 42 V fault into the 5 V rail and passing it to the controller",
+  "3.3 V outputs back-fed by the controller's 5 V pull-ups",
+  "Fault light driven directly so a sub-millisecond fault is invisible"
+ ],
+ "left_open": [
+  "filter method (RC, majority, gated)",
+  "logic family",
+  "3.3 V source",
+  "protection method and stretch time",
+  "exact connector series"
+ ],
+ "arithmetic": [
+  "1000 rpm / 60 x 15 pole pairs = 250 Hz electrical; 1500 state changes/s, 667 us per state",
+  "20 us at 250 Hz = 1.8 electrical degrees; 5 us mismatch = 0.45 degrees",
+  "22 nF with 3.3k = 73 us time constant on the rising edge = 6.5 degrees, which is the timing complaint",
+  "single RC with symmetric thresholds at 1/3 and 2/3 of supply: 3 us rejection needs 1.1 tau > 3 us, so tau > 2.7 us; tau of 7-10 us gives margin for threshold spread and repeated spikes with 8-11 us delay, inside 20 us",
+  "36 V nominal 10s pack is 42 V full",
+  "supply: 3 pull-ups at 1.5 mA, LEDs 2-4 mA, logic below 1 mA: under 15 mA"
+ ],
+ "notes": "Pole-pair count, speed, sensor current and the 42 V chafe case are engineering estimates, not from the forum. 5-pin 2.5 mm JST XH style assumed."
+}

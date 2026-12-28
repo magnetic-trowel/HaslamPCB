@@ -1,0 +1,86 @@
+{
+ "slug": "capacitive-spring-keyboard-solenoid",
+ "title": "Full-size capacitive buckling-spring keyboard with a solenoid thumper",
+ "domain": "input-devices",
+ "summary": "104-key contactless keyboard sensing about 3 pF per key over a 400 mm array, with a stored-energy 24 V solenoid run from USB.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Model_F_keyboard",
+   "what": "buckling spring over capacitive PCB, full n-key rollover, life (opened)"
+  },
+  {
+   "url": "https://www.modelfkeyboards.com/",
+   "what": "new full-size capacitive spring keyboards on sale, demand (opened)"
+  },
+  {
+   "url": "https://docs.qmk.fm/features/haptic_feedback",
+   "what": "solenoid dwell settings 4-100 ms, boost enable pin, warning that a pin powered during bootloader can hold the solenoid on (opened)"
+  },
+  {
+   "url": "https://telcontar.net/KBK/tech/capacitive",
+   "what": "signal goes as 1/gap in this mechanism, so small gap changes matter (opened)"
+  },
+  {
+   "url": "https://deskthority.net/viewtopic.php?p=311088",
+   "what": "pressing raises capacitance on this type (search result, not opened)"
+  },
+  {
+   "url": "https://jlcpcb.com/capabilities/pcb-assembly-capabilities",
+   "what": "assembly size limit 460 x 500 mm (opened)"
+  }
+ ],
+ "challenges": [
+  "matrix-routing",
+  "high-impedance",
+  "low-noise-analog",
+  "mechanical-constraint",
+  "inductive-load",
+  "power-boost"
+ ],
+ "distinct_because": "The PCB copper is the sensor: 104 picofarad-level sites on 400 mm lines whose mutual coupling exceeds the signal, sharing USB power with a 10 W solenoid pulse.",
+ "size_class": "L",
+ "est_parts": 200,
+ "est_layers": 2,
+ "voltages": "5 V USB; 3.3 V; 24 V solenoid store",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "RP2040"
+ ],
+ "good_design_must": [
+  "Sense lines separated or shielded from drive lines along their length so parasitic coupling is well below one key",
+  "No vias, silkscreen or mask openings under any flyplate, 104 sites on exact key centres",
+  "Mask-covered pads joined to lines without wandering through neighbouring sites",
+  "Boost input current limited and storage sized so a pulse does not dip USB 5 V or the sense reference",
+  "Hardware on-time limit on the solenoid and default-off drive during reset and bootloader",
+  "Inductive clamp at the coil driver and pulse current kept out of the sense reference",
+  "USB inrush, 500 mA and suspend limits met, ESD protection at USB and case",
+  "All parts on top within the 25 mm rear strip"
+ ],
+ "traps": [
+  "Relying on thresholds alone when static coupling is several times the key signal",
+  "Charging the 24 V bank straight at plug-in",
+  "Parts, tails or tall solder joints on the underside",
+  "Scan scheme that needs so much settling time that 1 kHz is missed"
+ ],
+ "length_band": "medium",
+ "idea_id": "input-devices-01",
+ "left_open": [
+  "matrix size and split",
+  "ADC, comparator or charge-transfer sensing",
+  "boost topology and store size",
+  "two or four layers",
+  "whether scanning pauses during a coil edge",
+  "how the board is located in the case (no mounting holes are requested)"
+ ],
+ "arithmetic": [
+  "Pad 48 mm2 through 25 um mask (er 3.5) + 50 um effective air gap: 8.85e-12*48e-6/57e-6 = 7.4 pF; two in series 3.7 pF; stated as 3 pF (estimate, not a measured or published value)",
+  "25 um extra gap: 57 to 82 um effective, signal down 30 %",
+  "Key field 22.5 u x 19.05 = 429 mm wide, 6.5 u = 124 mm deep; 440 x 150 leaves a 25 mm strip; under the 460 mm assembly limit",
+  "Coil 24 V / 60 ohm = 0.4 A; 0.4*24*8 ms = 77 mJ; 15/s = 1.15 W; /0.8 = 1.44 W = 290 mA at 5 V, leaving about 200 mA for logic",
+  "Store if fed only from capacitor, 24 to 20 V: 2*0.077/(576-400) = 875 uF, fits 14 mm height lying down",
+  "8 drive rows at 1 kHz gives 125 us a row",
+  "est_parts counts 104 printed pad sites plus roughly 95 fitted parts",
+  "Latency: up to 1 ms until the site is next scanned + processing + up to 1 ms until the next USB poll = just over 2 ms, so the limit is 3 ms"
+ ]
+}

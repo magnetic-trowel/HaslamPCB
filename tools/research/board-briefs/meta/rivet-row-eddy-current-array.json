@@ -1,0 +1,79 @@
+{
+ "slug": "rivet-row-eddy-current-array",
+ "title": "Eddy current array for checking rivet rows on aircraft skins",
+ "domain": "src-odd-physics",
+ "summary": "Hand-held board with 32 printed coils and complete multi-frequency eddy current electronics for mapping surface cracks along rivet rows.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Eddy-current_testing",
+   "what": "Opened. Eddy current arrays, coil multiplexing order to avoid mutual inductance, benefits over raster scanning"
+  },
+  {
+   "url": "https://www.ti.com/lit/an/snoa930c/snoa930c.pdf",
+   "what": "Opened. Sensing range set by outer coil diameter; AC resistance and printed coil inductance"
+  },
+  {
+   "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_43.13-1B_w-chg1.pdf",
+   "what": "Opened, section on eddy current inspection: high frequency for surface cracks, low frequency for subsurface, need for reference standards and lift-off requirements"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "precision-adc",
+  "matrix-routing",
+  "mixed-signal",
+  "sensor-placement",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The sensor is 32 low-impedance coils printed in the board itself, where switch resistance and path mismatch rival the signal and coupling dictates scan order.",
+ "size_class": "L",
+ "est_parts": 180,
+ "est_layers": 6,
+ "voltages": "5 V USB; low-noise analog rails; 3.3 V",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "two-phase 5 V encoder wheel"
+ ],
+ "good_design_must": [
+  "Coil face free of parts and protruding joints, with components only on the other side in that region",
+  "Coil geometry with useful reactance at 100 kHz from a 5 mm outline, on several layers",
+  "Connection scheme that removes switch resistance from the measurement, for example separate drive and sense paths or separate pickup windings",
+  "Matched routing and a reference path so common drift cancels",
+  "In-phase and quadrature demodulation at two frequencies, synchronous with the drive",
+  "Scan order and termination of idle coils that limit coupling between neighbours",
+  "No copper planes under or beside the coils that swamp the response to the skin",
+  "Encoder-triggered frames and enough USB throughput"
+ ],
+ "traps": [
+  "A single-ended multiplexer in series with a 2-3 ohm coil",
+  "Planes behind the coils acting as a permanent target",
+  "Measuring magnitude only, so lift-off looks like a crack",
+  "Warm hand or regulators drifting copper resistance at 0.39 %/C across the array"
+ ],
+ "length_band": "terse",
+ "idea_id": "src-odd-physics-18",
+ "left_open": [
+  "absolute or drive/pickup coils",
+  "winding and layer count",
+  "bridge and reference scheme",
+  "simultaneous or sequential tones",
+  "scan order",
+  "converter and processor",
+  "board outline and grip",
+  "USB speed",
+  "encoder connector",
+  "encoder counts per mm (firmware setting)"
+ ],
+ "arithmetic": [
+  "Skin depth at 30 % IACS (17.4 MS/m): 0.38 mm at 100 kHz, 0.12 mm at 1 MHz; suited to surface cracks",
+  "16 coils x 5 mm pitch = 80 mm; the staggered second row gives 2.5 mm effective pitch",
+  "50 mm/s / 0.5 mm = 100 frames/s; x 32 coils = 3200 coil slots/s, 312 us each, or 156 us per tone if sequential = 15 cycles at 100 kHz",
+  "Estimated 4.8 mm coil, 32 turns over 4 layers: 3.4 uH, 2.2 ohm; reactance 2.1 ohm at 100 kHz, 21 ohm at 1 MHz, but only 0.1 ohm at 5 kHz",
+  "0.02 % of 3 ohm at 20 mA = 12 uV, against about 0.35 uV of noise for 5 nV/rtHz in 5 kHz",
+  "Copper drift 0.39 %/C means 0.02 % of resistance is reached in about 0.05 C, easily within a ten-second pass, so a reference or balance is needed",
+  "100 frames x 32 x 2 tones x 4 bytes = 26 kB/s, easy for full-speed USB",
+  "Across the curve of a 1 m radius skin an 80 mm flat face would lift 0.8 mm at its ends, so the rows must lie along the straight direction"
+ ],
+ "notes": "The pitch asked for 5 to 500 kHz. Small printed coils have almost no reactance at 5 kHz (0.1 ohm against 2.2 ohm), so the range became 100 kHz to 1 MHz and subsurface cracks were dropped. The flexible head was dropped too: it would be a second board, and laying the array along the straight direction of a singly curved panel avoids it."
+}

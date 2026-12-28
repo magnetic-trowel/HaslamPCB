@@ -1,0 +1,76 @@
+{
+ "slug": "a2b-ceiling-intercom-node",
+ "title": "Ceiling microphone and chime node on an A2B pair, for converted minibuses",
+ "domain": "audio-digital",
+ "summary": "Bus-powered A2B subordinate node with four PDM microphones and a 1 W chime speaker, passing data and power on to the next node over one unshielded pair.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.radiolocman.com/datasheet/data.html?di=618525",
+   "what": "Opened: AD2428 summary: 15 m between nodes, 40 m overall, 50 Mbps, 3.7 to 9 V supply, bus or local power, four PDM inputs, 11 nodes, lifecycle production"
+  },
+  {
+   "url": "https://www.analog.com/en/products/ad2428w.html",
+   "what": "Search result only (site dropped direct requests): reach, four microphone inputs, phantom supply"
+  },
+  {
+   "url": "https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/EVAL-AD2428WD1BZ.html",
+   "what": "Search result only: evaluation hardware exists"
+  }
+ ],
+ "challenges": [
+  "audio-digital",
+  "long-cable",
+  "automotive-transient",
+  "emi-sensitive",
+  "emi-source",
+  "mixed-signal"
+ ],
+ "distinct_because": "One balanced pair carries 50 Mbit/s data and through-power for later nodes, while a 1 W burst load must be hidden behind a shared 300 mA bus supply.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "6-8 V from bus (16 V fault); about 5 V amplifier, 3.3 V, 1.8 V",
+ "max_current_A": 0.3,
+ "named_parts": [
+  "AD2428 family A2B transceiver"
+ ],
+ "good_design_must": [
+  "Power/data coupling network follows the transceiver reference design on both ports, symmetrical on the two wires, with inductors and ferrites rated for the full 300 mA through current",
+  "Downstream power switching and line diagnostics so an open or shorted outgoing cable does not take down this node",
+  "Input current limited to a fair share of the 300 mA, about 90 mA, including start-up, with burst energy stored behind that limit",
+  "Store sized for about 0.07 J beyond the bus share, with voltage droop still leaving the amplifier headroom for 4 V peak into 8 ohm",
+  "Bus pins protected against 16 V shorts and installer ESD with low, matched capacitance",
+  "PDM clock and data for four microphones and the I2S output fit the transceiver pins at one 48 kHz rate; sound ports through the board, matched and unobstructed",
+  "Amplifier held muted until clocks and supplies are valid and on loss of link",
+  "Subordinate I2C lines on a debug header; bus filter footprints that can be retuned"
+ ],
+ "traps": [
+  "Amplifier supplied straight from the bus rail, as in the bench trial",
+  "A large bare capacitor on the bus that breaks discovery or trips the head unit",
+  "Different ESD parts, lengths or stubs on the two bus wires",
+  "Return current from the pair bypassing the coupling network through chassis or a shared ground"
+ ],
+ "length_band": "long",
+ "idea_id": "audio-digital-01",
+ "left_open": [
+  "how the 300 mA is shared between nodes",
+  "microphone and amplifier parts, microphone spacing",
+  "how the chime power is bridged: storage voltage and technology",
+  "converter topology",
+  "ground arrangement around the bus ports",
+  "layer count",
+  "connector family and keying scheme"
+ ],
+ "arithmetic": [
+  "A designer's share of 90 mA per node: 3 x 90 = 270 mA, 10 % under the 300 mA fold-back",
+  "Cable drop 0.27+0.18+0.09 A x 1 ohm = 0.54 V; with coupling-network and switch losses 8 V becomes roughly 6-7 V at the far node",
+  "Silent node 35 mA x 6 V = 0.21 W, leaving about 0.33 W of the 0.54 W input",
+  "1 W in 8 ohm = 2.83 Vrms, 4.0 V peak, so a 5 V amplifier rail is enough",
+  "1 W at about 76 % overall = 1.3 W; decaying power with 130 ms time constant exceeds 0.33 W for 0.18 s: 0.126 - 0.059 = about 0.067 J from store",
+  "0.067 J is about 8.5 mF between 6 and 4.5 V, or 0.7 mF between 16 and 8 V: fits 13 mm height",
+  "Refill 0.067 J at 0.3 W takes 0.22 s, far under 5 s",
+  "Silent-node current of 35 mA and cable loop of 1 ohm per hop are estimates, no longer stated in the brief"
+ ],
+ "notes": "AD2428WCCSZ-RL had 5340 in stock at JLCPCB. The full datasheet could not be opened; the transceiver's own bus-switch current limit must be checked against 300 mA at the first node. Head-end 8 V and 300 mA are customer facts, inside the 3.7-9 V range. Second attempt to open the datasheet on 2026-12-25 also failed. The bench-trial story is illustrative."
+}

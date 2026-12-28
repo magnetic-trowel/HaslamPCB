@@ -1,0 +1,92 @@
+{
+ "slug": "bldc-drive-small-v0",
+ "title": "24 V brushless belt drive with encoder and CAN",
+ "domain": "families",
+ "summary": "Field-oriented 24 V, 5 A RMS brushless drive for conveyor belt sections with an RS-422 encoder on a 3 m cable, CAN daisy chain and hardware enable.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://dronecan.github.io/Specification/8._Hardware_design_recommendations/",
+   "what": "4-circuit JST GH CAN connector: pin order 5 V, CAN H, CAN L, GND, two parallel connectors per node for daisy chaining, about 1 A per connector"
+  },
+  {
+   "url": "https://www.nanotec.com/eu/en/products/1788-df45m024053-a",
+   "what": "24 V, 50 W flat brushless motor DF45M024053-A: 0.33 mH line to line, 135 g cm2 rotor inertia, 7 A peak; basis for the inductance only, the motor in the brief is larger"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/stm32g431cb.pdf",
+   "what": "STM32G431: FDCAN, three op amps, fast 12-bit ADCs, 48-pin packages"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv8316.pdf",
+   "what": "integrated three-phase stage: 4.5-35 V operating, 40 V abs max, 95 mohm high plus low side, 8 A peak; shows why integration runs out here"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv8323.pdf",
+   "what": "three-phase gate driver class: 65 V absolute maximum, which matters for a 60 V bus with ringing"
+  },
+  {
+   "url": "https://www.ti.com/lit/an/slva959b/slva959b.pdf",
+   "what": "motor driver board layout practice: bulk capacitance, switch-node ringing, sense routing, thermal copper"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "gate-drive",
+  "rs485-can",
+  "industrial-24v",
+  "long-cable",
+  "thermal"
+ ],
+ "distinct_because": "A small inverter must read a differential encoder run beside its own phase wires while its CAN ground is prevented from ever carrying motor return current.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "21.6-26.4 V in, 30 V during braking; gate supply, 5 V, 3.3 V",
+ "max_current_A": 14.1,
+ "named_parts": [
+  "STM32G4 family",
+  "JST GH 4-way"
+ ],
+ "good_design_must": [
+  "Bridge devices rated for the 30 V clamped bus plus ringing, and for 14.1 A peak phase current for 2 s",
+  "Live-plug overshoot and reverse polarity are handled at the input by damping, clamp or controlled switch, sized for full supply current",
+  "Bus capacitance sized for ripple current and placed at the bridge, with shunt signals sensed Kelvin and routed away from switch nodes",
+  "Differential encoder receiver with termination, input protection and a protected 5 V, 100 mA feed",
+  "CAN ground cannot carry motor return current: isolated transceiver and supply, or a deliberate current-limiting element with the common-mode range checked",
+  "Enable input removes gate drive in hardware, fails safe when open, and does not depend on the MCU",
+  "Two parallel JST GH connectors with 5 V only linked between them, plus switchable termination and node selection",
+  "Bridge heat reaches the aluminium channel through an electrically insulated path"
+ ],
+ "traps": [
+  "Choosing an 8 A peak integrated driver because 5 A looks small; 10 A RMS is 14.1 A peak",
+  "Choosing 40 V parts for a 24 V bus without damping the live-plug ring",
+  "Joining CAN ground straight to power ground, so a broken supply negative returns through the harness",
+  "Encoder wires sharing return copper with the phase outputs"
+ ],
+ "length_band": "medium",
+ "idea_id": "bldc-drive-small-v0",
+ "left_open": [
+  "integrated or discrete power stage",
+  "shunt arrangement and amplifiers",
+  "CAN ground protection method",
+  "input protection method",
+  "power, motor and encoder connector types",
+  "layer count and copper weight",
+  "enable input return: isolated, or referenced to supply negative without opening another motor return path"
+ ],
+ "arithmetic": [
+  "Motor power: 0.064 Nm per A RMS gives 0.32 Nm at 5 A, 100 W at 3000 rpm; back-EMF 9.5 V peak per phase against 0.9 x 21.6/1.732 = 11.2 V available at minimum supply",
+  "Supply current: 100 W / 0.85 / 21.6 V = 5.4 A continuous; peak phase current 10 x 1.414 = 14.1 A for 2 s",
+  "Conduction loss with 15 mohm hot FETs: 3 x 5^2 x 0.015 = 1.1 W; with switching, shunts and housekeeping about 2.5-3 W total. A 95 mohm integrated bridge would lose 3 x 25 x 0.0475 = 3.6 W cold before switching and its 8 A peak is below 14.1 A",
+  "Ripple at 20 kHz: about 24 x 0.25 / (0.3 mH x 20 kHz) = 1 A p-p, about 14 % of the 7.1 A peak",
+  "CAN: 6 drives x 2 frames x 250 Hz x about 135 bits = 405 kbit/s, 41 % of 1 Mbit/s; 10 m is well inside the 1 Mbit/s length limit",
+  "Encoder: 3000 rpm = 50 rev/s x 1000 lines = 50 kHz per channel, 200 k counts/s; at 60 rpm 4 counts per ms, so low speed needs edge timing",
+  "Electrical frequency: 50 rev/s x 4 pole pairs = 200 Hz, 100 PWM periods per cycle at 20 kHz",
+  "Live plug: 2 m of cable into ceramic capacitance can ring towards 2 x 26.4 = 53 V, above 40 V parts if undamped"
+ ],
+ "family": "bldc-drive-small",
+ "changed": "nothing, this is the base",
+ "expected_effect": [],
+ "should_not_change": []
+}

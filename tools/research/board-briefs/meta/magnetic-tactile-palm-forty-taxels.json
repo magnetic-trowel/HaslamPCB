@@ -1,0 +1,76 @@
+{
+ "slug": "magnetic-tactile-palm-forty-taxels",
+ "title": "Magnetic touch-sensing palm for a robot hand",
+ "domain": "robotics",
+ "idea_id": "robotics-04",
+ "length_band": "medium",
+ "audience": "lab",
+ "summary": "Forty-magnetometer palm board under a replaceable magnetised skin, streaming 250 frames/s over CAN-FD.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/pdf/2111.00071",
+   "what": "Opened: ReSkin 2-3 mm skin, five magnetometers 7 mm apart, about 400 Hz, wants <0.1 N, >100 Hz, >4 cm2, drift and skin replacement"
+  },
+  {
+   "url": "https://media.melexis.com/-/media/files/documents/datasheets/mlx90393-datasheet-melexis.pdf",
+   "what": "Opened: conversion currents, conversion time table, noise plots, addressing, SPI 10 MHz, offset thermal drift"
+  },
+  {
+   "url": "https://arxiv.org/abs/2409.08276",
+   "what": "Idea-stage lead, not reopened: replaceable skin decoupled from electronics, slip detection"
+  }
+ ],
+ "challenges": [
+  "sensor-placement",
+  "matrix-routing",
+  "double-sided",
+  "mechanical-constraint",
+  "low-noise-analog",
+  "fine-pitch"
+ ],
+ "distinct_because": "The board's own supply currents are the interference, so current-return geometry under a fixed 40-sensor grid sets the noise floor while many parallel buses must fit through the same area.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 4,
+ "voltages": "4.5-5 V in; 3.3 V or lower sensor and logic rails",
+ "max_current_A": 0.3,
+ "named_parts": [
+  "MLX90393"
+ ],
+ "good_design_must": [
+  "40 MLX90393 on an exact 8 x 5, 8 mm grid with no taller part on that face",
+  "Supply and return to every sensor overlapped so loop fields cancel, no lone feeder under the array",
+  "Enough parallel SPI or I2C groups to finish a frame well inside 4 ms, with every device uniquely addressable",
+  "Synchronised conversion start or fixed stagger, with timestamps",
+  "Decoupling per sensor for the fast edges, while the millisecond conversion current, too long for local capacitors, is cancelled by overlapped supply and return or held constant",
+  "Regulator, inductor (if any) and connectors in the wrist area, away from the sensors, low-magnetic parts chosen",
+  "CAN-FD transceiver with selectable termination, bus ESD protection",
+  "Input tolerant of 4.5 V sag and motor noise"
+ ],
+ "traps": [
+  "Comb-style power routing making a net current loop under the grid",
+  "Expecting more than the 4 I2C addresses that one ordering code gives, or relying on scarce address variants",
+  "Ferrite inductor or steel-shelled connector under the skin",
+  "Staggering conversions so supply current pattern aliases into data"
+ ],
+ "left_open": [
+  "SPI or I2C and grouping",
+  "MCU",
+  "number and place of background sensors",
+  "linear or switching supply",
+  "layer count",
+  "connector types",
+  "mounting hole positions within the margins"
+ ],
+ "arithmetic": [
+  "Grid 7 x 8 = 56 mm by 4 x 8 = 32 mm centres; outline about 82 x 44 mm maximum",
+  "B = 2e-7 x 0.1 A / 2 mm = 10 uT; under 1 uT needs over 10x cancellation",
+  "Datasheet conversion 2.3-3 mA typical, 4 mA max: 40 x 3 = 120 mA, 160 mA worst, plus MCU/CAN about 80 mA: under 300 mA",
+  "XYZ+T conversion 1.27-3.0 ms at fast filter settings, fits 4 ms frame; 3 mA for 1.3 ms = 3.9 uC, 0.39 V on 10 uF, so local capacitors cannot carry a conversion; noise at these settings is roughly 1-5 uT read from the plots",
+  "I2C at 400 kHz: about 90 bits read = 0.23 ms x 40 = 9 ms on one bus, too slow against 4 ms; SPI at 10 MHz about 7 us per sensor",
+  "40 x 6 B x 250 = 60 kB/s = 480 kbit/s; 4-5 CAN-FD 64-byte frames per scan, about 1250 frames/s",
+  "I2C stock at JLCPCB: -011 code 1700, -012 to -014 codes only 38-128, so 16-address scheme is supply-limited",
+  "Offset drift up to 1000 LSB x 0.15-0.3 uT = 150-300 uT over temperature",
+  "1250 frames/s of 64 bytes at 1/5 Mbit/s, roughly 150-160 us each = about 20 % bus load, leaving room for other nodes; at 2 Mbit/s it would be about 40 %"
+ ]
+}

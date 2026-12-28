@@ -1,0 +1,65 @@
+{
+ "slug": "two-diamond-pixel-hourglass",
+ "title": "Pixel hourglass on a single board",
+ "domain": "easy-gadgets",
+ "summary": "Hourglass-shaped rechargeable three-minute timer with two 5 x 5 LED diamonds, tilt sensing and a 10 mm waist that all shared signals must cross.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2025/12/09/led-hourglass-is-a-great-learning-project/",
+   "what": "usual build from modules: controller board, accelerometer, two driven 8 x 8 matrices, lithium cell and charge/boost module in a printed case"
+  },
+  {
+   "url": "https://hackaday.com/2021/10/08/led-matrix-hourglass-knows-which-way-is-up/",
+   "what": "earlier build where the board doubles as the top cover"
+  }
+ ],
+ "challenges": [
+  "led-matrix",
+  "matrix-routing",
+  "odd-outline",
+  "battery-charging",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The outline itself is the constraint: a two-lobed board whose narrow neck limits wiring, current and strength.",
+ "size_class": "M",
+ "est_parts": 78,
+ "est_layers": 2,
+ "voltages": "5 V USB-C; 3.0-4.2 V cell; logic rail",
+ "max_current_A": 0.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Few enough conductors through the 10 mm waist, with power and return sized for one half's peak LED current",
+  "Constant-current or per-LED-limited drive so brightness does not vary with the number lit in a row",
+  "LED brightness held as the cell falls from 4.2 V to about 3 V",
+  "Neck strengthened by thickness, fillets or no cut-outs, with no brittle parts or vias at the stress point",
+  "Sleep current around 30 uA including charger, regulator and tilt sensor",
+  "USB-C with proper sink resistors on a side edge, usable both ways up",
+  "Charge current suited to a 300 mAh cell",
+  "No rear parts or test points spoiling the front face"
+ ],
+ "traps": [
+  "Too many separate matrix lines plus power squeezed through the neck",
+  "LED voltage margin lost as the cell drops towards 3 V",
+  "Tilt sensor or regulator standby current forgotten in the drawer",
+  "USB connector at the foot"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-gadgets-23",
+ "left_open": [
+  "LED colour and package",
+  "LED drive scheme",
+  "microcontroller",
+  "where the cell sits",
+  "how it stands up",
+  "tilt sensor choice"
+ ],
+ "arithmetic": [
+  "5 LEDs at 6 mm pitch = 30 mm; diagonal 42.4 mm; two = 85 mm plus margin about 90 mm",
+  "20 grains x 1.5 mA average = 30 mA, plus 5 mA logic = 35 mA; 300 mAh x 0.85 / 35 mA = 7.3 h; at 1 mA per grain 10 h",
+  "At 1/10 scan 1.5 mA average is 15 mA peak, up to 75 mA for a full row of five",
+  "Six months = 4380 h; 30 uA uses 131 mAh of 300 mAh before self-discharge",
+  "Charging at 0.15 A (0.5 C) in a linear charger: worst (5 - 3) V x 0.15 A = 0.3 W",
+  "50 LEDs plus about 28 other parts (MCU, tilt sensor, charger, regulator, USB-C and passives) = 78"
+ ]
+}

@@ -40,6 +40,8 @@ import json
 import math
 from pathlib import Path
 
+from haslam.circuit import cellid
+
 INTENT_EXT = ".haslam_intent.json"
 SCHEMA = "haslam.intent/1"
 # t_r_s: the net's fastest edge (10-90 %, s), as its driver's datasheet or IBIS model gives it; it replaces the driver-family
@@ -345,7 +347,10 @@ def apply(brief, facts, origin="intent"):
             rec["applied"].append(dict(what=f"parts.{ref}.pins", value=sorted(facts["parts"][ref]["pins"]), was=None))
     known = {s["id"] for s in cells}
     for cid in (facts.get("cells") or {}):
-        if cid not in known:
+        channels = sorted(i for i in known if cellid.shared(i) == cid)
+        if channels:
+            rec.setdefault("shared", []).append(dict(what=f"cells.{cid}", cells=channels))
+        elif cid not in known:
             rec["unmatched"].append(f"cells.{cid}: no such commutation cell; this board's cells are {sorted(known)}")
     stated = {n for n, d in (facts.get("nets") or {}).items() if "V_V" in d and n in nets}
     for p in [s for s in brief.get("structures") or [] if s.get("kind") == "power_path"]:
@@ -354,7 +359,7 @@ def apply(brief, facts, origin="intent"):
     for s in cells:
         ctrl = ref_of.get(s.get("controller"))
         merged = {k: v for k, v in ((facts.get("parts") or {}).get(ctrl) or {}).items() if k in PART_CELL_KEYS}
-        merged.update({k: v for k, v in ((facts.get("cells") or {}).get(s["id"]) or {}).items() if k != "why"})
+        merged.update({k: v for k, v in cellid.entry(facts, s["id"]).items() if k != "why"})
         if not merged:
             _cell_bus_volts(s, nets, stated, rec, origin)
             continue
@@ -522,7 +527,7 @@ def _loss(m, ref, cells, nets, fn, fp, touched, fc=None):
         vo = volts(vo_net)
         if vo_net in fn and "V_V" in fn[vo_net]:
             used.append(f"nets.{vo_net}.V_V")
-        cf, vr = (fc or {}).get(c["id"]) or {}, None
+        cf, vr = cellid.entry(dict(cells=fc), c["id"]), None
         if not vo and cf.get("V_out_V") is not None:   # the cell's stated output volts, its rail unread
             vo_net = None
             t_, lo_, hi_ = _interval(cf["V_out_V"], f"cells.{c['id']}.V_out_V")

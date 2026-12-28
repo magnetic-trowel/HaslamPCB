@@ -1,0 +1,64 @@
+{
+ "slug": "eight-panel-meter-i2c-driver",
+ "title": "Driver for a wall of old panel meters",
+ "domain": "easy-interface-driver",
+ "summary": "I2C board driving eight moving-coil meters from 50 uA to 10 mA full scale, unipolar or centre-zero, with per-channel range and trim and no needle slam.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Ammeter",
+   "what": "basic movements 25 uA to 10 mA full scale, zero-centre meters, damage from current surges"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/dac7578.pdf",
+   "what": "octal I2C DACs with power-on reset to zero or mid-scale and 2.7-5.5 V supply exist, power-on glitch 3 mV"
+  }
+ ],
+ "challenges": [
+  "mixed-signal",
+  "low-noise-analog",
+  "level-shifting",
+  "dense-connector-pinout"
+ ],
+ "distinct_because": "One repeated current-output channel spans 200:1 and both polarities, with the power-up and power-down behaviour more important than accuracy.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 2,
+ "voltages": "5 V in; 3.3 V I2C; possibly a derived mid or negative rail",
+ "max_current_A": 0.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Same channel circuit for all eight, range changed by one link or switch",
+  "Zero meter current at power-up for both unipolar and centre-zero settings, including while rails are rising and before the DAC resets",
+  "No kick on supply removal: mute, shorted meter or controlled decay",
+  "Hardware limit near 1.3 x full scale on every correctly linked range, whatever code the DAC holds",
+  "Any mid or negative rail able to carry the summed meter current without shifting the 50 uA channels",
+  "Reference independent of the 5 V input",
+  "I2C compatible with 3.3 V levels and address selectable for a second board",
+  "Trimmers, links and terminals on one face"
+ ],
+ "traps": [
+  "DAC powering up at zero scale with a mid-rail return throws centre-zero needles to one end",
+  "Range resistor switched so that an open link gives full output",
+  "Meter return current of 10 mA channels flowing through the reference of the 50 uA channels"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-interface-driver-23",
+ "left_open": [
+  "how bipolar current is produced",
+  "range steps",
+  "DAC and amplifier choice",
+  "mute method",
+  "address setting",
+  "connector type",
+  "board outline"
+ ],
+ "arithmetic": [
+  "10 mA / 50 uA = 200:1",
+  "50 uA x 5 kohm = 0.25 V, inside the 0.3 V compliance",
+  "Eight channels at 10 mA = 80 mA, 104 mA at the 1.3x limit, inside 200 mA from 5 V",
+  "Full-scale trim of +15% stays below the 1.3x limit",
+  "1% of 50 uA = 0.5 uA, so output stage offset and leakage must be well below that",
+  "80 mA from 5 V = 0.4 W worst case, no thermal difficulty"
+ ]
+}

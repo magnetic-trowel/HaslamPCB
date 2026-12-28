@@ -1,0 +1,70 @@
+{
+ "slug": "gallery-narration-ultrasonic-beam",
+ "title": "Ultrasonic beam speaker driver for one painting",
+ "domain": "src-small-business",
+ "summary": "Single-channel 40 kHz modulated-ultrasound driver for a fifty-transducer ceiling panel, with a hardware level ceiling.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Sound_from_ultrasound",
+   "what": "Opened: museum use, exposure guidance from 100 dB to 145 dB, distortion without precompensation"
+  },
+  {
+   "url": "https://www.farnell.com/datasheets/1686089.pdf",
+   "what": "Opened: 400ST160 2400 pF ±20 %, 2 kHz bandwidth, 120 dB at 30 cm for 10 V rms, 20 V rms maximum, impedance and level curves"
+  }
+ ],
+ "challenges": [
+  "class-d",
+  "audio-digital",
+  "emi-source",
+  "safety-interlock",
+  "mixed-signal",
+  "thermal"
+ ],
+ "distinct_because": "A wideband power stage (most likely class-D) must stay flat and stable into a load that is capacitive on either side of a sharp resonance, with a non-firmware limit on inaudible output.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 2,
+ "voltages": "24 V in; bridge supply; 5 V, 3.3 V",
+ "max_current_A": 2,
+ "named_parts": [
+  "Pro-Wave 400ST160 (off-board panel)"
+ ],
+ "good_design_must": [
+  "Amplifier shown stable and flat into 96-144 nF, the resonance dip and an unplugged panel; if class-D, switching far above 43 kHz with the output filter checked against the same loads; if linear, its dissipation handled in the closed box",
+  "14 V peak output with supply margin and at least 1.2 A peak clean current",
+  "Average-level limiter in hardware, set by a trimmer, that firmware cannot override",
+  "Interlock loop that fails safe on open wire and mutes without the processor",
+  "Processor with DAC or PWM rate and compute for modulation at 40 kHz and sidebands to 43 kHz",
+  "Output filtering that keeps switching edges and common-mode off the unshielded panel cable",
+  "Protection against shorted panel cable and ESD on the 10 m contact input",
+  "Carrier silent at power-up, reset and with no audio"
+ ],
+ "traps": [
+  "Amplifier stock audio filter with its corner near 40 kHz",
+  "Choosing a sharp matching inductor that removes the sidebands",
+  "Interlock or level limit implemented only in firmware",
+  "Audio codec limited to 48 kHz sampling used for the carrier"
+ ],
+ "length_band": "short",
+ "idea_id": "src-small-business-17",
+ "left_open": [
+  "amplifier chip or discrete bridge",
+  "switching frequency",
+  "load matching or none",
+  "single or double sideband",
+  "processor and DAC",
+  "limiter detector type",
+  "layer count",
+  "whether to tune out the panel capacitance"
+ ],
+ "arithmetic": [
+  "50 x 2.4 nF = 120 nF; 33 ohm at 40 kHz; 10 V rms gives 0.30 A reactive",
+  "Impedance minimum about 650 ohm each (datasheet curve), 13 ohm for the panel: 10 V rms gives 0.77 A rms, 1.1 A peak, 7.7 W worst case; under the 24 V, 2.5 A adapter",
+  "Coherent on-axis estimate 120 + 34 dB at 30 cm for 10 V rms, minus 16.5 dB spreading and 2 dB absorption at 2 m: about 135 dB, so 115 dB needs only about 1 V rms",
+  "Curve falls about 14 dB at 37 and 43 kHz, a factor of 5: carrier 1.4 V rms with boosted sidebands reaches roughly 7-10 V rms equivalent at peaks, 14 V peak",
+  "Berktay estimate at a 115 dB cap, full modulation: about 36-43 dB SPL at 1 kHz, 48-55 dB at 2 kHz, rising with the square of frequency, so quiet speech only"
+ ],
+ "notes": "Idea corrected: 20 V rms drive is not needed and would far exceed exposure guidance. Expected audible level is quiet speech in a quiet gallery. The 115 dB limit is an assumed site decision; published public guidance ranges from 100 to 110 dB, so the ceiling is adjustable downward."
+}

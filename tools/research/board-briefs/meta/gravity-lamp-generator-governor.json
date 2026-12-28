@@ -1,0 +1,60 @@
+{
+ "slug": "gravity-lamp-generator-governor",
+ "title": "Lamp driven by a falling bag of stones",
+ "domain": "src-crowdfunding",
+ "idea_id": "src-crowdfunding-13",
+ "length_band": "terse",
+ "summary": "Battery-free converter that takes about 50 mW from a gravity-driven DC generator, lights an LED, and acts as the speed governor for the falling weight.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/GravityLight",
+   "what": "Opened: 9.1 kg bag, 25 minute descent, about 50 % conversion in a prototype, about 20 mA for the LED, criticised as dim, crowdfunding history"
+  }
+ ],
+ "challenges": [
+  "energy-harvesting",
+  "power-boost",
+  "battery-ultra-low-power",
+  "motor-drive"
+ ],
+ "distinct_because": "The converter input characteristic sets a mechanical speed, so it must keep holding the generator even when the light is disconnected.",
+ "size_class": "S",
+ "est_parts": 28,
+ "est_layers": 2,
+ "voltages": "about 1.8 V generator in (0 to several volts); about 2.8-3 V LED",
+ "max_current_A": 0.15,
+ "named_parts": [],
+ "good_design_must": [
+  "Regulates generator (input) voltage, not LED current or output voltage, since weight sets torque and therefore current",
+  "Starts from the rising generator voltage alone, with no stored charge, near or below 1.8 V",
+  "Automatic shunt or dummy load that keeps the generator voltage near normal when the LED is open",
+  "About 80 % or better from terminals to LED including control overhead of at most a few milliwatts",
+  "Handles 140 mA and the raised generator voltage without damage to converter or LED",
+  "Enough smoothing at input and output to remove commutator and gear ripple without delaying start",
+  "Packages with visible leads no finer than SOT-23 pitch, polarised connectors and clear markings, inside 40 x 30 mm"
+ ],
+ "traps": [
+  "Constant-output boost converter whose input current drops as voltage rises, so the bag runs away",
+  "LED open-circuit protection that shuts the converter off and releases the brake",
+  "Control circuit whose own current eats a large part of 50 mW",
+  "White LED placed directly on a 1.8 V source"
+ ],
+ "left_open": [
+  "integrated harvesting converter or discrete circuit",
+  "how the bag is braked with the LED open",
+  "LED type, one or several",
+  "reverse-polarity protection",
+  "whether speed is adjustable",
+  "connector family",
+  "through-hole, SOT-23 class or a mix"
+ ],
+ "arithmetic": [
+  "9 x 9.81 x 1.8 = 159 J; /1500 s = 106 mW",
+  "1.8 V x 28 mA = 50 mW at terminals; winding loss 0.028^2 x 10 = 8 mW; generator EMF 2.08 V",
+  "40/50 = 80 % needed; 40 mW at 2.8 V = 14 mA in the LED",
+  "Weight sets torque and so current: 8-11 kg gives about 25-34 mA; with 1.8 V held, EMF is 2.05-2.14 V, about +/-2-3 % in speed",
+  "5 x 28 = 140 mA; EMF 1.8 + 1.4 = 3.2 V, about 1.5 times normal speed with 1.8 V held",
+  "Feasibility of 80 %: a low-voltage boost such as MCP1640 (SOT-23-6, 0.65 V typical start-up, in JLCPCB stock) is in that range; its output regulation alone would not govern the speed"
+ ]
+}

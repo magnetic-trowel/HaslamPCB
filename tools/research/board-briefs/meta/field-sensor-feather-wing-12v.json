@@ -1,0 +1,70 @@
+{
+ "slug": "field-sensor-feather-wing-12v",
+ "title": "Feather add-on for a 12 V tank sensor on a long cable",
+ "domain": "easy-small-hosts",
+ "idea_id": "easy-small-hosts-19",
+ "length_band": "terse",
+ "summary": "FeatherWing that makes switched 12 V at 100 mA from a LiPo and reads an RS-485 sensor over 30 m, with under 5 uA off current and miswire survival.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://learn.adafruit.com/adafruit-feather/feather-specification?view=all",
+   "what": "Opened: 0.9 x 2.0 inch outline, header positions, 3.3 V logic, battery and USB pins, about 100 mA of 3.3 V left for wings, EN does not switch the battery pin"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/thvd2410.pdf",
+   "what": "Opened: 3-5.5 V RS-485 transceiver, 70 V bus fault protection, under 1 uA shutdown"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tlv61046a.pdf",
+   "what": "Opened: small boost with true disconnect, up to 85 % at 3.6 V to 12 V, output short protection, 980 mA typical switch limit"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "rs485-can",
+  "surge-esd",
+  "battery-ultra-low-power",
+  "long-cable"
+ ],
+ "distinct_because": "A micropower battery wing has to feed and talk down an outdoor cable that will be miswired, with no leakage path left when off.",
+ "size_class": "S",
+ "est_parts": 30,
+ "est_layers": 2,
+ "voltages": "3.3-4.2 V battery; 3.3 V logic; 12 V switched out",
+ "max_current_A": 0.6,
+ "named_parts": [
+  "Adafruit Feather"
+ ],
+ "good_design_must": [
+  "12 V supply truly disconnects the battery from the output when off",
+  "RS-485 transceiver runs from 3.3 V, has a low-power shutdown, and its bus pins tolerate continuous 12 V",
+  "Surge clamps on data and 12 V lines, with leakage and standoff compatible with the off-current goal",
+  "12 V output survives a sustained short and limits inrush into 100 uF without sagging the battery",
+  "Enable pins pulled to off while the Feather sleeps or resets, without standing current",
+  "Any bias or termination resistors draw nothing when the wing is off",
+  "Correct Feather outline and header spacing, terminal clear of USB and JST",
+  "Boost taken from the battery pin, not the 3.3 V pin"
+ ],
+ "traps": [
+  "Ordinary boost that leaks battery voltage to the sensor through its inductor and diode when off",
+  "Transceiver with only the standard bus voltage rating destroyed by 12 V on a data wire",
+  "Bias resistors or a power LED that exceed 5 uA",
+  "Drawing the 12 V power from the Feather 3.3 V regulator"
+ ],
+ "left_open": [
+  "GPIO choice for enables beyond the serial port",
+  "automatic or firmware-driven transmit enable",
+  "termination and bias",
+  "surge test level",
+  "which end carries the terminal",
+  "indicator lights"
+ ],
+ "arithmetic": [
+  "12 V x 0.1 A = 1.2 W; at 85 % 1.41 W: 0.39 A at 3.6 V, 0.43 A at 3.3 V; about 0.2 W lost",
+  "30 m of 24 AWG: 60 m x 0.084 ohm/m = 5 ohm, 0.5 V drop at 100 mA",
+  "96 readings a day x 3 s x 0.39 A = 112 C = 31 mAh a day at full load; 5 uA is 0.12 mAh a day",
+  "100 uF x 12 V = 1.2 mC: about 12 ms at 100 mA, so soft start or a limit is enough",
+  "Peak inductor current about 0.45 A average plus ripple, about 0.6 A"
+ ]
+}

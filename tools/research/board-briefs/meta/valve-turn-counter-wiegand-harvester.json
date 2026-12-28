@@ -1,0 +1,79 @@
+{
+ "slug": "valve-turn-counter-wiegand-harvester",
+ "title": "Turn counter for hand-operated valves that never needs a battery",
+ "domain": "energy-harvest",
+ "idea_id": "energy-harvest-01",
+ "length_band": "short",
+ "summary": "Disc board that counts valve stem turns using only the microjoules of a multi-wire Wiegand harvester, and reports over RS-485 when 24 V is present.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://sensorsportal.com/HTML/ST_JOURNAL/PDF_Files/p_3382.pdf",
+   "what": "Opened. Standard Wiegand sensors give 100-150 nJ, enough for a dedicated ASIC plus FRAM; multi-wire coil 21 mm x 7.5 mm with 35 wires gives about 9 uJ into 1.6 kohm as about 25 pulses; five wires 2 uJ over 15-25 ms at 0.5 Hz field; ran an STM32L0 from cold"
+  },
+  {
+   "url": "https://www.isa.org/web/acom/article/wiegand-wire-energy-harvesting-motion-sensing",
+   "what": "Opened. About 200 nJ basic devices, 10 uJ harvester sets, pulse energy independent of speed, use in encoders"
+  },
+  {
+   "url": "https://www.ichaus.de/product/ic-pmx/",
+   "what": "Opened. A dedicated Wiegand revolution counter chip exists with a Hall switch for direction, but its datasheet is given only on request"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/msp430fr2311.pdf",
+   "what": "Opened. FRAM MCU takes about 1 ms from brownout reset to active, which rules out a 200 nJ budget"
+  }
+ ],
+ "challenges": [
+  "energy-harvesting",
+  "battery-ultra-low-power",
+  "sensor-placement",
+  "industrial-24v",
+  "rs485-can",
+  "odd-outline"
+ ],
+ "distinct_because": "A complete cold boot, direction decision and non-volatile update must run from a few microjoules arriving as a speed-dependent pulse train, beside an externally powered domain that may be dead.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 2,
+ "voltages": "harvester up to about 12 V open circuit, 1.8-3.3 V logic; 18-30 V in",
+ "max_current_A": 0.1,
+ "named_parts": [
+  "multi-wire Wiegand harvester (customer supplied, 21 x 7.5 mm coil)"
+ ],
+ "good_design_must": [
+  "Full-wave rectify with low-drop, low-leakage devices and clamp the reservoir to the logic rating",
+  "Hold the logic off until the reservoir contains enough energy for the whole boot-and-write, with nanoamp-class threshold detection and hysteresis",
+  "Use FRAM or equivalent with a two-copy or checksummed update, not flash or EEPROM erase",
+  "Sense direction with a second low-energy magnetic cue powered only briefly, and store last state so rocking nets to zero",
+  "Isolate harvested and 24 V domains so the RS-485 chip, regulator and pull-ups draw nothing backwards when unpowered",
+  "Arbitrate count updates when 24 V arrives or leaves mid-event",
+  "Surge-protect 24 V and RS-485, and keep the regulator inductor and steel parts away from the Wiegand coil",
+  "Provide buffered or high-impedance test access and a pulse-injection point"
+ ],
+ "traps": [
+  "Budgeting the matched-load energy as if all of it reached the capacitor",
+  "Starting the MCU on the first pulse of the train and browning out",
+  "Assuming the train is always milliseconds long when at 1 rpm it lasts over a second and leakage counts",
+  "Phantom powering dead RS-485 or MCU pins from the harvested rail"
+ ],
+ "left_open": [
+  "direction sensing method",
+  "non-volatile memory and processor",
+  "one or two processors",
+  "reservoir and threshold",
+  "24 V regulator",
+  "RS-485 isolation or not",
+  "Modbus address and baud rate"
+ ],
+ "arithmetic": [
+  "200 nJ idea rejected: 1 ms cold start at about 0.3 mA and 2 V is 0.6 uJ, more than a standard sensor gives",
+  "9 uJ matched, 40 % captured = 3.6 uJ; boot 0.6 uJ + about 0.5 uJ work and sensing leaves about 3x margin",
+  "3.6 uJ is 1 uF charged to 2.7 V",
+  "Five-wire train 15-25 ms at 0.5 Hz is 2.7-4.5 deg; at 1 rpm (6 deg/s) 0.45-0.75 s, and a 25-pulse train is taken as longer",
+  "300 rpm: 600 reversals/min, one every 100 ms",
+  "0.3 uA x 3 V x 1 s = 0.9 uJ, so quiescent current matters at slow speed",
+  "400 turns x 2 events = 800 counts: a 16-bit count is ample"
+ ],
+ "notes": "Idea corrected: single 200 nJ sensor replaced with a published multi-wire harvester since only non-public ASICs work at 200 nJ. The harvester is a sample-stage part, supplied and hand fitted by the customer. MSP430FR2311 in stock at JLCPCB."
+}

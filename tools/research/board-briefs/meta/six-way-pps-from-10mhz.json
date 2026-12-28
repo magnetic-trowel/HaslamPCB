@@ -1,0 +1,65 @@
+{
+ "slug": "six-way-pps-from-10mhz",
+ "title": "Six matched one-pulse-per-second outputs from a 10 MHz reference",
+ "domain": "timing-sync",
+ "idea_id": "timing-sync-22",
+ "length_band": "terse",
+ "summary": "Small board dividing a 10 MHz reference to 1 Hz and driving six skew-matched, retimed fast edges into 50 ohm.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "http://www.leapsecond.com/pic/picdiv.htm",
+   "what": "Read: one-chip 10 MHz to 1 PPS dividers with sync, measured jitter under 2 ps"
+  },
+  {
+   "url": "https://tf.nist.gov/general/pdf/2852.pdf",
+   "what": "Read: PPS rise time (460 ps against 8.6 ns) shifts measured cable delays by hundreds of ps; 2.5 V into 50 ohm, 1 V trigger"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lmk1c1108.pdf",
+   "what": "Read: 8-output buffer, 55 ps maximum skew, about 50 ohm output, 0.3-0.7 ns edges"
+  }
+ ],
+ "challenges": [
+  "fast-pulse",
+  "clock-jitter",
+  "ground-partition"
+ ],
+ "distinct_because": "A trivial circuit whose whole result rests on the final retiming stage and six simultaneous 50 ohm edges.",
+ "size_class": "S",
+ "est_parts": 35,
+ "est_layers": 4,
+ "voltages": "5 V in; clean 3.3 V or 5 V output rail",
+ "max_current_A": 0.35,
+ "named_parts": [],
+ "good_design_must": [
+  "Retime the divided pulse with a flip-flop clocked directly by the squared 10 MHz",
+  "Fan out from one low-skew buffer or a single package after the flip-flop",
+  "Source-match each output to 50 ohm with separate series matching where the driver needs it",
+  "Local charge storage and low-inductance return for a 180-300 mA simultaneous step",
+  "Match output path lengths to the connectors",
+  "Separate, filtered supply for the squarer and flip-flop",
+  "Meet setup and hold between divider output and the retiming clock at all input levels",
+  "Make the sync input safe for asynchronous edges and 5 V levels"
+ ],
+ "traps": [
+  "Driving outputs from the divider pin",
+  "Paralleled gates from different packages, giving nanosecond skew",
+  "Output supply bounce modulating the squarer threshold",
+  "Squarer with a slow or noisy threshold at 0 dBm"
+ ],
+ "left_open": [
+  "squarer type",
+  "divider device",
+  "input termination selection for logic sources",
+  "output driver and rail voltage",
+  "board size and enclosure"
+ ],
+ "arithmetic": [
+  "6 x 2.5 V / 50 ohm = 300 mA; 6 x 1.65 V / 50 = 198 mA",
+  "3.3 V source with 50 ohm output gives 1.65 V into 50 ohm, inside the 1.5-2.5 V window",
+  "Average load 300 mA x 20 us per second = 6 uA, negligible",
+  "+10 dBm = 1.0 V peak, slew 2 pi x 10 MHz x 1 V = 63 V/us; 10 ps corresponds to 0.63 mV rms at the squarer",
+  "200 ps is about 30 mm of FR4 microstrip, less the 55 ps of buffer skew"
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "slug": "pico-eight-pad-drum-brain",
+ "title": "Eight-pad drum brain on a Pi Pico",
+ "domain": "easy-small-hosts",
+ "idea_id": "easy-small-hosts-11",
+ "length_band": "terse",
+ "summary": "Raspberry Pi Pico carrier that conditions eight piezo drum pads and a hi-hat pedal into three ADC inputs for USB MIDI.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf",
+   "what": "21 x 51 mm 40-pin module, about 30 mV inherent ADC offset from the 200 ohm reference filter, 3V3 load advice under 300 mA, micro-USB"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf",
+   "what": "ADC 500 kS/s, 12 bit with 8.7 effective bits"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/cd4051b.pdf",
+   "what": "typical 8-channel analogue multiplexer family"
+  },
+  {
+   "url": "https://github.com/RyoKosaka/HelloDrum-arduino-Library",
+   "what": "existing drum firmware: 4051/4067 multiplexers, scan time, mask time, pot-type hi-hat controllers"
+  }
+ ],
+ "challenges": [
+  "high-impedance",
+  "surge-esd",
+  "mixed-signal",
+  "level-shifting"
+ ],
+ "distinct_because": "Nine channels share three poor ADC pins while the wanted signal spans 30 mV to 10 V with 50 V spikes, so range, clamping and channel isolation have to be solved together.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 2,
+ "voltages": "5 V USB; 3.3 V from the Pico; piezo inputs to +/-50 V",
+ "max_current_A": 0.2,
+ "named_parts": [
+  "Raspberry Pi Pico"
+ ],
+ "good_design_must": [
+  "Both polarities of a 50 V spike limited by series impedance and clamps, with no current forced into the ADC, multiplexer or 3.3 V rail beyond ratings",
+  "30 mV hit lands clearly above ADC offset and noise while 10 V is not yet saturated: compression, two gains or similar, not a plain divider",
+  "Pad signals rectified, biased or otherwise handled for either polarity",
+  "Every pad sampled several times per millisecond, or its peak held until read and then cleared",
+  "Multiplexer fed from a low enough impedance to settle, so one channel does not leave charge on the next",
+  "Load resistor on every input so an open jack rests at zero",
+  "Pico micro-USB reachable at a board edge, with the jacks taking the plugging force"
+ ],
+ "traps": [
+  "Dividing 50 V down to 3.3 V, which leaves a ghost note at 2 mV",
+  "Clamp current lifting the 3.3 V rail and with it every other channel",
+  "Clamping only at the multiplexer output, so an overdriven input disturbs its neighbours",
+  "Leakage of clamp parts loading or offsetting a megohm piezo input",
+  "Pedal pot fed straight from 3.3 V, so pushing the stereo plug in shorts the rail for a moment"
+ ],
+ "arithmetic": [
+  "10 V / 30 mV = 333:1 (50 dB); 50 V / 30 mV = 1667:1 (64 dB)",
+  "8.7 effective bits over 3.3 V is about 8 mV per step; a 10 V to 3.3 V divider leaves the ghost note at 10 mV, about one step",
+  "Eight pads x 10 samples per 1 ms peak = 80 kS/s, inside 500 kS/s",
+  "Isolation to keep a 50 V spike under 30 mV next door: 64 dB",
+  "Latency: about 2 ms peak capture plus 1 ms USB frame, under 5 ms",
+  "Pico plus analogue parts under 200 mA from USB",
+  "Pad voltages and peak duration are engineering estimates, not taken from a datasheet"
+ ],
+ "left_open": [
+  "compression, dual range or peak hold",
+  "multiplexer arrangement and ADC pin sharing",
+  "clamp method",
+  "jack layout and board size",
+  "whether the Pico is socketed",
+  "reference improvement"
+ ]
+}

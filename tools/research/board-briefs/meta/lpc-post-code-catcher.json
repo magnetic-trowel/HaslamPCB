@@ -1,0 +1,69 @@
+{
+ "slug": "lpc-post-code-catcher",
+ "title": "Plug-on POST code catcher for LPC-era servers",
+ "domain": "datacenter-server",
+ "idea_id": "datacenter-server-10",
+ "length_band": "terse",
+ "summary": "Thumb-sized passive LPC bus listener that displays and logs port 0x80 POST codes, powered from the header or USB without back-feeding the server.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Low_Pin_Count",
+   "what": "LPC signals, 33.3 MHz clock, vendor-proprietary daughterboard pinouts"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Power-on_self-test",
+   "what": "Port 0x80 codes and their diagnostic use"
+  },
+  {
+   "url": "https://github.com/jeffangelion/PicoPost",
+   "what": "An RP2040 can capture LPC port 0x80 writes; header variants from several board makers"
+  },
+  {
+   "url": "https://github.com/MrGreensWorkshop/RasPiPicoSDK-PicoBiosPostCodeReader",
+   "what": "Warning that disturbing the LPC bus can stop the PC booting; pull-ups disabled"
+  }
+ ],
+ "challenges": [
+  "level-shifting",
+  "usb-fs",
+  "surge-esd",
+  "dense-connector-pinout",
+  "mixed-signal"
+ ],
+ "distinct_because": "A passive 33 MHz bus tap that must stay invisible to a half-powered host while its own supply can come from either side.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 4,
+ "voltages": "3.3 V from header or 5 V USB; 3.3 V logic",
+ "max_current_A": 0.15,
+ "named_parts": [],
+ "good_design_must": [
+  "Bus inputs with power-off high impedance (Ioff) or equivalent, no internal pull-ups enabled, low input capacitance and short stubs",
+  "Reverse-blocking power selection so USB never drives the header 3.3 V pin and vice versa",
+  "Capture LCLK, LFRAME#, LAD[3:0] and LRESET# with setup and hold margin at 33 MHz and ignore aborted cycles",
+  "Nonvolatile log that does not lose codes when power vanishes and does not stall capture while writing",
+  "Field-changeable mapping that covers 2.54 mm 20-pin and 2.0 mm 14-pin headers, with every pin surviving 3.3 V, 5 V or ground from a wrong guess",
+  "USB-C sink with CC resistors and ESD protection"
+ ],
+ "traps": [
+  "MCU ESD diodes feeding the dead 3.3 V rail through LAD lines when USB is live",
+  "Long ribbon adapter hanging a reflective stub on LCLK",
+  "Flash erase stalling capture during a burst of codes",
+  "Assuming every header carries LRESET#; some debug headers do not"
+ ],
+ "left_open": [
+  "MCU, CPLD or FPGA",
+  "mapping scheme and adapter format",
+  "log memory technology",
+  "display type and multiplexing",
+  "what happens to the supply choice when both sources are present",
+  "adapter stub length allowed on the 33 MHz clock",
+  "what marks time zero on headers that do not bring out LRESET#"
+ ],
+ "arithmetic": [
+  "33.3 MHz gives a 30 ns period with four bits per clock; an I/O write takes about 13 clocks, near 0.4 us, so a small FIFO suffices",
+  "500 entries x 8 bytes = 4 kB, trivial for nonvolatile storage",
+  "Budget: logic or MCU 40-60 mA + two digits 14 segments x 3 mA = 42 mA worst static + 10 mA other = about 110 mA, under 150 mA"
+ ]
+}

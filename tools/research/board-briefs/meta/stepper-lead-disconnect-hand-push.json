@@ -1,0 +1,72 @@
+{
+ "slug": "stepper-lead-disconnect-hand-push",
+ "title": "Box that disconnects the stepper motors when the router is switched off",
+ "domain": "easy-motor-steppers",
+ "idea_id": "easy-motor-steppers-04",
+ "length_band": "short",
+ "summary": "Inline four-axis box that opens the stepper coil circuits after power-off so a pushed gantry cannot feed the drivers, and sequences reconnection.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://forum.v1e.com/t/tmc-2209-stopped-working/46890",
+   "what": "Opened: users say moving an axis by hand with the machine off, or unplugging a stepper while on, destroys drivers; one owner attributes a failure to the former"
+  },
+  {
+   "url": "https://learn.watterott.com/silentstepstick/faq/",
+   "what": "Opened: supply must not be switched off while the motor moves; outputs must be deactivated first because of back EMF"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv8825.pdf",
+   "what": "Opened: a typical driver locks out at 7.8-8.2 V rising motor supply"
+  },
+  {
+   "url": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g2rl.pdf",
+   "what": "Opened: a board relay carries 8 A two-pole, 15 ms maximum operate, 5 ms maximum release"
+  }
+ ],
+ "challenges": [
+  "inductive-load",
+  "safety-interlock",
+  "motor-drive",
+  "surge-esd"
+ ],
+ "distinct_because": "The board must finish a disable, wait and disconnect sequence on stored energy after its own supply has gone.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "24-36 V in; relay and logic rails",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "Opens at least one lead of all eight coils using normally open contacts",
+  "Supply monitor acts early enough to disable the drivers, yet rides through a 3 V, 0.1 s spindle dip on a 24 V machine (trip level below 21 V, or a filter that still catches a fast collapse)",
+  "Hold-up energy isolated by a diode from the falling supply and sized for relay coils over the full delay",
+  "Relays drop only after a fixed delay from disable, for both fast and slow supply collapse",
+  "On power-up drivers are held disabled until contacts have closed and stopped bouncing",
+  "Off-then-on restarts the full sequence without closing or opening on live coils",
+  "Enable output defaults to disabled for either polarity",
+  "Relay coils run correctly over 24-36 V and motor paths carry 3 A continuously"
+ ],
+ "traps": [
+  "Relay coils across the motor supply, so contacts open at an uncontrolled voltage with drivers still on",
+  "Hold-up capacitor that discharges back into the dead supply",
+  "Flywheel diode stretching release so timing is not what was assumed",
+  "Snubbers or clamps across the contacts that give the generated current a path back"
+ ],
+ "left_open": [
+  "relays or other switches",
+  "one or both leads of each coil",
+  "hold-up method",
+  "logic, comparator timers or small MCU",
+  "what happens if the enable lead has fallen off",
+  "trip voltage and delay",
+  "how enable polarity is selected"
+ ],
+ "arithmetic": [
+  "Assumed 3 mH coil: 0.5 x 3 mH x 3^2 = 13.5 mJ per motor (sine and cosine phases); four motors 54 mJ, raises 1000 uF from 36 V to about 37.5 V",
+  "Current decay after disable: 3 mH x 3 A / 24 V = 0.4 ms, under 1 ms even at 12 V",
+  "Four two-pole relays x 0.4 W = 1.6 W; 30 ms = 48 mJ; after a slow sag the hold-up starts at the trip level, so from 18 V to 12 V it needs about 530 uF",
+  "3 A peak is 2.1 A rms; eight circuits x 4.5 A2 x 30 mohm = 1.1 W plus 1.6 W coils",
+  "NEMA 23 at 3 A, 1.26 Nm: about 0.42 V s/rad, 26 V peak at 10 rev/s by hand, within ordinary contact ratings"
+ ]
+}

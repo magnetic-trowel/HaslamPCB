@@ -1,0 +1,80 @@
+{
+ "slug": "oven-burn-in-40-regulators",
+ "title": "Burn-in tray for forty SOT-23-5 regulators, half in the oven and half out",
+ "domain": "backplanes-interconnect",
+ "summary": "Burn-in board holding forty socketed SOT-23-5 LDOs under load at up to 125 °C, with a card-edge tail through the oven door and fault-tolerant shared readout.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/High-temperature_operating_life",
+   "what": "Opened: 1000 h at 125 °C junction practice, 78.6x acceleration at 0.7 eV, external loads for regulators"
+  },
+  {
+   "url": "https://www.waveshare.com/product/499-P44-00.htm",
+   "what": "Opened: Wells test and burn-in socket for SOT-23-5/6, 0.95 mm pitch"
+  },
+  {
+   "url": "https://www.waveshare.com/datasheet/Test_Socket_PDF/SOT/499-P44-20@A.pdf",
+   "what": "Opened: socket outline 0.52 x 0.91 inch, footprint drawing; gives no temperature rating"
+  },
+  {
+   "url": "https://jlcpcb.com/capabilities/pcb-capabilities",
+   "what": "Opened: board size limit and TG170 laminates (seen listed under HDI)"
+  }
+ ],
+ "challenges": [
+  "thermal",
+  "harsh-environment",
+  "matrix-routing",
+  "dense-connector-pinout",
+  "mechanical-constraint",
+  "redundancy"
+ ],
+ "distinct_because": "Forty outputs must share a 44-contact edge without one shorted part corrupting the rest, using only parts that survive 125 °C on the hot side.",
+ "size_class": "L",
+ "est_parts": 240,
+ "est_layers": 2,
+ "voltages": "5-6 V in; 5 V at sockets; 3.3 V outputs",
+ "max_current_A": 2.5,
+ "named_parts": [
+  "Wells 499-P44-00 socket",
+  "44-contact 3.96 mm card edge"
+ ],
+ "good_design_must": [
+  "Hot-side parts rated above 125 °C with power and voltage derating shown, including load resistors at 165 mW each and X8R/C0G or adequately derated X7R capacitors",
+  "Fault isolation that confines a dead short to at most five parts and is itself stable at 125 °C (or placed on the cool tail)",
+  "Readout sharing in which each output has series isolation or switching, with the network error calculated for unpowered and shorted neighbours",
+  "Supply and ground drop calculated so all sockets stay within 5.0 V ±0.15 V; ground drop kept out of the 0.2 % output comparison",
+  "Edge finger geometry for 2 x 22 at 3.96 mm on 1.6 mm board, plated for insertion, with paralleled contacts for supply and ground",
+  "High-Tg laminate called out; 260 x 240 mm hot area, 95 mm neck and 100 mm tail respected",
+  "Socket pitch leaves lid clearance and spreads load heat evenly",
+  "Pin mapping of the 6-pin socket to a 5-pin part checked against the socket drawing"
+ ],
+ "traps": [
+  "PTC resettable fuses in the oven",
+  "Loads or capacitors chosen at 25 °C ratings",
+  "Series isolation resistors that must dissipate watts when a part shorts",
+  "Paralleled outputs without isolation, so one short pulls a whole column"
+ ],
+ "length_band": "medium",
+ "idea_id": "backplanes-interconnect-13",
+ "left_open": [
+  "multiplexing scheme",
+  "fault isolation method and group size",
+  "load type",
+  "where fuses and switches sit",
+  "whether the tail has active parts",
+  "contact allocation",
+  "two layers or four, depending on copper and which laminate the fab offers at TG170"
+ ],
+ "arithmetic": [
+  "40 x 50 mA = 2.0 A; 10 W total in the oven at 5 V",
+  "Part heat (5-3.3) x 0.05 = 85 mW, about 200 K/W gives 17 K: 108 + 17 = 125 °C junction; at 125 °C air, 142 °C",
+  "Load 3.3 V x 50 mA = 165 mW each",
+  "Arrhenius check: 0.7 eV, 55 to 125 °C gives exp(4.35) = 78; 1000 h is about 9 years",
+  "One passive option: 8 supply groups x 5 sense columns; reading = V/8 = 0.41 V with others off, 0.2 % is 0.8 mV, readable by a logger; needs about 8 + 5 + grounds, so fits 44",
+  "22 contacts x 3.96 mm = 87 mm, fits the 95 mm neck",
+  "Sockets 13.2 x 23.1 mm; 5 x 8 grid on 50 x 28 mm pitch fits 260 x 240 mm"
+ ],
+ "notes": "Regulator temperature rise uses an assumed 200 K/W for SOT-23-5. Socket temperature rating was not found on its drawing; customer already owns the sockets. TG170 was seen only under HDI on the fab page; confirm the option when ordering. Sockets are hand soldered."
+}

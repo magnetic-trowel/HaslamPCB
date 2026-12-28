@@ -1,0 +1,68 @@
+{
+ "slug": "headphone-virtual-ground-24v-brick",
+ "title": "Firm middle for a headphone amp on a 24 V brick",
+ "domain": "easy-power-split-isolated",
+ "idea_id": "easy-power-split-isolated-20",
+ "length_band": "short",
+ "summary": "Linear rail splitter turning a floating 24 V supply into +/-12 V with a 10 milliohm midpoint that carries 500 mA peak headphone return current.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://tangentsoft.com/elec/vgrounds.html",
+   "what": "Opened: comparison of buffered virtual grounds for headphone amplifiers, buffer inside op-amp loop, instability with capacitors on the output"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/buf634a.pdf",
+   "what": "Opened: 250 mA continuous buffer, 36 V supply, capacitive-load driver; one alone does not cover 500 mA"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tle2426.pdf",
+   "what": "Opened: integrated rail splitter, useful as a reference point but far too small for 500 mA"
+  }
+ ],
+ "challenges": [
+  "audio-analog",
+  "low-noise-analog",
+  "thermal"
+ ],
+ "distinct_because": "The splitter itself is a power amplifier for the return current: milliohm impedance into large capacitors, class-B heat, and an earthed-supply fault.",
+ "size_class": "S",
+ "est_parts": 30,
+ "est_layers": 2,
+ "voltages": "24 V in; +12 V, 0 V, -12 V out",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Feedback-controlled midpoint able to source and sink 500 mA peak with margin",
+  "Loop shown stable with 0 and with 2 x 2200 uF through 15 cm of wire",
+  "Output impedance of 10 milliohm or less at the output terminal over the audio band, by sensing at the terminal and by capacitance at the high end",
+  "Output devices thermally coupled to the case edge and good for about 2 W each continuously",
+  "Current limit plus foldback or thermal shutdown so a permanent short to the negative rail is safe, yet still starts into the amplifier's capacitors and recovers by itself",
+  "Wrong-supply LED driven from the overload or imbalance condition",
+  "Midpoint reference tracks both rails during start and discharge",
+  "Quiescent bias does not run away with temperature"
+ ],
+ "traps": [
+  "One 250 mA buffer IC used alone",
+  "Following the common advice to leave capacitors off the midpoint, although the amplifier already has them",
+  "Simple current limit that dissipates over 12 W forever in the earthed-supply fault",
+  "Feedback taken before the output terminal, so copper resistance eats the 10 milliohm"
+ ],
+ "left_open": [
+  "integrated, hybrid or discrete buffer",
+  "current-limit method",
+  "reverse-polarity method",
+  "heatsinking detail",
+  "reference filtering",
+  "connector parts"
+ ],
+ "arithmetic": [
+  "8 V / 32 ohm = 250 mA per channel, 500 mA for two in phase",
+  "5 mV / 0.5 A = 10 milliohm",
+  "Mean of rectified 500 mA sine = 0.5 x 2/pi = 318 mA; 318 mA x 12 V = 3.8 W in the splitter, about 1.9 W per device",
+  "Balance: 24 V x 0.318 A = 7.6 W in; 2.0 W in headphones, 1.8 W in amplifier output stage, 3.8 W in splitter",
+  "Input average 0.32 + 0.04 A idle, peak 0.54 A, well inside 1.5 A",
+  "Midpoint shorted to negative rail: top device sees 24 V; at a flat 0.6 A limit it would be 14 W, so foldback or shutdown is needed",
+  "Midpoint shorted to negative: the upper half carries the full 24 V, so parts across it on this board need more than 24 V rating"
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "INA211",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "INA211(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ina210.pdf",
+   "revision": "SBOS437K, May 2008, revised November 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "72355270eb967757a552b7dd365ac6a5e39cc887da5f465fd6b3344e0b39711f"
+  }
+ ],
+ "params": {
+  "bandwidth_kHz": {
+   "typ": 7,
+   "cond": "typical, 10 pF load",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  }
+ }
+}

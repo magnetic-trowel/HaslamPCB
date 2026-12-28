@@ -32,11 +32,13 @@ import math
 import re
 from collections import defaultdict
 
+from . import cellid
 from . import values as V
 from .evidence import MODERATE, STRONG, WEAK, confidence, ev
 from .netlist import Netlist, Part
 from .part_limits import MOTOR_TABLE, limits, table_row
-from .roles import _rail_sources, cells_flag, inverting_ic, inverting_output, inverting_rectifier, switch_emitter
+from .roles import (_rail_sources, by_record, cells_flag, control_pin, internal_supply, inverting_ic, inverting_output, inverting_rectifier, pin_read, switch_emitter,
+                    unnamed)
 from .roles import diode_side as diode_side
 from .roles import (ANALOG_NET, ANALOG_PIN, BOOT_PIN, CP_PIN, EN_PIN, FB_PIN, IN_PIN, OUT_PIN, PWR_PIN, SW_PIN, SWITCHER_SUBS, Roles, belief,
                     cap_class)
@@ -48,7 +50,21 @@ I_SHARE_TYP = 0.6
 REGULATOR_SUBS = ('regulator_linear', 'regulator_switching', 'regulator_module', 'pmic', 'charger', 'charge_pump')
 LOAD_KINDS = ('ic', 'module', 'oscillator', 'led', 'optocoupler', 'microphone', 'crystal')
 
-VREF_TABLE = [(r'TPS54202', 0.596), (r'TPS561201', 0.768), (r'TLV6256', 0.6), (r'TPS62', 0.8), (r'MP1584', 0.8), (r'MT3608', 0.6),
+VREF_TABLE = [(r'TPS54202', 0.596), (r'TPS561201', 0.768), (r'TLV6256', 0.6),
+              # the TPS62 number holds many designs: each by its own TI data sheet's electrical characteristics, the others open
+              (r'TPS6208[0-2]', 0.45),                                          # SLVSAE8F
+              (r'TPS6205[0-6]|TPS6220[0-8]', 0.5),                              # SLVS432F, SLVS417F
+              (r'TPS6206[57]|TPS6208[89]', 0.6),                                # SLVS833E, SLVSD94F
+              (r'TPS622(4[023]|6[0-3]|9[013])', 0.6),                           # SLVS762C, SLVS763E, SLVS764G
+              (r'TPS624(0[0-4]|10|20)|TPS62510|TPS6256[0-2]', 0.6),             # SLVS681F, SLVS737A, SLVS676D, SLVS651B, SLVS815D
+              (r'TPS6281[0-3]|TPS6282[1-7]', 0.6),                              # SLVSGY0A, SLVSDV6C, SLVSEF9I
+              (r'TPS6290[13]|TPS629203|TPS629210|TPS62993|TPS62A0[126]', 0.6),  # SLVSFS7A, SLVSES3A, SLVSGE2, SLVSGE0B, SLVSGV5A, SLUSEG9E, SLUSET0A
+              (r'TPS6213[56]|TPS6214[78]', 0.7),                                # SLVSBH3B, SLVSDV2, SLVSDR8B
+              (r'TPS6208[5-7]|TPS6209[57]|TPS6213[0-3]', 0.8),                  # SLVSB70C, SLVSBD8A, SLVSCD6A, SLVSAG7F
+              (r'TPS6215[0-3]|TPS6216[0-3]|TPS6217[0-357]', 0.8),               # SLVSAL5E, SLVSAM2E, SLVSAT8E, SLVSB35C
+              (r'TPS6218[024]|TPS6291[23]|TPS6293[23]', 0.8),                   # SLVSBB8B, SLVSCQ5A, SLVSFP4B, SLUSEA4D
+              (r'TPS62125', 0.808), (r'TPS6211[0-2]', 1.153),                   # SLVSAQ5E, SLVS585E
+              (r'MP1584', 0.8), (r'MT3608', 0.6),
               (r'SX1308', 0.6), (r'LM2596', 1.23), (r'LM2576', 1.23), (r'LM317', 1.25), (r'1117', 1.25), (r'LMR3600', 1.0), (r'LMR3801', 1.0),
               (r'LM2731', 1.23), (r'LM27313', 1.23), (r'LT8364', 1.6), (r'TPS6102', 0.5), (r'TPS613221', 0.6), (r'TPS63802', 0.5),
               (r'MIC28517', 0.6), (r'AP3441', 0.6), (r'AP62300', 0.8), (r'AP63357', 0.8), (r'MT2492', 0.6), (r'SY8201', 0.6),
@@ -296,11 +312,8 @@ def commutation_cells(b: _B) -> list:
             c = _module_cell(b, ref)
             if c:
                 cells.append(c)
-    seen = set()
+    cellid.distinguish(cells)
     for c in cells:
-        if c['id'] in seen:             # a PMIC with several converters: every cell its own id, the first keeps the plain one
-            c['id'] = f"{c['id']}:{c.get('inductor') or c.get('sw') or len(seen)}"
-        seen.add(c['id'])
         _cell_members(b, c)
     return cells
 
@@ -357,7 +370,7 @@ def _bootstrap(b: _B, ctrl, swn):
 
     def boot_pin(net):
         ps = pins.get(net) or []
-        return any(BOOT_PIN.match(p.fn) or not p.fn or p.fn == p.number for p in ps) and \
+        return any(BOOT_PIN.match(p.fn) or unnamed(p) or p.fn == p.number for p in ps) and \
             not any(PWR_PIN.match(p.fn) or FB_PIN.match(p.fn) for p in ps)
     for q in sorted(b.nl.pins(swn), key=lambda x: _refkey(x.ref)):
         if b.k(q.ref) != 'capacitor' or len(b.nl.parts[q.ref].nets) != 2:
@@ -497,7 +510,7 @@ def _senses_output(b: _B, ic: str, net: str) -> bool:
     p = _divider_tap(b, ic, net)
     if p is None:
         return False
-    if p.fn and p.fn != p.number:
+    if not unnamed(p) and p.fn != p.number:
         return bool(FB_PIN.match(p.fn))
     return b.sub(ic) == 'regulator_switching'       # (a PMIC or charger senses other nets so too)
 
@@ -574,6 +587,18 @@ def _out_pins(b: _B, ic: str, exclude: set, in_nets=()):
                 pins.append(p)
     pins.sort(key=lambda p: (not OUT_PIN.match(p.fn), -len(b.r.caps_to.get(p.net, ())), _natkey(p.number)))
     return pins
+
+
+def _delivers(b: _B, ic: str, exclude: set):
+    """The net a step-up converter delivers to, where its pins' names say no output (a charger's SYS or SNS): of the
+    decoupled nets on the pins whose names are not read (and are no internal supply's, REGN), the one with the most capacitance to ground, for the
+    output capacitor carries the load while the inductor charges. None where two are alike."""
+    farads = {}
+    for p in b.nl.parts[ic].active_pins():
+        if p.fn and p.fn != p.number and not pin_read(p.fn) and not control_pin(p.fn) and not internal_supply(p.fn) and not _FEED_PIN.match(p.fn) and p.net and p.net not in b.g and p.net not in exclude:
+            farads[p.net] = sum(V.capacitance(b.nl.parts[c].value) or 0. for c, _ in b.r.caps_to.get(p.net, ()))
+    best = sorted(farads.items(), key=lambda t: -t[1])
+    return best[0][0] if best and best[0][1] > 0 and (len(best) == 1 or best[0][1] > best[1][1]) else None
 
 
 def _downstream_of(b: _B, net, ic, depth=4) -> bool:
@@ -823,11 +848,11 @@ def _floating_output(b: _B, ctrl, swn, other, diode):
     """Low-side buck with a sensed high-side shunt and a differential load.
 
     Its commutating devices look exactly like an asynchronous boost. Distinguish
-    them by tracing both halves of the load circuit, independently of net names.
+    them by tracing both halves of the load circuit, independently of net names. A pad without a name counts by where it sits.
     """
     rect, bus = diode
     pins = list(b.nl.parts[ctrl].active_pins())
-    feed = [p for p in pins if p.net == bus and IN_PIN.match(p.fn)]
+    feed = [p for p in pins if p.net == bus and (unnamed(p) or IN_PIN.match(p.fn))]
     if (not feed or other in b.g or b.nl.parts[rect].dnp or not b.caps_on(bus)
             or not any(p.net in b.g for p in pins) or any(p.net == other for p in pins)):
         return None
@@ -844,8 +869,8 @@ def _floating_output(b: _B, ctrl, swn, other, diode):
             taps[out].add(p.ref)
     candidates = []
     for out, shunts in sorted(taps.items()):
-        sense = [p for p in pins if p.net == out and re.fullmatch(
-            r'(?:I?SET|CS|ISENSE|SENSE|SNS|VSENSE|FB|ISNS)(?:N|P|[+-])?\d*', p.fn, re.I)]
+        sense = [p for p in pins if p.net == out and (unnamed(p) or re.fullmatch(
+            r'(?:I?SET|CS|ISENSE|SENSE|SNS|VSENSE|FB|ISNS)(?:N|P|[+-])?\d*', p.fn, re.I))]
         if not sense:
             continue
         across = {p.ref for p in b.nl.pins(other)
@@ -970,7 +995,7 @@ def _converter(b: _B, L, lpart, swn, other):
     # on. A boost's output pin sits on a decoupled net too, and so does the lockout divider on its input: such a
     # reading is a guess, and says nothing where the part itself says what it is (a TPS61202 read as a buck into its battery)
     part_says = is_boost != is_buck
-    stated = lambda p: bool(p is not None and p.fn and p.fn != p.number)
+    stated = lambda p: bool(p is not None and not unnamed(p) and p.fn != p.number)
     if vin_pins and (stated(vin_pins[0]) or not part_says):
         sb += 2.0
         eb.append(ev('pinfunction', f"{ctrl} input pin {vin_pins[0].label} on '{b.short(vin_pins[0].net)}' (not the inductor's far end)", 2.0))
@@ -999,9 +1024,10 @@ def _converter(b: _B, L, lpart, swn, other):
         sbo += 1.5
         ebo.append(ev('topology', f"low-side switch {ls} only", 1.5))
     if ctrl:
-        # what the controller regulates: the net its feedback divider hangs on is its output
+        # what the controller regulates: the net its feedback divider hangs on is its output, which has a capacitor to ground (the
+        # divider of a TPS63710 hangs on its reference pin)
         reg = sorted({n for n in b.nl.parts[ctrl].nets | {other} | ({d_boost[1]} if d_boost else set())
-                      if n not in b.g and n != swn and _senses_output(b, ctrl, n)})
+                      if n not in b.g and n != swn and (b.r.caps_to.get(n) or not any(map(by_record, b.nl.parts[ctrl].pins))) and _senses_output(b, ctrl, n)})
         if part_says:
             reg = [n for n in reg if stated(_divider_tap(b, ctrl, n))]
         if reg == [other]:
@@ -1066,6 +1092,7 @@ def _converter(b: _B, L, lpart, swn, other):
     else:
         rail = d_boost[1] if d_boost else (next((p.net for p in out_pins if p.net != other), None)
                                            or (hs_rail if hs_rail and hs_rail != other else None)
+                                           or (_delivers(b, ctrl, {swn, other}) if ctrl and by_sheet else None)
                                            or (next((p.net for p in _out_pins(b, ctrl, {swn, other})), None) if ctrl else None)
                                            # no pin named: the decoupled net it is on besides its input's is its output
                                            or (vin_pins[0].net if vin_pins and not stated(vin_pins[0]) else None))
@@ -2417,18 +2444,18 @@ def feedback_victims(b: _B) -> list:
         if pr.subtype not in REGULATOR_SUBS + ('led_driver', 'motor_driver', None) and not any(SW_PIN.match(p.fn) for p in part.pins):
             continue
         for p in part.active_pins():
-            unnamed = not p.fn or p.fn == p.number
+            nameless = unnamed(p) or p.fn == p.number
             # an unnamed pin is the feedback pin when its net is the tap of a resistive divider from a decoupled rail to
             # ground, by name (a net named FB) or by topology alone (name-audit gate 5: numbered FB nets)
             # the divider's top must be the converter's own output (the far end of its inductor, or a net its output
             # pin drives): a charger's thermistor divider from its REGN (BQ24195L TS) is a divider tap but not feedback
             outs = {o for sw, d in b.r.switch_nodes.items() if sw in part.nets for L in d.get('inductors', [])
                     for o in [b.nl.other_net(b.nl.parts[L], sw)] if o} | {x.net for x in part.active_pins() if OUT_PIN.match(x.fn)}
-            by_topology = unnamed and p.net not in b.g and any(
+            by_topology = nameless and p.net not in b.g and any(
                 b.k(q.ref) == 'resistor' and (o := b.nl.other_net(b.nl.parts[q.ref], p.net)) and o not in b.g and o in outs
                 and b.r.caps_to.get(o) and _divider_tap(b, ref, o) is not None and _divider_tap(b, ref, o).net == p.net
                 for q in b.nl.pins(p.net))
-            if not (FB_PIN.match(p.fn) or (unnamed and pr.subtype in REGULATOR_SUBS and re.search(r'(^|[^A-Z])V?FB([^A-Z]|$)', b.short(p.net)))
+            if not (FB_PIN.match(p.fn) or (nameless and pr.subtype in REGULATOR_SUBS and re.search(r'(^|[^A-Z])V?FB([^A-Z]|$)', b.short(p.net)))
                     or (by_topology and (pr.subtype in REGULATOR_SUBS or any(SW_PIN.match(x.fn) for x in part.pins)
                                          or any(sw for sw in b.r.switch_nodes if sw in part.nets)))) \
                     or p.net in b.g:

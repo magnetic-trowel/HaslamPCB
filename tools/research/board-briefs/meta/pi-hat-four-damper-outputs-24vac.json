@@ -1,0 +1,71 @@
+{
+ "slug": "pi-hat-four-damper-outputs-24vac",
+ "title": "Four 0-10 V damper outputs for a Raspberry Pi, powered from 24 VAC",
+ "domain": "easy-pi-hat-power-io",
+ "summary": "Raspberry Pi HAT with four isolated 0-10 V outputs supplied from the actuators' 24 VAC transformer, with per-channel safe values on loss of the host.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://pip-assets.raspberrypi.com/categories/1215-raspberry-pi-hat/documents/RP-008281-DS-2-hat-plus-specification.pdf",
+   "what": "HAT+ rules: ID EEPROM with 3.9 kohm pull-ups, STANDBY state with 5 V but no 3.3 V, 15-16 mm spacing for the cooler"
+  },
+  {
+   "url": "https://prod-edam.honeywell.com/content/dam/honeywell-edam/hbt/en-us/documents/literature-and-specs/datasheets/63-2607.pdf",
+   "what": "damper actuators: 24 VAC +/-20% Class 2, 14-16 VA driving, 5 VA holding, 0/2-10 V control"
+  }
+ ],
+ "challenges": [
+  "isolation-signal",
+  "ground-partition",
+  "long-cable",
+  "surge-esd",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The load's signal common is a leg of the board's own AC supply, which rules out a full bridge and forces isolation at the host.",
+ "size_class": "M",
+ "est_parts": 70,
+ "est_layers": 2,
+ "voltages": "19-30 VAC in (27-42 V peak); about 12-15 V analogue; isolated logic; 3.3 V and 5 V from the Pi",
+ "max_current_A": 0.1,
+ "named_parts": [
+  "Raspberry Pi HAT/HAT+"
+ ],
+ "good_design_must": [
+  "Half-wave rectification (or an isolated supply) with output common tied to one AC leg, never a non-isolated bridge",
+  "Input parts rated above 42 V peak plus surge, with reservoir sized for half-wave ripple at 19 VAC",
+  "No galvanic path between Pi and 24 V side, with visible clearance on the board",
+  "Watchdog and safe-value selection on the 24 V side, needing changing activity rather than a level",
+  "Outputs survive +/-42 V peak continuously, including protection part dissipation",
+  "Error budget under 50 mV over 0-50 C without site trimming",
+  "ID EEPROM with 3.9 kohm pull-ups, nothing else on ID pins; no harm in STANDBY with 3.3 V absent",
+  "Tall terminals and parts clear of the Pi 5 cooler, header and ports",
+  "With the two supply wires swapped, the output commons tie one transformer leg to the other through the board: that path is current-limited, fused or isolated before copper or parts are hurt"
+ ],
+ "traps": [
+  "Bridge rectifier shorting the transformer through the shared common",
+  "Watchdog on the Pi side of the barrier, dead when the Pi loses power",
+  "Output clamp diodes that pump miswired 24 VAC into the supply rail or burn after a minute",
+  "Small resistive fault protection that breaks the accuracy at 5 mA",
+  "Treating reversed 24 VAC as harmless because it is AC, and forgetting the short through the actuator commons"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-pi-hat-power-io-18",
+ "left_open": [
+  "linear or switching supply",
+  "host interface and isolator",
+  "DAC or filtered PWM",
+  "watchdog circuit",
+  "output fault protection method",
+  "terminal type",
+  "response to actuator-side undervoltage",
+  "resettable or replaceable protection in the supply and common path"
+ ],
+ "arithmetic": [
+  "30 VAC x 1.414 = 42.4 V peak; 19 VAC = 26.9 V peak",
+  "Load: 4 x 5 mA plus about 20 mA housekeeping = 40 mA; half-wave at 50 Hz with 5 V ripple needs 40 mA x 20 ms / 5 V = 160 uF",
+  "Worst linear loss from 42 V to 15 V at 40 mA = 1.1 W; feasible linear, easier with a small buck",
+  "50 mV / 10 V = 0.5%; a 10-bit step is 9.8 mV, 12-bit 2.4 mV",
+  "Four actuators at 16 VA = 64 VA from the existing transformer, board adds a few VA",
+  "Shared-common drop in the field wiring is outside the 50 mV, which is judged at the board terminals"
+ ]
+}

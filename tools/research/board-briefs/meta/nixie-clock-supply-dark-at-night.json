@@ -1,0 +1,68 @@
+{
+ "slug": "nixie-clock-supply-dark-at-night",
+ "title": "175 V supply for a six-tube nixie clock, properly dark at night",
+ "domain": "easy-power-split-isolated",
+ "idea_id": "easy-power-split-isolated-06",
+ "length_band": "medium",
+ "summary": "12 V to 175 V, 25 mA nixie supply with a fail-off logic enable and a guaranteed fast discharge after disable or unplugging.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://hackaday.io/project/162301-high-voltage-nixie-power-supply",
+   "what": "Opened: about 71 % at 5 mA rising above 85 % at higher load from 12 V, over 40 mA at 170 V, snubber and diode losses, modules that failed without warning"
+  },
+  {
+   "url": "https://groups.google.com/g/neonixie-l/c/e8nm73UTEyk",
+   "what": "Opened: ten IN-12 tubes at 170 V/20 mA, 86.7 % from 5 V, users ask for a 3.3/5 V logic enable"
+  },
+  {
+   "url": "https://threeneurons.wordpress.com/nixie-power-supply/",
+   "what": "Opened (nixie basics): strike voltage normally guaranteed at 170 V maximum, supplies of 180 V or a little more are common, sustain about 130-150 V"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "high-voltage",
+  "creepage",
+  "emi-source"
+ ],
+ "distinct_because": "The off state is a safety requirement: the output must empty itself in two seconds with or without input power, on a 50 mW allowance.",
+ "size_class": "S",
+ "est_parts": 32,
+ "est_layers": 2,
+ "voltages": "12 V in; 170-180 V out",
+ "max_current_A": 0.6,
+ "named_parts": [],
+ "good_design_must": [
+  "High step-up stage (tapped/coupled inductor flyback or boost, or well-chosen DCM boost) with switch and rectifier voltage ratings covering the leakage spike",
+  "Fast recovery high-voltage rectifier and an output capacitor rated at least 250 V",
+  "Discharge that works with 12 V absent and the converter disabled, with total capacitance including the external 2 uF",
+  "Bleed plus feedback divider within 50 mW at 180 V",
+  "Enable pulled off by default",
+  "Input fuse and reverse-polarity protection, tolerant of live plugging",
+  "Generous spacing around HV net and connector, resistor strings respecting per-resistor voltage rating",
+  "Fast node kept small and away from the tube side and signal connector, or shielded by the ground copper"
+ ],
+ "traps": [
+  "Bleeder sized for own output capacitor only, or one that breaks the 50 mW limit",
+  "Active discharge that needs the 12 V rail and so fails on unplugging",
+  "Single 0603/0805 resistors across 180 V",
+  "Output short with a basic boost passes input current straight through the diode; only a fuse stops it"
+ ],
+ "left_open": [
+  "topology and controller",
+  "active or passive discharge",
+  "size of output capacitor",
+  "whether the warning light fits",
+  "connector family",
+  "which side faces the tubes"
+ ],
+ "arithmetic": [
+  "175 V x 25 mA = 4.4 W; at 80 % 5.5 W in = 0.46 A at 12 V; loss 1.1 W",
+  "Six tubes x 4 mA = 24 mA",
+  "180 V to 50 V is 1.28 time constants; 2 s allows tau 1.56 s",
+  "50 mW at 180 V allows 280 uA = 648 kohm; tau 1.56 s then allows 2.4 uF total, so with 2 uF external a passive bleeder leaves about 0.4 uF on board; otherwise the discharge must be active",
+  "A basic boost passes about 12 V when disabled, below the 50 V limit",
+  "Off current 1 mA at 12 V = 12 mW"
+ ]
+}

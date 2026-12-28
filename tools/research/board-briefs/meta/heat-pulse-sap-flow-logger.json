@@ -1,0 +1,72 @@
+{
+ "slug": "heat-pulse-sap-flow-logger",
+ "title": "Sap flow logger that asks the tree how thirsty it is",
+ "domain": "agriculture",
+ "idea_id": "agriculture-17",
+ "length_band": "long",
+ "summary": "Battery heat-ratio sap flow logger: a 40 J heater pulse, then four type T thermocouples read to 2 mK over the next 100 s.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://calslab.snu.ac.kr/treephys/download/313/menu/1412/18/3/An%20improved%20heat%20pulse%20method%20to%20measure%20low%20and%20reverse%20rates%20of%20sap%20flow%20in%20woody%20plants.pdf",
+   "what": "Heat ratio method: +/-0.6 cm spacing, 60-100 s window, ~16 ohm nichrome heaters on 12 V, 1-2 C rises, copper-constantan needles, nominal diffusivity 0.0025 cm2/s"
+  },
+  {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9478450/fullTextXML",
+   "what": "Low-power sap flux device: 14 days on eight AA cells at 30 min interval; pulse power and monitoring power dominate"
+  },
+  {
+   "url": "https://revistas.unal.edu.co/index.php/dyna/article/download/72039/70356",
+   "what": "Low-cost Arduino version lasting days on a 12 V battery, type T needles at several depths, 4-5 s pulse"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "precision-adc",
+  "thermal-isolation",
+  "battery-ultra-low-power",
+  "surge-esd",
+  "harsh-environment"
+ ],
+ "distinct_because": "A 9 W pulse leaves through the same terminal area where 80 nV must be stable seconds later, so junction isothermality and drift over 150 s, not gain accuracy, set the result.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "Four 18650 cells, arrangement open (3-16.8 V); about 12 V or pack voltage to heater; low-voltage analog and radio rails",
+ "max_current_A": 1.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Four differential thermocouple channels with chopper or auto-zero input and under about 80 nV noise after averaging over 40 s",
+  "Thermocouple terminals grouped isothermally and thermally separated from heater terminals, heater switch, regulators and radio",
+  "Junction temperature sensor at the thermocouple terminals",
+  "Heater return kept out of the analog reference; common-mode bias that tolerates leakage between needles",
+  "Pulse energy integrated from measured voltage and current, with cutoff on energy",
+  "Independent hardware timeout on the heater switch",
+  "Per-cell or arrangement-appropriate protection against reversal, mismatch and over-discharge",
+  "Input ESD and surge protection whose leakage does not create microvolt offsets, and open-thermocouple detection without a standing current during readings"
+ ],
+ "traps": [
+  "Heater connector next to the thermocouple connector",
+  "Using an integrated thermocouple converter with 10-60 mK steps",
+  "Radio or converter activity during the measuring window",
+  "Leaky clamps or bias resistors turning lead resistance into offset"
+ ],
+ "left_open": [
+  "cell arrangement and heater supply",
+  "ADC and amplifier choice",
+  "radio module",
+  "terminal type",
+  "data memory type",
+  "coating"
+ ],
+ "arithmetic": [
+  "Line source, rho c 2.8 J/cm3K, k 0.0025 cm2/s, 40 J over 3 cm: rise at 0.6 cm = 1.39/1.21/1.06 K at 60/80/100 s",
+  "0.1 cm/h changes the ratio by 0.67 % = 8 mK at 80 s",
+  "45 cm/h: upstream rise 0.12 K at 60 s, 0.05 K at 100 s",
+  "2 mK x 40 uV/K = 80 nV",
+  "40 J into 16 ohm at 12 V = 9 W, 4.4 s, 0.75 A; 8 s limit needs 5 W = 9 V on 16 ohm",
+  "40 J x 48 = 1920 J = 0.53 Wh/day; 0.75 Wh/day x 42 = 31.5 Wh against 4 x 3.4 Ah x 3.6 V = 49 Wh",
+  "Awake 140 s x 48 = 1.9 h/day; 0.15 Wh/day for electronics allows about 75 mW awake with 0.01 Wh asleep, after about 0.06 Wh heater drive loss",
+  "Raw log 4 ch x 3 B x 135 samples x 48 x 120 days = 9.3 MB"
+ ]
+}

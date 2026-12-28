@@ -1,0 +1,85 @@
+{
+ "slug": "poe-thermostat-touch-panel",
+ "title": "Wall touch panel, PoE-powered, with a room temperature reading people can trust",
+ "domain": "linux-mcu",
+ "idea_id": "linux-mcu-05",
+ "length_band": "short",
+ "summary": "802.3af wall panel with ESP32-P4, 4-inch 720x720 DSI touch display and speaker in an 86 mm format, whose room temperature reading must stay honest beside 2-3 W of self-heating.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.espressif.com/sites/default/files/documentation/esp32-p4_datasheet_en.pdf",
+   "what": "2-lane 1.5 Gbps DSI, EMAC, in-package PSRAM, active current table (about 56-150 mA with peripherals clocked)"
+  },
+  {
+   "url": "https://hackaday.com/2026/03/21/esp32-when-is-a-p4-a-p4-but-not-the-p4-you-thought-it-was/",
+   "what": "New P4 silicon turns an NC pin into a power rail and needs extra passives; boards built with the wrong one"
+  },
+  {
+   "url": "https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4B",
+   "what": "Existing 4-inch 720x720 two-lane DSI panel with GT911 touch on ESP32-P4 in 86 format"
+  },
+  {
+   "url": "https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-4b.htm",
+   "what": "400 cd/m2 panel; wall box depth and short RJ45 plugs are a stated installation problem"
+  },
+  {
+   "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32p4/api-reference/peripherals/lcd/dsi_lcd.html",
+   "what": "DSI panel configuration, two data lanes"
+  }
+ ],
+ "challenges": [
+  "poe",
+  "power-isolated",
+  "mipi",
+  "thermal-isolation",
+  "sensor-placement",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The defining requirement is a truthful ambient reading on a board that is itself a 15 K heater, with a PoE isolation barrier and a DSI display competing for the same 82 mm square.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "37-57 V PoE; 5 V, 3.3 V, P4 core rail, backlight string",
+ "max_current_A": 1.5,
+ "named_parts": [
+  "ESP32-P4NRW32X"
+ ],
+ "good_design_must": [
+  "802.3af signature and classification with an isolated converter; magnetics and barrier meet 1500 V AC across every crossing including feedback and shield capacitors",
+  "Follows current ESP32-P4 revision schematic requirements, including the pin that became a supply and its passives",
+  "DSI pairs run at 100 ohm differential from processor to flex connector without crossing the barrier or plane gaps",
+  "Room sensor at the lower (cool, incoming air) edge on a slotted neck or tab with minimal copper, away from converter, processor and backlight driver",
+  "At least one more temperature point (and backlight state) available for compensation",
+  "Converter efficiency chosen for the 1-2 W region, not just full load",
+  "Backlight constant-current driver with dimming that does not disturb the audio or the sensor",
+  "RJ45 or punch-down termination oriented sideways or downwards into the box, tall parts within the 68 x 68 mm window"
+ ],
+ "traps": [
+  "Copying a first-revision ESP32-P4 reference schematic",
+  "Sensor at the top edge or above the converter, bathed in rising warm air",
+  "Self-powered USB port that ties a laptop ground to the PoE primary side",
+  "Relying on firmware subtraction of a 10 K error that changes with brightness"
+ ],
+ "left_open": [
+  "converter topology and PD controller",
+  "PHY",
+  "flash size",
+  "audio path",
+  "sensor part, position and mechanical isolation",
+  "vent positions",
+  "jack or terminal block",
+  "PoE class",
+  "layer count",
+  "display flex pinout, from a common 4-inch 720x720 two-lane panel, to be stated by the designer"
+ ],
+ "arithmetic": [
+  "720 x 720 x 60 x 24 = 746 Mbit/s active, about 900 with blanking, 450 per lane on two lanes; limit 1.5 Gbit/s per lane",
+  "Bright: processor/memory 0.6 W + PHY 0.3 W + backlight 1.0 W + driver loss and panel logic 0.3 W = 2.2 W; /0.75-0.8 = 2.8-2.9 W at the jack",
+  "Peak: plus 1 W audio at about 85 % = 1.2 W, gives 3.4 W; /0.78 = 4.4 W, under 5 W and under 12.95 W",
+  "Dimmed: 0.5 + 0.3 + 0.15 + 0.1 = 1.05 W; at 65-70 % light-load efficiency 1.5-1.6 W, under 1.8 W",
+  "Housing: about 0.013 m2 exposed x 10 W/m2K = 0.13 W/K plus some conduction to the wall; 2.8 W gives 15-20 K, consistent with the 15 K stated",
+  "The original 0.5 C absolute target was relaxed to 1 C with a 0.5 C brightness-step limit because of that 15 K rise",
+  "JLCPCB lookup: ESP32-P4NRW32X C54540373, about 1,200 in stock"
+ ]
+}

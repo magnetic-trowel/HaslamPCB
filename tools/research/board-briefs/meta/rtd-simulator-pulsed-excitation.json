@@ -1,0 +1,71 @@
+{
+ "domain": "precision-metrology",
+ "idea_id": "precision-metrology-06",
+ "length_band": "terse",
+ "summary": "Handheld battery-powered floating programmable resistance, 10-4000 ohm, that settles within 1 ms under pulsed RTD excitation and survives 24 V misconnection.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.instrumart.com/products/34577/pie-510b-and-511b-rtd-simulators",
+   "what": "Opened: commercial simulator starting at $825"
+  },
+  {
+   "url": "https://www.instrumart.com/assets/PIE-510B-511B_datasheet.pdf",
+   "what": "Opened: 0.015% + 0.05 ohm, extra 0.01 mV/I error below 1 mA, 10.2 mA below 410 ohm, 1 mA above, pulses down to 10 ms, 60 V for 30 s protection, 50 h battery"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/xtr105.pdf",
+   "what": "Opened: two-wire RTD transmitter with two 0.8 mA excitation sources"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "microvolt",
+  "battery-charging",
+  "isolation-signal",
+  "surge-esd",
+  "long-cable"
+ ],
+ "distinct_because": "The board must itself be a two-terminal resistor to an unknown, pulsed, bidirectional current source while floating and fault-protected.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "one Li-ion cell 3.0-4.2 V, USB-C 5 V; bipolar analog rails above +/-4 V plus headroom",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Terminal voltage compliance of at least +/-4 V in both current directions",
+  "Settles to 0.1 ohm within 1 ms at 0.2-10 mA and is stable with roughly 1-2 nF cable load",
+  "Input-referred offset and thermal EMF total well below 30 uV over 0-40 C ambient; low-EMF terminals kept from heat gradients",
+  "Force and sense lead pairs join at the simulated element so lead resistance does not enter the four-wire reading",
+  "Bidirectional 30 V fault protection rated for continuous exposure, whose leakage and series resistance do not spoil accuracy",
+  "Simulation side isolated from USB ground when charging, or an equivalent arrangement that truly floats",
+  "0.01 ohm setting resolution on the low range with calibration stored"
+ ],
+ "traps": [
+  "Slow auto-zero or ADC-DAC loop that cannot settle in a pulse",
+  "Protection resistor or PTC inside the simulated resistance",
+  "USB shield earthing the terminals while charging",
+  "Switch on-resistance drift if using a switched resistor bank"
+ ],
+ "left_open": [
+  "electronic resistor or switched resistor bank",
+  "isolation of charging or of the measuring side",
+  "display, knob, controller",
+  "enclosure and size",
+  "calibration method",
+  "battery capacity",
+  "RTD curves beyond Pt100/Pt1000",
+  "accuracy below 0.3 mA and above 3 mA"
+ ],
+ "arithmetic": [
+  "400 ohm x 10 mA = 4.0 V; 4000 ohm x 1 mA = 4.0 V",
+  "0.1 ohm x 0.3 mA = 30 uV; on Pt100 0.1 ohm / 0.385 = 0.26 C",
+  "Pt1000 at 850 C = 3905 ohm, inside 4000",
+  "10 m cable x 100-150 pF/m = 1-1.5 nF; with 4 kohm tau = 6 us, far below 1 ms",
+  "20 h x 100 mA = 2 Ah: one common 18650 or pouch cell"
+ ],
+ "notes": "Pulse length of a few ms is stricter than the PIE unit (10 ms). The Fluke 725 page returned 403 and is not relied on.",
+ "slug": "rtd-simulator-pulsed-excitation",
+ "title": "Pocket Pt100/Pt1000 simulator that PLC cards believe"
+}

@@ -1,0 +1,68 @@
+{
+ "slug": "three-phase-reluctance-motor-bench-drive",
+ "title": "Drive for our three-phase switched reluctance motors",
+ "domain": "motor-bldc",
+ "summary": "48 V, 15 A three-phase switched reluctance motor drive with independent phases, energy return handling and scope outputs for teaching.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Switched_reluctance_motor",
+   "what": "Opened: asymmetric bridge converter with phases independent, energy returned through diodes to the capacitor, capacitor needed to limit supply fluctuation, phase timing tied to rotor position"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "inductive-load",
+  "high-current",
+  "gate-drive",
+  "emi-source",
+  "thermal"
+ ],
+ "distinct_because": "Six-wire unipolar phases with forced demagnetisation into a bus that may not absorb it, so capacitor ripple, over-voltage and single-phase standstill heating dominate instead of half-bridge concerns.",
+ "size_class": "L",
+ "est_parts": 150,
+ "est_layers": 4,
+ "voltages": "42-58 V bus (75 V maximum), gate supply 10-12 V, 5 V, 3.3 V",
+ "max_current_A": 15,
+ "named_parts": [
+  "STM32G4 family"
+ ],
+ "good_design_must": [
+  "Three independent two-switch phase stages with six motor terminals, winding placed between high and low switch, freewheel paths rated for current at standstill",
+  "Six independently controllable gate signals",
+  "High-side supply that is valid for the first pulse after idle and for continuous on time: a plain bootstrap has no guaranteed charging path when the winding node floats",
+  "Bus over-voltage clamp or brake chopper working in hardware, holding below 75 V with a non-sinking source",
+  "Bus capacitors selected on ripple current and life, not only capacitance",
+  "Processor-independent per-phase over-current trip fast enough for a shorted lead",
+  "Phase current sensing that reads during freewheel and demagnetisation, not only when the low switch is on, with buffered BNC outputs",
+  "USB isolated, or an equivalent scheme that keeps scope and laptop earths out of the motor return path"
+ ],
+ "traps": [
+  "Using ordinary half-bridge gate drivers with built-in interlock and bootstrap and finding the first pulse has no high-side drive",
+  "Low-side shunt in the lower switch only, blind to freewheel current",
+  "Sizing freewheel diodes on running average and overheating one phase at standstill",
+  "Assuming the supply absorbs braking energy"
+ ],
+ "length_band": "long",
+ "idea_id": "motor-bldc-08",
+ "left_open": [
+  "diodes or synchronous switches for freewheeling",
+  "current sensing method and position",
+  "gate drive supply scheme",
+  "bus clamp or chopper design",
+  "which side of the isolation the scope outputs sit"
+ ],
+ "arithmetic": [
+  "12/8 machine at 3000 rpm: 50 rev/s x 8 = 400 pulses/s per phase, 1200 strokes/s total, 2.5 ms electrical period, about 0.83 ms per phase",
+  "Rise in unaligned position: 48 V / 0.4 mH = 120 A/ms, 15 A in 0.125 ms",
+  "Demagnetising 15 A with saturated inductance about 1.5 mH: 1.5 mH x 15 A / 48 V = 0.47 ms, a large part of the stroke; full current is realistic only at lower speed",
+  "Energy upper bound per stroke 0.5 x 1.5 mH x 15^2 = 0.17 J; from 58 V to 75 V needs at least 2 x 0.17 / (75^2 - 58^2) = 150 uF, before any kinetic energy, so sustained braking needs a chopper",
+  "Standstill freewheel: 15 A x about 0.8 V = 12 W in one diode; running at low duty it averages 15/3 x 0.8 = 4 W per phase",
+  "Shorted lead with about 4 uH of cable: 48 / 4 uH = 12 A/us, so the trip needs microsecond speed",
+  "1024 lines at 3000 rpm = 51 kHz per channel",
+  "Energy per stroke cannot exceed 0.5 x (3 - 0.4) mH x 15^2 = 0.29 J, 351 W at 1200 strokes/s, even without saturation or voltage limits. Stroke simulation with saturation at 6-10 A, 42-48 V and 0.25 ohm gives 200-260 W of electromagnetic power, so about 200 W at the shaft",
+  "Same simulation: 285-350 W into the windings, 6.0-7.2 A from 48 V and up to 8.2 A from 42 V, before drive loss; inside the 10 A supply",
+  "Phase rms at full power about 10.5-10.8 A (conduction for about half the period); 8.7 A for ideal one-third conduction",
+  "Locked rotor: 15 A x 0.25 ohm = 3.75 V, 8 % duty at 48 V; 56 W in the winding"
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "slug": "terminal-3270-coax-quad-usb",
+ "title": "Four-port USB controller for IBM 3270 coax terminals",
+ "domain": "retro-computing",
+ "summary": "USB board with four isolated 93 ohm half-duplex Manchester coax ports that acts as the controller for IBM 3270 terminals using current parts.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://ajk.me/building-an-ibm-3270-terminal-controller",
+   "what": "93 ohm RG-62, 2.3587 Mbit/s Manchester, 1.5 km, obsolete line chips, controller-initiated exchange, star wiring and baluns"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/lowobservable/coax/master/protocol/protocol.md",
+   "what": "frame format, code violations, screen buffer sizes"
+  },
+  {
+   "url": "https://catalog.belden.com/techdata/EN/9269_techdata.pdf",
+   "what": "RG-62 type cable: 0.30 dB/100 ft at 1 MHz, 0.90 dB/100 ft at 10 MHz"
+  }
+ ],
+ "challenges": [
+  "long-cable",
+  "isolation-signal",
+  "surge-esd",
+  "mixed-signal",
+  "usb-fs"
+ ],
+ "distinct_because": "Four mutually isolated bidirectional coax ports need a wide-range receiver that recovers within microseconds of its own transmission.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 2,
+ "voltages": "5 V USB; 3.3 V and logic core",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Transformer coupling per port with bandwidth from below 1 MHz to several MHz and no saturation from code violations",
+  "93 ohm termination and matched drive impedance at each port",
+  "Receiver with at least 25 dB range, hysteresis, and equalisation or an adaptive threshold",
+  "Receiver protected from, and quickly recovered after, its own transmit pulse",
+  "Shields isolated from USB ground and each other, with a defined static discharge path rated for the job",
+  "Clock giving 2.3587 Mbit/s with small error, and oversampled or tracking data recovery",
+  "Per-port framing, parity and buffering in hardware or logic near the line",
+  "BNC protection of low enough capacitance, before and after the transformer as needed"
+ ],
+ "traps": [
+  "Using 50 ohm parts and termination by habit",
+  "Metal BNC shells joining the grounds through mounting or chassis copper",
+  "Fixed threshold that works only on the short lead",
+  "Clamping diodes whose recovery masks the start of the reply"
+ ],
+ "length_band": "short",
+ "idea_id": "retro-computing-21",
+ "left_open": [
+  "FPGA, microcontroller or both",
+  "transformer",
+  "receiver scheme",
+  "transmit shaping",
+  "shield discharge method",
+  "board size",
+  "isolation voltage between shields (functional, not mains safety)",
+  "USB connector type"
+ ],
+ "arithmetic": [
+  "1.5 km = 4920 ft; interpolating as root frequency, 0.33 dB/100 ft at 1.18 MHz = 16 dB, 0.46 at 2.36 MHz = 23 dB, about 6 dB tilt",
+  "20 dB = factor of 10 in voltage",
+  "Full screen: 2000 words x 12 bits / 2.3587 Mbit/s = 10.2 ms",
+  "2000 words x 2 bytes x 4 ports = 16 kB buffer",
+  "Four ports all sending payload: 4 x 2.3587 x 8/12 = 6.3 Mbit/s, below full-speed USB bulk limits near 9",
+  "Reply delay of a few microseconds is from general knowledge of the protocol, not from an opened source"
+ ]
+}

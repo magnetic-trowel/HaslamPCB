@@ -1,0 +1,70 @@
+{
+ "slug": "quiet-piezo-charge-amp",
+ "title": "Quiet amplifier for a piezo pickup, 800 to 900 Hz",
+ "domain": "src-stackexchange",
+ "idea_id": "src-stackexchange-20",
+ "length_band": "terse",
+ "summary": "Battery-powered charge amplifier for a 264 pF piezo pickup with under 100 nV/rtHz output noise at 850 Hz in a small die-cast box.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://electronics.stackexchange.com/questions/420288/origin-of-increased-noise-in-bf862-op27-charge-amplifier",
+   "what": "original problem as recorded in the idea notes (264 pF, 52 simulated, 250 measured, up to 50 Gohm tried); the page refused a direct fetch when writing"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/jfe150.pdf",
+   "what": "feasibility: a current JFET with 0.8 nV/rtHz, 1.8 fA/rtHz at 1 kHz, 24 pF, 10 pA maximum gate current"
+  },
+  {
+   "url": "https://www.analog.com/en/resources/technical-articles/signal-conditioning-for-high-impedance-sensors.html",
+   "what": "search result: BF862 popularity, microphonic capacitance to nearby metalwork"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "high-impedance",
+  "microvolt",
+  "picoamp"
+ ],
+ "distinct_because": "At audio frequency with gigaohm feedback, dielectric loss and leakage of the board itself are comparable to the transistor noise and must be designed out.",
+ "size_class": "S",
+ "est_parts": 28,
+ "est_layers": 2,
+ "voltages": "+/-12 V lead-acid (about 10.5 to 14.5 V each)",
+ "max_current_A": 0.04,
+ "named_parts": [],
+ "good_design_must": [
+  "Low-voltage-noise, low-gate-current JFET or equivalent biased in saturation at a current suited to about 1 nV/rtHz",
+  "Feedback of about 10 pF low-loss capacitor with resistance of roughly 5 Gohm or more",
+  "Input node guarded and lifted off FR-4 or slotted, with minimal pad area and mask handling considered",
+  "Composite loop stable with the 264 pF source, verified for phase margin",
+  "Output isolated from cable capacitance",
+  "Supply current below about 40 mA per battery, with reverse polarity protection and quiet bias",
+  "Assembly note naming the areas to be cleaned of flux",
+  "DC operating point holds with gate leakage through the feedback resistor"
+ ],
+ "traps": [
+  "Protection diodes or a long input run adding leakage and capacitance",
+  "Lossy X7R feedback capacitor",
+  "FR-4 between the input and nearby grounded or driven copper",
+  "JFET drain voltage too low, out of its best region"
+ ],
+ "left_open": [
+  "input device and op-amp",
+  "gain structure",
+  "guarding method",
+  "BNC mounted on board or by wire",
+  "power connector and switch",
+  "protection against the pickup being knocked, not asked for"
+ ],
+ "arithmetic": [
+  "100 mV/pC = 10 pF feedback; noise gain (264 + 24 + 10)/10 = 30",
+  "Old boards: 250 / 26 to 30 = 8-10 nV/rtHz input referred, far above a good JFET",
+  "Output contributions at 850 Hz: JFET at 1.2 nV: 36; 10 Gohm: 24 (1 Gohm: 75); 1.8 fA gate noise: 34; 264 pF C0G at tan d 0.0002: 40; FR-4 loss for 1 pF at tan d 0.02: 25; rss about 72 nV/rtHz",
+  "FR-4 at 3 pF stray gives 43 nV alone",
+  "A PZT pickup with tan d 0.015 would itself give about 350 nV/rtHz, so the noise limit is specified with a low-loss test capacitor",
+  "7 Ah / 168 h = 42 mA",
+  "100 mV/pC: 1 V peak = 10 pC",
+  "10 cm of coax on the pickup adds about 10 pF, 3 % on the noise gain"
+ ]
+}

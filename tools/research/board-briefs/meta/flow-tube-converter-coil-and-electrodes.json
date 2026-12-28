@@ -1,0 +1,77 @@
+{
+ "slug": "flow-tube-converter-coil-and-electrodes",
+ "title": "New electronics for old electromagnetic flow tubes",
+ "domain": "industrial-io",
+ "idea_id": "industrial-io-12",
+ "length_band": "medium",
+ "audience": "industrial",
+ "summary": "Replacement converter for electromagnetic flow tubes: regulated reversing 125 mA coil drive, isolated microvolt electrode input, loop-powered 4-20 mA and pulse outputs.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Magnetic_flow_meter",
+   "what": "Opened: operating principle and why the field is constantly reversed"
+  },
+  {
+   "url": "https://library.e.abb.com/public/f3ba8a0a91228996852570f300726cad/PN24849A.pdf",
+   "what": "Opened: coil resistance table, 40-62 ohm for 15-300 mm tubes; 20 uS/cm minimum conductivity; grounding of liquid and pipe"
+  },
+  {
+   "url": "https://library.e.abb.com/public/2399aa3efc2a22f785257823006709ac/PN25007_1.pdf",
+   "what": "Opened: excitation at a submultiple of line frequency, 6.25 Hz settings, 600 ohm analogue output load, optocoupled output"
+  },
+  {
+   "url": "https://library.e.abb.com/public/2ed3c90f49f76010852570f30075f2d0/PN25041B_Addendum.pdf",
+   "what": "Opened: remote converter with 10 m signal cable, scaled pulse output, empty pipe detection, 0.5 % of rate class accuracy"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "high-impedance",
+  "inductive-load",
+  "industrial-24v",
+  "isolation-signal",
+  "precision-adc"
+ ],
+ "distinct_because": "The interfering coil transient is synchronous with the wanted microvolt signal, so timing, coupling and isolation must beat it rather than averaging.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 4,
+ "voltages": "18-30 V in; isolated front-end rails; 3.3 V logic",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Coil current regulated or measured with stability of a few tenths of a percent, compliance for 62 ohm plus cable at 18 V in",
+  "H-bridge with a defined path for coil energy at reversal and disconnect",
+  "Excitation at a whole submultiple of 50 Hz with samples integrated over whole mains cycles after settling",
+  "Electrode input impedance of 100 Mohm or more at DC, low bias current, and headroom for 300 mV offset plus common mode without saturating",
+  "Liquid reference isolated from 24 V, 4-20 mA loop and pulse output, with a quiet isolated front-end supply",
+  "4-20 mA output powered by the external loop and scalable; pulse output isolated and protected for a 24 V inductive counter",
+  "Empty-pipe detection that does not disturb the measurement",
+  "Totaliser kept in non-volatile memory with power-fail or wear handling"
+ ],
+ "traps": [
+  "Capacitive or ground coupling of the coil drive into the electrode input appearing as a false zero flow",
+  "High AC gain ahead of offset removal so 300 mV saturates the amplifier",
+  "Fixed 10 m/s span on the 4-20 mA output, where 0.2 % of span is 4 % of reading at 0.5 m/s",
+  "Sampling before the coil current and eddy currents settle"
+ ],
+ "left_open": [
+  "linear or switched coil current control",
+  "which side of the barrier the coil driver sits on",
+  "ADC and amplifier choice",
+  "excitation frequency",
+  "display type",
+  "MCU",
+  "isolation voltage (functional isolation, no mains) and whether the two outputs are also isolated from the supply"
+ ],
+ "arithmetic": [
+  "5 mT x 50 mm x 1 m/s = 250 uV; at 0.5 m/s 125 uV, 1 % = 1.25 uV; at 10 m/s 2.5 mV",
+  "62 ohm x 125 mA = 7.8 V, about 1 W, fits below 18 V supply",
+  "20 kohm thermal noise 18 nV/rtHz, tens of nV in a 1 Hz bandwidth, so noise allows the target",
+  "Two studs 40 kohm source against 100 Mohm = 0.04 %",
+  "50 mm bore 1.963e-3 m2: 10 m/s = 19.6 l/s, so 1 pulse/l is 20 Hz",
+  "0.2 % of a 10 m/s span = 0.02 m/s = 4 % at 0.5 m/s; with 20 mA = 2 m/s it is 0.8 %",
+  "Coil L = 0.3 H, 62 ohm: tau 5 ms, so even an unforced reversal settles to 0.1 % in about 8 tau = 40 ms of the 80 ms half period at 6.25 Hz, leaving two whole mains cycles"
+ ],
+ "notes": "125 mA drive, about 5 mT field and 300 mV electrode offset are engineering estimates, not from an opened source; real tubes vary and are calibrated."
+}

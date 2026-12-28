@@ -1,0 +1,77 @@
+{
+ "slug": "usb-c-bad-cable-fault-fixture",
+ "title": "Fixture that plays the bad USB-C cable, on command",
+ "domain": "usb-pd-power",
+ "idea_id": "usb-pd-power-22",
+ "length_band": "long",
+ "summary": "Scripted inline fixture that injects CC, VBUS, ground and data faults between a USB-C charger and a product under test.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2025/10/01/seggers-awkward-usb-c-issue-with-the-j-link-compact-debugger/",
+   "what": "Shipping product with CC1 and CC2 joined refuses to power from e-marked cables"
+  },
+  {
+   "url": "https://hackaday.com/2023/11/22/freshening-up-googles-usb-c-pd-sniffer/",
+   "what": "Low-cost PD sniffers and why people need them"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tpd4s480.pdf",
+   "what": "CC capacitance window 200-600 pF; a CC protection FET alone is 40-120 pF; short-to-VBUS ringing reaches twice the DC level"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/USB-C",
+   "what": "5 A cables, e-marker, CC and VCONN roles"
+  }
+ ],
+ "challenges": [
+  "usb-pd",
+  "usb-hs",
+  "high-current",
+  "surge-esd",
+  "safety-interlock",
+  "isolation-signal"
+ ],
+ "distinct_because": "It deliberately creates analogue faults (resistance, dips, bounce, CC to VBUS) and must confine each one while being nearly invisible when idle; an unplug box only opens and closes lines.",
+ "size_class": "L",
+ "est_parts": 280,
+ "est_layers": 4,
+ "voltages": "5-20 V through path; 5 V USB control supply; isolated gate and logic rails",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "Bidirectionally blocking low-resistance VBUS and ground switches rated well above the ringing (40 V or more)",
+  "CC-to-VBUS fault applied to one named side with the other side opened first, enforced in hardware",
+  "Added CC capacitance under 100 pF including off-state switches and sense taps",
+  "Control, PC and trigger connections isolated from the tested path, and shells/USB ground not bypassing the inserted ground resistance",
+  "Hardware timeout on the resistor settings and resistors with adequate pulse and average rating",
+  "Independent cutoff for sustained over-voltage and over-current that does not trip on the ringing a scripted fault causes, and all switches open on loss of power, watchdog or PC",
+  "Hardware-timed patterns with 1 us placement and fast enough gate drive for 10 us bounces",
+  "Product end reaches both CC contacts through a male plug, with USB 2.0 pair kept at 90 ohm"
+ ],
+ "traps": [
+  "Two protection FETs in series using up the whole CC capacitance allowance",
+  "Shell or PC ground shorting out the 50-100 mohm ground fault",
+  "A TVS that silently clips the spike under study",
+  "Switches passing through a VBUS-to-ground or two-sided CC short while changing state"
+ ],
+ "left_open": [
+  "switch technology and gate drive",
+  "resistor network",
+  "dip generator",
+  "isolation parts",
+  "hardware/firmware split",
+  "shell treatment",
+  "plug on edge or pigtail",
+  "controller"
+ ],
+ "arithmetic": [
+  "Pass-through: 5 A x 5 A x (20 + 10 mohm) = 0.75 W",
+  "250 mohm x 25 A2 = 6.25 W; 10 s = 62.5 J, about 1 W averaged over a minute",
+  "100 mohm ground at 5 A = 0.5 V shift, 2.5 W",
+  "Dip worst case: 5 V x 3 A x 50 ms = 0.75 J",
+  "Hard ringing about 2 x 20 V = 40 V",
+  "1 kohm CC to 20 V: 20 mA, 0.4 W",
+  "E-marker replies dropped from the idea: the charger cable may carry its own marker that answers first"
+ ]
+}

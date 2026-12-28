@@ -1,0 +1,73 @@
+{
+ "slug": "mr16-garden-spot-driver-disc",
+ "title": "6 W LED driver disc for garden spotlights on existing 12 V transformers",
+ "domain": "lighting",
+ "idea_id": "lighting-13",
+ "length_band": "short",
+ "audience": "professional",
+ "summary": "29 mm two-sided 6 W LED driver that keeps electronic halogen transformers oscillating while holding 100 Hz light ripple under 8 %.",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps92560.pdf",
+   "what": "Opened: MR16 driver with controlled input current for electronic transformers, dead time in transformer output, need for a 36 V surge clamp, >85 % at 12 V DC"
+  },
+  {
+   "url": "https://www.analog.com/en/resources/technical-articles/mr16-led-driver-makes-mr16-led-lamps-compatible-with-most-electronic-transformers.html",
+   "what": "Search result only: most electronic transformers will not run with a load drawing under 20 W; stop-restart flicker; constant-current input as remedy"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Multifaceted_reflector",
+   "what": "Opened: MR16 is 51 mm, GU5.3, 12 V via magnetic or electronic transformer; LED retrofits may need compatible transformers"
+  }
+ ],
+ "challenges": [
+  "power-buckboost",
+  "led-high-power",
+  "thermal",
+  "odd-outline",
+  "emi-source",
+  "harsh-environment"
+ ],
+ "distinct_because": "The source is an oscillator that dies if the load pauses, so input-current shape and energy storage conflict inside a 29 mm disc.",
+ "size_class": "M",
+ "est_parts": 50,
+ "est_layers": 4,
+ "voltages": "9-15 V rms AC, chopped 12 V, 10.5-15 V DC; internal store up to about 35 V; LED 6-24 V",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "Input current continuous through the conducting part of each half cycle, with only a small high-frequency capacitor after the bridge",
+  "Bulk storage placed after the input-shaping stage and sized for about 16 mJ swing at 100 Hz",
+  "Second regulation stage, or a justified equivalent, holding LED modulation below 8 %",
+  "Bridge using fast Schottky or synchronous devices suited to tens of kHz",
+  "Surge clamp and parts rated above 21 V peak plus transformer spikes",
+  "Long-life high-temperature capacitors with ripple current and life calculated at 75 C ambient plus self-heating",
+  "Smooth thermal foldback",
+  "LED string voltage chosen to suit topology, with open-string protection",
+  "Heat path from the disc to the brass wall through potting or pad, with electrical insulation; not relying on still air"
+ ],
+ "traps": [
+  "Large electrolytic directly on the bridge output",
+  "Standard-recovery bridge on a chopped input",
+  "A single stage without storage that meets efficiency but pulses at 100 Hz",
+  "Meeting minimum load with a dummy resistor in a sealed hot housing",
+  "Cooling by the 75 C air alone: 1.2 W on a 29 mm disc would run it about 60 K hotter"
+ ],
+ "left_open": [
+  "topology and number of stages",
+  "LED string length",
+  "storage voltage and capacitor type",
+  "foldback temperature",
+  "how far single-spot operation on a 10 W-minimum unit can be achieved",
+  "layer count"
+ ],
+ "arithmetic": [
+  "6 W / 12 V = 0.5 A rms, 0.67 A at 9 V; sine peak about 0.94 A",
+  "15 V rms = 21.2 V peak",
+  "4 x 6 W = 24 W, above the 20 W marking; one lamp is 6 W, below a 10 W marking, hence a goal not a requirement",
+  "LED power about 4.8 W; storage swing P/(2*pi*50) = 15 mJ; at 28 V with 5 V p-p ripple needs about 110 uF",
+  "Loss at 80 % is 1.2 W; two Schottky drops at 0.45 A average cost about 0.35 W (6 %), so two stages at about 94 % each give about 83 % before filter loss: feasible, tight",
+  "TPS92560 seen at JLCPCB with about 90 in stock, too few to fix in the brief",
+  "Disc area about 13 cm2 both sides at 15 W/m2K is about 50 K/W: 1.2 W gives about 60 K rise in air, so conduction to the 65 C wall is needed"
+ ]
+}

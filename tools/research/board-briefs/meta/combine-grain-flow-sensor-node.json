@@ -1,0 +1,79 @@
+{
+ "slug": "combine-grain-flow-sensor-node",
+ "title": "Grain flow and elevator speed node for a combine with no yield monitor",
+ "domain": "agriculture",
+ "idea_id": "agriculture-07",
+ "length_band": "medium",
+ "audience": "professional",
+ "summary": "Impact-plate load-cell front end with elevator-synchronous averaging, moisture and header inputs, and a surge-proof CAN node for an old 12 V combine.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Grain_yield_monitor",
+   "what": "Opened: impact plate at top of clean-grain elevator, elevator speed used in calibration, multi-point calibration, 1-3 % averaged accuracy"
+  },
+  {
+   "url": "https://patents.google.com/patent/US5343761A/en",
+   "what": "Opened: bridge output of an impact-plate sensor is 5 mV maximum and needs filtering"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Load_dump",
+   "what": "Opened: up to 120 V, up to 400 ms, clamped to about 40 V only where suppression is fitted"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/SAE_J1939",
+   "what": "Opened: 29-bit identifiers, 250 kbit/s"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ads1220.pdf",
+   "what": "Opened as feasibility proof: 0.5 uV rms noise at 330 SPS, gain 64"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "precision-adc",
+  "automotive-transient",
+  "rs485-can",
+  "long-cable",
+  "harsh-environment"
+ ],
+ "distinct_because": "Microvolt averaging must stay locked to a varying mechanical rate and must not clip on full-scale vibration, on an unsuppressed 12 V machine supply.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "9-16 V in (6 V crank, 24 V jump, 100 V dump); 5 V, 3.3 V",
+ "max_current_A": 0.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Ratiometric bridge measurement with excitation used as ADC reference",
+  "Front-end range covering at least +/-10 mV plus offset so vibration does not saturate it, with anti-alias filtering matched to the sample rate",
+  "Force samples and elevator edges timestamped from one clock",
+  "Survive about 100 V, 1-2 ohm, 400 ms by blocking/cut-off or a properly rated clamp, including the switched moisture-cell feed",
+  "Reverse-polarity and 24 V jump-start tolerance",
+  "Current-limited, fault-tolerant sensor supplies and inputs protected against shorts to 12 V and chassis",
+  "CAN protection, selectable termination reachable without soldering",
+  "Calibration writes safe against brown-out"
+ ],
+ "traps": [
+  "A small SMA/SMB TVS as the only load-dump protection",
+  "Setting gain for the 2 mV signal and clipping on 10 mV vibration",
+  "Sampling too slowly for the structural vibration, so it aliases into the average",
+  "Passing the load dump straight to the moisture cell, which is rated for 30 V at most"
+ ],
+ "left_open": [
+  "ADC and gain",
+  "excitation scheme (DC or reversed)",
+  "MCU",
+  "surge topology",
+  "connector family and board size",
+  "supply topology"
+ ],
+ "arithmetic": [
+  "20 t/h = 5.6 kg/s; velocity change about 3 m/s (engineering estimate) gives 17 N",
+  "Cell 2 mV/V x 5 V = 10 mV at 100 N, so 17 N = 1.7 mV and 2 t/h = 0.17 mV; 1 % of that = 1.7 uV",
+  "Paddle rate: chain near 2 m/s, pitch 0.15-0.2 m gives 10-13 per s (estimate), range 8-15",
+  "ADC 0.5 uV rms at 330 SPS averaged over 1 s is about 0.03 uV, so drift and vibration dominate",
+  "Load: bridge 14 mA, Hall about 10 mA, moisture 100 mA, logic and CAN about 80 mA: under 0.3 A",
+  "Clamping 100 V to 40 V through 1.5 ohm would be 40 A, 1.6 kW initial peak: ordinary small TVS insufficient"
+ ],
+ "notes": "Paddle rate, grain velocity and moisture cell frequency are engineering estimates, not sourced figures."
+}

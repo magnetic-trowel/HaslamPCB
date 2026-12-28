@@ -1,0 +1,92 @@
+{
+ "slug": "load-cell-transmitter-v3",
+ "title": "Weight transmitter for an additive hopper",
+ "domain": "families",
+ "idea_id": "load-cell-transmitter",
+ "audience": "industrial",
+ "family": "load-cell-transmitter",
+ "length_band": "medium",
+ "summary": "Single 350 ohm load-cell transmitter that runs a year on two AA cells, waking once a minute to weigh and send over RS-485.",
+ "sources": [
+  {
+   "url": "https://courses.egr.uh.edu/ECE/ECE2100/Archive/Spring%202024%20Honors/E91.pdf",
+   "what": "AA alkaline cell: size, -18 to 55 C range, capacity curves to 0.8 V"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ads1232.pdf",
+   "what": "Bridge ADC: 17 nV rms / 110 nV p-p at 10 SPS and gain 128, 247 nV p-p at 80 SPS, 10 nV/C offset drift, 2.5 ppm/C gain drift, settling 401 ms or 51 ms"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/thvd1400.pdf",
+   "what": "RS-485 transceiver: receiver on takes 0.7-1 mA, shutdown below 1 uA"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "microvolt",
+  "battery-ultra-low-power",
+  "power-boost",
+  "rs485-can"
+ ],
+ "distinct_because": "A 14 mA bridge must live on a 0.5 mW average budget, so excitation, converter and driver are switched and settle fast without spoiling a microvolt reading.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 2,
+ "voltages": "1.8-3.2 V from two AA; switched excitation 3-5 V; about 3.3 V logic",
+ "max_current_A": 0.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Conversion is ratiometric: reference taken from the bridge excitation",
+  "Bridge excitation, ADC and RS-485 driver are fully switched off between readings; sleep current of the whole board around 10 uA or less",
+  "Works down to about 1.8 V battery so the capacity is used, and handles the transmit pulse on aged cells",
+  "Weighing and transmitting do not overlap, and the supply recovers before a reading",
+  "Noise under 1 uV p-p equivalent in a short, fully settled conversion",
+  "Reversed cells do no damage, without a diode drop that wastes capacity",
+  "Two AA cells fit in the box within 20 mm height, cells replaceable",
+  "Open and shorted cell wires are detectable; calibration survives a battery change",
+  "Three-way data terminal (A, B, common) opposite the cell end, with transient protection"
+ ],
+ "traps": [
+  "Leaving the bridge powered: 14 mA empties the cells in days",
+  "Termination, bias or level resistors that draw current all the time",
+  "Reading before excitation, filter and ADC have settled",
+  "RS-485 receiver left on: 0.7-1 mA alone is over 6 Ah a year"
+ ],
+ "left_open": [
+  "Holder on the board or on leads",
+  "Excitation voltage and boost or direct supply",
+  "ADC, MCU, sleep timer",
+  "Termination scheme on the one-to-one link",
+  "Low-battery reporting",
+  "Destination register and message format in the PLC"
+ ],
+ "changed": "Two AA alkaline batteries for a year instead of 18-30 V supply; forced with it: one reading a minute instead of five a second, unsolicited sending instead of polling, link settings only while the button is held",
+ "expected_effect": [
+  "24 V converter and surge parts replaced by battery input and a small low-quiescent supply or boost",
+  "switched excitation, ADC and transceiver power",
+  "battery holder or lead connector takes board area",
+  "three-way data terminal instead of power plus data"
+ ],
+ "should_not_change": [
+  "cell connector and ratiometric front end",
+  "1 g noise and drift class",
+  "RS-485 levels, protection and baud rate",
+  "outline and connector ends",
+  "layer count"
+ ],
+ "arithmetic": [
+  "5 V / 350 ohm = 14.3 mA, 71 mW; 2 mV/V x 5 V = 10 mV at 10 kg, so 1 uV/g; 8 kg gross = 8 mV",
+  "Always-on bridge: 14.3 mA x 8760 h = 125 Ah, impossible from AA, so the rate had to change to 1 per minute",
+  "Two AA: about 2.5 Ah x 2.4 V = 6 Wh; less 25 % margin 4.5 Wh / 8760 h = 0.51 mW average, 31 mJ per minute",
+  "Fast reading: 60-100 ms x (71 + 8 mW) / 0.85 = 5.6-9.3 mJ",
+  "Slow 401 ms settling at 5 V: 0.45 s x 93 mW = 42 mJ, over budget; at 3.3 V excitation (31 mW + ADC 5 mW) 0.45 s = 19 mJ, fits",
+  "Transmit about 13 bytes x 11 bits at 19,200 = 7.5 ms x 55 mA x 3.3 V / 0.85 = 1.6 mJ",
+  "Sleep 10 uA x 2.4 V x 60 s = 1.4 mJ; total about 9-22 mJ per minute, 1.3-3.2 Wh a year",
+  "1 g at 3.3 V excitation = 0.66 uV; ADC 0.11 uV p-p at 10 SPS or 0.25 uV at 80 SPS, both fit",
+  "Two AA holder about 58 x 32 x 17 mm leaves over 40 x 60 mm of a 100 x 60 mm board",
+  "Zero: 1 g per 5 C = 200 nV/C; ADC typical 10 nV/C",
+  "Span: 0.05 % over the 30 C range = 17 ppm/C; ADC gain 2.5 ppm/C; 2 m of 0.14 mm2 is 0.5 ohm loop, 0.14 % x 0.39 %/C = 5.6 ppm/C",
+  "Leakage S to E of 2.5 V x 175 ohm / R = 1 uV at 437 Mohm",
+  "Cell creep 0.0166 % of 10 kg = 1.7 g in 30 min: matches 'a gram or two'"
+ ]
+}

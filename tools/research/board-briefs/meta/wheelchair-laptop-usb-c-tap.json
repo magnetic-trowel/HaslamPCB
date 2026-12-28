@@ -1,0 +1,67 @@
+{
+ "slug": "wheelchair-laptop-usb-c-tap",
+ "title": "USB-C laptop power from a wheelchair battery",
+ "domain": "health-assistive",
+ "idea_id": "health-assistive-07",
+ "length_band": "terse",
+ "audience": "professional",
+ "summary": "Sealed 72 W USB-C PD and USB-A supply from a 24 V wheelchair battery with a sag-tolerant cutoff that preserves driving range.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Motorized_wheelchair",
+   "what": "Opened: paired batteries sized for at least one day between charges, utmost reliability required, arm-rest joystick controller"
+  },
+  {
+   "url": "https://www.pridemobility.com/pdf/brochures/xlr-usb-charger-ss.pdf",
+   "what": "Opened: existing chair USB accessory gives only 5 V 2.1 A, works while driving and pauses when chair battery is low"
+  }
+ ],
+ "challenges": [
+  "usb-pd",
+  "power-buckboost",
+  "automotive-transient",
+  "thermal",
+  "battery-ultra-low-power",
+  "emi-source"
+ ],
+ "distinct_because": "The cutoff must tell traction sag from a low battery, and the 20 V output crosses the sagging input inside a sealed box that must stay isolated from the frame.",
+ "size_class": "M",
+ "est_parts": 105,
+ "est_layers": 4,
+ "voltages": "18-32 V in, 40 V surge; 5-20 V USB-C; 5 V USB-A",
+ "max_current_A": 4.5,
+ "named_parts": [],
+ "good_design_must": [
+  "USB-C converter regulates 20 V with input below, at and above 20 V",
+  "All input parts rated for 40 V with margin plus lead inductance, with hot-plug and reverse-connection protection",
+  "Cutoff uses slow filtering or load-aware logic plus hysteresis, so recovery at light load does not make it chatter",
+  "Source-only USB-C port with VBUS off until attach and reverse current blocked on both ports",
+  "USB shells and all copper insulated from the box and its mounting screws, with heat passed through insulating material",
+  "About 6 W spread into the box without a hot touch point",
+  "Input and output filtering for the adjacent joystick cable, without a hard DC connection from battery negative to chassis",
+  "Always-on divider, supervisor and PD controller fit the 1 mA and 100 uA budgets"
+ ],
+ "traps": [
+  "A plain buck converter that loses 20 V when the battery sags to 18 V",
+  "Grounding USB shells to the metal box and so tying battery negative to the frame",
+  "A fast undervoltage comparator that drops the laptop at each hill start"
+ ],
+ "left_open": [
+  "converter topology and frequency",
+  "PD controller and whether an MCU is used",
+  "cutoff algorithm and hysteresis",
+  "whether the outputs are isolated from the battery",
+  "surge clamp method",
+  "USB connector sealing",
+  "board size",
+  "how the outputs come back after the battery is charged"
+ ],
+ "arithmetic": [
+  "60 W + 12 W = 72 W; / 0.92 = 78 W in, 6.3 W lost",
+  "78 W / 18 V = 4.35 A; at 24 V 3.3 A",
+  "1 mA x 24 h = 24 mAh per day, 1.4 % of 50 Ah in a month; 100 uA = 72 mAh per month",
+  "20 V 3 A stays at the limit of an ordinary 3 A cable",
+  "Half of 50 Ah x 24 V = 600 Wh, about 7.7 h at full load",
+  "6.3 W at about 10 W/m2K and a 15 K rise needs about 0.04 m2, a box near 120 x 100 x 40 mm, less if the frame carries heat away"
+ ]
+}

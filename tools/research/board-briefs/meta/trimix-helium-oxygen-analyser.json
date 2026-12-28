@@ -1,0 +1,78 @@
+{
+ "domain": "sensors-specialty",
+ "idea_id": "sensors-specialty-05",
+ "length_band": "short",
+ "summary": "Battery handheld that measures oxygen with a galvanic cell and helium with a heated conductivity pair.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Helium_analyzer",
+   "what": "Opened: two-chamber thermal-conductivity principle; accuracy within 1% considered sufficient for most decompression algorithms; oxygen cross-sensitivity small and correctable with an oxygen cell"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Thermal_conductivity_detector",
+   "what": "reference element cancels drift"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Trimix_(breathing_gas)",
+   "what": "analyser temperature stability, calibrate at ambient; air 0.024 and helium 0.142 W/mK"
+  },
+  {
+   "url": "https://www.divegearexpress.com/psr-11-39-md-oxygen-sensor",
+   "what": "search result: R-22 type cell, 8-14 mV in air, 3-pin Molex"
+  }
+ ],
+ "challenges": [
+  "thermal-isolation",
+  "precision-adc",
+  "low-noise-analog",
+  "battery-charging",
+  "sensor-placement",
+  "safety-interlock"
+ ],
+ "distinct_because": "The helium signal is itself a temperature change in a self-heated element, so every other source of heat on a handheld board becomes a false gas reading.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 4,
+ "voltages": "3.0-4.2 V cell, 5 V USB-C; about 3 V analogue",
+ "max_current_A": 0.6,
+ "named_parts": [
+  "R-22D-compatible oxygen cell"
+ ],
+ "good_design_must": [
+  "Sample and reference elements are matched, thermally coupled to one block and isolated from board heat by slots, thin copper or distance",
+  "Element drive is stable or ratiometric with the ADC reference and independent of battery voltage",
+  "Hardware keeps every element below 100 C in the gas under any single failure, at 40 C ambient",
+  "Oxygen amplifier covers 0-67 mV with offset and drift well below 0.2 mV and has a fault-detecting bias small enough not to load the cell",
+  "Gas or block temperature is measured for correction",
+  "Charger, regulator and backlight sit away from the gas block and charging heat cannot corrupt a reading",
+  "USB-C has correct sink termination and the cell has charge and undervoltage protection",
+  "Every listed fault is electrically detectable"
+ ],
+ "traps": [
+  "Reference element outside the block, so ambient changes no longer cancel",
+  "Backlight or charger heat flowing through copper planes to the sensor",
+  "Treating helium response as linear or ignoring the small oxygen cross-effect",
+  "Open cell input floating to a plausible reading"
+ ],
+ "left_open": [
+  "heated thermistor pair or integrated conductivity sensor",
+  "constant temperature or constant current drive",
+  "display type",
+  "processor",
+  "whether measurement is locked out during charging in hardware",
+  "how and how far below 100 C the elements run",
+  "whether to use the pure-oxygen calibration point"
+ ],
+ "arithmetic": [
+  "Oxygen: weakest cell 8.5 mV / 20.9% = 0.41 mV per %, so 1% = 0.41 mV; strongest cell at 100% = 14/0.209 = 67 mV",
+  "Conductivity ratio 0.142/0.024 = 5.9",
+  "Full helium span about 6:1 in conductivity; 2% helium is roughly 3% of element loss in air, so element drift must stay well under that",
+  "Eight hours at about 90 mA (elements 30, display and backlight 40, rest 20) = 720 mAh from 1000 mAh",
+  "Charge at 500 mA: about 2.5 h",
+  "Oxygen calibrated only in air scales its gain error up: 0.5% at 21% becomes 2.4% at 100%, inside the 3% allowed above 40%. 1% absolute at 40% is 2.5% relative. Humid 30 C air alone reads up to about 4% relative low, so the brief calibrates on dry air",
+  "An element at 80 C in 40 C ambient still has 40 K of excess temperature for the signal, with 20 K left under the 100 C ceiling"
+ ],
+ "slug": "trimix-helium-oxygen-analyser",
+ "title": "Handheld helium and oxygen analyser for trimix"
+}

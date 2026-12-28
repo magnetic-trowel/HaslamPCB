@@ -1,0 +1,63 @@
+{
+ "slug": "astro-filter-wheel-focuser-controller",
+ "title": "Filter wheel and focuser board for an astronomy camera",
+ "domain": "easy-motor-steppers",
+ "summary": "USB controller moving a seven-position filter wheel and a geared focuser one at a time, dark and electrically silent during exposures.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://astronomy-imaging-camera.com/product/zwo-eaf/",
+   "what": "read: commercial focuser with 7.5 degree stepper, 1:128 gearing, USB-C 5 V 500 mA"
+  },
+  {
+   "url": "https://www.pololu.com/category/212/tic-stepper-motor-controllers",
+   "what": "commercial single-axis USB stepper controllers"
+  }
+ ],
+ "challenges": [
+  "usb-fs",
+  "motor-drive",
+  "emi-sensitive",
+  "thermal",
+  "sensor-placement"
+ ],
+ "distinct_because": "The board must be dark, cool and silent between moves, and must keep a true open-loop position when either of two supplies disappears mid-move.",
+ "size_class": "S",
+ "est_parts": 50,
+ "est_layers": 2,
+ "voltages": "11-14 V motor supply; USB 5 V; 3.3 V logic",
+ "max_current_A": 0.6,
+ "named_parts": [],
+ "good_design_must": [
+  "Magnetic index sensing placed where the wheel magnets pass, able to identify the slots",
+  "No LEDs or optical parts",
+  "Motor driver supply or outputs fully off after each move, with no chopping or charge pump running",
+  "12 V monitored so stepping and counting stop before the motor loses torque",
+  "Position stored within hold-up time or in memory written every step without wear-out",
+  "USB and 12 V supplies prevented from back-feeding each other",
+  "Component height under 9 mm including connectors"
+ ],
+ "traps": [
+  "Processor alive on USB counting steps after 12 V is lost",
+  "Flash wear or a write cut short by power loss",
+  "Leaving a holding current on by default",
+  "Hall threshold drift with cold nights spoiling 0.2 mm repeatability"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-motor-steppers-06",
+ "left_open": [
+  "magnet layout and sensor type",
+  "connector types",
+  "which supply runs the logic",
+  "memory type",
+  "approach direction and backlash handling",
+  "reverse-polarity and surge protection on the 12 V lead"
+ ],
+ "arithmetic": [
+  "0.2 mm at 55 mm radius = 0.21 degree",
+  "7.5 degree motor with 1:128 gearing: 48 x 128 = 6144 full steps per turn, 0.059 degree each, so 0.2 mm is about 3.5 steps",
+  "Two phases x 0.3 A x 12 V = 7.2 W upper bound while moving (0.6 A), zero after",
+  "100 mW from USB 5 V = 20 mA, enough for an idle small processor; the same 20 mA through a linear regulator from 12 V would be 240 mW, and a switching regulator is ruled out during exposures",
+  "electrical values without a source are engineering estimates"
+ ]
+}

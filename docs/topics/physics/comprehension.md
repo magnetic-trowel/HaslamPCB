@@ -20,7 +20,7 @@ brief = build(load('board.kicad_pcb'))   # JSON-ready dict, schema 'haslam.brief
 |---|---|
 | `nets` | name → role (ground, rail, switch_node, clock, high_speed, analog, rf, reset, boot, signal, no_connect), subrole, `volts` + `volts_belief`, `source` {kind, `part` uuid, `ref`, `path`}, evidence |
 | `parts` | footprint uuid → `ref`, kind, subtype, role, `external`, `P_W`, confidence, evidence |
-| `structures` | `id`, `kind`, `confidence`, `evidence`, `priority`; members by footprint uuid, `members_ref` maps back |
+| `structures` | `id`, `kind`, `confidence`, `evidence`, `priority`; members by footprint uuid, `members_ref` maps back. A commutation cell's `id` is its own: `cell:<kind>:<controller>`, and `cell:<kind>:<controller>@<inductor>` for channels of one controller that would share it (`haslam.circuit.cellid`) |
 | `diff_pairs`, `placement_order`, `summary` | pairs with a Zdiff budget, `kicad_pair` and a `_P`/`_N` `rename_proposal`; structure ids by priority; counts, runtime |
 
 | Structure kind | Fields a placer/router reads |
@@ -82,7 +82,8 @@ IC subtype, in order ([roles.py](../../../haslam/src/haslam/circuit/roles.py) `i
 Topologies from [hot-loops](../rules/power/hot-loops.md): buck (C+ → high side → SW → low side or catch diode → PGND → C−), boost (closed on C_out), 4-switch buck-boost as two half-bridges, integrated and discrete bridges, regulator modules.
 - Buck vs boost: vote over input-pin side, high-side FET, catch diode, rectifier direction, the side the feedback divider senses, and the topology the part's library record or table row states.
 - An inductor on a controller's switch pin that makes no priced cell is listed in `summary.cells_not_priced` and as hazard `cell_not_priced`, never dropped silently.
-- A pad without a pin name takes the library record's pin map (`roles._library_pins`).
+- A pad without a pin name takes the library record's pin map (`roles._library_pins`). Such a name adds to what the circuit tells and takes nothing away: a pin whose record name no rule reads (`SNS`, `L`, `DEF_1`) and that is no control pin (`SS`, `COMP`, `RT`; `roles.control_pin`) stays under the rules for unnamed pins (`roles.unnamed`), so the switch node, the rail, the feedback divider and the bootstrap capacitor are still found from the connections. A record's `OUT` is a supply only with a capacitor to ground on its net: with an inductor there it is the switch pin (LM2574), with a gate a drive. The outputs of a part that can only invert, and `VNEG` or `OUTN`, are rails below ground (`roles._below_ground`). A pin name the board itself gives is the last word, and none of this touches it.
+- A step-up converter whose pin names say no output (a charger's `SYS` or `SNS`) delivers to the net with the most capacitance to ground among its pins with unread names (`structures._delivers`).
 - Loop terminals exclude EN, MODE, PG pins tied to the rail and a PMIC's VSYS output on the input net.
 - Two-step members: `series_shunt` (shunt between input cap and switch), `bootstrap_r` (resistor between BST pin and its cap), `charge_pump_caps` (bridge-driver flying and storage caps), `snubbers` (RC from SW to ground or rail).
 

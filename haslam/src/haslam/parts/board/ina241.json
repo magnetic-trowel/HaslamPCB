@@ -1,0 +1,27 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "INA241A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)INA241(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ina241a.pdf",
+   "revision": "SBOSA30D, March 2022, revised December 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "9246b5f4393601a142f8e9a35db462bb3e615dc954d9c805eaa241bc522eae9c"
+  }
+ ],
+ "params": {
+  "bandwidth_kHz": {
+   "typ": 1100,
+   "cond": "typical -3 dB bandwidth, all gains",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  }
+ }
+}

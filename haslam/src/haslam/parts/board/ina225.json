@@ -1,0 +1,28 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "INA225",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "INA225(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ina225.pdf",
+   "revision": "SBOS612A – FEBRUARY 2014 – REVISED MARCH 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "0a1c91dab7609a394a2330f87cc78d2379a91e594a6e95061c6b4f22d4f58f2b"
+  }
+ ],
+ "params": {
+  "bandwidth_kHz": {
+   "min": 70,
+   "max": 250,
+   "cond": "typical by gain setting: 250 kHz at 25 V/V, 200 at 50, 125 at 100, 70 at 200",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  }
+ }
+}

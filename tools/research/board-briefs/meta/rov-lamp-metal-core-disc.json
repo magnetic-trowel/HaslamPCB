@@ -1,0 +1,70 @@
+{
+ "slug": "rov-lamp-metal-core-disc",
+ "title": "15 W lamp disc for a small ROV",
+ "domain": "thermal-extreme",
+ "summary": "45 mm single-layer metal-core disc combining a 10-48 V, 15 W LED driver with servo-pulse dimming and its LEDs for a small ROV.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://bluerobotics.com/store/thrusters/lights/lumen-r2-rp/",
+   "what": "existing lamp: 1500 lm at 15 W, 10-48 V full brightness, 15/Vin amps, 1100-1900 us servo dimming, on/off without signal, exponential curve, daisy chain, foldback, 55 C in air, 22 AWG cable"
+  },
+  {
+   "url": "https://jlcpcb.com/capabilities/pcb-capabilities",
+   "what": "aluminium-core boards are 1-layer, HASL only, 0.65 mm minimum drill, 1.6 mm minimum slot"
+  }
+ ],
+ "challenges": [
+  "led-high-power",
+  "power-buck",
+  "thermal",
+  "odd-outline",
+  "mechanical-constraint",
+  "emi-source"
+ ],
+ "distinct_because": "A switching converter, control and LEDs must route on one copper layer whose dielectric is both the heat path and a capacitor from the switch node to the hull.",
+ "size_class": "S",
+ "est_parts": 36,
+ "est_layers": 1,
+ "voltages": "10-48 V in; LED string clear of the input range; 3.3-5 V control",
+ "max_current_A": 3.5,
+ "named_parts": [],
+ "good_design_must": [
+  "LED string voltage clear below 10 V with margin (for example 6 V) for a buck, or well above 48 V for a boost, or a true step up/down stage",
+  "Input clamp and damped bulk capacitance sized for live plug-in at 48 V, with parts rated above the clamp voltage",
+  "Small switch-node copper and controlled edges to limit current into the plate, with input filtering",
+  "No plated through-holes or back-side parts; crossings solved by placement or zero-ohm links",
+  "Clearance from copper to the board rim, mounting screws and slot suited to 48 V plus transients",
+  "Temperature sensing near the LEDs with smooth foldback and recovery",
+  "Deep dimming by regulated current or fast PWM above the camera's banding range",
+  "Through-current pads and copper for both lamps' current"
+ ],
+ "traps": [
+  "A 12 V LED string on a buck, which goes dark on a low battery",
+  "Ceramic-only input capacitors that ring towards twice 48 V at plug-in",
+  "Large switch-node copper used as a heat spreader over the plate",
+  "Through-hole connectors on a metal-core board"
+ ],
+ "length_band": "terse",
+ "idea_id": "thermal-extreme-16",
+ "left_open": [
+  "LED type and count (large single emitters have thin stock at JLCPCB, several 3535-class parts are an alternative)",
+  "topology and string voltage",
+  "how the pulse becomes a dimming level",
+  "foldback temperature",
+  "behaviour on signal loss after a pulse has been seen",
+  "reverse polarity protection, not mentioned by the customer",
+  "inductor and capacitor height, within the 10 mm to the window"
+ ],
+ "arithmetic": [
+  "1500 lm / 15 W = 100 lm/W at the lamp input; at 88 % driver efficiency 13.2 W reaches the LEDs, needing 114 lm/W warm",
+  "One lamp at 10 V: 15 / 10 = 1.5 A; two: 3 A, 3.5 A with allowance for loss and tolerance",
+  "22 AWG at 0.053 ohm/m x 4 m loop = 0.21 ohm; 3 A drops 0.64 V, hence range stated at the lamp",
+  "6 V string: 13.2 / 6 = 2.2 A; buck duty 6/48 = 13 %",
+  "Plug-in ringing up to about 2 x 48 = 96 V undamped",
+  "1 cm2 over 100 um dielectric with er 4 = 35 pF to the plate; 48 V in 10 ns gives 0.17 A pulses",
+  "Heat: about 8-9 W from LEDs plus 1.8 W driver, roughly 10 W into the plate; 1 % of 2.2 A = 22 mA",
+  "45 mm disc = 15.9 cm2 for about 36 parts on one side",
+  "M3 heads (5.5 mm) on a 38 mm circle reach 21.75 mm radius, inside the 22.5 mm rim"
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "slug": "overnight-pack-capacity-load-500w",
+ "title": "500 W constant-current load for capacity testing e-bike and tractor packs",
+ "domain": "battery-systems",
+ "idea_id": "battery-systems-04",
+ "length_band": "short",
+ "summary": "Unattended 0.1-10 A, 500 W linear constant-current discharge tester for finished 24-84 V traction packs with internal BMS.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://hackaday.com/tag/battery-tester/",
+   "what": "Cheap testers fail on large packs and packs with a BMS; four-MOSFET constant-current sink with fans built for a 72 V tractor pack"
+  },
+  {
+   "url": "https://www.infineon.com/dgdl/irfp250npbf.pdf?fileId=5546d462533600a4015356290a2a1ff4",
+   "what": "A typical 200 V TO-247 switching MOSFET: 0.7 C/W junction-case, SOA chart ends at 10 ms with no DC line"
+  }
+ ],
+ "challenges": [
+  "thermal",
+  "high-current",
+  "safety-interlock",
+  "precision-adc",
+  "mechanical-constraint",
+  "through-hole"
+ ],
+ "distinct_because": "Continuous linear dissipation at 84 V for hours, unattended, where hot-spotting and a shorted pass device, not bandwidth, set the design.",
+ "size_class": "L",
+ "est_parts": 150,
+ "est_layers": 4,
+ "voltages": "18-84 V pack input; 24 V auxiliary; 12 V, 5 V, 3.3 V",
+ "max_current_A": 10,
+ "named_parts": [],
+ "good_design_must": [
+  "Use enough devices with a published DC (not pulsed) SOA covering their share at 84 V and hot case",
+  "Give each device its own current-sense element and servo loop, stable with 1.5 m pack leads",
+  "Provide a series disconnect rated to break 10 A at 84 V DC (contactor, or back-to-back solid-state switch) that opens when current flows with the load commanded off",
+  "Clamp or reset the current loops and latch the test off on pack disappearance, so reconnection finds the sinks off",
+  "Stop on fan tach loss, sink over-temperature, watchdog timeout or loss of 24 V through hardware",
+  "Kelvin voltage sense separate from the power leads, protected against reverse connection and an open sense lead",
+  "Hold watt-hour error to 1 % with a low-drift shunt whose self-heating is small",
+  "Survive reverse pack connection despite the MOSFET body diodes"
+ ],
+ "traps": [
+  "Sizing by junction temperature alone and choosing low-RDS(on) trench parts with no DC SOA",
+  "Paralleling gates from one amplifier",
+  "Integrator wind-up when the BMS opens, giving a full-on surge on reconnection",
+  "A fuse as the only answer to a shorted FET: a single shorted device may still conduct below fuse rating through its source resistor"
+ ],
+ "left_open": [
+  "device count and type",
+  "disconnect method",
+  "fuse rating",
+  "processor",
+  "display type",
+  "whether logging has USB or needs isolation",
+  "behaviour at the 24 V end of the range"
+ ],
+ "arithmetic": [
+  "500 W / 84 V = 5.95 A; 10 A is available up to 50 V",
+  "72 V x 40 Ah = 2.88 kWh; / 500 W = 5.8 h",
+  "Sink rise 500 W x 0.08 = 40 C, so 75 C sink at 35 C ambient",
+  "8 devices: 62.5 W each x (0.7 + 0.24) C/W = 59 C, junction about 134 C average; more devices give margin",
+  "Per device at 84 V: 0.74 A DC, to be checked on a DC SOA curve derated for a 75-100 C case",
+  "Fans 2 x 0.5 A = 1 A of the 3 A 24 V supply",
+  "Lowest end: a 24 V pack at 18 V and 10 A = 180 W, needs under 1.8 ohm total path"
+ ],
+ "notes": "Linear-rated MOSFETs (IXYS L2 class) had only single-digit or no JLCPCB stock when checked; the power devices may be bought elsewhere and hand-fitted, which the text allows."
+}

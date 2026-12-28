@@ -1,0 +1,63 @@
+{
+ "slug": "aircraft-gyro-400hz-inverter",
+ "title": "Battery to 36 V three-phase, 400 Hz supply for a jet-age artificial horizon",
+ "domain": "src-reddit",
+ "summary": "24 V battery to three-phase 36 V 400 Hz sine supply with 27 V DC output, gentle rotor spin-up and lost-phase shutdown for a museum gyro display.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.eevblog.com/forum/renewable-energy/power-supply-for-a-mig21-gyroscope-unit/",
+   "what": "load table translated from the instrument manual, 24 V battery wish, 1 minute readiness, 7 kg gyro unit, harmonic heating and rotor hazard concerns"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "power-buckboost",
+  "motor-drive",
+  "gate-drive",
+  "high-current",
+  "thermal"
+ ],
+ "distinct_because": "Low-distortion fixed-frequency sine outputs into a flywheel load from a battery below half the required peak voltage, with run-down safety.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "21-29.5 V in; internal bus above 51 V; 36 V RMS three-phase; 27 V; logic rails",
+ "max_current_A": 12,
+ "named_parts": [],
+ "good_design_must": [
+  "Internal bus with margin above 51 V at 21 V input, or an equivalent step-up scheme",
+  "Filtered output on each phase, under 5 % distortion and 2 % phase mismatch, with the filter damped into an inductive load",
+  "27 V converter that both raises and lowers the battery voltage",
+  "Per-phase current measurement used for continuous limiting during spin-up",
+  "Open-phase detection distinct from overcurrent detection",
+  "Hardware stop path that disables all gate drives without firmware",
+  "Run-down timer and safe restart into a turning rotor",
+  "Fuse, reverse-battery protection, low-battery cut-off and heat path to the plate"
+ ],
+ "traps": [
+  "Sizing the bus for 36 V instead of the 51 V peak",
+  "Hiccup overcurrent protection that never starts the rotor",
+  "Using a plain buck or boost for 27 V",
+  "Reapplying full voltage to a coasting rotor"
+ ],
+ "left_open": [
+  "controller",
+  "step-up topology",
+  "inverter switching frequency and output filter",
+  "spin-up profile",
+  "current sensing",
+  "27 V converter topology",
+  "whether the 27 V output stays on after a stop or fault",
+  "connectors"
+ ],
+ "arithmetic": [
+  "1.732 x 36 V x 2.4 A = 150 VA; 27 V x 1.25 A = 34 W",
+  "Peak between phases 36 x 1.414 = 51 V; 51/21 = 2.4",
+  "Input worst case, unity power factor and 85 % efficiency: 184/0.85 = 216 W, 10.3 A at 21 V; heat 32 W worst case into the plate",
+  "200 x 150 mm plate both sides 0.06 m2 at about 8 W/m2K = 2 K/W, so 32 W would be about 65 K rise: designer needs better efficiency, finning or realistic load power factor; at 0.7 power factor and 90 % the loss is about 15 W and 30 K",
+  "36 V assumed line to line; start current not published, 5 A limit is a design choice"
+ ],
+ "length_band": "medium",
+ "idea_id": "src-reddit-03"
+}

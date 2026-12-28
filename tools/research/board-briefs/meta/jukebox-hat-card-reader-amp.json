@@ -1,0 +1,81 @@
+{
+ "domain": "easy-pi-hat-comms-av",
+ "idea_id": "easy-pi-hat-comms-av-16",
+ "length_band": "terse",
+ "summary": "Raspberry Pi HAT with a printed 13.56 MHz antenna reading cards through plywood and a 1 W digital-input amplifier for a toy jukebox.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://github.com/MiczFlor/RPi-Jukebox-RFID",
+   "what": "card-operated Pi jukebox; supports RC522 and PN532 readers; troubleshooting covers audio quality and reader trouble"
+  },
+  {
+   "url": "https://www.ti.com/lit/an/sloa241b/sloa241b.pdf",
+   "what": "HF antenna guide: metal near the coil damps the field, 10 mm spacing recommended, ferrite sheet and tuning in the final assembly"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/hat/hat-plus-specification.pdf",
+   "what": "ID EEPROM and pull-ups, ID pin reservation, 15-16 mm spacers, supply into the 5 V header must only source current"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/raspberrypi/hats/master/designguide.md",
+   "what": "back-powering through the header: 5 V +/-5%, blocking element, 2.5 A"
+  },
+  {
+   "url": "https://learn.adafruit.com/adafruit-max98357-i2s-class-d-mono-amp",
+   "what": "example I2S class-D amplifier gives 3.2 W into 4 ohm at 5 V, 10% distortion"
+  },
+  {
+   "url": "https://www.waveshare.com/wiki/PN532_NFC_HAT",
+   "what": "existing 13.56 MHz reader HAT for the Pi"
+  }
+ ],
+ "challenges": [
+  "nfc-rfid",
+  "antenna-pcb",
+  "rf-hf",
+  "audio-digital",
+  "class-d"
+ ],
+ "distinct_because": "A printed HF loop has to share a HAT outline with a class-D amplifier and work with a ground-filled computer parallel to it a few millimetres away.",
+ "size_class": "M",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "5 V and 3.3 V from the Pi header",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "Raspberry Pi 3 Model A+",
+  "RC522 or PN532"
+ ],
+ "good_design_must": [
+  "Loop area free of ground planes and other closed copper loops on every layer, including mounting-hole and header rings",
+  "Clearance to the Pi of 10 mm or more, ferrite sheet or both, with matching values intended for the stacked condition",
+  "Matching network with adjustable or easily swapped parts, reachable on the stack, and a point to measure at",
+  "Top-side parts, including header solder tails and speaker connector, fit the 6 mm left under the lid",
+  "Amplifier with its own bulk capacitance; reader supply filtered from class-D current pulses",
+  "Speaker leads and class-D output kept away from the loop",
+  "ID EEPROM of 16-bit-address 3.3 V type alone on the ID pins; I2S pins not reused for the reader"
+ ],
+ "traps": [
+  "Tuning the antenna as a bare board and losing it once stacked",
+  "Ground fill under or around the loop acting as a shorted turn",
+  "Tall top-side connectors using up the reading distance"
+ ],
+ "left_open": [
+  "which of the two reader chips",
+  "ferrite sheet or spacing",
+  "loop shape and turns",
+  "amplifier part",
+  "reader interface and pin choice",
+  "speaker connector type"
+ ],
+ "arithmetic": [
+  "12 mm allowance - 6 mm plywood = 6 mm for top-side parts and air",
+  "1 W in 8 ohm: 2.83 V rms, 4.0 V peak, 0.35 A rms; fits a 5 V bridge output; at 85 % about 0.24 A from 5 V",
+  "Added load on the Pi supply: amplifier 0.24 A + reader about 0.15 A = 0.4 A; with a Pi 3A+ up to about 1.2 A that is 1.6 A of 2.5 A",
+  "HAT 65 x 56.5 mm less header strip leaves a loop of roughly 60 x 45 mm; card is 85.6 x 54 mm",
+  "MFRC522, PN532 and MAX98357A all in JLCPCB stock when checked"
+ ],
+ "slug": "jukebox-hat-card-reader-amp",
+ "title": "Card reader and amplifier HAT for a child's jukebox"
+}

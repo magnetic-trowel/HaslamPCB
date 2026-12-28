@@ -1,0 +1,96 @@
+{
+ "slug": "led-sculpture-network-card",
+ "title": "Sixteen-panel driver card for LED sculptures, with inputs",
+ "domain": "video-display",
+ "summary": "FPGA card taking gigabit Ethernet video to sixteen HUB75 outputs for 256 x 512 pixels, with sixteen protected 3.3-24 V sensor inputs.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://cdn.shopify.com/s/files/1/0333/6047/8343/files/5A-75B-Specification_V8.0.pdf",
+   "what": "Commercial receiver card: 256 x 512 pixels, 16 RGB data groups, 3.3-5.5 V, 0.6 A, 143.6 x 91.7 mm, interchangeable ports"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/q3k/chubby75/master/5a-75b/README.md",
+   "what": "Card has 8 HUB75 connectors, ECP5-25, two gigabit PHYs and output-only level shifters; open toolchain support"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/q3k/chubby75/master/5a-75b/hardware_V8.0.md",
+   "what": "Component list: LFE5U-25F BG256, 32-bit SDRAM, two RGMII PHYs, twelve 74HC245"
+  },
+  {
+   "url": "https://hackaday.io/project/174032/log/181542-the-ins-and-outs",
+   "what": "Reversing the 5 V buffers to gain inputs would damage the FPGA"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/dgym/receiver75/master/README.md",
+   "what": "Open gateware: UDP frames, double buffering, two 64 x 64 panels per connector for 500 Hz refresh"
+  },
+  {
+   "url": "https://learn.adafruit.com/32x16-32x32-rgb-led-matrix/powering",
+   "what": "A 32 x 32 panel needs up to about 4 A at 5 V, 64 x 32 double that; panel power is separate from data"
+  },
+  {
+   "url": "https://forums.pimoroni.com/t/interstate-75-w-ghosting/25554",
+   "what": "Search result in the idea notes, not opened: ghosting cured by a lower clock"
+  }
+ ],
+ "challenges": [
+  "fpga-bga",
+  "ethernet",
+  "sdram",
+  "level-shifting",
+  "dense-connector-pinout",
+  "surge-esd"
+ ],
+ "distinct_because": "Sixteen simultaneously switching 5 V ribbon ports, two RGMII gigabit PHYs, SDRAM and abuse-proof field inputs around a single FPGA whose pins are nearly used up.",
+ "size_class": "L",
+ "est_parts": 260,
+ "est_layers": 6,
+ "voltages": "4.5-5.5 V in; 3.3, 2.5, 1.1 V and PHY core; 24 V sensor inputs",
+ "max_current_A": 2,
+ "named_parts": [
+  "Lattice ECP5"
+ ],
+ "good_design_must": [
+  "Pin budget closed on the chosen package, with bank voltages and clock-capable pins right for both RGMII receive clocks",
+  "5 V outputs with thresholds that accept 3.3 V logic at a 4.5 to 5.5 V supply, and edge control suited to 60 cm ribbon",
+  "Clock, latch and row lines buffered per port or small group so sixteen panel chains do not hang on one driver",
+  "Outputs held blank in hardware during power-up, configuration and reset",
+  "Every core and I/O rail in regulation at 4.5 V input, with sequencing suited to the FPGA and PHYs",
+  "External frame memory with enough bandwidth for writing one frame while refreshing another",
+  "Inputs that survive continuous 24 V and miswiring, read 3.3 V as high, and accept pull-to-ground sensors, set per group of four",
+  "Low-impedance ground under and between ribbon connectors, with 5 V buffer supply decoupled from PHY, PLL and memory rails",
+  "RGMII timing, 100 ohm pairs and magnetics handled correctly on both ports"
+ ],
+ "traps": [
+  "Running out of FPGA pins after placing 96 colour lines, memory and two PHYs",
+  "Plain HC buffers at 5 V driven from 3.3 V logic, below their guaranteed input threshold",
+  "Panels lit at random while the FPGA is unconfigured",
+  "Expecting ribbon grounds to carry only signal return, so panel current shifts the ground under the PHYs",
+  "3.3 V linear regulator or converter that drops out when the 5 V sags"
+ ],
+ "length_band": "medium",
+ "idea_id": "video-display-03",
+ "left_open": [
+  "FPGA density and package",
+  "memory type and width",
+  "PHY",
+  "input protection and thresholds",
+  "grouping of shared panel control lines",
+  "layer count",
+  "response to a loose panel ground",
+  "configuration recovery"
+ ],
+ "arithmetic": [
+  "256 x 512 = 131072 pixels = 32 panels of 64 x 64 = 2 per port over 16 ports",
+  "Idea corrected: the 5A-75B has 8 connectors carrying 16 RGB groups, not 16 connectors; the brief asks for 16 ports with short chains to gain refresh rate",
+  "131072 x 24 bit x 60 Hz = 189 Mbit/s, 236 Mbit/s at 30 bit; about four or five cards can share one gigabit chain at full rate",
+  "1/32 scan, 128 clocks a row at 25 MHz = 5.12 us; 10-bit planes with 100 ns LSB: 6 x 5.12 + 96 = 127 us a row, x 32 = 4.05 ms, 247 Hz, so 200 Hz is reachable",
+  "Refresh read once per pass: 131072 x 30 x 200 = 786 Mbit/s plus 236 write, about 1 Gbit/s; a 16-bit SDRAM at 133 MHz peaks at 2.1 Gbit/s",
+  "Two frames at 30 bit = 7.9 Mbit, far above the 1 Mbit of block RAM in the 25k-LUT part, so external memory is needed",
+  "Pins: 96 colour + 8 shared control + about 26 for two RGMII + 38 (16-bit SDRAM) + 16 inputs = 184 of 197 user pins on the BGA-256 25k part; a 32-bit SDRAM overruns without tying pins",
+  "Buffered lines: 16 x 14 = 224, about 28 octal buffers",
+  "Power estimate: buffers 2.5 W, PHYs 1 W, FPGA and memory 1 W, losses: about 5 W = 1 A, inside 2 A",
+  "Two 64 x 64 panels at about 7-8 A each = 15 A worst case"
+ ]
+}

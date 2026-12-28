@@ -1,0 +1,79 @@
+{
+ "slug": "four-stake-soil-imaging-injector",
+ "title": "Four-stake resistivity transmitter and receiver, 200 V floating output",
+ "domain": "environment-sci",
+ "summary": "Battery-powered geophysics board that injects reversing pulses of up to 200 V and 50 mA into two stakes and resolves microvolts between two others in the same soil.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://ohmpi.org/source_rst/hardware/hw_specs.html",
+   "what": "Opened. Two generations of an open board: 24 then 200 V, 0.11-50 mA, 50 ms to 15 s pulses, 80 then 1000 Mohm input, +/-5 V, 12 V supply"
+  },
+  {
+   "url": "https://ohmpi.org/source_rst/troubleshooting.html",
+   "what": "Opened. Field failures: burned current shunt, 48 mA measuring ceiling, receiver over-range, 50 Hz pickup when a charger is connected, supply too weak to hold the voltage"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Electrical_resistivity_tomography",
+   "what": "Opened. Four-electrode method, spacings, watering electrodes to improve contact"
+  }
+ ],
+ "challenges": [
+  "power-isolated",
+  "high-voltage",
+  "isolation-signal",
+  "high-impedance",
+  "microvolt",
+  "safety-interlock"
+ ],
+ "distinct_because": "The disturbing source and the microvolt receiver share the same soil, so isolation leakage resistance is a direct, non-averaging measurement error rather than just a safety number.",
+ "size_class": "L",
+ "est_parts": 210,
+ "est_layers": 4,
+ "voltages": "10.5-14.6 V battery in; 200 V floating bipolar output; isolated low-voltage receiver rails; USB 5 V",
+ "max_current_A": 1.5,
+ "named_parts": [
+  "4 mm safety sockets (panel)",
+  "USB-C"
+ ],
+ "good_design_must": [
+  "Three separate domains (battery/transmitter, receiver, USB) with none of the stake circuits or the battery tied to USB ground; the battery and HV output may or may not be further separated, with the reason given",
+  "Receiver barrier total leakage in the tens of gigaohms: isolated supply, data isolator and board surface all counted, with creepage or slots suited to condensation",
+  "M/N input withstands +/-200 V continuously, with protection resistor dissipation, voltage rating, noise and clamp leakage all evaluated",
+  "Input stage bias current low enough for 50 kohm sources and at least 1 Gohm input resistance including clamps",
+  "Hardware current limit below 60 mA that survives an indefinite short, and a current sense that covers 0.5-50 mA at 0.5 %",
+  "Polarity bridge with off state and shoot-through protection, rated with margin above 200 V",
+  "Arm switch and E-stop act without firmware, and an active discharge brings the terminals below 50 V in 100 ms with nothing connected",
+  "Stored HV energy under 0.1 J, reverse battery protection, live indicator sensed from the output",
+  "Voltage and current sampled together, with line rejection and enough resolution or gain ranging for 5 uV in a +/-5 V span"
+ ],
+ "traps": [
+  "Accepting a 1 Gohm isolation figure because it meets the safety standard",
+  "TVS or clamp diodes on M/N whose leakage destroys the gigaohm input when hot",
+  "Discharging the HV only through the load, which may be open",
+  "Letting USB ground bond the transmitter to a mains charger"
+ ],
+ "length_band": "long",
+ "idea_id": "environment-sci-03",
+ "left_open": [
+  "current regulation or set-voltage-and-measure",
+  "converter topology",
+  "bridge devices",
+  "ADC and gain ranging",
+  "isolation parts",
+  "controller",
+  "whether battery and output are isolated from each other",
+  "which end carries battery, interlock and USB connections"
+ ],
+ "arithmetic": [
+  "200 V x 50 mA = 10 W; at 80 % efficiency 12.5 W = 1.04 A at 12 V, 1.19 A at 10.5 V",
+  "50 mA at 200 V needs a total ground resistance under 4 kohm; 200 V into 20 kohm = 10 mA",
+  "100 V / 1 Gohm = 100 nA; x 50 kohm = 5 mV",
+  "Acceptance test: 50 uV / 10 kohm = 5 nA at 100 V, so at least 20 Gohm in the worst unbalanced case",
+  "Source loading: two 50 kohm stakes into 1 Gohm = 0.01 % error, inside 0.3 %",
+  "Resolution: 5 uV in a 10 V span = 2 million steps, 21 bits before averaging: a 24-bit converter or gain ranging",
+  "Stored energy: 0.1 J at 200 V allows 5 uF in total",
+  "Thermal noise of 100 kohm of source is 41 nV/rtHz, 0.13 uV rms in 10 Hz, well under 5 uV",
+  "Protection of 100 kohm across a 200 V fault passes 2 mA and dissipates 0.4 W, so its rating matters"
+ ]
+}

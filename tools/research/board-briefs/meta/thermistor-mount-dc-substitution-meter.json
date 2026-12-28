@@ -1,0 +1,77 @@
+{
+ "slug": "thermistor-mount-dc-substitution-meter",
+ "title": "Power meter for old thermistor mounts, checked with a DC voltmeter",
+ "domain": "rf-test",
+ "idea_id": "rf-test-03",
+ "length_band": "short",
+ "audience": "hobbyist",
+ "summary": "Dual self-balancing thermistor loops and a precision differential converter that read RF power by DC substitution from 10 uW to 10 mW.",
+ "sources": [
+  {
+   "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir77-866.pdf",
+   "what": "Opened: NBS Type IV meter; 100 or 200 ohm mounts, typical 12.75 mA in 200 ohm, 4-terminal lead error removal, 2.3 % voltmeter error at 1 mW without offsetting, stability and noise notes"
+  },
+  {
+   "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote123.pdf",
+   "what": "Opened: DC substitution principle, lead resistance and contact drops of tens of microvolts in a thermistor bridge"
+  },
+  {
+   "url": "https://xdevs.com/doc/HP_Agilent_Keysight/5990-5740EN%20N432A%20Thermistor%20Power%20Meter%20-%20Data%20Sheet%20c20141121%20%5B11%5D.pdf",
+   "what": "Opened: commercial meter for 478A and 8478B, 1 uW to 10 mW, 0.1 % of reading plus 0.5 uW, 200 ohm mounts"
+  },
+  {
+   "url": "https://literature.cdn.keysight.com/litweb/pdf/00478-90021.pdf?id=414274",
+   "what": "Search result only: 478A note warning that a 200 ohm mount on a 100 ohm setting may be damaged"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "low-noise-analog",
+  "microvolt",
+  "ground-partition",
+  "isolation-signal"
+ ],
+ "distinct_because": "Two DC loops close around slow self-heated beads, and the answer is a few ppm difference between their voltages.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "12-18 V in; clean analogue rails; 3.3 V; isolated USB 5 V",
+ "max_current_A": 0.3,
+ "named_parts": [
+  "HP 478A type mount (off-board)"
+ ],
+ "good_design_must": [
+  "Mount resistance defined at the mount by separate sense and current conductors, or an equivalent lead-compensated bridge",
+  "Difference between the loop voltages measured directly as well as one absolute loop voltage",
+  "Balance resistors stable to a few ppm/K and rated so self-heating is negligible, with ratio matching between loops",
+  "Separate current returns for the two loops up to a common reference point",
+  "Hardware power limit that covers start-up, open sense lead and live unplugging",
+  "Loop stable with real bead lag and with voltmeter leads on buffered or isolated posts",
+  "Isolated USB and tolerance of an earthed mount body",
+  "Resistance selection defaults to 200 ohm and is guarded"
+ ],
+ "traps": [
+  "Digitising two 2.5 V signals separately and losing 10 uW in reference and gain drift",
+  "Sharing a return wire between RF and compensation elements",
+  "Loop latching at start-up because the cold bead has several times its balanced resistance",
+  "Bridge supply noise or slow oscillation being averaged into a false power"
+ ],
+ "left_open": [
+  "Wheatstone bridge or four-wire current-source loop",
+  "converter and reference",
+  "cable conductor count and connector",
+  "100 ohm selection method",
+  "display type",
+  "digital or analogue zeroing",
+  "power limit circuit",
+  "enclosure and board size"
+ ],
+ "arithmetic": [
+  "12.75 mA x 200 ohm = 2.55 V, 32.5 mW",
+  "dV = P R / 2V: 10 uW gives 0.39 mV; 0.2 uW gives 7.8 uV, 3 ppm of 2.55 V",
+  "10 mW leaves 22.5 mW bias, V = 2.12 V, so difference spans 0.43 V",
+  "45 mW in 200 ohm = 15 mA; in 100 ohm = 21 mA",
+  "0.1 ohm unsensed copper in 200 ohm = 0.05 % gain error, but 1 % copper change (2.5 K) shifts apparent bias by about 5 ppm, 0.16 uW",
+  "45 mW limit leaves about 12 mW above the 32.5 mW typical bias"
+ ]
+}

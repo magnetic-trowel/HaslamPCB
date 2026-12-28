@@ -1,0 +1,63 @@
+{
+ "slug": "eurorack-bus-rail-checker",
+ "domain": "synth-modular",
+ "idea_id": "synth-modular-16",
+ "length_band": "short",
+ "summary": "Pocket Eurorack bus and ribbon checker with per-rail status LEDs and a load button, no MCU, powered only by the bus under test.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://doepfer.de/a100_man/a100t_e.htm",
+   "what": "bus rails, -12 V at the coloured stripe, CV and gate on the bus, unkeyed headers, supply generations up to 2 A / 1.2 A / 4 A"
+  },
+  {
+   "url": "https://noiseengineering.us/blogs/loquelic-literitas-the-blog/getting-started-power",
+   "what": "rack power budgeting and supply overload behaviour"
+  }
+ ],
+ "challenges": [
+  "surge-esd",
+  "mixed-signal",
+  "thermal",
+  "dense-connector-pinout"
+ ],
+ "distinct_because": "The indicator logic is powered by the very rails it judges, and with a flipped 16-way cable even its ground pins carry different supply rails.",
+ "size_class": "M",
+ "est_parts": 100,
+ "est_layers": 2,
+ "voltages": "+12 V, -12 V, +5 V, any missing or reversed; up to 30 V between pins",
+ "max_current_A": 0.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Work from any single live rail, by steering supply current from whichever pins are positive and negative",
+  "Not join all header ground pins solidly: a flipped 16-way cable puts +12 V, +5 V and CV there",
+  "Window thresholds within about 1 % so that 5 % limits mean something, with a reference that is valid whenever a green can light",
+  "Input parts rated for 30 V of either polarity, including comparator inputs and LED reverse voltage",
+  "No green possible with any rail reversed or missing its reference",
+  "Load resistors and switches rated for 1.2 W per 12 V rail held continuously, with loads disabled on a miswired bus",
+  "CV and gate pin check that does not load a healthy bus"
+ ],
+ "traps": [
+  "Commoning the six ground pins so the tester shorts +12 V to +5 V on a flipped cable",
+  "Comparator powered from a missing rail gives a false green through its input clamp diodes",
+  "Reverse voltage across an LED above its few-volt limit",
+  "Load resistors sized for a brief press only"
+ ],
+ "left_open": [
+  "exact LED colour code",
+  "comparator and reference scheme",
+  "how the ground pins are sensed",
+  "how the load is made",
+  "header shrouds",
+  "board size beyond pocketable"
+ ],
+ "arithmetic": [
+  "12 V +/-5 % = 11.4-12.6 V; 5 V +/-5 % = 4.75-5.25 V",
+  "100 mA loads: 1.2 W + 1.2 W + 0.5 W = 2.9 W",
+  "16-way flipped, pin n meets 17-n: ground pins 3-4 get CV, 5-6 get +5 V, 7-8 get +12 V, and -12 V pins get gate; 10-way flipped only swaps +12 and -12 V",
+  "Rail to rail 24 V nominal, 30 V allows for supplies running 15 V unloaded",
+  "Three rails of indicators at about 5 mA each is well within the smallest 200 mA supply",
+  "Per rail: two-sided window, reverse and missing detection, 3-4 LEDs, switched load = about 25 parts; three rails plus supply steering, ground sensing and CV/gate check = about 100"
+ ],
+ "title": "Eurorack bus checker, no batteries, no firmware"
+}

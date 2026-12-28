@@ -1,0 +1,66 @@
+{
+ "slug": "lead-acid-overcharge-pulse-bench",
+ "title": "12 V lead-acid reconditioner, steady or pulsed",
+ "domain": "battery-systems",
+ "summary": "Controlled 200 mA overcharge of a full 12 V lead-acid battery, with an equal-charge 5 A pulse mode and independent cut-offs.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://batteryuniversity.com/article/bu-804b-sulfation-and-how-to-prevent-it",
+   "what": "opened: about 200 mA into a full battery, 15-16 V for about 24 h; wheelchair batteries undercharged; pulses called unscientific"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Battery_regenerator",
+   "what": "opened: pulse conditioners and the disputed-accuracy notice"
+  }
+ ],
+ "challenges": [
+  "battery-charging",
+  "emi-source",
+  "inductive-load",
+  "safety-interlock",
+  "through-hole"
+ ],
+ "distinct_because": "A fair steady-versus-pulse comparison needs equal average current and a voltage ceiling that ignores lead kick, with quiet 5 A pulses on open leads and firmware-independent stops.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 2,
+ "voltages": "18-24 V in; 15.0/16.0 V ceiling; 3.3 V logic",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "Average current equal in both modes, measured rather than assumed",
+  "Peak current supplied from local storage, adapter current limited to its average",
+  "Edges slowed or filtered and a defined path for lead inductance energy at turn-off",
+  "Terminal voltage sampled between pulses or sensed separately from the current path",
+  "Hardware comparators for 50 C, probe open/short and 16.5 V that cut the current independently of firmware",
+  "Reverse battery and back-feed blocking with under 1 mA drain when unpowered",
+  "No automatic restart after power returns",
+  "Clamp chosen so an open lead mid-pulse does not exceed device ratings"
+ ],
+ "traps": [
+  "Pulse mode adds charge on top of the 200 mA, spoiling the comparison",
+  "Ceiling loop or 16.5 V trip reacts to the inductive spike",
+  "Single microcontroller handles every safety stop",
+  "Body diode of the charger switch feeds the board from the battery with the adapter off"
+ ],
+ "length_band": "short",
+ "idea_id": "battery-systems-18",
+ "left_open": [
+  "linear or switching current source",
+  "pulse topology and edge speed",
+  "microcontroller",
+  "connector for the probe",
+  "fuse arrangement",
+  "persistent marking of an interrupted run",
+  "serial format"
+ ],
+ "arithmetic": [
+  "5 A x 50 us x 800 Hz = 0.20 A average",
+  "Charge per pulse 250 uC; from 1000 uF the droop is 0.25 V",
+  "1 m pair about 1-1.5 uH: 5 A in 100 ns gives 50-75 V, in 5 us 1-1.5 V; stored energy 19 uJ per pulse",
+  "24 h x 0.2 A = 4.8 Ah at most",
+  "Battery power 16 x 0.2 = 3.2 W; linear loss from 24 V at 12.6 V = 2.3 W, from 18 V at 16 V 2 V headroom",
+  "Hydrogen about 0.42 L per Ah per cell: 6 x 0.2 x 0.42 = 0.5 L/h, 12 L per day"
+ ]
+}

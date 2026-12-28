@@ -1,0 +1,70 @@
+{
+ "slug": "three-phase-shunt-heat-pump-submeter",
+ "title": "Three-phase submeter for heat pumps, with shunts instead of transformers",
+ "domain": "src-vendor-refdesign",
+ "summary": "DIN-rail 3 x 80 A shunt submeter with three isolated microvolt front ends, isolated RS-485 and pulse output.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/pdf/TIDUF27",
+   "what": "class 0.2S over 0.05-100 A, 4 kHz sampling, 150 uohm shunt example, common clock to all ADCs, bead footprints for EMI (opened)"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/amc131m03.pdf",
+   "what": "one suitable isolated 3-channel ADC with built-in converter: 8 mm creepage, noise 1.75 uV at 4 kSPS gain 32, +-37.5 mV range, 19.5 mA (opened)"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "microvolt",
+  "isolation-signal",
+  "power-isolated",
+  "creepage",
+  "emi-source"
+ ],
+ "distinct_because": "Three live measuring islands resolve microvolts beside 80 A bars, where the sense loop rather than the sensor is what magnetic fields upset.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "230/400 V AC; three floating 3-5 V rails; 3.3 V logic; isolated 5 V bus side",
+ "max_current_A": 0.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Separate floating domain per phase, with 400 V spacing between phases and reinforced spacing to the low-voltage side",
+  "Sense pair with minimal enclosed area from shunt tabs to ADC, no 80 A path in board copper",
+  "Voltage and current of each phase sampled simultaneously, all converters on one clock or phase corrected",
+  "Supply that runs from any single remaining phase",
+  "RS-485 and pulse outputs isolated from mains and protected for 200 m cable",
+  "EMI provision at the isolated converters: beads, low-area islands, layers used as stitching capacitance only where insulation allows",
+  "Voltage dividers with enough series resistors for surge and voltage rating",
+  "Energy totals stored on power fail"
+ ],
+ "traps": [
+  "Assuming shunts make the whole meter immune to magnetic fields",
+  "Copper under the isolators that shortens the creepage distance",
+  "Drawing the meter's own supply current through a sense connection, where milliohms add microvolts",
+  "Running sense lines beside the converter transformers or AC-DC supply",
+  "Heat from the bars drifting the voltage reference of one phase only"
+ ],
+ "length_band": "short",
+ "idea_id": "src-vendor-refdesign-06",
+ "left_open": [
+  "isolated ADC versus ADC plus digital isolator and converter",
+  "processor",
+  "how gain and phase are calibrated per meter (needed for 1 % with real shunt tolerances)",
+  "RS-485 baud rate, connector types and termination",
+  "mains supply topology",
+  "non-volatile storage method",
+  "EMI filtering, surge protection and fusing at the mains input, which the customer does not mention",
+  "overvoltage category, which the customer does not state"
+ ],
+ "arithmetic": [
+  "200 uohm x 80 A = 16 mV rms, 22.6 mV peak; 1.28 W each, 3.84 W for three",
+  "0.25 A = 50 uV; 1 % = 0.5 uV",
+  "Field of 80 A at 20 mm = 0.8 mT; 2*pi*50*0.8e-3*5 mm2 = 1.3 uV, 2.5 % of the 0.25 A signal",
+  "55.2 kW at 1000 imp/kWh = 15.3 pulses/s, 65 ms period, leaves room for a 30 ms pulse",
+  "Thermocouple EMF at the joints is near DC and is removed by high-pass filtering in active-energy calculation, so the idea note about it was dropped",
+  "Idea also listed magnet tamper detection; dropped as not needed for private cost sharing",
+  "AMC131M03 stock at JLCPCB was only 293, so it is not named in the brief"
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "slug": "solar-ice-bank-compressor-drive",
+ "title": "Compressor drive for a milk cooler that runs from a solar panel with no battery",
+ "domain": "solar-power",
+ "idea_id": "solar-power-12",
+ "length_band": "medium",
+ "summary": "Sensorless three-phase drive for a BD50F hermetic compressor powered from a 150 W panel and a capacitor bank, with managed start energy, a motor bus above panel voltage and panel-following speed.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://patents.google.com/patent/US6253563",
+   "what": "Battery-free solar refrigerator: 120 W 15 V panel, 0.2 F electrolytic for start-up current, speed set from rate of change of bus voltage"
+  },
+  {
+   "url": "https://www.secop.com/fileadmin/user_upload/SEPS/datasheets/en/bd50f_101z1220_r134a_12-24vdc_09-2024_desd100e702.pdf",
+   "what": "BD50F: 1.8 ohm windings, 2.5 cm3, 2,000-3,500 rpm power and current tables, 10.4 V cut-out, static cooling to 43 C"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "high-current",
+  "gate-drive",
+  "energy-harvesting",
+  "mixed-signal",
+  "harsh-environment"
+ ],
+ "distinct_because": "The motor start is a finite-energy event drawn from a capacitor bank behind a power-limited source, so sensorless start, bus energy and retry timing are one problem.",
+ "size_class": "M",
+ "est_parts": 130,
+ "est_layers": 4,
+ "voltages": "10-25 V panel input; motor bus up to about 40 V; gate-drive, 5 V and 3.3 V rails",
+ "max_current_A": 10,
+ "named_parts": [
+  "Secop BD50F"
+ ],
+ "good_design_must": [
+  "Bank sized with margin for about 25-30 J per start at end of life and lowest temperature, rated above the highest voltage at its own node, and balanced if supercapacitors are used",
+  "Control and gate-drive supplies stay valid down to the lowest bus voltage reached in a start",
+  "Phase-current or back-EMF sensing usable at low speed, with anti-alias and sampling synchronised to the PWM",
+  "Hardware phase overcurrent limit independent of firmware",
+  "Stall detection that ends a failed start early, and a five-minute lockout that also holds after a power loss (assume the worst at power-up)",
+  "Panel voltage and current measured well enough to track the maximum power point by compressor speed",
+  "Controlled stop before bus collapse and no overvoltage from regeneration when decelerating",
+  "Reverse panel protection that does not cost several watts, plus bank discharge or a clear charge indicator",
+  "Converter and bridge losses under 8 W at 90 W, with copper and MOSFETs good for 10 A at 55 C without a fan; motor bus able to reach about 40 V from a panel at 18 V or less"
+ ],
+ "traps": [
+  "Feeding the bridge straight from the 18 V panel, so the compressor cannot reach full speed",
+  "Series Schottky for reverse protection, which uses about half of the 8 W loss allowance at 8 A",
+  "Restart timer that resets with the processor, so the drive retries at once against high head pressure",
+  "General-purpose electrolytics at 55 C that do not reach ten years of daytime hours"
+ ],
+ "left_open": [
+  "bank technology, voltage and location",
+  "how the motor bus gets above panel voltage, and which side of it the bank sits",
+  "six-step or field-oriented control",
+  "current sensing scheme",
+  "gate driver and MOSFETs",
+  "microcontroller",
+  "power tracking method",
+  "board size"
+ ],
+ "arithmetic": [
+  "0.5 x 0.2 F x (20^2 - 12^2) = 25.6 J",
+  "Start: 100 W x 0.5 s = 50 J (stated as a bench figure, not from the datasheet); panel at 50 W supplies 25 J, bank 25 J; 0.4 F electrolytic would give 51 J",
+  "I2R check: 8 A through 1.8 ohm = 115 W, so 100 W at start corresponds to about 7.5 A through the windings",
+  "Datasheet power at 12 V: 2,000 rpm 44 W at -15 C and 51 W at -10 C; 3,500 rpm 91 W at -10 C, 104 W at -5 C; current up to 8.7 A at 12 V",
+  "Panel 18 V x 8.3 A = 150 W; cable 6 m x 2 x 4.6 mohm/m (4 mm2) = 55 mohm, 0.45 V at 8 A",
+  "Milk: 15 kg x 3.9 kJ/kgK x 30 K = 1.76 MJ = 5.3 kg of ice; about 90 W cooling (2,500 rpm, -10 C) x 6 h = 1.9 MJ, just enough before cabinet losses",
+  "8 W loss at 90 W = 92 % efficiency: about 4 W for a 96 % boost stage, 2 W bridge, 1 W reverse protection and housekeeping",
+  "Bridge at 0.5 F and 25 V holds 156 J, enough to justify a discharge path",
+  "Motor voltage: datasheet resistance 1.8 ohm; 90 W at 18 V = 5 A, I2R = 45 W. Copper loss near 15 % needs about 2.9 A and 30-35 V between terminals at 100 W, so 40 V is a safe assumption, not a datasheet figure",
+  "Compressor tops out near 100 W, below the 150 W panel, so 90 % panel use applies only below full speed"
+ ]
+}

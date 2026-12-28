@@ -1,0 +1,70 @@
+{
+ "slug": "pwm-set-24v-supply-safe-default",
+ "domain": "easy-power-step",
+ "idea_id": "easy-power-step-04",
+ "length_band": "medium",
+ "summary": "24 V to 3-18 V, 3 A step-down module whose output follows a PWM or 0-3.3 V signal and falls back to a jumper-chosen safe value when the controller is absent or dead.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2015/08/19/microcontroller-adjustment-of-a-dc-to-dc-converter",
+   "what": "PWM into a buck's feedback node; commenters raise ripple, filtering, supply sequencing and start-up overshoot"
+  },
+  {
+   "url": "https://ti.com/document-viewer/lit/html/SNVAA33/GUID-6B40DB09-E4ED-43B7-91D0-6E3D7FD49B16",
+   "what": "setting buck output by feedback current injection; zero injection gives the highest output; PWM filter attenuation advice"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/arduino/reference-en/master/Language/Functions/Analog%20IO/analogWrite.adoc",
+   "what": "stock Arduino PWM frequency by board and pin"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "mixed-signal",
+  "level-shifting",
+  "ground-partition",
+  "thermal",
+  "safety-interlock"
+ ],
+ "distinct_because": "The converter is ordinary; the problem is a control input whose every absent state (open, floating, held in reset, clamped by an unpowered controller) must resolve to a chosen safe output rather than maximum.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 2,
+ "voltages": "21-28 V in; 3-18 V out; 3.3 V / 5 V control",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "Loss of control signal drives the output to the jumper value, never up; feedback arranged so an open control path cannot raise the output",
+  "Distinguishes a genuine 0 % command from a dead or missing controller, e.g. by sensing the controller's supply",
+  "PWM is re-squared to a fixed reference so 3.3 V and 5 V sources give the same output",
+  "Filter attenuates 490 Hz by several hundred times yet settles within 250 ms",
+  "Control ground reference not shared with 3 A return current",
+  "Soft start from the safe value with no overshoot for either supply sequence",
+  "No reverse energy into the 24 V rail when the setpoint falls with a spinning fan (diode emulation or blocking)",
+  "Inductor, switches and copper sized for about 3 W loss at 45 C ambient on 70 x 50 mm; output capacitors rated above 18 V and input parts above 28 V plus relay transients"
+ ],
+ "traps": [
+  "Injected-current scheme where zero control current means maximum output",
+  "Treating 0 V from an unpowered controller as a valid 3 V request",
+  "Single-pole RC filter leaving volts of 490 Hz ripple on the output",
+  "Forced-PWM synchronous buck boosting fan energy back into the 24 V supply"
+ ],
+ "left_open": [
+  "control scheme and how absence is detected",
+  "converter IC and frequency",
+  "control connector pinout",
+  "filter order",
+  "input protection method"
+ ],
+ "arithmetic": [
+  "18 V x 3 A = 54 W; at 95 % input 56.8 W, loss 2.8 W",
+  "15 V span / 3.3 V = 4.55; 10 mV gives 45 mV",
+  "Input current at full load: 56.8 W / 21 V = 2.7 A",
+  "Highest duty 18/21 = 86 %",
+  "490 Hz at 50 % duty: square-wave fundamental equal to 19 V p-p at the output; 60 mV needs about 320:1, two poles near 27 Hz, settling to 2 % in about 35 ms",
+  "Heat: 70 x 50 mm both faces 70 cm2 at about 10 W/m2K is 0.07 W/K, so 2.8 W gives about 40 C rise, 85 C board at 45 C",
+  "Shared ground of 20 mohm at 3 A = 60 mV, x 4.55 = 0.27 V output error"
+ ],
+ "title": "3 to 18 V supply set by a controller, with a safe answer when the controller goes missing"
+}

@@ -1,0 +1,28 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "INA187",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "INA187(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ina187.pdf",
+   "revision": "SBOSAK2A, May 2025, revised September 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "0dd88578704b07de33242b6d76c23e4d384f1ba81595bd8f583feb49aec98cf0"
+  }
+ ],
+ "params": {
+  "bandwidth_kHz": {
+   "min": 400,
+   "max": 650,
+   "cond": "typical small-signal bandwidth by gain option: A1 650, A2 500, A3 400 kHz",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  }
+ }
+}

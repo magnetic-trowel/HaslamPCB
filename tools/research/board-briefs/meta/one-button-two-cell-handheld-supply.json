@@ -1,0 +1,71 @@
+{
+ "slug": "one-button-two-cell-handheld-supply",
+ "title": "One-button power board for a two-cell AA handheld",
+ "domain": "src-reddit",
+ "idea_id": "src-reddit-14",
+ "length_band": "medium",
+ "audience": "professional",
+ "summary": "3.3 V boost supply for two AA cells with single-button on, processor-controlled off, forced off and microamp standby.",
+ "sources": [
+  {
+   "url": "https://www.eevblog.com/forum/projects/need-eyes-on-a-design-idea-(power-onoff-controller-circuit)/",
+   "what": "Opened: requirements (2 x AA, one button, start from 2 V, reverse protection), about 3 uA logic, rejection of costly controllers, objections about slow clock edges and undefined state on battery insertion"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps61023.pdf",
+   "what": "Opened: feasibility of a boost starting at 1.8 V, running to 0.5 V, 0.1 uA shutdown, true load disconnect"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/l6920.pdf",
+   "what": "Opened: boost converter with reverse battery protection, 1 V start-up"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "battery-ultra-low-power",
+  "surge-esd",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The difficulty is a clean, low-leakage on/off state machine across bouncing cells, a bouncing button and a collapsing processor supply, not the converter alone.",
+ "size_class": "S",
+ "est_parts": 32,
+ "est_layers": 2,
+ "voltages": "1.8-3.3 V from 2 x AA; 3.3 V out",
+ "max_current_A": 0.8,
+ "named_parts": [],
+ "good_design_must": [
+  "Reverse protection by a low-loss element that is fully on at 1.8 V, with no capacitor or clamp ahead of it that conducts when reversed",
+  "State holder cleared by its own power-on reset on every battery insertion, including slow or chattering supply rise",
+  "Button conditioned through hysteresis before any edge-sensitive input",
+  "Converter with true output disconnect in shutdown, or an added load switch",
+  "Total off current below 5 uA including divider, pull-ups and leakage",
+  "Forced-off timer of about 8 s working without the processor, and not restarting while the button remains held",
+  "Signals between cell and 3.3 V domains arranged so that neither back-powers the other",
+  "Converter inductor and switch rated for about 0.6-0.8 A input at 1.8 V"
+ ],
+ "traps": [
+  "Schottky diode in series with the cells",
+  "Battery-sense divider left permanently connected",
+  "Reset that works with a fast supply step but not a bouncing contact",
+  "Fresh alkaline cells close to 3.3 V upsetting regulation, or a button pull-up raising off current while held"
+ ],
+ "left_open": [
+  "latch circuit",
+  "reverse protection method",
+  "converter part",
+  "whether the logic runs directly from the cells",
+  "result of fitting cells with the button held",
+  "connector type",
+  "signal polarity",
+  "low-battery cutoff"
+ ],
+ "arithmetic": [
+  "300 mA x 3.3 V = 0.99 W; at 85 % and 2.0 V = 0.58 A, at 1.8 V = 0.65 A",
+  "Typical 0.4 W / 0.87 = 0.46 W; two alkaline AA hold about 4.5 Wh usable, about 10 h",
+  "5 uA x 17520 h = 88 mAh over two years, about 4 % of 2000 mAh or more",
+  "50 uA for a day = 1.2 mAh",
+  "Schottky at 0.3 V would lose 15 % of 2.0 V; a 40 mohm FET loses about 25 mV at 0.6 A",
+  "Fresh alkaline pair about 3.2 V, just under 3.3 V, so a boost suffices"
+ ],
+ "notes": "TPS61023 was in stock at JLCPCB (about 5300) as proof of feasibility; not named in the text."
+}

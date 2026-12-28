@@ -1,0 +1,85 @@
+{
+ "slug": "heat-pump-bus-powered-wall-controller",
+ "title": "Bus-powered wall controller for heat pumps with a two-wire thermostat line",
+ "domain": "home-automation",
+ "summary": "E-paper wall controller with Wi-Fi that lives on 25 mA from a heat pump's two-wire home-bus thermostat line without disturbing the data on it.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/Arnold-n/P1P2MQTT/main/README.md",
+   "what": "bus-powered bridge drawing 31 mA at 15 V, limited bus power, no isolation, external supply for some systems"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/Arnold-n/P1P2MQTT/main/doc/PhysicalFormat/README.md",
+   "what": "about 16 V DC, no marked polarity, half-bit alternating pulses, DC free, about +/-3.3 V modulation; transceiver options"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/Arnold-n/P1P2MQTT/main/doc/LogicalFormat/README-Daikin.md",
+   "what": "request-response timing, 25 ms replies"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/Arnold-n/P1P2MQTT/main/P1P2MQTT.cpp",
+   "what": "9600 baud line rate"
+  },
+  {
+   "url": "https://assets2.analog.com/cdp/onlinedatasheet/max22088-en/detailed_description.html",
+   "what": "search result only: transceiver with active inductor replacing the large AC-blocking inductor, 70 mA 5 V regulator"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "long-cable",
+  "emi-source",
+  "rf-2g4",
+  "display-interface",
+  "surge-esd"
+ ],
+ "distinct_because": "The supply must be a high impedance at the signalling band and a near-constant current load while its own load pulses at several times the average.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "13-17 V bus, optional 12 V in; 5 V transceiver; 3.3 V",
+ "max_current_A": 0.35,
+ "named_parts": [
+  "ESP32-C3 module"
+ ],
+ "good_design_must": [
+  "Polarity-independent input that keeps the data path intact",
+  "Active or passive series element giving at least 1 kohm from 2 to 20 kHz before any bulk capacitance",
+  "Input current limited to a slow, controlled value at start-up and in operation",
+  "Energy storage sized for transmit bursts and firmware staging of network joins, with stored voltage monitored",
+  "Bus transceiver and its timing survive a brown-out of the radio supply",
+  "USB port isolated, or otherwise safe with an earthed laptop on a non-isolated line",
+  "Temperature sensor thermally separated from converter and radio, near an air path",
+  "Antenna at a board edge clear of display flex and wall box metal",
+  "Line surge protection with low enough capacitance and enough voltage headroom above 17 V"
+ ],
+ "traps": [
+  "Bulk capacitor directly behind the bridge shorts the data",
+  "Regulator behaves as a constant-power load and reflects Wi-Fi bursts to the line",
+  "Earthed USB laptop unbalances or shorts the bus through the bridge",
+  "Self-heating reads as room temperature"
+ ],
+ "length_band": "medium",
+ "idea_id": "home-automation-12",
+ "left_open": [
+  "HBS transceiver type",
+  "active inductor or wound choke",
+  "storage type and size",
+  "USB isolation method",
+  "sensor choice and position",
+  "layer count",
+  "12 V input connector",
+  "USB connector type and whether USB alone powers the unit on the bench"
+ ],
+ "arithmetic": [
+  "25 mA x 15 V = 0.375 W; at about 80 % through extraction and conversion = 0.3 W = 91 mA at 3.3 V",
+  "Transmit 350 mA x 3.3 V = 1.16 W; deficit about 0.85 W, 8.5 mJ for a 10 ms burst",
+  "Joining at 150 mA average for 3 s = 0.5 W, deficit 0.2 W x 3 s = 0.6 J, so storage or staging is needed",
+  "Bit 104 us, half-bit pulse 52 us; alternating pulses put the energy around 5-10 kHz",
+  "1 kohm at 2 kHz by inductor alone would need 80 mH, hence an electronic inductor is likely",
+  "Continuous receive near 84 mA (C3) would use the whole budget, so modem sleep is required",
+  "Published bridge draws 31 mA at 15 V, so 25 mA is demanding but close to proven",
+  "Typical 2.9 inch panel outline is about 79 x 37 mm, so it only just spans the 80 mm board and its flex fold must be planned"
+ ]
+}

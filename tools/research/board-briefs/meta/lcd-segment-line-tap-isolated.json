@@ -1,0 +1,68 @@
+{
+ "slug": "lcd-segment-line-tap-isolated",
+ "title": "LCD drive-line tap with isolated serial output",
+ "domain": "src-hackaday",
+ "idea_id": "src-hackaday-22",
+ "length_band": "terse",
+ "summary": "Interposer in a segment-LCD elastomer stack that senses 28 multiplexed drive lines without loading them and reports segment states over a reinforced-isolated serial link.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2026/11/04/reading-data-from-an-unwilling-blood-pressure-monitor/",
+   "what": "Camera workaround; comments call LCD line tapping hard because of multiplexed AC signals, with 23 lines on a Fluke 8060 display and about 24 on the monitor"
+  },
+  {
+   "url": "https://www.ti.com/lit/an/slaa654a/slaa654a.pdf",
+   "what": "Segment LCD drive, bias and multiplexing; typically less than 50 mV DC allowed or the LCD is damaged"
+  }
+ ],
+ "challenges": [
+  "high-impedance",
+  "isolation-signal",
+  "power-isolated",
+  "mechanical-constraint",
+  "dense-connector-pinout",
+  "creepage"
+ ],
+ "distinct_because": "Twenty-eight weak multi-level lines must be sensed with tens of nanoamps of loading in every power state, on a board that is itself part of an elastomer contact stack.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "5 V in from cable; isolated 3.3-5 V; 2.6-5.5 V LCD levels",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Pass all 28 contacts through with aligned flat gold pads on both faces and no solder mask or via steps where the elastomer bears",
+  "Keep per-line leakage and sampling charge within 50 nA average with a margin over temperature",
+  "Prevent protection diodes from clamping the lines when either side is unpowered",
+  "Take thresholds as fractions of the LCD supply reference and sample coherently with the backplane phases",
+  "Provide reinforced insulation for 300 V RMS, CAT II, across power and both data directions, with matching creepage and slots if needed",
+  "Limit barrier capacitance and common-mode current from the isolated converter",
+  "Keep component area clear of glass and contact strip"
+ ],
+ "traps": [
+  "Direct MCU pins on the LCD lines, which clamp them when the tap is off",
+  "A cheap functional-isolation converter module treated as a safety barrier",
+  "Reading levels with two-state logic, which cannot separate the bias levels",
+  "Assuming the LCD low rail equals meter common"
+ ],
+ "left_open": [
+  "ADC, comparators or analog multiplexing",
+  "how frame phase is found",
+  "tail outline",
+  "output connector",
+  "isolated power method",
+  "message format",
+  "how the backplane assignment is stored"
+ ],
+ "arithmetic": [
+  "28 pads at 1.27 mm: 27 x 1.27 = 34.3 mm between end pads, fits 38 mm",
+  "4 backplanes x 2 polarities x 100 Hz = 800 phases/s; 28 lines x 2 samples x 800 = 44.8 kS/s, easy for an MCU ADC",
+  "5 pF sampling capacitor x 3 V x 1.6 kS/s per line = 24 nA average",
+  "50 nA into 300 kohm driver impedance = 15 mV, below 50 mV",
+  "28 lines x 4 backplanes = 112 bits, about 14 bytes plus framing twice a second; 9600 baud carries 960 bytes/s",
+  "5 V x 100 mA = 0.5 W, ample for an MCU through an inefficient isolated supply",
+  "Reinforced creepage for 300 V RMS, pollution degree 2, FR4: about 6 mm (from general knowledge of the insulation tables, to be confirmed)"
+ ],
+ "notes": "Driver source impedance is an estimate. ISOW7841 checked at JLC and had no stock, so isolation is stated as a requirement. Meters are assumed to be the owner's own instruments."
+}

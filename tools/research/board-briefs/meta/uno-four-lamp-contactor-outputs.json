@@ -1,0 +1,80 @@
+{
+ "slug": "uno-four-lamp-contactor-outputs",
+ "title": "Uno shield that switches lamps and contactors and says what went wrong",
+ "domain": "easy-arduino-io",
+ "summary": "Uno R3 shield with four protected 2 A high-side outputs for 12-24 V lamps, valves and contactors, with per-channel short and open-load reporting.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://andrew-sterian.squarespace.com/24v-industrial-tech-page",
+   "what": "Read: existing industrial shield has 100 mA sourcing outputs, 750 mA total"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps1h100-q1.pdf",
+   "what": "Read: 80 mohm typical, 166 mohm maximum hot, adjustable current limit, on-state open-load threshold 2-10 mA; shows the function is available as an ordinary part"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps4h160-q1.pdf",
+   "what": "Read: quad 165 mohm part, 280 mohm hot; too much heat for four 2 A channels in one package"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Inrush_current",
+   "what": "Read: filament inrush up to 14 times steady current"
+  },
+  {
+   "url": "https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf",
+   "what": "Read: Uno R3 pinout, 5 V logic, IOREF, SPI, I2C and serial pins"
+  }
+ ],
+ "challenges": [
+  "industrial-24v",
+  "inductive-load",
+  "thermal",
+  "high-current",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Diagnosis has to span a 30 mA beacon and a cold filament bulb on the same output while four hot switches share an Uno outline.",
+ "size_class": "M",
+ "est_parts": 48,
+ "est_layers": 2,
+ "voltages": "10-30 V load supply; 5 V logic from the Uno",
+ "max_current_A": 8,
+ "named_parts": [
+  "Arduino Uno R3"
+ ],
+ "good_design_must": [
+  "Switch resistance low enough that four 2 A channels stay cool at 50 C ambient, using hot not typical resistance",
+  "Current limit and retry that still light a cold 21 W 12 V bulb",
+  "Contactor coil energy absorbed within the rating of the switch or an added clamp at 30 V supply",
+  "Open-load threshold safely below 30 mA, with sense range that also covers 2 A",
+  "Reverse supply protection sized for 8 A without large loss",
+  "Outputs held off with Uno pins floating or unpowered, and no back-feed into the Uno through logic or sense pins",
+  "Pins 0/1 and I2C left free, stacking headers, no exposed joints or tall parts above the USB socket"
+ ],
+ "traps": [
+  "Using a 160 mohm quad switch and getting over 1 W per channel hot",
+  "Current limit so low that a cold bulb trips and retries forever",
+  "Reading status before the lamp inrush has passed",
+  "Relying on a freewheel path that fails when the supply is reversed",
+  "Screw terminals too tall to clear, or be reached under, the stacked display shield"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-arduino-io-06",
+ "left_open": [
+  "four single switches or two duals",
+  "analogue current sense or digital status",
+  "how contactor energy is clamped",
+  "reverse protection method",
+  "pin choice",
+  "terminal type",
+  "fault indicators"
+ ],
+ "arithmetic": [
+  "4 x 2 A = 8 A supply",
+  "2 A^2 x 80 mohm = 0.32 W; hot 166 mohm = 0.66 W per channel, 2.7 W for four (worst silicon at 150 C)",
+  "280 mohm quad would be 1.12 W per channel, 4.5 W",
+  "21 W / 12 V = 1.75 A; x 10-14 = 17-25 A cold",
+  "15 W / 24 V = 0.63 A coil; with 0.5 H stored energy about 0.1 J",
+  "30 mA beacon is 1.5 % of full scale; above the 10 mA open-load limit of the example part"
+ ]
+}

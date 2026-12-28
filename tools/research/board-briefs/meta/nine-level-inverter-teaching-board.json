@@ -1,0 +1,63 @@
+{
+ "domain": "src-hardwarex",
+ "idea_id": "src-hardwarex-10",
+ "length_band": "medium",
+ "summary": "Four series H-bridge cells on separate 12 V packs form a 3 A RMS nine-level inverter with isolated commands, sensing and student-proof protection.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10366587/fullTextXML",
+   "what": "Opened: modular H-bridge cell multilevel inverter; floating DC link per cell, 400 V 1 kW design criteria, up to 100 kHz, 1 us hardware dead time, optical/isolated commands"
+  }
+ ],
+ "challenges": [
+  "gate-drive",
+  "isolation-signal",
+  "ground-partition",
+  "high-current",
+  "inductive-load",
+  "safety-interlock"
+ ],
+ "distinct_because": "Four repeated power domains float on each other and step at every switching edge, so isolation, matched delay and per-cell autonomy dominate, unlike a common-bus inverter.",
+ "size_class": "L",
+ "est_parts": 270,
+ "est_layers": 4,
+ "voltages": "4 x 10-14.6 V floating packs; 3.3 V controller side, 5 V USB; output up to 58.4 V peak",
+ "max_current_A": 6,
+ "named_parts": [],
+ "good_design_must": [
+  "No copper shared between cells or with the controller side except the series power connection between adjacent cells",
+  "Complementary drive with hardware dead time from one command per leg, or an equivalent interlock; safe state with unplugged or unpowered controller",
+  "Isolators and isolated supplies with common-mode immunity well above the cell dv/dt, and channel skew plus driver mismatch within 50 ns",
+  "Gate supply works with a leg held on for a full 50 Hz staircase step or longer",
+  "Local clamp or absorption for inductor energy when a pack has disconnected",
+  "Reverse-pack protection that still allows regenerative current into the pack",
+  "Output short trip that acts within the FET safe operating area and latches, per-cell fuse as backup",
+  "Isolated output monitor with at least 100 kHz bandwidth and full +/-58.4 V range"
+ ],
+ "traps": [
+  "Bootstrap-only high-side supply that droops during a long static level",
+  "Series diode for reverse protection blocking returned current so the cell capacitor pumps up",
+  "Large copper of one cell running over or under another cell, coupling the step",
+  "Isolators whose default output is high"
+ ],
+ "left_open": [
+  "command count and encoding",
+  "analog or digital measurement return",
+  "FETs, drivers and gate supplies",
+  "isolated supply from pack or controller side",
+  "fault clear method",
+  "heatsinking"
+ ],
+ "arithmetic": [
+  "4 x 12 V = 48 V; 4 x 14.6 V = 58.4 V peak, 41.3 V RMS, under 50 V AC and 60 V DC extra-low-voltage limits",
+  "48/sqrt2 = 34 V RMS; load |11 + j3.14| = 11.4 ohm gives 3.0 A RMS, 4.2 A peak; 5.1 A peak with full packs, under the 6 A allowance",
+  "Output 9 x 11 = 99 W, about 25 W or 2.1 A average per pack at 12 V",
+  "Conduction: 8 switches in series at 5 mohm x 9 A2 = 0.36 W total, no fan needed",
+  "Edges up to 58 V in 20 ns = 2.9 kV/us common mode",
+  "Inductor energy at 6 A: 0.5 x 10 mH x 36 = 0.18 J; shared by four cells = 45 mJ each. Without a pack, 14.6 to 25 V would need about 220 uF, so capacitor or clamp must be sized for it"
+ ],
+ "notes": "At a fully charged stack the RMS reaches about 3.6 A at full modulation; the 3 A continuous rating then needs modulation index below 1.",
+ "slug": "nine-level-inverter-teaching-board",
+ "title": "Nine-level inverter board for a power electronics lab class"
+}

@@ -1,0 +1,72 @@
+{
+ "slug": "phono-preamp-200v-from-24v",
+ "domain": "easy-power-split-isolated",
+ "idea_id": "easy-power-split-isolated-10",
+ "length_band": "terse",
+ "summary": "Delayed, soft-rising 200 V 15 mA plate supply from a 24 V brick, quiet enough to sit 10 cm from a valve phono input and proof against shorts.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.io/project/162301-high-voltage-nixie-power-supply",
+   "what": "170 V boost project of over 40 mA; efficiency measurements and difficulties of a large step-up ratio"
+  },
+  {
+   "url": "https://frank.pocnet.net/sheets/030/e/ECC83.pdf",
+   "what": "ECC83 heater 12.6 V 150 mA in series connection; 1.2 mA plate current at 250 V"
+  },
+  {
+   "url": "https://www.r-type.org/pdfs/12ax7.pdf",
+   "what": "12AX7 300 V maximum plate voltage, heater ratings"
+  },
+  {
+   "url": "https://tubecad.com/2025/12/blog0629.htm",
+   "what": "heater supply practice in valve gear, slow warm-up and current limiting"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "high-voltage",
+  "audio-analog",
+  "low-noise-analog",
+  "creepage"
+ ],
+ "distinct_because": "High voltage is made centimetres from a millivolt phono input sharing its ground, so quietness and short-circuit survival fight each other in the output filter.",
+ "size_class": "M",
+ "est_parts": 42,
+ "est_layers": 2,
+ "voltages": "24 V in; 200 V out, 250 V ceiling",
+ "max_current_A": 0.6,
+ "named_parts": [
+  "ECC83 valves (load, off board)"
+ ],
+ "good_design_must": [
+  "Output limited below 250 V at no load and on a feedback fault, with parts rated above that",
+  "30 s delay that also resets after a brief power interruption or otherwise justifies its behaviour, then a rise of about 5 s including charge for the 50 uF load",
+  "Post-filter (high-voltage follower or LC/RC) giving under 1 mV rms at 15 mA, with its pass device protected in gate voltage, current and power during a short",
+  "Converter current limited into a shorted output, recovering unaided",
+  "Bleed that works with input gone and discharges on-board plus 50 uF below 50 V in 10 s; resistors rated for voltage as well as power",
+  "Switching frequency and any light-load burst mode kept out of the audio band",
+  "High-current input loop and switched node kept away from the preamp end, with creepage for 250 V and marked live area"
+ ],
+ "traps": [
+  "Follower destroyed when charged capacitors dump through it into a short",
+  "Plain boost has a diode path from input to output, so the output is not off during the delay and a short is not limited",
+  "Pulse skipping at 5 mA load whistles in the audio band",
+  "Single 1206 resistors used across 200 V"
+ ],
+ "left_open": [
+  "converter topology and frequency",
+  "post-filter type",
+  "delay by timer or microcontroller",
+  "input fusing and reverse protection"
+ ],
+ "arithmetic": [
+  "200 V x 15 mA = 3.0 W; at about 80 % overall 3.8 W, 156 mA average from 24 V",
+  "Two ECC83, four sections at about 1.2 mA = 4.8 mA",
+  "Series heaters 2 x 12.6 = 25.2 V; 24 V is 5 % low",
+  "50 uF to 200 V in 5 s = 2 mA extra charge current",
+  "Energy 0.5 x 50 uF x 200^2 = 1 J",
+  "60 uF from 200 to 50 V in 10 s: RC 7.2 s, R about 120 k, 1.7 mA and 0.33 W continuous if passive"
+ ],
+ "title": "200 V plate supply for a valve phono preamp, off a 24 V brick"
+}

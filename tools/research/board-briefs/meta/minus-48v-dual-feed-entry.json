@@ -1,0 +1,63 @@
+{
+ "slug": "minus-48v-dual-feed-entry",
+ "domain": "src-vendor-refdesign",
+ "idea_id": "src-vendor-refdesign-07",
+ "length_band": "terse",
+ "summary": "Dual-feed -48 V, 10 A entry board with OR-ing, inrush and fault limiting, surge survival and isolated alarm contacts, with no microcontroller.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/gpn/TPS23525",
+   "what": "Negative-rail hot-swap with dual OR-ing: dual current limits, MOSFET stress method, surge clamp and OR-ing FET voltage reasoning"
+  }
+ ],
+ "challenges": [
+  "hot-swap",
+  "redundancy",
+  "high-current",
+  "surge-esd",
+  "thermal",
+  "isolation-signal"
+ ],
+ "distinct_because": "Sensing, OR-ing and limiting are all in the negative rail, and a 12 V input step at full load decides the pass transistor choice.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 4,
+ "voltages": "-40 to -60 V, two feeds, common positive",
+ "max_current_A": 20,
+ "named_parts": [],
+ "good_design_must": [
+  "Switch, OR and sense in the negative rail with control referenced to it",
+  "Check pass-transistor safe operating area, derated for temperature, for start-up, start into short, output short and the 44 to 56 V step",
+  "Rate OR-ing transistors for surge clamp voltage plus the output voltage, and for one feed reversed while the other is live (about 120 V), not just 60 V",
+  "Clamp about 500 A of surge current per feed in a path away from the sense resistor and controller",
+  "Kelvin-sense the current shunt, whose signal is tens of millivolts",
+  "Make both alarm contacts indicate a fault when unpowered",
+  "Use bidirectional clamping or equivalent so a reversed feed neither conducts nor opens the breaker",
+  "Avoid single-source parts with poor stock"
+ ],
+ "traps": [
+  "100 V OR-ing transistor failing on a positive surge while the output is held at -56 V",
+  "Current limit that hiccups when the stronger feed returns",
+  "Choosing the pass transistor on on-resistance alone",
+  "TPS23525 showed only 7 in stock at JLCPCB when checked"
+ ],
+ "left_open": [
+  "integrated controller or discrete circuit",
+  "current-limit level and timing",
+  "behaviour after a persistent short (latch off or retry)",
+  "reverse trip and feed-missing thresholds",
+  "start-into-short survival is implied by the shorted-output requirement",
+  "board size and mounting"
+ ],
+ "arithmetic": [
+  "Bulk energy at 60 V: 0.5 x 4.7 mF x 3600 = 8.5 J in the pass transistor",
+  "1 A inrush charges 4.7 mF to 60 V in 0.28 s",
+  "Step: 12 V x 4.7 mF = 56 mC; 5 A above the 10 A load takes 11 ms, peak pass-device power about 180 W, falling",
+  "Surge 1 kV / 2 ohm = 500 A",
+  "Feed A reversed at 60 V with feed B holding the output at -60 V puts 120 V across A's OR-ing transistor",
+  "Loss budget 6 W at 10 A = 60 mohm total; two 32 mohm 200 V devices in parallel (about 27 mohm hot) plus a 5 mohm pass device and 2.5 mohm shunt is about 3.5 W",
+  "Cable 15 m of 6 mm2, both ways: about 0.09 ohm, 0.9 V at 10 A, so set thresholds below 40 V at the board"
+ ],
+ "title": "Dual-feed -48 V entry board, 10 A"
+}

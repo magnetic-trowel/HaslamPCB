@@ -1,0 +1,76 @@
+{
+ "slug": "flight-electrode-array-readout",
+ "title": "Sixty-pad electrode array readout for a sounding rocket",
+ "domain": "src-student-teams",
+ "idea_id": "src-student-teams-12",
+ "length_band": "medium",
+ "audience": "education",
+ "summary": "Board that presses sixty spring contacts onto a glass electrode array and records 59 microvolt channels to soldered memory through a rocket launch.",
+ "sources": [
+  {
+   "url": "https://www.eurocircuits.com/student-projects/warr-space-labs-project-rocketlabs/",
+   "what": "student payload: weak signals, soldered arrays replaced by pogo pins, test source instead of cells, bipolar rails, pumps and single-board computer on one supply"
+  },
+  {
+   "url": "https://www.multichannelsystems.com/sites/multichannelsystems.com/files/MCS_60StandardMEA_Layout.pdf",
+   "what": "49 x 49 x 1 mm glass, 2.2 mm pads, 0.2 mm gap, 5.4 mm edge offset, 59 plus 1 electrodes, impedances, ring sizes"
+  },
+  {
+   "url": "https://www.multichannelsystems.com/sites/multichannelsystems.com/files/MEA_Datasheet.pdf",
+   "what": "array variants including gold pads"
+  },
+  {
+   "url": "https://intantech.com/files/Intan_RHD2000_series_datasheet.pdf",
+   "what": "electrode recording chips: 2.4 uVrms, 32 channels at 30 kS/s, built-in impedance test, 3.3 V single supply"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "high-impedance",
+  "low-noise-analog",
+  "mechanical-constraint",
+  "odd-outline",
+  "mixed-signal"
+ ],
+ "distinct_because": "The signal path starts at sixty moving pressure contacts whose vibration band overlaps the signal band, around a hole in the middle of the board.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "5 V in; 3.3 V, quiet analogue rail(s)",
+ "max_current_A": 0.6,
+ "named_parts": [],
+ "good_design_must": [
+  "Sixty contacts on the published ring geometry: 2.4 mm pitch, 16 per side, with central opening over 30 mm",
+  "Contact force totalled, board stiffened and clamp height stated",
+  "Input-referred noise under 3 uVrms over 300 Hz-3 kHz",
+  "AC-coupled or offset-tolerant inputs with negligible DC electrode current",
+  "Per-electrode impedance measurement",
+  "Accelerometer sampled on the electrode clock",
+  "Guarding or cleanliness and coating strategy between pads in condensing air",
+  "USB high-speed or equivalent unload and soldered memory over 4.3 GB",
+  "Supply filtering that rejects 200 mV steps from the pumps"
+ ],
+ "traps": [
+  "Tall parts on the glass side of the board fouling the glass or clamp, or blocking the chamber opening",
+  "Using full-speed USB, which needs over an hour to unload",
+  "Removable memory card",
+  "Charge-pump ripple aliasing into the spike band",
+  "Digital buses running through the electrode fan-out"
+ ],
+ "left_open": [
+  "integrated or discrete front end",
+  "single or bipolar rails",
+  "processor and memory",
+  "contact type and force",
+  "connector choice and positions",
+  "coating"
+ ],
+ "arithmetic": [
+  "60 x 20 kS/s x 2 bytes = 2.4 MB/s; x 1800 s = 4.3 GB; in 600 s = 7.2 MB/s, above full-speed USB",
+  "Thermal noise: sqrt(4kT x 100 kohm x 2700 Hz) at 310 K = 2.1 uVrms",
+  "60 x 0.5 N = 30 N",
+  "Pad ring: 16 x 2.4 - 0.2 = 38.2 mm = 49 - 2 x 5.4; inner edge 33.8 mm, clears a 30 mm chamber",
+  "1 % crosstalk at 1 kHz into 400 kohm allows about 4 pF neighbour coupling"
+ ],
+ "notes": "Recording chips show zero stock at JLCPCB (RHD2132), so they would be bought directly and consigned. Bipolar rails made optional. Launch vibration and flight time are general sounding-rocket knowledge."
+}

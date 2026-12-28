@@ -53,6 +53,7 @@ import math
 import re
 from pathlib import Path
 
+from haslam.circuit import cellid
 from haslam.excite import quantity as QT
 from haslam.physics import criteria as CR
 
@@ -265,7 +266,7 @@ def _match(t, ob, secs):
             if not any(SE.side(secs[i], sc, w) for i in ids for w in sides):
                 return False
             continue
-        vals = {"observer": [sc.get("observer")], "source": [sc.get("source")], "kind": [sc.get("kind")],
+        vals = {"observer": cellid.names(sc.get("observer")), "source": cellid.names(sc.get("source")), "kind": [sc.get("kind")],
                 "rail": [sc.get("rail")], "load": [sc.get("load")],
                 "net": sc.get("nets", []) + sc.get("to_nets", []) + sc.get("from_nets", []),
                 "part": sc.get("parts", []) + sc.get("to_parts", []) + sc.get("from_parts", []),
@@ -563,6 +564,17 @@ def _questions(ev, intent, obs, rows):
         qs.append(dict(id="Q-cables", ask=f"Which of {', '.join(conns)} carry cables in use, and how long? "
                        "(environment.cables: [{connector, length_m}]); until then cable emissions are not judged.",
                        schema={"type": "array"}))
+    # inductors whose value field states none (haslam.excite.models.inductance_questions): one by one on a converter, whose
+    # ripple and losses follow it; the others together
+    un = [q for q in ev.get("questions", []) if q.get("kind") == "unstated_inductance"]
+    for q in [q for q in un if q["converter"]]:
+        qs.append(dict(id=f"Q-value-{q['subject']}", kind=q["kind"], ask=q["ask"], field=q["field"], schema={"type": "string"}))
+    rest = [q for q in un if not q["converter"]]
+    if rest:
+        qs.append(dict(id="Q-value-inductors", kind="unstated_inductance", field=[q["field"] for q in rest], schema={"type": "object"},
+                       ask=rest[0]["ask"] if len(rest) == 1 else
+                       f"What are the inductances of {', '.join(q['subject'] for q in rest)}? Their value fields state none "
+                       f"({rest[0]['basis']}); state them in the parts' value fields."))
     # converter stages the DC plan ran at an assumed load (haslam.excite.dc.assumed_load_questions): first, each by
     # name, with the value, its basis (fraction x the weakest part's rating, the role) and the facts key to state
     for q in sorted([q for q in ev.get("questions", []) if q.get("kind") == "assumed_load"], key=lambda q: q["cell"]):
@@ -587,7 +599,7 @@ def _questions(ev, intent, obs, rows):
                        ask=f"{len(ex) - EXPORT_QUESTIONS} more connector exports are assumed at 1 % of their rating "
                            f"(the evaluation's questions, kind export_current); state parts.<ref>.I_A for any that "
                            f"carry more."))
-    for q in [q for q in ev.get("questions", []) if q.get("kind") not in ("export_current", "assumed_load")][:8]:
+    for q in [q for q in ev.get("questions", []) if q.get("kind") not in ("export_current", "assumed_load", "unstated_inductance")][:8]:
         if q.get("kind") == "series_current":
             qs.append(dict(id=f"Q-{q['subject']}-{q['name']}", kind=q["kind"], field=q["field"],
                            ask=q["ask"], basis=q["basis"], band_A=[q["lo"], q["hi"]],

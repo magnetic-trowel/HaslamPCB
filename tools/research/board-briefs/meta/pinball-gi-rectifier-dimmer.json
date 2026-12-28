@@ -1,0 +1,67 @@
+{
+ "slug": "pinball-gi-rectifier-dimmer",
+ "title": "Flicker-free general illumination for 1990s Williams pinball machines",
+ "domain": "retro-gaming",
+ "summary": "Low-loss 6.3 VAC to DC converter and five-channel PWM lamp dimmer that follows the original driver board's triac phase commands for bulbs, LEDs or a mix.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.pinwiki.com/wiki/index.php?title=Williams_WPC",
+   "what": "Opened. Five 6.3 VAC strings with 5 A slow-blow fuses, windings paralleled, return-side triacs, other AC side grounded, J115/J119/J120/J121 pin tables, connectors that burn and weld, LM339 row detectors"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "led-high-power",
+  "thermal",
+  "emi-source",
+  "through-hole"
+ ],
+ "distinct_because": "25 A at only 6.3 VAC with one leg grounded: rectifier loss, floating DC negative and reading phase-cut commands from triacs with no real load all collide.",
+ "size_class": "M",
+ "est_parts": 130,
+ "est_layers": 2,
+ "voltages": "6.3 VAC nominal (7 VAC light load, about 10 V peak); rectified DC; 12 V or similar gate rail; 3.3 V or 5 V logic",
+ "max_current_A": 25,
+ "named_parts": [
+  "0.156 inch 11-pin and 3-pin lamp headers (mate with the game harness)"
+ ],
+ "good_design_must": [
+  "Active or synchronous full bridge with milliohm switches, and no reverse conduction at light LED load or with any fitted capacitance",
+  "DC negative kept isolated from machine ground everywhere, including triac sensing, or an explicit instruction to lift the ground reference",
+  "Each triac output given a real load above holding/latching current and sensed with isolation or true differential sensing",
+  "Bulb rms limited to 6.3 V over supply and smoothing variation",
+  "PWM frequency or synchronisation chosen so it does not beat with 100/120 Hz ripple; controlled edge rate on the lamp lines",
+  "Per-string fuse or protection with a low-resistance holder, user replaceable",
+  "Heavy copper paths and paralleled inlet contacts for 25 A; total loss under 12 W shown by sum",
+  "Output headers match the stated pinout: two 11-pin in parallel, key at pin 4, and the 3-pin coin-door header on string 5, key at pin 2"
+ ],
+ "traps": [
+  "Grounding the bridge negative through a programming or sensing connection, shorting the transformer through the bridge on alternate half cycles",
+  "Optocoupler alone as triac load, so the command drops out",
+  "Huge smoothing capacitors that raise transformer rms current and put about 9 V on bulbs",
+  "Free-running PWM beating with ripple"
+ ],
+ "length_band": "medium",
+ "idea_id": "retro-gaming-23",
+ "left_open": [
+  "rectifier topology and controller",
+  "amount of smoothing",
+  "PWM frequency and edge rate",
+  "triac sensing circuit and dummy load",
+  "whether the harness ground reference is moved",
+  "AC inlet connector",
+  "copper weight and layers",
+  "connectors for the leads to and from the original driver board"
+ ],
+ "arithmetic": [
+  "5 strings x 5 A = 25 A",
+  "25 A rms: average 22.5 A x 2 x 0.8 V = 36 W in silicon bridges",
+  "Synchronous: 25^2 x 2 x 2 mohm hot = 2.5 W; five switches 5 x 5^2 x 8 mohm = 1 W; five fuses 5 x 5 A x 0.12 V = 3 W; copper and contacts about 2 W; five triac loads at 0.1 A x 6.3 V = 3.2 W: about 11.7 W, tight; 3 mohm devices would need lighter or switched triac loads",
+  "6.3 V rms = 8.9 V peak; 7 V rms = 9.9 V peak",
+  "Smoothing 25 A to 1 V ripple: 25 x 6 ms / 1 V = 150 mF",
+  "Bulb on 8.5 V DC needs duty (6.3/8.5)^2 = 0.55",
+  "LED strings 5 x 0.5 A = 2.5 A"
+ ],
+ "notes": "Exact pin lists are on the cited page (J120: pin 4 key, 1/2/3/5/6 triac returns, 7-11 fused feeds) and were not put in the brief beyond the header type. Whether 0.5 A LED strings and a 2 m harness are typical is an estimate. Power headers and fuse holders are hand soldered. 2 oz copper is probably needed. The original idea did not notice the ground conflict or the triac holding current."
+}

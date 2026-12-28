@@ -1,0 +1,90 @@
+{
+ "slug": "isolated-clock-master-dac-hat",
+ "title": "Stereo DAC HAT that owns the audio clock, isolated from the Raspberry Pi",
+ "domain": "audio-digital",
+ "summary": "Raspberry Pi HAT stereo DAC with on-board dual-family oscillators as I2S master, fully isolated from the Pi, 2 V RMS on RCA.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.hifiberry.com/docs/data-sheets/datasheet-dac2-pro/",
+   "what": "Opened. Commercial HAT with dual-domain clock: 2.1 V RMS, 112 dB SNR, -93 dB THD+N, 44.1-192 kHz, two RCAs, EEPROM; isolation not mentioned"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/iso7741.pdf",
+   "what": "Opened. At 3.3 V: propagation delay 13.5 ns typical, 18.5 ns max; pulse width distortion 5.9 ns; about 1 pF barrier capacitance"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/pcm1794a.pdf",
+   "what": "Opened. Example converter; data setup time figures of 5 and 10 ns"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/bcm2835/bcm2835-peripherals.pdf",
+   "what": "Opened. The PCM block accepts an external bit clock in clock slave mode"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/hat/hat-plus-specification.pdf",
+   "what": "Opened. ID EEPROM rules and the standby state with 5 V present and 3.3 V absent"
+  },
+  {
+   "url": "https://www.diyaudio.com/community/goto/post?id=6487527",
+   "what": "Search result from the scout notes; the page returned a browser check and was not read"
+  }
+ ],
+ "challenges": [
+  "clock-jitter",
+  "audio-digital",
+  "audio-analog",
+  "isolation-signal",
+  "power-isolated",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The bit clock goes out and data returns across an isolation barrier inside a half-period budget, while the master clock never crosses it, all within a HAT outline.",
+ "size_class": "M",
+ "est_parts": 100,
+ "est_layers": 4,
+ "voltages": "5 V from Pi; isolated 5 V or similar; low-noise analog and clock rails, 3.3 V digital",
+ "max_current_A": 0.3,
+ "named_parts": [
+  "Raspberry Pi 4/5 40-pin header and HAT outline",
+  "ID EEPROM",
+  "22.5792 MHz and 24.576 MHz oscillators",
+  "RCA jacks"
+ ],
+ "good_design_must": [
+  "Oscillators and master clock path entirely on the isolated side, next to the converter, with a quiet supply of their own",
+  "Worst-case bit-clock/data round trip shown to meet converter setup and hold, for example by fast low-skew isolators, retiming flip-flops or a deliberately shifted capture edge",
+  "Clock family select, mute, reset and any control bus also cross the barrier",
+  "Low-capacitance isolated supply with common-mode filtering, followed by low-noise regulation, within 300 mA from the 5 V pin",
+  "Defined mute through power-up, clock change and loss of bit data or Pi supply",
+  "Isolation gap kept clear of copper, mounting hardware and RCA shells on all layers",
+  "EEPROM on the Pi side on its reserved bus, powered from the Pi's 3.3 V, correct HAT outline and holes",
+  "Output stage giving 2 V RMS with adequate headroom and cable-load stability"
+ ],
+ "traps": [
+  "Adding only typical isolator delays and forgetting the Pi output delay",
+  "Passing the master clock or a converter-critical clock through the isolator",
+  "Bridging the barrier with metal standoffs, a plane or the RCA panel",
+  "Glitching the converter when oscillators are switched on the fly"
+ ],
+ "length_band": "short",
+ "idea_id": "audio-digital-02",
+ "left_open": [
+  "converter part",
+  "output stage and its supply rails",
+  "isolator family and retiming scheme",
+  "isolated converter type",
+  "mute method",
+  "control interface",
+  "reconstruction filter corner",
+  "which existing Linux driver and overlay to match (preferred), or a custom one",
+  "the allowance for the Pi's unpublished slave-mode output delay, to be stated as an assumption"
+ ],
+ "arithmetic": [
+  "64 x 192 kHz = 12.288 MHz; period 81.4 ns, half period 40.7 ns",
+  "Two crossings at 18.5 ns max = 37 ns, plus 5-10 ns converter setup = 42-47 ns, already over 40.7 ns before the Pi output delay; typical 27 ns + 10 = 37 ns looks fine on the bench",
+  "22.5792 MHz = 512 x 44.1 kHz = 128 x 176.4 kHz; 24.576 MHz = 512 x 48 kHz = 128 x 192 kHz",
+  "300 mA x 5 V = 1.5 W; at 75 % isolated conversion about 1.1 W for the clean side",
+  "2 V RMS with 110 dB SNR = 6.3 uV RMS A-weighted noise at the output"
+ ],
+ "notes": "PCM5122 and ES9038Q2M had zero JLCPCB stock at lookup; PCM1794ADBR had about 700, ISO7741DBQR over 60000. Requirement stated instead of parts. Pi slave-mode output delay is not published in the pages opened. Pi 4/5 support for slave mode on the header is from general knowledge."
+}

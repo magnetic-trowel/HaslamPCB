@@ -1,0 +1,69 @@
+{
+ "slug": "poe-ceiling-thermal-imager",
+ "title": "Ceiling thermal camera on one Ethernet cable",
+ "domain": "imaging-sensing",
+ "summary": "Round 80 mm PoE board with a central Lepton 3.5, frame-serving microcontroller and isolated alarm relay, designed so its own heat and ripple do not appear in the picture.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://flir.netx.net/file/asset/13333/original/attachment",
+   "what": "opened Lepton datasheet: rail currents, 30/50 mV ripple limits, <50 mK sensitivity, 20 MHz SPI maximum, uniform steady heat advice, 160 mW mounting dissipation"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Power_over_Ethernet",
+   "what": "class 1 range 0.44-3.84 W"
+  }
+ ],
+ "challenges": [
+  "poe",
+  "power-isolated",
+  "thermal-isolation",
+  "low-noise-analog",
+  "sensor-placement",
+  "odd-outline"
+ ],
+ "distinct_because": "The sensor at the board centre images the heat of the PoE converter, PHY and processor it must share a sealed disc with; symmetry and stability of heat matter more than peak temperature.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "37-57 V PoE; 2.8 V sensor, 2.8-3.1 V I/O, 1.2 V core, 3.3 V logic",
+ "max_current_A": 1,
+ "named_parts": [
+  "FLIR Lepton 3.5"
+ ],
+ "good_design_must": [
+  "Isolated 802.3af front end with signature, class, surge protection and proper primary-secondary spacing",
+  "Heat sources spread or placed so the gradient across the sensor is small, with thermal breaks in copper around the socket yet enough path for the 160 mW of the module",
+  "Separate quiet 2.8 V sensor supply apart from the I/O rail that carries the shutter pulse",
+  "I/O rail holds within limits at 310 mA shutter peak",
+  "SPI and MCU buffering that read every segment regardless of Ethernet load; 25 MHz sensor clock within its 0.1 % tolerance",
+  "Relay contacts isolated from PoE and logic",
+  "Optical cone kept clear and status LED light kept off the window",
+  "Lens centred within 1 mm, RJ45 and service USB fit the disc and lid height"
+ ],
+ "traps": [
+  "Joining the sensor ground tab to a solid plane that carries converter heat straight to the socket",
+  "Placing the flyback on one side and accepting a gradient, relying on the shutter correction that cannot fix it",
+  "Sharing one 2.8 V regulator between sensor and shutter supply"
+ ],
+ "length_band": "short",
+ "idea_id": "imaging-sensing-08",
+ "left_open": [
+  "MCU and PHY",
+  "PoE converter topology",
+  "which side each heat source sits on",
+  "slots or thermal relief",
+  "RJ45 and lid height",
+  "relay drive",
+  "layer count"
+ ],
+ "arithmetic": [
+  "Frames 160 x 120 x 2 bytes x 8.7 Hz = 334 kB/s = 2.7 Mbit/s, easy for 100 Mbit",
+  "SPI: 164-byte packets including duplicate frames need about 4 x 2 MHz = 8-9 MHz minimum, 20 MHz maximum",
+  "Load 0.15 W Lepton + about 1.0 W MCU and PHY + 0.2 W relay = 1.35 W; at 75 % = 1.8 W from the cable",
+  "Peak with shutter about 2.0 W / 0.75 = 2.7 W, inside class 1 3.84 W",
+  "Shutter 235 mA x 2.8 V + 0.14 W = 0.80 W",
+  "Puck of about 0.017 m2 at 10 W/m2K and 1.8 W rises roughly 10 C, so 45 C ambient is comfortable for the 80 C module limit",
+  "The usual Lepton socket (Molex 105028-1001) showed zero stock at JLCPCB; socket and module probably consigned"
+ ]
+}

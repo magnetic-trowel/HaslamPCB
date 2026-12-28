@@ -1,0 +1,80 @@
+{
+ "slug": "fibre-timing-head-unheated-hut",
+ "title": "Fibre timing head for an unheated antenna hut",
+ "domain": "timing-sync",
+ "summary": "White Rabbit end node that delivers low-jitter 10 MHz and PPS to a radio-astronomy receiver from one fibre, with 300 ps stability from -20 to +45 degC and very low emission at 1.2-1.8 GHz.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://tf.nist.gov/general/pdf/2979.pdf",
+   "what": "read: calibrated White Rabbit links within 200 ps; 29 ps/degC for a grandmaster and 4 ps/degC for a slave module"
+  },
+  {
+   "url": "https://white-rabbit.web.cern.ch/documents/White_Rabbit-a_PTP_application_for_robust_sub-nanosecond_synchronization.pdf",
+   "what": "read: method; under 2 ps integrated jitter on a single link, 10 Hz to 40 MHz; 5 km per link"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/White_Rabbit_Project",
+   "what": "read: links up to 10 km, combination of synchronous Ethernet, PTP and phase measurement"
+  },
+  {
+   "url": "https://arxiv.org/pdf/1703.09479",
+   "what": "read in part: fibre delay changes by about 40 ps per kelvin per km; fibre time delivery to a radio telescope"
+  }
+ ],
+ "challenges": [
+  "fpga-bga",
+  "clock-jitter",
+  "emi-sensitive",
+  "thermal",
+  "surge-esd",
+  "harsh-environment"
+ ],
+ "distinct_because": "Picosecond delay stability over 65 degC while gigabit logic shares a shelf with a 1.2-1.8 GHz radio-astronomy receiver.",
+ "size_class": "L",
+ "est_parts": 260,
+ "est_layers": 6,
+ "voltages": "36-57 V in; 5 V, 3.3 V and FPGA core, auxiliary and transceiver rails; quiet clock rails",
+ "max_current_A": 2,
+ "named_parts": [
+  "White Rabbit protocol",
+  "1 Gb/s bidirectional SFP"
+ ],
+ "good_design_must": [
+  "FPGA with a gigabit transceiver known to run the White Rabbit core, industrial grade (for example an Artix-7 with GTP)",
+  "Two tunable oscillators, main and phase-detector helper, on quiet linear-regulated supplies",
+  "PPS re-registered at the output by the clean clock, not taken straight from FPGA fabric",
+  "Temperature sensing near the delay-critical parts and storage for the correction table",
+  "Case and connector filtering so 125 MHz harmonics do not leave on power, contact or SMA cables",
+  "48 V input with surge protection, reverse protection and an isolated or well filtered converter",
+  "Oscillator holdover without a phase jump, and fail-safe relay contact that opens on loss of power",
+  "Parts, SFP and oscillators rated to start at -20 degC"
+ ],
+ "traps": [
+  "Ordinary commercial SFP specified only from 0 degC",
+  "PPS or sine buffer delay drift left outside the measured loop",
+  "Harmonics of 125 MHz at 1.25, 1.375, 1.5, 1.625 and 1.75 GHz leaking along the 48 V lead",
+  "Fast surge clamp that lets through more than the converter's rating at 57 V working voltage"
+ ],
+ "length_band": "terse",
+ "idea_id": "timing-sync-23",
+ "left_open": [
+  "FPGA and configuration memory",
+  "oscillators and tuning DACs",
+  "sine shaping filter",
+  "holdover length, not specified by the customer",
+  "how the delay is calibrated and which programming interface is fitted (customer ports the gateware)",
+  "SFP temperature grade: customer did not say",
+  "isolation of the 48 V input",
+  "emission limit at 1.2-1.8 GHz: customer gives the band and the reason, no number",
+  "relay contact connector and rating"
+ ],
+ "arithmetic": [
+  "29 ps/degC x 65 degC = 1.9 ns uncorrected; 4 ps/degC x 65 = 260 ps, so 300 ps is feasible with care or a table",
+  "Fibre: 40 ps/K/km x 10 km x 30 K = 12 ns one way, so two-way compensation is essential",
+  "5 ps at 10 MHz = 0.31 mrad = 2.5 deg at 1.4 GHz; published single-link jitter is under 2 ps",
+  "Power: FPGA about 2 W, SFP 1 W, oscillators and outputs 1.5 W, conversion and linear loss 2 W = 6.5 W, below 10 W",
+  "10 W at 36 V = 0.28 A; 40 m pair of 0.5 mm2 is about 2.8 ohm, 0.8 V drop"
+ ],
+ "notes": "JLCPCB lookup 2026-12-25: XC7A35T-2CSG325I about 100 in stock and XC7A35T-2FGG484I about 220, industrial range."
+}

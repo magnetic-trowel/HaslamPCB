@@ -1,0 +1,66 @@
+{
+ "domain": "mcu-devboards",
+ "idea_id": "mcu-devboards-21",
+ "length_band": "medium",
+ "summary": "Processor-free 5.9-10 MHz AM superhet for teaching, with buffered scope taps and fault switches at every block.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Superheterodyne_receiver",
+   "what": "Opened: 455 kHz practice, image at twice the IF, division of selectivity, local oscillator radiation"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Shortwave_bands",
+   "what": "Opened: 49, 41 and 31 m broadcast band extents"
+  }
+ ],
+ "challenges": [
+  "rf-hf",
+  "emi-sensitive",
+  "low-noise-analog",
+  "audio-analog",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A 90 dB receive chain has to stay stable while deliberately exposed through a dozen coax taps and bypass switches.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 2,
+ "voltages": "6.5-9.6 V in; regulated rail about 5-6 V",
+ "max_current_A": 0.15,
+ "named_parts": [],
+ "good_design_must": [
+  "Buffer each tap with high input impedance and series output resistance so cable capacitance or a short does not disturb the stage",
+  "Order the blocks so detector and audio are physically far from the antenna input",
+  "Decouple each stage supply separately and regulate the oscillator and tuning supply",
+  "Use at least two tuned preselector circuits, with an independent peaking control",
+  "Isolate the oscillator from the antenna with a buffer and balanced mixer or RF stage",
+  "Distribute AGC over more than one stage to cover a 60 dB input range",
+  "Switch signal paths without long unshielded high-impedance runs",
+  "Keep detector harmonics filtered at the detector"
+ ],
+ "traps": [
+  "Wiring sockets directly to tuned circuits",
+  "Letting the audio amplifier's supply current modulate the oscillator on a sagging 9 V block",
+  "Assuming one tuned circuit reaches 30 dB image rejection",
+  "Choosing SA612 or MC1350, both without JLCPCB stock"
+ ],
+ "left_open": [
+  "mixer and oscillator topology",
+  "varactor or other tuning",
+  "ceramic or LC filtering",
+  "AGC detector and meter",
+  "tap buffer circuit"
+ ],
+ "arithmetic": [
+  "Image 7.2 + 0.91 = 8.11 MHz; f/f0 - f0/f = 0.2386",
+  "One circuit at loaded Q 35: 20log(35 x 0.2386) = 18.5 dB, so two give 37 dB; one misses the 30 dB target",
+  "10 uV + 90 dB = 316 mV at the detector",
+  "13 x 455 kHz = 5.915 MHz and 22 x 455 = 10.01 MHz, so harmonics 13 to 21 fall in band",
+  "Tuning capacitance ratio (10/5.9)^2 = 2.87 in total, reachable with a stocked varactor",
+  "0.5 mV into 50 ohm = -53 dBm",
+  "200 mW into 8 ohm needs 1.26 V rms, 3.6 V peak-to-peak, possible at 6.5 V; 40 mA is with the volume down, about 12 h from 500 mAh; a class-AB output stage alone averages about 35 mA at 50 mW"
+ ],
+ "notes": "The idea's size class M was raised to L because buffered taps add many parts. JLCPCB showed stock for MC1496, BB910 and a 455 kHz 10 kHz-wide ceramic filter (434 pcs). The 6 kHz filter may need LC or hand-fitted parts.",
+ "slug": "see-inside-shortwave-superhet",
+ "title": "Classroom shortwave superhet laid out as its own block diagram"
+}

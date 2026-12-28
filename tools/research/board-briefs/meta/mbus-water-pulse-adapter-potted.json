@@ -1,0 +1,67 @@
+{
+ "slug": "mbus-water-pulse-adapter-potted",
+ "title": "M-Bus adapter for pulse-output water meters",
+ "domain": "industrial-comms",
+ "idea_id": "industrial-comms-11",
+ "length_band": "terse",
+ "summary": "Potted bus-powered M-Bus slave that counts a water meter's reed pulses and rides through 12 h bus outages without a battery.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://m-bus.com/documentation-wired/04-physical-layer",
+   "what": "36/24 V levels, 1.5 mA unit load constant over voltage and time, 11-20 mA space current, 430 ohm protection, 300-9600 baud, saving data on power fail"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tss721a.pdf",
+   "what": "Slave transceiver: 0.65 mA minimum usable current at one unit load, support capacitor limit 220 uF, power-fail output, -25 to 85 °C, 10.8-42 V receive"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "long-cable",
+  "surge-esd",
+  "harsh-environment",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Total bus current is a fixed constant that also carries the data, while the board stores enough of it to count through a 12 h outage.",
+ "size_class": "S",
+ "est_parts": 32,
+ "est_layers": 2,
+ "voltages": "12-42 V bus (either polarity); about 3.3 V logic",
+ "max_current_A": 0.02,
+ "named_parts": [],
+ "good_design_must": [
+  "Use an M-Bus slave transceiver or equivalent constant-current sink set for one unit load",
+  "Fit series protection of about 430 ohm total so a shorted slave draws under 100 mA",
+  "Charge the ride-through store from surplus current without changing bus current or stalling start-up",
+  "Block the ride-through store from feeding back into the bus transceiver during an outage",
+  "Bias the reed with microamps at most, so a closed contact does not break either budget",
+  "Keep the total in nonvolatile memory with a power-fail save and wear management",
+  "Provide surge protection across the bus whose capacitance and leakage stay low",
+  "Provide programming and test pads usable before potting"
+ ],
+ "traps": [
+  "Putting a supercapacitor straight on the transceiver's support pin, which is limited to 220 uF at one unit load",
+  "A pull-up of tens of kilohms on a reed that stays closed",
+  "Counting only when the bus is up",
+  "Choosing a supercapacitor whose leakage or height breaks the 12 h or 12 mm limits"
+ ],
+ "arithmetic": [
+  "40 x 40 mm has a 57 mm diagonal, inside a 60 mm box",
+  "12 h = 43 200 s at 8 uA (2 uA MCU, 3 uA reed bias, 3 uA leakage) = 0.35 C; 0.33 F from 3.3 to 1.8 V gives 0.5 C",
+  "Recharging 0.5 C at 0.3 mA takes about 28 min",
+  "Usable current 0.65 mA min in the data sheet, less logic at about 0.1 mA average",
+  "42 V / 420 ohm = 100 mA worst fault current",
+  "5 pulses/s = 5 l/s, far above a domestic meter's flow (3 m3/h is 0.8 pulse/s)"
+ ],
+ "left_open": [
+  "Ride-through storage type and size",
+  "MCU and memory",
+  "How the master is told that a longer outage lost counts",
+  "Surge protection parts",
+  "Whether to use one PCB side",
+  "Reed debounce method",
+  "Flying leads or terminals, and the potting shell"
+ ],
+ "notes": "Gas meters were dropped: their pulse outputs can fall under intrinsic-safety rules. TSS721ADR was in stock at JLCPCB (C34958, about 1800) when checked. A coin supercapacitor and any terminals are likely to be hand-soldered."
+}

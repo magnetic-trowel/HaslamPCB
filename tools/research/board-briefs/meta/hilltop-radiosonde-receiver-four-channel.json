@@ -1,0 +1,79 @@
+{
+ "slug": "hilltop-radiosonde-receiver-four-channel",
+ "title": "Four-channel radiosonde receiver for a hilltop with no mains",
+ "domain": "sdr-receivers",
+ "idea_id": "sdr-receivers-24",
+ "length_band": "short",
+ "summary": "Solar-powered board with four simultaneous 400-406 MHz sonde receivers on one antenna, local decoding and Wi-Fi or LTE reporting.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Radiosonde",
+   "what": "Sonde bands and launches one hour before 00 and 12 UTC, some sites four times daily"
+  },
+  {
+   "url": "https://github.com/dl9rdz/rdz_ttgo_sonde",
+   "what": "Existing single-receiver ESP32 sonde decoder and its sequential channel scanning"
+  },
+  {
+   "url": "https://cdn.sparkfun.com/assets/7/7/3/2/2/SX1276_Datasheet.pdf",
+   "what": "FSK sensitivity -117 to -119 dBm at 4.8 kb/s, receive current, IIP3"
+  },
+  {
+   "url": "https://github.com/bazjo/RS41_Decoding",
+   "what": "RS41 frame each second at 4800 symbols/s"
+  }
+ ],
+ "challenges": [
+  "rf-subghz",
+  "battery-charging",
+  "energy-harvesting",
+  "emi-sensitive",
+  "harsh-environment",
+  "surge-esd"
+ ],
+ "distinct_because": "Four co-located receivers with oscillators kHz apart share one weak-signal input beside a solar switching charger.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "panel to 23 V; 12.8 V LiFePO4; 3.8 V modem; 3.3 V",
+ "max_current_A": 2.0,
+ "named_parts": [
+  "SX1278",
+  "ESP32-S3 module"
+ ],
+ "good_design_must": [
+  "Band filtering ahead of or around a low-noise amplifier with gain chosen to cover split loss without overloading on 390 and 440-470 MHz signals",
+  "Splitter isolation plus per-branch reverse isolation against oscillator leakage",
+  "Frequency references good to about 2.5 ppm over temperature",
+  "Charger with LiFePO4 voltage, 23 V+ input margin, charge blocked below 0 C using a pack temperature sensor",
+  "Low-battery cutoff with hysteresis and unattended cold start from panel alone",
+  "3.8 V rail with local energy storage for 2 A modem bursts, switched off in sleep",
+  "LNA and receivers fully powered down between windows, with an accurate wake clock",
+  "Antenna input ESD and surge protection with low capacitance"
+ ],
+ "traps": [
+  "Adding a passive splitter with no gain ahead, losing over 6 dB of sensitivity",
+  "Shared SPI and buck harmonics landing in 400-406 MHz",
+  "Charger that needs the battery present to start after full discharge",
+  "Uncompensated crystals drifting several kHz on a cold hill",
+  "Expecting the pack to recharge in a frost: with charging blocked below 0 C, daytime load must run straight from the panel"
+ ],
+ "left_open": [
+  "LNA, filter type and order",
+  "split topology and isolation",
+  "shared or separate frequency references",
+  "charger topology and MPPT",
+  "converter frequencies and shielding",
+  "wake clock"
+ ],
+ "arithmetic": [
+  "Noise floor in 10 kHz: -174 + 40 = -134 dBm; NF 4 dB and 12 dB SNR gives about -118 dBm, 3 dB better than target",
+  "2.5 ppm at 403 MHz = 1.0 kHz",
+  "Listening: 4 x 12 mA + 30 mA LNA + about 100 mA MCU average with brief Wi-Fi = 180 mA x 3.3 V = 0.6 W, about 0.7-0.8 W with conversion and modem average",
+  "1 W x 8 h + 1 mA x 13 V x 16 h (0.2 Wh) = 8.2 Wh/day",
+  "Five days x 8.2 Wh = 41 Wh, 53 % of 76.8 Wh, leaving room for LiFePO4 capacity loss near -20 C (a week needed 57 Wh, 75 %, not safe in the cold)",
+  "10 W x 1.5 sun-hours x 0.75 = 11 Wh/day, above 8.2",
+  "Modem peak 3.8 V x 2 A = 7.6 W, about 0.7 A from the battery"
+ ]
+}

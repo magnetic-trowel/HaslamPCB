@@ -1,0 +1,73 @@
+{
+ "slug": "ten-gigabit-ocean-delay-box",
+ "title": "Two-port 10 Gb/s delay box that puts an ocean between two racks",
+ "domain": "gap-memory-compute",
+ "idea_id": "gap-memory-compute-08",
+ "length_band": "short",
+ "summary": "In-line dual SFP+ box that stores and releases 10 Gb/s traffic in both directions after a programmable delay of up to 100 ms, using a Kintex-7 and wide DDR3.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.farnell.com/datasheets/2815916.pdf",
+   "what": "Opened, Kintex-7 DS182 v2.17: -2 FF package GTX to 10.3125 Gb/s, FBG676 only 6.6; DDR3 1866 Mb/s in HP banks at 2.0 V VCCAUX_IO, 1333 at 1.8 V, 1066 in HR banks"
+  },
+  {
+   "url": "https://www.gl.com/wan-link-emulation-ipnetsim.html",
+   "what": "Opened: commercial FPGA emulator, 0-0.5 s delay at 10G, loss and jitter models, need for no software-based latency"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/10_Gigabit_Ethernet",
+   "what": "Opened: 10GBASE-R variants and SFP+ direct attach"
+  }
+ ],
+ "challenges": [
+  "ddr",
+  "fpga-bga",
+  "ethernet",
+  "clock-jitter",
+  "power-multiphase",
+  "thermal"
+ ],
+ "distinct_because": "Sustained two-way store-and-forward makes DRAM bandwidth the governing number, on the same board as 10.3 Gb/s lanes needing a clean reference.",
+ "size_class": "XL",
+ "est_parts": 380,
+ "est_layers": 8,
+ "voltages": "12 V in; about 1.0, 1.2, 1.5, 1.8, 2.0, 3.3 V",
+ "max_current_A": 12,
+ "named_parts": [
+  "XC7K160T-2FFG676"
+ ],
+ "good_design_must": [
+  "64-bit DDR3 at 1600 Mb/s or faster on the high-performance banks (or equal bandwidth), at least 512 MB",
+  "High-performance bank auxiliary I/O supply at 2.0 V, needed for more than 1333 Mb/s in the -2 grade",
+  "Low-jitter reference (156.25 MHz or equivalent) AC-coupled into the transceiver quad used, with filtered supplies",
+  "Low-noise dedicated transceiver analogue rails in the required power sequence",
+  "100 ohm differential SFP+ lanes, one lane per direction per cage, with hot-plug limited 3.3 V per cage",
+  "A way to absorb 200 ppm offset: recovered-clock transmit path or idle adjustment, supported by the clock wiring",
+  "Fly-by address/clock routing with termination, or a correctly wired SODIMM socket",
+  "Heatsink, fan header with tachometer, and FPGA temperature readout"
+ ],
+ "traps": [
+  "Choosing a 32-bit memory bus because 6.4 GB/s peak looks larger than 5 GB/s",
+  "Placing the memory on high-range banks, which stop at 1066 Mb/s",
+  "Substituting the pin-similar FBG676 package, whose transceivers stop at 6.6 Gb/s",
+  "Free-running transmit clock with no plan for rate offset",
+  "Planning a recovered-clock transmit rate per direction with both ports in one transceiver quad: 10.3125 Gb/s needs the quad's single shared QPLL"
+ ],
+ "left_open": [
+  "soldered DDR3 or SODIMM",
+  "clock generator and jitter cleaning",
+  "how clock offset is absorbed",
+  "regulator topology and sequencing",
+  "USB interface device and housekeeping controller",
+  "configuration flash size"
+ ],
+ "arithmetic": [
+  "10 Gb/s x 0.1 s = 125 MB per direction; with 10 ms jitter 137.5 MB, 275 MB for both",
+  "2 directions x (write + read) x 1.25 GB/s = 5 GB/s",
+  "64-bit DDR3-1600 = 12.8 GB/s peak, 39 % used; 32-bit = 6.4 GB/s, 78 % used before overhead",
+  "200 ppm x 10 Gb/s = 2 Mb/s = 250 kB/s; 21.6 GB over a day if not compensated",
+  "Power estimate: FPGA 10 W + memory 3 W + optics 3 W + fan and USB 1.5 W = 17.5 W; at 85 % conversion 20.6 W, under 25 W",
+  "JLCPCB lookup: XC7K160T-2FFG676I stock 276; eight layers are likely, more than the usual 4-6"
+ ]
+}

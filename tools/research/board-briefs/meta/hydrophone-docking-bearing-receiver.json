@@ -1,0 +1,70 @@
+{
+ "slug": "hydrophone-docking-bearing-receiver",
+ "title": "Four-channel hydrophone receiver for homing on a dock pinger",
+ "domain": "robotics",
+ "summary": "Four phase-matched hydrophone channels at 25-40 kHz with on-board bearing calculation, in a tube shared with thruster controllers.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Ultra-short_baseline_acoustic_positioning_system",
+   "what": "phase-differencing arrays with baseline of 10 cm or less, inverted use for docking"
+  },
+  {
+   "url": "https://wiki.sonia.etsmtl.ca/hardware/hydrophones",
+   "what": "student vehicle receiver: 25-40 kHz pinger, four hydrophones, 256 kHz sampling, programmable gain"
+  },
+  {
+   "url": "https://www.teledynemarine.com/en-us/products/SiteAssets/RESON/TC4013%20product%20leaflet.pdf",
+   "what": "small hydrophone: -211 dB re 1 V/uPa, 3.4 nF"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "microvolt",
+  "high-impedance",
+  "emi-sensitive",
+  "mechanical-constraint",
+  "mixed-signal"
+ ],
+ "distinct_because": "The result is a 0.1 us match between four gain-ranged channels, with interfering PWM energy on both edges of the band.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "10-16.8 V in; low-noise analog rails; 3.3 V",
+ "max_current_A": 0.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Sample all four channels simultaneously, or with fixed corrected skew",
+  "Use gentle analog filters with C0G and precision resistors, and do the narrow filtering digitally",
+  "Hold channel-to-channel delay within 0.1 us over temperature and every gain step",
+  "Achieve about 2 uV rms or less input noise over 25-40 kHz from a 3.4 nF source",
+  "Recover from overload quickly and choose gain between pings",
+  "Inject a common calibration tone near the inputs through matched paths",
+  "Treat hydrophone inputs differentially with defined bias, ESD protection and screen termination",
+  "Break or control the USB/battery ground loop, and keep converter switching products out of the band"
+ ],
+ "traps": [
+  "High-Q analog bandpass per channel with X7R capacitors",
+  "Buck converter in a light-load mode whose burst rate falls in 25-40 kHz",
+  "A multiplexed ADC with uncorrected inter-channel delay",
+  "Aliasing thruster harmonics into the band by sampling too slowly without filtering"
+ ],
+ "length_band": "medium",
+ "idea_id": "robotics-23",
+ "left_open": [
+  "charge or voltage preamp",
+  "ADC and sample rate",
+  "processor",
+  "USB isolation or another ground-loop remedy",
+  "gain ranging method",
+  "calibration injection circuit"
+ ],
+ "arithmetic": [
+  "1480 m/s / 40 kHz = 37 mm, half = 18.5 mm, so 18 mm spacing is unambiguous (corrects the 2.5 cm in the idea, which only holds at 30 kHz)",
+  "2 degrees at broadside: 18 mm x sin 2 / 1480 = 0.42 us = 3.8 degrees at 25 kHz; a quarter is about 0.1 us",
+  "Assumed 160 dB re 1 uPa at 1 m with -211 dB: 2.8 mV at 1 m, 56 uV at 50 m, 9.4 mV at 0.3 m; 45 dB range (corrects the idea's volts at the dock)",
+  "2 uV over 20 kHz = 14 nV/rtHz; 56 uV / 2 uV = 29 dB before narrowband filtering",
+  "4 ch x 16 bit x 250 kS/s x 10 ms = 20 kB per capture, easy over full-speed USB",
+  "1.5 m cable at 100 pF/m = 150 pF against 3.4 nF, 4 % level loss"
+ ]
+}

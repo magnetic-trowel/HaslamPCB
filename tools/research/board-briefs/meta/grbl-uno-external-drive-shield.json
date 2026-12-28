@@ -1,0 +1,78 @@
+{
+ "slug": "grbl-uno-external-drive-shield",
+ "title": "Uno shield between Grbl and three boxed stepper drives",
+ "domain": "easy-motor-steppers",
+ "idea_id": "easy-motor-steppers-01",
+ "length_band": "medium",
+ "summary": "Uno R3 shield that buffers Grbl step, direction and enable for three opto-input stepper drives and turns 24 V normally closed limit loops into clean isolated logic.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://github.com/gnea/grbl/wiki/Connecting-Grbl",
+   "what": "Opened: default pin use, D2-D7 step/dir, D8 enable, D9/D10/D12 limits, D11 spindle PWM"
+  },
+  {
+   "url": "https://github.com/gnea/grbl/wiki/Wiring-Limit-Switches",
+   "what": "Opened: limit inputs very vulnerable to noise from stepper cables; NC loops, optocouplers, separate supply"
+  },
+  {
+   "url": "https://github.com/gnea/grbl/wiki/Grbl-v1.1-Configuration",
+   "what": "Opened: 10 us default step pulse, $5 inverts limit pins, low means triggered by default"
+  },
+  {
+   "url": "https://github.com/gnea/grbl",
+   "what": "Opened README: up to 30 kHz step rate"
+  },
+  {
+   "url": "https://www.makerguides.com/wp-content/uploads/2019/10/TB6600-Manual.pdf",
+   "what": "Opened: TB6600 drive manual, 8-15 mA opto inputs at 5 V, enable input active frees the motor"
+  }
+ ],
+ "challenges": [
+  "industrial-24v",
+  "long-cable",
+  "isolation-signal",
+  "surge-esd",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Carries no motor current at all; the problem is rejecting coupled spikes on long isolated 24 V loops with a repeatable delay, plus strong safe-state logic drive.",
+ "size_class": "S",
+ "est_parts": 50,
+ "est_layers": 2,
+ "voltages": "5 V from Uno; separate 24 V for limit loops",
+ "max_current_A": 0.15,
+ "named_parts": [
+  "Arduino Uno R3 with Grbl 1.1",
+  "TB6600-type drives (off board)"
+ ],
+ "good_design_must": [
+  "Buffer able to source or sink at least 15 mA per drive input, with enable fanned out to three (45 mA total)",
+  "Defined inactive level on step and enable buffer inputs while Uno pins float, and no glitch when 5 V rises or falls",
+  "Limit loops biased from 24 V with a few mA through an isolator; open loop or lost 24 V reads as triggered",
+  "No connection between 24 V return and Uno ground on the board, with visible clearance",
+  "Filter with a consistent delay below 5 ms followed by hysteresis before the Uno pin",
+  "Transient clamping and reverse protection on the 24 V input and loop terminals",
+  "Uno R3 header positions and offset correct, any extra length only at the end away from USB; no 24 V parts or leads over the USB shell; reset reachable",
+  "States the $5 setting that matches the output polarity"
+ ],
+ "traps": [
+  "Tying 24 V return to Uno ground, which defeats the isolation",
+  "RC filter straight into the AVR pin, giving slow edges and chatter",
+  "Floating buffer inputs during bootloader causing steps",
+  "Through-hole terminal leads touching the grounded USB connector shell"
+ ],
+ "left_open": [
+  "buffer type and whether drives are wired common-anode or common-cathode",
+  "filter time and loop current",
+  "isolator type",
+  "24 V connector and terminal family",
+  "where the unused pins are broken out"
+ ],
+ "arithmetic": [
+  "9 inputs x 15 mA = 135 mA from the Uno 5 V, well inside a 500 mA USB port with about 50 mA for the Uno",
+  "10 us pulse at 30 kHz = 30 % duty, 33 us period",
+  "25 mm/min = 0.42 mm/s, so 5 ms is 2 um; 1500 mm/min = 25 mm/s, so 5 ms is 0.125 mm overtravel on the first pass only",
+  "Terminals: three drives at 4 ways x 3.5 mm = 42 mm plus three loops and 24 V at 8 ways = 28 mm, more than one 53 mm edge, so extra length is allowed",
+  "24 V at 5 mA per loop = 0.12 W each, 15 mA total"
+ ]
+}

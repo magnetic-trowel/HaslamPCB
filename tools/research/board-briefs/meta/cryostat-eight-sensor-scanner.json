@@ -1,0 +1,76 @@
+{
+ "slug": "cryostat-eight-sensor-scanner",
+ "title": "Eight-channel thermometer scanner for a 4 K cryostat",
+ "domain": "thermal-extreme",
+ "idea_id": "thermal-extreme-08",
+ "length_band": "medium",
+ "audience": "lab",
+ "summary": "Isolated eight-channel four-wire scanner reading silicon diodes at 10 uA and resistive sensors at 10 mV, with Ethernet to the lab PC.",
+ "sources": [
+  {
+   "url": "https://www.lakeshore.com/products/categories/specification/temperature-products/cryogenic-temperature-sensors/dt-670-silicon-diodes",
+   "what": "Opened: DT-670 voltage and slope at 4.2, 77 and 305 K"
+  },
+  {
+   "url": "https://www.lakeshore.com/products/categories/specification/temperature-products/cryogenic-temperature-sensors/cernox",
+   "what": "Opened: Cernox resistance and slope by model and temperature"
+  },
+  {
+   "url": "https://www.lakeshore.com/docs/default-source/product-downloads/literature/lstc_appendixe_l.pdf",
+   "what": "Opened: diodes do not allow current reversal, thermal EMF, RF noise shifting diode readings and heating sensors, self-heating"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "microvolt",
+  "low-noise-analog",
+  "isolation-signal",
+  "emi-sensitive",
+  "long-cable"
+ ],
+ "distinct_because": "Mixed non-reversible diodes and power-limited resistive sensors share one scanner, and interference on the wires physically heats what is measured.",
+ "size_class": "L",
+ "est_parts": 210,
+ "est_layers": 4,
+ "voltages": "18-30 V in; isolated analog about +/-5 V or 5 V; 3.3 V",
+ "max_current_A": 0.3,
+ "named_parts": [
+  "DT-670 silicon diode (off board)",
+  "Cernox CX-1050 (off board)"
+ ],
+ "good_design_must": [
+  "Programmable reversible current source covering about 1-170 uA plus an accurate 10 uA with at least 2 V compliance",
+  "Four-wire switching of force and sense with leakage well below 1 nA at the 10 kohm nodes",
+  "RF filtering on all conductors at the D-subs, small enough to settle at 10 kohm within the scan",
+  "Isolated analog supply and data link with low common-mode current into the sensor wiring",
+  "Hardware limit on current and compliance for resistive channels and safe state at reset",
+  "Input path with low thermal EMF and drift, away from heat sources, for the diode channels",
+  "Per-channel detection of open, shorted and swapped leads that does not disturb other channels",
+  "ESD protection for hot-plugging whose leakage is accounted for"
+ ],
+ "traps": [
+  "Applying reversal to diodes, or trusting that reversal removes offsets on every channel",
+  "Isolated converter noise flowing out through the sensor cable to the earthed cryostat",
+  "Protection diodes and multiplexer leakage into 10 kohm sensors",
+  "A default range at power-up that puts volts of compliance on a cold chip"
+ ],
+ "left_open": [
+  "idle excitation policy",
+  "converter and reference",
+  "one source or several",
+  "multiplexer type",
+  "processor and Ethernet interface",
+  "isolation barrier parts",
+  "D-sub pin order",
+  "board size within the tray"
+ ],
+ "arithmetic": [
+  "Diode: 10 mK x 1.73 mV/K at 77 K = 17 uV on 1.03 V = 17 ppm",
+  "CX-1050 at 77 K: 10 mV / 205.7 ohm = 48.6 uA; x 2.41 ohm/K = 117 uV/K; 10 mK = 1.2 uV",
+  "CX-1050 at 4.2 K: 10 mV / 3507 ohm = 2.85 uA; x 1121 ohm/K = 3.2 mV/K; 1 mK = 3.2 uV; power 28.5 nW",
+  "Current range 10 mV / 10 kohm = 1 uA to 10 mV / 59.5 ohm = 168 uA",
+  "1 nA leakage x 10 kohm = 10 uV = 0.1 % of 10 mV",
+  "4 s / 8 channels = 0.5 s each, 0.25 s per polarity; 10 kohm x 100 nF = 1 ms settles easily"
+ ],
+ "notes": "Interface fixed to Ethernet; the idea offered Ethernet or USB."
+}

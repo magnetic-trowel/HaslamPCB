@@ -1,0 +1,222 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Signed quasi-static loop screens from the board's solved current paths."""
+import math
+
+import numpy as np
+
+from haslam.physics.loop_kernel import compress, mutual
+
+
+def external_links(snapshot, request):
+    """Identify closures a component cannot supply. Never silently reverse a leg.
+
+    Zero residual only demonstrates closure of the *assumed* path. For
+    example, a reversed return can create two crossing external links and
+    cancel the entire magnetic moment. Use actual footprint membership so
+    periods in references or pad names cannot change the interpretation.
+    """
+    declared = request.get("external_links", [])
+    if not isinstance(declared, list) or any(
+            not isinstance(p,list) or len(p)!=2 or not all(isinstance(t,str) and t for t in p)
+            for p in declared):
+        raise ValueError("external_links needs ordered [sink, next source] pairs")
+    known = set(map(tuple,declared))
+    if len(known)!=len(declared):
+        raise ValueError("duplicate external link")
+    owners = {(p.net, f"{f.ref}.{p.number}"):i for i,f in enumerate(snapshot.board.footprints)
+              for p in f.pads}
+    found, pending = set(), {}
+    for path in ("drive","receiver"):
+        if path not in request:
+            continue
+        legs = request[path]
+        if not isinstance(legs,list) or not legs or any(
+                not isinstance(leg,list) or len(leg)!=3 or not all(isinstance(s,str) and s for s in leg)
+                for leg in legs):
+            raise ValueError("expected ordered [net, source pad, sink pad] legs")
+        for n,a,b in legs:
+            if (n,a) not in owners or (n,b) not in owners:
+                raise ValueError(f"missing terminal on {n} from {a} to {b}")
+        for i,(n,a,b) in enumerate(legs):
+            right,c,_ = legs[(i+1)%len(legs)]
+            if owners[n,b]==owners[right,c]:
+                continue
+            found.add((b,c))
+            if (b,c) in known:
+                continue
+            left,_,d = legs[i-1]
+            if len(legs)>1 and owners[left,d]==owners[n,b] and owners[n,a]==owners[right,c]:
+                raise ValueError(f"{path} assumes {d} to {a} and {b} to {c} between components. "
+                                 f"Check leg direction on {n} and adjacent nets, or specify external_links.")
+            pending.setdefault(path,[]).append([b,c])
+    if known-found:
+        raise ValueError("external_links names an unused or reversed connection")
+    return pending
+
+
+def _link(a, b, pitch):
+    # Idealized component path. Subdivide before Neumann quadrature.
+    n = max(1, math.ceil(math.dist(a, b)/pitch))
+    if n > 100000:
+        raise ValueError("component closure exceeds quadrature budget")
+    step = (b-a)/n
+    return np.c_[a+(np.arange(n)[:, None]+.5)*step, np.broadcast_to(step, (n, 3))]
+
+
+def _loop(snapshot, legs, pitch, contact_layers=None):
+    if not isinstance(legs, list) or not legs:
+        raise ValueError("expected ordered [net, source pad, sink pad] legs")
+    rows, voltages, contacts, parts = [], {}, [], []
+    for leg in legs:
+        if not (isinstance(leg, list) and len(leg) == 3 and all(isinstance(s, str) and s for s in leg)):
+            raise ValueError("each leg needs a net and two named terminals")
+        net, a, b = leg
+        if net in voltages or a == b:
+            raise ValueError("use distinct nets and two different terminals per leg")
+        response = snapshot.solve(net, {a: 1., b: -1.}, pitch=pitch, _closed=True)
+        if "error" in response:
+            raise ValueError(f"{net} {a} to {b} — {response['error']}")
+        pins = {}
+        for key, g, layers in snapshot.pads[net]:
+            if key in (a, b):
+                declared = (contact_layers or {}).get(key)
+                if declared and declared not in layers:
+                    raise ValueError(f"{key} has no copper on {declared}")
+                if not declared and len(layers) != 1:
+                    raise ValueError(f"{key} needs an explicit package contact layer")
+                pins[key] = np.array([*g.centroid.coords[0], snapshot.z[declared or layers[0]]])
+                # Use the actual terminal of the solved current moments. A
+                # plated land can exist on faces absent from this net's mesh.
+                # Two missing links can cancel in the closure residual while
+                # halving the projected loop area.
+                root = np.asarray(response["pad_origins_mm"][key])
+                if not np.array_equal(pins[key],root):
+                    start,end = (pins[key],root) if key==a else (root,pins[key])
+                    parts.append(_link(start,end,pitch))
+        contacts.append((pins[a], pins[b]))
+        parts.append(response["moments"].real)
+        voltages[net] = response["pad_V"]
+        rows.append(dict(net=net, source=a, sink=b, resistance_ohm=response["power"],
+                         mesh_sha256=response["mesh_sha256"],sample_count=response["sample_count"],
+                         nodes=response["nodes"], fills=sorted(snapshot.zones.get(net, ()))))
+    for i, (_, stop) in enumerate(contacts):
+        j = (i+1) % len(contacts)
+        start = contacts[j][0]
+        parts.append(_link(stop, start, pitch))
+        rows[i]["assumed_link"] = dict(to=legs[j][1], from_mm=stop.tolist(), to_mm=start.tolist())
+    m = np.vstack(parts)
+    xyz, flow = m[:, :3], m[:, 3:]
+    residual = float(np.linalg.norm(flow.sum(axis=0)))
+    if not math.isfinite(residual) or residual > 1e-4:
+        raise ValueError("current moments do not close")
+    # Center the coordinates before forming the signed magnetic moment.
+    vector = .5*np.cross(xyz-contacts[0][0], flow).sum(axis=0)
+    info = dict(legs=rows, closure_residual_mm=residual, area_vector_mm2=vector.tolist())
+    return info, voltages, (xyz, flow)
+
+
+def _evaluate(snapshot, request, pitch):
+    contacts = request.get("contact_layers",{})
+    if not isinstance(contacts,dict) or not all(
+            isinstance(k,str) and isinstance(v,str) and v in snapshot.z for k,v in contacts.items()):
+        raise ValueError("contact_layers maps terminal names to their package contact copper layer")
+    if contacts:
+        known = {terminal for key in ("drive","receiver") for leg in request.get(key,[])
+                 if isinstance(leg,list) for terminal in leg[1:] if isinstance(terminal,str)}
+        if contacts.keys()-known:
+            raise ValueError("contact_layers names an unused terminal")
+    drive, volts, a = _loop(snapshot, request["drive"], pitch, contacts)
+    out = dict(pitch_mm=pitch, drive=drive,
+               drive_area_mm2=math.hypot(*drive["area_vector_mm2"]),
+               drive_resistance_ohm=sum(r["resistance_ohm"] for r in drive["legs"]))
+    if contacts:
+        out["contact_layers"] = dict(contacts)
+    if "receiver" not in request:
+        return out
+    sense, _, b = _loop(snapshot, request["receiver"], pitch, contacts)
+    shared = {}
+    for net, src, dst in request["receiver"]:
+        if net in volts:
+            v = volts[net]
+            if src not in v or dst not in v:
+                raise ValueError(f"unresolved shared path on {net}")
+            shared[net] = float((v[src]-v[dst]).real)
+    origin = np.minimum(a[0].min(axis=0), b[0].min(axis=0))
+    patches = [compress(xyz, flow, pitch, origin) for xyz, flow in (a, b)]
+    counts = [len(p[0]) for p in patches]
+    if math.prod(counts) > 100_000_000:
+        raise ValueError(f"{counts} exceeds magnetic pair budget, try a coarser pitch")
+    # Same regularization as stage.susceptibility. Receiver orientation
+    # defines the positive voltage drop including the shared copper term.
+    radius = pitch*.45
+    m = mutual(*patches, radius).real
+    out.update(receiver=sense, receiver_area_mm2=math.hypot(*sense["area_vector_mm2"]),
+               shared_by_net_ohm=shared, shared_ohm=math.fsum(shared.values()), mutual_nH=m,
+               patches=counts, regularization_mm=radius)
+    if "di_dt_A_per_s" in request:
+        out["magnetic_V"] = m*1e-9*request["di_dt_A_per_s"]
+    if "current_A" in request:
+        out["shared_V"] = out["shared_ohm"]*request["current_A"]
+    if not all(math.isfinite(v) for v in out.values() if isinstance(v, float)):
+        raise ValueError("nonfinite coupling")
+    return out
+
+
+def _one(snapshot, request, pitch):
+    try:
+        if not isinstance(request, dict) or "drive" not in request:
+            raise ValueError("expected drive and optional receiver")
+        if set(request)-{"drive", "receiver", "di_dt_A_per_s", "current_A", "contact_layers", "external_links"}:
+            raise ValueError("unrecognized loop input")
+        for k in ("di_dt_A_per_s", "current_A"):
+            if k in request:
+                if "receiver" not in request:
+                    raise ValueError("specify receiver to predict coupling")
+                if type(request[k]) not in (float, int) or not math.isfinite(request[k]):
+                    raise ValueError(f"expected finite {k}")
+        pending = external_links(snapshot,request)
+        row = _evaluate(snapshot, request, pitch)
+        if pending:
+            row["unverified_links"] = pending
+            row["warnings"] = ["Check leg direction and external_links between components before using this loop."]
+        if request.get("external_links"):
+            row["external_links"] = request["external_links"]
+        return row
+    except (TypeError, ValueError, ArithmeticError) as exc:
+        return dict(error=str(exc))
+
+
+def compare_meshes(row, fine):
+    """Annotate a finer observation with resolution and polarity checks."""
+    fine["sign_reversal"] = [k for k in ("mutual_nH", "shared_ohm")
+                             if k in fine and fine[k]*row[k] < 0]
+    fine["same_node_counts"] = all(
+        [leg["nodes"] for leg in row[name]["legs"]] ==
+        [leg["nodes"] for leg in fine[name]["legs"]]
+        for name in ("drive", "receiver") if name in row)
+    fine["unrefined_legs"] = [
+        [name,b["net"]] for name in ("drive","receiver") if name in row
+        for a,b in zip(row[name]["legs"],fine[name]["legs"])
+        if a["mesh_sha256"]==b["mesh_sha256"] or a["sample_count"]>=b["sample_count"]]
+
+
+def analyze(snapshot, requests, *, pitch=.125, refine=False):
+    """By ID, with an explicit ordered drive and optional adjoint receiver."""
+    if not isinstance(requests, dict) or not requests:
+        raise ValueError("expected a nonempty JSON object keyed by loop ID")
+    results = {}
+    for key, request in requests.items():
+        row = results[key] = _one(snapshot, request, pitch)
+        if "error" in row:
+            continue
+        row["model"] = ("DC current shape, straight pad-center component closures. "
+                        "Regularized magnetic and shared DC transfer only. No displacement, "
+                        "skin, proximity, transient redistribution or receiver loading. "
+                        "Requested pitch may be coarsened on large sheets.")
+        row["excitation"] = {k: request[k] for k in ("current_A", "di_dt_A_per_s") if k in request}
+        if refine:
+            fine = row["refinement"] = _one(snapshot, request, pitch/2)
+            if "error" not in fine:
+                compare_meshes(row, fine)
+    return results

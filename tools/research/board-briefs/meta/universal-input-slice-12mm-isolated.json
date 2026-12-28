@@ -1,0 +1,73 @@
+{
+ "slug": "universal-input-slice-12mm-isolated",
+ "domain": "industrial-io",
+ "idea_id": "industrial-io-22",
+ "length_band": "long",
+ "summary": "12 mm DIN slice with four mutually isolated inputs, each software-set to thermocouple, RTD, +/-10 V or 20 mA on the same four terminals.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.ti.com/tool/TIDA-00550",
+   "what": "Two-channel isolated universal input on four terminals: ranges, accuracy, 1 kV at 42 ohm surge"
+  },
+  {
+   "url": "https://www.ti.com/lit/pdf/tidubi1",
+   "what": "Design guide: 400 mW per channel, 0.7 C thermocouple accuracy at 25 C, 43 ohm current input, leakage of isolated switches and TVS as RTD error source"
+  },
+  {
+   "url": "https://www.ti.com/tool/TIDA-01434",
+   "what": "Isolated 24-bit input section 3.65 mm tall without a discrete transformer"
+  }
+ ],
+ "challenges": [
+  "power-isolated",
+  "precision-adc",
+  "microvolt",
+  "isolation-signal",
+  "mechanical-constraint",
+  "thermal-isolation"
+ ],
+ "distinct_because": "Four mutually isolated microvolt islands, each with its own supply and mode switching on shared terminals, under a 5.5 mm height limit.",
+ "size_class": "L",
+ "est_parts": 220,
+ "est_layers": 4,
+ "voltages": "5 V in; 3.3 V logic; four isolated analog rails; 30 V fault on inputs",
+ "max_current_A": 0.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Give each channel its own isolated supply and data path, with clearance and creepage for 100 V working and 1 kV AC test on all layers",
+  "Keep barrier capacitance low and the isolated supplies' common-mode noise filtered or synchronised so the earthed-lead shift stays below 0.3 K",
+  "Choose all parts, inductors and transformers included, below 5.5 mm top and 2 mm bottom",
+  "Place cold-junction sensing thermally tied to each terminal block, away from shunts and supplies",
+  "Protect the current shunt against 30 V in current mode, for example by a current limit or fast disconnect",
+  "Use low-leakage switches and clamps, placed where their leakage does not create error in RTD or thermocouple mode",
+  "Accept thermocouple voltages below zero and earthed leads via a defined isolated bias point",
+  "Merge four channels behind one SPI chip select, with a way for the coupler to tell fresh readings from old ones"
+ ],
+ "traps": [
+  "24 V across a 50 ohm shunt is about 11.5 W",
+  "One cold-junction sensor mid-board for four blocks over 60 mm",
+  "Integrated-transformer isolated supplies radiating and exceeding the noise budget, or bricks too tall",
+  "TVS leakage at 55 C read as RTD or thermocouple signal"
+ ],
+ "left_open": [
+  "ADC count and type",
+  "isolated supply method",
+  "mode switch technology",
+  "number and position of cold-junction sensors",
+  "microcontroller or logic for merging channels",
+  "backplane connector and pinout",
+  "behaviour of current inputs when unpowered, beyond surviving"
+ ],
+ "arithmetic": [
+  "Type K about 41 uV/K: 2 uV p-p is 0.05 K; 0.3 K is 12 uV",
+  "2 V drop at 24 mA allows up to 83 ohm total; 50 ohm gives 1.2 V, leaving room for switch and protection",
+  "50 ohm x (20 mA)^2 = 20 mW per channel",
+  "30 V into 50 ohm = 0.6 A, 18 W if unprotected",
+  "1.5 W total: 1.6 mA-class ADC plus analog at about 60 mW per island, 50 % supply efficiency gives about 120 mW x 4 = 0.5 W, plus isolators and MCU about 0.2 W; margin remains (the published design used 400 mW per channel)",
+  "Four 4-pole 3.5 mm blocks: 4 x 14 = 56 mm plus gaps, fits a 75 or 100 mm edge",
+  "50 V, 50 Hz through 30 pF is 0.47 uA; over 100 ohm lead imbalance 47 uV AC, removed by 50 Hz rejection",
+  "SPI: 4 channels x 10 S/s x 32 bit is negligible at 5 MHz"
+ ],
+ "title": "Four-channel universal input slice, every channel isolated, 12 mm DIN module"
+}

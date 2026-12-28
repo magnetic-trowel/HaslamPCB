@@ -1,0 +1,67 @@
+{
+ "slug": "three-zone-kiln-stuck-relay-guard",
+ "title": "Kiln controller that notices a stuck relay",
+ "domain": "mains-offline",
+ "summary": "Three-zone kiln controller with isolated thermocouple inputs, SSR drive, current verification and a latching hardware contactor chain.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://github.com/jbruce12000/kiln-controller",
+   "what": "hobby kiln controller: thermocouple types, SSR drive, alerts for a relay stuck on or a thermocouple fault"
+  },
+  {
+   "url": "https://digitalfire.com/glossary/kiln+controller",
+   "what": "relays cycle thousands of times and fail most; undetected intermittent thermocouple, stuck relay and shorted element; do not fire unattended"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "precision-adc",
+  "isolation-signal",
+  "safety-interlock",
+  "thermal-isolation"
+ ],
+ "distinct_because": "Microvolt thermocouples float at different mains potentials while a failure-tolerant contactor chain cross-checks measured element current.",
+ "size_class": "M",
+ "est_parts": 120,
+ "est_layers": 4,
+ "voltages": "24 V in; 5 V, 3.3 V; three isolated low-power rails",
+ "max_current_A": 1,
+ "named_parts": [
+  "Raspberry Pi (external host)"
+ ],
+ "good_design_must": [
+  "Each thermocouple channel isolated from the others and from the user side, rated for 240 V mains with proper creepage",
+  "Total error under about 36 uV equivalent at 1200 C for type S including cold junction",
+  "Cold-junction sensors thermally tied to the thermocouple terminals and away from coil driver and regulators",
+  "Contactor coil held on by a hardware path: lid switch in series, watchdog that needs a live toggling signal, and a latch with manual reset",
+  "Current sensing per zone compared with command, able to detect a few amps when off",
+  "SSR outputs supply 25 mA each with short-circuit tolerance; coil has flyback suppression",
+  "Open-thermocouple detection that does not disturb a type S reading through long leads",
+  "Contactor off by default at power-up and on loss of 24 V"
+ ],
+ "traps": [
+  "Non-isolated thermocouple converters sharing one ground",
+  "Watchdog that a stuck-high pin keeps satisfied",
+  "Cold-junction sensor heated by the coil driver",
+  "Trip that resets itself when current stops"
+ ],
+ "length_band": "terse",
+ "idea_id": "mains-offline-01",
+ "left_open": [
+  "safety-trip delays and how the temperature limits are set",
+  "microcontroller and thermocouple converter",
+  "isolation method",
+  "current transformer ratio and connector",
+  "board size and enclosure",
+  "local display or lamps",
+  "how the over-temperature trip is made robust"
+ ],
+ "arithmetic": [
+  "Type S slope near 1200 C about 12 uV/C (standard tables): 3 C = 36 uV",
+  "Type S slope at 25 C about 6 uV/C, so 1 C of cold-junction error is 0.5 C at the top; for type K it is close to 1 C",
+  "Coil 10 W / 24 V = 0.42 A; SSRs 3 x 25 mA = 75 mA; leaves about 0.5 A for logic and isolated rails from 1 A",
+  "3 x 16 A x 240 V = 11.5 kW, 48 A total if single phase",
+  "240 V rms = 339 V peak"
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "slug": "cat-fountain-pump-usb-guard",
+ "title": "Dry-run guard for a cat fountain pump",
+ "domain": "easy-gadgets",
+ "summary": "Inline USB-A stick that learns a small pump's normal current and shuts it off when it runs dry, blocks or jams.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://service.eufy.com/article-description/Will-the-water-pump-of-petcare-water-fountain-burn-up-when-there-is-no-water",
+   "what": "a fountain pump that detects absence of water and stops itself"
+  },
+  {
+   "url": "https://petcube.com/support/article/fountina-low-water-level/",
+   "what": "maker warns that running dry may damage the pump"
+  }
+ ],
+ "challenges": [
+  "inductive-load",
+  "mixed-signal",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A learned current level must be read through motor ripple with only 150 mV to spend on sensing, switching and connectors.",
+ "size_class": "S",
+ "est_parts": 20,
+ "est_layers": 2,
+ "voltages": "5 V USB",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Sense resistor, switch, copper and connectors together lose under 150 mV at 350 mA",
+  "Resolves about 10 mA of average current after filtering the ripple",
+  "Trips on both a fall and a rise from the learned level, ignoring start-up, after about 10 s",
+  "Short-circuit current limited or cut in hardware, independent of the slow averaging",
+  "Learned value in non-volatile memory; pump starts by itself after a power cut",
+  "Clamp or freewheel path for the pump when switched off",
+  "Narrow board with mechanically sound USB plug and socket; button and light usable through heatshrink"
+ ],
+ "traps": [
+  "Fixed current threshold that cannot suit 150 to 350 mA pumps",
+  "Forgetting connector contact resistance in the 150 mV budget",
+  "Reading single samples of a choppy current instead of an average"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-gadgets-06",
+ "left_open": [
+  "sensing side and amplifier",
+  "processor",
+  "switch type",
+  "trip margin around the learned level",
+  "behaviour before it has been taught",
+  "USB data-line handling",
+  "board size"
+ ],
+ "arithmetic": [
+  "150 mV / 0.35 A = 430 mohm total; four assumed 30 mohm USB contacts use 120 mohm, leaving about 310 mohm for sense, switch and copper",
+  "Smallest signal: 25 % of 150 mA = 37 mA; across 100 mohm that is 3.7 mV, so a modest amplifier with under 1 mV offset is enough",
+  "100 mohm sense + 80 mohm switch + 120 mohm contacts = 300 mohm, 105 mV at 350 mA",
+  "Dissipation at most 0.15 V x 0.35 A = 53 mW",
+  "A charger wandering 0.1 V (2 %) moves the current about 2-4 %, far below the 25 % signal",
+  "The 25 % change is the customer's own measurement (an engineering assumption), not from a pump datasheet"
+ ]
+}

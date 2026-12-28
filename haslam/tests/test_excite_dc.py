@@ -842,9 +842,9 @@ def test_a_voltage_rail_behind_a_reverse_polarity_switch_is_fed_through_it():
     pl = _board_plan({"nets": {"VIN": {"range_V": [0, 25]}}}, rev=True)
     assert pl.feeds["VRAW"] == dict(pl.feeds["VRAW"], kind="external", ref="J1", out=["J1.1"], gnd=["J1.2"])
     assert pl.feeds["VIN"] == dict(pl.feeds["VIN"], kind="linear", ref="Q2", rin="VRAW", out=["Q2.2"], inp=["Q2.3"])
-    assert pl.volts["VRAW"] == pl.volts["VIN"] == 5.0
     cv = {(p.subject, p.name): p.typ for p in pl.params}
     inj = DC.injections(pl, cv)
+    assert pl.volts["VRAW"] == 5.0 and pl.volts["VIN"] == pytest.approx(5.0 - inj["J1.1"] * pl.feeds["VIN"]["ron"][0])
     assert inj["J1.1"] == pytest.approx(-inj["Q2.3"]) and inj["J1.1"] == pytest.approx(inj["Q2.2"]) and inj["J1.1"] > 0
     assert sum(inj.values()) == pytest.approx(0.0, abs=1e-12)
 
@@ -1193,6 +1193,21 @@ def test_an_assumed_motor_current_gives_way_before_the_other_loads(rating, motor
             loads=[dict(ref="U1", rail="5V", key="m", own_share=own / (1.5 + own), guess=1.5 / (1.5 + own)), dict(ref="U2", rail="3V3", key="c")])
     m, c = DC.load_currents(pl, {"m": 1.5 + own, "c": 0.3})
     assert c == pytest.approx(others) and m == pytest.approx(motor + own * others / 0.3)
+
+
+def test_a_motor_drivers_heat_is_at_the_voltage_that_its_input_diode_leaves():
+    """The chip's own current times the rail's name voltage counted the diode's drop twice: in the diode and in the driver."""
+    from types import SimpleNamespace as NS
+
+    from haslam.excite import dc as DC
+    from haslam.excite import heat as H
+    pl = DC.Plan()
+    pl.feeds = {"VIN": dict(kind="external", ref="J1"), "VM": dict(kind="linear", ref="D1", rin="VIN")}
+    pl.volts = {"VIN": 12.0, "VM": 12.0}
+    pl.loads = [dict(ref="U1", rail="VM", key=("m", "I_A"), pass_through=True, own_share=0.01 / 1.51, guess=1.5 / 1.51)]
+    bd = NS(part_kind={"D1": ("diode", "schottky"), "U1": ("ic", "motor_driver")}, circuit=NS(elems=[]), net_of={})
+    heat = H.part_heat(bd, pl, {("m", "I_A"): 1.51}, {("heat:D1", "V_f_V"): 0.5}, {})
+    assert heat["U1"] == pytest.approx(0.01 * 11.5)
 
 
 @pytest.mark.parametrize("stage, motor, others", ((0.2, 0.0, 0.2 * 0.3 / 0.31), (1.0, 0.69, 0.3), (3.0, 1.5, 1.5 * 0.3 / 0.31)))

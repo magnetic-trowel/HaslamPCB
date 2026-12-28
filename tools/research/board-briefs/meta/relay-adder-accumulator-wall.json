@@ -1,0 +1,69 @@
+{
+ "slug": "relay-adder-accumulator-wall",
+ "title": "Wall-mounted 8-bit relay adding machine for a science centre",
+ "domain": "education-kits",
+ "idea_id": "education-kits-14",
+ "length_band": "medium",
+ "summary": "Large through-hole board of about 55 socketed relays forming an 8-bit ripple-carry adder, accumulator and sequencer with lamps on every bit.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2026/09/12/2026-retrocomputing-challenge-16-bit-homebrew-relay-computer/",
+   "what": "Opened: accumulator relay machine, 8 minutes for three digits of pi, reader comment on garbled output from timing or ringing"
+  },
+  {
+   "url": "https://hackaday.com/2026/03/05/capacitor-memory-makes-homebrew-relay-computer-historically-plausible/",
+   "what": "Opened: discussion of ways to store bits in relay machines"
+  },
+  {
+   "url": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g5v_2.pdf",
+   "what": "Opened: G5V-2-H1 12 V coil 12.5 mA/960 ohm, 7 ms operate and 3 ms release max, must-operate 75 %, must-release 5 %, 15 M mechanical, 100 k (AC) to 300 k (DC) electrical operations for the H1"
+  }
+ ],
+ "challenges": [
+  "inductive-load",
+  "through-hole",
+  "matrix-routing",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The logic is contact timing: correctness depends on relay operate/release spread, coil suppression and supply dip rather than on any signal-integrity or MCU question.",
+ "size_class": "L",
+ "est_parts": 280,
+ "est_layers": 2,
+ "voltages": "12 V in",
+ "max_current_A": 1.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Two-rank storage or an equivalent break in the accumulator-adder loop so the total never changes while being read",
+  "Carry ripple through 8 relay stages completes within a 100 ms step at datasheet-maximum operate time plus bounce",
+  "Coil suppression at every coil that limits the kick without stretching release past what the sequencer allows, with the slower release counted in the timing",
+  "No sneak paths: parallel contacts and lamps cannot back-feed a coil through a shared node",
+  "Make-before-break or overlapping hold on the storage relays during hand-over",
+  "12 V distribution and bulk capacitance keep the far coils above 75 % of rated voltage with margin for warm coils when many change together",
+  "Defined clear at power-up",
+  "Relays in sockets, labelled by function and bit, test points on each carry and stored bit reachable from the front"
+ ],
+ "traps": [
+  "Plain diodes across all coils, then assuming the 3 ms datasheet release time",
+  "Single-rank accumulator that races through the adder",
+  "Lamps wired across contacts so that they create sneak paths",
+  "Bulk capacitor inrush that trips the adapter, or slow supply rise leaving registers half-set"
+ ],
+ "left_open": [
+  "adder contact topology",
+  "storage scheme",
+  "number of steps per addition",
+  "suppression method",
+  "step clock circuit",
+  "relay make"
+ ],
+ "arithmetic": [
+  "60 coils x 12.5 mA = 0.75 A = 9 W; about 35 lamps x 5 mA = 0.18 A; total 0.93 A of 2 A",
+  "Ripple: 8 stages x 7 ms = 56 ms plus bounce, inside the 100 ms step at 10 steps/s; not a whole multi-step addition",
+  "Relay count: 24-32 adder + 16 storage + 6-8 sequencer = 46-56",
+  "3,000 additions/day x 300 days = 0.9 M/year against 15 M mechanical (about 16 years) and 0.1 M (AC) to 0.3 M (DC) electrical at rated load",
+  "Must-operate 9.0 V at 23 C; coil copper at 50 C is +10.6 %, so about 9.95 V",
+  "60 relays x about 20 x 10 mm = 120 cm2 of the 1200 cm2 board",
+  "Parts: about 56 relays + 56 sockets + 56 suppressors + 35 LEDs with resistors + test points and clock = about 280"
+ ]
+}

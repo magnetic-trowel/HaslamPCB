@@ -1,0 +1,63 @@
+{
+ "slug": "memory-cell-pulse-resistance-reader",
+ "title": "Pulsed resistance reader for experimental memory cells",
+ "domain": "src-stackexchange",
+ "summary": "USB resistance reader that applies 5 us, 200 mV pulses to memory cells from 60 ohm to 200 kohm and samples the settled current within each pulse.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://electronics.stackexchange.com/questions/547386/programmable-gain-transimpedance-amplifier-for-4-5-decade-resistance-measurement",
+   "what": "Question and answers read through the site's public API: 200 mV, 5 us, 50 ns edges, 60 ohm to 200 kohm, four gains, switch leakage and on-resistance errors"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "precision-adc",
+  "fast-pulse",
+  "high-impedance",
+  "mixed-signal"
+ ],
+ "distinct_because": "Settling, leakage and stability conflict across 3.5 decades of current inside one 5 us pulse, with a hard limit on voltage at the device.",
+ "size_class": "M",
+ "est_parts": 120,
+ "est_layers": 4,
+ "voltages": "5 V USB in; filtered bipolar analog rails; 3.3 V digital",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Gain switching arranged so that switch on-resistance is outside the sensed feedback path and off-leakage is kept off the summing node",
+  "Each range compensated for about 30 pF of cable plus fixture capacitance, with settling to 1 % well before the end of the 5 us pulse",
+  "Overload clamping with low leakage and fast recovery from the edge charge",
+  "Low source impedance pulse driver able to deliver 3.3 mA without droop at 60 ohm",
+  "Hardware clamp or disconnect that holds the cell within 220 mV through power-up, power-down, range change and firmware failure",
+  "Ranges changed only between pulses, with the cell isolated or settled first",
+  "Sampling timed from the same clock as the pulse, digital and USB activity kept away from the sample window",
+  "Clean bipolar supplies made from noisy USB 5 V"
+ ],
+ "traps": [
+  "Judging only op-amp bias current while the analogue switch leaks nanoamps",
+  "One feedback capacitor for all ranges",
+  "Diode clamps to the summing node whose own leakage is comparable to the signal",
+  "Amplifier rails appearing in sequence and pushing the drive output past 220 mV"
+ ],
+ "length_band": "short",
+ "idea_id": "src-stackexchange-07",
+ "left_open": [
+  "number of ranges and switching method",
+  "single or multiple samples per pulse and converter type",
+  "autoranging strategy",
+  "protection method",
+  "MCU choice",
+  "board size and enclosure"
+ ],
+ "arithmetic": [
+  "200 mV / 200 kohm = 1 uA; 200 mV / 60 ohm = 3.33 mA; ratio 3333, 3.5 decades",
+  "With 430 kohm and 0.5 pF feedback: tau 0.22 us, 4.6 tau = 1.0 us to 1 %, inside 5 us",
+  "Amplifier bandwidth for that with about 50 pF at the input: C/(2 pi R Cf^2) = 74 MHz gain-bandwidth, available",
+  "Resistor noise 430 kohm in 1 MHz: about 0.1 mV against 430 mV, negligible",
+  "30 nA leakage on 1 uA = 3 %, the whole error allowance at that end; 100 ohm switch in series with 430 ohm = 23 %",
+  "4 pF across the probes at 200 mV in 50 ns = 16 uA, 16 times the 1 uA signal",
+  "At 50 mV the current at 200 kohm falls to 0.25 uA, so accuracy is stated only at 200 mV",
+  "1 kHz x 5 us = 0.5 % duty; the data rate is trivial for USB full speed"
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "slug": "sixty-spiral-vending-matrix",
+ "title": "Driving sixty vending spirals over sixteen wires",
+ "domain": "easy-motor-dc-servo-bldc",
+ "idea_id": "easy-motor-dc-servo-bldc-19",
+ "length_band": "medium",
+ "summary": "Controller for a 6 x 10 matrix of 24 V vending gearmotors that reads each motor's home switch through the same 16 wires by reversing polarity.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.ti.com/product/DRV8313",
+   "what": "8-60 V, 2.5 A peak triple half bridge that also drives solenoids and other loads"
+  },
+  {
+   "url": "https://www.ti.com/lit/gpn/drv8871",
+   "what": "6.5-45 V brushed driver with built-in current limit, an example of ordinary parts for the job"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Vending_machine",
+   "what": "snack machines release products by rotating a metal coil"
+  }
+ ],
+ "challenges": [
+  "matrix-routing",
+  "motor-drive",
+  "inductive-load",
+  "dense-connector-pinout",
+  "industrial-24v"
+ ],
+ "distinct_because": "Motors and home switches share a passive matrix in opposite polarities, so both power steering and small-signal reading must defeat sneak paths.",
+ "size_class": "M",
+ "est_parts": 80,
+ "est_layers": 2,
+ "voltages": "24 V in; 3.3 V logic",
+ "max_current_A": 1.0,
+ "named_parts": [
+  "Raspberry Pi (host)"
+ ],
+ "good_design_must": [
+  "Rows and columns can each be driven to both polarities or biased, so switches can be read in reverse",
+  "Unselected rows and columns held at defined potentials during a switch read, so a path through two switches and a motor cannot conduct",
+  "Two motors run only within one row, each column switched and current-sensed on its own",
+  "Row switches rated for two jammed motors, 1 A, with a hardware current limit against harness shorts",
+  "A path for motor turn-off energy that does not energise another motor, and settling time before a read",
+  "All drivers off during reset, with a hardware or watchdog time limit on a stuck program",
+  "Sense inputs protected from 24 V and turn-off transients",
+  "Drop-beam input level-shifted from 24 V and latched or interrupt-driven for 4 ms pulses"
+ ],
+ "traps": [
+  "Only high-side rows and low-side columns: the home switches can then never be read",
+  "Leaving unselected lines floating while reading, so a closed switch elsewhere looks like home",
+  "Enabling two rows and two columns together, which runs four motors",
+  "Relying on electrical braking: the series diode in the tag blocks braking current, so the board can only cut power promptly"
+ ],
+ "left_open": [
+  "driver parts",
+  "read voltage and settling scheme",
+  "microcontroller",
+  "connector family",
+  "current sensing per column or shared"
+ ],
+ "arithmetic": [
+  "6 + 10 = 16 wires against 120",
+  "Two motors 0.3 A running, 1.0 A jammed: 24 W at 24 V, within the 72 W supply with sensor and logic",
+  "Read current through 1 k from 5 V less a diode drop is about 4 mA, from 24 V about 23 mA (0.55 W in the tag resistor, so a low or brief read voltage is kinder)",
+  "A 3 s turn: 50 ms from switch closing to power off is 1/60 turn, 6 degrees, plus a short coast in the gearbox that the board cannot brake through the series diode",
+  "Drop of 1 m gives 4.4 m/s; a 20 mm item blocks the beam for about 4.5 ms",
+  "Two pauses of a few ms every 50 ms cost under 20 % of drive time",
+  "Three-element sneak path: selected column to another row by a closed switch, forward through a motor to another column, back by a second closed switch to the selected row"
+ ]
+}

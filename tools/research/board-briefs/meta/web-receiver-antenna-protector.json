@@ -1,0 +1,68 @@
+{
+ "slug": "web-receiver-antenna-protector",
+ "title": "Antenna protector for a school web receiver",
+ "domain": "sdr-receivers",
+ "idea_id": "sdr-receivers-20",
+ "summary": "Inline 10 kHz-30 MHz receive protector: low-distortion limiter, broadband detector and fail-safe relay, surviving 5 W indefinitely.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "http://kiwisdr.com/info/",
+   "what": "Maker warns that a nearby 50 or 100 W transmitter will damage the receiver and voids the warranty; ADC overload measured at a single tone above -15 dBm; strong broadcast stations near -20 dBm cause overload products"
+  }
+ ],
+ "challenges": [
+  "surge-esd",
+  "rf-hf",
+  "low-noise-analog",
+  "safety-interlock",
+  "emi-sensitive"
+ ],
+ "distinct_because": "The limiter has to clamp at about one volt in nanoseconds yet show +30 dBm intercept to broadcast signals, while the detector keeps watching the antenna after the relay has opened.",
+ "size_class": "S",
+ "est_parts": 50,
+ "est_layers": 2,
+ "voltages": "5 V in",
+ "max_current_A": 0.15,
+ "named_parts": [],
+ "good_design_must": [
+  "Shunt limiter that works down to low HF and below, with low and linear capacitance at normal signal level",
+  "Third-order (+30 dBm) and second-order (+80 dBm) input intercepts both checked against real diode capacitance; matched antiparallel or balanced limiter so even-order products cancel",
+  "Detector on the antenna side of the relay, sensitive to 0 dBm from 1.8 to 60 MHz, light enough not to add loss or distortion and able to survive 45 V peak",
+  "Relay energised only in the healthy state, with coil clamp chosen so release still takes under 3 ms",
+  "Off-state isolation of 37 dB at 60 MHz, for example by grounding the receiver side when open",
+  "Hold time of about 2 s with hysteresis",
+  "DC bleed and gas tube or similar at the antenna connector, with surge current returned to an earth stud, not through the receiver",
+  "5 V supply noise filtered out of the signal path"
+ ],
+ "traps": [
+  "PIN limiter diodes, which stop limiting at low frequencies",
+  "A plain flyback diode on the coil doubling the release time",
+  "Detector placed after the relay, so it reconnects at once and chatters",
+  "Capacitance of one open relay contact giving only about 28 dB isolation at 60 MHz",
+  "Checking only third-order products: the sum and difference of the two stations also land in band"
+ ],
+ "left_open": [
+  "limiter diode type and bias",
+  "detector circuit",
+  "relay type and contact arrangement",
+  "whether the antenna is terminated or left open when tripped",
+  "bleed method",
+  "earth connection hardware",
+  "enclosure and board size",
+  "power lead connector"
+ ],
+ "arithmetic": [
+  "5 W = +37 dBm, 15.8 V RMS into 50 ohm, 31.6 V RMS (45 V peak) open circuit",
+  "Clamped near 1 V, the shunt limiter carries about 31.6/50 = 0.63 A RMS, 0.9 A peak, dissipating about 0.5 W: most power is reflected, so 3 ms is only about 2 mJ",
+  "+13 dBm = 1.4 V peak in 50 ohm",
+  "Isolation when open: +37 - 0 = 37 dB; 1 pF at 60 MHz = 2.65 kohm gives 20 log(100/2650) = 28 dB, not enough alone",
+  "IP3 needed: two tones at -20 dBm, products at -120 dBm: -20 + 100/2 = +30 dBm",
+  "-15 dBm = 56 mV peak, well below silicon conduction",
+  "15 pF shunt across 25 ohm at 30 MHz: loss about 0.02 dB",
+  "Signal relay coil 100-140 mW at 5 V = 20-30 mA, leaving over 100 mA",
+  "Idea range of 60 MHz pass band reduced to the receiver range of 30 MHz; the 5 W figure and +13 dBm ceiling are engineering assumptions",
+  "IP2 needed: -20 + 100 = +80 dBm. One unbalanced 2 pF junction (about 1 pF/V) at 30 MHz gives about -108 dBm; a pair matched to 5 % gives about -134 dBm"
+ ],
+ "length_band": "terse"
+}

@@ -1,0 +1,72 @@
+{
+ "slug": "robot-bench-four-knob-breakers",
+ "title": "Four resettable breakers for the robotics bench",
+ "domain": "easy-power-system",
+ "idea_id": "easy-power-system-05",
+ "length_band": "terse",
+ "summary": "Splits a 12-24 V, 20 A bench feed into four outputs with knob-set 1-5 A latching electronic breakers that do not disturb each other.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.ti.com/product/TPS2663",
+   "what": "Opened: active 4.5-60 V eFuse, 0.6-6 A adjustable limit, 31 mohm, latch-off option"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps2663.pdf",
+   "what": "Opened: 45 mohm max at 85 C, about 1 us hot-short response, about 25 ms allowed at up to twice the limit"
+  },
+  {
+   "url": "https://www.ti.com/product/TPS25982",
+   "what": "Opened: 2.7-24 V eFuse whose adjustable range starts at 2 A, so it does not cover the low end"
+  },
+  {
+   "url": "https://www.pololu.com/product/2813",
+   "what": "Opened: warns that interrupting large currents spikes positive on the input and negative on the output, depending on wiring inductance"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "hot-swap",
+  "safety-interlock",
+  "inductive-load",
+  "thermal"
+ ],
+ "distinct_because": "Four breakers share one input bus, so the test is how little a dead short on one disturbs the other three, not just whether it trips.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "12-24 V in and out; small logic rail if needed",
+ "max_current_A": 20,
+ "named_parts": [],
+ "good_design_must": [
+  "Each branch has its own fast short-circuit cut-off in microseconds plus a slower adjustable overload trip",
+  "Low-impedance bulk and ceramic capacitance on the shared input holds the bus during the cut-off, with cable inductance considered",
+  "Input transient clamp rated above 24 V and output clamps for negative kick and motor back-EMF",
+  "Latched trip per branch, with a reset that cannot hold the switch on into a short",
+  "Inrush into 470 uF controlled so it neither trips the branch nor dips the bus, and the switch stays inside its safe operating area",
+  "About 3-5 W at full load spread through copper without a fan",
+  "20 A input path and terminals sized for continuous current; 5 A output paths likewise",
+  "Knob range covers 1-5 A within 15 % and an open wiper fails to a safe low limit"
+ ],
+ "traps": [
+  "One slow current limiter per branch that lets tens of amps drag the bus down first",
+  "Fast trip set so near the knob value that every motor start trips it",
+  "Choosing an eFuse that cannot be set down to 1 A",
+  "No clamp on the input, so the cut-off spike from a metre of cable kills the switches"
+ ],
+ "left_open": [
+  "integrated eFuses or discrete switches",
+  "whether outputs come up on or off when the supply is switched on",
+  "input connector and output terminal style",
+  "reverse-polarity protection",
+  "master fuse",
+  "board size"
+ ],
+ "arithmetic": [
+  "4 x 5 A = 20 A, the full feed",
+  "30.4 mohm typical at 5 A = 0.76 W, 3.0 W for four; 45 mohm hot = 1.13 W, 4.5 W for four",
+  "470 uF x 24 V = 11.3 mC: 11 ms at a 1 A limit; switch absorbs about 0.14 J",
+  "10 % of 12 V = 1.2 V allowed dip; 50 A for 1 us from the bus = 50 uC, 0.1 V on 470 uF plus ESR",
+  "Idea said 0.5-5 A; changed to 1-5 A because common integrated parts for this voltage and 5 A start at 0.6 A or higher"
+ ]
+}

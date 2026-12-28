@@ -1,0 +1,76 @@
+{
+ "slug": "field-battery-goto-mount-controller",
+ "title": "Two-axis go-to mount controller, 12 V field battery",
+ "domain": "easy-motor-steppers",
+ "summary": "ESP32 two-axis stepper controller for an equatorial mount, with its own 24 V motor rail from a sagging 12 V battery and quiet microstepped tracking.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://github.com/hjd1964/OnStepX",
+   "what": "OnStepX controls equatorial mounts through step/dir drivers; Wi-Fi, USB and serial command channels"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/hjd1964/OnStepX/main/Config.h",
+   "what": "ESP32-class pin maps, supported stepper drivers, ST4 interface and limit-sense options"
+  },
+  {
+   "url": "https://learn.watterott.com/silentstepstick/faq/",
+   "what": "Driver current and cooling limits, chopper drive from a higher supply, supply handling precautions"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Sidereal_time",
+   "what": "Sidereal day 86164.09 s"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps55340.pdf",
+   "what": "integrated 5 A 40 V boost switch, 2.9-32 V input, 100 kHz-1.2 MHz, pulse skipping at light load"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "motor-drive",
+  "rf-2g4",
+  "mixed-signal"
+ ],
+ "distinct_because": "The same motors creep at under two steps per second for hours and then slew 480 times faster on a boosted rail, and any logic dip loses the sky alignment.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 2,
+ "voltages": "9-14.6 V in; 24 V motor rail, 3.3 V logic",
+ "max_current_A": 3,
+ "named_parts": [
+  "ESP32 (OnStepX firmware)"
+ ],
+ "good_design_must": [
+  "Boost delivers about 20 W at 24 V from 9 V input without saturating or tripping",
+  "Logic supply taken from the battery side with enough headroom and hold-up to ride through a 9 V dip, and the 24 V rail's inrush limited",
+  "Reverse-battery protection with low drop at about 2.5 A",
+  "Microstepping drivers rated for 0.9 A per phase at 24 V, with good low-speed current regulation and reduced current while tracking",
+  "Boost ripple kept out of the driver sense and reference nodes, including at the light tracking load",
+  "ESP32 antenna at a board edge clear of copper and of the boost converter",
+  "Locking motor and battery connectors, bulk capacitance on the motor rail",
+  "Indicators dim red only"
+ ],
+ "traps": [
+  "Logic regulator with too little headroom at 9 V or fed from the collapsing side",
+  "Boost ripple or pulse skipping at light load reaching the driver sense reference, seen as uneven microsteps",
+  "Bright power LEDs on a ready-made module or USB bridge"
+ ],
+ "arithmetic": [
+  "Sidereal rate 360 x 3600 / 86164 = 15.04 arcsec/s; 2 deg/s = 7200 arcsec/s, 479 times faster",
+  "200 x 720 = 144000 full steps/rev = 9 arcsec/step; tracking 1.67 full steps/s; slewing 800 steps/s = 4 rev/s = 240 rpm",
+  "Motor copper at most 2 x 0.9^2 x 2.8 = 4.5 W each, 9 W both; plus mechanical output, iron and driver loss, 20 W is a safe ceiling",
+  "20 W / 0.9 = 22.2 W: 2.2 A at 10 V, 2.5 A at 9 V; 2.2 W boost loss, only while slewing",
+  "Tracking at half current: 1.1 W copper per motor, 2.3 W both, plus about 1.5 W electronics and conversion = about 4 W, under the 5 W goal",
+  "10 h at 5 W = 50 Wh, about 60 % of a 12 V 7 Ah pack"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-motor-steppers-05",
+ "left_open": [
+  "stepper driver",
+  "24 V converter",
+  "USB interface",
+  "connector family",
+  "board size"
+ ]
+}

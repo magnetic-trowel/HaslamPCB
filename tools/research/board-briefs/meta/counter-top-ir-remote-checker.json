@@ -1,0 +1,76 @@
+{
+ "slug": "counter-top-ir-remote-checker",
+ "title": "Infrared remote checker for the repair café",
+ "domain": "easy-gadgets",
+ "idea_id": "easy-gadgets-16",
+ "length_band": "short",
+ "summary": "AA-powered counter-top tester that shows presence, strength, carrier frequency and code identity of any 30-60 kHz infrared remote.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.vishay.com/docs/82459/tsop48.pdf",
+   "what": "Opened: receiver versions for 30, 33, 36, 38, 40 and 56 kHz, 10-cycle minimum burst, demodulated output, electronic-ballast lamps as a disturbance"
+  },
+  {
+   "url": "https://hackaday.com/2024/11/01/fix-that-old-remote-with-graphite/",
+   "what": "Opened: worn conductive coating on remote buttons as a common fault and its repair"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/RC-5",
+   "what": "Opened: control bit toggles with each button press"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Consumer_IR",
+   "what": "Opened: 38 kHz NEC and 36 kHz RC-5/RC-6 carriers"
+  },
+  {
+   "url": "https://www.vishay.com/docs/81521/bpw34.pdf",
+   "what": "Opened: 7.5 mm2 photodiode used for the photocurrent estimate"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "low-noise-analog",
+  "emi-sensitive",
+  "display-interface",
+  "battery-ultra-low-power"
+ ],
+ "distinct_because": "Recovers the raw carrier edges over a 400:1 signal range under strong ambient light, instead of using a tuned demodulating receiver.",
+ "size_class": "S",
+ "est_parts": 40,
+ "est_layers": 2,
+ "voltages": "1.8-3.2 V from two AA cells; about 3 V logic and display",
+ "max_current_A": 0.05,
+ "named_parts": [],
+ "good_design_must": [
+  "Light-sensor stage keeps working with ambient DC photocurrent many times the signal, with the DC and mains flicker removed before most of the gain",
+  "Bandwidth passes 30-60 kHz with clean edges and does not saturate or stretch at 5 cm (compression, switched gain or clamping with fast recovery)",
+  "Strength read from an analogue level, not from the limited or compared signal",
+  "Comparator threshold or hysteresis above noise so an idle input gives no edges; firmware also requires plausible bursts to reject ballast flicker",
+  "Carrier timed by a hardware timer over a burst, with a clock good to well under 1 %",
+  "Analogue supply filtered from the display supply (often a charge pump) and from logic",
+  "Works until the cells are at about 0.9-1.0 V each; sleep current under 10 uA with the analogue part and display unpowered"
+ ],
+ "traps": [
+  "Using a demodulating 38 kHz receiver module",
+  "High-value transimpedance resistor that saturates in sunlight",
+  "Input overloaded at 5 cm so the measured pulse widths are wrong",
+  "Uncalibrated internal RC clock with a few percent error, mixing up 36 and 38 kHz"
+ ],
+ "left_open": [
+  "light sensor and optical filter; a bare photodiode with an amplifier is the expected route",
+  "how the strength range is covered",
+  "display type",
+  "MCU and clock",
+  "direct battery operation or a boost converter",
+  "slot or mark to hold the remote at a repeatable distance",
+  "which codes to decode",
+  "reverse battery protection"
+ ],
+ "arithmetic": [
+  "5 cm to 1 m: (100/5)^2 = 400:1 in irradiance",
+  "Assume 50 mW/sr remote: at 1 m 50 mW/m2 x 7.5 mm2 x about 0.6 A/W = 0.23 uA; at 5 cm 90 uA; a weak remote at 1 m about 0.02 uA",
+  "36 versus 38 kHz differ by 5.4 %; 0.5 kHz is 1.3 % at 38 kHz; a 560 us burst holds 21 cycles, so timing one burst with 1 us edges gives about 0.2 %",
+  "A year of Saturdays: 50 x 1.5 h of awake time x 25 mA = 1.9 Ah, inside a 2.5 Ah AA pair; sleep 10 uA x 8760 h = 88 mAh"
+ ]
+}

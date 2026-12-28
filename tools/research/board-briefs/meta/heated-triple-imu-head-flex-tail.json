@@ -1,0 +1,81 @@
+{
+ "slug": "heated-triple-imu-head-flex-tail",
+ "title": "Temperature-held triple IMU head on a flat flex tail",
+ "domain": "drones-aero",
+ "summary": "30 x 30 mm foam-mounted head holding three dissimilar IMUs at 45 C, with two barometers and a magnetometer, on a flat flex to any autopilot.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://ardupilot.org/copter/docs/common-imutempcal.html",
+   "what": "45 C normal heater target, 70 C for calibration; third IMU on some boards about 10 C cooler (opened)"
+  },
+  {
+   "url": "https://docs.px4.io/main/en/advanced_config/sensor_thermal_calibration.html",
+   "what": "active heaters affect magnetometer readings; cold-soak procedure (opened)"
+  },
+  {
+   "url": "https://docs.px4.io/main/en/flight_controller/pixhawk6x.html",
+   "what": "IMUs on separate buses with separate LDOs, isolated and temperature controlled; 1.5 A port current limits (opened)"
+  },
+  {
+   "url": "https://betaflight.com/docs/development/manufacturer/manufacturer-design-guidelines",
+   "what": "gyro on its own LDO, under 50 uV p-p supply noise as the goal (opened)"
+  },
+  {
+   "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi088-ds001.pdf",
+   "what": "BMI088 gyro offset drift 0.015 deg/s per K, about 5 mA gyro supply current (opened)"
+  }
+ ],
+ "challenges": [
+  "thermal-isolation",
+  "low-noise-analog",
+  "flex-interface",
+  "redundancy",
+  "sensor-placement",
+  "odd-outline"
+ ],
+ "distinct_because": "The board outline is a thermal and mechanical element: it must be isothermal inside, insulated outside, stiff, and magnetically quiet with a 2.5 W heater on it.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "4.75-5.4 V in; separate 3.3 V (or lower) rail per IMU, 3.3 V logic",
+ "max_current_A": 0.65,
+ "named_parts": [
+  "BMI088",
+  "IIM-42652"
+ ],
+ "good_design_must": [
+  "Separate LDO, SPI bus and data-ready line per IMU, with no shared part whose failure stops all three",
+  "Heat spread evenly under all three IMUs, control sensor thermally tied to them, slots or necks between the warm zone and the rim",
+  "Heater supply and return arranged to cancel field, magnetometer far from the heater path; estimate below 0.1 uT",
+  "Heater current kept out of the gyro regulator ground and input paths; linear or suitably filtered drive",
+  "Independent over-temperature cutoff not sharing the control sensor or controller",
+  "Total input current including the heater held below 650 mA at 5.4 V",
+  "Return conductors placed between SPI clocks and data on the flex, conductor count justified",
+  "3 mm component-free border on both faces, interrupted only by the tail connector"
+ ],
+ "traps": [
+  "Temperature uniform at the controller sensor but not at the third IMU",
+  "Slotting the outline so far that the IMU island resonates or IMUs sit on separate tongues",
+  "A resistive heater sized at 5.0 V that breaks the current limit at 5.4 V",
+  "Barometers sealed by foam, or in heater-driven airflow"
+ ],
+ "length_band": "medium",
+ "idea_id": "drones-aero-14",
+ "left_open": [
+  "heater type and drive",
+  "local controller: analog or small MCU",
+  "third IMU, barometer and magnetometer parts",
+  "magnetometer inside or outside the warm zone",
+  "cable conductor count"
+ ],
+ "arithmetic": [
+  "Heat capacity estimate: 30x30x1.6 mm FR4 2.7 g x 1.0 J/gK + 1.5 g Cu x 0.385 = 3.2 J/K; x 65 K = 210 J; over 180 s = 1.17 W",
+  "Loss: 5 mm foam both faces (k 0.035) 12.6 mW/K + tail and edges about 5 = 18 mW/K; 1.15 W at 65 K; end-of-ramp need about 2.3 W, average about 1.75 W, so 2.5 W closes",
+  "2.5 W at 5 V = 0.5 A + sensors and regulators about 60 mA = 0.56 A < 0.65 A (a plain resistor sized for 2.5 W at 5.0 V draws 0.54 A at 5.4 V)",
+  "Calibration at 70 C from 25 C: 45 K x 18 mW/K = 0.8 W",
+  "Loop field on axis approx 2e-7*I*A/r^3 = 2e-7*0.5*1e-4/3.4e-6 = 3 uT on axis, 1.5 uT in plane at 15 mm; 1.5/20 uT horizontal = 4.3 deg",
+  "30 copper conductors 0.3 x 0.035 mm, 100 mm: about 1.3 mW/K, small",
+  "JLCPCB stock seen: BMI088 7345, IIM-42652 2045, ISM330DHCX 8976, LSM6DSV16X 2965, BMP388 4329, ICP-20100 4730, LIS2MDL 1831"
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "slug": "ais-receiver-shared-masthead-antenna",
+ "title": "AIS receiver that shares the masthead antenna with a 25 W VHF",
+ "domain": "sdr-receivers",
+ "idea_id": "sdr-receivers-12",
+ "length_band": "short",
+ "summary": "Dual-channel AIS receiver in line with a 25 W marine VHF, fail-safe through path, isolated NMEA and USB.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://github.com/astuder/dAISy",
+   "what": "single-chip AIS receiver that hops between the two channels, NMEA AIVDM over serial"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Automatic_identification_system",
+   "what": "channel frequencies, 9600 bit/s GMSK, 26.66 ms slots, 2,250 per minute"
+  },
+  {
+   "url": "https://www.marathonleisure.co.uk/media/sebwite/productdownloads/v/m/vm_splitter_brochure_1702_a4_web.pdf",
+   "what": "commercial splitter: 1.5 dB VHF receive loss, 1 dB transmit loss, 10-32 V supply, radio works if splitter power fails"
+  }
+ ],
+ "challenges": [
+  "rf-subghz",
+  "surge-esd",
+  "automotive-transient",
+  "isolation-signal",
+  "power-buck",
+  "harsh-environment"
+ ],
+ "distinct_because": "A -110 dBm receiver sits on the same line as an unannounced 25 W transmitter, with an unpowered fail-safe path.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "9-32 V in; 3.3 V; isolated 5 V or 3.3 V for outputs",
+ "max_current_A": 1.5,
+ "named_parts": [
+  "SO-239 sockets"
+ ],
+ "good_design_must": [
+  "Pass 25 W straight through when unpowered, with 50 ohm geometry through sockets, board and any relay",
+  "Protect the receive branch by RF sensing and passive limiting that works before any firmware",
+  "Rate through-path parts for 100 V peak and 1.4 A rms under mismatch",
+  "Select AIS band ahead of or around the low-noise stage and keep noise figure low enough for -110 dBm",
+  "Run two receivers at once with independent demodulation",
+  "Isolate both NMEA and USB from the boat supply",
+  "Filter and shield the converter, with its harmonics checked at 162 MHz",
+  "Make transmission impossible in hardware (transmit pin not connected) if a transceiver chip is used",
+  "Give antenna static a DC path and lightning-induced surge a clamp with low added capacitance"
+ ],
+ "traps": [
+  "Protection by MCU decision: far too slow",
+  "Limiter diodes that generate loss or harmonics on the 25 W path",
+  "Equal or resistive splitting: 3 to 6 dB on the radio's receive side against 2 dB allowed",
+  "Fail-safe relay whose released state still leaves the receiver branch loading the line"
+ ],
+ "left_open": [
+  "receiver chips",
+  "protection and splitting scheme",
+  "processor",
+  "isolation method",
+  "USB isolated or powered from its own side",
+  "board size",
+  "supply and NMEA connectors"
+ ],
+ "arithmetic": [
+  "25 W in 50 ohm: 35.4 V rms, 50 V peak, 0.71 A rms; full reflection up to 100 V peak or 1.41 A rms",
+  "1 dB loss at 25 W is 5.1 W of heat while keyed; 0.5 dB is 2.7 W",
+  "+44 dBm to a +10 dBm receiver limit needs 34 dB of isolation, 40 dB with mismatch",
+  "Noise in 25 kHz: -130 dBm + 6 dB noise figure + 11 dB SNR = -113 dBm, 3 dB in hand",
+  "NMEA load: 75 slots/s across two channels x about 50 bytes x 10 bits = 37.5 kbit/s worst case, just inside 38,400",
+  "Si4362 zero stock at JLCPCB, Si4463-C2A in good stock (Dec 2026) and covers 142-1050 MHz",
+  "Receive split: an equal passive split costs 3 dB and breaks the 2 dB limit; an unequal tap (1.65 dB through, 5 dB to AIS) with a 2 dB noise-figure stage gives -130 + 7 + 11 = -112 dBm before switch losses, so both limits can be met with about 2 dB in hand"
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "slug": "haptic-dimmer-knob-wall-box",
+ "title": "Motorised haptic dimmer knob for a wall-switch box",
+ "domain": "motor-bldc",
+ "idea_id": "motor-bldc-14",
+ "length_band": "short",
+ "summary": "Mains-powered force-feedback knob on one 52 mm round board that controls smart bulbs wirelessly.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://github.com/scottbez1/smartknob/issues/59",
+   "what": "Request for a version that fits a regular wall dimmer enclosure, for KNX/Zigbee/ESPHome"
+  },
+  {
+   "url": "https://github.com/scottbez1/smartknob/issues/71",
+   "what": "Suggestion to use an off-axis magnetic sensor to save space"
+  },
+  {
+   "url": "https://github.com/scottbez1/smartknob",
+   "what": "Architecture: gimbal motor, magnetic encoder, strain-based press sensing, ESP32"
+  }
+ ],
+ "challenges": [
+  "mains-isolation",
+  "creepage",
+  "motor-drive",
+  "microvolt",
+  "rf-2g4",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Reinforced mains isolation, pulsing motor drive, microvolt strain sensing and a 2.4 GHz antenna all compete for one 52 mm disc.",
+ "size_class": "M",
+ "est_parts": 100,
+ "est_layers": 4,
+ "voltages": "220-240 VAC in; 5 V, 3.3 V",
+ "max_current_A": 0.8,
+ "named_parts": [
+  "ESP32 family"
+ ],
+ "good_design_must": [
+  "Keep reinforced clearance and creepage between mains and everything touchable, on all layers and through components",
+  "Include fuse, surge element and a certified-type isolated supply",
+  "Size the supply for about 3 W sustained over seconds rather than relying on storage",
+  "Put the angle sensor where it sees the shaft magnet on the board axis, or justify an off-axis scheme",
+  "Separate the strain amplifier and its reference from motor return currents and sample in step with the PWM or filter it",
+  "Place the antenna away from mains parts and motor, toward the front rim, with an answer for metal plates",
+  "Fit parts within 24 mm total depth"
+ ],
+ "traps": [
+  "Assuming a capacitor covers a three-second end-stop push",
+  "Isolation gap defeated by the motor bolts, shaft or an inner copper layer",
+  "Antenna buried behind a metal plate and motor"
+ ],
+ "left_open": [
+  "module or discrete offline supply",
+  "angle sensor and on- or off-axis mounting",
+  "strain sensing method",
+  "antenna type and position",
+  "motor driver",
+  "exact gimbal motor and its bolt pattern (about 35 mm class)",
+  "ring light parts"
+ ],
+ "arithmetic": [
+  "5 V x 0.5 A = 2.5 W motor peak; plus about 0.5 W radio average = about 3 W, so a 3-5 W class supply",
+  "Click: 2.5 W x 30 ms = 75 mJ, could be stored; 2.5 W x 3 s = 7.5 J, cannot in this volume",
+  "Idle: ESP32 Wi-Fi about 0.1 A x 3.3 V = 0.33 W, at 60 % overall = 0.55 W, below 1 W",
+  "Board area 2 x 21.2 cm2 = 42 cm2; a 34 x 20 x 15 mm 3 W module takes 6.8 cm2 and fits the 24 mm depth"
+ ]
+}

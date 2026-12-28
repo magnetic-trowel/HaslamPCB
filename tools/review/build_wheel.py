@@ -1,0 +1,65 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Build a standalone wheel from the shared sources with no network access."""
+import argparse
+from hashlib import sha256
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+ROOT = Path(__file__).resolve().parents[2]
+SOURCE = ROOT / "haslam/src/haslam"
+MODULES = {
+    "": "budget drc_items materials proc",
+    "board": "drawings dru_check dru_vocab geom kicad_file model sexpr stackup transform",
+    "circuit": "names netlist values",
+    "em": "skin",
+    "physics": "copper_sheet incremental kernels loop_kernel",
+    "place": "legalize problem state",
+    "review": "__main__ access_guard actions archive assist checks copper dc distribute edits fills frontier guarded guide intent loops loss neighbors neutral pad_edges placement portfolio probe refine reinforce returns rule_inputs session settle stage suggest summary switch_area trade",
+    "route": "arcs copper critical_write land_balance land_model tombstone",
+}
+
+
+def stage(dest):
+    """Keep the wheel separate from a full haslam install on the same machine."""
+    shutil.copyfile(ROOT / "LICENSE", dest / "LICENSE")
+    shutil.copyfile(Path(__file__).with_name("pyproject.toml"), dest / "pyproject.toml")
+    package = dest / "src/haslam_review"
+    for folder, names in MODULES.items():
+        target = package / folder
+        target.mkdir(parents=True, exist_ok=True)
+        for name in ["__init__", *names.split()]:
+            src = SOURCE / folder / (name + ".py")
+            text = src.read_text(encoding="utf-8")
+            # Stage only. No edits to shared code or relative imports.
+            text = re.sub(r"(?m)^([ \t]*from )haslam(?=\.| )", r"\1haslam_review", text)
+            (target / src.name).write_text(text, encoding="utf-8", newline="\n")
+    shutil.copytree(SOURCE / "board/dru_vocab", package / "board/dru_vocab")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("destination", type=Path)
+    out = parser.parse_args().destination.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory() as directory:
+        tmp = Path(directory)
+        stage(tmp)
+        env = dict(os.environ, SOURCE_DATE_EPOCH="1704067200")
+        subprocess.run([sys.executable, "-I", "-c",
+                        "from setuptools.build_meta import build_wheel; build_wheel('dist')"],
+                       cwd=tmp, env=env, check=True)
+        wheel, = (tmp / "dist").glob("*.whl")
+        checksum = sha256(wheel.read_bytes()).hexdigest()
+        shutil.copyfile(wheel, out / wheel.name)
+        (out / (wheel.name + ".sha256")).write_text(f"{checksum}  {wheel.name}\n", encoding="ascii")
+        print(wheel.name, wheel.stat().st_size, checksum)
+
+
+if __name__ == "__main__":
+    main()

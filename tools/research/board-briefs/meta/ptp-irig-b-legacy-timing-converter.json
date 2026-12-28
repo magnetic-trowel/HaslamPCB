@@ -1,0 +1,79 @@
+{
+ "slug": "ptp-irig-b-legacy-timing-converter",
+ "title": "PTP to IRIG-B, PPS and 10 MHz converter",
+ "domain": "ethernet-poe",
+ "idea_id": "ethernet-poe-07",
+ "length_band": "short",
+ "summary": "DIN-rail PTP slave with OCXO holdover that drives eight isolated legacy timing outputs in a substation cabinet.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/dp83640.pdf",
+   "what": "8 ns timestamp resolution, synchronous Ethernet enable, PHY-level PTP clock"
+  },
+  {
+   "url": "https://www.ti.com/lit/an/snla098a/snla098a.pdf",
+   "what": "measured PPS sync of 7.9 ns one sigma with a PHY-timestamped link; software PTP is far worse"
+  },
+  {
+   "url": "https://www.meinbergglobal.com/english/specs/gpsopt.htm",
+   "what": "oscillator grades: HQ OCXO 10 us per day holdover, 1e-8 over 5-70 C; DHQ 2e-10 over temperature; phase-noise figures"
+  },
+  {
+   "url": "https://www.meinbergglobal.com/english/info/irig.htm",
+   "what": "IRIG code naming, modulation ratio range, 50 ohm or 600 ohm coax practice, undefined signal level"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/IRIG_timecode",
+   "what": "IRIG-B formats and the 1 kHz modulated carrier"
+  }
+ ],
+ "challenges": [
+  "ethernet",
+  "clock-jitter",
+  "isolation-signal",
+  "low-noise-analog",
+  "thermal-isolation",
+  "long-cable"
+ ],
+ "distinct_because": "The holdover oscillator tuning voltage and oven must stay undisturbed next to an isolated supply, Ethernet and eight mutually isolated, time-aligned cable drivers.",
+ "size_class": "L",
+ "est_parts": 230,
+ "est_layers": 4,
+ "voltages": "36-60 V in isolated; 12 V or 5 V oven; 3.3 V logic; several isolated 5 V output rails",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "PHY or MAC timestamping at the wire, with the PTP clock related to the OCXO by a known hardware path; layer 2 peer-delay PTP supported",
+  "Oscillator steering (tuning DAC with low-drift reference and buffer, or a digitally tuned oscillator) with steps near or below 2e-11 fractional frequency",
+  "OCXO holdover budget includes temperature slope, ageing and residual frequency error at loss of lock",
+  "Every output has its own isolated return and driver supply or transformer, with 1.5 kV spacing maintained",
+  "DC-shift and PPS drivers source 50 mA or more into 50 ohm with matched low-skew paths",
+  "10 MHz filtered sine derived from the OCXO, not from a jittery PTP digital clock",
+  "OCXO kept away from converters and airflow, with thermal relief from the board",
+  "Isolated 48 V input with surge and reverse protection and warm-up power accounted for"
+ ],
+ "traps": [
+  "Coarse or drifty steering DAC makes 1 us holdover impossible",
+  "Shared output returns defeat isolation between cabinets",
+  "10 MHz taken from the PHY digital clock output with 8 ns phase steps",
+  "Input supply undersized for oven warm-up"
+ ],
+ "left_open": [
+  "MCU and PHY",
+  "OCXO model",
+  "output isolation method",
+  "setup port",
+  "indicators",
+  "alarm relay type",
+  "local time or UTC setting on the IRIG outputs, surge test level"
+ ],
+ "arithmetic": [
+  "1 us / 3600 s = 2.8e-10 average",
+  "OCXO at 5e-11 per C times 5 C ramp averages 1.25e-10, 0.45 us in an hour; 5e-11 residual adds 0.18 us; total about 0.63 us",
+  "16-bit DAC over a 1 ppm pull range = 1.5e-11 per step",
+  "100 m of coax at 5 ns/m = 500 ns",
+  "Power: 4 W warm-up + 1 W logic + 4 x 5 V x 50 mA + 1 W analog = 7 W, about 8.5 W in at 82 percent",
+  "Tuning voltage: 1 ppm over 4 V is 2.5e-10 per mV, so 0.3 mV of drift is 7.5e-11, 0.27 us in an hour"
+ ]
+}

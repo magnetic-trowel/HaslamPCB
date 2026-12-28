@@ -1,0 +1,67 @@
+{
+ "domain": "src-crowdfunding",
+ "idea_id": "src-crowdfunding-21",
+ "length_band": "short",
+ "summary": "Battery-powered board with a printed inductive ball sensor and a 24 V, 3 A electromagnet pulse stage for a rolling-ball toy.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2025/09/25/surprisingly-refined-perpetual-motion-device-teardown/",
+   "what": "teardown of a sold toy: 10 uA standby, 3 A operating, three 10 mF 35 V capacitors, 12 V industrial inductive sensor whose supply had failed, adjustable coil voltage"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ldc1612.pdf",
+   "what": "inductance-to-digital converter: PCB coil sensing beyond two coil diameters, conversion time versus resolution, supply range"
+  }
+ ],
+ "challenges": [
+  "inductive-load",
+  "fast-pulse",
+  "sensor-placement",
+  "power-boost",
+  "battery-ultra-low-power",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A printed coil hunting a one-percent change shares a small board with a 3 A pulse whose decay time decides whether the toy works.",
+ "size_class": "M",
+ "est_parts": 48,
+ "est_layers": 2,
+ "voltages": "3.8-6.4 V battery; 24 V boosted bank, 3.3 V",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "Clamp the electromagnet at roughly 60 V or more above the rail (or recover energy) so 3 A decays within 1 ms, with a switch rated for clamp plus rail",
+  "Size the bank for the charge of a 15 ms pulse with acceptable droop, using capacitors rated above 24 V",
+  "Limit boost input current so weak AA cells do not collapse at first charge",
+  "Keep copper planes, batteries and metal hardware out of the sense coil's field",
+  "Blank or ignore sensing during and just after the pulse and track slow baseline drift",
+  "Limit pulse length in hardware independent of firmware",
+  "Shut down boost, sensor and leakage paths to reach 20 uA in sleep",
+  "Regulate or compensate pulse energy against battery voltage"
+ ],
+ "traps": [
+  "A plain flyback diode that holds the magnet on for several milliseconds",
+  "A fixed delay from sensing to pulse although arrival speed varies by half",
+  "A ground plane under the printed coil that hides the ball",
+  "A boost converter that passes battery through to the capacitor bank in sleep"
+ ],
+ "left_open": [
+  "sensing chip or discrete oscillator",
+  "coil geometry, and whether one coil or two measures ball speed",
+  "boost regulator and bank voltage",
+  "demagnetisation method",
+  "microcontroller",
+  "end-of-charge behaviour of the bank in sleep"
+ ],
+ "arithmetic": [
+  "Ball: 4/3 pi 6.35^3 mm3 x 7.85 g/cm3 = 8.4 g",
+  "L/R = 20 mH / 8 ohm = 2.5 ms; plain diode decay 3 A to 0.1 A = 2.5 x ln(24.7/1.5) = 7 ms, 7-10 mm of ball travel",
+  "60 V clamp: 2.5 ms x ln(1 + 24/60) = 0.84 ms; stored energy 0.5 x 20 mH x 9 = 90 mJ",
+  "10 ms pulse: 24 V x 3 A x (10 - 2.5 x 0.98) ms = 0.54 J, 22.6 mC, droop 2.3 V on 10 mF or 0.75 V on 30 mF",
+  "Average: 0.54 J / 0.85 / 2.5 s = 0.25 W plus about 30 mW sensing; 16 h = 4.5 Wh against roughly 10 Wh in four AA; 15 ms pulses need about 0.9 J, 0.45 W, 7.2 Wh, still inside",
+  "45 mm takes 30 ms at 1.5 m/s and 45 ms at 1 m/s, so a fixed delay cannot serve both; 0.5 ms is 0.75 mm",
+  "20 uA for a year = 175 mAh"
+ ],
+ "slug": "endless-ball-track-kicker",
+ "title": "Kicker board for an endless rolling-ball exhibit"
+}

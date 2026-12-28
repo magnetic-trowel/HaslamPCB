@@ -1,0 +1,75 @@
+{
+ "slug": "vga-ps2-bridge-for-ip-kvm",
+ "title": "VGA and PS/2 bridge so an IP KVM can run an old lab PC",
+ "domain": "sbc-carriers",
+ "summary": "Always-on box that converts legacy VGA to HDMI and, as USB host, turns a network KVM's emulated HID into two PS/2 devices for an old instrument PC.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://docs.pikvm.org/pico_hid/",
+   "what": "PS/2 emulation for KVMs: level shifting needed, diode against back-powering, one cable each for keyboard and mouse"
+  },
+  {
+   "url": "https://docs.pikvm.org/v3/",
+   "what": "HDMI back-power problem; no USB hub between KVM and host because some BIOSes fail"
+  },
+  {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7bdb4c95bee339c78f82b6c3f836ef78.pdf",
+   "what": "MS9288C: three 10-bit ADCs to 165 MSPS, 0.45-1.1 V input, TMDS transmitter, 80 mA at 3.3 V plus 230 mA at 1.8 V, QFN-48"
+  },
+  {
+   "url": "https://www.burtonsys.com/ps2_chapweske.htm",
+   "what": "PS/2 open-collector clock and data pulled to 5 V, 100 mA device limit"
+  }
+ ],
+ "challenges": [
+  "clock-jitter",
+  "hdmi-dp",
+  "mixed-signal",
+  "usb-fs",
+  "level-shifting",
+  "retro-5v-bus"
+ ],
+ "distinct_because": "Analogue video with a line-locked clock shares a small board with a USB host and 5 V PS/2 emulation, between two separately earthed machines that must never back-power each other.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "5 V in; 3.3 V, 1.8 V; 5 V PS/2 and sync levels",
+ "max_current_A": 0.7,
+ "named_parts": [
+  "MacroSilicon MS9288 family (suggested, not required)"
+ ],
+ "good_design_must": [
+  "Terminate each colour in 75 ohm at the converter, with ESD parts of low capacitance and separate returns",
+  "Give the converter's analogue and PLL supplies their own filtering, apart from the USB host and MCU supplies",
+  "Route HDMI pairs at 100 ohm differential with ESD protection and supply HDMI 5 V through a limiter that blocks reverse current",
+  "Act as USB host with switched, current-limited VBUS",
+  "Use true open-drain 5 V drivers on both PS/2 ports that stay high-impedance when the box is unpowered",
+  "Prevent current into an unpowered PC through syncs, monitor-ID lines and PS/2 pull-ups",
+  "Provide a monitor EDID on the VGA side that also works when the PC ignores it",
+  "Condition HSYNC with a clean threshold so slow or noisy edges do not become clock jitter"
+ ],
+ "traps": [
+  "Wiring the KVM port as a USB device: the KVM is itself the device",
+  "3.3 V-only MCU pins directly on 5 V PS/2 or sync lines",
+  "Pull-ups to the box's own 5 V feeding the dead PC",
+  "Relying on 5 V from the PS/2 socket, so the keyboard is not ready at power-on"
+ ],
+ "length_band": "medium",
+ "idea_id": "sbc-carriers-06",
+ "left_open": [
+  "converter chip",
+  "MCU with USB host",
+  "rail generation",
+  "board size and mounting",
+  "how PC restart is detected",
+  "shield and ground connection between the two sides"
+ ],
+ "arithmetic": [
+  "640x480: 25.175 MHz / 800 = 31.47 kHz line rate; 1024x768: 65 MHz / 1344 = 48.4 kHz",
+  "65 MHz pixel = 15.4 ns, one tenth = 1.5 ns; TMDS 650 Mbit/s per lane",
+  "Converter 310 mA (MS9288C at 1080p, from linear regulators) + MCU about 50 mA + KVM VBUS 100 mA + HDMI 5 V 55 mA + pull-ups and LEDs 20 mA = 535 mA, under 700 mA",
+  "MS9288C maximum 165 MSPS covers 65 MHz; input range 0.45-1.1 V covers 0.7 V",
+  "MS9288C stock at JLCPCB 1680 when checked; TVP7002 and AD9984 effectively out of stock"
+ ]
+}

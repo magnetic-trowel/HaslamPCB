@@ -1,0 +1,66 @@
+{
+ "slug": "sip-puff-lip-force-mouse-head",
+ "title": "Mouth-operated mouse: electronics for behind the mouthpiece",
+ "domain": "input-devices",
+ "idea_id": "input-devices-08",
+ "length_band": "medium",
+ "summary": "42 mm disc board behind a mouth stick that senses 0.1-2 N lip force and +/-5 kPa breath and acts as a USB mouse without cursor drift.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/makersmakingchange/LipSync/main/README.md",
+   "what": "architecture, sensors and host modes of an open mouth joystick"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/makersmakingchange/LipSync/main/Documentation/LipSync_Design_Rationale.pdf",
+   "what": "user complaints of cursor drift and stiffness, about 30 gram-force operating force, differential versus single absolute pressure sensing, saliva filters, no bright lights towards the user"
+  }
+ ],
+ "challenges": [
+  "sensor-placement",
+  "mechanical-constraint",
+  "harsh-environment",
+  "usb-fs",
+  "surge-esd",
+  "low-noise-analog"
+ ],
+ "distinct_because": "Tens of micrometres of stick movement must be told apart from board warp, ambient magnetic field and temperature, next to a wet breath port, for a user who cannot re-centre.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 4,
+ "voltages": "5 V USB; 3.3 V",
+ "max_current_A": 0.06,
+ "named_parts": [],
+ "good_design_must": [
+  "Stick sensor placed at the disc centre with screw strain kept away from it, or a differential arrangement that cancels board warp",
+  "If magnetic, gradient or multi-sensor sensing, or another stated means of rejecting uniform external field and part offset drift",
+  "Pressure measured against ambient (gauge, differential, or paired absolute sensors)",
+  "Media-tolerant pressure port located so condensation drips away from circuitry",
+  "Insulated path between USB ground and anything that can touch the lips, including the wet tube",
+  "Suspend current under 2.5 mA with breath sensing duty-cycled and USB remote wake",
+  "ESD protection on USB, the switch jack and around the stick opening",
+  "Rear-facing sockets and light within a 42 mm disc, with bootloader access through USB"
+ ],
+ "traps": [
+  "Single 3D Hall sensor whose offset drift and earth field pickup are taken as motion",
+  "A single absolute pressure sensor that clicks in a lift",
+  "Sensor beside a mounting screw",
+  "Auto-zero that absorbs a slow intended push"
+ ],
+ "left_open": [
+  "magnetic, inductive, optical or strain sensing",
+  "pressure sensor type",
+  "microcontroller",
+  "re-centring strategy",
+  "how the board is kept free of screw strain",
+  "coating"
+ ],
+ "arithmetic": [
+  "1 mm / 2 N x 0.1 N = 0.05 mm; 0.03 N = 15 um",
+  "Typical small magnet about 12 mT/mm at 5 mm: 0.1 N = 0.6 mT, about 6 counts of a 0.098 mT part; earth field reversal about 0.1 mT = 0.017 N",
+  "Air pressure falls about 12 Pa/m: a 40 m lift ride is 0.48 kPa, equal to a soft puff",
+  "0.3 W at 5 V = 60 mA",
+  "USB suspend 2.5 mA x 5 V = 12.5 mW",
+  "125 Hz mouse reports = 8 ms, leaving 12 ms for sampling and filtering"
+ ]
+}

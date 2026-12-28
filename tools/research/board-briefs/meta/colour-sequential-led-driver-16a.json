@@ -1,0 +1,68 @@
+{
+ "title": "16 A red/green/blue LED driver for structured-light inspection heads",
+ "domain": "video-display",
+ "idea_id": "video-display-10",
+ "length_band": "medium",
+ "audience": "industrial",
+ "summary": "18-26 V input colour-sequential current source driving one of three common-anode LEDs at 2-16 A with microsecond transitions and hardware fail-dark protection.",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/dlpa3000.pdf",
+   "what": "Opened: 6 A limit, 10-bit per-colour current, wiring inductance and Zener clamp guidance, red spike on colour change, forward voltage ranges, over 30 W to LEDs"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/dlpa3005.pdf",
+   "what": "Opened: sibling with external FETs reaches 16 A but operates only to 20 V input; 1 uH and 2 x 68 uF example at 600 kHz"
+  }
+ ],
+ "challenges": [
+  "led-high-power",
+  "high-current",
+  "power-buck",
+  "gate-drive",
+  "thermal",
+  "fast-pulse"
+ ],
+ "distinct_because": "One 16 A regulator is re-aimed between loads over a volt apart every millisecond through 100 mm of lead, and any failure must end dark.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "18-26 V in; 2.6-4.6 V LED; 3.3 V logic",
+ "max_current_A": 16,
+ "named_parts": [],
+ "good_design_must": [
+  "Handle the stored output charge between green and red, for example switched output capacitors, a shunt path or small output capacitance",
+  "Kelvin current sensing with 3 % total error including temperature",
+  "Clamp or absorb the lead inductance energy at each turn-off within switch ratings",
+  "Input parts rated for 26 V plus hot-plug ringing",
+  "Hardware timeout, overlap, open, short, over-temperature, missing-NTC and door shutdown independent of firmware",
+  "Detect current with no strobe and stop the converter, so a shorted colour switch goes dark",
+  "Heat path from switches, sense element and inductor to the bracket at 50 C",
+  "Latched, readable cause indication; dark at power-up until set over I2C"
+ ],
+ "traps": [
+  "Large output capacitor dumping excess green voltage into the red LED",
+  "Choosing the 20 V-limited integrated driver for a 24 V supply",
+  "Sense resistance that includes shared copper",
+  "Protection that opens only the strobe switch, useless if that switch is shorted"
+ ],
+ "left_open": [
+  "converter topology, phase count and frequency",
+  "colour switching and transition method",
+  "DACs or a small MCU for setpoints",
+  "protection logic implementation",
+  "fault indicator style",
+  "connector types"
+ ],
+ "arithmetic": [
+  "16 A x 4.6 V = 74 W; at 92 % input is 80 W, 4.4 A at 18 V, inside a 150 W brick",
+  "136 uF x 1.4 V = 190 uC, 12 us at 16 A: a conventional output capacitor alone misses 10 us settling",
+  "5 mohm sense: 80 mV and 1.28 W at 16 A; 1 mohm error is 20 %",
+  "About 100 nH of lead cut from 16 A in 50 ns = 32 V; 12.8 uJ per event, 13 mW at 1000 events a second",
+  "1000 changes a second = 1 ms slots; 5 us gaps give about 99.5 % duty",
+  "Lead inductance is an estimate of about 1 nH per mm",
+  "At 2 A a 5 mohm sense gives 10 mV, so 3 % is 300 uV in total: amplifier offset matters at the low end",
+  "The 75 C heatsink trip and B 3950 are plausible values chosen in review, not from a source"
+ ],
+ "slug": "colour-sequential-led-driver-16a"
+}

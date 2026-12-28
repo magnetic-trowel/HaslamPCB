@@ -1,0 +1,72 @@
+{
+ "slug": "trailer-battery-charger-engine-sensing",
+ "title": "Trailer battery charger that knows when the engine is running",
+ "domain": "easy-power-battery",
+ "summary": "8 A, 14.4 V LiFePO4 charger fed through a long trailer cable that decides from its own input whether the tow car engine is running.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.victronenergy.com/media/pg/Orion-Tr_Smart_DC-DC_Charger_-_Isolated/en/automatic-engine-shutdown-detection.html",
+   "what": "Opened: smart alternators vary 12.5-15 V; start/shutdown thresholds, 1 minute shutdown delay, cable drop lowering the sensed voltage, external engine signal"
+  },
+  {
+   "url": "https://www.victronenergy.com/dc-dc-converters/orion-tr-smart",
+   "what": "Opened: commercial DC-DC vehicle charger with engine-running detection, up to 400 W"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Lithium_iron_phosphate_battery",
+   "what": "Opened: 3.60-3.65 V per cell maximum charge voltage, so 14.4 V for four cells is safe"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Load_dump",
+   "what": "Opened: load dump up to 120 V, up to 400 ms, typically clamped to 40 V in 12 V vehicles"
+  }
+ ],
+ "challenges": [
+  "power-buckboost",
+  "battery-charging",
+  "automotive-transient",
+  "thermal",
+  "long-cable"
+ ],
+ "distinct_because": "The charger's own current corrupts the one voltage it uses to decide whether it may run, and that voltage overlaps between parked and driving cars.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "about 10.5-15 V in with vehicle surges; 14.4 V 8 A out",
+ "max_current_A": 12,
+ "named_parts": [],
+ "good_design_must": [
+  "Holds 14.4 V, 8 A with the input above, equal to or below the output, down to about 11 V",
+  "Judges the source with the cable drop removed, for example by pausing or reducing the current periodically, or by estimating cable resistance",
+  "Stops within two minutes of engine-off and states honestly the alternator voltages that two wires cannot distinguish",
+  "Optional ignition input tolerates vehicle surges",
+  "Blocks reverse flow so that the unplugged input pins are dead, including through body diodes",
+  "Reverse polarity and load-dump protection on the car side, reverse battery protection on the other",
+  "Under 2 mA drain from each battery while waiting, including dividers",
+  "About 7-8 W carried to the aluminium case at 50 C ambient",
+  "Charging blocked below 0 C, and on an open or shorted sensor"
+ ],
+ "traps": [
+  "A fixed input threshold: the charger starts, pulls the voltage down, stops, and cycles for ever",
+  "A plain step-down stage cannot make 14.4 V from 11 V",
+  "Trailer battery voltage appearing on the exposed plug pins",
+  "A long inductive cable with ceramic input capacitors rings high when plugged in live"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-power-battery-13",
+ "left_open": [
+  "converter arrangement and switching frequency",
+  "how engine running is inferred",
+  "MCU or analog supervision",
+  "terminals, box size, heat path",
+  "charge termination details"
+ ],
+ "arithmetic": [
+  "8 A x 14.4 V = 115 W; at 94% input is 122.6 W, loss 7.4 W",
+  "12.5 V source with 0.13 ohm: 11.06 A x 11.06 V = 122.4 W, drop 1.44 V, so 11 V at the terminals; the 15 A fuse has margin",
+  "0.13 ohm estimate: 12 m total of 2.5 mm2 at 6.9 mohm/m = 0.083 ohm plus contacts and fuse",
+  "2 minutes at 11 A = 0.37 Ah from the car; 2 mA parked = 0.34 Ah a week",
+  "12.7 V resting voltage is general lead-acid knowledge"
+ ]
+}

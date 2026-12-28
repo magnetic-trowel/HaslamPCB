@@ -1,0 +1,77 @@
+{
+ "slug": "shaft-torque-telemetry-collar",
+ "domain": "wireless-short",
+ "summary": "U-shaped board on a spinning 40 mm shaft that harvests power from a stationary coil, digitises a strain bridge at 1 kS/s to 0.6 uV rms and streams it over 2.4 GHz.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://patents.google.com/patent/US10498264",
+   "what": "Opened. Prior art and need: strain gauge interface on a rotating shaft powered through coupled coils from a stationary unit"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ads1262.pdf",
+   "what": "Opened. Noise tables: 0.14-0.2 uV rms at 1200 SPS with gain 32, showing 0.6 uV rms is reachable"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ads1220.pdf",
+   "what": "Opened. 0.70 uV rms at 1000 SPS and gain 128: a common low-cost bridge ADC just misses the target"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "precision-adc",
+  "rf-2g4",
+  "odd-outline",
+  "mechanical-constraint",
+  "emi-sensitive"
+ ],
+ "distinct_because": "A microvolt bridge front end shares a U-shaped spinning board with its own inductive power pickup, whose coupling halves once per turn and must hold at the worst angle.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "unregulated coil voltage, at least 2:1; about 3 V bridge excitation; 3.3 V and quiet analog rail",
+ "max_current_A": 0.05,
+ "named_parts": [
+  "nRF52840 chip or module"
+ ],
+ "good_design_must": [
+  "Pickup coil that closes on a U-shaped board without encircling the shaft, with shielding or spacing from steel and aluminium considered",
+  "Receiver sized to supply the full load at the worst angle, with input clamping at best angle and no load",
+  "Ratiometric reference taken from bridge excitation, with separate well-regulated analog supply so the 50 Hz power dip does not reach the reading",
+  "RF and carrier filtering at the bridge input before any active junction, symmetric so it does not convert common mode",
+  "ADC and amplifier noise at 1 kS/s under 0.6 uV rms and offset drift near or below 75 nV/K",
+  "Switchable shunt calibration resistor under firmware control; temperature sensor near gauge wires",
+  "Sequence-numbered samples from a stable sample clock, buffered for retries",
+  "Light, low parts, no tall inductors relying on solder alone; antenna at the outer limb away from collar and coil"
+ ],
+ "traps": [
+  "Choosing ADS1220-class ADC without reading the 1 kS/s noise row",
+  "Coil trace drawn as a full ring that the slot makes impossible, or a closed copper ring acting as a shorted turn",
+  "Testing only at the best angle",
+  "Bulk capacitor assumed to cover the dip at standstill"
+ ],
+ "length_band": "medium",
+ "idea_id": "wireless-short-18",
+ "left_open": [
+  "power frequency and coil geometry",
+  "printed or wound pickup",
+  "resonant tuning and over-voltage scheme",
+  "regulator chain",
+  "ADC and amplifier",
+  "BLE or a proprietary 2.4 GHz protocol",
+  "two or four layers",
+  "chip or module"
+ ],
+ "arithmetic": [
+  "2 mV/V x 3 V = 6 mV; /10,000 = 0.6 uV",
+  "Bridge 350 ohm: 2.4 nV/rtHz x sqrt(500 Hz) = 54 nV; ADC 0.14-0.2 uV rms, total about 0.2 uV rms, margin about 3x",
+  "0.05 % of 6 mV = 3 uV over 40 K = 75 nV/K",
+  "3000 rpm = 314 rad/s; x 30 mm = 2961 m/s2 = 302 g; 453 g at the 45 mm rim; a 0.5 g part pulls 1.5 N at 30 mm",
+  "90 mm outside less 41 mm slot = 24.5 mm limbs",
+  "Load: bridge 8.6 mA, ADC about 5 mA, radio and CPU about 6 mA average: 20 mA at 3.3 V = 66 mW, plan about 150 mW received",
+  "1000 S/s x 24 bit = 24 kbit/s plus headers",
+  "One turn at 3000 rpm = 20 ms, 50 Hz; standstill dip lasts indefinitely"
+ ],
+ "notes": "The idea gave 1 in 10,000 without saying rms or peak; the brief fixes it as rms, since noise-free would need under 0.1 uV rms. The second patent link in the idea was not opened and is not cited. The stationary driver and coil are off this board. nRF52840-QIAA had over 33,000 and ADS1262IPWR 1619 in stock at JLCPCB on 2026-12-25. ADC supply (5 V for ADS1262) is a design consequence, not in the brief.",
+ "title": "Torque telemetry collar for a spinning 40 mm shaft"
+}
