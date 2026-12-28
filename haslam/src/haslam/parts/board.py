@@ -563,12 +563,23 @@ def alike(text,kinds,use):
     return next((tuple(r) for hits in _fits(text,kinds) if (r := [x for x in map(library.load,hits) if use(x)])),())
 
 
+def before_comma(paths):
+    """{plain part number: path} of the numbers that end in an ordering code behind a comma (BSH103,215 on a reel; TCR2EF25,LM(CT), by what stands
+    before it: a board names the part so. Not where that is a record's own number (2N7002), or that of two."""
+    own,at = {plain(p.stem) for p in paths},{}
+    for p in paths:
+        if ',' in p.stem:
+            at.setdefault(plain(p.stem.split(',')[0]),[]).append(p)
+    return {n:ps[0] for n,ps in at.items() if len(ps)==1 and n not in own}
+
+
 @lru_cache(maxsize=1)
 def _names():
-    """(sorted plain part numbers, {plain part number: path}) of the full records the evaluator can use. File names only: no
-    record is opened."""
-    at = {plain(p.stem):p for kind in FULL_CLASSES for p in (library.ROOT/kind).glob('*.json')}
-    return sorted(at),at
+    """(sorted plain part numbers, {plain part number: path}) of the full records the evaluator can use, in the second also the numbers without their
+    ordering code (before_comma). File names only: no record is opened."""
+    paths = [p for kind in FULL_CLASSES for p in (library.ROOT/kind).glob('*.json')]
+    at = {plain(p.stem):p for p in paths}
+    return sorted(at),at|before_comma(paths)
 
 
 @lru_cache(maxsize=1)
@@ -613,6 +624,7 @@ def full(text,slash=True):
     if passive:
         return (passive,), True, plain(passive.stem)
     tokens = re.split(r'[\s:,;()]+',text or '')
+    tokens += [t for t in (text or '').split() if ',' in t and plain(t) in _names()[1]]           # with its ordering code: 2N7002,215 is one maker's
     found = _named(tokens,'_')
     if found[0] or not slash:
         return found
@@ -676,13 +688,13 @@ def diode_kind(record):
 @lru_cache(maxsize=1)
 def _diodes():
     """One dict per full diode record: kind (diode_kind), A and V (its average current and
-    reverse voltage ratings, or None), maker (by), packages, path."""
+    reverse voltage ratings, or None), maker (by), name and type (without the ordering code behind a comma: BAT85,133), packages, path."""
     out = []
     for path in sorted((library.ROOT/'diode').glob('*.json')):
         r = _record(path)
         rated = lambda k: (p := r['params'].get(k,{})).get('max',p.get('typ',p.get('min')))
         names = re.split(r'[\s(),]+',r.get('package',{}).get('name',''))
-        out.append(dict(kind=diode_kind(r),A=rated('if_avg_A'),V=rated('vrrm_V'),by=r['manufacturer'],name=plain(r['mpn']),
+        out.append(dict(kind=diode_kind(r),A=rated('if_avg_A'),V=rated('vrrm_V'),by=r['manufacturer'],name=plain(r['mpn']),type=plain(r['mpn'].split(',')[0]),
                         packages={plain(n) for k,n in enumerate(names) if k==0 or re.search(r'\d',n)},path=path))
     return out
 
@@ -754,9 +766,10 @@ def _of_type(word,paths,maker='',text=''):
         return None
     code = next((c for t in re.split(r'[\s:;()]+',text or '') for t,_,c in [t.partition(',')] if plain(t)==word and re.fullmatch(r'\d{3}',c)),'')
     mine = [d for d in _diodes() if d['path'] in paths]
-    if (code or re.search(r'\d',word[m.end():])) and any(d['name'].startswith(word+code) for d in mine) or maker and any(_by(maker,d['by']) for d in mine):
+    coded = any(d['type']!=d['name']==word for d in mine)       # the whole number, its code included (BAT85,133)
+    if (code or re.search(r'\d',word[m.end():])) and any(d['name'].startswith(word+code) for d in mine) or coded or maker and any(_by(maker,d['by']) for d in mine):
         return None
-    same = [d for d in _diodes() if (t := _TYPE.match(d['name'])) and t[0]==m[0]]
+    same = [d for d in _diodes() if (t := _TYPE.match(d['type'])) and t[0]==m[0]]
     if maker and (his := [d for d in same if _by(maker,d['by'])]):
         return tuple(d['path'] for d in his),f'that type by {maker}, whom the board names',''
     makers = []

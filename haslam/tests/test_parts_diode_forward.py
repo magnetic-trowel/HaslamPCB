@@ -288,8 +288,18 @@ def test_a_type_with_one_makers_record_is_asked_for_and_says_that_the_library_kn
 
 
 def test_a_comma_code_that_no_record_has_is_said_to_be_one():
-    src = lookup("BAT54C,215 Package_TO_SOT_SMD:SOT-23", .1)["vf_V"][3]                        # Nexperia's; the record is onsemi's BAT54CLT1G
-    assert "the ordering code BAT54C,215 is of none of them" in src
+    src = lookup("BAT54A,215 Package_TO_SOT_SMD:SOT-23", .1)["vf_V"][3]                        # Nexperia's; the records are of other makers
+    assert "the ordering code BAT54A,215 is of none of them" in src
+    src = lookup("BAT54C,215 Package_TO_SOT_SMD:SOT-23", .1)["vf_V"][3]                        # has a record of its own
+    assert src.startswith("Nexperia BAT54C,215") and "AMBIGUOUS (maker)" not in src
+
+
+@pytest.mark.parametrize("text, name", [("BAT85", "BAT85,133"), ("PMEG4050EP", "PMEG4050EP,115"), ("PMEG2010ER", "PMEG2010ER,115")])
+def test_a_type_whose_only_records_have_an_ordering_code_is_answered(text, name):
+    """The code's digits joined the type's (BAT85133): no record was of the type, and the message about its makers had none to name."""
+    typ, lo, hi, src = lookup(text, .1)["vf_V"]
+    assert lo <= typ <= hi and name in src and "AMBIGUOUS (maker)" in src
+    assert "AMBIGUOUS" not in lookup(name, .1)["vf_V"][3]
 
 
 @pytest.mark.parametrize("text, maker, is_his", [
