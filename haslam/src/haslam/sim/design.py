@@ -14,6 +14,7 @@ import re
 from dataclasses import dataclass, field
 
 from haslam.circuit import capacitors, values as V
+from haslam.intent import facts as F
 
 # ESL (H) and ESR (ohm) of a mounted ceramic chip capacitor by imperial size (E5: vendor curves of
 # X7R/X5R parts; the mounting loop is the extracted copper, not this)
@@ -62,7 +63,25 @@ def _kind(fp, brief_part):
     return None
 
 
-def build(board, brief=None):
+def build(board, brief=None, facts=None):
+    """The board's passives. facts: the operating facts (None: the board's own intent file). A part number stated there stands in
+    place of the board's, as in the brief (haslam.intent.facts.named), and its record gives the value that the text leaves out;
+    a stated DCR_ohm is the inductor's."""
+    facts = F.own_facts(board) if facts is None else F.facts_of(facts)
+    with F.named(board, facts):
+        return _build(board, brief, facts.get("parts") or {})
+
+
+def _value(kind, fp, read, stated):
+    """(C in F or L in H, its basis) by the value text, for a part with a stated number else by its record; (None, "")."""
+    v = read(fp.value or "")
+    if v is None and stated.get("mpn"):
+        from haslam.excite.generics import value_of
+        return value_of(kind, str(stated["mpn"]))
+    return v, f"value {fp.value or ''!r}"
+
+
+def _build(board, brief, stated):
     parts = (brief or {}).get("parts") or {}
     d = Design()
     for fp in board.footprints:
@@ -87,7 +106,7 @@ def build(board, brief=None):
                 continue
             d.parts.append(Part(fp.ref, "R", keys, max(v, 1e-6), basis=f"value {text!r}"))
         elif kind == "C":
-            v = V.capacitance(text)
+            v, basis = _value("capacitor", fp, V.capacitance, stated.get(fp.ref) or {})
             if v is None:
                 d.skipped[fp.ref] = f"capacitance unreadable from {text!r}"
                 continue
@@ -96,13 +115,16 @@ def build(board, brief=None):
                 esl, esr, why = ELEC_ESL, ELEC_ESR, "electrolytic prior"
             else:
                 esl, esr, why = CAP_ESL.get(pkg.size or "", 0.8e-9), CAP_ESR, f"ceramic {pkg.size or 'unknown size'} prior"
-            d.parts.append(Part(fp.ref, "C", keys, v, esr=esr, esl=esl, basis=f"value {text!r}; ESR/ESL {why} (E5)"))
+            d.parts.append(Part(fp.ref, "C", keys, v, esr=esr, esl=esl, basis=f"{basis}; ESR/ESL {why} (E5)"))
         elif kind == "L":
-            v = V.inductance(text)
+            said = stated.get(fp.ref) or {}
+            v, basis = _value("inductor", fp, V.inductance, said)
             if v is None:
                 d.skipped[fp.ref] = f"inductance unreadable from {text!r}"
                 continue
-            d.parts.append(Part(fp.ref, "L", keys, v, esr=0.05, basis=f"value {text!r}; DCR 50 mOhm prior (E5)"))
+            dcr = F.interval(said["DCR_ohm"], f"facts.parts.{fp.ref}.DCR_ohm")[0] if said.get("DCR_ohm") is not None else None
+            d.parts.append(Part(fp.ref, "L", keys, v, esr=dcr or 0.05,
+                                basis=f"{basis}; DCR " + (f"{dcr * 1e3:g} mOhm by the facts" if dcr else "50 mOhm prior (E5)")))
         else:
             d.parts.append(Part(fp.ref, "FB", keys, FERRITE_L, esr=FERRITE_R, basis="ferrite bead prior R + L (E5)"))
     return d

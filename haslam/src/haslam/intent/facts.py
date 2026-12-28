@@ -250,6 +250,11 @@ def named(board, facts):
             vars(fp).update(was)
 
 
+def own_facts(board):
+    """The facts of the board's own intent file, {} without one: what a reader that is given no facts goes by, as haslam.circuit.brief.build does."""
+    return facts_of(for_board(getattr(board, "path", None))[0])
+
+
 def _state(fp, number):
     """Write a stated part number into a footprint, from what its file says whatever was stated before; the part numbers that went, or None where
     the number is the board's own (identity.own), which changes nothing."""
