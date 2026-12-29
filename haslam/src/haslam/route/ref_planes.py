@@ -35,7 +35,8 @@ docs/topics/physics/fields-si-emi.md section 5):
    budgets spent (each rail routed as a track: its drop over its loads' supply tolerance; each signal that changes
    between a ground and a power plane: its return's dV over its receivers' noise margin). A plane takes a routing
    layer, and on a dense board the connections it costs outweigh the return paths it gives; no plane is taken only
-   when its lead is larger than the estimate's measured uncertainty (ROOM_SIGMA).
+   when its lead is larger than the estimate's measured uncertainty (ROOM_SIGMA), and a lead within it does not
+   excuse a plane that exceeds its budgets by more than another.
 3. Outer pours, after routing (`run`, finish part "planes"). On a two-layer board the reference pours both outer
    layers in the room the routing left (R27: the pour becomes the return plane where it is stitched and continuous),
    below every other zone; KiCad's fill keeps the clearances. It comes after routing: a pour drawn first is cut into
@@ -92,7 +93,7 @@ IO_STANDARDS = {
     1.2: (1.14, 1.26, 0.12, "JESD8-12 (V_OH 0.75 VDD/V_IH 0.65 VDD, V_IL 0.35 VDD/V_OL 0.25 VDD)"),
 }
 
-# routing_room's uncertainty on the difference of two estimates (no plane against the best plane configuration):
+# routing_room's uncertainty on the difference of two estimates (measured on no plane against the best plane configuration):
 # its error, actual minus estimated difference in open connections, scales as sqrt(sum of the two estimates)
 # (counting noise of the overflowing connections), with this factor: the median absolute standardised error over 79
 # plane-choice30-e1a2 runs (30 four-layer boards, route and joint-fixed, seeds 0-1, both estimates > 0) over the
@@ -563,6 +564,8 @@ def plane_choice(path, board, brief, gnd, free, mode="choose"):
       connections open than the best plane configuration by more than routing_room's uncertainty on that
       difference (ROOM_SIGMA x sqrt(sum of the two estimates)); a plane costs a routing layer but gives every
       signal its return, and an estimate's lead within its own error is no evidence the routing layer is needed.
+    Between plane configurations the same uncertainty holds: one that is estimated to leave more connections open, but
+    not by more than it, is taken when it exceeds its budgets by less. Budgets that are only spent do not count here.
     A budget's spend u = spend / budget; exceeded counts max(0, u - 1)."""
     drops, dwhy = rail_drops(path, board, brief)
     u_rail, heads = {}, {}
@@ -599,7 +602,13 @@ def plane_choice(path, board, brief, gnd, free, mode="choose"):
     if not score:
         return dict(planes=[], name="none"), dict(why=dwhy or "no candidate")
     planed = [k for k in score if k != "none"]
-    pick = min(planed, key=lambda k: (score[k], k != "gnd")) if planed else "none"
+    pick = "none"
+    if planed:
+        # an estimate's lead within its own error is no evidence against another plane that keeps more of its budgets
+        least = min(score[k][0] for k in planed)
+        near = [k for k in planed if score[k][0] - least <= ROOM_SIGMA * math.sqrt(score[k][0] + least)]
+        ex = min(score[k][1] for k in near)
+        pick = min((k for k in near if score[k][1] <= ex), key=lambda k: (score[k], k != "gnd"))
     lead = sigma = None
     if "none" in score and planed:
         # no plane only when it leads the best plane configuration by more than routing_room's uncertainty on a

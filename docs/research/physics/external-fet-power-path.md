@@ -98,8 +98,10 @@ Not settled: three seeds per arm on one board show the width gain, not whether c
   - Cost, 59 pairs, one judge: nets over their heat limit 300 with `width_drop=1`, 326 with 0 (main 307, on 561 of the same nets); over their drop limit 100 and 105 (main 109); copper loss 338 and 388 W (main 388). These sums use the width gate's currents, three times the planned ones.
   - Burnt connections left: main 73, `width_drop=1` 15, 0 22.
   - Part of the gain is work: heavy copper first routes a board once more, and main does not.
-  - Worse with it: one board at seed 1, 2 → 14 open (that run was cut short); its cause is not traced.
+  - Worse with it: one board at seed 1, 2 → 14 open. Not the widths: see the plane choice below.
 - **Heavy copper first keeps the net classes' clearance.** It lifted only the wiring nearer than the board's own minimum, so signals between that and the class clearance stayed and failed the check (2 and 11 errors on two of the boards above). It now asks the routers' pair rule, holes and custom rules included.
+- **A power plane is chosen by budgets where the congestion estimate cannot tell** (`route/ref_planes.py` `plane_choice`). On a board with 13 motor drivers the second plane went to the 12 V rail (6 pads) and not to 1.8 V (62 pads), because an estimate said 0 connections would stay open instead of 1 or 2, while 1.8 V as tracks exceeded its drop budget six times. The first route then left 21-28 connections open; on the start where 1.8 V got the plane, none. The estimate's measured uncertainty, already used against "no plane", now holds between planes too, but only to avoid an exceeded budget.
+- **A net tied to ground by 1 Ω or less is no supply** (`circuit/roles.py` `_rails`), even if its symbol types the pin as a power output. A stepper driver's sense pin was read as a 5 V rail: 50 A in each of five 0.1 Ω resistors, 250 A in the ground net, and burnt tracks that are none.
 
 The width gate and the copper search still cool every track like a 5 mm strip, so the rise they give for a 0.25 mm track is about five times too high. The burnt check does not use that film.
 

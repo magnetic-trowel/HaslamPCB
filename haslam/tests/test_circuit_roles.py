@@ -150,6 +150,16 @@ def test_kelvin_sense_line_named_after_a_rail_is_not_a_rail():
     assert r.parts['R1'].role == 'shunt'
 
 
+@pytest.mark.parametrize("ohm, rail", [("0R1", False), ("10k", True)])
+def test_a_sense_pin_typed_power_out_is_no_supply(ohm, rail):
+    """A motor driver's SENSE pin, held to ground by its resistor; a pull-down on the same pin decides nothing."""
+    parts = [IC('U1', 'A4982SLPTR', 'Package_SO:TSSOP-24', [('17', 'SENSE1', 'Net-(U1-S1)', 'power_out'), ('2', 'GND', 'GND', 'power_in'),
+                                                           ('16', 'VBB1', 'VM', 'power_in')]),
+             R('R1', ohm, 'Net-(U1-S1)', 'GND'), C('C1', '100nF', 'VM', 'GND')]
+    _, roles = roles_of(parts)
+    assert ('Net-(U1-S1)' in roles.rails) == rail
+
+
 def test_two_pin_supply_net_is_a_rail():
     """A rail with one load and one cap is still a rail (suite run: rejected for having two pads)."""
     parts = [IC('U1', 'BME280', 'Package_LGA:Bosch_LGA-8', [('1', 'GND', 'GND', 'power_in'), ('8', 'VDD', 'Net-(U1-VDD)', 'power_in')]),

@@ -2467,6 +2467,18 @@ POWER_SUBS = ('regulator_linear', 'regulator_switching', 'regulator_module', 'pm
 SENSE_NAME = rx(r'SENSE|SNS|KELVIN|(^|[^A-Z])K(ELV)?$|_MON$|MONITOR|MEAS|_DIV$|DIVIDER|_ADC$|ADC_|_FB$|^FB_|VFB|_REF$|REF_')
 
 
+def _low_ohm(nl, roles, ref):
+    """Whether ref is a resistor of at most 1 Ohm, a current's path and no signal's."""
+    ohm = V.resistance(nl.parts[ref].value) if roles.parts[ref].kind == 'resistor' else None
+    return ohm is not None and ohm <= 1.0
+
+
+def _to_ground(nl, roles, net, ref, grounds):
+    """Whether the fitted part ref ties `net` to ground through at most 1 Ohm."""
+    part = nl.parts[ref]
+    return not part.dnp and bool(nl.two_nets(part)) and _low_ohm(nl, roles, ref) and nl.other_net(part, net) in grounds
+
+
 def _rails(nl: Netlist, roles: Roles):
     g = set(roles.grounds)
 
@@ -2512,6 +2524,10 @@ def _rails(nl: Netlist, roles: Roles):
         # a power_out pin makes a source only on an IC or module: library symbols of connectors, fuses
         # and resistors carry power_out pins too (suite run, docs/topics/physics/suite-physics-results.md)
         p_out = [p for p in pins if p.ptype == 'power_out' and roles.sem(p) == 'supply_out' and roles.parts[p.ref].kind in ('ic', 'module')]
+        # nor is one held to ground by a sense resistor a supply (a motor driver's SENSE pin, typed power_out): a rail at
+        # any voltage would drive amps into it. The DC plan put 5 V across 0.1 Ohm, 50 A, on five such pins of one board
+        if p_out and any(_to_ground(nl, roles, net, p.ref, g) for p in pins):
+            p_out = []
         diff_in = [p for p in pins if roles.sem(p) == 'analog' and DIFF_IN_PIN.match(p.fn)]
         p_in = [p for p in pins if p.ptype == 'power_in' and roles.sem(p) == 'supply' and
                 roles.parts[p.ref].kind in ('ic', 'module', 'oscillator', 'led', 'crystal')]
@@ -2677,8 +2693,7 @@ def _rails_behind(nl: Netlist, roles: Roles):
     nothing but larger resistors, capacitors and an amplifier's inputs carries no current: a damping resistor, or a misread
     value ('3.3m' for 3.3 Mohm)."""
     def low_ohm(ref):
-        ohm = V.resistance(nl.parts[ref].value) if roles.parts[ref].kind == 'resistor' else None
-        return ohm is not None and ohm <= 1.0
+        return _low_ohm(nl, roles, ref)
 
     def drawn(net, but, up):
         for p in nl.nets[net].pins:
