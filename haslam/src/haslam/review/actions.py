@@ -5,6 +5,8 @@ from .frontier import compare
 
 
 def _manufacturing(report, out):
+    from .dc_paths import notice
+    notice(report, out)
     if evidence := report.get("teardrops"):
         out["teardrops"] = {key: evidence[key] for key in
                             ("enabled_items", "generated_zones", "generated_with_fill", "action")}
@@ -20,7 +22,7 @@ def compact(report, limit=5):
         row = {k:v for k,v in item.items() if k in {
             "id","kind","net","request","error","unavailable","warnings","drop_V","loss_W","rise_K",
             "mutual_nH","drive_area_mm2","drive_resistance_ohm","uncovered_mm","change","conditional",
-            "sense_V","positive","negative","pulse_W","charge_W","switching_W","node_pF",
+            "sense_V","positive","negative","pulse_W","charge_W","switching_W","node_pF","peak_board_C","peak_rise_K",
             "nets","layer","xy_mm","sign_reversal","transitions","attribution_errors",
             "reference","projected_mm","shared_ohm","shared_V","magnetic_V","experiment","delta_W",
             "delta_V","delta_K","loss_direction","worst_sink","highest_exclusive_loss_track",
@@ -64,6 +66,8 @@ def compact(report, limit=5):
                trials=take(trials), trial_count=len(trials), fill_status=summary["fill_status"],
                coverage="Screen only. Confirm intent, reroute, refill and verify. Retrieve omitted evidence by ID.")
     out["next_experiment"] = summary["next_experiment"]
+    if "fill_precision" in summary:
+        out["fill_precision"] = summary["fill_precision"]
     _switching(report,out)
     _manufacturing(report, out)
     if "contact_limits" in summary:
@@ -85,6 +89,9 @@ def compact(report, limit=5):
     if "guide" in report:
         from .assist import brief
         out["guide"]=brief(report["guide"],detail=report["guide"]["detail"],limit=limit)
+        if report["guide"]["detail"]=="rails":
+            from .layout_feedback import feedback
+            out["replan"]=feedback(report,limit)
         if "assist" in report:
             from .assist import preview
             out["assist"]=preview(report,limit)
@@ -132,6 +139,17 @@ def _switching(report, out):
                                   "drive, corners and stack. Excludes device losses and package impedance.")
 
 
+def _polarity_only(problems):
+    from .summary import mesh_stalled
+    for item in problems:
+        fine = item.get("refinement",{})
+        if (item.get("kind") not in ("sense","loops") or not fine.get("sign_reversal")
+                or mesh_stalled(fine) or "error" in fine or "error" in item
+                or item.get("change") or item.get("unverified_links") or item.get("unavailable")):
+            return False
+    return bool(problems)
+
+
 def next_step(report):
     """One specific next step. Expand the same report for details or alternatives."""
     s = present(report, limit=0)
@@ -142,6 +160,8 @@ def next_step(report):
     _manufacturing(report, out)
     from .spokes import notice
     notice(report,out)
+    if "fill_precision" in s:
+        out["fill_precision"] = s["fill_precision"]
     if screening := report.get("assist",{}).get("preflight"):
         out["original_request"] = dict(
             conflict_count=screening["conflict_count"], advisory_count=screening["advisory_count"],
@@ -164,6 +184,9 @@ def next_step(report):
                 failures.append(dict(section=section, key=key, mesh="fine", error=row["refinement"]["error"]))
     if failures:
         out.update(blocked_measurements=failures[:3], blocked_count=len(failures))
+    if thermal := report.get("checks",{}).get("heat"):
+        from .heat import notice as heat_notice
+        out["board_heat"] = heat_notice(thermal["board"])
     if probes := report.get("checks",{}).get("sense"):
         out["sense"] = dict(list(probes.items())[:3])
         if len(probes)>3:
@@ -200,6 +223,8 @@ def next_step(report):
     if conflicts:
         return dict(out,step="Resolve fixed geometry and access before routing.",
                     witness=conflicts[0],conflicts=len(conflicts))
+    if "circuit_review" in out:
+        return dict(out, step=out["circuit_review"]["first"]["question"])
     if report.get("change",{}).get("design_changed"):
         return dict(out, step="Check the changed design before comparing physical results.")
     from .neighbors import direct
@@ -225,7 +250,15 @@ def next_step(report):
     if any(k!="saved_unverified" for k in s["fill_status"]):
         return dict(out, step="Resolve absent or unsupported zone fills in the editor and repeat.")
     problems = [r for r in s["findings"] if needs_review(r)]
-    if problems:
+    # A polarity flip makes a comparison unresolved. It cannot invalidate a
+    # separately solved DC rail. Permit a reversible test on a copy, never
+    # remove the polarity witness or relax the final portfolio gate.
+    exploratory = (not failures and "assist" in report and "guide" in report
+                   and not report.get("intent_conflicts") and _polarity_only(problems))
+    if exploratory:
+        out.update(witness=problems[0], problems=len(problems), experimental=True,
+                   unresolved_axes=[dict(section=r["kind"],name=r["request"]) for r in problems])
+    if problems and not exploratory:
         step = ("Verify loop order and links between components before using these estimates."
                 if problems[0].get("unverified_links") else
                 "Resolve missing inputs or numerical uncertainty before comparing changes.")
@@ -288,6 +321,8 @@ def next_step(report):
         return out
     from .assist import preview
     a=preview(report,1)
+    if a.get("copper_choices"):
+        out["copper_choices"]=a["copper_choices"]
     if a["warnings"] or a.get("errors"):
         out["cautions"]=a["warnings"][:2]
         if a.get("errors"):
@@ -323,6 +358,9 @@ def next_step(report):
                step="Confirm roles and locks. Try this ID on a copy. Refill, run native checks and compare loss, drop, returns, coupling and assembly.")
     if "switching" in out:
         next_costs(report,out)
+    if exploratory:
+        out["step"] = ("Polarity changed with mesh refinement. Use the ID only as a separate experiment. "
+                       "Check the signed ranges and refine before selecting any layout.")
     return out
 
 

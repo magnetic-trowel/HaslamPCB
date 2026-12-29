@@ -23,10 +23,11 @@ from haslam.route.arcs import track_coords
 from . import __version__, access_guard, assist
 from .__main__ import _design
 from .dc import Snapshot
-from .distribute import _ZONE_GAP, _ZONE_WEB
+from .distribute import _ZONE_WEB
 from .edits import _via_screen
 from .guide import Space
 from .probe import _clearance
+from .refine import _pour_clearance
 from .summary import digest
 
 
@@ -171,9 +172,10 @@ def _geometry(geometry, live, editable, compact, priority):
         if not isinstance(rows, list):
             raise ValueError("expected geometry arrays")
         for item in rows:
-            explicit = kind == "pours" and isinstance(item,dict) and item.get("board_clearance") is True
-            if not isinstance(item, dict) or item.keys() != (keys | {"board_clearance"} if explicit else keys):
+            if not isinstance(item, dict) or (kind != "pours" and item.keys() != keys):
                 raise ValueError(f"invalid {kind} fields")
+            if kind == "pours":
+                gap = _pour_clearance(live.board,item)
             n = item["net"]
             if not isinstance(n, str) or n not in editable or not n.isprintable():
                 raise ValueError("unknown or protected geometry net")
@@ -205,9 +207,6 @@ def _geometry(geometry, live, editable, compact, priority):
                 priority += 1
                 if not 0 < priority < 2**31:
                     raise ValueError("invalid zone priority")
-                gap = _clearance(live.board,n) if explicit else _ZONE_GAP
-                if explicit and (not math.isfinite(gap) or gap <= 0):
-                    raise ValueError("missing board clearance for the requested pour")
                 text = W.zone_sexpr(n, layer, [ring], "", priority=priority,
                                     clearance=gap, min_thickness=_ZONE_WEB, connect="solid")
                 yield kind, text, None
@@ -237,13 +236,13 @@ def protected_zone_conflicts(snapshot, edit, protected):
         return []
     changed = set()
 
-    def near(net, layer, geom, radius=0., *, drill=0., pour=False):
+    def near(net, layer, geom, radius=0., *, drill=0., pour_gap=0.):
         for z,metal in planes.get(layer,()):
             if z.net in changed or z.net == net:
                 continue
-            gap = max(z.clearance,_clearance(b,z.net),_clearance(b,net),_ZONE_GAP if pour else 0.)
+            gap = max(z.clearance,_clearance(b,z.net),_clearance(b,net),pour_gap)
             margin = max(radius+gap, drill/2+b.rules.hole_clearance if drill else 0.)
-            for g in ([z.outline] if pour else metal):
+            for g in ([z.outline] if pour_gap else metal):
                 distance = g.distance(geom)
                 if distance <= radius or distance+1/_GRID < margin:
                     changed.add(z.net)
@@ -267,7 +266,7 @@ def _visit_edit(snapshot, edit, layers, near):
         for layer in layers:
             near(v["net"],layer,sh.Point(_point(v["at"])),_mm(v["size"])/2,drill=_mm(v["drill"]))
     for p in geometry.get("pours", ()):
-        near(p["net"],p["layer"],sh.Polygon(_polygon(p["ring"])),pour=True)
+        near(p["net"],p["layer"],sh.Polygon(_polygon(p["ring"])),pour_gap=_pour_clearance(b,p))
 
 
 def access_conflicts(snapshot, edit, regions):
@@ -279,9 +278,9 @@ def access_conflicts(snapshot, edit, regions):
     """
     blocked = set()
 
-    def near(net, layer, geom, radius=0., *, drill=0., pour=False):
+    def near(net, layer, geom, radius=0., *, drill=0., pour_gap=0.):
         for name, area in regions.get(layer, ()):
-            if (geom.intersection(area).area > 0 if pour else geom.distance(area) < radius):
+            if (geom.intersection(area).area > 0 if pour_gap else geom.distance(area) < radius):
                 blocked.add(f"{name} {layer} {net}")
 
     if regions:
@@ -450,6 +449,9 @@ def stage(snapshot, report, key, destination):
     intent = access_guard.bound_intent(report)
     access_guard.require(live, intent)
     request = handoff["trial"]["edit"]
+    if handoff["trial"].get("kind")=="contact-layers" or handoff["trial"].get("source")=="contact-layers":
+        from . import copper_layers
+        copper_layers.replay(live,report,handoff)
     screening,remove = live,{}
     if handoff["trial"].get("kind")=="branch-path":
         from . import branch_path
@@ -511,6 +513,8 @@ def stage(snapshot, report, key, destination):
                 board_sha256=hashes["board.kicad_pcb"], parent_sha256=handoff["board_sha256"],
                 parent_fill_inputs_sha256=handoff["fill_inputs_sha256"], loads_sha256=handoff["loads_sha256"],
                 files=hashes, counts=dict(counts), refilled=False, protected_nets=sorted(protected), routes=routes,
+                context=realization.context(live.board,
+                    {"film":report.get("assumptions",{}).get("effective_film_W_m2K")},bound=handoff),
                 pending=["Refill all zones and compare protected fills with the original in the native editor.",
                          "Check connectivity, native DRC, masks, assembly and actual electrical performance."])
     if live.saved.teardrops:

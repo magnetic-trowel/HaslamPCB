@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Paired replay. Track all samples, even if a mesh budget stalls refinement."""
-from .frontier import compare, _dominates
+from .frontier import axis_row, compare, _dominates
 from .summary import digest, read_json
 import math
 
@@ -25,6 +25,10 @@ def _sample(row, metric):
     value = row.get(metric)
     if type(value) in (float, int) and math.isfinite(value):
         sample["value"] = value
+        if metric in row.get("kernel_intervals",{}):
+            sample["kernel_interval"] = row["kernel_intervals"][metric]
+        if metric in row.get("grid_check",{}):
+            sample["grid_check"] = row["grid_check"][metric]
     else:
         sample.setdefault("error", "missing or invalid sample")
     for path in ("drive", "receiver"):
@@ -60,8 +64,7 @@ def replay(keys, evaluate, axes, *, pitch=.125, attempts=4):
                 raise ValueError("changed geometry or operating assumptions during replay")
             trace[key] = dict(board_sha256=report["board_sha256"], samples=[])
             for i, (section, name, metric) in enumerate(axes):
-                row = (report["results"] if section == "results"
-                       else report.get("checks", {}).get(section, {})).get(name, {})
+                row = axis_row(report,section,name,metric)
                 values = samples.setdefault((key, i), [])
                 pair = [_sample(row, metric)]
                 if section != "returns":
@@ -72,6 +75,9 @@ def replay(keys, evaluate, axes, *, pitch=.125, attempts=4):
                         raise ValueError(f"{key} inconsistent replay pitch on {name}")
                     if "value" in sample:
                         values.append(sample["value"])
+                        values.extend(sample.get("kernel_interval",()))
+                        if "grid_check" in sample:
+                            values.append(sample["grid_check"])
                 if values and min(values) < 0 < max(values):
                     blocked[key] = "sign reversal across samples"
         history.append(dict(pitch_mm=h, unresolved={**rank["unresolved"], **blocked}, trace=trace))
@@ -88,6 +94,7 @@ def replay(keys, evaluate, axes, *, pitch=.125, attempts=4):
                 row["ranges"][i] = [min(v), max(v)]
         for key, row in group.items():
             row["dominated_by"] = [k for k, other in group.items() if k != key and
+                                   not (other.get("fill_precision") or row.get("fill_precision")) and
                                    _dominates(other["ranges"], row["ranges"])]
     return dict(history=history, ranking=rank, choices=_present(rank),
                 scope="Observed sample ranges only. Signed trace follows axis order, coarse then fine. "
@@ -111,6 +118,7 @@ def confirm(snapshot,report,row,loads,checks,pitch,film):
         return
     axes = row["samples"]
     extra = row["confirmation"] = dict(requested_mm=[pitch,pitch/2,h],repeated=[],limited_loops={})
+    refined = {}
     for name,injection in loads.items():
         prior = report["results"][name]["refinement"]
         sample = snapshot.solve(name,injection,pitch=h,film=film)
@@ -126,6 +134,13 @@ def confirm(snapshot,report,row,loads,checks,pitch,film):
         if sample["sample_count"]<=prior["sample_count"]:
             row["issues"].append("finer mesh did not resolve more elements on "+name)
             continue
+        if name in getattr(snapshot,"grid_variants",{}):
+            from .fill_precision import measure
+            sample["grid_check"]=measure(snapshot,name,injection,h,film)
+            for metric in ("loss_W","drop_V","rise_K"):
+                if metric in sample["grid_check"]:
+                    row.setdefault("grid_samples",{}).setdefault(metric+"/"+name,[]).append(sample["grid_check"][metric])
+        refined[name]=sample
         for label,spec in row.get("sense",{}).items():
             if spec["net"]!=name:
                 continue
@@ -153,7 +168,12 @@ def confirm(snapshot,report,row,loads,checks,pitch,film):
         # For a repeated rail the previous value is on exactly the same mesh.
         axes["probe_W"].append(math.fsum(axes["loss_W/"+n][-1] for n in loads))
         axes["max_drop_V"].append(max(axes["drop_V/"+n][-1] for n in loads))
+        from .crowding import attach
+        attach(row,report["results"],refined)
     if not checks.get("loops"):
+        if "heat" in checks and not row["issues"]:
+            from .heat import confirm as check_heat
+            check_heat(snapshot,report,row,checks["heat"],{},h)
         return
     from .switching import drives as ac_drives
     drives = ac_drives(checks.get("switching",{}))
@@ -176,15 +196,21 @@ def confirm(snapshot,report,row,loads,checks,pitch,film):
                 row["issues"].append("invalid finer sample on "+key)
                 continue
             axes[key].append(abs(v))
+            if m in fine.get("kernel_intervals",{}):
+                row.setdefault("grid_samples",{}).setdefault(key,[]).extend(map(abs,fine["kernel_intervals"][m]))
             if key in row["signed"]:
                 values = row["signed"][key]
                 values.append(v)
                 reversed_sign |= min(values)<0<max(values)
         if reversed_sign:
             row["issues"].append("coupling polarity reversed on "+name)
+    cases = {}
     if "switching" in checks and not row["issues"]:
         from .switching import extend
-        extend(snapshot, report, row, checks, readings)
+        cases = extend(snapshot, report, row, checks, readings)
+    if "heat" in checks and not row["issues"]:
+        from .heat import confirm as check_heat
+        check_heat(snapshot,report,row,checks["heat"],cases,h)
 
 
 def load(path, *, refine=False):
@@ -219,8 +245,12 @@ def load(path, *, refine=False):
     def open_board(key):
         item = session.snapshot(path.parent/Path(files[key]))
         if key in routes:
-            from .realization import require
-            require(item.board, routes[key])
+            from . import realization
+            row = routes[key]
+            if isinstance(row,dict) and row.get("schema")==realization.SCHEMA:
+                realization.require(item.board,row)
+            else:
+                realization.verify(item.board,row,loads=loads,checks=checks,intent=request,film=spec.get("film"))
         return item
 
     if "baseline" in spec:

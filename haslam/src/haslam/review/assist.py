@@ -72,7 +72,10 @@ def netlist(report):
     data = report["inspect"]
     parts = [[p["ref"], p["value"], [[k["pin"], k["net"], k["function"]]
              for k in p["pads"] if k["net"]]] for p in data["parts"] if p["pads"]]
-    return dict(schema="haslam.review.netlist/1", board_sha256=report["board_sha256"],
+    from .dc_paths import notice
+    circuit = {}
+    notice(report, circuit)
+    return dict(schema="haslam.review.netlist/1", board_sha256=report["board_sha256"], **circuit,
                 columns=["reference","value",["number","net","function"]],
                 parts=parts, locked=data["overview"]["locked"], warnings=data["survey"]["warnings"],
                 **handoff(data["survey"]),
@@ -120,6 +123,8 @@ def intent(snapshot, loads, checks):
     result = dict(preserve_nets=sorted(set(fixed)), compact_nets=sorted(set(compact)),
                   hypotheses=hypotheses, compact_declared="compact_nets" in checks,
                   checks_sha256=digest(checks))
+    if "layer_trials" in checks:
+        result["layer_trials_sha256"] = digest(checks["layer_trials"])
     if "parts" in checks:
         result["parts_sha256"] = digest(checks["parts"])
     nodes = checks.get("switching",{}).get("nodes",{})
@@ -274,13 +279,16 @@ def _build(snapshot,report,loads,policy,*,pitch,edit,automatic,loops):
                 except (ValueError,OverflowError,sh.errors.GEOSException) as exc:
                     response["skipped"]["switch_area"] = str(exc)
         blend = []
+        # These are the independent RMS modes of this exact, unedited
+        # parent. Do not carry them across requests or into child solves.
+        drive_rows = {}
         if report.get("checks",{}).get("switching"):
             from . import commutate
             import shapely as sh
             try:
                 request = supplied[0]["edit"] if supplied else None
                 for trial in commutate.propose(snapshot,report,loads,policy,pitch,skipped=response["skipped"],
-                                               proposal=request):
+                                               proposal=request,drive_rows=drive_rows):
                     add(trial["kind"],trial["edit"],**{k:v for k,v in trial.items() if k not in ("kind","edit")})
             except (ValueError, ArithmeticError, sh.errors.GEOSException) as exc:
                 response["skipped"]["pulse"] = str(exc)
@@ -315,6 +323,32 @@ def _build(snapshot,report,loads,policy,*,pitch,edit,automatic,loops):
         reserve = next((i for i,v in enumerate(menu) if v.get("thermal_reserve")),None)
         if reserve is not None and reserve>2:
             menu.insert(2,menu.pop(reserve))
+        # Screen new transfer paths on a copy of each parent. Retain the
+        # ordinary branch as a control. Report unavailable evidence.
+        if menu:
+            import shapely as sh
+            from . import copper_hybrid
+            try:
+                for item in copper_hybrid.propose(snapshot, report, loads, policy, pitch,
+                                                  variants=tuple(menu), edit=edit, drive_rows=drive_rows, loops=loops,
+                                                  skipped=response["skipped"]):
+                    add(**item)
+                menu[:] = copper_hybrid.prioritize(menu)
+            except (ValueError, ArithmeticError, sh.errors.GEOSException) as exc:
+                response["skipped"]["transfer"] = str(exc)
+                response["warnings"].append("Parallel copper screen unavailable. " + str(exc))
+        if "layer_trials_sha256" in policy:
+            import shapely as sh
+            from . import copper_layers
+            try:
+                trial = copper_layers.propose(snapshot,report,loads,policy,pitch,
+                                              variants=tuple(menu),drive_rows=drive_rows)
+                count = len(menu)
+                add(**trial)
+                if len(menu)==count:
+                    response["skipped"].setdefault("contact-layers","Duplicates an earlier proposal.")
+            except (ValueError, ArithmeticError, sh.errors.GEOSException) as exc:
+                response["skipped"]["contact-layers"] = str(exc)
     return response
 
 
@@ -354,22 +388,99 @@ def _estimate(report, item):
     return info
 
 
+def preserves_projection(projection,child):
+    """Verify retained operations only. New metal can still change a refill."""
+    from collections import Counter
+    if not projection or not child or projection.get("remove") or child.get("remove"):
+        return False
+    for key in ("tracks","width"):
+        if any(child.get(key,{}).get(k)!=w for k,w in projection.get(key,{}).items()):
+            return False
+    if projection.get("width") and child.get("tracks",{}).keys()-projection.get("tracks",{}).keys():
+        # A new per-track override could supersede a projected net width.
+        return False
+    before = projection.get("geometry",{})
+    after = child.get("geometry",{})
+    for key in ("tracks","vias"):
+        if Counter(map(digest,before.get(key,())))-Counter(map(digest,after.get(key,()))):
+            return False
+    # Pour order is a physical priority. Extra rings may only follow the originals.
+    rings = before.get("pours",[])
+    if after.get("pours",[])[:len(rings)]!=rings:
+        return False
+    return bool(projection.get("width") or projection.get("tracks") or rings
+                or before.get("tracks") or before.get("vias"))
+
+
+def _choices(rows):
+    """Small stable handles even when a preview omits most alternatives."""
+    choices = {}
+    for name, available in (
+        ("reference", lambda r:"reference_forecast" in r),
+        ("compact", lambda r:r.get("source")=="contact-compact"),
+        ("designer", lambda r:r["kind"]=="projected"),
+        ("designer_child", lambda r:r["origin"]=="derived"),
+    ):
+        first = next((r for r in rows if available(r)),None)
+        if name=="designer_child":
+            first = next((r for r in rows if r.get("relation")=="preserves_projection"),first)
+        handle = choices[name] = dict(available=first is not None)
+        if first is not None:
+            handle.update({k:first[k] for k in ("id","slot","origin","parent_id","relation") if k in first})
+            if "reference_forecast" in first:
+                handle["method"] = first["reference_forecast"]["method"]
+    return choices
+
+
 def options(report):
     """Small trial table for deciding whether to explore another branch."""
     data = report.get("assist")
     if not data:
         raise ValueError("a trial list requires a saved --assist or --edit report")
     compact = set(data["policy"]["compact_nets"])
+    balance = {v["parent_edit_sha256"]:v for v in data["variants"] if v.get("source")=="contact-reflow"}
+    contrasts = {v["parent_edit_sha256"]:v for v in data["variants"] if v.get("source")=="contact-compact"}
+    supplied = data.get("projection",{}).get("edit_sha256")
+    variants = [(digest(v["edit"]),v) for v in data["variants"]]
+    parents = {key:v["id"] for key,v in variants}
+    projections = {key:v["edit"] for key,v in variants if v["kind"]=="projected"}
     rows = []
-    for item in data["variants"]:
+    for slot,(edit_key,item) in enumerate(variants,1):
         if _identity(report,data["policy"],item)!=item["id"]:
             raise ValueError("changed trial")
-        row = dict(id=item["id"],kind=item["kind"],counts=_counts(item["edit"]))
+        origin = "automatic"
+        if item["kind"]=="projected":
+            origin = "designer" if edit_key==supplied else "projected"
+        elif item.get("designer_edit") or item.get("corridors_from_edit"):
+            origin = "derived"
+        row = dict(id=item["id"],kind=item["kind"],slot=slot,origin=origin,counts=_counts(item["edit"]))
+        if origin=="derived":
+            prior = projections.get(item.get("parent_edit_sha256"))
+            exact = item.get("designer_edit") and preserves_projection(prior,item["edit"])
+            row["relation"] = "preserves_projection" if exact else "inspired_by_projection"
+        if parent:=parents.get(item.get("parent_edit_sha256")):
+            row["parent_id"] = parent
         if "transition_array" in item:
             row["additional_drills"] = item["transition_array"]
-        for key in ("thermal_reserve","pulse_allocation","pulse_corridor"):
+        for key in ("thermal_reserve","pulse_allocation","pulse_corridor",
+                    "source","parent_edit_sha256","contact_screen_W","designer_edit","added_corridors",
+                    "estimated_copper_rise_K","estimated_reflow","reflow_targets",
+                    "switch_trade","switch_forecast","reference_forecast","layer_forecast"):
             if key in item:
                 row[key] = item[key]
+        if contrasts and (other:=contrasts.get(edit_key)):
+            detail = other["switch_trade"]
+            row["compact_alternative"] = dict(id=other["id"],net=detail["node"],
+                                              added_mm2=_sig(detail["added_mm2"]),
+                                              full_added_mm2=_sig(detail["full_added_mm2"]))
+        if balance and (other:=balance.get(edit_key)):
+            row["reflow_alternative"] = dict(id=other["id"],**other["estimated_reflow"]["after"])
+            if "estimated_layout_W" in other and "estimated_layout_W" in item:
+                change = (other["estimated_layout_W"]-item["estimated_layout_W"])*1.e6
+                row["reflow_alternative"]["layout_change_uW"] = float(f"{change:.6g}")
+            elif "estimated_delta_W" in other and "estimated_delta_W" in item:
+                change = sum(other["estimated_delta_W"].values())-sum(item["estimated_delta_W"].values())
+                row["reflow_alternative"]["probe_change_uW"] = float(f"{change*1.e6:.6g}")
         if "corridors_from_edit" in item:
             row["corridors_from_edit"] = item["corridors_from_edit"]
         additions = item["edit"].get("geometry",{})
@@ -393,7 +504,18 @@ def options(report):
             row["exposed_planes"] = item["exposed_planes"]
         row.update(_estimate(report,item))
         rows.append(row)
+    choices = _choices(rows)
+    if "layer_trials_sha256" in data["policy"]:
+        first = next((r for r in rows if r.get("source")=="contact-layers"),None)
+        handle = choices["layers"] = dict(experimental=True,available=first is not None)
+        if first is not None:
+            handle.update({k:first[k] for k in ("id","slot","origin","parent_id","additional_drills") if k in first})
+            handle.update({k:first["layer_forecast"][k] for k in ("plane_displacement_mm2","risk")})
+        else:
+            skipped = data["skipped"]
+            handle["reason"] = skipped.get("contact-layers",skipped.get("all","Run automatic assistance for this option."))
     return dict(schema="haslam.review.options/1",board_sha256=report["board_sha256"],trials=rows,
+                copper_choices=choices,
                 scope="One parent. Provisional sheet estimates before native refill. Missing figures are unknown. "
                       "Recheck return planes, loops, drop, coupling, land balance and DRC on each realized board.")
 
@@ -408,7 +530,9 @@ def preview(report, limit=5):
     if "projection" in data:
         changes = data["projection"]["changes"]
         out.update(adjustments=changes[:limit or None], adjustment_count=len(changes))
-    rows = options(report)["trials"]
+    menu = options(report)
+    out["copper_choices"] = menu["copper_choices"]
+    rows = menu["trials"]
     if rows and data["variants"][0].get("nets"):
         rows[0]["nets"] = data["variants"][0]["nets"]
     if rows and rows[0].get("compact_additions"):

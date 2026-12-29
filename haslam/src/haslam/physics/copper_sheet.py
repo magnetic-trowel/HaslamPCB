@@ -26,6 +26,10 @@ class Unsupported(ValueError):
     pass
 
 
+class ConditioningError(Unsupported):
+    """A geometric solve failed the algebraic checks. No result is usable."""
+
+
 class OpenCircuit(ValueError):
     pass
 
@@ -92,12 +96,21 @@ def _axis(start, stop, pitch, features):
 
 
 @lru_cache(maxsize=16)
-def _triangles(poly, pitch, adaptive=False):
+def _triangles(poly, pitch, adaptive=False, grid=None):
     """Clip to a common grid before triangulation so narrow features survive."""
     if not hasattr(sh, "constrained_delaunay_triangles") or sh.geos_version < (3, 10):
         raise Unsupported("requires Shapely >=2.1 with GEOS >=3.10")
     x, y, u, v = poly.bounds
-    pitch = max(pitch, math.sqrt((u - x) * (v - y) / 12000), (u - x) / 12000, (v - y) / 12000)
+    cells = 12000
+    if grid:
+        # Interactive sheets may use a bounded reserve. Beyond the regular
+        # budget, doubling requested linear resolution doubles cell work
+        # until the reserve is spent. Retain the hard mesh limits below.
+        # Repeated grids are still reported by the caller, never compared.
+        demand = max(math.sqrt(u-x)*math.sqrt(v-y)/pitch,
+                     math.sqrt((u-x)/pitch), math.sqrt((v-y)/pitch))
+        cells = max(cells, min(2*cells, math.sqrt(cells)*demand))
+    pitch = max(pitch, math.sqrt((u - x) * (v - y) / cells), (u - x) / cells, (v - y) / cells)
     # A tensor grid keeps shared edges conforming. Bound the fully split
     # mesh by the same cell budget as the uniform solver.
     if adaptive:
@@ -105,6 +118,11 @@ def _triangles(poly, pitch, adaptive=False):
         fx, fy = sh.get_coordinates(poly).T
     else:
         fx = fy = None
+    if grid == "shifted":
+        # Offset only the slicing grid. The exact domain and contacts stay
+        # fixed. Include the complete first strip, including negative X/Y.
+        x -= pitch / 2
+        y -= pitch / 2
     left, right = _axis(x, u, pitch, fx)
     bottom, top = _axis(y, v, pitch, fy)
     cells = sh.box(left, bottom[:, None], right, top[:, None]).ravel()
@@ -123,7 +141,7 @@ def _triangles(poly, pitch, adaptive=False):
     ).round(7)
 
 
-def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pitch=0.25, z=None, *, electrical_only=False, adaptive=False, loss_map=False, projection=False):
+def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pitch=0.25, z=None, *, electrical_only=False, adaptive=False, loss_map=False, projection=False, grid=None):
     """Unit RMS response. films is layer -> heat loss W/(mm² K), z in mm."""
     if loss_map and not electrical_only and (loss_map not in _REVIEW_MAPS or hz):
         raise ValueError("loss_map requires electrical_only")
@@ -166,7 +184,13 @@ def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pi
     # A uniform sheet scales exactly with resistivity. Cache only scalar diagnostics.
     uniform = not vs and len({p[1] for p in props}) == 1
     ratio = factor(hz, props[0][1]) if uniform else 1.0
-    r = _solve(ts, fs, vs, ps, flow, props, board_h, 0 if uniform else hz, pitch, electrical_only, adaptive, loss_map).copy()
+    if grid not in (None,"reserve","shifted"):
+        raise ValueError("unsupported sheet grid")
+    # Uniform-thickness AC may reuse DC fields with a scalar correction.
+    # Never infer unloaded DC branches for such a physical AC request.
+    dc_ports = hz==0 and (loss_map in _REVIEW_MAPS or loss_map=="closed")
+    r = _solve(ts, fs, vs, ps, flow, props, board_h, 0 if uniform else hz, pitch,
+               electrical_only, adaptive, loss_map, grid, dc_ports=dc_ports).copy()
     for key in ("drop", "power") if electrical_only else ("drop", "power", "rise"):
         r[key] *= ratio
     if loss_map == 'closed':
@@ -181,11 +205,12 @@ def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pi
             # Only the caller requesting an internal view holds a reference
             # to the large immutable assembly, never the response cache.
             r["projection"] = (origins, _mesh(ts, fs, vs, ps, props, board_h, pitch,
-                                              electrical_only, adaptive, loss_map), transport.copy())
+                                              electrical_only, adaptive, loss_map, grid), transport.copy())
     if loss_map == "vectors":
         r["vectors"] = [(l,x.copy(),j.copy()) for l,x,j in r["vectors"]]
     if loss_map in _REVIEW_MAPS:
         r["density"] = [(l, x.copy(), j.copy(), w * ratio) for l, x, j, w in r["density"]]
+        r["concentration_W_A2_mm4"] *= ratio
         if not electrical_only:
             r["rise_map"] = {l: v.copy() for l, v in r["rise_map"].items()}
     if loss_map:
@@ -196,7 +221,7 @@ def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pi
 
 
 @lru_cache(maxsize=12)
-def _mesh(ts, fs, vs, ps, props, height, pitch, electrical_only, adaptive, loss_map):
+def _mesh(ts, fs, vs, ps, props, height, pitch, electrical_only, adaptive, loss_map, grid=None):
     """One bounded, immutable-by-convention assembly per geometric net.
     Excitations and frequency change conductances, not the mesh topology.
     """
@@ -269,7 +294,7 @@ def _mesh(ts, fs, vs, ps, props, height, pitch, electrical_only, adaptive, loss_
         domain = sh.difference(metal, sh.union_all([g for i, g in contacts]), grid_size=1e-7)
         if domain.is_empty:
             continue
-        tri = _triangles(domain, pitch, adaptive)
+        tri = _triangles(domain, pitch, adaptive, grid)
         if not len(tri):
             continue
         # Keep the same lexicographic numbering without structured-record sorting.
@@ -327,8 +352,87 @@ def _mesh(ts, fs, vs, ps, props, height, pitch, electrical_only, adaptive, loss_
     return nodes, n, blocks, barrels, sinks, layers, depths
 
 
+def _one_ports(G, electrodes, driven):
+    """Return an ideal boundary for nodes in unloaded DC branches.
+
+    Retain the structural P1 edges, even when their assembled weight is
+    zero. For connectivity *only*, contract each free-vertex component
+    into one region. This preserves every path after deleting any single
+    electrode. A region is never treated as an equipotential boundary.
+
+    Root a low-link traversal at a driven electrode. A child subtree with
+    no load and no edge back above its parent attaches through that one
+    parent. If the parent is an electrode, the constant boundary voltage
+    is the unique DC solution inside by positive sheet and barrel energy.
+    """
+    if not driven or electrodes<=len(driven):
+        return None
+    count, free = connected_components(G[electrodes:,electrodes:], directed=False)
+    free += electrodes
+    adjacency = [set() for _ in range(electrodes+count)]
+    for a in range(electrodes):
+        for q in G.indices[G.indptr[a]:G.indptr[a+1]]:
+            b = int(q) if q<electrodes else int(free[q-electrodes])
+            if a!=b:
+                adjacency[a].add(b)
+                adjacency[b].add(a)
+
+    root = min(driven)
+    order = [root]
+    rank = {root:0}
+    low = rank.copy()
+    parent = {}
+    loaded = set(driven)
+    boundary = {}
+    stack = [(root,iter(adjacency[root]))]
+    while stack:
+        a,children = stack[-1]
+        b = next(children,None)
+        if b is None:
+            stack.pop()
+            if a!=root:
+                p = parent[a]
+                low[p] = min(low[p],low[a])
+                if a in loaded:
+                    loaded.add(p)
+                elif p<electrodes and low[a]>=rank[p]:
+                    boundary[a] = p
+        elif b not in rank:
+            parent[b] = a
+            rank[b] = low[b] = len(order)
+            order.append(b)
+            stack.append((b,iter(adjacency[b])))
+        elif b!=parent.get(a):
+            low[a] = min(low[a],rank[b])
+
+    if not boundary:
+        return None
+    # The outermost proven attachment wins on nested passive branches.
+    owner = np.full(len(adjacency),-1,dtype=np.int32)
+    for a in order[1:]:
+        p = parent[a]
+        owner[a] = owner[p] if owner[p]>=0 else boundary.get(a,-1)
+    return np.concatenate([owner[:electrodes],owner[free]])
+
+
+def _one_port_pads(owner,ps,nodes,vs):
+    """Keep conditional DC equality distinct from an ideal pad short."""
+    groups = {}
+    for key,_,_ in ps:
+        boundary = owner[nodes[key]]
+        if boundary>=0:
+            groups.setdefault(boundary,[]).append(key)
+    witnesses = []
+    for boundary,attached in groups.items():
+        contacts = tuple(k for k,_,_ in ps if nodes[k]==boundary)
+        landings = tuple((*vs[k[0]][:2],k[1]) for k,i in nodes.items()
+                         if i==boundary and isinstance(k,tuple) and len(k)==2)
+        witnesses.append((tuple(attached),contacts,landings))
+    return tuple(witnesses)
+
+
 @lru_cache(maxsize=64)
-def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False, adaptive=False, loss_map=False):
+def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False, adaptive=False, loss_map=False, grid=None, *, dc_ports=False):
     ports_only = loss_map=="ports"
     if ports_only:
         loss_map=False  # Reuse the DC mesh without caching spatial maps for each port.
@@ -339,7 +443,7 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
     # across different load patterns and output representations.
     shape = "closed" if loss_map in _REVIEW_MAPS else loss_map
     nodes, n, blocks, barrels, sinks, layers, depths = _mesh(
-        ts,fs,vs,ps,props,height,pitch,electrical_only,adaptive,shape)
+        ts,fs,vs,ps,props,height,pitch,electrical_only,adaptive,shape,grid)
     rows, cols, elec, therm = [], [], [], []
     film = np.zeros(n)
 
@@ -388,6 +492,7 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
         I[nodes[k]] += v
     rho = mat.RHO_CU_OHM_MM * factor(hz, mat.VIA_PLATING_MM)
     partial = mutual = 0.
+    attachment = None
     if barrels and hz:
         from .barrel import solve
         try:
@@ -398,9 +503,18 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
         V = np.zeros(n)
         from . import incremental
         V[keep] = incremental.solve(G[keep][:, keep], I[keep])
+        if dc_ports and not hz and len(ps)>len(loads):
+            attachment = _one_ports(G,len(nodes),{nodes[k] for k in loads})
+            if attachment is not None:
+                # The structural identity must never hide a failed solve.
+                # Apply the same residual guard before and after restoring it.
+                if not np.isfinite(V).all() or np.max(abs(G @ V - I)) > 1e-5:
+                    raise ConditioningError("ill-conditioned sheet solve")
+                attached = attachment>=0
+                V[attached] = V[attachment[attached]]
         branch = [(V[a] - V[b]) * A / (L * rho) for a, b, A, L, *_ in barrels]
     if not np.isfinite(V).all() or (not (barrels and hz) and np.max(abs(G @ V - I)) > 1e-5):
-        raise Unsupported("ill-conditioned sheet solve")
+        raise ConditioningError("ill-conditioned sheet solve")
     heat = np.zeros(n) if not electrical_only else None
     samples = []
     vectors = []
@@ -419,9 +533,20 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
                 a,b=origins[i],origins[nodes[k]]
                 moments.append(np.r_[(a+b)/2,(b-a)*loads[k]][None,:])
     dissipated = 0.
+    # Add Joule-weighted |J|² over the same disjoint elements as the power
+    # integral. A sheet and a barrel both use volume current density.
+    concentration = 0.
     density = 0.0
     for ix, base, area, grad, pts, l, t, h in blocks:
-        field = np.linalg.norm(np.einsum("ni,nij->nj", V[ix], grad), axis=1)
+        local = V[ix]
+        if attachment is not None:
+            # Every affected element shares its sole boundary voltage.
+            # Remove that common offset exactly when evaluating gradients.
+            idle = (attachment[ix]>=0).any(axis=1)
+            if np.any(local[idle]!=local[idle,:1]):
+                raise ConditioningError("inconsistent one-port boundary")
+            local[idle] = 0.
+        field = np.linalg.norm(np.einsum("ni,nij->nj", local, grad), axis=1)
         J = field / (mat.RHO_CU_OHM_MM * factor(hz, t))
         watts = area * t * field * J
         if electrical_only or loss_map in _REVIEW_MAPS:
@@ -431,22 +556,23 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
                     tri=pts
                     pts=tri.mean(axis=1)
                     conduct=t/(mat.RHO_CU_OHM_MM*factor(hz,t))
-                    current=-np.einsum('ni,nij->nj',V[ix],grad)*(area*conduct)[:,None]
+                    current=-np.einsum('ni,nij->nj',local,grad)*(area*conduct)[:,None]
                     moments.append(np.c_[pts,np.full(len(pts),depths[l]),current,np.zeros(len(pts))])
                     rows,cols=np.nonzero(ix<len(nodes))
                     start=origins[ix[rows,cols]]
                     stop=np.c_[tri[rows,cols],np.full(len(rows),depths[l])]
-                    net=np.einsum('ij,ij->i',base[rows,cols],V[ix[rows]])*conduct
+                    net=np.einsum('ij,ij->i',base[rows,cols],local[rows])*conduct
                     moments.append(np.c_[(start+stop)/2,(stop-start)*net[:,None]])
                 if loss_map not in _REVIEW_MAPS:
                     samples.append((l, pts, watts))
                 if loss_map in _REVIEW_MAPS:
                     if loss_map=="review":
                         pts = pts.mean(axis=1)
-                    density_xy = -np.einsum("ni,nij->nj", V[ix], grad) / (mat.RHO_CU_OHM_MM * factor(hz, t))
+                    density_xy = -np.einsum("ni,nij->nj", local, grad) / (mat.RHO_CU_OHM_MM * factor(hz, t))
                     vectors.append((l, pts, density_xy, watts))
+                    concentration += float(np.einsum("i,i,i->",watts,J,J))
                 if loss_map == 'vectors':
-                    current = -np.einsum("ni,nij->nj", V[ix], grad) * (area*t/(mat.RHO_CU_OHM_MM*factor(hz,t)))[:,None]
+                    current = -np.einsum("ni,nij->nj", local, grad) * (area*t/(mat.RHO_CU_OHM_MM*factor(hz,t)))[:,None]
                     vectors.append((l,pts,current))
             dissipated += float(watts.sum())
             if electrical_only:
@@ -468,6 +594,7 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
                 barrel_loss.append((x, y, l, float(abs(amp)**2 * rho * L / A)))
                 if loss_map in _REVIEW_MAPS:
                     currents.append((x, y, l, float(amp.real), barrel_loss[-1][-1]))
+                    concentration += barrel_loss[-1][-1] * (float(abs(amp)) / A)**2
                 else:
                     pair = layers[layers.index(l):layers.index(l)+2]
                     for side in pair:
@@ -499,8 +626,11 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
                         'pad_origins_mm':{k:tuple(origins[i]) for i,(k,_,_) in enumerate(ps) if k in loads}}
                        if loss_map=='closed' else {}),
                     **({"vectors":vectors} if loss_map == "vectors" else {}),
-                    **({"density": vectors, "via_dc": tuple(currents)} if loss_map in _REVIEW_MAPS else {}),
+                    **({"density": vectors, "via_dc": tuple(currents),
+                        "concentration_W_A2_mm4": float(concentration)} if loss_map in _REVIEW_MAPS else {}),
                     **({"barrel_loss": tuple(barrel_loss), "loss_map": samples, "pad_V": {k:complex(V[nodes[k]]) for k,_,_ in ps if active[nodes[k]]}} if loss_map else {}))
+        if attachment is not None:
+            review["dc_one_ports"] = _one_port_pads(attachment,ps,nodes,vs)
         if loss_map in _REVIEW_MAPS or loss_map == "closed":
             # Report actual contracted terminals, including transitive
             # contacts across layers. Voltage equality cannot distinguish

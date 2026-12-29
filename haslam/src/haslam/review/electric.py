@@ -53,17 +53,30 @@ def _faces(snapshot, net, victims=(), followers=()):
     return faces, float(depth[-1]), float(er)
 
 
+def _exact_clip(leaf, shape):
+    """A boundary touch or empty tile has no panel area. Invalid metal is unresolved."""
+    clipped = sh.intersection(leaf,shape)
+    if not sh.is_valid(clipped).all():
+        raise ValueError("invalid switch panel after exact intersection")
+    return clipped
+
+
 def _clip(leaf, shape):
     """Linear-time rectangle clipping with a topology fallback per tile."""
     if len(leaf)<3:
-        return sh.intersection(leaf,shape)
-    cropped = np.asarray([sh.clip_by_rect(shape,*bounds) for bounds in sh.bounds(leaf)],object)
+        return _exact_clip(leaf,shape)
+    try:
+        cropped = np.asarray([sh.clip_by_rect(shape,*bounds) for bounds in sh.bounds(leaf)],object)
+    except sh.errors.GEOSException:
+        # GEOS can reject a degenerate ring at a tile corner before it
+        # returns anything for the per-tile validity check below.
+        return _exact_clip(leaf,shape)
     # clip_by_rect can drop touches and can return invalid polygons.
     # Recheck those tiles with full overlay. The caller also checks the
     # mass and first moment of the complete face, including slots.
     uncertain = ~sh.is_valid(cropped) | sh.is_empty(cropped)
     if uncertain.any():
-        cropped[uncertain] = sh.intersection(leaf[uncertain],shape)
+        cropped[uncertain] = _exact_clip(leaf[uncertain],shape)
     return cropped
 
 
@@ -87,7 +100,7 @@ def _panels(high, z, shape, target, origin, span, pitch, limit, *, _exact=False)
                     return None
                 out.append(np.column_stack((xy, np.full(len(xy),z),
                                             np.full(len(xy),size**2),np.full(len(xy),high))))
-            parts = sh.get_parts((sh.intersection if _exact else _clip)(leaf[~full],shape))
+            parts = sh.get_parts((_exact_clip if _exact else _clip)(leaf[~full],shape))
             # A polygon can meet another tile only at a point. Keep only
             # positive-area material, never a full crossing cell.
             areas = sh.area(parts)
@@ -101,11 +114,13 @@ def _panels(high, z, shape, target, origin, span, pitch, limit, *, _exact=False)
         centres = (centres[split, None] + size*np.array(
             [[-.5,-.5], [-.5,.5], [.5,-.5], [.5,.5]]))[..., :].reshape(-1, 2)
     answer = np.vstack(out) if out else np.empty((0, 5))
-    if not _exact and shape.area:
+    if shape.area:
         areas = answer[:,3]
         discrepancy = (answer[:,:2]-np.asarray(shape.centroid.coords[0])).T @ areas
         if (not math.isclose(float(areas.sum()),shape.area,rel_tol=1e-10)
                 or np.max(abs(discrepancy))>1.e-10*span*shape.area):
+            if _exact:
+                raise ValueError("exact switch panels do not conserve surface area and first moment")
             return _panels(high,z,shape,target,origin,span,pitch,limit,_exact=True)
     return answer
 

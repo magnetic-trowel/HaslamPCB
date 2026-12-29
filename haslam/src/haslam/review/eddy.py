@@ -53,7 +53,7 @@ def _near(assemblies,h):
     return np.concatenate(items)
 
 
-def _leg(source, assembly, offset):
+def _leg(source, assembly, offset, *, radial=None):
     """Conductance square root and physical sheet and barrel moments."""
     origins, (nodes, _, blocks, barrels, _, _, z), voltage = assembly
     parts, xyz, vectors, columns = [], [], [], []
@@ -100,6 +100,16 @@ def _leg(source, assembly, offset):
         dc.append((-np.einsum("ni,nij->nj",voltage[ix],grad)*root[:,None]).ravel())
         jac = 2*grad*root[:,None,None]
         rows = np.arange(2*n).reshape(n,2)
+        if radial is not None:
+            # An edge circulation exchanges current with an equipotential
+            # contact at the midpoint of its boundary edge. Reconnect that
+            # signed flux to the actual contact centroid on its own layer.
+            ti,ei = np.nonzero(contact)
+            if len(ti):
+                start = origins[left[ti,ei]]
+                end = np.c_[mid[ti,ei],np.full(len(ti),z[layer])]
+                radial.append((np.repeat(start,2,axis=0),np.repeat(end,2,axis=0),
+                               (total+rows[ti]).ravel(),jac[ti,ei].ravel()))
         values = jac.transpose(0,2,1).reshape(-1)
         parts.append(sparse.csr_matrix((values, np.repeat(indices,2,axis=0).ravel(), np.arange(0,6*n+1,3)),
                                        shape=(2*n,num)))
@@ -125,6 +135,9 @@ def _leg(source, assembly, offset):
         top[:,2] += [row[3] for row in barrels]
         which = total+np.arange(len(barrels))
         arm(bottom, top, which, root)
+        if radial is not None:
+            radial.extend([(origins[ends[:,0]],bottom,which,root),
+                           (top,origins[ends[:,1]],which,root)])
         total += len(barrels)
     s = sparse.vstack(parts, format="csr")
     # Only the connected component driven by this leg. Undriven isolated
@@ -336,8 +349,9 @@ def reduce_loop(assemblies, moments, pitch, *, passive=(), order=12, limit=960):
     n = 0
     bounds = [0]
     data = []
+    radial = []
     for name, assembly in assemblies:
-        item = _leg(name, assembly, n)
+        item = _leg(name, assembly, n, radial=radial)
         data.append(item[:-1])
         n = item[-1]
         bounds.append(n)
@@ -359,6 +373,8 @@ def reduce_loop(assemblies, moments, pitch, *, passive=(), order=12, limit=960):
     model = dict(order=basis.shape[1],dc_nH=bases[0],straight_links=dict(dc_nH=bases[1]),
                  patches=len(k),patch_mm=h,kcl_residual=residual,
                  passive_nets=list(passive),local_model="Ideal electrodes, continuous normal flux, triangle self correction")
+    from . import harmonics
+    model["area"] = harmonics.project(moments, points, vectors, columns, radial, basis, rot)
     if rot is None:
         model["barrels"] = _barrels(assemblies,bounds,alive,dc,None)
         return model
@@ -397,6 +413,13 @@ def _currents(barrels, energy, modes):
     return [(*row[:-1],float(a)) for row,a in zip(barrels,rms,strict=True)]
 
 
+def amplitudes(model, f, n, factors):
+    """Circulating currents per ampere of ordered drive for harmonic indices n."""
+    omega = (2*np.pi*1e-9*f*n)[:, None]
+    z = 1j*omega*np.asarray(model["eigen_ns"])[None, :]+factors[:, None]
+    return -1j*omega*np.asarray(model["coupling"])[None, :]/z
+
+
 def redistribution(model, f, harmonic_energy, factors, *, currents=None):
     """Dissipation above the least-loss transport current, for unit step.
 
@@ -410,12 +433,9 @@ def redistribution(model, f, harmonic_energy, factors, *, currents=None):
             currents.extend(_currents(model.get("barrels",()),harmonic_energy,
                                       np.empty((len(harmonic_energy),0))))
         return [], model["dc_nH"]
-    lam = np.array(model["eigen_ns"])
     n = np.arange(1, len(harmonic_energy)+1)
-    omega = (2*np.pi*1e-9*f*n)[:,None]
-    z = 1j*omega*lam[None,:]+factors[:,None]
     coupling = np.asarray(model["coupling"])
-    a = -1j*omega*coupling[None,:]/z
+    a = amplitudes(model, f, n, factors)
     if currents is not None:
         currents.extend(_currents(model.get("barrels",()),harmonic_energy,a))
     weighted = a*np.sqrt(harmonic_energy*factors.real)[:,None]

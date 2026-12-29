@@ -97,6 +97,12 @@ and shared_V. Return checks support uncovered_mm. A variant with an empty
 dominated_by list remains a candidate within its group. Mesh samples do
 not bound model error. Retain benefits and costs outside the chosen axes.
 
+## Check the thermal path
+
+Add the [heat request](heat.md) for board rise with loaded copper, component
+contacts and exterior cooling. Use the same thermal inputs on every copy.
+`--film` asks a different question about conduction within a single net.
+
 ## Compare a complete source netlist
 
 With the installed wheel and the kit's helper, run from the kit root.

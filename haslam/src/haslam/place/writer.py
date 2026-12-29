@@ -221,10 +221,8 @@ def _zone_edits(text, zone, ox, oy, x, y, d):
     return edits
 
 
-def write_sexpr(src_path, dst_path, poses):
-    """Pure-Python writer (see module docstring). Returns {moved, writer}."""
-    path_in, path_out = src_path, dst_path
-    text = Path(path_in).read_text(encoding="utf-8")
+def reposition(text, poses):
+    """Apply the same-side writer in memory without touching a board on disk."""
     edits = []
     moved = 0
     seen = set()
@@ -250,8 +248,15 @@ def write_sexpr(src_path, dst_path, poses):
         out.append(rep)
         pos = e
     out.append(text[pos:])
+    return "".join(out), moved
+
+
+def write_sexpr(src_path, dst_path, poses):
+    """Pure-Python writer (see module docstring). Returns {moved, writer}."""
+    path_out = dst_path
+    out, moved = reposition(Path(src_path).read_text(encoding="utf-8"), poses)
     tmp = str(path_out) + ".tmp"
-    Path(tmp).write_text("".join(out), encoding="utf-8")
+    Path(tmp).write_text(out, encoding="utf-8")
     os.replace(tmp, path_out)
     return dict(moved=moved, writer="sexpr")
 

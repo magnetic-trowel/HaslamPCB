@@ -1,0 +1,138 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# Explore current paths on a routed board
+
+Start with a connected, saved board, credible simultaneous pad currents
+and any required keepouts. Give Haslam Review the actual switching loops,
+sense contacts, loads, compact nodes and protected nets when known. Use
+`preserve_nets` for impedance-controlled or tuned copper. Ask before
+changing an intentional neck, thermal connection or return plane.
+
+```sh
+haslam-review board.kicad_pcb --loads loads.json --checks checks.json --pitch 0.5 --assist > run.json
+haslam-review --report run.json --actions
+haslam-review --report run.json --variant all
+haslam-review --report run.json --variant ID
+```
+
+## Continue from a new layout
+
+Use the same operating inputs from the first drawing through the saved
+review. Supply one complete scenario, including both feed and return
+currents. If the project has no intent file, omit `--intent` in both
+commands.
+
+```sh
+haslam-review blank.kicad_pcb --draft draft.json --loads loads.json --checks checks.json --intent intent.json --stage layout > drawing.json
+```
+
+Check `ready` and `staged`. Keep the project and rule files with the
+copy. Refill, save and check connectivity and native DRC before continuing.
+Then run
+
+```sh
+haslam-review layout/board.kicad_pcb --receipt drawing.json --loads loads.json --checks checks.json --intent intent.json --pitch 0.5 --assist > run.json
+haslam-review --report run.json --variant all
+```
+
+Keep the drawing receipt to check for changes in the saved routes,
+design and operating inputs. It cannot certify a refill or a clean DRC.
+If proposing your own copper change, add `--edit idea.json` alongside
+`--assist`. Stage each selected option against this same saved layout.
+For later `--before` comparisons, use a previous **refilled** revision.
+An empty draft can leave earlier connectivity unresolved even when the
+candidate has no new splits.
+
+## Read the alternatives
+
+The first option is a convenient starting point. Each option is a
+complete edit of the same saved input. Stage one ID per copy. The first
+few options may omit a useful trade-off. `assist.copper_choices` in
+`--actions` gives one-based slots and IDs where available.
+
+| Signal | What to check |
+|---|---|
+| `contact-transfer`, `contact-channels` | New contacts may help a long thin route reach a parallel sheet. Review every drill, short access trace, neck and displaced plane. A contact screen predicts marginal benefit before combined changes. |
+| `reference` | An optional alternative protects a quiet sense tap or uses signed DC transfer to choose contacts and cuts. Compare `reference_forecast` to the saved input and automatic parent. Check absolute transfer and polarity using the same drive and receiver orientation. |
+| `compact` | A smaller switch-node option can cost extra conduction loss while reducing switched charge. Look for `switch_trade` and `switch_forecast`. Check changed pickup and heat as well. |
+| `contact-reflow` | Compare solder-land exit balance with the related option. Assembly risk and steady operating temperature are different checks. |
+| `designer`, `designer_child` | `origin=designer` matches the submitted geometry, `projected` changes it and `derived` uses information from it. `relation=preserves_projection` keeps the projected widths, tracks, drill requests and pour order. Added copper can still change effective fills. `inspired_by_projection` can omit requested operations. |
+
+With no common conductors there is no shared resistive path in the
+modeled circuit. Magnetic and electric coupling can still matter. A
+sign change close to zero can reflect mesh sensitivity. The signed DC
+quantity does not predict cancellation at the switching frequency.
+
+## Optional experimental through-stack search
+
+Only use this when the design owner has authorized through drilling,
+the exact stack and all indicated plane changes. Existing choices work
+without it. The following example is a property to merge into the same
+checks file. Replace it with the actual permissions.
+
+```json
+{
+  "layer_trials": {
+    "through_stack": ["F.Cu", "In1.Cu", "In2.Cu", "B.Cu"],
+    "allow_through": ["VIN", "GND"],
+    "yield_planes": {
+      "VIN": ["In2.Cu"],
+      "GND": ["F.Cu", "In1.Cu", "B.Cu"]
+    },
+    "mirror_to": {"VIN": "B.Cu"}
+  }
+}
+```
+
+- `through_stack` must list the board's copper layers in order. The
+  physical holes pass through all layers, including ones absent from a
+  search pair. Blind and buried variants are outside this search.
+- `allow_through` identifies loaded, unlocked rails eligible for new
+  through contacts and their access copper. Keep compact or protected
+  nets out. A usable through style and actual conductive landings on at
+  least two layers are required. The trial must reach an inner layer.
+- `yield_planes` permits predicted cuts only on these saved, editable
+  net and layer pairs. Omit it to allow no displacement. A cut can
+  consume significant area even when a plane remains connected.
+- `mirror_to` optionally tries an existing outer pour's footprint on
+  the opposite face where that net has no saved pour. The projected
+  region is clipped against protected features and declared obstacles.
+
+Read `copper_choices.layers`. If the option is blocked, keep the existing
+alternatives and read `reason`. Do not grant additional permissions to
+obtain a candidate. If available, inspect `additional_drills` and
+`plane_displacement_mm2`. Expand the ID for `layer_forecast.pair_sites`
+and `landing_layers`. Pairs guide the search. Actual predicted contact
+layers can differ because a barrel joins every conductive landing it
+touches. The final sheet calculation includes the proposed holes,
+access traces, clipped fills and changed return copper together.
+
+## Verify before choosing
+
+Keep the staged `routes` receipt. A trusted editor's `--refill-record`
+may carry that original `routes` object alongside the attestation for
+the refilled copy. With it the reviewer compares actual nets, tracks,
+drills and zone definitions before using the copy. A mismatch blocks
+review. A match alone says nothing about fill quality, DRC or clearance.
+Never turn a staged receipt into a refill claim.
+
+Stage and recheck as described in [Improve one clean draft](improve.md).
+Refill and run native DRC, inspect split nets, reserved access, relief,
+mask and current distribution. Compare the same loads, operating corners,
+loops and receiver orientations at two or more mesh pitches. Keep
+trade-offs and uncertain comparisons visible. A sheet estimate is
+provisional until the real geometry is analyzed. Missing thermal,
+assembly, frequency or coupling coverage is unknown.
+
+Look for `dc_one_ports` on a load result. In the ideal-contact DC
+model, an unloaded branch with a single electrode boundary has the
+boundary voltage throughout. This depends on the applied currents.
+Its pads remain distinct. Check the reverse excitation, magnetic pickup
+and thermal path separately. The result cannot establish the resistance
+inside a real component land or the AC voltage of a sense trace.
+
+When your first edit has passed native checks, rerun the reviewer on
+that saved revision to explore a second generation. Keep the untouched
+input and record which earlier edit actually produced the saved board.
+If the first edit failed, go back to the last clean input with
+`--edit idea.json --assist` and inspect the projection and the independent
+automatic alternatives separately.

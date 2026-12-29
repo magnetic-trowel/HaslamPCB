@@ -270,12 +270,14 @@ def _evaluate(snapshot, request, pitch, *, ac=False, passive=None):
     origin = np.minimum(a[0].min(axis=0), b[0].min(axis=0))
     patches = [compress(xyz, flow, pitch, origin) for xyz, flow in (a, b)]
     counts = [len(p[0]) for p in patches]
-    if math.prod(counts) > 100_000_000:
-        raise ValueError(f"{counts} exceeds magnetic pair budget, try a coarser pitch")
     # Same regularization as stage.susceptibility. Receiver orientation
     # defines the positive voltage drop including the shared copper term.
     radius = pitch*.45
-    m = mutual(*patches, radius).real
+    if math.prod(counts)>100_000_000:
+        from .magnetic import solve
+        m, out["summation"] = solve(*patches, radius)
+    else:
+        m = mutual(*patches, radius).real
     out.update(receiver=sense, receiver_area_mm2=math.hypot(*sense["area_vector_mm2"]),
                shared_by_net_ohm=shared, shared_ohm=math.fsum(shared.values()), mutual_nH=m,
                patches=counts, regularization_mm=radius)
@@ -283,6 +285,12 @@ def _evaluate(snapshot, request, pitch, *, ac=False, passive=None):
         out["magnetic_V"] = m*1e-9*request["di_dt_A_per_s"]
     if "current_A" in request:
         out["shared_V"] = out["shared_ohm"]*request["current_A"]
+    err = out.get("summation",{}).get("kernel_error_nH")
+    if err:
+        uncertainty = out["kernel_intervals"] = dict(mutual_nH=[m-err,m+err])
+        if "magnetic_V" in out:
+            uncertainty["magnetic_V"] = sorted(v*1e-9*request["di_dt_A_per_s"]
+                                               for v in uncertainty["mutual_nH"])
     if not all(math.isfinite(v) for v in out.values() if isinstance(v, float)):
         raise ValueError("nonfinite coupling")
     return out
@@ -316,6 +324,12 @@ def compare_meshes(row, fine):
     """Annotate a finer observation with resolution and polarity checks."""
     fine["sign_reversal"] = [k for k in ("mutual_nH", "shared_ohm")
                              if k in fine and fine[k]*row[k] < 0]
+    if "mutual_nH" in row and "mutual_nH" in fine:
+        values = [v for r in (row,fine) for v in
+                  r.get("kernel_intervals",{}).get("mutual_nH",[r["mutual_nH"]])]
+        if min(values)<0<max(values) and "mutual_nH" not in fine["sign_reversal"]:
+            fine["sign_reversal"].append("mutual_nH")
+            fine["kernel_polarity_unresolved"] = True
     fine["same_node_counts"] = all(
         [leg["nodes"] for leg in row[name]["legs"]] ==
         [leg["nodes"] for leg in fine[name]["legs"]]

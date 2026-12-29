@@ -75,6 +75,11 @@ def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False
                                              drop_V=fine["drop_V"], loss_W=fine["loss_W"],
                                              delta_V=fine["drop_V"]-row["drop_V"],
                                              delta_W=fine["loss_W"]-row["loss_W"])
+                    for name in ("concentration_W_A2_mm4","j_eff_A_mm2"):
+                        if name in fine:
+                            row["refinement"][name]=fine[name]
+                    if "mesh_recovery" in fine:
+                        row["refinement"]["mesh_recovery"] = fine["mesh_recovery"]
                     if fine.get("vias"):
                         row["refinement"]["vias"] = fine["vias"]
                     if taps and net in taps:
@@ -83,6 +88,11 @@ def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False
                             row["refinement"]["ideal_pad_groups"] = fine["ideal_pad_groups"]
                     if film is not None:
                         row["refinement"].update(rise_K=fine["rise_K"], delta_K=fine["rise_K"]-row["rise_K"])
+            if net in getattr(board,"grid_variants",{}) and "error" not in row:
+                from .fill_precision import measure
+                row["grid_check"] = measure(board,net,injection,pitch,film)
+                if refine and "error" not in row["refinement"]:
+                    row["refinement"]["grid_check"] = measure(board,net,injection,pitch/2,film)
             if widths and "error" not in row:
                 from .probe import widths as probe_widths
                 row["width_probe"] = probe_widths(probe_snapshot if probe_snapshot is not None else board,
@@ -132,9 +142,16 @@ def _main(argv=None, *, session=None):
         parser.add_argument("--frontier", type=Path, help="compare named full reports on explicit physical axes")
     parser.add_argument("--checks", type=Path, help="JSON with suggest, parts, preserve_nets, compact_nets, returns, loops, switching or edits")
     placement = parser.add_mutually_exclusive_group()
+    placement.add_argument("--reserve", type=Path, help="optional local connections for a placed unrouted board")
+    placement.add_argument("--legend", type=Path, help="check reference text or stage explicitly permitted moves")
+    placement.add_argument("--draft", type=Path, help="fit and draw one blank board, optionally --stage a copy")
+    placement.add_argument("--paths", type=Path, help="explicit anchored traces, vias and pours on a placed blank board")
+    placement.add_argument("--sketch", type=Path, help="blank-board pin geometry for an agent, JSON with fixed refs")
+    placement.add_argument("--layout", type=Path, help="pre-route placement request with fixed refs and optional sketch")
     placement.add_argument("--plan", type=Path, help="placement JSON with move and paths, or requested poses to legalize")
     placement.add_argument("--settle", type=Path, help="joint pre-route poses with fixed references and optional drive")
     parser.add_argument("--refill-record", type=Path, help="trusted editor refill attestation for the candidate")
+    parser.add_argument("--receipt", type=Path, help="check staged routes, design and operating inputs after saving")
     parser.add_argument("board", type=Path, nargs="?")
     parser.add_argument("--report", type=Path, help="read a previous full JSON report without solving again")
     views = parser.add_mutually_exclusive_group()
@@ -142,6 +159,7 @@ def _main(argv=None, *, session=None):
     views.add_argument("--actions", action="store_true", help="compact measurements and screened editor actions")
     views.add_argument("--next", action="store_true", help="one next step or blocking witness")
     views.add_argument("--summary", action="store_true", help="show compact findings and evidence IDs")
+    views.add_argument("--tradeoffs", action="store_true", help="side-by-side physical ranges for a baseline comparison")
     views.add_argument("--evidence", help="expand one finding ID")
     views.add_argument("--variant", help="expand a trial ID or use 'all' for a small table from --report")
     views.add_argument("--netlist", action="store_true", help="compact schematic evidence for role confirmation")
@@ -168,6 +186,8 @@ def _main(argv=None, *, session=None):
     if session is None:
         parser.add_argument("--portfolio", type=Path, help="remeasure matched layouts with mesh replay")
     args = parser.parse_args(argv)
+    if args.tradeoffs and not (args.report or getattr(args,"portfolio",None)):
+        parser.error("--tradeoffs requires a saved comparison or a baseline portfolio")
     limit = 5 if args.limit is None else args.limit
     if limit < 0:
         parser.error("--limit must be nonnegative")
@@ -191,14 +211,17 @@ def _main(argv=None, *, session=None):
     if args.copper_limit is not None and (not args.copper or args.copper_limit < 1):
         parser.error("--copper-limit requires --copper and a positive integer")
     def comparison_view(report):
+        if args.tradeoffs:
+            from .contrast import contrasts
+            return contrasts(report)
         from .trade import compact, decision, table
         if args.next:
             return decision(report,args.limit or 0)
         return (table if args.summary else compact)(report,limit)
 
     if getattr(args, "portfolio", None):
-        if any(k not in {"portfolio","actions","next","summary","limit","refine"} and v != parser.get_default(k) for k, v in vars(args).items()):
-            parser.error("--portfolio accepts --next, --summary or --actions with a baseline and optional --limit or --refine")
+        if any(k not in {"portfolio","actions","next","summary","tradeoffs","limit","refine"} and v != parser.get_default(k) for k, v in vars(args).items()):
+            parser.error("--portfolio accepts --next, --summary, --tradeoffs or --actions with a baseline and optional --limit or --refine")
         from .portfolio import load
         try:
             result = load(args.portfolio,refine=args.refine)
@@ -207,10 +230,10 @@ def _main(argv=None, *, session=None):
         except (OSError, KeyError, TypeError, ValueError) as exc:
             parser.error(str(exc))
         if result.get("schema")=="haslam.review.choices/1":
-            view = comparison_view(result) if args.actions or args.summary or args.next else result
+            view = comparison_view(result) if args.actions or args.summary or args.tradeoffs or args.next else result
             print(json.dumps(view,allow_nan=False))
             return int(bool(result["unresolved"]))
-        if args.actions or args.next or args.summary or args.limit!=parser.get_default("limit"):
+        if args.actions or args.next or args.summary or args.tradeoffs or args.limit!=parser.get_default("limit"):
             parser.error("comparison views require a baseline")
         print(json.dumps(result, allow_nan=False))
         return int(bool(result["ranking"]["unresolved"]))
@@ -233,17 +256,43 @@ def _main(argv=None, *, session=None):
         except ValueError as exc:
             parser.error(str(exc))
     def output(report):
+        if args.tradeoffs and (not isinstance(report,dict) or report.get("schema")!="haslam.review.choices/1"):
+            parser.error("--tradeoffs requires a saved baseline comparison")
         try:
+            if isinstance(report,dict) and report.get("schema") in ("haslam.review.lanes/1","haslam.review.drawing/1"):
+                if report["schema"]=="haslam.review.drawing/1":
+                    from .drawing import compact as lanes
+                else:
+                    from .reservations import compact as lanes
+                if not (args.next or args.variant or args.actions or args.summary):
+                    parser.error("use --next or --variant with a routing report")
+                try:
+                    view = lanes(report, args.variant or (None if args.next else "all"))
+                    print(json.dumps(view,allow_nan=False))
+                    return 0
+                except (AttributeError,TypeError,KeyError,ValueError) as exc:
+                    parser.error(f"invalid routing report: {exc}")
+            if isinstance(report,dict) and report.get("schema")=="haslam.review.layout/1":
+                from .sketch import compact as layout_summary
+                if not (args.next or args.variant or args.summary or args.actions):
+                    parser.error("use --next or --variant with a placement report")
+                try:
+                    view = layout_summary(report,args.variant or (None if args.next else "all"))
+                except (KeyError,TypeError,AttributeError,IndexError) as exc:
+                    parser.error(f"invalid placement report: {exc}")
+                print(json.dumps(view,allow_nan=False))
+                return int(not view["count"])
             if isinstance(report,dict) and report.get("schema")=="haslam.review.blocked/1":
                 print(json.dumps({k:report[k] for k in ("schema","section","file_type","reason","step")
                                   if isinstance(report.get(k),str)},allow_nan=False))
                 return 1
             if isinstance(report,dict) and report.get("schema")=="haslam.review.choices/1":
-                if not (args.summary or args.actions or args.next):
-                    parser.error("use --next for the choice, --summary for a table or --actions for details")
+                if not (args.summary or args.tradeoffs or args.actions or args.next or args.variant=="all"):
+                    parser.error("use --next for the choice, --variant all for ranges, --summary, --tradeoffs or --actions for details")
                 try:
-                    view = comparison_view(report)
-                except (KeyError,TypeError,IndexError,AttributeError) as exc:
+                    from .trade import ranges
+                    view = ranges(report) if args.variant=="all" else comparison_view(report)
+                except (KeyError,TypeError,IndexError,AttributeError,ValueError) as exc:
                     parser.error(f"invalid saved comparison: {exc}")
                 print(json.dumps(view,allow_nan=False))
                 return int(bool(report["unresolved"]))
@@ -269,6 +318,80 @@ def _main(argv=None, *, session=None):
                    or any("error" in row for row in report["results"].values())
                    or any("error" in row for rows in report.get("checks", {}).values() for row in rows.values()))
 
+
+    if args.legend:
+        allowed = {"board","legend","stage","next"}
+        if not args.board or any(k not in allowed and v!=parser.get_default(k)
+                                 for k,v in vars(args).items()):
+            parser.error("use BOARD --legend FILE with optional --stage DIR or --next")
+        from . import silk_text
+        destination = getattr(args,"stage",None)
+        try:
+            result = silk_text.compose(args.board,read(args.legend),destination=destination)
+        except RuleInputError:
+            raise
+        except (TypeError,ValueError,OSError,KeyError) as exc:
+            parser.error(str(exc))
+        print(json.dumps(silk_text.compact(result) if args.next else result,allow_nan=False))
+        return int(bool(destination and not result["staged"]))
+    if args.draft:
+        allowed = {"board","draft","stage","loads","checks","intent","next"}
+        if not args.board or any(k not in allowed and v!=parser.get_default(k)
+                                 for k,v in vars(args).items()):
+            parser.error("use BOARD --draft FILE with optional --stage DIR, --next, --loads, --checks or --intent")
+        from .draft import compact as draft_view, compose
+        try:
+            result = compose(args.board,read(args.draft),
+                             loads=read(args.loads) if args.loads else {},
+                             checks=read(args.checks) if args.checks else {},
+                             intent=read(args.intent) if args.intent else None,
+                             destination=getattr(args,"stage",None))
+            print(json.dumps(draft_view(result) if args.next else result,allow_nan=False))
+            return int(not result["ready"])
+        except RuleInputError:
+            raise
+        except (TypeError, ValueError, OSError, KeyError) as exc:
+            parser.error(str(exc))
+    if args.reserve or args.paths:
+        allowed = {"board","reserve","paths","checks","intent"}
+        if not args.board or any(k not in allowed and v!=parser.get_default(k) for k,v in vars(args).items()):
+            parser.error("use BOARD with --reserve or --paths and optional --intent or --checks")
+        from .dc import Snapshot
+        if args.paths:
+            from .drawing import plan as reserve
+        else:
+            from .reservations import plan as reserve
+        try:
+            report = reserve((session.snapshot if session else Snapshot)(args.board),read(args.reserve or args.paths),
+                             checks=read(args.checks) if args.checks else {},
+                             intent=read(args.intent) if args.intent else None)
+            print(json.dumps(report,allow_nan=False))
+            return int(bool(args.paths and not report["options"]))
+        except RuleInputError:
+            raise
+        except (ValueError,TypeError,KeyError,OSError) as exc:
+            parser.error(str(exc))
+    if args.sketch or args.layout:
+        # This is a geometry-only exchange. On an unrouted design the net
+        # currents describe future use. Do not solve the placeholder copper.
+        allowed = {"board","sketch","layout","loads","checks","intent"}
+        if not args.board or any(k not in allowed and v != parser.get_default(k)
+                                 for k, v in vars(args).items()):
+            parser.error("use BOARD with --sketch or --layout and optional --loads, --checks, --intent")
+        from .dc import Snapshot
+        from .sketch import planning
+        try:
+            board = (session.snapshot if session else Snapshot)(args.board)
+            result = planning(board, read(args.sketch or args.layout), solve=bool(args.layout),
+                              loads=read(args.loads) if args.loads else {},
+                              checks=read(args.checks) if args.checks else {},
+                              intent=read(args.intent) if args.intent else None)
+            print(json.dumps(result, allow_nan=False))
+        except RuleInputError:
+            raise
+        except (TypeError, ValueError, OSError, KeyError) as exc:
+            parser.error(str(exc))
+        return int(bool(args.layout and not result["placement"].get("alternatives")))
     if args.variant is not None and not args.report:
         parser.error("--variant requires a saved --report")
     destination = getattr(args,"stage",None)
@@ -280,7 +403,18 @@ def _main(argv=None, *, session=None):
         from .dc import Snapshot
         from .stage import stage
         try:
-            result=stage(Snapshot(args.board), read(args.report), args.variant, destination)
+            report = read(args.report)
+            if isinstance(report,dict) and report.get("schema")=="haslam.review.layout/1":
+                from .sketch import stage_layout
+                result=stage_layout(Snapshot(args.board),report,args.variant,destination)
+            elif isinstance(report,dict) and report.get("schema")=="haslam.review.drawing/1":
+                from .drawing import write
+                result=write(Snapshot(args.board),report,args.variant,destination)
+            elif isinstance(report,dict) and report.get("schema")=="haslam.review.lanes/1":
+                from .reservations import write
+                result=write(Snapshot(args.board),report,args.variant,destination)
+            else:
+                result=stage(Snapshot(args.board),report,args.variant,destination)
         except RuleInputError:
             raise
         except (KeyError, TypeError, ValueError, OSError) as exc:
@@ -288,12 +422,12 @@ def _main(argv=None, *, session=None):
         print(json.dumps(result,allow_nan=False))
         return 0
     if args.report:
-        if (args.checks or args.refill_record or args.plan or args.intent or args.inspect or args.copper
+        if (args.checks or args.receipt or args.refill_record or args.plan or args.intent or args.inspect or args.copper
                 or args.guide or args.assist or args.edit or args.settle or args.lands):
             parser.error("check and refill inputs require a board")
         if args.board or args.before or args.loads or args.film or args.field or args.tracks or args.two_pad or args.refine or args.pitch is not None or args.probe_width_mm:
             parser.error("--report cannot be combined with board inputs or solver options")
-        if not (args.summary or args.evidence or args.actions or args.next or args.variant or args.netlist):
+        if not (args.summary or args.tradeoffs or args.evidence or args.actions or args.next or args.variant or args.netlist):
             parser.error("choose --next, --summary, --actions, --variant, --netlist or --evidence for --report")
         return output(read(args.report))
     if not args.board:
@@ -319,6 +453,12 @@ def _main(argv=None, *, session=None):
                 or refill.get("refilled") is not True or not isinstance(refill.get("producer"), str)
                 or not refill["producer"].strip()):
             parser.error("refill attestation must identify the editor, board and exact fill inputs")
+        if "routes" in refill:
+            from .realization import require
+            try:
+                require(board.board,refill["routes"])
+            except ValueError as exc:
+                parser.error(str(exc))
     fixed = switches = ()
     taps = None
     checks = {}
@@ -339,6 +479,13 @@ def _main(argv=None, *, session=None):
             if args.intent and not isinstance(request,dict):
                 parser.error("--intent requires a JSON object")
             inventory = inspect_intent(board, request, loads=loads if args.loads else None)
+        except ValueError as exc:
+            parser.error(str(exc))
+    if args.receipt:
+        from . import realization
+        try:
+            confirmation = realization.verify(board.board,read(args.receipt),loads=loads,checks=checks,
+                                              intent=request if args.intent else None,film=film)
         except ValueError as exc:
             parser.error(str(exc))
     guide = args.guide or ("traces" if args.assist or args.edit else None)
@@ -366,6 +513,8 @@ def _main(argv=None, *, session=None):
     report = inspect(board, loads, pitch=args.pitch, field=args.field, two_pad=args.two_pad, refine=args.refine,
                      tracks=args.tracks, widths=args.probe_width_mm, film=film, fixed=fixed, compact=switches,
                      sections=bool(guide),probe_snapshot=search,taps=taps)
+    if args.receipt:
+        report["staging_evidence"] = confirmation
     if args.checks:
         report["checks_sha256"] = digest(checks)
         try:
@@ -377,6 +526,11 @@ def _main(argv=None, *, session=None):
     if args.intent:
         report["intent"] = request
         report["intent_conflicts"] = declared(inventory["preflight"])
+    # Previewing assembly balance needs the saved-board lands before
+    # composing any alternatives, including an edit with automatic help.
+    if args.lands or args.assist or args.edit:
+        from .assist import lands
+        report["lands"] = lands(board)
     if guide:
         from .assist import build, intent
         from .guide import analyze as guidance
@@ -394,9 +548,6 @@ def _main(argv=None, *, session=None):
                                          edit=proposal, automatic=args.assist, loops=checks.get("loops"))
         except ValueError as exc:
             parser.error(str(exc))
-    if args.lands or args.assist or args.edit:
-        from .assist import lands
-        report["lands"] = lands(board)
     if old_board is not None or "lands" in report or board.saved.layers:
         from .spokes import changes, observe
         report["thermal_relief"] = changes(observe(board),
@@ -414,6 +565,8 @@ def _main(argv=None, *, session=None):
             parser.error(str(exc))
     if args.refill_record:
         report["refill_evidence"] = dict(status="externally asserted, not authenticated", producer=refill["producer"])
+        if "routes" in refill:
+            report["refill_evidence"]["routes_matched"] = True
     if args.plan:
         from .placement import plan
         try:

@@ -1,5 +1,13 @@
 # Haslam Review wheel
 
+Version 0.7 adds [placement and named-pad drawing](../../plugins/haslam/skills/review-pcb/references/blank.md),
+local fitting and steering, explicit ground access checks, copper alternatives,
+driven and sensed path feedback, harmonic pickup and a two-face thermal
+screen. The model supplies circuit meaning, poses, paths and priorities.
+The engine checks their geometry, stages copies and reports competing
+effects on the actual saved copper. Review and staging run without KiCad.
+Refill and native DRC still require a compatible CAD host.
+
 Version 0.6 adds [switching guidance](../../plugins/haslam/skills/review-pcb/references/switching.md).
 Supply mean currents plus a verified commutation loop and waveform.
 Compare saved edits on pulse heating, board charging, sensitive input

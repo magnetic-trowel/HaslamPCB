@@ -15,7 +15,7 @@ from ..route.arcs import track_coords
 from ..place.legalize import ARC_ERR
 from .guide import Space
 from .probe import _clearance
-from .refine import _point, _size
+from .refine import _point, _pour_clearance, _size
 
 
 def _cap(mm):
@@ -128,7 +128,13 @@ def _requests(s, edit, allowed, compact, out):
             if not isinstance(obj, dict) or not isinstance(obj.get("net"), str):
                 raise ValueError("expected geometry by net")
             ref = {"kind":kind, "index":i}
-            if obj.keys() != fields[kind]:
+            if kind=="pours":
+                try:
+                    gap = _pour_clearance(s.board,obj)
+                except ValueError as exc:
+                    out.add("invalid geometry fields",ref,reason=str(exc),expected=sorted(fields[kind]))
+                    continue
+            elif obj.keys() != fields[kind]:
                 out.add("invalid geometry fields", ref, expected=sorted(fields[kind]))
                 continue
             n, layer = obj["net"], obj.get("layer")
@@ -165,8 +171,7 @@ def _requests(s, edit, allowed, compact, out):
                 except ValueError:
                     out.add("invalid pour polygon", ref)
                     continue
-                from .distribute import _ZONE_GAP
-                items[layer].append(_Item(ref,n,p,0.,gap=_ZONE_GAP))
+                items[layer].append(_Item(ref,n,p,0.,gap=gap))
     return items, replaced
 
 

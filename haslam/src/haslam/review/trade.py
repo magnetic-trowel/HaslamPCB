@@ -164,6 +164,7 @@ def record(report):
             if "error" in row:
                 issues.append(f"unresolved check {section}/{key} — {row['error']}")
     axes, missing, signed = {}, [], {}
+    disputed, enclosure = {}, {}
     for n,r in sorted(report["results"].items()):
         if r.get("refinement",{}).get("same_mesh"):
             issues.append("repeated mesh on "+n+". Start one pitch coarser and use --portfolio with --refine.")
@@ -187,6 +188,9 @@ def record(report):
         sample = _pair(row,"sense_V")
         if sample is None:
             issues.append("unresolved sense measurement or polarity on "+name)
+            fine = row.get("refinement",{})
+            if fine.get("sign_reversal") and "sense_V" in fine:
+                disputed["sense_V/"+name] = [row["sense_V"],fine["sense_V"]]
             continue
         key = "sense_V/"+name
         axes[key] = sample
@@ -201,6 +205,9 @@ def record(report):
                 m in row and m in fine and row[m]*fine[m]<0
                 for m in ("mutual_nH","shared_ohm","magnetic_V","shared_V")):
             issues.append("coupling polarity reversed on "+k)
+            for m in ("mutual_nH","magnetic_V","shared_ohm","shared_V"):
+                if m in row and m in fine:
+                    disputed[m+"/"+k]=[v for s in (row,fine) for v in s.get("kernel_intervals",{}).get(m,[s[m]])]
         if row.get("unverified_links"):
             links[k] = row["unverified_links"]
             missing.append("external_links/"+k)
@@ -213,11 +220,17 @@ def record(report):
                 missing.append(key)
             else:
                 axes[key] = sample
+                for s in (row,fine):
+                    if m in s.get("kernel_intervals",{}):
+                        enclosure.setdefault(key,[]).extend(map(abs,s["kernel_intervals"][m]))
                 if m in ("mutual_nH","shared_ohm","magnetic_V","shared_V"):
                     signed[key] = [row[m],row["refinement"][m]]
     if "switching" in report.get("checks", {}):
         from .switching import record as switch_record
-        switch_record(report, axes, issues)
+        switch_record(report, axes, issues, missing)
+    if heat := report.get("checks",{}).get("heat"):
+        from .heat import record as heat_record
+        heat_record(heat["board"],axes,issues,missing)
     return_concerns = {}
     for k,row in report.get("checks",{}).get("returns",{}).items():
         flags = concerns(row)
@@ -242,6 +255,24 @@ def record(report):
     result = dict(board_sha256=report["board_sha256"], signature=signature, samples=axes,
                   signed=signed, issues=issues, missing=sorted(missing), conditional_nets=c["conditional_nets"],
                   lands_checked=lands["checked"], land_warnings=[r["ref"] for r in lands["warnings"]])
+    if disputed:
+        result["unresolved_signed"] = disputed
+    if enclosure:
+        result["grid_samples"] = enclosure
+    if c.get("fill_precision"):
+        from .fill_precision import notice as precision_notice
+        precision_notice(report,result)
+        # Include grid variants in ranges only. Keep primary and refined
+        # saved-copper samples in order for nominal reporting.
+        extra = result.setdefault("grid_samples",{})
+        for net,row in nets.items():
+            for sample in (row,row.get("refinement",{})):
+                for axis in ("drop_V","loss_W","rise_K"):
+                    value = sample.get("grid_check",{}).get(axis)
+                    if value is not None:
+                        extra.setdefault(axis+"/"+net,[]).append(value)
+    from .crowding import attach
+    attach(result,nets)
     if links:
         result["unverified_links"] = links
     from .neighbors import unpaired
@@ -323,10 +354,10 @@ def interval(record, axis):
             return [math.fsum(interval(record,k)[j] for k in parts) for j in (0,1)]
     if axis in ("probe_W","max_drop_V"):
         prefix, combine = ("loss_W/",math.fsum) if axis=="probe_W" else ("drop_V/",max)
-        values = [v for m,v in axes.items() if m.startswith(prefix)]
+        values = [interval(record,m) for m in axes if m.startswith(prefix)]
         if values:
             return [combine(op(v) for v in values) for op in (min,max)]
-    return _range(axes[axis])
+    return _range([*axes[axis],*record.get("grid_samples",{}).get(axis,())])
 
 
 def _changed_signs(a, b):
@@ -371,7 +402,7 @@ def rank(records, baseline, *, prefer="probe_W"):
     # A missing axis on C cannot undo A's dominance over B. Only prune
     # fully observed pairs with compatible polarity on all requested axes.
     complete = {k:[interval(r,m) for m in sorted(all_axes)] for k,r in eligible.items()
-                if not r["missing"] and all_axes==r["samples"].keys()}
+                if not r["missing"] and not r.get("fill_precision") and all_axes==r["samples"].keys()}
     dropped = {k:[p for p,b in complete.items() if p!=k and _dominates(b,a) and
                   not _changed_signs(eligible[p],eligible[k])] for k,a in complete.items()}
     front = sorted(k for k in eligible if not dropped.get(k))
@@ -582,6 +613,9 @@ def _conditions(result, out, limit):
         out["unverified_links"] = parent["unverified_links"]
     if parent.get("drive_without_receiver"):
         out["drive_without_receiver"] = parent["drive_without_receiver"]
+    seams = {k:r["fill_precision"] for k,r in result["records"].items() if r.get("fill_precision")}
+    if seams:
+        out["fill_precision"] = dict(count=len(seams),boards=dict(list(seams.items())[:limit or None]))
     limits = {k:r["contact_limits"] for k,r in result["records"].items() if r.get("contact_limits")}
     if limits:
         if len(limits)==len(result["records"]) and all(x==limits[result["baseline"]] for x in limits.values()):
@@ -628,6 +662,8 @@ def decision(result, limit=0):
         first = parent if parent in result["unresolved"] else out["unresolved"][0]
         out["blocked"] = dict(choice=first)
         show(out["blocked"],"reasons",result["unresolved"][first])
+    if partial:=_diagnostic_view(result,limit):
+        out["diagnostics"]=partial
     if key is None:
         out["step"] = "Keep the input. Resolve the blocked evidence and repeat the comparison."
         return out
@@ -653,6 +689,9 @@ def decision(result, limit=0):
                    loss=changes["probe_W"], drop=changes["max_drop_V"])
         from .spokes import notice
         notice(record,row,limit=limit)
+        if "board_rise_K" in samples:
+            from .heat import show as show_heat
+            show_heat(row,record,base)
         if "layout_W" in samples:
             row.update(**_layout(samples), layout=changes["layout_W"],
                        layout_saved_uW=fine((base["samples"]["layout_W"][-1]-samples["layout_W"][-1])*1e6))
@@ -762,6 +801,9 @@ def table(result, limit=0):
         row.update(_layout(values))
         from .spokes import notice
         notice(record,row)
+        if "board_rise_K" in values:
+            from .heat import show as show_heat
+            show_heat(row,record,base)
         if "layout_W" in values:
             row["layout"] = direction(interval(record,"layout_W"),interval(base,"layout_W"))
             row["layout_range_uW"] = [rounded(v*1.e6) for v in interval(record,"layout_W")]
@@ -815,6 +857,124 @@ def table(result, limit=0):
                 "Check native refill, design rules and assembly before accepting.")
     _conditions(result,out,limit)
     return out
+
+
+def _diagnostic(own,key):
+    """Publish only independent evidence when a signed measurement blocks ranking.
+
+    A polarity reversal in one pair is not a geometry change. Conversely, a
+    missing sample, failed solve or changed project must never be hidden by
+    diagnosing a polarity issue. Preserve the original block on all decisions.
+    """
+    ref=own["baseline"]
+    base=own["records"][ref]
+    record=own["records"][key]
+    if not base.get("signature") or base["signature"]!=record.get("signature"):
+        return None
+
+    def signed(r):
+        return {**r.get("signed",{}),**r.get("unresolved_signed",{})}
+
+    def explains(r,reason):
+        raw=signed(r)
+        if reason.startswith(("sense polarity reversed on ","unresolved sense measurement or polarity on ")):
+            name=reason.partition(" on ")[-1]
+            axes=["sense_V/"+name]
+        elif reason.startswith("coupling polarity reversed on "):
+            name=reason.partition(" on ")[-1]
+            axes=[a+"/"+name for a in ("mutual_nH","shared_ohm","magnetic_V","shared_V")]
+        else:
+            return False
+        for axis in axes:
+            v=raw.get(axis,())
+            if len(v)>=2 and min(v)<0<max(v):
+                return True
+        return False
+
+    parent=own["unresolved"].get(ref,[])
+    if any(not explains(base,r) for r in parent):
+        return None
+    reasons=own["unresolved"].get(key,[])
+    if not reasons or any(not (r=="unchanged baseline unresolved" and parent) and not explains(record,r)
+                          for r in reasons):
+        return None
+    if any(not explains(record,r) for r in record.get("issues",[])):
+        return None
+    def pair(v):
+        return [float(f"{op(v):.6g}") for op in (min,max)]
+    values={a:pair(interval(record,a)) for a in sorted(record.get("samples",{}))
+            if a.startswith(("probe_W","max_drop_V","board_rise_K","layout_W","land_delta_K",
+                             "drive_area_mm2/","drive_resistance_ohm/","charge_W/","pulse_W/"))}
+    if not values:
+        return None
+    readings={a:pair(v) for a,v in sorted(signed(record).items()) if v}
+    diag=dict(diagnostic_only=values,
+              signed_samples=readings,
+              unresolved_signed={a:v for a,v in readings.items() if min(v)<0<max(v)},
+              missing=record.get("missing",[]))
+    if record.get("contact_limits"):
+        diag["inspect_contacts"]=True
+    if record.get("fill_precision"):
+        diag["check_joins"]=True
+    if record.get("land_warnings"):
+        diag["land_warnings"]=record["land_warnings"]
+    return diag
+
+
+def _diagnostic_view(result,limit):
+    rows={}
+    for name in result["unresolved"]:
+        info=_diagnostic(result,name)
+        if info:
+            rows[name]=info
+    if not rows:
+        return None
+    order=sorted(rows,key=lambda name:(name!=result["baseline"],name))
+    return dict(count=len(rows),choices={k:rows[k] for k in order[:limit or None]},
+        scope="Partial measurements only. Signed ranges spanning zero need additional resolution or excitation "
+              "checks. Keep every blocked option and compare independent effects separately.")
+
+
+def ranges(own):
+    """Short multi-option view. Always keep signed evidence and missing coverage."""
+    from .spectral_axes import MAGNETIC, LINKED, INJECTION
+    names = ("layout_W", "probe_W", "max_drop_V", "j_eff_A_mm2", "land_delta_K", "land_warnings", "pulse_W/",
+             "charge_W/", "drive_area_mm2/", "drive_resistance_ohm/", "coupled_pF/", "magnetic_V/",
+             "mutual_nH/", "shared_V/", "sense_V/", "board_rise_K", "uncovered_mm/", "coupled_tracking_pF/")
+    rows = {}
+    for k,record in own["records"].items():
+        if k in own["unresolved"]:
+            notes = own["unresolved"][k]
+            row = rows[k] = dict(unresolved=notes[:2])
+            if partial:=_diagnostic(own,k):
+                row.update(partial)
+            continue
+        values = {}
+        for a in sorted(record["samples"]):
+            # Keep the compact view to the carrier. The frontier uses every requested order.
+            harmonic = (a.startswith((MAGNETIC,LINKED,INJECTION)) and a.split("/")[3]=="1")
+            if a==own["prefer"] or harmonic or a.startswith(names):
+                x = [float(f"{n:.5g}") for n in interval(record,a)]
+                values[a] = x[0] if x[0]==x[1] else x
+        row = rows[k] = dict(absolute=values)
+        signed = {name:[float(f"{op(v):.5g}") for op in (min,max)]
+                  for name,v in record.get("signed",{}).items() if name in values}
+        if signed:
+            row["signed"] = signed
+        if record.get("contact_limits"):
+            row["inspect_contacts"] = True
+        if record.get("land_warnings"):
+            row["land_warnings"] = record["land_warnings"]
+        if record.get("missing"):
+            row["missing"] = record["missing"]
+        if record.get("return_concerns"):
+            row["return_concerns"] = list(record["return_concerns"])
+        if record.get("fill_precision"):
+            row["check_joins"] = True
+    return dict(choices=rows,baseline=own["baseline"],prefer=own["prefer"],
+                recommended=own["recommended"],frontier=own["frontier"],missing=own.get("missing",[]),
+                scope="Selected axes, rounded numerical samples only. Absolute values are magnitudes. "
+                      "Inspect signed ranges and --summary before discarding alternatives.")
 
 
 def compact(result, limit=5):

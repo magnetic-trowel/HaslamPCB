@@ -1,0 +1,429 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Generate, legalize and compare floorplans before the first track exists.
+
+Independent construction and a model's arrangement are alternative seeds.
+Keep the unmodified legal seed available while exploring pad-aligned moves.
+Only the native host can route, refill, verify and measure any alternative.
+"""
+from __future__ import annotations
+
+from collections import Counter
+import math
+import random
+
+import numpy as np
+import shapely as sh
+
+from haslam.board.transform import rotate
+from . import checks as contracts
+from .layout_cost import Geometry
+from .layout_tree import forecast
+from .pad_edges import annotate_fixed
+from .placement import _front, _with_corrections
+from .settle import _Scene, _Score, _SNAP, _bounds, _center, _number, _paths
+from .summary import digest
+
+
+def _validate(board, request, checks):
+    if not isinstance(checks,dict):
+        raise ValueError("expected checks object")
+    if not isinstance(request,dict) or request.keys()-{"fixed","requested","drive","seed","limit"}:
+        raise ValueError("layout accepts fixed, requested, drive, seed and limit")
+    fixed = request.get("fixed",[])
+    refs = Counter(f.ref for f in board.footprints)
+    if not isinstance(fixed,list) or not all(isinstance(n,str) and n in refs for n in fixed):
+        raise ValueError("fixed must list known references")
+    poses = request.get("requested",{})
+    if not isinstance(poses,dict) or any(not isinstance(n,str) or not n or
+            not isinstance(p,(list,tuple)) or len(p)!=3 or not all(map(_number,p)) for n,p in poses.items()):
+        raise ValueError("requested must map references to finite [x_mm,y_mm,degrees] poses")
+    if type(request.get("seed",0))!=int:
+        raise ValueError("seed must be an integer")
+    if type(request.get("limit",3))!=int or not 1<=request.get("limit",3)<=100:
+        raise ValueError("limit must be an integer in 1..100")
+    sensitive,compact,_ = contracts.roles(checks) if checks else (set(),set(),set())
+    for obs in checks.get("switching",{}).get("nodes",{}).values():
+        sensitive.update(obs.get("observations",{}).get("victims",[]))
+    if (sensitive|compact)-board.nets.keys():
+        raise ValueError("unknown sensitive or compact net")
+    requested = {n:(x,y,a%360) for n,(x,y,a) in sorted(poses.items())}
+    return sorted(set(fixed)),requested,sensitive,compact
+
+
+def _directions(board, loads, spec, checks):
+    """Retain each ordered contour separately. No invented inter-loop links."""
+    loops = checks.get("loops",{})
+    if not isinstance(loops,dict) or any(not isinstance(k,str) or not k for k in loops):
+        raise ValueError("loops must be an object")
+    explicit = spec.get("drive",[])
+    groups = []
+    _paths(board,{},explicit)
+    if explicit:
+        groups.append([list(x) for x in explicit])
+    for key in sorted(loops):
+        if not isinstance(loops[key],dict) or not loops[key].get("drive"):
+            raise ValueError("each placement loop needs ordered drive legs")
+        path = loops[key]["drive"]
+        _paths(board,{},path)
+        legs = [list(x) for x in path]
+        if legs not in groups:
+            groups.append(legs)
+    drive = [leg for group in groups for leg in group]
+    pairs,owners = _paths(board,loads,drive)
+    closed = [group for group in groups if len(group)>=2 and all(
+              owners[n,a]==owners[m,b] for (n,_,a),(m,b,_) in zip(group,group[1:]+group[:1]))]
+    return pairs,owners,drive,closed
+
+
+def _free_bands(cuts, y, bounds, forbidden):
+    """Nearest vertical gaps per x event, without building the full x-y grid."""
+    left,top,right,bottom = bounds
+    for x in dict.fromkeys(min(right,max(left,u)) for u in [*cuts,left,right]):
+        blocked = sorted((a,b) for l,a,r,b in forbidden if l<x<r)
+        lo = hi = min(bottom,max(top,y))
+        for a,b in blocked:
+            if a<hi<b:
+                hi = b+_SNAP
+        for a,b in sorted(blocked,key=lambda p:-p[1]):
+            if a<lo<b:
+                lo = a-_SNAP
+        for v in (lo,hi,top,bottom):
+            if top<=v<=bottom:
+                yield x,v
+
+
+class Search:
+    """Construct around free/blocked rectangle events, then sweep every part."""
+
+    def __init__(self, model, seed, roles=None):
+        self.roles = roles
+        self.m = model
+        self.scene = model.scene
+        self.outline = None
+        if not self.scene.rectangular:
+            self.outline = sh.union_all(self.scene.board.outline)
+            sh.prepare(self.outline)
+        self.rng = random.Random(seed)
+
+    def _poses(self, n, state, fixed):
+        m,scene = self.m,self.scene
+        x,y,a = state[n]
+        blocks = list(scene.blocks)
+        for name in sorted(fixed):
+            blocks.extend(scene.blocks_of(name,state[name]))
+        partners = list(m.anchors(n,state,fixed))
+        gap = max(scene.width,scene.board.rules.clearance,2*_SNAP)
+        angles = dict.fromkeys((*((a+r)%360 for r in (0,90,180,270)),0,90,180,270))
+        if self.roles and n in self.roles.angles:
+            angles = (self.roles.angles[n],)
+        for angle in angles:
+            walls,limit,_ = scene.shape(n,angle)
+            if limit is None:
+                continue
+            l,t,r,b = scene.interval(n,angle)
+            if l>r or t>b:
+                continue
+            body = _bounds([g for _,k,g in walls if not k] or [limit])
+            # Minkowski obstacles for this translation and board side.
+            forbidden = [(h[0]-g[2],h[1]-g[3],h[2]-g[0],h[3]-g[1])
+                         for s,k,g in walls for u,v,h in blocks if s==u and not (k and v)]
+            points = [(x,y)]
+            if a==angle:
+                points.extend(m.sidestep(n,state))
+            for pin,(tx,ty),other in partners:
+                px,py = _center(m.local(n,angle)[pin])
+                left,top,right,bottom = other
+                points.extend(((left-body[2]-gap,ty-py),(right-body[0]+gap,ty-py),
+                               (tx-px,top-body[3]-gap),(tx-px,bottom-body[1]+gap),
+                               (x,ty-py),(tx-px,y)))
+            # Use the access boxes to find escape points, leaving concave
+            # regions and owner exemptions to the exact polygon check.
+            extra = []
+            if self.roles:
+                extra = [(h[0]-g[2],h[1]-g[3],h[2]-g[0],h[3]-g[1])
+                         for s,k,g in walls for u,_,h in self.roles.obstacles(n) if not k and s==u]
+            cuts_forbidden = forbidden+extra if extra else forbidden
+            # Cross cuts find free corners when the target is in a cluster.
+            cuts = []
+            for i,p in enumerate((x,y)):
+                events = {p}
+                for g in cuts_forbidden:
+                    events.update((g[i]-_SNAP,g[i+2]+_SNAP))
+                cuts.append(sorted(events,key=lambda e:(abs(e-p),e)))
+            crowded = any(g[0]<x<g[2] and g[1]<y<g[3] for g in cuts_forbidden)
+            if crowded:
+                points.extend((u,v) for u in cuts[0][:6] for v in cuts[1][:6])
+            for attempt in range(2):
+                if attempt:
+                    points = _free_bands(cuts[0],y,(l,t,r,b),cuts_forbidden)
+                seen = dict.fromkeys((round(float(min(r,max(l,u))),6),
+                                      round(float(min(b,max(t,v))),6)) for u,v in points)
+                any_free = False
+                for u,v in seen:
+                    if any(x0<u<x1 and y0<v<y1 for x0,y0,x1,y1 in forbidden):
+                        continue
+                    if self.outline is not None:
+                        p,q,s,z = limit
+                        if not self.outline.covers(sh.box(u+p,v+q,u+s,v+z)):
+                            continue
+                    if extra and any(a0<u<a1 and b0<v<b1 for a0,b0,a1,b1 in extra) and (
+                            self.roles.check(n,(u,v,angle))):
+                        continue
+                    yield u,v,angle
+                    any_free = True
+                if any_free:
+                    break
+
+    def construct(self):
+        m = self.m
+        angles = {n:self.rng.choice((0,90,180,270)) for n in m.names}
+        if self.roles:
+            angles.update(self.roles.angles)
+        state = m.harmonic(angles)
+        fixed = set()
+        # Pin-rich, highly constrained partners precede small satellites.
+        def priority(n):
+            s = m.parts[n]
+            linked = [m.owner[j] for i in range(s.start,s.stop) for j in m.partner[i]]
+            return (sum(not p or p in fixed for p in linked),len(linked),s.stop-s.start)
+        while len(fixed)<len(m.names):
+            n = max((n for n in m.names if n not in fixed),key=priority)
+            options = list(self._poses(n,state,fixed))
+            if not options:
+                return None
+            cost = m.rank(n,state,options)
+            state[n] = options[np.argmin(cost)]
+            fixed.add(n)
+        return state
+
+    def align(self,state):
+        """Translate/turn a whole island. Single moves can trap a tight loop.
+
+        The shifts minimizing squared external pin length are weighted means
+        of the fixed-minus-moving vectors. Test those and axis alignments,
+        against the same pad-and-shadow score used by the local search.
+        """
+        scene,m = self.scene,self.m
+        external = [(i,j,m.spring_weight(i,j,w)) for i,j,w in m.legs
+                    if (m.owner[i] is None)!=(m.owner[j] is None)]
+        if not external or len(state)<2:
+            return state
+        options = [state]
+        x,y = map(float,np.mean([p[:2] for p in state.values()],axis=0))
+        for turn in ((0,) if self.roles and self.roles.angles else (0,90,180,270)):
+            group = {}
+            limits = []
+            blocks = []
+            for n,(u,v,a) in state.items():
+                dx,dy = rotate(u-x,v-y,turn)
+                p,q,a = x+dx,y+dy,(a+turn)%360
+                group[n] = (p,q,a)
+                h,j,k,l = scene.interval(n,a)
+                limits.append((h-p,j-q,k-p,l-q))
+                blocks.extend(scene.blocks_of(n,group[n]))
+            h,j = np.max(limits,axis=0)[:2]
+            k,l = np.min(limits,axis=0)[2:]
+            if h>k or j>l:
+                continue
+            b = m.boxes(group)
+            pos = (b[:,:2]+b[:,2:])/2
+            delta = [pos[i]-pos[j] if m.owner[i] is None else pos[j]-pos[i] for i,j,w in external]
+            weights = [w for i,j,w in external]
+            if sum(weights)<=0:
+                continue
+            shift = np.average(delta,weights=weights,axis=0)
+            # A few Weiszfeld steps also find a robust length-based target.
+            med = shift
+            for _ in range(5):
+                lengths = np.linalg.norm(np.array(delta)-med,axis=1)
+                med = np.average(delta,weights=weights/np.maximum(lengths,_SNAP),axis=0)
+            forbidden = [(z[0]-g[2],z[1]-g[3],z[2]-g[0],z[3]-g[1])
+                         for s,t,g in blocks for u,v,z in scene.blocks if s==u and not (t and v)]
+            restrictions = []
+            if self.roles and self.roles.access:
+                restrictions = [(n,z[0]-g[2],z[1]-g[3],z[2]-g[0],z[3]-g[1])
+                                for n,p in group.items() for s,t,g in scene.blocks_of(n,p)
+                                for u,_,z in self.roles.obstacles(n) if not t and s==u]
+            proposals = [(0.,0.),shift,med,(shift[0],0.),(0.,shift[1])]
+            for dx,dy in delta:
+                proposals.extend(((dx,shift[1]),(shift[0],dy)))
+            for dx,dy in list(proposals):
+                for a,c,d,e in forbidden:
+                    if a<dx<d and c<dy<e:
+                        proposals.extend(((a-_SNAP,dy),(d+_SNAP,dy),(dx,c-_SNAP),(dx,e+_SNAP)))
+            clipped = dict.fromkeys((float(min(k,max(h,dx))),float(min(l,max(j,dy)))) for dx,dy in proposals)
+            for dx,dy in clipped:
+                if any(a<dx<d and c<dy<e for a,c,d,e in forbidden):
+                    continue
+                trial = {n:(round(u+dx,6),round(v+dy,6),a) for n,(u,v,a) in group.items()}
+                if self.outline is not None:
+                    if any(not self.outline.covers(sh.box(u+g[0],v+g[1],u+g[2],v+g[3]))
+                           for n,(u,v,a) in trial.items() for g in [scene.shape(n,a)[1]]):
+                        continue
+                if restrictions and any(a<dx<d and c<dy<e and self.roles.check(n,trial[n])
+                                        for n,a,c,d,e in restrictions):
+                    continue
+                options.append(trial)
+        return m.best(options)
+
+    def refine(self, initial, *, aligned=False):
+        state = dict(initial)
+        order = list(self.m.names)
+        self.rng.shuffle(order)
+        for step,sequence in enumerate((order,order[::-1])):
+            if step or not aligned:
+                state = self.align(state)
+            for n in sequence:
+                poses = [state[n],*self._poses(n,state,set(state)-{n})]
+                cost = self.m.rank(n,state,poses)
+                state[n] = poses[np.argmin(cost)]
+        return self.align(state)
+
+
+def propose(snapshot, request, *, loads=None, checks=None, intent=None):
+    """All free footprints may move. Never alter the saved board or change side."""
+    loads = {} if loads is None else loads
+    checks = {} if checks is None else checks
+    board = snapshot.board
+    fixed,requested,sensitive,compact = _validate(board,request,checks)
+    pairs,owners,drive,closed = _directions(board,loads,request,checks)
+    seed,limit = request.get("seed",0),request.get("limit",3)
+    counts = Counter(f.ref for f in board.footprints)
+    held = {f.ref for f in board.footprints if counts[f.ref]!=1 or f.locked or not f.pads
+            or f.edge_cuts or "haslam_pose_unknown" in f.attrs} | set(fixed)
+    names = sorted(counts.keys()-held)
+    conflicts = [dict(ref=n,reason="fixed or ineligible reference" if n in counts else "unknown reference")
+                 for n in requested if n not in names]
+    result = dict(schema="haslam.review.layout/1",board_sha256=snapshot.saved.board_sha256,
+                  scope="Blank board only. All eligible parts may move, including those on preserve_nets. "
+                        "Those nets are sensitive routing goals here. Lock packages with fixed. "
+                        "Keep the legal model sketch and test other options on copies. "
+                        "Route and refill before comparing physics and verify assembly and DRC.",
+                  request=dict(requested=request.get("requested",{}),fixed=fixed,drive=drive,seed=seed,
+                               limit=limit,loads=loads,preserve_nets=sorted(contracts.protected(checks))),
+                  sensitive_nets=sorted(sensitive),compact_nets=sorted(compact),held=sorted(held),
+                  estimates_only="Length and clearance proxies. Obstructions can overlap. "
+                                 "Exposure weights the direct length by relative pad size and distance. "
+                                 "Via directions are individual samples. A trace tree scores current squared "
+                                 "times length over width, excluding plane nets. Recheck after routing and refill.",
+                  fallback_extents=sorted(f.ref for f in board.footprints if not f.courtyard),
+                  alternatives=[],frontier=[],baseline={},conflicts=conflicts,
+                  coverage=dict(checked=["moving poses","side extents","pad and drill spacing",
+                                         "outline","keepouts","fixed connector access estimates"],
+                                pending=["fixed pairs","custom rules","height and mating","native DRC",
+                                         "actual traces, mask and through-via checks","plane fill and spaced exits",
+                                         "routed connectivity, returns, shielding, loss and thermals"]))
+    annotate_fixed(board,result,fixed)
+    if board.tracks or board.vias or board.copper or snapshot.saved.artwork:
+        result["reason"] = "layout requires an unrouted board without tracks, vias or fixed copper artwork"
+    elif not board.outline or not sh.union_all(board.outline).area:
+        result["reason"] = "placement needs a closed board outline"
+    elif conflicts:
+        result["reason"] = "requested movement unavailable"
+    elif not names:
+        result["reason"] = "no eligible movable components"
+    if "reason" in result:
+        return _with_corrections(result,board)
+    roles = None
+    if intent is not None:
+        from .layout_roles import Roles
+        # sketch.planning has already validated this board intent.
+        controls = Roles(snapshot,intent,names)
+        if controls.blocked:
+            result.update(intent_blocked=True,conflicts=controls.blocked,
+                          reason="held pose or component side conflicts with declared intent")
+            return _with_corrections(result,board)
+        if controls.check:
+            roles = controls
+            result["coverage"]["checked"].append("declared orientation and planar access")
+    scene = _Scene(board,names,set(fixed),set(),specified_plugs=roles.plugs if roles else ())
+    target = {**scene.origin,**requested}
+    if any(scene.shape(n,p[2])[1] is None for n,p in target.items()):
+        result["reason"] = "missing component extent and land geometry"
+        return _with_corrections(result,board)
+    score = _Score(scene,pairs,owners)
+    score.closed = len(closed)==1 and len(drive)==len(closed[0])
+    model = Geometry(score,compact,sensitive,closed)
+    result["drive_closed"] = score.closed
+    result["baseline"].update(score.score(target,True),**model.measures(target))
+    if loads:
+        feed = forecast(model,target,loads)
+        result["baseline"]["trace_tree_A2_squares"] = feed and feed["weighted_squares_A2"]
+    result["conflicts"] = scene.check(snapshot,target)
+    if roles:
+        result["conflicts"].extend(roles.issues(target))
+
+    def legal(state):
+        return state is not None and not scene.check(snapshot,state) and not (roles and roles.issues(state))
+
+    prior = target
+    if result["conflicts"]:
+        prior = None
+        if requested:
+            prior = roles.repair(scene,target) if roles else scene.pack(target,names)
+        if not legal(prior):
+            prior = None
+    candidates = []
+    seen = {}
+
+    def add(kind,state):
+        if state is None:
+            return
+        key = tuple(state[n] for n in names)
+        # The exact seed, or its corrected replacement, was already checked
+        # on these same polygons. No route exists between checks.
+        if key in seen:
+            seen[key].setdefault("also",[]).append(kind)
+            return
+        if state is not prior and not legal(state):
+            return
+        moves = {n:list(state[n]) for n in names if state[n]!=scene.origin[n]}
+        metrics = score.score(state,True)
+        metrics.update(model.measures(state))
+        metrics.update(max_displacement_mm=max(math.dist(target[n][:2],state[n][:2]) for n in names),
+                       rotations=sum(target[n][2]!=state[n][2] for n in names))
+        hints = model.routing(state)
+        if loads:
+            tree = forecast(model,state,loads)
+            metrics["trace_tree_A2_squares"] = tree and tree["weighted_squares_A2"]
+            if tree:
+                hints["trace_tree"] = tree
+        candidates.append(dict(id=digest([snapshot.saved.board_sha256,moves])[:16],kind=kind,
+                               place=moves,estimates=metrics,routing=hints))
+        seen[key] = candidates[-1]
+
+    # Projection is the defensible default for an existing design. A shorter
+    # straight-line path can route around a pad or pour and lose on copper.
+    if requested and prior:
+        add("exact" if prior==target else "joint",prior)
+        if limit>1:
+            # Give the host both the local sweep and its rigid intermediate.
+            # The latter preserves each relative angle, spacing and pin vector.
+            guide = Search(model,seed,roles)
+            aligned = guide.align(prior)
+            add("guided",guide.refine(aligned,aligned=True))
+            add("aligned",aligned)
+    search = Search(model,seed,roles)
+    independent = search.construct() if len(candidates)<limit else None
+    if independent:
+        add("automatic",search.refine(independent))
+    if not requested and prior:
+        add("unchanged",prior)
+        if len(candidates)<limit:
+            add("refined",search.refine(prior))
+    if independent:
+        add("constructed",independent)
+    if requested and not prior:
+        result["seed_issue"] = "requested poses could not be jointly legalized"
+    if not candidates:
+        result["reason"] = "no checked placement found. Keep the original and inspect conflicts."
+        return _with_corrections(result,board)
+    from .layout_silk import offer
+    offer(scene,candidates,limit,add)
+    rows = result["alternatives"] = candidates[:limit]
+    axes = [k for k in rows[0]["estimates"] if k!="corridors" and
+            all(r["estimates"][k] is not None for r in rows)]
+    result["frontier_axes"] = axes
+    vectors = {i:tuple(r["estimates"][k] for k in axes) for i,r in enumerate(rows)}
+    result["frontier"] = [rows[i] for i,_ in _front(vectors)]
+    return _with_corrections(result,board)

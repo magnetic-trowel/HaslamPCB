@@ -172,7 +172,7 @@ def present(report, *, limit=5, evidence=None):
         prior = delta.get("previous_checks", {}).get(kind, {})
         for key, row in checks.items():
             axes = ("uncovered_mm", "projected_mm", "drive_area_mm2", "drive_resistance_ohm", "sense_V",
-                    "pulse_W", "charge_W", "switching_W", "node_pF",
+                    "pulse_W", "charge_W", "switching_W", "node_pF", "peak_rise_K", "peak_board_C",
                     "mutual_nH", "shared_ohm", "magnetic_V", "shared_V", "delta_W", "delta_V", "delta_K")
             brief = {k: row[k] for k in (*axes, "error", "reference", "unavailable", "loss_direction",
                                          "sign_reversal", "unverified_links") if k in row}
@@ -204,7 +204,7 @@ def present(report, *, limit=5, evidence=None):
                     brief["change"] = dict(unresolved=True, reason="verify links between components")
                 elif "error" in old or "error" in row or any((k in old) != (k in row) for k in axes):
                     brief["change"]["unresolved"] = True
-                elif kind in ("loops","sense","switching") and ("refinement" in old or "refinement" in row):
+                elif kind in ("loops","sense","switching","heat") and ("refinement" in old or "refinement" in row):
                     compare_refinements(brief["change"], old, row)
                 elif kind == "returns":
                     from .returns import concerns
@@ -302,6 +302,8 @@ def present(report, *, limit=5, evidence=None):
         action = "Check the preflight witnesses before editing or routing."
     if header.get("design_changed"):
         action = "Confirm the changed design before comparing measurements."
+    from .fill_precision import notice as precision_notice
+    precision_notice(report, header, limit)
     if "neighbors" in delta:
         from .neighbors import direct
         direct(delta,header,limit)

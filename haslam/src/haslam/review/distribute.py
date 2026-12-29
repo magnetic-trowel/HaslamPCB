@@ -16,6 +16,7 @@ import shapely as sh
 from haslam.materials import RHO_CU_OHM_MM
 from haslam.route.arcs import track_coords
 from .fills import _areas
+from . import copper_reuse as memo
 from .probe import _clearance
 from .refine import _corners
 from .summary import digest
@@ -38,12 +39,13 @@ def reuse_unions():
     A displaced plane or added branch therefore misses even on the same net.
     Release all temporary polygons before the next request.
     """
-    @lru_cache(maxsize=128)
+    @lru_cache(maxsize=512)
     def merge(shapes,precision):
         return sh.union_all(shapes)
     token = _unions.set(merge)
     try:
-        yield
+        with memo.session():
+            yield
     finally:
         _unions.reset(token)
         merge.cache_clear()
@@ -240,6 +242,11 @@ def _rings(shape):
 
 
 def _zone_parts(shape):
+    parts,region = memo.cached(_zones,shape,memo.measured(shape))
+    return list(parts),region
+
+
+def _zones(shape,precision):
     """Return writable zones and the envelope left for the sheet estimate.
 
     A cut through a hole can turn a printable polygon into a large piece
@@ -272,7 +279,11 @@ def _zone_parts(shape):
     return kept, sh.union_all(kept) if omitted else shape
 
 
-def _halo(g, width):
+def _halo(g,width):
+    return memo.cached(_margin,g,width,memo.measured(g),limit=1536)
+
+
+def _margin(g,width,precision):
     # Enlarge the radius so chords between arc vertices stay outside the
     # nominal circle. Extra precision allowance covers the final grid snap.
     return g.buffer((width+2*_GRID)/math.cos(math.pi/20), quad_segs=5)
@@ -354,7 +365,7 @@ class _Room:
     def free(self, net, layer, desired, claimed, yield_planes):
         """Clip to the available space. A blocked side cannot cap the other."""
         if self.edge is not None:
-            desired = desired.intersection(self.edge)
+            desired = memo.intersection(desired,self.edge)
         if desired.is_empty:
             return
         block, own, planes = [], [], []
@@ -374,7 +385,7 @@ class _Room:
         for other, geom in claimed.items():
             if other != net:
                 block.append(_halo(geom,self.gap_for(net,other)+2*self.tol))
-        clear = desired.difference(_union(block)) if block else desired
+        clear = memo.difference(desired,_union(block)) if block else desired
         for other, plane in planes:
             if clear.is_empty:
                 break

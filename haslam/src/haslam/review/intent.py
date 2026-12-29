@@ -179,14 +179,9 @@ def _wrong_orientation(side, angle, spec):
     return side != spec["side"] or abs((angle-spec["angle_deg"]+180)%360-180) > 1e-5
 
 
-def screen_placement(snapshot, request, result):
-    """Check the actual proposed poses against declared board-space exclusions.
-
-    The current board already has its own preflight. Only moved bodies and
-    lands change here. Routing and refilled copper still need a new inspection.
-    """
+def placement_checker(snapshot, request):
+    """Return the same exact pose check for generation and final screening."""
     from functools import lru_cache
-    from .placement import _front, _with_corrections
 
     parts = {f.ref:f for f in snapshot.board.footprints}
     orient = {n:s for n,s in request.get("orientation", {}).items() if s["confidence"] == "declared"}
@@ -217,6 +212,20 @@ def screen_placement(snapshot, request, result):
                 found.append(dict(hit, moved=ref, reason="declared " + hit["kind"] + " access"))
         return found
 
+    return conflicts
+
+
+def screen_placement(snapshot, request, result):
+    """Check the actual proposed poses against declared board-space exclusions.
+
+    The current board already has its own preflight. Only moved bodies and
+    lands change here. Routing and refilled copper still need a new inspection.
+    """
+    from .placement import _front, _with_corrections
+
+    conflicts = placement_checker(snapshot, request)
+    if conflicts is None:
+        return
     candidates = {r["id"]:r for r in result["frontier"] + result["alternatives"]}
     rejected = []
     for row in candidates.values():
@@ -302,7 +311,7 @@ def inspect(snapshot, request=None, *, loads=None):
     """Validate supplied currents against complete cases. Never select or apply a load."""
     from .suggest import analyze
     request = {} if request is None else request
-    _fields(request, "", "survey scenarios access orientation")
+    _fields(request, "", "survey scenarios access orientation dc_sources")
     survey = analyze(snapshot, {"intent": request.get("survey", {})})["intent"]
     if "error" in survey:
         raise ValueError(survey["error"])
@@ -325,13 +334,17 @@ def inspect(snapshot, request=None, *, loads=None):
         unknown.append(dict(kind="missing_rules"))
     parts, bodies, approaches = _inventory(board, outline, conflicts, unknown)
     preflight = _preflight(snapshot, request, bodies, approaches, conflicts, unknown)
+    from .layout_gap import annotate
+    annotate(snapshot,preflight)
     preflight["pad_edges"] = pad_edges.inspect(board)
     overview = dict(parts=len(parts), pads=sum(len(f.pads) for f in board.footprints),
                     pad_edges=preflight["pad_edges"]["summary"],
                     nets=len(board.nets), locked=[f.ref for f in board.footprints if f.locked],
                     layers=board.stackup.copper, bounds_mm=None if outline.is_empty else outline.bounds,
                     keepouts=len(board.keepouts), no_pads=[f.ref for f in board.footprints if not f.pads])
+    from .dc_paths import survey as circuit
     result = dict(schema="haslam.review.inspect/1", board_sha256=snapshot.saved.board_sha256,
+                  circuit=circuit(board, request.get("dc_sources", {}), request.get("survey", {}).get("roles")),
                   intent_sha256=digest(request), overview=overview, parts=parts, preflight=preflight,
                   outline=mapping(outline), keepouts=[k.to_dict() for k in board.keepouts],
                   rules=board.rules.to_dict(), stackup=board.stackup.to_dict(),

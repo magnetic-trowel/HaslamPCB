@@ -269,7 +269,7 @@ def _shape(f, angle, board):
 
 
 class _Scene:
-    def __init__(self, board, names, fixed, preserve):
+    def __init__(self, board, names, fixed, preserve, *, specified_plugs=()):
         self.board = board
         self.names = names
         self.parts = {f.ref:f for f in board.footprints if f.ref in names}
@@ -292,7 +292,8 @@ class _Scene:
             self.blocks.extend((s,k,_box(f.x,f.y,g)) for s,k,g in boxes)
             self.static.extend((layer,net,pin,translate(g,f.x,f.y),c)
                                for layer,net,pin,g,c in lands)
-            if f.locked or f.ref in fixed:
+            # Explicit insertion geometry supersedes a guessed nearest edge.
+            if (f.locked or f.ref in fixed) and f.ref not in specified_plugs:
                 body = _extent(f,f.rot).get(f.side)
                 area = approach(f,translate(body,f.x,f.y) if body is not None else None,self.bounds)
                 if area is not None:

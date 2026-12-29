@@ -15,7 +15,7 @@ import shapely as sh
 
 from haslam.board.model import Track
 from . import distribute as D
-from .edits import _via_screen
+from .copper_reuse import ContactScreen
 from .fills import _areas
 from .guarded import _land_masks, _masks
 from .guide import Space
@@ -29,8 +29,12 @@ def _line(t):
 
 
 def _reserve(t):
+    return D.memo.cached(_cap,tuple(t.start),tuple(t.end),t.width)
+
+
+def _cap(a,b,width):
     # Keep the chord approximation outside the requested circular ends.
-    return _line(t).buffer(t.width/2/math.cos(math.pi/64),quad_segs=16)
+    return sh.LineString([a,b]).buffer(width/2/math.cos(math.pi/64),quad_segs=16)
 
 
 def _view(source):
@@ -130,11 +134,14 @@ def _access(view, net, row, blocked):
     for x,y,_,amps,watts in row["vias"]:
         loss[x,y] += watts
         flow[x,y] = max(flow[x,y],abs(amps)/total)
+    screen = None
     for via in sorted((v for v in b.vias if v.net == net and v.type == "through" and
                        list(v.layers) == list(view.z) and flow[v.x,v.y]*v.size >= D._GRID),
                       key=lambda v:-loss[v.x,v.y]):
         d = max(via.size, via.drill+b.rules.hole_to_hole) + 2*b.rules.max_error + 2.e-6
-        space = Space(view)
+        if screen is None:
+            screen = ContactScreen(view)
+            space = Space(view)
         best = None
         for i in range(16):
             x = round(via.x+d*math.cos(i*math.pi/8),6)
@@ -143,14 +150,14 @@ def _access(view, net, row, blocked):
             disk = sh.Point(x,y).buffer(via.size/2)
             if any(blocked(net,l,disk) for l in via.layers):
                 continue
-            check = _via_screen(view,new,require_contacts=False)
-            if isinstance(check,str):
+            check = screen.contacts(new)
+            if check is None:
                 continue
             arms = []
             for l in [via.layers[0],via.layers[-1]]:
                 # A grazed annulus can conduct through a tiny corner. Connect
                 # the centers unless the new drill already sits over metal.
-                if l in check["contacted_layers"] and any(
+                if l in check and any(
                         n == net and g.covers(sh.Point(x,y)) for n,g,_ in view._shapes[l]):
                     continue
                 t = Track("",net,l,via.size,(via.x,via.y),(x,y))
@@ -287,7 +294,7 @@ def _compose(snapshot, report, order, widths, cuts, donor, compact, kind, masks,
             if w > 0 and w >= view.board.rules.track_min:
                 shape = _line(t).buffer(w/2)
                 if (not blocked(net,l,shape) and
-                        not sh.union_all([g for k,g,_ in view._shapes[l] if k==net]).covers(shape)):
+                        not D._union([g for k,g,_ in view._shapes[l] if k==net]).covers(shape)):
                     add(replace(t,width=w))
             if kind == "paired" and width >= D._GRID:
                 radius = math.sqrt(width*_line(t).length)

@@ -150,8 +150,8 @@ def reference_plane(path):
     _append_zones(path,zones)
 
 
-def prepare(source,dest):
-    """Preserve interface poses and keepouts. Discard human routing and free poses."""
+def prepare(source,dest,*,fixed=()):
+    """Preserve interfaces and explicit functional anchors. Reset every free pose."""
     from haslam.board.pcbnew_io import kicad_python
     if source.resolve()==dest.resolve() or dest.exists():
         raise ValueError("choose a new output file")
@@ -160,6 +160,11 @@ def prepare(source,dest):
         raise ValueError("destination has existing project sidecars")
     b=load(source)
     anchors=interfaces(b)
+    parts=_parts(b)
+    if isinstance(fixed,str) or set(fixed)-set(parts):
+        raise ValueError("fixed must name known, unambiguous parts")
+    for ref in fixed:
+        anchors.setdefault(ref, "declared")
     dest.parent.mkdir(parents=True,exist_ok=True)
     from haslam.route.critical_write import _blocks
     import tempfile

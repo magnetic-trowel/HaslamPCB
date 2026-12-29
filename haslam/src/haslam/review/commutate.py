@@ -452,7 +452,7 @@ def _relief_trial(snapshot, best, report, fixed, compact, rails, order, wants, p
     return view,item,growth
 
 
-def propose(snapshot, report, loads, policy, pitch, *, skipped=None, proposal=None):
+def propose(snapshot, report, loads, policy, pitch, *, skipped=None, proposal=None, drive_rows=None):
     """Make a full envelope and a held-node alternative with a common input."""
     switched = report["checks"]["switching"]
     if len(switched)!=1:
@@ -468,6 +468,8 @@ def propose(snapshot, report, loads, policy, pitch, *, skipped=None, proposal=No
     if any(not _clearance(snapshot.board,n)>0 for n in editable):
         raise ValueError("check board and net clearances")
     pulses = _drive(snapshot, powers, editable, pitch)
+    if drive_rows is not None:
+        drive_rows.update(pulses)
     scores = {n:report["results"][n]["loss_W"] for n in editable}
     for leg in powers["legs"]:
         if leg["net"] in scores:

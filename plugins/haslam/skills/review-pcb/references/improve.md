@@ -196,8 +196,11 @@ and the spoke width. Keep the real drill, anchor and assembly constraints.
 Confirm the effective spoke rule after refill. Never relax a design rule
 to clear an observation. The preflight field `input_thermal_relief` refers
 to the saved parent before applying the proposed edit.
-Also copy the `routes` object from `staged.json` into the baseline
-portfolio's `routes` map under the corresponding trial name. This compares
+On a new review, use `--receipt staged.json` with the same explicit
+loads, checks, film and intent if supplied. For a portfolio, put the full
+stage output inside the `routes` map under the trial name to check the
+design, placement and these original inputs. To verify only routed copper,
+copy its nested `routes` object there. Either form compares
 route geometry, net names and multiplicity independently of regenerated
 IDs and zone fills. A native save can relabel touching copper and still
 pass connectivity checks. Investigate any mismatch before comparison.
@@ -263,10 +266,24 @@ in sequence on one copy.
 ```sh
 haslam-review trial/board.kicad_pcb --before board.kicad_pcb --loads loads.json --checks checks.json --lands --pitch 0.5 --refine --actions
 haslam-review --portfolio portfolio.json > comparison.json
+haslam-review --report comparison.json --tradeoffs
 haslam-review --report comparison.json --next
 haslam-review --report comparison.json --summary --limit 0
 haslam-review --report comparison.json --actions
 ```
+
+In `--tradeoffs`, use `order` as the column labels. The original is
+first. The units are part of each row name. `u` means micro, `p` pico,
+`f` femto. A single number may reflect display rounding. Directions and
+isolated minima use unrounded ranges. Compare the lowest loss option
+to the best actual `sense_uV`, `magnetic_uV` or `shared_uV` as applicable.
+A source moment in A·mm² is a proxy for emission potential. A smaller
+source loop alone cannot establish a smaller voltage at a particular
+receiver. Keep distinct victim names, polarities, closures and operating
+corners separate. A blank minimum can reflect overlap, a sign change,
+missing data or an unresolved layout. `retained` gives the measured
+frontier. Inspect `flags` for other alternatives before excluding any.
+See the raw report for higher harmonics and unshown measurements.
 
 For a set of verified files use relative paths in the following form.
 Inline the same loads and checks for every candidate. If you have an intent

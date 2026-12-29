@@ -95,3 +95,53 @@ def require(board, expected):
         raise ValueError("saved route differs from staged copper. Check net assignments and geometry"
                          + (" in " + ", ".join(changed) if changed else ""))
     return actual
+
+
+CONTEXT = "haslam.review.context/1"
+
+
+def placement(board):
+    """Record the physical assembly. Persistent IDs and the editor's order can change."""
+    def part(p):
+        fields = p.to_dict()
+        return digest({k:fields[k] for k in ("ref","x","y","rot","side","locked","courtyard",
+                      "courtyard_back","body","edge_cuts","graphics","on_board")})
+    parts = sorted(part(p) for p in board.footprints)
+    keepouts = sorted(digest({k:v for k,v in obj.to_dict().items() if k!="uuid"})
+                      for obj in board.keepouts)
+    return digest([parts,keepouts])
+
+
+def context(board, inputs, *, bound=None):
+    """Bind any declared operating facts. A missing optional study may be added later."""
+    from .__main__ import _design
+    required = {k:digest(inputs[k]) for k in ("loads","checks","intent","film")
+                if inputs.get(k) is not None and (inputs[k] or k=="intent")}
+    if bound is not None:
+        for key in ("loads","checks","intent"):
+            value = bound.get(key+"_sha256")
+            if value is not None and (value!=digest({}) or key=="intent"):
+                required[key] = value
+    return dict(schema=CONTEXT,design_sha256=_design(board),placement_sha256=placement(board),
+                required=required)
+
+
+def verify(board, staged, *, loads, checks, intent, film):
+    """An editor can reserialize and refill a board but cannot silently change the task."""
+    if not isinstance(staged,dict) or not isinstance(staged.get("context"),dict):
+        raise ValueError("expected a staging receipt with review context")
+    expected = staged["context"]
+    if (expected.get("schema")!=CONTEXT or not isinstance(expected.get("required"),dict)
+            or expected["required"].keys()-{"loads","checks","intent","film"}):
+        raise ValueError("invalid staging receipt context")
+    require(board,staged.get("routes"))
+    current = context(board,dict(loads=loads,checks=checks,intent=intent,film=film))
+    if any(expected.get(k)!=current[k] for k in ("placement_sha256","design_sha256")):
+        raise ValueError("design, rules or placement changed since staging")
+    missing = sorted("--"+k for k,v in expected["required"].items()
+                     if not isinstance(v,str) or current["required"].get(k)!=v)
+    if missing:
+        raise ValueError("recheck with the same staged inputs: " + ", ".join(missing))
+    return dict(routes_matched=True, design_matched=True, inputs_matched=sorted(expected["required"]),
+                receipt_sha256=digest(staged),
+                scope="Matches the supplied receipt. Refill, rule checks and authority are separate.")

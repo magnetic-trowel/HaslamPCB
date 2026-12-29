@@ -176,6 +176,22 @@ def _widths(snapshot,report,edit,allowed,compact,changes,space,extra_watts=None)
     return _allocate(snapshot.board,candidates,changes)
 
 
+def _pour_clearance(board, item):
+    """The preflight, counterproposal and writer must interpret one rule."""
+    from .distribute import _ZONE_GAP
+    fields = {"net", "layer", "ring"}
+    if item.keys() == fields:
+        return _ZONE_GAP
+    if item.keys() != fields | {"board_clearance"} or item.get("board_clearance") is not True:
+        raise ValueError("invalid pours fields")
+    if not isinstance(item["net"], str):
+        raise ValueError("expected geometry by net")
+    gap = _clearance(board, item["net"])
+    if not math.isfinite(gap) or gap <= 0:
+        raise ValueError("missing board clearance for the requested pour")
+    return gap
+
+
 def _additions(snapshot,req,allowed,compact,widths,changes,space):
     if not isinstance(req,dict) or req.keys()-{"tracks","vias","pours","pending"}:
         raise ValueError("invalid geometry")
@@ -248,7 +264,8 @@ def _additions(snapshot,req,allowed,compact,widths,changes,space):
                     waiting[layer].append((t,width,requested))
                     pending[t.uuid]=t
                 else:
-                    if set(r)!={"net","layer","ring"} or not isinstance(r["ring"],list) or not 3<=len(r["ring"])<=513:
+                    _pour_clearance(b,r)
+                    if not isinstance(r["ring"],list) or not 3<=len(r["ring"])<=513:
                         raise ValueError("expected pour ring")
                     ring=[_point(x) for x in r["ring"]]
                     shape=sh.Polygon(ring)

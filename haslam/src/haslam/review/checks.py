@@ -143,8 +143,11 @@ def _sense(snapshot, specs, results, refine):
 def roles(requests):
     """Validate the policy shared by the geometry-only and electrical paths."""
     if not isinstance(requests, dict) or not requests or requests.keys() - {
-            "returns", "loops", "sense", "edits", "parts", "preserve_nets", "compact_nets", "suggest", "switching"}:
-        raise ValueError("checks expects returns, loops, switching, sense, edits, parts, suggest, compact_nets or preserve_nets")
+            "returns", "loops", "sense", "edits", "parts", "preserve_nets", "compact_nets", "suggest", "switching", "heat", "layer_trials"}:
+        raise ValueError("checks expects returns, loops, switching, sense, heat, layer_trials, edits, parts, suggest, compact_nets or preserve_nets")
+    if "heat" in requests:
+        from .heat import validate
+        validate(requests["heat"])
     fixed = protected(requests)
     compact = compact_nets(requests)
     drives = set()
@@ -161,6 +164,8 @@ def roles(requests):
 def analyze(snapshot, requests, pitch, refine, *, results=None):
     fixed, compact, drives = roles(requests)
     result = {}
+    if "layer_trials" in requests:
+        result["layer_trials"] = dict(permissions=dict(request=requests["layer_trials"],experimental=True))
     if sense_ports(requests):
         result["sense"] = _sense(snapshot, requests["sense"], results, refine)
     if "suggest" in requests:
@@ -190,6 +195,10 @@ def analyze(snapshot, requests, pitch, refine, *, results=None):
         result["switching"] = switching.analyze(snapshot, requests["switching"], compact,
                                                 result.get("loops", {}), refine,preserve=fixed,
                                                 passive=idle if "loops" in requests else {})
+    if "heat" in requests:
+        from . import heat
+        result["heat"] = {"board":heat.analyze(snapshot,requests["heat"],results or {},
+                                                result.get("switching",{}),pitch,refine)}
     if "edits" in requests:
         from . import edits
         probes = edits.analyze(snapshot, requests["edits"], fixed=fixed, compact=compact)

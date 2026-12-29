@@ -168,6 +168,12 @@ class Snapshot:
             for g in shapes:
                 self._add(l, "", g)
         self.connectivity = self._connect()
+        from .fill_precision import inspect as inspect_fills
+        self.grid_variants, alerts = inspect_fills(self.fills)
+        if alerts:
+            self.connectivity["fill_precision"] = alerts
+            self.warnings.insert(0,"Inspect same-net fill joins at 1 nm precision on " +
+                                 ", ".join(sorted({a["net"] for a in alerts})))
         self.connectivity["conditional_nets"] = sorted(n for n, states in self.zones.items() if states)
         self.connectivity["refill_required"] = sorted(n for n, states in self.zones.items()
                                                       if "refill_required" in states)
@@ -297,10 +303,18 @@ class Snapshot:
         distribution = {pad: current/amps for pad, current in injection.items()}
         try:
             barrels,sheets = _via_sheets(net,b,self.fills.get(net,{}),self.thickness)
-            r = copper_sheet.evaluate(net, routes, barrels, pads, sheets,
-                                      distribution, self.thickness, b.stackup.thickness, films,
-                                      pitch=pitch, z=self.z, electrical_only=film is None, projection=_projection,
-                                      loss_map="closed" if _closed else ("review_triangles" if tracks else "review"))
+            def solve(grid):
+                return copper_sheet.evaluate(net, routes, barrels, pads, sheets,
+                    distribution, self.thickness, b.stackup.thickness, films, pitch=pitch, z=self.z,
+                    electrical_only=film is None, projection=_projection, grid=grid,
+                    loss_map="closed" if _closed else ("review_triangles" if tracks else "review"))
+            try:
+                r = solve("reserve")
+            except copper_sheet.ConditioningError as exc:
+                # Retry once with a different grid registration. No changes
+                # to copper, connectivity, integration or acceptance checks.
+                r = solve("shifted")
+                r["mesh_recovery"] = dict(reason=str(exc),grid="half-pitch translation")
         except (copper_sheet.Unsupported, copper_sheet.OpenCircuit, ValueError) as exc:
             return dict(error=str(exc))
         for group in r["ideal_pad_groups"]:
@@ -317,6 +331,17 @@ class Snapshot:
                    vias=[(x, y, l, a*amps, w*amps**2) for x, y, l, a, w in r["via_dc"]],
                    nodes=r["nodes"], fills=sorted(status), copper_source=b.stackup.cu_source,
                    pitch_mm=pitch, **_mesh((l,xy) for l,xy,_,_ in r["density"]))
+        # The response cache uses a unit current. P scales as I², and
+        # the numerator of the loss-weighted density as I⁴.
+        numerator = r["concentration_W_A2_mm4"]
+        out["concentration_W_A2_mm4"] = numerator*(amps**2)**2
+        out["j_eff_A_mm2"] = math.sqrt(numerator/r["power"])*amps
+        if "mesh_recovery" in r:
+            out["mesh_recovery"] = r["mesh_recovery"]
+        if r.get("dc_one_ports"):
+            out["dc_one_ports"] = [
+                dict(unloaded_pads=list(pads),boundary_pads=list(pins),via_landings_mm=list(vias))
+                for pads,pins,vias in r["dc_one_ports"]]
         if r["ideal_pad_groups"]:
             out["ideal_pad_groups"] = [list(group) for group in r["ideal_pad_groups"]]
         out["sheet_loss_W"] = {}

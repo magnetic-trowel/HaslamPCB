@@ -38,6 +38,21 @@ See [the installation guide](tools/review/README.md). In a clean isolated
 review environment you can test the installation with
 `python -I tools/review/smoke_install.py`.
 
+## Draw a board from a blank
+
+Use a model to propose placement and routes. This example moves U1 and
+draws two connections to named pads. Its resistance check uses the new
+8 mm edge-to-edge length. Choose an empty output directory.
+
+    haslam-review example/blank.kicad_pcb --sketch example/fixed.json --loads example/loads.json
+    haslam-review example/blank.kicad_pcb --draft example/drawing.json --checks example/cooling.json --loads example/loads.json --stage trial > draft-result.json
+    haslam-review trial/board.kicad_pcb --receipt draft-result.json --loads example/loads.json --checks example/cooling.json --pitch 0.5 --refine --guide rails --actions
+
+Check the saved receipt before reviewing. This example has no pours.
+See the [drawing workflow](plugins/haslam/skills/review-pcb/references/blank.md)
+for planes, access, sensitive routes and permitted corrections. Native
+refill, DRC, assembly and operating limits remain open.
+
 ## Try two power paths
 
     python -I tools/review/review_source.py example/input.kicad_pcb example/circuit.net
@@ -128,6 +143,7 @@ def package(wheel, target):
         entries[path.relative_to(ROOT).as_posix()]=path.read_text(encoding="utf-8").encode()
     parent=example.BOARD.format(tracks=example.TRACKS)
     entries["example/input.kicad_pcb"]=parent.encode()
+    entries["example/blank.kicad_pcb"]=example.BOARD.format(tracks="").encode()
     entries["example/circuit.net"]=b"""(export
  (components
   (comp (ref J1)(value Supply)(footprint Terminal))
@@ -138,6 +154,7 @@ def package(wheel, target):
     entries["example/wider.kicad_pcb"]=parent.replace("(width 0.2)","(width 0.4)").encode()
     for name,value in {
         "checks":example.CHECKS,"loads":example.LOADS,"idea":{"tracks":{example.VIN_ID:.4}},
+        "fixed":{"fixed":["J1"]},"drawing":example.DRAFT,"cooling":example.COOLING,
         "pwm":example.PWM,
         "switched":dict(baseline="input",loads=example.LOADS,checks=example.PWM,pitch_mm=.25,
                         boards=dict(input="input.kicad_pcb",wider="wider.kicad_pcb")),

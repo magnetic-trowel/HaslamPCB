@@ -33,6 +33,12 @@ TRACKS = f"""(segment (start 3 3) (end 14 3) (width 0.2) (layer "F.Cu")
     (net "GND") (uuid "52942a80-ea5c-49ec-be3f-bad01253c4f0"))"""
 LOADS = {"VIN": {"J1.1": 1, "U1.1": -1}, "GND": {"U1.2": 1, "J1.2": -1}}
 CHECKS = {"preserve_nets": ["GND"], "compact_nets": []}
+DRAFT = dict(layout=dict(fixed=["J1"], requested={"U1":[12,3,0]}),
+             paths=dict(traces=[["VIN","F.Cu",.4,"J1.1","U1.1"],["GND","F.Cu",.5,"J1.2","U1.2"]],
+                        route_sensitive=["GND"]))
+COOLING = dict(CHECKS, heat=dict(ambient_C=25.,h_W_m2K=10.,part_W={"U1":.075},
+                                source="Illustrative operating point",
+                                assumptions=["75 mW through U1. Two faces exposed to still air."]))
 
 # Same geometry as a PWM source and a resistive load. The supply is
 # commutated at J1. The return current follows U1 back to J1.
@@ -114,12 +120,15 @@ def smoke(root, cli):
         assert changed.with_suffix(suffix).read_bytes() == original[board.with_suffix(suffix)]
     spec = save("portfolio.json", dict(baseline="input", loads=LOADS, checks=CHECKS, pitch_mm=.25,
                 boards={"input": board.name, "trial": changed.relative_to(root).as_posix()},
-                routes={"trial":receipt["routes"]}))
+                routes={"trial":receipt}))
     assert not run(changed,"--before",board,"--preflight")["count"]
     comparison = run("--portfolio", spec, "--actions")
     loss = comparison["primary"]["probe_W"]
     assert comparison["recommended"] == "trial" and max(loss["after"]) < min(loss["before"])
     measured = save("comparison.json", run("--portfolio", spec))
+    observed=run("--report",measured,"--tradeoffs")
+    assert observed==run("--portfolio",spec,"--tradeoffs")
+    assert observed["only_separated_minimum"]["dc_uW"]=="trial"
     card = run("--report", measured, "--next")
     assert card == run("--portfolio", spec, "--next")
     assert card["recommended"] == "trial" and card["primary"]["loss"] == "lower"
@@ -136,7 +145,10 @@ def smoke(root, cli):
     assert abs(case["rms_ac_A"]**2 - (1.-4.*.02/6)) < 1.e-10
     assert abs(case["charge_W"] - node["node_pF"]*144.e-6) < 1.e-12
     assert case["pulse_W"] >= .034 * case["rms_ac_A"]**2
-    switched = save("switched.json", dict(json.loads(spec.read_text()), checks=PWM))
+    # Deliberately change the electrical experiment on these same two saved
+    # routes. A full receipt belongs to the original DC study above.
+    switched = save("switched.json",dict(json.loads(spec.read_text()), checks=PWM,
+                                         routes={"trial":receipt["routes"]}))
     choice = run("--portfolio", switched, "--next")
     assert choice["recommended"] == "trial"
     assert choice["switching"]["paired"]["layout_W"]["change"] == "lower"
@@ -145,6 +157,25 @@ def smoke(root, cli):
 
     draft = root / "draft.kicad_pcb"
     draft.write_text(BOARD.format(tracks=""), encoding="utf-8")
+    placed = root/"drawn"
+    fixed = save("fixed.json",{"fixed":["J1"]})
+    assert run(draft,"--sketch",fixed)["geometry"]["parts"]["U1"]["fixed"] is None
+    cooling = save("cooling.json",COOLING)
+    receipt = run(draft,"--draft",save("drawing.json",DRAFT),"--checks",cooling,
+                  "--loads",loads,"--stage",placed)
+    assert receipt["ready"] and receipt["staged"] and not receipt["refilled"]
+    assert receipt["routes"]["tracks"]["count"]==2
+    routed = placed/receipt["board"]
+    scored = run(routed,"--receipt",save("staged.json",receipt),"--loads",loads,
+                 "--checks",cooling,"--pitch",".5","--refine")
+    assert scored["staging_evidence"]["inputs_matched"]==["checks","loads"]
+    assert scored["board_sha256"]==receipt["board_sha256"]
+    assert not scored["connectivity"]["split_nets"] and not scored["connectivity"]["possible_shorts"]
+    thermal = scored["checks"]["heat"]["board"]
+    assert thermal["peak_board_C"]>25 and thermal["refinement"]["denser"]
+    # The new centres are 9 mm apart. Only 8 mm separates the pad edges.
+    exact = .0172e-3 * 8 / .035 * (1/.4+1/.5)
+    assert abs(sum(r["loss_W"] for r in scored["results"].values())-exact)<1.e-6
     request = save("settle.json", {"fixed": ["J1"], "requested": {"U1": [12, 3, 0]}, "limit": 1})
     proposal = run(draft, "--settle", request, "--actions")["placement"]
     assert proposal["alternatives"][0]["place"] == {"U1": [12, 3, 0]}
@@ -182,7 +213,7 @@ def main():
     entry, = dist.entry_points.select(group="console_scripts", name="haslam-review")
     with TemporaryDirectory() as directory:
         smoke(Path(directory), entry.load())
-    print(f"haslam-review {dist.version} passed offline netlist, switching, edit, staging, comparison and placement checks")
+    print(f"haslam-review {dist.version} passed offline netlist, switching, edit, staging, comparison, placement, drawing and thermal checks")
 
 
 if __name__ == "__main__":

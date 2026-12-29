@@ -47,6 +47,9 @@ Unknown operating conditions remain unknown.
 
 ## Explore placement
 
+For an [unrouted board](blank.md), use `--sketch`, `--layout` and
+`--paths`. The following commands also work from an existing layout.
+
 Try a joint request before hand-tuning coordinates. Supply the fixed
 references from the actual enclosure, the load case and any known ordered
 switching loop. A `requested` map confines proposals to those references.

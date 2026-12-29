@@ -123,7 +123,7 @@ def spectrum(f, d, rise, fall, thickness_mm):
     return variance, weighted, energy, factors
 
 
-def pulse(legs, corner, thickness, model=None):
+def pulse(legs, corner, thickness, model=None, *, readout=True):
     """Operating AC power per driven leg, including nets with zero DC load."""
     f, _, rise, fall, d, step = (corner[k] for k in FIELDS)
     parts = []
@@ -152,6 +152,12 @@ def pulse(legs, corner, thickness, model=None):
             diagnostics["via_ac_rms_A"] = [(names[i], x, y, layer, step*rms)
                                            for i,x,y,layer,rms in currents]
         diagnostics.update(carrier_nH=inductance)
+        if readout and "area" in model:
+            from . import harmonics
+            try:
+                diagnostics["magnetic_harmonics"] = harmonics.magnetic(model, f, energy, effective, step)
+            except (ArithmeticError, ValueError) as exc:
+                diagnostics["magnetic_harmonics_unavailable"] = str(exc)
         if extras:
             for net,extra in zip(model.get("passive_nets",[]),extras[len(parts):],strict=True):
                 induced[net] = extra*step**2
@@ -161,9 +167,10 @@ def pulse(legs, corner, thickness, model=None):
         if "straight_links" in model:
             linked = dict(model)
             linked.update(linked.pop("straight_links"))
-            other = pulse(legs,corner,thickness,linked)
+            other = pulse(legs,corner,thickness,linked,readout=readout)
             diagnostics["straight_links"] = {k:other[k] for k in (
-                "pulse_W","via_ac_rms_A","carrier_nH","induced_W") if k in other}
+                "pulse_W","via_ac_rms_A","carrier_nH","induced_W",
+                "magnetic_harmonics","magnetic_harmonics_unavailable") if k in other}
     total = math.fsum(x["ac_W"] for x in parts)+math.fsum(induced.values())
     return dict(pulse_W=total, legs=parts, induced_W=induced, **diagnostics,
                 rms_ac_A=step*math.sqrt(variance), harmonics=len(energy),
@@ -177,9 +184,12 @@ def drives(spec):
 
 
 def _sample(leg_set, node, spec, cap, thickness, *, other=None):
+    from . import harmonics
     values = {}
+    model = leg_set["drive"]["ac"]
+    readout = "bank" not in node
     for c in node["corners"]:
-        ac = pulse(leg_set["drive"]["legs"], c, thickness, leg_set["drive"]["ac"])
+        ac = pulse(leg_set["drive"]["legs"], c, thickness, model, readout=readout)
         charge = cap["pF"]*1e-12*c["swing_V"]
         energy = .5*charge*c["swing_V"]*spec["hard_edges"]
         cost = energy*c["frequency_Hz"]
@@ -194,11 +204,16 @@ def _sample(leg_set, node, spec, cap, thickness, *, other=None):
             if (path.get("error") or path.get("unverified_links")
                     or path.get("pitch_mm")!=leg_set["pitch_mm"]):
                 raise ValueError("resolve the alternate path and package connections for "+name)
-            result = pulse(path["drive"]["legs"],c,thickness,path["drive"]["ac"])
+            result = pulse(path["drive"]["legs"],c,thickness,path["drive"]["ac"],readout=False)
             data.setdefault("alternate_pulse_W",{})[name] = result["pulse_W"]
         if "tracking_pF" in cap:
             data["tracking_charge_W"] = cost*cap["tracking_pF"]/cap["pF"]
         if "coupling" in cap:
+            if readout:
+                try:
+                    data["electric_harmonics"] = harmonics.electric(c, cap["coupling"])
+                except (ArithmeticError, ValueError) as exc:
+                    data["electric_harmonics_unavailable"] = str(exc)
             slope = c["swing_V"]/min(c["rise_s"],c["fall_s"])
             data["injected_A"] = {
                 name:{k.removesuffix("_pF") if k=="tracking_pF" else "fixed":v*1e-12*slope
@@ -206,8 +221,13 @@ def _sample(leg_set, node, spec, cap, thickness, *, other=None):
         if not all(math.isfinite(x) for x in data.values() if isinstance(x, float)):
             raise ValueError("unrepresentable switching result")
     picked = values[spec["operating"]]
-    return dict(pitch_mm=leg_set["pitch_mm"], capacitance=cap, corners=values,operating=spec["operating"],
-                node_pF=cap["pF"], **{k:picked[k] for k in ("pulse_W", "charge_W", "switching_W")})
+    result = dict(pitch_mm=leg_set["pitch_mm"], capacitance=cap, corners=values,operating=spec["operating"],
+                  node_pF=cap["pF"], **{k:picked[k] for k in ("pulse_W", "charge_W", "switching_W")})
+    if not readout:
+        result["harmonic_context"] = dict(unavailable="Bank current sharing needs a joint harmonic readout.")
+    elif "area" in model or "coupling" in cap:
+        result["harmonic_context"] = harmonics.context(model)
+    return result
 
 
 def _add_bank(sample, snapshot, node, loop, other, passive, *, refine=False):
@@ -303,7 +323,7 @@ def _other_layout(axes,net):
             axes.setdefault(name,[]).append(math.fsum(axes[k][-1] for k in ("probe_W","charge_W/"+net,key)))
 
 
-def record(report, axes, issues):
+def record(report, axes, issues, missing=None):
     """No cancellation between DC loss and the extra pulse or electrostatic terms."""
     nodes = report.get("checks", {}).get("switching", {})
     for net, row in nodes.items():
@@ -315,6 +335,8 @@ def record(report, axes, issues):
                 or fine.get("pitch_mm") != row["pitch_mm"]/2):
             issues.append("unresolved switching pair on "+net)
             continue
+        from . import spectral_axes
+        spectral_axes.record(net, (row,fine), axes, missing if missing is not None else [])
         for sample in (row, fine):
             for k, v in _axes(net, sample):
                 axes.setdefault(k, []).append(v)
@@ -338,6 +360,7 @@ def extend(snapshot, report, row, checks, readings):
     """A third loop solve extends the pulse estimate. Keep the fine electric mesh fixed."""
     axes = row["samples"]
     nodes = report["checks"]["switching"]
+    cases = {}
     for net, original in nodes.items():
         node = original["request"]
         loop = readings[node["drive"]]
@@ -346,6 +369,9 @@ def extend(snapshot, report, row, checks, readings):
         _add_bank(sample, snapshot, node, loop, readings,
                   {n:r["injection_A"] for n,r in report["results"].items() if r.get("injection_A")},
                   refine=True)
+        cases[net] = sample
+        from . import spectral_axes
+        spectral_axes.extend(net, sample, row)
         if net in row.get("switching_evidence",{}):
             row["switching_evidence"][net].update(_layout_case(sample,original["operating"]))
         for k, v in _axes(net, sample):
@@ -364,6 +390,7 @@ def extend(snapshot, report, row, checks, readings):
         axes["linked_layout_W"].append(math.fsum(axes[k][-1] for k in (
             "probe_W","charge_W/"+net,"linked_pulse_W/"+net)))
     row["confirmation"]["electric"] = "Held at second panel mesh during third current solve."
+    return cases
 
 
 def default_axis(checks):
@@ -611,6 +638,8 @@ def brief(report):
                       peak_displacement_mA=round(1000*sample["peak_displacement_A"], 4),
                       costliest_pulse_leg=_leg(sample),
                       sensitivity_uW={k:uw(v["switching_W"]) for k,v in value["corners"].items()})
+        from .spectral_axes import carrier
+        fields.update(carrier(row,fine))
         fields["mesh"] = "second" if value is fine else "first"
         if "discarded_mesh" in value["capacitance"]:
             fields["discarded_electric_mesh"] = value["capacitance"]["discarded_mesh"]
