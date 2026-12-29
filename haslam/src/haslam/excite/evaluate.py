@@ -899,13 +899,15 @@ def transfer(J, v, v_ideal, f, z):
     """One (observer, aggressor) pair's band as haslam.intent.advise reads it: f, the pair's transfer z (V per A,
     the layout's share), and each pad's layout share of the potential dv = v - v_ideal where the observer's full
     ideal-copper pattern J carries current. sum(J dv) (zj) is the same transfer in the circuit's pad form: the
-    advisor scales z by the ratio of that sum with a changed circuit to it with this one."""
+    advisor scales z by the ratio of that sum with a changed circuit to it with this one. J's currents close within
+    each net, so the sum over one net's pads is the pickup through that net's copper (haslam.layout.measure.pickup)."""
     out = dict(f_Hz=f, z=[float(z.real), float(z.imag)])
     if J is None:                    # an observer the advisor edits no circuit for (overshoot): z alone
         return out
     dv = {p: v[p] - v_ideal.get(p, 0.0) for p, j in J.items() if abs(j) > DV_MIN and p in v}
     zj = sum(J[p] * d for p, d in dv.items())
-    out.update(zj=[float(zj.real), float(zj.imag)], dv={p: [float(d.real), float(d.imag)] for p, d in dv.items()})
+    out.update(zj=[float(zj.real), float(zj.imag)], dv={p: [float(d.real), float(d.imag)] for p, d in dv.items()},
+               J={p: [float(np.real(J[p])), float(np.imag(J[p]))] for p in dv})
     return out
 
 

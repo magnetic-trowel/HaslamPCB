@@ -329,6 +329,9 @@ Default shown where the code states one; a variable read in several files is lis
 | [excite/hotloop.py](../haslam/src/haslam/excite/hotloop.py) | `HASLAM_CELL_MAX_CELLS`, `HASLAM_CELL_WINDOW_GB`, `HASLAM_HOTLOOP_OWN_WINDOW` |
 | [excite/models.py](../haslam/src/haslam/excite/models.py) | `HASLAM_PART_MODELS` |
 | [joint/stages.py](../haslam/src/haslam/joint/stages.py) | `HASLAM_STAGE_CHECKPOINT` |
+| [layout/__main__.py](../haslam/src/haslam/layout/__main__.py) | `HASLAM_LAYOUT_LINT` |
+| [layout/explore.py](../haslam/src/haslam/layout/explore.py) | `HASLAM_LAYOUT_THREADS` |
+| [parts/library.py](../haslam/src/haslam/parts/library.py) | `HASLAM_PARTS` |
 | [physics/criteria.py](../haslam/src/haslam/physics/criteria.py) | `HASLAM_SHARED_OVERSHOOT` = `0` |
 | [physics/jit.py](../haslam/src/haslam/physics/jit.py) | `HASLAM_NO_NUMBA` |
 | [physics/priors.py](../haslam/src/haslam/physics/priors.py) | `HASLAM_CRYSTAL_CL` = `legacy` |

@@ -182,7 +182,7 @@ def plain(name):
 def _names():
     """(sorted plain part numbers, {plain part number: path}) of the full records the evaluator can use. File names only: no
     record is opened."""
-    at = {plain(p.stem):p for kind in FULL_CLASSES for p in (library.ROOT/kind).glob('*.json')}
+    at = {plain(p.stem):p for p in library.paths(*FULL_CLASSES)}
     return sorted(at),at
 
 
@@ -191,10 +191,9 @@ def _passive_names():
     # Unlike controller families, a passive prefix says nothing about
     # its value. Preserve punctuation and reject ambiguous identities.
     paths = {}
-    for kind in ('inductor', 'capacitor'):
-        for path in (library.ROOT / kind).glob('*.json'):
-            key = path.stem.upper()
-            paths[key] = None if key in paths else path
+    for path in library.paths('inductor', 'capacitor'):
+        key = path.stem.upper()
+        paths[key] = None if key in paths else path
     return paths
 
 
@@ -202,7 +201,8 @@ def _passive_names():
 def passive_path(text):
     names = _passive_names()
     matches = {names[w] for w in re.split(r'[\s:,;()]+', (text or '').upper()) if w in names}
-    return matches.pop() if len(matches) == 1 else None
+    path = matches.pop() if len(matches) == 1 else None
+    return path if path and library.at_hand(path) else None
 
 
 @lru_cache(maxsize=4096)
@@ -219,7 +219,7 @@ def full(text):
     words = list(dict.fromkeys(words))      # in the order of the text: of two names of one length the first counts, in every run
     exact = max((w for w in words if w in at),key=len,default=None)
     if exact:
-        return (at[exact],),True,exact
+        return ((at[exact],),True,exact) if library.at_hand(at[exact]) else ((),False,'')
     for w in sorted(words,key=len,reverse=True):
         if len(w)<FAMILY_MIN or not re.search(r'[A-Z]',w) or not re.search(r'\d',w):
             continue
@@ -230,7 +230,7 @@ def full(text):
             if not (w[-1].isdigit() and n[len(w)].isdigit()):
                 hits.append(at[n])
         if hits and len({p.parent.name for p in hits})==1:
-            return tuple(hits),False,w
+            return (tuple(hits),False,w) if all(map(library.at_hand,hits)) else ((),False,'')
     return (),False,''
 
 

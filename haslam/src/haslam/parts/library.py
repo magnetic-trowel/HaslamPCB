@@ -10,14 +10,21 @@
 Records hold manufacturer facts with their conditions and locators, digitized or tabulated curves, loss-model fits and
 references to vendor models. They never hold approval, pricing decisions or vendor model files.
 
+A small install (tools/layout/build_wheel.py) leaves the full records out and carries `records.index.json` instead: names,
+checksums and the commit they belong to. `paths` then lists the names, and `at_hand` fetches a record when a board has the part.
+
 `python -m haslam.parts` checks every record; docs/topics/workflow/adding-parts.md says how to add one.
 """
 from functools import lru_cache
+from hashlib import sha256
 from math import isfinite, log, exp
 from pathlib import Path
 import json
+import os
 import re
 import sys
+import urllib.parse
+import urllib.request
 
 SCHEMA = 'haslam.part/1'
 ROOT = Path(__file__).resolve().parent/'records'
@@ -592,6 +599,55 @@ def missing(record):
         pins = set(record.get('package',{}).get('pins',{}).values())
         need += OPTO_ALSO['logic' if 'VCC' in pins else 'transistor']
     return [k for k in need if k not in have]
+
+
+@lru_cache(maxsize=1)
+def _index():
+    """{'base': address, 'files': {'class/MPN.json': sha256}} of an install without the records, else None."""
+    path = ROOT.with_name('records.index.json')
+    return None if ROOT.is_dir() or not path.exists() else json.loads(path.read_text(encoding='utf-8'))
+
+
+def paths(*kinds):
+    """Paths of the full records of these classes. In a small install a path may not exist yet: see at_hand."""
+    if index := _index():
+        return [_store()/name for name in index['files'] if name.split('/')[0] in kinds]
+    return [p for kind in kinds for p in (ROOT/kind).glob('*.json')]
+
+
+def _store():
+    base = os.environ.get('XDG_CACHE_HOME') or Path.home()/'.cache'
+    return Path(base)/'haslam'/'parts-records'
+
+
+@lru_cache(maxsize=None)
+def at_hand(path):
+    """True when the record can be read. A small install fetches it once and keeps it if its checksum is right; the server then
+    sees which part was asked for. HASLAM_PARTS=offline never fetches. Without the record the physics uses its class priors."""
+    path,index = Path(path),_index()
+    if index is None:
+        return path.exists()
+    name = path.relative_to(_store()).as_posix()
+    good = lambda data:sha256(data).hexdigest()==index['files'][name]
+    if path.exists() and good(path.read_bytes()):
+        return True
+    if os.environ.get('HASLAM_PARTS')=='offline':
+        why = 'HASLAM_PARTS=offline'
+    else:
+        try:
+            with urllib.request.urlopen(index['base']+urllib.parse.quote(name),timeout=20) as r:
+                data = r.read()
+            if good(data):
+                path.parent.mkdir(parents=True,exist_ok=True)
+                part = path.with_name(f'{path.name}.{os.getpid()}')
+                part.write_bytes(data)
+                part.replace(path)
+                return True
+            why = 'wrong checksum'
+        except OSError as e:
+            why = str(e)
+    print(f'parts library: no record of {path.stem} ({why}); its class priors are used',file=sys.stderr)
+    return False
 
 
 def load(path):
