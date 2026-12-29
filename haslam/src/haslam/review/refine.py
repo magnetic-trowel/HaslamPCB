@@ -339,15 +339,7 @@ def project(snapshot, report, edit, *, fixed=(), compact=(), extra_watts=None):
                 "check protected copper, heat, loop and victim metrics under the same loads"])
 
 
-def refill_trial(snapshot,report,policy,edit,parent):
-    """Recover authored width requests stopped by a saved, editable pour.
-
-    Keep the original proposal. Restore only explicitly requested widths and
-    branches. Reserve the parent's vias and copper before allocating width.
-    This is a distinct trial that needs refill and full return verification.
-    """
-    from . import copper_overlay, edit_screen, stage
-
+def _fill_scope(snapshot,report,policy):
     held = set(policy["preserve_nets"]) | set(policy["compact_nets"])
     held.update(obj.net for group in (snapshot.board.tracks,snapshot.board.vias,
                                       snapshot.board.zones) for obj in group if obj.locked)
@@ -357,11 +349,76 @@ def refill_trial(snapshot,report,policy,edit,parent):
     rows = [r for r in snapshot.saved.layers if r.net and r.net in enabled and
             r.status=="saved_unverified"]
     movable = {id(g) for r in rows for g in r.polygons}
-    if not movable or not (edit.get("width") or edit.get("tracks")):
+    if not movable:
         return
     view = copy(snapshot)
     view._shapes = defaultdict(list,{l:[r for r in items if id(r[1]) not in movable]
                                      for l,items in snapshot._shapes.items()})
+    return view,enabled,held
+
+
+def _refill_check(snapshot,proposal,enabled,held):
+    from . import edit_screen
+    review = edit_screen.evaluate(snapshot,proposal,editable=enabled,protected=held,preview_fill=True)
+    if review["conflict_count"]:
+        raise ValueError("joint trace and return clearance conflict")
+    preview = review.get("fill_preview",{})
+    if not preview or preview.get("unavailable"):
+        raise ValueError("editable fill exposure could not be checked")
+    if preview["split_count"]:
+        raise ValueError("trace recovery may disconnect a return after refill")
+    if set(preview["affected"])-enabled:
+        raise ValueError("trace recovery may disturb an unapproved net")
+    return sorted(preview["affected"])
+
+
+def link_trial(snapshot,report,policy,edit,parent):
+    """Offer missing connections as a group. Never displace the conservative trial."""
+    from copy import deepcopy
+
+    def key(t):
+        if (not isinstance(t,dict) or not {"net","layer","start","end","width"}<=t.keys()
+                or not isinstance(t["net"],str) or not isinstance(t["layer"],str)):
+            raise ValueError("expected a named track and both endpoints")
+        a,b = sorted(_point(t[k]) for k in ("start","end"))
+        return t["net"],t["layer"],a,b
+
+    links = edit.get("geometry",{}).get("tracks",[])
+    if not links:
+        return
+    present = parent.get("geometry",{}).get("tracks",[])
+    missing = {key(t) for t in links}-{key(t) for t in present}
+    if not missing:
+        return
+    scope = _fill_scope(snapshot,report,policy)
+    if not scope:
+        return
+    view,enabled,held = scope
+    projected = project(view,report,edit,fixed=held,compact=())
+    available = projected["alternative"].get("geometry",{}).get("tracks",[])
+    restore = [t for t in available if key(t) in missing]
+    if len(restore)!=len(missing) or {key(t) for t in restore}!=missing:
+        raise ValueError("cannot fit the entire requested path")
+    proposal = deepcopy(parent)
+    proposal.setdefault("geometry",{}).setdefault("tracks",[]).extend(restore)
+    return dict(kind="refill-links",request=proposal,designer_edit=True,restored=len(restore),
+                parent_edit_sha256=digest(parent),
+                exposed_planes=_refill_check(snapshot,proposal,enabled,held))
+
+
+def refill_trial(snapshot,report,policy,edit,parent):
+    """Recover authored width requests stopped by a saved, editable pour.
+
+    Keep the original proposal. Restore only explicitly requested widths and
+    branches. Reserve the parent's vias and copper before allocating width.
+    This is a distinct trial that needs refill and full return verification.
+    """
+    from . import copper_overlay, stage
+
+    scope = _fill_scope(snapshot,report,policy)
+    if not scope or not (edit.get("width") or edit.get("tracks")):
+        return
+    view,enabled,held = scope
     # Do not grant authority for vias or pours based on a speculative fill.
     geometry = dict(parent.get("geometry",{}))
     if parent.keys()-{"tracks","geometry"} or any(item["net"] not in enabled
@@ -390,18 +447,9 @@ def refill_trial(snapshot,report,policy,edit,parent):
     proposal = dict(tracks=widths)
     if geometry:
         proposal["geometry"] = geometry
-    review = edit_screen.evaluate(snapshot,proposal,editable=enabled,protected=held,preview_fill=True)
-    if review["conflict_count"]:
-        raise ValueError("joint width and return clearance conflict")
-    preview = review.get("fill_preview",{})
-    if not preview or preview.get("unavailable"):
-        raise ValueError("editable fill exposure could not be checked")
-    if preview["split_count"]:
-        raise ValueError("width recovery may disconnect a return after refill")
-    if set(preview["affected"])-enabled:
-        raise ValueError("width recovery may disturb an unapproved net")
     return dict(kind="refill-width",request=proposal,designer_edit=True,
-                parent_edit_sha256=digest(parent),exposed_planes=sorted(preview["affected"]))
+                parent_edit_sha256=digest(parent),
+                exposed_planes=_refill_check(snapshot,proposal,enabled,held))
 
 
 def grow(snapshot,report,*,fixed=(),compact=(),scale=4.,extra_watts=None):

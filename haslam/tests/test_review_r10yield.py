@@ -99,3 +99,55 @@ def test_reserve_a_parent_stitch_and_respect_its_clearance(tmp_path):
     assert candidate["request"]["geometry"]["vias"]==[via]
     assert .2<candidate["request"]["tracks"][ID]<1.8
     assert parent=={"geometry":{"vias":[via]}}
+
+
+def links():
+    pts = [(0,0),(.5,.4),(10.5,.4),(11,0)]
+    return dict(geometry=dict(tracks=[dict(net="V",layer="F.Cu",start=a,end=b,width=.4)
+                                      for a,b in zip(pts,pts[1:])]))
+
+
+def test_missing_middle_link_is_a_separate_option(tmp_path):
+    from copy import deepcopy
+    path,s,r,policy,loads = setup(tmp_path)
+    before = path.read_bytes()
+    requested = links()
+    original = deepcopy(requested)
+    r["assist"] = assist.build(s,r,loads,policy,pitch=.25,edit=requested)
+    variants = r["assist"]["variants"]
+    projected = next(t for t in variants if t["kind"]=="projected")
+    recovered, = [t for t in variants if t["kind"]=="refill-links"]
+    assert len(projected["edit"]["geometry"]["tracks"])==2
+    assert recovered["restored"]==1 and recovered["exposed_planes"]==["G"]
+    assert len(recovered["edit"]["geometry"]["tracks"])==3
+    dest = tmp_path/"branch"
+    assert not stage.stage(s,r,recovered["id"],dest)["refilled"]
+    assert path.read_bytes()==before and requested==original
+
+
+def test_all_missing_links_required(tmp_path):
+    _,s,r,policy,loads = setup(tmp_path)
+    proposal = links()
+    parent = refine.project(s,r,proposal)["alternative"]
+    proposal["geometry"]["tracks"].append(dict(net="V",layer="F.Cu",start=(5,2),
+                                              end=(2,3),width=.2))
+    with pytest.raises(ValueError,match="entire requested"):
+        refine.link_trial(s,r,policy,proposal,parent)
+    assert not refine.link_trial(s,r,dict(policy,preserve_nets=["G"]),links(),parent)
+    assert not refine.link_trial(s,r,dict(policy,compact_nets=["G"]),links(),parent)
+
+
+def test_fully_preserved_reverse_direction_is_not_doubled(tmp_path):
+    _,s,r,policy,loads = setup(tmp_path)
+    proposal = links()
+    reverse = links()
+    for t in reverse["geometry"]["tracks"]:
+        t["start"],t["end"] = t["end"],t["start"]
+    assert refine.link_trial(s,r,policy,proposal,reverse) is None
+
+
+def test_recovered_link_cannot_sever_a_return(tmp_path):
+    _,s,r,policy,loads = setup(tmp_path,bridge=True)
+    parent = refine.project(s,r,links())["alternative"]
+    with pytest.raises(ValueError,match="disconnect"):
+        refine.link_trial(s,r,policy,links(),parent)

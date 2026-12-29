@@ -127,6 +127,9 @@ offer a second trial that lets the editor move the fill boundary. Keep
 the original fit. Measure the rail and its return on the actual refill.
 A wider trace can divert ground current or increase pickup at a tap even
 if both nets stay connected. This trial does not unlock held copper.
+If an added branch lost a segment during fitting, `refill-links` tries
+all its missing connections together. Compare the entire route. A new
+parallel path may lower loss and increase loop area at the same time.
 
 ```sh
 haslam-review board.kicad_pcb --loads loads.json --checks checks.json --pitch 0.5 --refine --edit idea.json --assist > run.json

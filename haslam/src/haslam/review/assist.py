@@ -405,6 +405,16 @@ def _build(snapshot,report,loads,policy,*,pitch,edit,automatic,loops):
                     add(**candidate)
             except (ValueError, ArithmeticError, sh.errors.GEOSException) as exc:
                 response["skipped"]["refill-width"] = str(exc)
+        if edit and edit.get("geometry",{}).get("tracks"):
+            from . import refine
+            parent = next((v["edit"] for v in menu if v["kind"]=="refill-width"),
+                          supplied[0]["edit"] if supplied else {})
+            try:
+                candidate = refine.link_trial(snapshot,report,policy,edit,parent)
+                if candidate:
+                    add(**candidate)
+            except (ValueError, ArithmeticError, sh.errors.GEOSException) as exc:
+                response["skipped"]["refill-links"] = str(exc)
     return response
 
 
@@ -562,7 +572,7 @@ def options(report):
                                 "clearance, then refill, check connectivity and remeasure switched copper.")
         if compact & changed:
             row["compact_additions"] = sorted(compact & changed)
-        if item["kind"]=="refill-width":
+        if item["kind"] in ("refill-width","refill-links"):
             row["scope"] = ("Refill required. Check connectivity and remeasure every affected "
                             "return, loss, coupling and heat against the original.")
         if item.get("exposed_planes"):
