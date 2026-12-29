@@ -60,7 +60,7 @@ def _contacts(s, request):
     return groups
 
 
-def _paths(s, groups, first, intent):
+def _paths(s, groups, first, intent, *, local=False):
     space = _space(s,{"vias":[]},intent)
     planes = defaultdict(lambda:defaultdict(list))
     for z in s.board.zones:
@@ -93,7 +93,7 @@ def _paths(s, groups, first, intent):
                 w = _class_width(s.board,net)
                 if not w or l!=m:
                     raise ValueError("need one face and a class width for "+net)
-                path = _detour(space,net,l,w,*ab)
+                path = _detour(space,net,l,w,*ab,local=local)
                 if not path:
                     raise ValueError("no provisional class-width path for "+net)
                 space.added[l].append((net,sh.LineString(path),w/2))
@@ -138,7 +138,7 @@ def validate(s, request):
         raise ValueError("verify leg direction and declare missing external_links")
 
 
-def project(s, request, *, intent=None):
+def project(s, request, *, intent=None, local=False):
     """On blank copper, try both routing orders and both quadratures.
 
     Do not fall back to straight non-plane legs when the obstacle search
@@ -151,7 +151,7 @@ def project(s, request, *, intent=None):
     try:
         groups = _contacts(s,request)
         for first in ("drive","receiver"):
-            routes = _paths(s,groups,first,intent)
+            routes = _paths(s,groups,first,intent,local=local)
             for pitch in PITCHES:
                 source,xc = _moments(routes["drive"],pitch)
                 sink,yc = _moments(routes["receiver"],pitch)
@@ -176,7 +176,7 @@ def project(s, request, *, intent=None):
                       "Route and check both loops and shared drops.")
 
 
-def annotate(snapshot,placement,name,checks,intent):
+def annotate(snapshot,placement,name,checks,intent,*,local=False):
     """Use the same serialized, unfilled poses as --stage. Never reorder them."""
     from .draft import _board_in
     from .sketch import _project
@@ -194,7 +194,7 @@ def annotate(snapshot,placement,name,checks,intent):
         for i,row in enumerate(placement["alternatives"]):
             projected,_ = _project(snapshot,placement,row,text)
             posed,_ = _board_in(Path(root)/str(i),files,projected.encode("utf-8"))
-            report = project(posed,request,intent=intent)
+            report = project(posed,request,intent=intent,local=local)
             row.setdefault("routing",{})["pickup"] = dict(loop=name,**report)
     if files!=stage._files(source):
         raise ValueError("board or sidecars changed during pickup projection")

@@ -153,11 +153,16 @@ def planning(snapshot, spec, *, solve, loads, checks, intent=None):
         return result
     from .layout_search import propose
     search = {k:v for k,v in spec.items() if k!="pickup"}
-    placement = propose(snapshot, search, loads=loads, checks=checks, intent=intent)
-    if intent is not None:
+    competing = bool(spec.keys() & {"concepts","priorities","tried"})
+    if competing:
+        from .concepts import compete
+        placement = compete(snapshot,spec,loads=loads,checks=checks,intent=intent)
+    else:
+        placement = propose(snapshot, search, loads=loads, checks=checks, intent=intent)
+    if not competing and intent is not None:
         from .intent import screen_placement
         screen_placement(snapshot, intent, placement)
-    if "pickup" in spec:
+    if not competing and "pickup" in spec:
         from .layout_pickup import annotate
         annotate(snapshot,placement,spec["pickup"],checks,intent)
     result.update(placement=placement, inputs=dict(spec=spec, loads=loads, checks=checks, intent=intent))
@@ -190,6 +195,13 @@ def compact(report, key=None):
                count=len(plan["alternatives"]))
     if report.get("warnings"):
         out["warnings"] = report["warnings"]
+    if "shortlist" in plan and key is None:
+        out.update(shortlist=plan["shortlist"], unavailable=plan["unavailable"],
+                   estimates_only=plan["estimates_only"], priorities=plan["priorities"],
+                   blocked_concepts=[k for k,v in plan["concept_audit"].items() if not v["ids"]])
+        if not plan["shortlist"] and row:
+            out["step"] = "All drawings have been tried. Retain the earlier trials or supply a new concept."
+            return out
     if not row:
         out.update(step=plan.get("reason", "Review the placement constraints."),
                    conflicts=plan["conflicts"][:5])
@@ -205,6 +217,9 @@ def compact(report, key=None):
             hints = out["routing"] = dict(row["routing"])
             if not key and "pickup" in hints:
                 hints["pickup"] = {k:v for k,v in hints["pickup"].items() if k!="scenarios"}
+            if not key and "coupling" in hints:
+                hints["coupling"] = {n:{k:v for k,v in r.items() if k!="scenarios"}
+                                     for n,r in hints["coupling"].items()}
             vias = hints.get("test_via_escapes", [])
             if not key and len(vias)>1:
                 hints["via_sites"] = len(vias)

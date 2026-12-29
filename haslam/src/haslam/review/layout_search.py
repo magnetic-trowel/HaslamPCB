@@ -280,7 +280,7 @@ class Search:
         return self.align(state)
 
 
-def propose(snapshot, request, *, loads=None, checks=None, intent=None):
+def propose(snapshot, request, *, loads=None, checks=None, intent=None, competition=False):
     """All free footprints may move. Never alter the saved board or change side."""
     loads = {} if loads is None else loads
     checks = {} if checks is None else checks
@@ -398,6 +398,9 @@ def propose(snapshot, request, *, loads=None, checks=None, intent=None):
             metrics["trace_tree_A2_squares"] = tree and tree["weighted_squares_A2"]
             if tree:
                 hints["trace_tree"] = tree
+        if competition:
+            from .layout_evidence import screen
+            screen(model,state,loads,checks,metrics,hints)
         candidates.append(dict(id=digest([snapshot.saved.board_sha256,moves])[:16],kind=kind,
                                place=moves,estimates=metrics,routing=hints))
         seen[key] = candidates[-1]

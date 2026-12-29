@@ -242,8 +242,15 @@ def load(path, *, refine=False):
     spec = read_json(path)
     if not isinstance(spec, dict) or spec.keys() - {
             "boards", "axes", "loads", "checks", "pitch_mm", "attempts", "film", "baseline", "prefer",
-            "intent", "routes", "refill_records", "observe_nets", "blank"}:
+            "intent", "routes", "refill_records", "observe_nets", "blank", "priorities", "independent"}:
         raise ValueError("expected boards, axes, baseline or blank, loads, checks, pitch_mm, attempts, film, prefer, intent, observe_nets, refill_records or routes")
+    if "independent" in spec and "priorities" not in spec:
+        raise ValueError("an independent receipt requires priorities")
+    if "priorities" in spec:
+        from .concepts import priorities
+        priorities(spec["priorities"])
+        if "blank" not in spec and "baseline" not in spec:
+            raise ValueError("priorities require blank or baseline")
     observe_nets = spec.get("observe_nets",[])
     if "observe_nets" in spec and (not ("baseline" in spec or "blank" in spec) or not isinstance(observe_nets,list)
             or not observe_nets or not all(isinstance(n,str) and n for n in observe_nets)
@@ -253,9 +260,10 @@ def load(path, *, refine=False):
     if "intent" in spec and not isinstance(request,dict):
         raise ValueError("intent must be an inline JSON object")
     files = spec["boards"]
-    if not isinstance(files, dict) or len(files) < 2 or not all(
-            isinstance(v, str) and v for v in files.values()):
-        raise ValueError("provide at least two named board paths")
+    minimum = 1 if "priorities" in spec and "blank" in spec else 2
+    if not isinstance(files, dict) or len(files) < minimum or not all(
+            k and isinstance(v, str) and v for k,v in files.items()):
+        raise ValueError("provide at least two named board paths or one nominee with blank and priorities")
     loads = spec.get("loads", {})
     checks = spec.get("checks", {})
     if not isinstance(loads, dict) or not isinstance(checks, dict):
@@ -318,6 +326,9 @@ def load(path, *, refine=False):
                 snapshot=open_board(key)
                 report=assess(snapshot,loads,checks,pitch,spec.get("film"),request=request)
                 records[key]=record(report)
+                if "priorities" in spec:
+                    from .choices import fabrication
+                    fabrication(snapshot,records[key])
                 current = observe(snapshot)
                 if independent:
                     if report["design_sha256"]!=design:
@@ -359,13 +370,29 @@ def load(path, *, refine=False):
                 records[key]["thermal_relief"] = changes(current,None if key==baseline else prior,limit=0)
                 if key!=baseline and monitor:
                     records[key]["metal_change"] = changed_metal(originals,surfaces)
-        result = rank(records,baseline,prefer=spec.get("prefer",default_axis(checks)),
-                      independent=independent)
+        if "priorities" in spec:
+            from .choices import choose
+            result = choose(records,baseline,spec["priorities"],independent=independent,prefer=spec.get("prefer"))
+            if "independent" in spec:
+                from .referee import attach
+                nominee = result.get("recommended")
+                if not nominee:
+                    raise ValueError("no eligible nominee to verify")
+                attach(result,path,spec["independent"],path.parent/files[nominee],loads,checks)
+        else:
+            result = rank(records,baseline,prefer=spec.get("prefer",default_axis(checks)),
+                          independent=independent)
         if independent:
             result["blank"] = dict(board_sha256=source.saved.board_sha256,design_sha256=design,
                     preserved_sha256=stamp,reference=baseline,
                     scope="Input refers to the comparison column only. No incumbent or edit authorization.")
-        return verification(result,identities)
+        if result.get("prefer"):
+            verification(result,identities)
+        if "menu" in result:
+            result["nominee"] = result["recommended"]
+            if result["verification_status"]!="verified":
+                result["recommended"] = None
+        return result
     if refine:
         raise ValueError("portfolio --refine requires a baseline, use attempts for explicit axes")
     if "prefer" in spec:

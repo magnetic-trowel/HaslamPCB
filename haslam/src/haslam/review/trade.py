@@ -710,6 +710,9 @@ def decision(result, limit=0):
     """
     if limit < 0:
         raise ValueError("--limit must be nonnegative")
+    if "menu" in result:
+        from .choices import delivery
+        return delivery(result)
     key, parent, axis = result["recommended"], result["baseline"], result["prefer"]
     records = result["records"]
     base = records[parent]
@@ -1014,7 +1017,7 @@ def _diagnostic_view(result,limit):
 def ranges(own):
     """Short multi-option view. Always keep signed evidence and missing coverage."""
     from .spectral_axes import MAGNETIC, LINKED, INJECTION
-    names = ("layout_W", "probe_W", "max_drop_V", "j_eff_A_mm2", "land_delta_K", "land_warnings", "pulse_W/",
+    names = ("via_count", "drill_sizes", "outer_imbalance_mm2", "layout_W", "probe_W", "max_drop_V", "j_eff_A_mm2", "land_delta_K", "land_warnings", "pulse_W/",
              "charge_W/", "drive_area_mm2/", "drive_resistance_ohm/", "coupled_pF/", "magnetic_V/",
              "mutual_nH/", "copper_partial_nH/", "shared_ohm/", "shared_V/", "sense_V/", "board_rise_K", "uncovered_mm/", "coupled_tracking_pF/")
     rows = {}

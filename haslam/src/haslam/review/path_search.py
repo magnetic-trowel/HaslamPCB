@@ -73,7 +73,16 @@ def _region(space,n,l,w):
     return inner.difference(sh.union_all(parts)) if parts else inner
 
 
-def _detour(space,n,l,w,a,b):
+def _path_window(a,b,length,pad):
+    """Enclose the ellipse of every path shorter than a legal incumbent."""
+    dx,dy = b[0]-a[0],b[1]-a[1]
+    x,y = (a[0]+b[0])/2,(a[1]+b[1])/2
+    rx = .5*math.sqrt(max(0.,length*length-dy*dy))+pad
+    ry = .5*math.sqrt(max(0.,length*length-dx*dx))+pad
+    return sh.box(x-rx,y-ry,x+rx,y+ry)
+
+
+def _detour(space,n,l,w,a,b,*,local=False):
     paths=[]
     def test(pts):
         if pts and pts[0]==a and pts[-1]==b and all(x!=y for x,y in zip(pts,pts[1:])):
@@ -88,9 +97,21 @@ def _detour(space,n,l,w,a,b):
         test(pts)
     try:
         area=_region(space,n,l,w)
-        for g in sh.get_parts(area):
-            if g.geom_type=="Polygon" and g.covers(sh.MultiPoint([a,b])):
-                test(_channel(g,a,b))
+        def visit(region):
+            for g in sh.get_parts(region):
+                if g.geom_type=="Polygon" and g.covers(sh.MultiPoint([a,b])):
+                    test(_channel(g,a,b))
+
+        if local:
+            # Bound the costly triangulation only for hypothetical projections.
+            # Even the local candidate must pass _option against the full board.
+            bound = min((sum(map(math.dist,p,p[1:])) for p in paths),default=2*math.dist(a,b))
+            try:
+                visit(area.intersection(_path_window(a,b,bound,w)))
+            except sh.errors.GEOSException:
+                pass
+        if not local or not paths:
+            visit(area)
     except sh.errors.GEOSException:
         pass
     if paths:
