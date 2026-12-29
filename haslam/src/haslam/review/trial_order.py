@@ -3,7 +3,7 @@
 import math
 
 
-def order(options):
+def order(options, *, edits=None):
     """Use an authored route, an independent candidate, a joint option and a counterexample.
 
     Projections can fail. A plan only allocates test effort. Always retain the
@@ -53,4 +53,40 @@ def order(options):
     take("drop",lambda r:"estimated_worst_mV" in r,key=lambda r:r["estimated_worst_mV"])
     for r in pending.values():
         result.append(dict(id=r["id"],purpose="other"))
-    return result
+    return result if edits is None else _path_order(result,rows,edits)
+
+
+def _path_order(planned, rows, edits):
+    """Try a complete path in the parent's slot and keep the parent as a backup."""
+    positions = {slot["id"]:i for i,slot in enumerate(planned)}
+    for row in rows:
+        if row["kind"] not in ("refill-width","refill-links"):
+            continue
+        parent = row.get("parent_id")
+        i,j = positions.get(parent,-1),positions.get(row["id"],-1)
+        if 2<=i<j:
+            planned[i] = dict(id=row["id"],purpose="complete path")
+            planned[j] = dict(id=parent,purpose="earlier geometry")
+            positions[parent],positions[row["id"]] = j,i
+
+    # A pour's starting vertex is arbitrary. Preserve winding, priority,
+    # layer, settings and exact coordinates. Never merge by similar area.
+    from .summary import digest
+
+    seen, unique, later = set(), [], []
+    for slot in planned:
+        edit = edits.get(slot["id"],{})
+        geometry = edit.get("geometry",{})
+        pours = []
+        for zone in geometry.get("pours",[]):
+            points = zone["ring"]
+            i = points.index(min(points))
+            pours.append(dict(zone,ring=points[i:]+points[:i]))
+        if pours:
+            key = digest(dict(edit,geometry=dict(geometry,pours=pours)))
+            if key in seen:
+                later.append(slot)
+                continue
+            seen.add(key)
+        unique.append(slot)
+    return unique+later

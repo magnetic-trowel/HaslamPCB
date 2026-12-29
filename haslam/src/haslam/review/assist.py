@@ -619,7 +619,7 @@ def options(report):
             handle["reason"] = skipped.get("contact-layers",skipped.get("all","Run automatic assistance for this option."))
     from .trial_order import order
     return dict(schema="haslam.review.options/1",board_sha256=report["board_sha256"],trials=rows,
-                planned_tests=order(rows),
+                planned_tests=order(rows,edits={v['id']:v['edit'] for _,v in variants}),
                 copper_choices=choices,
                 scope="One parent. Provisional sheet estimates before native refill. Missing figures are unknown. "
                       "Recheck return planes, loops, drop, coupling, land balance and DRC on each realized board.")
