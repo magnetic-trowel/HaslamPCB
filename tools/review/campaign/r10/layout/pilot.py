@@ -88,6 +88,11 @@ def decision(args, s, intent, runner):
         return None,dict(kind="model" if req else "unchanged",place=req)
     spec = dict(fixed=fixed, requested=req, drive=drive, seed=args.seed,
                 limit=1 if args.arm in ("layout","fit","auto") else 3)
+    if getattr(args,"competition",None):
+        extra = read(args.competition)
+        if (args.arm!="layout" or not runner.wheel or set(extra)!={"concepts","priorities","tried"}):
+            raise ValueError("competition requires a staged layout and explicit priorities")
+        spec.update(extra,limit=3)
     if runner.wheel:
         save(runner.out/"request.json", spec)
         flags = ["start.kicad_pcb","--layout","request.json"]
@@ -111,6 +116,8 @@ def decision(args, s, intent, runner):
     else:
         from haslam.review import layout_search
         report = layout_search.propose(s,spec,loads=loads,checks=checks)
+    if "shortlist" in report and not report["shortlist"]:
+        return report,None
     rows = report["alternatives"]
     desired = "guided" if args.arm=="hybrid" else args.arm
     pick = next((r for r in rows if r["kind"]==desired or desired in r.get("also",())), None)
@@ -468,6 +475,7 @@ if __name__ == "__main__":
     parser.add_argument("--share-route",type=Path,action="append",default=[],
                         help="pair exact matching physical trials, charge their full shared stage costs")
     parser.add_argument("--pose", type=Path)
+    parser.add_argument("--competition", type=Path)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--seed", required=True, type=int)
     parser.add_argument("--arm", required=True,

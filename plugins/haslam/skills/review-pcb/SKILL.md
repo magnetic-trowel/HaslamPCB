@@ -16,7 +16,10 @@ Keep the original design, its project and rules together.
 
 * **Blank board** with imported footprints and net assignments. Follow the
   [blank-board workflow](references/blank.md). Name the fixed parts,
-  sketch functional groups and have the engine fit them. Use either your
+  sketch functional groups and have the engine fit them. When you have two
+  plausible arrangements, [compare the concepts](references/competition.md)
+  before committing a route. Give the engine ordered priorities. Ask for
+  one nomination, a different trade-off and independent verification. Use either your
   normal routing tools or `--draft` to place and draw by pad name together.
   Verify the actual copper before judging the placement. Inspect
   [assembly labels](references/legend.md) with `--legend` before moving
@@ -179,6 +182,9 @@ on the same baseline portfolio. Keep unresolved alternatives.
 If `diagnostics` appears, compare independent measurements for planning
 only. A signed range crossing zero can reverse the effect on a receiver.
 Do not turn an unresolved result into a win or an inferred cancellation.
+A nomination is provisional until the separate solver receipt matches the
+chosen board, its rules and the same operating cases. If you have only the
+offline skill, report the remaining checks and keep the alternatives.
 Offer one feasible choice, its most important sacrifice, missing evidence
 and access to the other trade-offs. Use only stated requirements. Stop
 when the budget is spent, results repeat or no clear gain remains.
