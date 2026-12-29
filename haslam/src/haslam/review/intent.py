@@ -40,6 +40,54 @@ def overlaps(regions):
                     yield dict(pair=[a,b], side=s, kind=[k,h], mm2=round(hit.area, 6)), hit
 
 
+def fixed_geometry(anchors, approvals=()):
+    """Shared inherited assembly screen. A project DRC suppression is not mating evidence.
+
+    Fixed pairs with two explicit courtyards need a scoped approval. Body
+    estimates remain advisory. This checks planar envelopes, not 3-D collision.
+    """
+    from haslam.board.transform import KICAD_COURTYARD_DEFLATE
+    if not isinstance(approvals, (list, tuple)):
+        raise ValueError("fixed_overlaps must list approved pairs")
+    regions, identity = [], {}
+    for name, f in sorted(anchors.items()):
+        if not f.pads:
+            continue
+        opposite = "F" if f.side == "B" else "B"
+        for face, which in ((f.side, "extent"), (opposite, "opposite")):
+            explicit = which == "opposite" or bool(f.courtyard)
+            polygons = courtyard(f, which=which, deflate=KICAD_COURTYARD_DEFLATE if explicit else 0.)
+            if polygons:
+                g = sh.union_all(polygons)
+                regions.append((name, face, "courtyard" if explicit else "estimated_body", g))
+                identity[name, face] = (f.lib_id, f.side, f.x, f.y, f.rot, g)
+    result = []
+    for row, _ in overlaps(regions):
+        if "estimated_body" in row["kind"]:
+            row["status"] = "advisory"
+        else:
+            row["status"] = "approval_required"
+            items = []
+            for name in row["pair"]:
+                *pose, g = identity[name, row["side"]]
+                items.append([name, *pose, sh.normalize(sh.set_precision(g, 1e-6)).wkb_hex])
+            row["witness"] = digest([row["side"], items])
+        result.append(row)
+    for entry in approvals:
+        if (not isinstance(entry, dict) or set(entry) != {"pair", "side", "witness", "source"}
+                or not isinstance(entry["source"], str) or not entry["source"].strip()):
+            raise ValueError("fixed_overlaps requires pair, side, witness and documented source")
+        for row in result:
+            if row["status"] == "approval_required" and all(
+                    entry[k] == row[k] for k in ("pair", "side", "witness")):
+                row.update(status="approved", source=entry["source"])
+                break
+        else:
+            raise ValueError("stale, ambiguous or redundant fixed_overlaps approval")
+    return sorted(result, key=lambda r: (r["pair"], r["side"]))
+
+
+
 def _evidence(row, required, optional=""):
     _fields(row, "source confidence "+required, optional)
     if (not isinstance(row["source"], str) or not row["source"].strip()

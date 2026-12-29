@@ -135,7 +135,8 @@ def prepare(key, spec, panel, out):
         sidecars(src,p)
     if files(human)!=files(ref):
         raise ValueError("project split")
-    anchors=mechanics.prepare(human,start,fixed=spec.get("fixed",()))
+    anchors=mechanics.prepare(human,start,fixed=spec.get("fixed",()),
+                              fixed_overlaps=spec.get("fixed_overlaps",()))
     mechanics.reference_plane(start)
     reset=load(start)
     free=[f for f in reset.footprints if f.pads and f.ref not in anchors]

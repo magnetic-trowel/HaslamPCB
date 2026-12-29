@@ -1,0 +1,409 @@
+{
+ "6df26169": {
+  "name": "thermo",
+  "test": "Thermocouple front end. Probe display supply transients and differential input.",
+  "fixed": [],
+  "paths": [
+   [
+    0.01,
+    "J2.2",
+    "U1.7",
+    "U1.4",
+    "J2.1"
+   ],
+   [
+    0.12,
+    "J2.2",
+    "U3.9",
+    "U3.10",
+    "J2.1"
+   ]
+  ],
+  "sense": {
+   "reference": [
+    "U1.4",
+    "U3.10"
+   ]
+  },
+  "loops": {
+   "transient": {
+    "drive": [
+     "J2.2",
+     "J3.2",
+     "J3.1",
+     "J2.1"
+    ],
+    "receiver": [
+     "J1.1",
+     "U1.2",
+     "U1.3",
+     "J1.2"
+    ],
+    "current_A": 0.03,
+    "di_dt_A_per_s": 3000000
+   }
+  },
+  "watts": {
+   "U1": 0.03,
+   "U3": 0.15
+  },
+  "sensitive": [
+   "Ref",
+   "TC-"
+  ],
+  "compact": [],
+  "seeds": [
+   11317,
+   27823
+  ]
+ },
+ "04e61826": {
+  "name": "storm",
+  "test": "AS3935 detector. Supply decoupling and antenna input.",
+  "fixed": [],
+  "paths": [
+   [
+    0.006,
+    "J1.1",
+    "U1.5",
+    "U1.4",
+    "J1.2"
+   ]
+  ],
+  "sense": {
+   "reference": [
+    "U1.2",
+    "U1.4"
+   ]
+  },
+  "loops": {
+   "transient": {
+    "drive": [
+     "C1.1",
+     "U1.5",
+     "U1.4",
+     "C1.2"
+    ],
+    "receiver": [
+     "L1.1",
+     "U1.3",
+     "U1.2",
+     "L1.2"
+    ],
+    "current_A": 0.03,
+    "di_dt_A_per_s": 3000000
+   }
+  },
+  "watts": {
+   "U1": 0.02
+  },
+  "sensitive": [
+   "IN+"
+  ],
+  "compact": [],
+  "seeds": [
+   11317,
+   27823
+  ]
+ },
+ "46e61616": {
+  "name": "analog",
+  "test": "Analog input and logic conditioner. Logic and analog supply returns.",
+  "fixed": [],
+  "paths": [
+   [
+    0.018,
+    "J2.1",
+    "U2.8",
+    "U2.4",
+    "J2.2"
+   ],
+   [
+    0.012,
+    "J2.1",
+    "U3.5",
+    "U3.2",
+    "J2.2"
+   ]
+  ],
+  "sense": {
+   "reference": [
+    "U2.4",
+    "U3.2"
+   ]
+  },
+  "loops": {
+   "transient": {
+    "drive": [
+     "C6.1",
+     "U3.5",
+     "U3.2",
+     "C6.2"
+    ],
+    "receiver": [
+     "C5.1",
+     "U2.8",
+     "U2.4",
+     "C5.2"
+    ],
+    "current_A": 0.03,
+    "di_dt_A_per_s": 3000000
+   }
+  },
+  "watts": {
+   "U2": 0.06,
+   "U3": 0.04
+  },
+  "sensitive": [
+   "/In1",
+   "/In2"
+  ],
+  "compact": [],
+  "seeds": [
+   11317,
+   27823
+  ]
+ },
+ "9b4c46d4": {
+  "name": "preamp",
+  "test": "Receiver preamplifier. Bias supply path and input pickup.",
+  "fixed": [],
+  "paths": [
+   [
+    0.008,
+    "J4.1",
+    "R12.1",
+    "R12.2",
+    "Q3.3",
+    "Q3.2",
+    "R10.1",
+    "R10.2",
+    "J4.2"
+   ]
+  ],
+  "sense": {
+   "reference": [
+    "R10.2",
+    "R1.2"
+   ]
+  },
+  "loops": {
+   "transient": {
+    "drive": [
+     "C7.1",
+     "Q3.3",
+     "Q3.2",
+     "R10.1",
+     "R10.2",
+     "C7.2"
+    ],
+    "receiver": [
+     "R1.1",
+     "Q1.3",
+     "Q1.2",
+     "C2.1",
+     "C2.2",
+     "R1.2"
+    ],
+    "current_A": 0.03,
+    "di_dt_A_per_s": 3000000
+   }
+  },
+  "watts": {
+   "Q3": 0.04,
+   "Q1": 0.03
+  },
+  "sensitive": [
+   "Net-(Q1-G)"
+  ],
+  "compact": [],
+  "seeds": [
+   11317,
+   27823
+  ]
+ },
+ "776452cb": {
+  "name": "weather",
+  "test": "MCU radio and sensors. Force the output rail from C2 and measure buck input loop pickup on the sensor bus.",
+  "fixed": [],
+  "paths": [
+   [
+    0.18,
+    "C2.1",
+    "U1.2",
+    "U1.1",
+    "C2.2"
+   ],
+   [
+    0.1,
+    "C2.1",
+    "U5.3",
+    "U5.1",
+    "C2.2"
+   ]
+  ],
+  "sense": {
+   "reference": [
+    "U6.4",
+    "U1.1"
+   ]
+  },
+  "loops": {
+   "transient": {
+    "drive": [
+     "C3.1",
+     "U2.4",
+     "U2.2",
+     "C3.2"
+    ],
+    "receiver": [
+     "U1.6",
+     "U6.1",
+     "U6.4",
+     "U1.1"
+    ],
+    "current_A": 0.28,
+    "di_dt_A_per_s": 56000000
+   }
+  },
+  "watts": {
+   "U2": 0.13,
+   "U1": 0.32,
+   "U5": 0.12
+  },
+  "sensitive": [
+   "Net-(U2-FB)",
+   "/VBAT_S"
+  ],
+  "compact": [
+   "Net-(U2-SW)"
+  ],
+  "seeds": [
+   11317,
+   27823
+  ]
+ },
+ "5c3fc2f5": {
+  "name": "pixels",
+  "test": "ESP32 LED driver. Regulator load and logic current return.",
+  "fixed": [],
+  "paths": [
+   [
+    0.2,
+    "U1.2",
+    "U2.2",
+    "U2.1",
+    "U1.1"
+   ],
+   [
+    0.02,
+    "U3.1",
+    "U4.14",
+    "U4.7",
+    "U3.2"
+   ]
+  ],
+  "sense": {
+   "reference": [
+    "U4.7",
+    "U2.1"
+   ]
+  },
+  "loops": {
+   "transient": {
+    "drive": [
+     "C4.2",
+     "U4.14",
+     "U4.7",
+     "C4.1"
+    ],
+    "receiver": [
+     "U2.38",
+     "U4.2",
+     "U4.7",
+     "U2.1"
+    ],
+    "current_A": 0.03,
+    "di_dt_A_per_s": 3000000
+   }
+  },
+  "watts": {
+   "U2": 0.27,
+   "U1": 0.34,
+   "U4": 0.035
+  },
+  "sensitive": [
+   "Net-(U2-EN)"
+  ],
+  "compact": [],
+  "seeds": [
+   11317,
+   27823
+  ]
+ },
+ "8d9e409e": {
+  "name": "motion",
+  "test": "Boost output to radio and IMU. Independent output redistribution pulse and I2C return. No battery model.",
+  "fixed": [
+   "BT1"
+  ],
+  "paths": [
+   [
+    0.13,
+    "U3.5",
+    "U1.8",
+    "U1.15",
+    "U3.2"
+   ],
+   [
+    0.004,
+    "U3.5",
+    "U2.13",
+    "U2.18",
+    "U3.2"
+   ]
+  ],
+  "sense": {
+   "reference": [
+    "U2.18",
+    "U3.2"
+   ]
+  },
+  "loops": {
+   "transient": {
+    "drive": [
+     "U3.5",
+     "C5.1",
+     "C5.2",
+     "U3.2"
+    ],
+    "receiver": [
+     "U1.19",
+     "R8.2",
+     "R8.1",
+     "U2.24",
+     "U2.18",
+     "U1.15"
+    ],
+    "current_A": 0.24,
+    "di_dt_A_per_s": 30000000
+   }
+  },
+  "watts": {
+   "U1": 0.22,
+   "U3": 0.08,
+   "U2": 0.014
+  },
+  "sensitive": [
+   "Net-(U3-V_{FB})",
+   "/SDA"
+  ],
+  "compact": [
+   "Net-(U3-SW)"
+  ],
+  "seeds": [
+   11317,
+   27823
+  ]
+ }
+}

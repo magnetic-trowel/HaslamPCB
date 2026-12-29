@@ -170,7 +170,69 @@ def reference_plane(path):
     return layer
 
 
-def prepare(source,dest,*,fixed=()):
+def _reset_plan(source, fixed, fixed_overlaps):
+    from haslam.board import sexpr
+    from haslam.board.kicad_file import parse_board, from_tree
+    from haslam.review.intent import fixed_geometry
+    text = source.read_text(encoding="utf8")
+    tree = parse_board(text)
+    board = from_tree(tree, source, text_length=len(text), rules=True)
+    anchors = interfaces(board)
+    parts = _parts(board)
+    if isinstance(fixed, str):
+        raise ValueError("fixed must name known, unambiguous parts")
+    for ref in fixed:
+        if ref not in parts:
+            raise ValueError("fixed must name known, unambiguous parts")
+        anchors.setdefault(ref, "declared")
+    for ref, f in parts.items():
+        if f.edge_cuts:
+            anchors.setdefault(ref, "edge_cuts")
+    # A blank job cannot reuse an anchored subroute or route into its
+    # terminals. Preserve the entire input and require routed-board review.
+    locked = {key: [x.uuid for x in getattr(board, key) if x.locked]
+              for key in ("tracks", "vias", "zones")}
+    problems = []
+    if any(locked.values()):
+        counts = ", ".join(f"{len(v)} {k}" for k, v in locked.items() if v)
+        problems.append(f"blank reset cannot retain locked copper ({counts}) and its terminals")
+    if board.copper or any(z.footprint for z in board.zones):
+        problems.append("blank reset cannot retain copper artwork or footprint zones")
+    if any(sexpr.flag(g, "locked") for g in sexpr.kids(tree, "group")):
+        problems.append("blank reset cannot resolve inherited locks of a locked group")
+    assembly = fixed_geometry(anchor_parts(board, anchors), fixed_overlaps)
+    if any(r["status"] == "approval_required" for r in assembly):
+        problems.append("unresolved fixed courtyard overlap; inspect reset_preflight before approving fixed_overlaps")
+    return board, text, dict(fixed=anchors, locked_copper=locked, fixed_geometry=assembly, holds=problems)
+
+
+def reset_preflight(source, *, fixed=(), fixed_overlaps=()):
+    """Inspect a proposed blank job without invoking an editor or writing files."""
+    return _reset_plan(Path(source), fixed, fixed_overlaps)[2]
+
+
+def _verify_reset(before, after, anchors):
+    """Check electrical identities and unchanged hard poses before publishing a blank."""
+    from collections import Counter
+    from math import dist
+    old, new = _parts(before), _parts(after)
+    if old.keys() != new.keys() or set(anchors) != set(anchor_parts(after)):
+        raise ValueError("interface lock or identity lost during reset")
+    def pins(f):
+        return Counter((p.number, p.net, p.kind) for p in f.pads)
+    for ref, f in old.items():
+        g = new[ref]
+        if (f.side != g.side or f.lib_id != g.lib_id or pins(f) != pins(g)):
+            raise ValueError("functional attachment changed during reset: " + ref)
+        if ref in anchors and (dist((f.x, f.y), (g.x, g.y)) > 1e-5 or
+                               abs((f.rot-g.rot+180)%360-180) > 1e-5):
+            raise ValueError("anchor pose changed during reset: " + ref)
+    if after.tracks or after.vias or after.zones or after.copper or len(after.keepouts)!=len(before.keepouts):
+        raise ValueError("incomplete routing reset")
+
+
+
+def prepare(source,dest,*,fixed=(),fixed_overlaps=()):
     """Preserve interfaces and explicit functional anchors. Reset every free pose."""
     from haslam.board.pcbnew_io import kicad_python
     if source.resolve()==dest.resolve() or dest.exists():
@@ -178,17 +240,13 @@ def prepare(source,dest,*,fixed=()):
     sidecars = (".kicad_pro",".kicad_dru",".haslam_intent.json")
     if any(dest.with_suffix(ext).exists() for ext in sidecars):
         raise ValueError("destination has existing project sidecars")
-    b=load(source)
-    anchors=interfaces(b)
-    parts=_parts(b)
-    if isinstance(fixed,str) or set(fixed)-set(parts):
-        raise ValueError("fixed must name known, unambiguous parts")
-    for ref in fixed:
-        anchors.setdefault(ref, "declared")
+    b,text,plan = _reset_plan(source, fixed, fixed_overlaps)
+    if plan["holds"]:
+        raise ValueError("; ".join(plan["holds"]))
+    anchors = plan["fixed"]
     dest.parent.mkdir(parents=True,exist_ok=True)
     from haslam.route.critical_write import _blocks
     import tempfile
-    text=source.read_text(encoding="utf8")
     chunks=[]
     pos=0
     for kind,a,z in _blocks(text,("via","segment","arc","zone")):
@@ -199,13 +257,11 @@ def prepare(source,dest,*,fixed=()):
     with tempfile.TemporaryDirectory() as td:
         blank=Path(td)/"blank.kicad_pcb"
         blank.write_text("".join(chunks)+text[pos:],encoding="utf8")
-        subprocess.run([*kicad_python(),"-c",_RESET,str(blank),str(dest),json.dumps(sorted(anchors))],check=True)
-    after=load(dest)
-    fixed=anchor_parts(after)
-    if any(k not in fixed for k in anchors):
-        raise ValueError("interface lock or identity lost during reset")
-    if after.tracks or after.vias or after.zones or len(after.keepouts)!=len(b.keepouts):
-        raise ValueError("incomplete routing reset")
+        candidate=Path(td)/"reset.kicad_pcb"
+        subprocess.run([*kicad_python(),"-c",_RESET,str(blank),str(candidate),json.dumps(sorted(anchors))],check=True)
+        _verify_reset(b, load(candidate), anchors)
+        with dest.open("xb") as output:
+            output.write(candidate.read_bytes())
     for ext in sidecars:
         if source.with_suffix(ext).exists():
             shutil.copyfile(source.with_suffix(ext),dest.with_suffix(ext))

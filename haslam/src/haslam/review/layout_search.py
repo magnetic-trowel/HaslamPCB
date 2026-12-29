@@ -27,8 +27,8 @@ from .summary import digest
 def _validate(board, request, checks):
     if not isinstance(checks,dict):
         raise ValueError("expected checks object")
-    if not isinstance(request,dict) or request.keys()-{"fixed","requested","drive","seed","limit","escape"}:
-        raise ValueError("layout accepts fixed, requested, drive, seed, limit and escape")
+    if not isinstance(request,dict) or request.keys()-{"fixed","requested","drive","seed","limit","escape","fixed_overlaps"}:
+        raise ValueError("layout accepts fixed, fixed_overlaps, requested, drive, seed, limit and escape")
     fixed = request.get("fixed",[])
     refs = Counter(f.ref for f in board.footprints)
     if not isinstance(fixed,list) or not all(isinstance(n,str) and n in refs for n in fixed):
@@ -310,14 +310,24 @@ def propose(snapshot, request, *, loads=None, checks=None, intent=None):
                   alternatives=[],frontier=[],baseline={},conflicts=conflicts,
                   coverage=dict(checked=["moving poses","side extents","pad and drill spacing",
                                          "outline","keepouts","fixed connector access estimates"],
-                                pending=["fixed pairs","custom rules","height and mating","native DRC",
+                                pending=["fixed pads and 3-D assembly","custom rules","height and mating","native DRC",
                                          "actual traces, mask and through-via checks","plane fill and spaced exits",
                                          "routed connectivity, returns, shielding, loss and thermals"]))
     annotate_fixed(board,result,fixed)
+    from .intent import fixed_geometry
+    assembly = fixed_geometry({f.ref:f for f in board.footprints if f.ref in held and f.pads},
+                              request.get("fixed_overlaps", ()))
+    result["coverage"]["checked"].append("fixed courtyard pairs")
+    if assembly:
+        result["fixed_geometry"] = assembly
+        result["request"]["fixed_overlaps"] = request.get("fixed_overlaps", [])
+        conflicts.extend(r for r in assembly if r["status"] == "approval_required")
     if board.tracks or board.vias or board.copper or snapshot.saved.artwork:
         result["reason"] = "layout requires an unrouted board without tracks, vias or fixed copper artwork"
     elif not board.outline or not sh.union_all(board.outline).area:
         result["reason"] = "placement needs a closed board outline"
+    elif any(r["status"] == "approval_required" for r in assembly):
+        result["reason"] = "unresolved fixed courtyard overlap; review fixed_geometry before approving fixed_overlaps"
     elif conflicts:
         result["reason"] = "requested movement unavailable"
     elif not names:

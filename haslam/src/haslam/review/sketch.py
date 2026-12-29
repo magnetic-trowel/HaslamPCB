@@ -135,8 +135,13 @@ def planning(snapshot, spec, *, solve, loads, checks, intent=None):
         from .heat import preliminary
         result["balance_limit"] = preliminary(snapshot,checks["heat"])
     if not solve:
-        if set(spec)-{"fixed", "drive"}:
-            raise ValueError("--sketch accepts fixed and drive, use --layout for a placement")
+        if set(spec)-{"fixed", "fixed_overlaps", "drive"}:
+            raise ValueError("--sketch accepts fixed, fixed_overlaps and drive, use --layout for a placement")
+        from .intent import fixed_geometry
+        held = {f.ref:f for f in snapshot.board.footprints if f.pads and geometry["parts"][f.ref]["fixed"] is not None}
+        assembly = fixed_geometry(held, spec.get("fixed_overlaps", ()))
+        if assembly:
+            geometry["fixed_geometry"] = assembly
         result.update(geometry=geometry, drive=spec.get("drive", []), loads_A=loads,
                       compact_nets=sorted(compact), preserve_nets=sorted(sensitive))
         from .escape_path import pin_exits
