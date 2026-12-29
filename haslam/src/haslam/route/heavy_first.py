@@ -52,18 +52,51 @@ def widths(amps, least):
     return out + [least]
 
 
-def _geom(it):
+def in_the_way(space, light, tracks, vias):
+    """Uuids of the `light` tracks and vias nearer to the new copper than the board's own rules allow between the two
+    nets: class clearances, custom rules, and hole clearances (constraints.pair_clearances)."""
+    from shapely import STRtree
     from shapely.geometry import LineString, Point
 
     from .arcs import track_coords
-    if hasattr(it, "start"):
-        return LineString(track_coords(it)).buffer(it.width / 2)
-    return Point(it.x, it.y).buffer(it.size / 2)
+    from .constraints import pair_clearances
+    # (net, layers, width or diameter, drill or None for a track), on centre lines: a buffered circle is a polygon inside it
+    new = [(n, (l,), w, None) for n, l, w, *_ in tracks] + [(n, tuple(space.cu), d, h) for n, _x, _y, d, h, *_ in vias]
+    lines = [LineString([p, q]) for _n, _l, _w, p, q, *_ in tracks] + [Point(x, y) for _n, x, y, *_ in vias]
+    shapes = list(dict.fromkeys(new))
+    tree, cache = STRtree(lines), {}
+
+    def reach(a, b):
+        """Centre distance that shapes a and b need, None when they share no layer."""
+        if (a, b) not in cache:
+            need = []
+            for l in set(a[1]) & set(b[1]):
+                c = pair_clearances(space.info, space.rb, a[0], b[0], l,
+                                    a[2] if a[3] is None else None, b[2] if b[3] is None else None,
+                                    None if a[3] is None else a[2:], None if b[3] is None else b[2:])
+                need.append(c[("w" if a[3] is None else "v") + ("w" if b[3] is None else "v")])
+            cache[a, b] = max(need) + (a[2] + b[2]) / 2 if need else None
+        return cache[a, b]
+    lost = set()
+    for i in light:
+        if hasattr(i, "start"):
+            me, g = (i.net, (i.layer,), i.width, None), LineString(track_coords(i))
+        else:
+            me, g = (i.net, tuple(i.layers), i.size, i.drill), Point(i.x, i.y)
+        far = max((r for r in (reach(s, me) for s in shapes) if r is not None), default=None)
+        if far is None:
+            continue
+        for k in tree.query(g, predicate="dwithin", distance=far):
+            r = reach(new[k], me)
+            if r is not None and lines[k].distance(g) < r - 1e-6:
+                lost.add(i.uuid)
+                break
+    return lost
 
 
 def lay(pcb, nets, inj, amps, log=lambda m: None):
-    """Lay `nets` on `pcb` (their copper lifted). Returns (tracks, vias, {net: (joined, failed)}), the items as
-    critical_write.append_items takes them, locked."""
+    """Lay `nets` on `pcb` (their copper lifted). Returns (tracks, vias, {net: (joined, failed)}, space): the items
+    as critical_write.append_items takes them, locked, and the routing space with the board's rules."""
     from shapely.ops import unary_union
 
     from . import critical
@@ -126,16 +159,13 @@ def lay(pcb, nets, inj, amps, log=lambda m: None):
     vias = [(it.net, it.geom.x, it.geom.y, it.width, it.drill, W.new_uuid(), True)
             for it in sp.routed if it.kind == "via" and it.net in rep]
     log(f"heavy first: {rep} ({len(tracks)} tracks, {len(vias)} vias)")
-    return tracks, vias, rep
+    return tracks, vias, rep, sp
 
 
 def relay(project, routed, out, nets, time_s, workdir, seed=0, fixed=(), protect=True, log=lambda m: None):
     """Write to `out` the board `routed` with `nets` laid first and the light wiring routed around them, under
     `project`'s rules and intent. `fixed`: uuids of copper that stays. `time_s`: half for the open connections, the
     rest for the last mile. Returns a report; `laid` is empty, and nothing is written, when no net could be laid."""
-    from shapely import STRtree
-    from shapely.geometry import LineString, Point
-
     from haslam.board.kicad_file import load
     from haslam.budget import now
     from haslam.physics import burnt
@@ -171,19 +201,10 @@ def relay(project, routed, out, nets, time_s, workdir, seed=0, fixed=(), protect
     light = [i for i in free if i.net not in heavy and i.net not in nets]
     bare = path("bare")
     W.edit(cur, bare, remove=own | {i.uuid for i in light})
-    tracks, vias, laid = lay(bare, nets, inj, amps, log=log)
+    tracks, vias, laid, space = lay(bare, nets, inj, amps, log=log)
     if not tracks and not vias:
         return dict(laid={}, why="no burnt net could be laid")
-    new = [(l, LineString([p, q]).buffer(w / 2)) for _n, l, w, p, q, *_ in tracks]
-    new += [(None, Point(x, y).buffer(d / 2)) for _n, x, y, d, *_ in vias]
-    clearance = float(b.rules.clearance or 0.0)
-    tree = STRtree([g for _, g in new])
-    lost = set()
-    for i in light:
-        layer = getattr(i, "layer", None) if hasattr(i, "start") else None
-        near = tree.query(_geom(i), predicate="dwithin", distance=max(0.0, clearance - 1e-6))
-        if any(layer is None or new[k][0] in (None, layer) for k in near):
-            lost.add(i.uuid)
+    lost = in_the_way(space, light, tracks, vias)
     ours = {x[5] for x in tracks} | {x[5] for x in vias}
     guard = {i.uuid for i in items if i.uuid in fixed}
     if protect:

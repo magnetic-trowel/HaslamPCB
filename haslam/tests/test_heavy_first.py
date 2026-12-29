@@ -82,3 +82,32 @@ def test_widths_run_from_the_currents_own_to_the_class():
     ws = heavy_first.widths(6.0, 0.25)
     assert ws == sorted(ws, reverse=True) and ws[-1] == 0.25 and ws[0] > 2
     assert heavy_first.widths(0.1, 0.25) == [0.25]
+
+
+@pytest.mark.parametrize("off, lifted", [(0.19, True), (0.21, False)])
+def test_light_wiring_nearer_than_its_net_class_allows_is_lifted(tmp_path, around, off, lifted):
+    """The Default class asks 0.2 mm while the board's own minimum is 0."""
+    src = _write(tmp_path / "in.kicad_pcb")
+    probe = tmp_path / "probe.kicad_pcb"
+    heavy_first.relay(src, src, probe, ["P"], time_s=10, workdir=tmp_path / "w0")
+    edge = max(max(t.start[1], t.end[1]) + t.width / 2 for t in load(probe).tracks if t.net == "P")
+    y = edge + off + 0.125
+    src.write_text(src.read_text().rstrip()[:-1] + _seg("near", (25, y), (35, y), "T") + "\n)\n")
+    out = tmp_path / "out.kicad_pcb"
+    heavy_first.relay(src, src, out, ["P"], time_s=10, workdir=tmp_path / "w")
+    assert ("near" not in {t.uuid for t in load(out).tracks}) == lifted
+
+
+def test_a_hole_counts_through_its_ring(tmp_path):
+    """Hole clearance 0.25 mm, ring 0.02 mm: 0.23 mm from copper to copper, more than the class's 0.2."""
+    from haslam.board.model import Via
+    from haslam.route import critical
+    src = _write(tmp_path / "in.kicad_pcb")
+    sp = critical.Session(str(src), opts=dict(rails="none", kinds=(), guards=(), intent_source="none"),
+                          log=lambda m: None).space
+    assert sp.rb.settings["hole_clearance"] == 0.25
+    new = [("P", "F.Cu", 2.0, (0, 0), (40, 0), "n", True)]
+    light = [Via(uuid=f"v{d}", net="T", x=20, y=1.0 + 0.17 + d, size=0.34, drill=0.3, layers=["F.Cu", "B.Cu"])
+             for d in (0.19, 0.22, 0.24)]
+    assert heavy_first.in_the_way(sp, light, new, []) == {"v0.19", "v0.22"}
+    assert heavy_first.in_the_way(sp, light, [], [("P", 20, 0, 2.0, 1.0, "n", True)]) == {"v0.19", "v0.22"}
