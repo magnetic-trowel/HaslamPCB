@@ -264,6 +264,9 @@ def record(report):
     result = dict(board_sha256=report["board_sha256"], signature=signature, samples=axes,
                   signed=signed, issues=issues, missing=sorted(missing), conditional_nets=c["conditional_nets"],
                   lands_checked=lands["checked"], land_warnings=[r["ref"] for r in lands["warnings"]])
+    if heat and "through_contacts" in heat["board"]:
+        from .heat_contacts import attach
+        attach(result,heat["board"])
     sensitive = [k for k,row in report.get("checks",{}).get("loops",{}).items()
                  if row.get("closure_sensitive") or row.get("refinement",{}).get("closure_sensitive")]
     if sensitive:
@@ -429,7 +432,11 @@ def rank(records, baseline, *, prefer="probe_W", independent=False):
     # fully observed pairs with compatible polarity on all requested axes.
     complete = {k:[interval(r,m) for m in sorted(all_axes)] for k,r in eligible.items()
                 if not r["missing"] and not r.get("fill_precision") and all_axes==r["samples"].keys()}
+    contact_study = any("through_contacts" in r for r in eligible.values())
+    if contact_study:
+        from .heat_contacts import preserves
     dropped = {k:[p for p,b in complete.items() if p!=k and _dominates(b,a) and
+                  (not contact_study or preserves(eligible[p],eligible[k])) and
                   not _changed_signs(eligible[p],eligible[k])] for k,a in complete.items()}
     front = sorted(k for k in eligible if not dropped.get(k))
     result = dict(schema="haslam.review.choices/1",baseline=baseline,prefer=prefer,
@@ -450,6 +457,12 @@ def rank(records, baseline, *, prefer="probe_W", independent=False):
                   and set(records[k]["missing"]) <= set(base["missing"])]
     best = min(comparable,key=order)
     if not independent and baseline in front and direction(interval(records[best],prefer),interval(base,prefer))!="lower":
+        best = baseline
+    if (contact_study and not independent and best != baseline and baseline in front and
+            (prefer == "board_rise_K" or prefer.startswith("contact_rise_K/")) and
+            not preserves(records[best],base,prefer=prefer)):
+        from .heat_contacts import compare
+        result["contact_review"] = dict(withheld=best, evidence=compare(records[best],base))
         best = baseline
     after = records[best]["samples"]
     result.update(recommended=best, sign_changes=_changed_signs(base,records[best]), compared_to_parent={
@@ -704,6 +717,8 @@ def decision(result, limit=0):
                frontier_count=len(result["frontier"]))
     _conditions(result,out,limit)
 
+    if "contact_review" in result:
+        out["contact_review"] = result["contact_review"]
     def show(row, name, items):
         if items:
             row[name] = items[:limit or None]
@@ -1018,6 +1033,9 @@ def ranges(own):
                 x = [float(f"{n:.5g}") for n in interval(record,a)]
                 values[a] = x[0] if x[0]==x[1] else x
         row = rows[k] = dict(absolute=values)
+        if "through_contacts" in record:
+            from .heat_contacts import compare
+            row["through_contacts"] = compare(record,own["records"][own["baseline"]])
         signed = {name:[float(f"{op(v):.5g}") for op in (min,max)]
                   for name,v in record.get("signed",{}).items() if name in values}
         if signed:

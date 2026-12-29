@@ -17,8 +17,10 @@ def number(x):
 def validate(spec):
     required = {"ambient_C","h_W_m2K","part_W"}
     if not isinstance(spec,dict) or not required<=spec.keys() or spec.keys()-required-{
-            "source","assumptions","contacts"}:
-        raise ValueError("heat expects ambient_C, h_W_m2K, part_W and optional contacts, source, assumptions")
+            "source","assumptions","contacts","through_contacts"}:
+        raise ValueError("heat expects ambient_C, h_W_m2K, part_W and optional contacts, through_contacts, source, assumptions")
+    if "through_contacts" in spec and spec["through_contacts"] not in ("lands","lands_and_pin"):
+        raise ValueError("through_contacts must be lands or lands_and_pin")
     if not number(spec["ambient_C"]) or spec["ambient_C"]<=-273.15:
         raise ValueError("provide a finite ambient air temperature in °C")
     film = spec["h_W_m2K"]
@@ -174,13 +176,17 @@ def sample(s, spec, films, surface, results, signals, pitch, *, fine):
         mesh = fem.Mesh(s,*surface,pitch,films,shift=shift)
         return _distribute(s,spec,mesh,results,signals,pitch,fine=fine)
     try:
-        return run(False)
+        data = run(False)
     except fem.ConditioningError as exc:
         # One shifted mesh for a numerically singular cut, with exactly
         # the same load transfer and energy and passivity checks.
         data = run(True)
         data["mesh_recovery"] = dict(reason=str(exc),grid="half-cell translation")
         return data
+    if "through_contacts" in spec:
+        from .heat_contacts import retry
+        retry(data, lambda: run(True))
+    return data
 
 
 def _distribute(s,spec,mesh,results,signals,pitch,*,fine):
@@ -196,7 +202,11 @@ def _distribute(s,spec,mesh,results,signals,pitch,*,fine):
         transport(mesh,[field],field["loss_W"])
         mean += field["loss_W"]
     pulse,induced = switching(s,mesh,signals,pitch,fine=fine)
-    theta,data = mesh.solve()
+    if "through_contacts" in spec:
+        from .heat_contacts import solve
+        theta,data = solve(s,mesh,spec,sources)
+    else:
+        theta,data = mesh.solve()
     if not math.isclose(data["board_W"],parts+mean+pulse,rel_tol=1.e-7,abs_tol=1.e-12):
         raise ValueError("incomplete thermal input accounting")
     data["balance_limit"] = heat_balance(spec, data["board_mm2"], power=data["board_W"])
@@ -226,6 +236,14 @@ def analyze(s, spec, results, signals, pitch, refine):
                 "Driver and charging dissipation require explicit part_W.",
         model="Steady sheet conduction with laminate, plated walls and two exterior films. "
               "No convection through holes, edge sinks, chassis contact or package spreading.")
+    if "through_contacts" in spec:
+        row["assumptions"]["through_contacts"] = (
+            "Hold total watts and each source pin share fixed. Transfer none, half or all "
+            "of the heat on matching plated lands to their far exterior face. Contact "
+            "temperatures remain on the mounted side. Independent package fractions give "
+            "a conservative lower and attainable upper board rise per tested conductance. "
+            "Only matching discrete probes enter comparisons, with separate solves per board. "
+            "Pin fit, wetting, lead material and interface resistance are unknown.")
     if refine:
         try:
             b = sample(s,spec,films,surface,results,signals,pitch/2,fine=True)
@@ -245,6 +263,9 @@ def notice(row):
     out = dict(peak_board_C=[float(f"{r['peak_board_C']:.6g}") for r in readings],
                hotspot_mm=last["xy_mm"],layer=last["layer"],injected_W=last["board_W"],
                scope="Only declared heat and loaded copper. This is a steady board estimate, not a junction limit.")
+    if "through_contacts" in row:
+        from .heat_contacts import collect, notice as contact_notice
+        out["through_contacts"] = contact_notice(collect(row))
     if "balance_limit" in last:
         out["balance_limit"] = last["balance_limit"]
     if last["contact_rise_K"]:
@@ -289,6 +310,9 @@ def confirm(s,report,ranked,spec,signals,pitch):
         ranked["confirmation"]["thermal"] = "No denser board heat mesh. Retained first two samples."
         return
     ranked["confirmation"]["thermal"] = dict(triangles=b["triangles"],peak_board_C=b["peak_board_C"])
+    if "through_contacts" in spec:
+        from .heat_contacts import attach
+        attach(ranked,report["checks"]["heat"]["board"],b)
     for key,value in readings(b):
         ranked["samples"][key].append(value)
 
@@ -301,6 +325,9 @@ def show(row,record,base):
     values = record["samples"][key]
     row.update(board_rise_K=[float(f"{x:.6g}") for x in values],
                board_heat=direction(interval(record,key),interval(base,key)))
+    if "through_contacts" in record or "through_contacts" in base:
+        from .heat_contacts import compare
+        row["through_contacts"] = compare(record,base)
     contacts = [n for n in record["samples"] if n.startswith("contact_rise_K/")]
     if contacts:
         worst = max(contacts,key=lambda k:record["samples"][k][-1])

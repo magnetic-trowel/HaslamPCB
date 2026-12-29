@@ -246,14 +246,15 @@ class Mesh:
         ids,share = hits[0]
         self.power[j:j+2,ids] += watts/2*share
 
-    def solve(self):
+    def solve(self, *, factor=None):
         total = float(self.power.sum())
         if not (math.isfinite(total) and total>0 and (self.power>=0).all()):
             raise ValueError("provide positive finite board heat sources")
         with warnings.catch_warnings():
             warnings.simplefilter("error",MatrixRankWarning)
             try:
-                theta = spsolve(self.matrix,self.power.ravel())
+                rhs = self.power.ravel()
+                theta = spsolve(self.matrix,rhs) if factor is None else factor.solve(rhs)
             except (RuntimeError,MatrixRankWarning) as exc:
                 raise ValueError("thermal factorization failed") from exc
         rejected = float(self.sink.ravel() @ theta)

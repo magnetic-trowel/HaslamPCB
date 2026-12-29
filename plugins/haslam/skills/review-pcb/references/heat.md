@@ -74,3 +74,11 @@ drill rules with the fabricator. Board temperature, contact temperature,
 reflow balance and semiconductor junction temperature are different quantities.
 This steady calculation cannot certify junction temperatures, transient
 overload, enclosure performance or product safety.
+
+## Check heat through component leads
+
+Add `"through_contacts": "lands"` inside `heat` to compare mounting-side heating with equal and opposite-land heating on plated through pins. Use `"lands_and_pin"` to also test an ideal solid copper lead filling each eligible bore, in parallel with the original plated wall. Leave the field out for the ordinary mounted-side estimate. The extra scenarios preserve each package’s watts.
+
+The tool checks the same pin pattern on each independently solved layout. It requires matching package-local lands and drill geometry, exposed outer lands, loads, stack and mounting side. Vias and internal planes receive no extra sources. A contact-dependent ranking or unmatched study keeps the nominal values visible and prevents pruning on unsupported comparisons. Check `through_contacts` in the heat result or comparison table for status, assumptions and changed directions.
+
+`independent_K` spans board rise across independently varying package fractions at the tested conductances. The lower endpoint is conservative. Ranking compares the same finite set of contact patterns across layouts. Neither covers arbitrary lead material, solder coverage, junctions or enclosure cooling. A shifted retry is recorded separately and leaves the nominal result intact.
