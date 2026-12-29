@@ -304,6 +304,9 @@ def test_cell_models_both_switches_at_their_power_pins(tmp_path):
     assert all(f"i({v})" in ploss for v in ("VXhs", "VXls", "VDbhs", "VDbls")) and "haslam_pdiss" in ploss
     assert "p_loss" in cell.meas_names() and not any(ln.startswith("B") and "i(V" in ln for ln in cell.lines)
     assert {"p_loss", "vsw_min", "v_far"} <= set(cell.info) and cell.requires[0].meas == "vsw_max"
+    assert cell.lines.count("run") == cell.lines.count("quit") == 1
+    assert not any(ln.startswith(".meas") for ln in cell.lines)
+    assert {"vsw_max", "vsw_min", "v_far", "p_loss"} <= set(TB.parse(TB.render([cell]))[0].meas_names())
 
 
 def test_loop_is_judged_without_the_bus_voltage(tmp_path):
@@ -383,6 +386,12 @@ def test_cell_converges_at_every_corner(tmp_path):
     b, br, t = _cell_tests(tmp_path)
     rep = evaluate([t["cell"]], Context(b, br, D.build(b, br), rb=None, workdir=tmp_path / "sim"), jobs=4)
     assert not rep["tests"][0]["problems"]
+    logs = list((tmp_path / "sim").glob("*/ngspice.log"))
+    assert len(logs) == rep["simulations"]
+    for log in logs:
+        text = log.read_text()
+        assert text.count("Doing analysis at TEMP") == 1
+        assert "haslam_cell_complete" in text.splitlines()
 
 
 # ----------------------------------------------------------------------------- budgets

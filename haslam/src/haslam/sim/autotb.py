@@ -24,6 +24,7 @@ import re
 from haslam.circuit.resolve import need
 from haslam.physics import priors as PR
 
+from .ngspice import CELL_TRANSIENT
 from .testbench import PDISS, Param, Require, Test, fmt
 
 DROP_DC, DROP_STEP = 0.03, 0.05
@@ -598,16 +599,19 @@ def cell_tests(c):
             # ESR (an off-board source's delivered power would also count energy still being stored in
             # the bus capacitors while the input filter settles, which takes far longer than the run)
             # the step bounds the solver's everywhere: error control alone read the ring's peak 6% low
-            t.lines.append(".tran {min(T_SW/20,2.5e-10)} {12/F_SIM}")
-            t.lines.append(f".meas tran vsw_max MAX {sw_probe} from={{8/F_SIM}} to={{12/F_SIM}}")
-            t.lines.append(f".meas tran vsw_min MIN {sw_probe} from={{8/F_SIM}} to={{12/F_SIM}}")
-            t.lines.append(".meas tran v_far AVG v(far) from={8/F_SIM} to={12/F_SIM}")
+            t.lines += [CELL_TRANSIENT, ".tran {min(T_SW/20,2.5e-10)} {12/F_SIM}"]
+            # Batch .meas would implicitly run .tran a second time. Measure everything from
+            # the same waveform, then quit before batch mode regains control.
+            window = "from=$&haslam_t0 to=$&haslam_t1"
             # the loss from the converged waveforms, after the run: as a probe node, the v * i sum stalls
             # the solver ("timestep too small" at that node) on circuits that converge without it
             # conduction: the loss on the settled middles of the on and off intervals of period 10, time
             # weighted; e_sw: the rest of a period's energy, the edges and their rings
             t.lines += [".control", "run", "let haslam_t1 = time[length(time)-1]", "let haslam_t0 = haslam_t1*8/12",
-                        f"let ploss = {' + '.join(loss)}", "meas tran haslam_psim AVG ploss from=$&haslam_t0 to=$&haslam_t1",
+                        f"meas tran vsw_max MAX {sw_probe} {window}",
+                        f"meas tran vsw_min MIN {sw_probe} {window}",
+                        f"meas tran v_far AVG v(far) {window}",
+                        f"let ploss = {' + '.join(loss)}", f"meas tran haslam_psim AVG ploss {window}",
                         "meas tran haslam_tr WHEN v(hs)=0.5 RISE=10", "meas tran haslam_tf WHEN v(hs)=0.5 FALL=10",
                         "meas tran haslam_tr2 WHEN v(hs)=0.5 RISE=11",
                         "let haslam_mon = (haslam_tr+haslam_tf)/2", "let haslam_moff = (haslam_tf+haslam_tr2)/2",
@@ -615,7 +619,11 @@ def cell_tests(c):
                         "let p_cond = (haslam_pon*(haslam_tf-haslam_tr)+haslam_poff*(haslam_tr2-haslam_tf))/(haslam_tr2-haslam_tr)",
                         "let e_sw = (haslam_psim-p_cond)/v(haslam_fsim)[0]",
                         "let p_loss = p_cond+e_sw*v(haslam_fsw)[0]",
-                        "print p_loss p_cond e_sw", ".endc"]
+                        "print p_loss p_cond e_sw",
+                        # Decimal .tran and the vector expression can differ by a few ulps.
+                        f"if abs(haslam_t1*v(haslam_fsim)[0]-12) le {8 * math.ulp(12.0):g}",
+                        "echo haslam_cell_complete", "end",
+                        "quit", ".endc"]
             rating = PR.v_abs_rating(vbus)
             t.requires.append(Require("vsw_max", "<=", 0.85 * rating,
                                       f'prior:"85% of {fmt(rating)} V, the next standard rating above 1.25 x {fmt(vbus)} V"'))

@@ -59,6 +59,14 @@ def test_one_run_preserves_measurement_set_and_duration():
     assert ".tran {min(T_SW/20,2.5e-10)/2} {12/F_SIM}" in q.lines
     assert sorted(t.meas_names())==sorted(q.meas_names())
     assert ".option klu" not in t.lines and ".option klu" in q.lines
+    from haslam.sim.ngspice import CELL_TRANSIENT
+    converted=once(t,klu=False)
+    converted.lines.insert(0,CELL_TRANSIENT)
+    converted.lines.insert(converted.lines.index("quit"),"echo haslam_cell_complete")
+    assert once(converted,klu=False).lines==converted.lines
+    converted.lines.remove("quit")
+    with pytest.raises(ValueError):
+        once(converted)
     t.lines[2]=t.lines[2].replace("8/F_SIM","6/F_SIM")
     with pytest.raises(ValueError):
         once(t)

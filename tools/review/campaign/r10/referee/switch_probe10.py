@@ -4,8 +4,10 @@ from argparse import ArgumentParser
 from concurrent.futures import ProcessPoolExecutor
 from copy import deepcopy
 from pathlib import Path
+import os
 import shutil
 import time
+from unittest.mock import patch
 
 import lock10 as lock
 import run10
@@ -18,9 +20,19 @@ def once(test,divisor=1,klu=True):
         raise ValueError("expected a cell and a positive integer refinement")
     t=deepcopy(test)
     rows=[v for v in t.lines if v.startswith(".meas tran ")]
-    names=[v.split()[2] for v in rows]
-    if sorted(names)!=["v_far","vsw_max","vsw_min"] or any(
-            not v.endswith(" from={8/F_SIM} to={12/F_SIM}") for v in rows):
+    names=["v_far","vsw_max","vsw_min"]
+    probes=rows
+    window=" from={8/F_SIM} to={12/F_SIM}"
+    if not rows:
+        # Current generated benches already measure everything in .control.
+        from haslam.sim.ngspice import CELL_TRANSIENT
+        if (CELL_TRANSIENT not in t.lines or t.lines.count("run")!=1
+                or t.lines.count("quit")!=1 or "echo haslam_cell_complete" not in t.lines):
+            raise ValueError("unsupported single transient")
+        probes=[v for v in t.lines if v.startswith("meas tran ") and v.split()[2] in names]
+        window=" from=$&haslam_t0 to=$&haslam_t1"
+    if sorted(v.split()[2] for v in probes)!=names or any(
+            not v.endswith(window) for v in probes):
         raise ValueError("unsupported measurement window")
     t.lines=[v for v in t.lines if v not in rows]
     trav=t.lines.index(".tran {min(T_SW/20,2.5e-10)} {12/F_SIM}")
@@ -30,7 +42,8 @@ def once(test,divisor=1,klu=True):
         t.lines.insert(0,".option klu")
     where=t.lines.index("let haslam_t0 = haslam_t1*8/12")+1
     t.lines[where:where]=[v[1:].split(" from=")[0]+" from=$&haslam_t0 to=$&haslam_t1" for v in rows]
-    t.lines.insert(t.lines.index(".endc"),"quit")
+    if rows:
+        t.lines.insert(t.lines.index(".endc"),"quit")
     if sorted(t.meas_names())!=sorted(test.meas_names()):
         raise ValueError("different probe list")
     return t
@@ -56,7 +69,9 @@ def worker(args):
                 or lock.sha(wd/"evaluation.json")!=r["result"]["report"]):
             raise ValueError("incompatible sample")
         return job,r["result"]
-    result=evaluate([deck],ctx,jobs=1,timeout=1200)
+    # Force the selected solver on the deck, without host auto-selection.
+    with patch.dict(os.environ,{"HASLAM_SIM_KLU":"0"}):
+        result=evaluate([deck],ctx,jobs=1,timeout=1200)
     row,=result["tests"]
     signal=sim10.audit_measurements(row)
     logs=list(wd.glob("*/ngspice.log"))
