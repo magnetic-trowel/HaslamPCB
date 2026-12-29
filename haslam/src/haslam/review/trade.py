@@ -129,7 +129,9 @@ def preserved(snapshot, fixed):
 
 def _pair(row, metric):
     other = row.get("refinement", {})
-    if "error" in row or uncertain_refinement(other):
+    from .summary import unresolved_drive
+    blocked = unresolved_drive if metric in ("drive_area_mm2","drive_resistance_ohm") else uncertain_refinement
+    if "error" in row or blocked(other):
         return None
     x, y = row.get(metric), other.get(metric)
     if (not all(type(v) in (int,float) and math.isfinite(v) for v in (x,y))
@@ -384,7 +386,7 @@ def direction(values, baseline):
     return "same" if values==baseline else "overlap"
 
 
-def rank(records, baseline, *, prefer="probe_W"):
+def rank(records, baseline, *, prefer="probe_W", independent=False):
     """Offer one provisional minimum, retain every trade and all unresolved rows."""
     if not isinstance(baseline,str) or baseline not in records:
         raise ValueError("name the unchanged baseline in boards")
@@ -428,12 +430,13 @@ def rank(records, baseline, *, prefer="probe_W"):
     ref = base["samples"]
     def order(k):
         x = records[k]["samples"][prefer]
-        return interval(records[k],prefer)[1],max(x),x[-1],k!=baseline,k
+        tie = records[k]["board_sha256"] if independent else k!=baseline
+        return interval(records[k],prefer)[1],max(x),x[-1],tie,k
     # Missing diagnostics are never a reason to win a default recommendation.
     comparable = [k for k in front if ref.keys() <= records[k]["samples"].keys()
                   and set(records[k]["missing"]) <= set(base["missing"])]
     best = min(comparable,key=order)
-    if direction(interval(records[best],prefer),interval(base,prefer))!="lower" and baseline in front:
+    if not independent and baseline in front and direction(interval(records[best],prefer),interval(base,prefer))!="lower":
         best = baseline
     after = records[best]["samples"]
     result.update(recommended=best, sign_changes=_changed_signs(base,records[best]), compared_to_parent={
@@ -641,6 +644,8 @@ def _faces(before, after):
 
 
 def _conditions(result, out, limit):
+    if "blank" in result:
+        out["blank"] = result["blank"]
     parent = result["records"][result["baseline"]]
     if "assumed" in parent.get("build",{}).values():
         out["build"] = parent["build"]
@@ -700,7 +705,8 @@ def decision(result, limit=0):
     if partial:=_diagnostic_view(result,limit):
         out["diagnostics"]=partial
     if key is None:
-        out["step"] = "Keep the input. Resolve the blocked evidence and repeat the comparison."
+        out["step"] = ("" if "blank" in result else "Keep the input. ")+(
+            "Resolve the blocked evidence and repeat the comparison.")
         return out
     if key not in result["frontier"] or key in result["unresolved"] or parent in result["unresolved"]:
         raise ValueError("inconsistent comparison recommendation")
@@ -805,7 +811,8 @@ def decision(result, limit=0):
                          "Device losses and package impedance are excluded. Verify edges and pickup.")
     if base.get("facing"):
         out["scope"] += " Raw overlap changes include curve approximation and rounding."
-    out["step"] = ("Keep the input and check the remaining trade-offs." if key==parent else
+    out["step"] = ("Review the independent choices and verify this provisional pick." if "blank" in result else
+                   "Keep the input and check the remaining trade-offs." if key==parent else
                    "Check other rails, returns, switching, heat, native refill, rules and assembly before accepting.")
     return out
 

@@ -16,7 +16,7 @@ def verify(spool):
     return seal["audit.json"]
 
 
-def control(work,old,expected):
+def control(work,old,expected, *, subset=False):
     """Rebuild the blinded prompt, eligibility, requests and exact saved copies."""
     if verify(old)!=expected:
         raise ValueError("changed control")
@@ -24,6 +24,10 @@ def control(work,old,expected):
     rows = [r for r in read(old/"private.json").values() if r["arm"]=="native"]
     events = [r for r in read(old/"audit.json") if r["arm"]=="native"]
     picks = read(old/"picks.json")
+    if subset:
+        if not jobs:
+            raise ValueError("empty control subset")
+        rows = [r for r in rows if r["key"] in jobs]
     if len(rows)!=len(jobs) or {r["key"] for r in rows}!=set(jobs):
         raise ValueError("control coverage mismatch")
     fields = ("slot","files","request")
@@ -52,8 +56,8 @@ def control(work,old,expected):
     return result
 
 
-def merge(work,old,fingerprint,new,out):
-    original = control(work,old,fingerprint)
+def merge(work,old,fingerprint,new,out, *, subset=False):
+    original = control(work,old,fingerprint,subset=subset)
     fresh = verify(new)
     jobs = read(work/"inputs.json")
     decisions = read(new/"picks.json")
@@ -64,7 +68,7 @@ def merge(work,old,fingerprint,new,out):
             raise ValueError("invalid assisted coverage")
     out.mkdir(parents=True)
     save(out/"audit.json",original+events)
-    save(out/"source.json",dict(native=fingerprint,experiment=fresh,inputs=sha(work/"inputs.json"),
+    save(out/"source.json",dict(native=fingerprint,experiment=fresh,subset=subset,inputs=sha(work/"inputs.json"),
                                  audit=sha(out/"audit.json")))
     print(len(original),"verified controls",len(events),"new copies",sha(out/"audit.json"))
 
@@ -76,8 +80,9 @@ if __name__=="__main__":
     p.add_argument("fingerprint")
     p.add_argument("--new",type=Path)
     p.add_argument("--out",type=Path)
+    p.add_argument("--subset",action="store_true",help="use only the enrolled subset of an earlier locked menu")
     a=p.parse_args()
     if a.new and a.out:
-        merge(a.work.resolve(),a.old,a.fingerprint,a.new,a.out)
+        merge(a.work.resolve(),a.old,a.fingerprint,a.new,a.out,subset=a.subset)
     else:
-        print(len(control(a.work.resolve(),a.old,a.fingerprint)),"verified controls")
+        print(len(control(a.work.resolve(),a.old,a.fingerprint,subset=a.subset)),"verified controls")

@@ -227,13 +227,13 @@ def load(path, *, refine=False):
     spec = read_json(path)
     if not isinstance(spec, dict) or spec.keys() - {
             "boards", "axes", "loads", "checks", "pitch_mm", "attempts", "film", "baseline", "prefer",
-            "intent", "routes", "observe_nets"}:
-        raise ValueError("expected boards, axes or baseline, loads, checks, pitch_mm, attempts, film, prefer, intent, observe_nets or routes")
+            "intent", "routes", "observe_nets", "blank"}:
+        raise ValueError("expected boards, axes, baseline or blank, loads, checks, pitch_mm, attempts, film, prefer, intent, observe_nets or routes")
     observe_nets = spec.get("observe_nets",[])
-    if "observe_nets" in spec and ("baseline" not in spec or not isinstance(observe_nets,list)
+    if "observe_nets" in spec and (not ("baseline" in spec or "blank" in spec) or not isinstance(observe_nets,list)
             or not observe_nets or not all(isinstance(n,str) and n for n in observe_nets)
             or len(observe_nets)!=len(set(observe_nets))):
-        raise ValueError("observe_nets requires distinct net names and a baseline")
+        raise ValueError("observe_nets requires distinct net names and a baseline or blank")
     request = spec.get("intent")
     if "intent" in spec and not isinstance(request,dict):
         raise ValueError("intent must be an inline JSON object")
@@ -261,39 +261,60 @@ def load(path, *, refine=False):
                 realization.verify(item.board,row,loads=loads,checks=checks,intent=request,film=spec.get("film"))
         return item
 
-    if "baseline" in spec:
+    independent = "blank" in spec
+    if "baseline" in spec or independent:
         from .trade import measure as assess, copper_identity, rank, record, verification
         if "axes" in spec or "attempts" in spec:
             raise ValueError("baseline comparison uses all available axes and one paired mesh check")
-        if spec["baseline"] not in files or not loads:
+        if independent and "baseline" in spec:
+            raise ValueError("use blank for independent designs or baseline for edits, never both")
+        if not loads or (not independent and spec["baseline"] not in files):
             raise ValueError("provide explicit loads and name the unchanged baseline in boards")
         pitch = spec.get("pitch_mm",.125)
         if type(pitch) not in (int,float) or not math.isfinite(pitch) or pitch<=0:
             raise ValueError("provide a positive finite pitch")
         records, identities = {}, {}
-        baseline = spec["baseline"]
+        baseline = spec.get("baseline")
         fixed = protected(checks)
         from .spokes import changes, observe
         from .trade import changed_metal
         from .checks import compact_nets
         monitor = compact_nets(checks) | set(observe_nets)
+        # The blank is only a design anchor. It has no comparable electrical
+        # state. Independent drawings are never edits of one another.
+        if independent:
+            if not isinstance(spec["blank"],str) or not spec["blank"]:
+                raise ValueError("blank must name the common unrouted board")
+            from .__main__ import _design
+            from .trade import preserved
+            source = session.snapshot(path.parent/Path(spec["blank"]))
+            board = source.board
+            if (board.tracks or board.vias or board.copper or source.fills
+                    or any(z.locked for z in board.zones)):
+                raise ValueError("blank contains copper, fills or locked pours. Compare edits with baseline")
+            design, stamp = _design(board), preserved(source,fixed)
+            geometry = {}
         prior = None
         with quadratures():
-            for key in dict.fromkeys([baseline,*files]):
+            for key in (files if independent else dict.fromkeys([baseline,*files])):
                 snapshot=open_board(key)
                 report=assess(snapshot,loads,checks,pitch,spec.get("film"),request=request)
                 records[key]=record(report)
                 current = observe(snapshot)
-                records[key]["thermal_relief"] = changes(current,prior,limit=0)
-                if key==baseline:
-                    prior = current
+                if independent:
+                    if report["design_sha256"]!=design:
+                        records[key]["issues"].append("electrical design, pads, rules or outline differ from blank")
+                    if report["preserved_sha256"]!=stamp:
+                        records[key]["issues"].append("protected geometry differs from blank")
+                else:
+                    records[key]["thermal_relief"] = changes(current,prior,limit=0)
+                    if key==baseline:
+                        prior, parent, stamp = current, snapshot, report["preserved_sha256"]
+                    elif report["preserved_sha256"]!=stamp:
+                        from .access_guard import protected_changes
+                        records[key]["protected_changes"]=protected_changes(parent,snapshot,fixed)
                 if refine:
                     confirm(snapshot,report,records[key],loads,checks,pitch,spec.get("film"))
-                if key==baseline:
-                    parent, stamp = snapshot,report["preserved_sha256"]
-                elif report["preserved_sha256"]!=stamp:
-                    from .access_guard import protected_changes
-                    records[key]["protected_changes"]=protected_changes(parent,snapshot,fixed)
                 # Compare actual metal on each layer after refill. An extra
                 # pour primitive can have no effect. Equal total area can
                 # also hide a move right across a victim.
@@ -301,12 +322,32 @@ def load(path, *, refine=False):
                     raise ValueError("unknown net in observe_nets")
                 surfaces = {n:{} for n in monitor}
                 identities[key]=copper_identity(snapshot,collect=surfaces)
-                if key==baseline:
+                if independent:
+                    geometry[key] = current,surfaces
+                elif key==baseline:
                     originals = surfaces
                 elif monitor:
                     records[key]["metal_change"] = changed_metal(originals,surfaces)
         from .switching import default_axis
-        return verification(rank(records, spec["baseline"], prefer=spec.get("prefer",default_axis(checks))), identities)
+        if independent:
+            # The most complete eligible record anchors descriptions and
+            # compatibility. Ordering or renaming a drawing carries no vote.
+            def coverage(k):
+                r = records[k]
+                return bool(r["issues"]),len(r["missing"]),-len(r["samples"]),r["board_sha256"],k
+            baseline = min(records,key=coverage)
+            prior,originals = geometry[baseline]
+            for key,(current,surfaces) in geometry.items():
+                records[key]["thermal_relief"] = changes(current,None if key==baseline else prior,limit=0)
+                if key!=baseline and monitor:
+                    records[key]["metal_change"] = changed_metal(originals,surfaces)
+        result = rank(records,baseline,prefer=spec.get("prefer",default_axis(checks)),
+                      independent=independent)
+        if independent:
+            result["blank"] = dict(board_sha256=source.saved.board_sha256,design_sha256=design,
+                    preserved_sha256=stamp,reference=baseline,
+                    scope="Input refers to the comparison column only. No incumbent or edit authorization.")
+        return verification(result,identities)
     if refine:
         raise ValueError("portfolio --refine requires a baseline, use attempts for explicit axes")
     if "prefer" in spec:

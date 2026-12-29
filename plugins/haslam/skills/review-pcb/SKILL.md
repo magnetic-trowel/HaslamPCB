@@ -130,7 +130,13 @@ result a proposal. `conditional_nets` depend on zone fills. Once a native
 refill is verified for these exact files, that label alone requires no
 repeat. An explicit `refill_required` still blocks a decision.
 
-Compare refilled layouts with identical loads and checks. Inspect loss,
+Compare refilled layouts with identical loads and checks. For edits, specify
+`"baseline":"original"` in the portfolio and include the original in `boards`.
+For independent routes of a common unrouted design, use
+`"blank":"start.kicad_pcb"` instead. Keep the original locks and checks.
+The first column is then a comparison reference only. Inspect all
+unresolved rows. A missing fill or changed design cannot win, and one
+eligible design alone gives no comparative advantage. Inspect loss,
 worst drop, individual rails, return coverage, loop and coupling changes.
 Run `--report comparison.json --tradeoffs`. First pick the strongest
 candidate for layout power. Then identify the best response for each

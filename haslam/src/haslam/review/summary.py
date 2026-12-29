@@ -45,6 +45,19 @@ def uncertain_refinement(fine):
     return "error" in fine or mesh_stalled(fine) or bool(fine.get("sign_reversal"))
 
 
+def unresolved_drive(fine):
+    """Signed mutual transfer is evaluated after the imposed drive.
+
+    A sign reversal in that receiver cannot change the prescribed-current
+    solution. Still require an actual refinement and keep its sign veto
+    on every coupling measurement and design decision.
+    """
+    signs = fine.get("sign_reversal")
+    if isinstance(signs,list) and signs and all(s in ("mutual_nH","shared_ohm") for s in signs):
+        return "error" in fine or mesh_stalled(fine)
+    return uncertain_refinement(fine)
+
+
 def compare_refinements(change, before, after):
     """Compare paired measurements only when both layouts actually refined."""
     samples = {"before": before.get("refinement", {}), "after": after.get("refinement", {})}

@@ -126,6 +126,8 @@ def contrasts(result):
             for label in ("lower","higher","polarity_changes"):
                 item[label] = [caption(m)[0] for m in item[label]]
     context = {}
+    if "blank" in result:
+        context["blank"] = result["blank"]
     if taps:=records[keys[0]].get("tap_roles"):
         context["tap_roles"] = taps
     metal = {}

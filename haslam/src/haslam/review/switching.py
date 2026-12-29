@@ -239,7 +239,7 @@ def _add_bank(sample, snapshot, node, loop, other, passive, *, refine=False):
 def analyze(snapshot, spec, compact, loops, refine, *, preserve=(), passive=None):
     """Price the same physical case on both meshes. Do not sum unrelated edges."""
     from .electric import sweep
-    from .summary import uncertain_refinement
+    from .summary import uncertain_refinement, unresolved_drive
     import shapely as sh
     validate(spec, compact, loops)
     rows = {}
@@ -263,16 +263,20 @@ def analyze(snapshot, spec, compact, loops, refine, *, preserve=(), passive=None
             if not refine:
                 continue
             fine = loop["refinement"]
-            if uncertain_refinement(fine):
+            blocked = uncertain_refinement if "bank" in node else unresolved_drive
+            if blocked(fine):
                 rows[net]["refinement"] = dict(error="unresolved loop refinement for "+node["drive"])
                 continue
             c1 = next(electric)
             extra = {k:loops[k].get("refinement",{}) for k in node.get("alternate_drives",())}
-            if any(uncertain_refinement(v) for v in extra.values()):
+            if any(blocked(v) for v in extra.values()):
                 rows[net]["refinement"] = dict(error="unresolved alternate loop refinement")
                 continue
             sample = _sample(fine, node, spec, c1, snapshot.thickness,other=extra)
             _add_bank(sample,snapshot,node,fine,extra,passive,refine=True)
+            disputed = [k for k,v in {node["drive"]:fine,**extra}.items() if v.get("sign_reversal")]
+            if disputed:
+                sample["receiver_polarity_unresolved"] = disputed
             if "bank" in sample:
                 a,b = row["bank"]["mesh"],sample["bank"]["mesh"]
                 if a["patch_mm"]<=b["patch_mm"] or a["patches"]>=b["patches"]:
@@ -340,7 +344,11 @@ def record(report, axes, issues, missing=None):
         for sample in (row, fine):
             for k, v in _axes(net, sample):
                 axes.setdefault(k, []).append(v)
-    if len(nodes) == 1 and not issues and "probe_W" in axes:
+    # Diagnostic power remains defined when only receiver polarity failed.
+    # The issue itself still blocks the record in trade.rank.
+    if (len(nodes) == 1 and "probe_W" in axes
+            and all(m.startswith("coupling polarity reversed on ") for m in issues)
+            and "switching_W/"+next(iter(nodes)) in axes):
         net = next(iter(nodes))
         if "bank_copper_band_W/"+net in axes:
             axes["bank_layout_band_W"] = list(map(math.fsum,zip(
@@ -641,6 +649,8 @@ def brief(report):
         from .spectral_axes import carrier
         fields.update(carrier(row,fine))
         fields["mesh"] = "second" if value is fine else "first"
+        if value.get("receiver_polarity_unresolved"):
+            fields["receiver_polarity_unresolved"] = value["receiver_polarity_unresolved"]
         if "discarded_mesh" in value["capacitance"]:
             fields["discarded_electric_mesh"] = value["capacitance"]["discarded_mesh"]
         if "bank" in value:

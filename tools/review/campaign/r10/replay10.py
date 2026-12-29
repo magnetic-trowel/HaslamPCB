@@ -30,7 +30,7 @@ def load_slates(root,expected,arm):
     return groups
 
 
-def run(python,root,out,key,rows,confirm):
+def run(python,root,out,key,rows,confirm, *, blank=False):
     dest=out/key
     dest.mkdir(parents=True)
     meta=read(root/"first"/"inputs.json")[key]
@@ -55,6 +55,9 @@ def run(python,root,out,key,rows,confirm):
         menu[row["id"]]=str(path)
     original,=[row["id"] for row in rows if row["chosen"]]
     spec=dict(boards=menu,baseline=min(menu),checks=dict(checks,preserve_nets=[]),loads=loads,pitch_mm=.5)
+    if blank:
+        del spec["baseline"]
+        spec["blank"]=str(source)
     if observed:
         spec["observe_nets"]=observed
     save(dest/"portfolio.json",spec)
@@ -83,9 +86,11 @@ if __name__=="__main__":
     p.add_argument("audit")
     p.add_argument("--arm",default="hybrid")
     p.add_argument("--refine",action="store_true")
+    p.add_argument("--blank",action="store_true",help="bind all drawings directly to the common unrouted design")
     p.add_argument("--workers",type=int,default=2)
     p.add_argument("--keys",nargs="+")
     a=p.parse_args()
     groups=load_slates(a.root,a.audit,a.arm)
     with ThreadPoolExecutor(a.workers) as pool:
-        list(pool.map(lambda k:run(a.python.absolute(),a.root,a.out,k,groups[k],a.refine), a.keys or groups))
+        list(pool.map(lambda k:run(a.python.absolute(),a.root,a.out,k,groups[k],a.refine,blank=a.blank),
+                      a.keys or groups))

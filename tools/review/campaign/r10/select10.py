@@ -199,7 +199,7 @@ def build(work, spool, *, arms, attempts_per_editor=4, view="ranges"):
             job = "pick-"+sha256((key+"/"+arm).encode()).hexdigest()[:16]
             if job in ledger:
                 raise ValueError("repeated ballot")
-            if len(sealed["proposals"])>1 and arm!="tools":
+            if len(sealed["proposals"])>1 and arm not in ("tools","automatic"):
                 sealed["prompt"] = sha256(question.encode()).hexdigest()
                 prompts[job] = question
             ledger[job] = sealed

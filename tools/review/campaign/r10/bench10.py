@@ -19,6 +19,7 @@ MODES = {
     "single": ("m1","t1","t2","t3"),
     "contact": ("m1","t1","t2","t4"),
     "portfolio": ("t1","t2","t3","t4"),
+    "automatic": ("t1","t2","t3","t4"),  # same menu, no extra model call
     "paired": ("m1","m2","t1","t2"),
     "first": ("m1","m2"),             # two-turn native prefix
     "judged": ("m1","m2","m3","m4"),  # identical menu with measurement
