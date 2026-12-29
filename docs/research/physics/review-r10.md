@@ -150,3 +150,36 @@ After exploring this distinction on released editor runs, we [replayed](../../..
 [All classifications](../../../tools/review/campaign/r10/magnetic-direct.json) include missing comparisons, sign changes and overlaps. Pairs within a circuit are correlated. The accepted subsets differ between columns. Even a correct conductor-only estimate cannot predict package cancellation, receiver noise, immunity or radiated emissions by itself. These are retrospective diagnostics. No new result changed the frozen editing policy.
 
 The [editor-attested rerun](../../../tools/review/campaign/r10/magnetic-empty.json) restored all 23 holds. The native editor's saved-zone inventory independently confirmed zero filled polygons for each specific layer. A DRC report by itself cannot supply this information. The original 77 results stayed identical. Across all 100 the median absolute signed error against the conductor-only field reference was 27.72 pH for board currents and 81.10 pH when package connections were included. The conductor-only screen gave 23 correct and zero reversed orders among separated pairs with stable signs. It predicted separation on 20 pairs where the two full grids overlapped, and eight individual polarity predictions contradicted the full solver. These data support a diagnostic and further refinement. They do not justify claiming cancellation.
+
+## End-to-end checkpoint, 29 December 2026
+
+The [sealed transfer test](../../../tools/review/campaign/r10/END17.md) uses 12 unseen circuit graphs, each with two starts, including four boards with internal layers. The literal and assisted Astra 6.3 arms share their first placement, seeded router and opportunity limits. The placement and editor builds were frozen before independent grading. Changes made during the audit have no retrospective credit. The independent replay matched 128 decisions and 664 model and tool labels.
+
+| Outcome over all 24 starts | Literal | Assisted |
+| --- | ---: | ---: |
+| First placement produced a routed candidate | 14 | 22 |
+| Candidate after retries | 20 | 22 |
+| Selected final board passed independent native checks | 16 | 18 |
+| Charged model calls | 159 | 114 |
+| Model tokens including input | 3,201,323 | 2,299,717 |
+| Summed serial seconds, model and engineering stages | 8,214 | 10,058 |
+| Peak engineering memory, MiB | 335.4 | 1,057.9 |
+
+All 16 qualifying literal starts also qualified with assistance. The two additional passes were Pulse 4513 and Differential 8753. Both arms retained four holds from two source boards. The reset removed three locked tracks on Optical and fixed courtyard overlaps on Precision needed review. Neither receives credit. Acoustic failed to supply a qualifying candidate in either arm. The 24 starts are repeated observations on 12 boards. Two additional passes are encouraging but insufficient to establish consistent superiority. The assisted arm used 28.2% fewer tokens and took 22.4% more summed serial time. These are opportunity-matched results, with actual cost charged, including failures.
+
+The strict human comparison remains sparse. All 12 sources had zero opens, but 11 changed physical copper on refill. Preserve those holds. The independent DC, field and thermal batch is incomplete at this checkpoint. No electrical ranking or Pareto claim is assigned to this cohort. A separate blind layer trial is excluded. The next analysis is to finish the sealed grading, report contact and mesh uncertainty, then test reset preflight on a new cohort. Never count a held board as a clean success.
+
+## Circuit verification and its limits
+
+The lightweight [skill](../../../plugins/haslam/skills/review-pcb/references/simulation.md) can import saved HaslamPCB circuit reports without running external decks. Board hashes and matching test setups matter. Full simulation uses the separate HaslamPCB environment with ngspice. The [independent circuit runner](../../../tools/review/campaign/r10/referee/sim10.py) holds missing excitations and compares prescribed-current loss against the independently extracted conductor solver. A successful numerical run alone cannot establish layout quality.
+
+| Earlier sealed sample | Distinct layouts | Median absolute relative DC error vs PEEC | Same direction / reversed on separated pairs |
+| --- | ---: | ---: | ---: |
+| Public shared drafts | 31 | 14.29% | 11 / 2 |
+| Development fixtures | 32 | 68.05% | 10 / 4 |
+
+The simplified circuit extraction can miss spreading and return losses. On one panel example the routed switch-cell loss fell by about 235 µW while the modeled board resistors dissipated an additional 22.4 µW. Device dissipation changed more than the copper term. Keep field-derived copper loss and whole-cell loss separate.
+
+On 20 development layouts with switching facts, the earlier batch completed six cells. The single-waveform KLU experiment completed all 20 at the nominal step. This combines a solver change and removal of a duplicate transient. On the first 19 completed half-step comparisons the median absolute routed loss difference was 0.274% and the maximum 5.10%, relative to the finer result. One quarter-step run already failed the log check. A generated cell now requires a complete waveform and all requested probes. This checks a switching surrogate, with no claim of controller stability, hardware calibration or measured EMI. The [refinement probe](../../../tools/review/campaign/r10/referee/switch_probe10.py) can repeat both old and single-transient benches.
+
+The portable candidate passed 823 source tests and 33 installed tests. The updated simulator and report checks passed 52 tests, and the independent circuit harness passed four. Some suites overlap.
