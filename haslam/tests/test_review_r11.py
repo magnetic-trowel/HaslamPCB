@@ -133,3 +133,36 @@ def test_strict_gate(patch):
     r,f,p=proof()
     r["candidate"].update(patch)
     assert referee.inspect(r,f,p,{})["status"]=="withheld"
+
+
+def test_newly_locked_route_works_only_for_an_independent_drawing(tmp_path):
+    from haslam.review.dc import Snapshot
+    from haslam.review.portfolio import load
+    from test_review_dc import pad, pcb, track
+    from test_review_r10layout import FRAME
+    parts = FRAME+pad("P",0)+pad("U",5)
+    copper = track(0,5).replace("(segment","(segment (locked yes)")
+    blank = pcb(tmp_path,parts,"blank")
+    candidate = pcb(tmp_path,parts+copper,"candidate")
+    b,s = Snapshot(blank), Snapshot(candidate)
+    assert s.board.tracks[0].locked
+    assert trade.preserved(s,[])!=trade.preserved(b,[])
+    assert trade.preserved(s,[],from_blank=True)==trade.preserved(b,[])
+    assert trade.preserved(s,["V"],from_blank=True)!=trade.preserved(b,["V"])
+    spec = dict(blank=blank.name,boards=dict(new=candidate.name),pitch_mm=.25,
+                priorities=["loss"],loads={"V":{"P.1":1.,"U.1":-1.}})
+    manifest = tmp_path/"portfolio.json"
+    manifest.write_text(json.dumps(spec))
+    result = load(manifest)
+    assert result["nominee"]=="new" and result["recommended"] is None
+    assert result["records"]["new"]["added_route_locks"]==["V"]
+    manifest.write_text(json.dumps(dict(spec,checks={"preserve_nets":["V"]})))
+    assert load(manifest)["unresolved"]["new"]
+
+
+def test_concepts_reject_wrong_input_on_held_package(tmp_path):
+    report = sketch.planning(pair(tmp_path),dict(SPEC,concepts={"bad":{"J1":[15,4,0]}}),
+                             loads={},checks=CHECKS,solve=True)
+    assert not report["placement"]["concept_audit"]["bad"]["ids"]
+    assert "bad" in sketch.compact(report)["blocked_concepts"]
+    assert all("J1" not in r["place"] for r in report["placement"]["alternatives"])

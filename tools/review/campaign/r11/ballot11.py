@@ -23,8 +23,8 @@ def assay(data):
     return dict(checks=checks,loads=read(data/"loads.json"))
 
 
-def compare(root,key,job,exe,priority):
-    out = root/"nominations"/key
+def compare(root,key,job,exe,priority,nomination="nominations"):
+    out = root/nomination/key
     out.mkdir(parents=True)
     paths = dict(fit=root/"first"/key/"fit",contest=root/"contest"/key/"layout")
     boards, cases, failures = {}, [], {}
@@ -73,14 +73,14 @@ def compare(root,key,job,exe,priority):
     print(key,"sealed",flush=True)
 
 
-def seal(root,votes):
+def seal(root,votes,nomination="nominations"):
     for name,digest in read(votes/"seal.json").items():
         if sha(votes/name)!=digest:
             raise ValueError("changed earlier selection")
     events = read(votes/"audit.json")
     picks = read(votes/"picks.json")
     for key in read(root/"origin/inputs.json"):
-        entry = read(root/"nominations"/key/"nomination.json")
+        entry = read(root/nomination/key/"nomination.json")
         events.extend(entry["events"])
         picks[key+"-r11"] = entry["note"]
     for row in events:
@@ -102,15 +102,16 @@ if __name__=="__main__":
     p.add_argument("votes",type=Path)
     p.add_argument("--exe",type=Path)
     p.add_argument("--workers",type=int,default=3)
+    p.add_argument("--nominations",choices=("nominations","corrected"),default="nominations")
     args=p.parse_args()
     r=args.root.resolve()
     if args.action=="prepare":
         vote10.build(options(r/"origin",r/"first",r/"second")[:2],args.votes)
     elif args.action=="freeze":
         vote10.freeze(args.votes)
-        seal(r,args.votes)
+        seal(r,args.votes,args.nominations)
     else:
         priority=read(r/"priorities.json")["priorities"]
         jobs=read(r/"origin/inputs.json")
         with ThreadPoolExecutor(args.workers) as pool:
-            list(pool.map(lambda k:compare(r,k,jobs[k],args.exe,priority[jobs[k]["board"]]),jobs))
+            list(pool.map(lambda k:compare(r,k,jobs[k],args.exe,priority[jobs[k]["board"]],args.nominations),jobs))

@@ -99,7 +99,7 @@ def _facing_axes(records):
     return result
 
 
-def preserved(snapshot, fixed):
+def preserved(snapshot, fixed, *, from_blank=False):
     """Bind edits to actual protected geometry, not just existing net names.
 
     Routing locks reserve their whole net, as for trial generation. Compare
@@ -108,7 +108,11 @@ def preserved(snapshot, fixed):
     """
     b = snapshot.board
     copper = (b.tracks, b.vias, b.zones)
-    keep = set(fixed) | {item.net for items in copper for item in items if item.locked}
+    # A validated blank contains no locked copper. A new autorouter lock
+    # belongs to that drawing alone. It still protects any subsequent edit.
+    keep = set(fixed)
+    if not from_blank:
+        keep.update(item.net for items in copper for item in items if item.locked)
     def shape(g):
         return g.normalize().wkb_hex
     def primitive(item):

@@ -325,7 +325,16 @@ def load(path, *, refine=False):
             for key in (files if independent else dict.fromkeys([baseline,*files])):
                 snapshot=open_board(key)
                 report=assess(snapshot,loads,checks,pitch,spec.get("film"),request=request)
+                if independent:
+                    # Compare only protection present on the common blank.
+                    # Keep the actual lock state on disk and in the audit.
+                    report["preserved_sha256"] = preserved(snapshot,fixed,from_blank=True)
                 records[key]=record(report)
+                if independent:
+                    b = snapshot.board
+                    locks = sorted({p.net for parts in (b.tracks,b.vias,b.zones) for p in parts if p.locked})
+                    if locks:
+                        records[key]["added_route_locks"] = locks
                 if "priorities" in spec:
                     from .choices import fabrication
                     fabrication(snapshot,records[key])
