@@ -200,7 +200,8 @@ if __name__=="__main__":
     p.add_argument("--driver",type=Path)
     p.add_argument("--pitch",type=float,default=.50)
     p.add_argument("--workers",type=int,default=2)
-    p.add_argument("--count",type=int,default=4)
+    p.add_argument("--count",type=int,choices=range(5),default=4,
+                   help="number of literal CAD trials, zero for a skill-only menu")
     p.add_argument("--slots",type=int,choices=(3,4),default=3)
     p.add_argument("--refine",action="store_true")
     p.add_argument("--keys",nargs="+")

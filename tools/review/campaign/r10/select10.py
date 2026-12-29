@@ -88,7 +88,7 @@ def lockcase(work,key, *, attempts_per_editor=4):
     return src,meta,boards,records,prefer,options,labels
 
 
-VIEWS = ("ranges","geometry","table","brief","portfolio")
+VIEWS = ("ranges","geometry","table","brief","portfolio","skill")
 TABLE = """
 These are filled-board calculations. Compare absolute costs and the spread over numerical meshes.
 A lower value on a single metric need not justify sacrifices elsewhere. Compare pickup, charging, drop,
@@ -163,11 +163,14 @@ def proposal(work,key,case,arm, *, view="ranges"):
         if view=="ranges":
             presented.update(estimates=public(ranges(own),labels))
         else:
-            from contrast10 import contrasts
+            if view=="skill":
+                from haslam.review.contrast import contrasts
+            else:
+                from contrast10 import contrasts
             presented.update(estimates=public(contrasts(own),labels))
     geometry = read(base/"geometry.json")
-    if view in ("brief","portfolio"):
-        message = terse(geometry,presented,view)
+    if view in ("brief","portfolio","skill"):
+        message = terse(geometry,presented,"portfolio" if view=="skill" else view)
     else:
         explain = HOW if view=="ranges" else TABLE
         message = prompt(geometry,CHOOSE+(explain if measured else ""),
@@ -233,7 +236,7 @@ def freeze(work,spool, *, all_options=False, attempts_per_editor=4):
                 if label not in options or response.get("error") or not response.get("usage"):
                     raise ValueError("bad selection")
                 choice = label
-                if row.get("view")=="portfolio":
+                if row.get("view") in ("portfolio","skill"):
                     notes["alternatives"]={tag:options.get(decode(response).get(tag),{}).get("slot")
                                            for tag in ("loss","signal")}
             except (AttributeError, KeyError, ValueError, TypeError):
@@ -269,7 +272,7 @@ if __name__ == "__main__":
     p.add_argument("--arms",choices=tuple(MODES),nargs="+")
     p.add_argument("--all-options",action="store_true")
     p.add_argument("--view",choices=VIEWS,default="ranges")
-    p.add_argument("--count",choices=(1,2,3,4),type=int,default=4)
+    p.add_argument("--count",choices=range(5),type=int,default=4)
     a=p.parse_args()
     if a.arms:
         build(a.work.resolve(),a.spool,arms=a.arms,attempts_per_editor=a.count,view=a.view)
