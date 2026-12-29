@@ -5,7 +5,7 @@
 Lines tried and dropped in December 2026: what was tried, the evidence, why each stopped, what would reopen it, and the
 tag that keeps its code. Earlier: [dead-ends-2611](dead-ends-2611.md), [2611b](dead-ends-2611b.md),
 [2611c](dead-ends-2611c.md), [2611d](dead-ends-2611d.md).
-Keys: dead ends 2612, electrical gate, egate, HASLAM_ELECTRICAL_GATE, width_check, copper_from, sprint-egate, neck_rewiden, neck_corridor_um, patch 0001, nd_corridor_end, rcw2-broad, last mile, copper graphics, gr_poly net, lastmile.parts, net_shapes, lmgfx, strayshapes, rule fold, rule conditions, constraints.plan, kicad_dru, plane continuum, gnd-fill, fill_layers, router_costs, strip_own, plane_choice, ROOM_SIGMA, first-pass bound, connection share, ConnectionNeed, share by need, censored need, frneed, need-width retry out of time, egress, launches, joint fan-out, CP-SAT launches
+Keys: dead ends 2612, electrical gate, egate, HASLAM_ELECTRICAL_GATE, width_check, copper_from, sprint-egate, neck_rewiden, neck_corridor_um, patch 0001, nd_corridor_end, rcw2-broad, last mile, copper graphics, gr_poly net, lastmile.parts, net_shapes, lmgfx, strayshapes, rule fold, rule conditions, constraints.plan, kicad_dru, plane continuum, gnd-fill, fill_layers, router_costs, strip_own, plane_choice, ROOM_SIGMA, first-pass bound, connection share, ConnectionNeed, share by need, censored need, frneed, need-width retry out of time, egress, launches, joint fan-out, CP-SAT launches, solder mask aperture, layout_pads, external-FET cell
 
 ## 1. Electrical gate around finishing on every board (egate default)
 
@@ -333,3 +333,23 @@ router current-width change (supply and return current laid at the neck width).
   of the launches.
 - **Reopen if:** a board is found whose stage loses a pin to an earlier pin's launch and a joint choice frees it.
 - **Code:** tag `dead-end/egress-joint-fanout`.
+
+## 8. Solder mask apertures ignored by the converter stage
+
+**Loss (dropped)**, 2026-12-28.
+
+- **Tried:** `layout_pads` in `stage/converter.py` leaves out only stencil pads. A footprint's mask-only pad (no number,
+  no net, no drill, no copper) over a transistor's drain tab stays as foreign copper on the tab, and the converter
+  stage finds no layout for such a cell. Leaving mask pads out as well gave a layout on 6 of 8 seeds, against 0 of 8.
+- **Evidence** (reference charger, whole default flow, the same tree with and without the change, same router, seeds
+  1 to 6; connections left open, and errors):
+
+| Mask pads | Open, seeds 1 to 6 | Sum | Errors |
+|---|---|---|---|
+| Left out (the stage lays the cell out) | 5 / 5 / 5 / 6 / 5 / 5 | 31 | 15, shorts on 2 seeds |
+| Kept (no stage layout) | 4 / 1 / 2 / 2 / 2 / 6 | 17 | 0 |
+
+- **Why it stopped:** the reasoning is right, a mask opening is no copper, but what it switches on is not ready: with
+  the cell held as the stage laid it out, the rest of the board routes worse. Which connections it costs was not traced.
+- **Reopen if:** the stage's layouts of external-FET cells leave no more connections open than free placement.
+- **Code:** tag `dead-end/converter-mask-apertures`.

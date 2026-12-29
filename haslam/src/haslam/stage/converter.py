@@ -116,10 +116,9 @@ def net_roles(recipe):
 
 
 def layout_pads(footprint):
-    """Exclude stencil and solder mask apertures from electrical ownership, never holes or copper. A power
-    transistor's drain tab carries both, and a mask aperture kept as a land without a net blocked the tab."""
+    """Exclude stencil apertures from electrical ownership, never holes or copper."""
     return [p for p in footprint.pads if p.number or p.net or getattr(p,"drill",None)
-            or not getattr(p,"layers",()) or any(l.endswith(".Cu") for l in p.layers)]
+            or not getattr(p,"layers",()) or not set(p.layers)<={"F.Paste","B.Paste","*.Paste"}]
 
 
 def bind(board, recipe):

@@ -99,11 +99,8 @@ def test_stencil_apertures_are_not_electrical_pins():
     stencil=NS(number="",net="",layers=["F.Paste"])
     copper=NS(number="",net="",layers=["F.Cu","F.Paste"])
     hole=NS(number="",net="",layers=["F.Paste"],drill=.5)
-    mask=NS(number="",net="",layers=["F.Mask"])          # over a power transistor's drain tab, with the stencil
-    both=NS(number="",net="",layers=["F.Mask","F.Paste"])
-    tab=NS(number="5",net="SW",layers=["F.Cu"])
-    f=NS(pads=[stencil,copper,hole,mask,both,tab])
-    assert layout_pads(f)==[copper,hole,tab] and len(f.pads)==6
+    f=NS(pads=[stencil,copper,hole])
+    assert layout_pads(f)==[copper,hole] and len(f.pads)==3
 
 
 def test_external_switch_pair_retains_both_fet_banks(tmp_path, monkeypatch):
