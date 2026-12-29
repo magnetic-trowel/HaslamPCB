@@ -32,6 +32,10 @@ from .summary import digest
 
 
 _GRID = 1_000_000
+# Circumscribe true arcs when staging. The inverse bound below must use
+# the same chord angle as the polygon used to test an adjacent barrel.
+_ARC_SEGMENTS = 16
+_ARC_FACTOR = math.cos(math.pi/(4*_ARC_SEGMENTS))
 _FIELDS = {"tracks": {"net", "layer", "start", "end", "width"},
            "vias": {"net", "at", "size", "drill", "layers"},
            "pours": {"net", "layer", "ring"}}
@@ -288,6 +292,18 @@ def access_conflicts(snapshot, edit, regions):
     return sorted(blocked)
 
 
+def via_width_limit(board,track,via):
+    """Largest conservative trace width beside a planned foreign via, in mm."""
+    if track.net==via.net or track.layer not in via.layers:
+        return math.inf
+    from .probe import _clearance
+    gap = max(_clearance(board,via.net),_clearance(board,track.net))
+    keep = max(via.size/2+gap,via.drill/2+board.rules.hole_clearance)
+    spine = sh.LineString(track_coords(track))
+    room = spine.distance(sh.Point(via.x,via.y))-keep
+    return max(0.,2*room*_ARC_FACTOR-2/_GRID)
+
+
 def _screen(live, widths, items, protected):
     """Recheck solids together. Zone outlines can clip around solid copper.
 
@@ -312,13 +328,13 @@ def _screen(live, widths, items, protected):
         space.added[t.layer].append((t.net,spine,t.width/2))
     for layer, rows in space.added.items():
         for net,spine,radius in rows:
-            view._shapes[layer].append((net,spine.buffer(radius/math.cos(math.pi/64),quad_segs=16),None))
+            view._shapes[layer].append((net,spine.buffer(radius/_ARC_FACTOR,quad_segs=_ARC_SEGMENTS),None))
     for via in items["vias"]:
         reason = _via_screen(view,via,require_contacts=False)
         if isinstance(reason,str):
             raise ValueError(f"via clearance or dimensions unresolved ({reason})")
         center = sh.Point(via.x,via.y)
-        land = center.buffer(via.size/2/math.cos(math.pi/64),quad_segs=16)
+        land = center.buffer(via.size/2/_ARC_FACTOR,quad_segs=_ARC_SEGMENTS)
         for layer in via.layers:
             view._plated[layer].append((via.net,center.buffer(via.drill/2)))
             view._shapes[layer].append((via.net,land,None))

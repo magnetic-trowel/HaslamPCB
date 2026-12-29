@@ -73,9 +73,10 @@ def _area(snapshot,tracks,widths):
 
 def _parent_space(space,snapshot,parent,editable,compact):
     """Treat the parent projection as obstacles, never silently resize it."""
-    from .stage import _geometry, _widths
+    from .stage import _geometry, _widths, via_width_limit
     from haslam.route import critical_write as writer
     fixed = editable - set(compact)
+    limits = {}
     allowed = _widths(snapshot.board,parent,fixed)
     for t in snapshot.board.tracks:
         if t.uuid in allowed:
@@ -85,8 +86,11 @@ def _parent_space(space,snapshot,parent,editable,compact):
             if kind=="tracks":
                 space.added[item.layer].append((item.net,sh.LineString((item.start,item.end)),item.width/2))
             elif kind=="vias":
-                for layer in item.layers:
-                    space.added[layer].append((item.net,sh.Point(item.x,item.y),item.size/2))
+                for t in snapshot.board.tracks:
+                    if t.net in compact:
+                        width = via_width_limit(snapshot.board,t,item)
+                        limits[t.uuid] = min(width,limits.get(t.uuid,width))
+    return limits
 
 
 def extend(snapshot,report,policy,projection,prior):
@@ -117,8 +121,8 @@ def propose(snapshot,report,policy,projection,*,parent=None):
     if not bounds:
         return
     space = branch_width._movable(snapshot,editable)
-    if parent is not None:
-        _parent_space(space,snapshot,parent,editable,policy["compact_nets"])
+    limits = (_parent_space(space,snapshot,parent,editable,policy["compact_nets"])
+              if parent is not None else {})
     tracks = [t for t,_ in bounds.values()]
     design = projection.get("compact_targets_mm",{})
     original = {k:w for k,w in design.items() if k in bounds}
@@ -130,6 +134,10 @@ def propose(snapshot,report,policy,projection,*,parent=None):
         if desired is None:
             desired = {k:sqrt(bounds[k][0].width*w) for k,w in resized.items()}
         changes = []
+        for uid in desired.keys() & limits.keys():
+            if desired[uid]>limits[uid]:
+                desired[uid] = max(bounds[uid][0].width,limits[uid])
+                changes.append(dict(uuid=uid,reason="retain proposed via and drill clearance"))
         resized = refine._widths(snapshot,report,dict(tracks=desired),enabled,set(),changes,space)
         if not resized or digest(resized) in seen:
             continue

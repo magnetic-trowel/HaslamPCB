@@ -94,6 +94,21 @@ def test_joint_compact_trades_keep_the_whole_projection(tmp_path):
         stage(s,r,record["id"],tmp_path/"bad")
 
 
+def test_width_cap_leaves_room_for_the_staged_annulus_and_hole(tmp_path):
+    from collections import defaultdict
+    from haslam.board.model import Via
+    from haslam.review.stage import _screen,via_width_limit
+    s,_,_,_ = ready(tmp_path)
+    t = next(t for t in s.board.tracks if t.layer=="B.Cu")
+    v = Via("","Z",5.,1.,.7,.3,list(s.z))
+    cap = via_width_limit(s.board,t,v)
+    assert t.width<cap<2*(1.-.35-.16)
+    assert via_width_limit(s.board,t,replace(v,net=t.net))==float("inf")
+    _screen(s,{t.uuid:cap},defaultdict(list,vias=[v]),set())
+    with pytest.raises(ValueError,match="via clearance"):
+        _screen(s,{t.uuid:2*(1.-.35-.16)},defaultdict(list,vias=[v]),set())
+
+
 def test_duplicate_padless_art_is_anchored_without_relabeling_copper(tmp_path):
     s,_,_,_ = ready(tmp_path)
     f = s.board.footprints[0]
