@@ -213,11 +213,18 @@ def record(report):
         if row.get("unverified_links"):
             links[k] = row["unverified_links"]
             missing.append("external_links/"+k)
-        for m in ("drive_area_mm2","drive_resistance_ohm","mutual_nH","magnetic_V","shared_ohm","shared_V"):
+        if row.get("copper_partial_error") or ("copper_partial_nH" in fine and "copper_partial_nH" not in row):
+            missing.append("copper_partial_nH/"+k)
+        for m in ("drive_area_mm2","drive_resistance_ohm","mutual_nH","copper_partial_nH","magnetic_V","shared_ohm","shared_V"):
             if m not in row:
                 continue
             key = m+"/"+k
             sample = None if k in links else _pair(row,m)
+            if m=="copper_partial_nH":
+                raw = [v for s in (row,fine) if m in s for v in s.get("kernel_intervals",{}).get(m,[s[m]])]
+                if min(raw)<0<max(raw):
+                    disputed[key]=raw
+                    sample=None
             if sample is None:
                 missing.append(key)
             else:
@@ -225,7 +232,7 @@ def record(report):
                 for s in (row,fine):
                     if m in s.get("kernel_intervals",{}):
                         enclosure.setdefault(key,[]).extend(map(abs,s["kernel_intervals"][m]))
-                if m in ("mutual_nH","shared_ohm","magnetic_V","shared_V"):
+                if m in ("mutual_nH","copper_partial_nH","shared_ohm","magnetic_V","shared_V"):
                     signed[key] = [row[m],row["refinement"][m]]
     if "switching" in report.get("checks", {}):
         from .switching import record as switch_record
@@ -257,6 +264,10 @@ def record(report):
     result = dict(board_sha256=report["board_sha256"], signature=signature, samples=axes,
                   signed=signed, issues=issues, missing=sorted(missing), conditional_nets=c["conditional_nets"],
                   lands_checked=lands["checked"], land_warnings=[r["ref"] for r in lands["warnings"]])
+    sensitive = [k for k,row in report.get("checks",{}).get("loops",{}).items()
+                 if row.get("closure_sensitive") or row.get("refinement",{}).get("closure_sensitive")]
+    if sensitive:
+        result["closure_sensitive"] = sorted(sensitive)
     if disputed:
         result["unresolved_signed"] = disputed
     if enclosure:
@@ -988,7 +999,7 @@ def ranges(own):
     from .spectral_axes import MAGNETIC, LINKED, INJECTION
     names = ("layout_W", "probe_W", "max_drop_V", "j_eff_A_mm2", "land_delta_K", "land_warnings", "pulse_W/",
              "charge_W/", "drive_area_mm2/", "drive_resistance_ohm/", "coupled_pF/", "magnetic_V/",
-             "mutual_nH/", "shared_V/", "sense_V/", "board_rise_K", "uncovered_mm/", "coupled_tracking_pF/")
+             "mutual_nH/", "copper_partial_nH/", "shared_ohm/", "shared_V/", "sense_V/", "board_rise_K", "uncovered_mm/", "coupled_tracking_pF/")
     rows = {}
     for k,record in own["records"].items():
         if k in own["unresolved"]:

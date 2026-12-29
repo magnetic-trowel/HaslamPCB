@@ -190,11 +190,24 @@ def confirm(snapshot,report,row,loads,checks,pitch,film):
         if mesh_stalled(fine):
             extra["limited_loops"][name] = fine["unrefined_legs"]
         reversed_sign = bool(fine["sign_reversal"])
-        for m in ("drive_area_mm2","drive_resistance_ohm","mutual_nH","magnetic_V","shared_ohm","shared_V"):
+        if fine.get("closure_sensitive") and name not in row.get("closure_sensitive",()):
+            row.setdefault("closure_sensitive",[]).append(name)
+        for m in ("drive_area_mm2","drive_resistance_ohm","mutual_nH","copper_partial_nH","magnetic_V","shared_ohm","shared_V"):
             key = m+"/"+name
             if key not in axes:
                 continue
             v = fine.get(m)
+            if m=="copper_partial_nH":
+                # A disputed partial term cannot invalidate the closed circuit
+                # or silently support dominance on the remaining quantities.
+                raw = row["signed"][key]+fine.get("kernel_intervals",{}).get(m,[] if v is None else [v])
+                if v is None or min(raw)<0<max(raw):
+                    axes.pop(key)
+                    row["signed"].pop(key)
+                    row.get("grid_samples",{}).pop(key,None)
+                    row["missing"].append(key)
+                    row.setdefault("unresolved_signed",{})[key] = raw
+                    continue
             if type(v) not in (int,float) or not math.isfinite(v):
                 row["issues"].append("invalid finer sample on "+key)
                 continue

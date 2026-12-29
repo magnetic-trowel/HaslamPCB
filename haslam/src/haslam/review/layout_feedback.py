@@ -70,7 +70,7 @@ def _tap_feedback(taps,results):
 def _coupling(row):
     fine = row.get("refinement",{})
     out = {k:samples(row,k) for k in ("drive_area_mm2","receiver_area_mm2","drive_resistance_ohm",
-            "magnetic_V","shared_V","mutual_nH","shared_ohm") if k in row}
+            "magnetic_V","shared_V","mutual_nH","copper_partial_nH","shared_ohm") if k in row}
     legs = row.get("drive",{}).get("legs",[])
     out["drive_legs"] = [[leg["net"],leg["source"],leg["sink"],number(leg["resistance_ohm"])]
                          for leg in sorted(legs,key=lambda leg:-leg["resistance_ohm"])]
@@ -90,7 +90,11 @@ def _coupling(row):
             out["no_common_net"] = not row.get("shared_by_net_ohm")
     if row.get("unverified_links"):
         out["check_external_links"] = True
-    for key in ("error","sign_reversal","unrefined_legs","same_node_counts"):
+    if any(r.get("closure_sensitive") for r in (row,fine)):
+        out["check_component_closure"] = "Board-only and closed transfer differ in sign"
+    if err:=row.get("copper_partial_error"):
+        out["check_copper_partial_error"] = err
+    for key in ("copper_partial_error","copper_partial_unresolved","error","sign_reversal","unrefined_legs","same_node_counts"):
         if fine.get(key):
             out["check_"+key] = fine[key]
     return out

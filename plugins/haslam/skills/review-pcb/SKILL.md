@@ -154,7 +154,11 @@ victim. Equal overlap totals can hide a shift from a shield to a sensor.
 Use `check_neighbors` to see where supply or reference overlap changed.
 Confirm the signal's role from its pads. Inspect `drive_mohm` for pulsed
 paths that DC loads barely exercise. A drive alone cannot predict pickup.
-Compare the actual coupled loops and shared return.
+Compare the actual coupled loops and shared return. The signed
+`copper_partial_pH` shows board conductors alone. Compare it with
+`mutual_pH`, which includes ideal pad and component paths. Never add them.
+If they favor different options, inspect how the component and connector
+currents close before claiming cancellation.
 On switchers, compare layout power, extra pulse loss and board charging
 on the refilled copies. Confirm which pins carry current, especially
 exposed pads. If the assumed fields of straight package connections

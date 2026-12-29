@@ -195,6 +195,7 @@ def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pi
         r[key] *= ratio
     if loss_map == 'closed':
         r['moments']=r['moments'].copy()
+        r['conductor_support']=r['conductor_support'].copy()
         r['pad_origins_mm']=r['pad_origins_mm'].copy()
         r['sheet_power']=dict(r['sheet_power'])
         origins = r.pop('contact_origins_mm')
@@ -526,12 +527,16 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
             origins[i]=(*g.centroid.coords[0],min((depths[l] for l in layers if l in ll or '*.Cu' in ll),default=0.))
         for (j,l),index in [(k,i) for k,i in nodes.items() if isinstance(k,tuple)]:
             origins[index]=(*vs[j][:2],depths[l])
+        # Keep the conductor contribution separate from the auxiliary
+        # connections that close ideal lands at a common reference point.
         moments=[]
+        conductor_support=[]
         sheet_power = {}
         for i,(k,_,_) in enumerate(ps):
             if nodes[k]!=i and k in loads:
                 a,b=origins[i],origins[nodes[k]]
                 moments.append(np.r_[(a+b)/2,(b-a)*loads[k]][None,:])
+                conductor_support.append([False])
     dissipated = 0.
     # Add Joule-weighted |J|² over the same disjoint elements as the power
     # integral. A sheet and a barrel both use volume current density.
@@ -558,11 +563,13 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
                     conduct=t/(mat.RHO_CU_OHM_MM*factor(hz,t))
                     current=-np.einsum('ni,nij->nj',local,grad)*(area*conduct)[:,None]
                     moments.append(np.c_[pts,np.full(len(pts),depths[l]),current,np.zeros(len(pts))])
+                    conductor_support.append(np.ones(len(pts),bool))
                     rows,cols=np.nonzero(ix<len(nodes))
                     start=origins[ix[rows,cols]]
                     stop=np.c_[tri[rows,cols],np.full(len(rows),depths[l])]
                     net=np.einsum('ij,ij->i',base[rows,cols],local[rows])*conduct
                     moments.append(np.c_[(start+stop)/2,(stop-start)*net[:,None]])
+                    conductor_support.append(np.zeros(len(start),bool))
                 if loss_map not in _REVIEW_MAPS:
                     samples.append((l, pts, watts))
                 if loss_map in _REVIEW_MAPS:
@@ -591,6 +598,7 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
                 if loss_map=='closed':
                     ends=np.array([origins[a],[x,y,depths[l]],[x,y,depths[l]+L],origins[b]])
                     moments.append(np.c_[(ends[:-1]+ends[1:])/2,np.diff(ends,axis=0)*amp])
+                    conductor_support.append([False,True,False])
                 barrel_loss.append((x, y, l, float(abs(amp)**2 * rho * L / A)))
                 if loss_map in _REVIEW_MAPS:
                     currents.append((x, y, l, float(amp.real), barrel_loss[-1][-1]))
@@ -622,6 +630,7 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
         review = dict(drop=float(drop), power=power, load=load, nodes=int(active.sum()),
                     **({"pad_V": {k:complex(V[nodes[k]]) for k,_,_ in ps if active[nodes[k]]}} if ports_only else {}),
                     **({'moments':np.vstack(moments), 'sheet_power':sheet_power, 'contact_origins_mm':origins,
+                        'conductor_support':np.concatenate(conductor_support),
                         'transport_voltage':V,
                         'pad_origins_mm':{k:tuple(origins[i]) for i,(k,_,_) in enumerate(ps) if k in loads}}
                        if loss_map=='closed' else {}),

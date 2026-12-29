@@ -285,6 +285,23 @@ missing data or an unresolved layout. `retained` gives the measured
 frontier. Inspect `flags` for other alternatives before excluding any.
 See the raw report for higher harmonics and unshown measurements.
 
+For a receiver, compare both of the following signed measurements.
+
+* `copper_partial_pH` uses physical sheet and barrel currents. A change
+  can reveal a routing opportunity even when the modeled package path
+  masks it. It is a partial inductance and cannot predict the receiver's
+  voltage on its own.
+* `mutual_pH` includes ideal pad connections and straight package paths
+  between the declared terminals. `magnetic_uV` uses that closed model
+  when a current slew is known. Use the real package current path and
+  receiver loading to check a proposed cancellation.
+
+Never sum those magnetic estimates. If the signs differ or the rankings
+change, retain both trade-offs and check the loop definitions. A small net
+value from cancellation is fragile. Inspect shared resistance, injected
+charge and the actual reference separately. An uncertain partial transfer
+keeps its own axis open without invalidating an independent DC result.
+
 For a set of verified files use relative paths in the following form.
 Inline the same loads and checks for every candidate. If you have an intent
 file, copy its complete object into the manifest under `intent`. The optional

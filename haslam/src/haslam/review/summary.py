@@ -186,9 +186,9 @@ def present(report, *, limit=5, evidence=None):
         for key, row in checks.items():
             axes = ("uncovered_mm", "projected_mm", "drive_area_mm2", "drive_resistance_ohm", "sense_V",
                     "pulse_W", "charge_W", "switching_W", "node_pF", "peak_rise_K", "peak_board_C",
-                    "mutual_nH", "shared_ohm", "magnetic_V", "shared_V", "delta_W", "delta_V", "delta_K")
+                    "mutual_nH","copper_partial_nH", "shared_ohm", "magnetic_V", "shared_V", "delta_W", "delta_V", "delta_K")
             brief = {k: row[k] for k in (*axes, "error", "reference", "unavailable", "loss_direction",
-                                         "sign_reversal", "unverified_links") if k in row}
+                                         "closure_sensitive", "copper_partial_error", "sign_reversal", "unverified_links") if k in row}
             if kind == "edits" and isinstance(row.get("request"), dict):
                 brief["experiment"] = row["request"].get("kind")
             if row.get("warnings"):
@@ -200,7 +200,7 @@ def present(report, *, limit=5, evidence=None):
             if "refinement" in row:
                 fine = row["refinement"]
                 brief["refinement"] = {k: fine[k] for k in ("error", "sign_reversal", "same_node_counts",
-                                                          "same_mesh", "denser", "unrefined_legs") if k in fine}
+                                                          "copper_partial_unresolved", "same_mesh", "denser", "unrefined_legs") if k in fine}
             if kind == "loops" and "model" in row:
                 brief["model"] = row["model"]
             if kind == "sense":

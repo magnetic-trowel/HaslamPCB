@@ -132,3 +132,19 @@ This uncovered a loss for the assisted editor. Both assisted choices had higher 
 The original temperature hold was conservative. The production thermal path had a related bug that could silently omit edge-cell heating. [The fix](https://github.com/magnetic-trowel/HaslamPCB/commit/36f381951f09a9a600c0bd953b15731fc243b625) clips heat-transfer faces to real board material, including nonplated holes. It checks physical copper support and refuses unresolved heat sources, contacts or sustained loads.
 
 The [separate thermal rerun](../../../tools/review/campaign/r10/referee/edge_heat10.py) bound the original native saves, terminal excitations and electrical meshes. Only the three declared thermal backend files changed. The electrical loss matched exactly in all 218 grid solves. All 28 formerly withheld layouts now balanced on both meshes, including 13 lighting and 15 motor layouts. The largest relative convection balance error was 9.43 × 10⁻¹². The largest change to an existing temperature was 0.245 K. The [ledger](../../../tools/review/campaign/r10/recheck-thermal.json) records a median two-grid spread of 0.077 K and a maximum of 2.831 K. A small energy residual says nothing about the accuracy of assumed component losses, convection or contact resistance. Treat close temperature comparisons as unresolved.
+
+### Separating the board from the component closure
+
+A magnetic comparison must excite the same paths. The original screen joins ideal pad electrodes to common points and closes the loop across parts. The reference partial-element calculation integrates sheet and barrel filaments on the board. The [reviewer](../../../haslam/src/haslam/review/loops.py) now keeps both quantities and their signs. It reuses the same sheet currents, with a separate compression and summation over just the physical filaments. An ambiguous partial term cannot establish Pareto dominance. Keep it separate from measured shared impedance and from the induced voltage estimate of the closed model. Never add the two magnetic values.
+
+After exploring this distinction on released editor runs, we [replayed](../../../tools/review/campaign/r10/referee/magnetic_replay10.py) a different set of 100 previously graded direct drawings. The screen saw only the boards saved after native refill and the declared loop terminals. The [separate comparison](../../../tools/review/campaign/r10/referee/magnetic_check10.py) used sealed reference results. Of 100 saved copies, 77 had both numerical estimates. The remaining 23 had an absent back-layer ground zone and were withheld. No automatic assumption that a missing pour is empty.
+
+| Compared to full board-only partial inductance | Including assumed package paths | Conductors alone |
+| --- | ---: | ---: |
+| Median absolute error in signed transfer | 188.74 pH | 33.60 pH |
+| Median absolute error in magnitude | 134.31 pH | 29.08 pH |
+| Matching polarity / reversed / uncertain | 50 / 10 / 17 | 60 / 7 / 10 |
+| Correct / reversed order when both methods separate with stable signs | 19 / 4 | 20 / 0 |
+| Predicted separation with overlapping field ranges | 37 | 18 |
+
+[All classifications](../../../tools/review/campaign/r10/magnetic-direct.json) include missing comparisons, sign changes and overlaps. Pairs within a circuit are correlated. The accepted subsets differ between columns. Even a correct conductor-only estimate cannot predict package cancellation, receiver noise, immunity or radiated emissions by itself. These are retrospective diagnostics. No new result changed the frozen editing policy.

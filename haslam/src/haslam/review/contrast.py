@@ -10,6 +10,7 @@ DIMENSIONS = {
     "j_eff_A_mm2": ("j_eff_A_mm2",1.),
     "drive_resistance_ohm": ("loop_mohm",1e3), "drive_area_mm2": ("loop_mm2",1.),
     "magnetic_V": ("magnetic_uV",1e6), "mutual_nH": ("mutual_pH",1e3),
+    "copper_partial_nH": ("copper_partial_pH",1e3),
     "shared_V": ("shared_uV",1e6), "shared_ohm": ("shared_uohm",1e6),
     "sense_V": ("sense_uV",1e6), "coupled_pF": ("coupling_fF",1e3),
     "contact_sense_V": ("contact_sense_uV",1e6), "contact_drop_V": ("contact_drop_uV",1e6),
@@ -58,6 +59,8 @@ def candidates(result):
             ok[key] = set(r["samples"])
         if changes := _changed_signs(records[baseline],r):
             flags["polarity_changed"] = changes
+        if r.get("closure_sensitive"):
+            flags["check_component_closure"] = r["closure_sensitive"]
         if r["missing"]:
             flags["missing"] = r["missing"]
         for signal in ("contact_limits","fill_precision","land_warnings","return_concerns"):
@@ -126,6 +129,10 @@ def contrasts(result):
             for label in ("lower","higher","polarity_changes"):
                 item[label] = [caption(m)[0] for m in item[label]]
     context = {}
+    if any(a.startswith("copper_partial_nH/") for a in axes):
+        context["magnetic_scope"] = ("Copper partial uses sheet and barrel currents alone. "
+                                     "Mutual adds ideal pad and component paths. Never sum the two. "
+                                     "A disagreement calls for checking the return and package paths.")
     if "blank" in result:
         context["blank"] = result["blank"]
     if taps:=records[keys[0]].get("tap_roles"):

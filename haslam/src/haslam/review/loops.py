@@ -164,7 +164,7 @@ def bypass_sensitivity(snapshot, legs, rows, volts, pitch):
     return result
 
 
-def _loop(snapshot, legs, pitch, contact_layers=None, *, ac=False, passive=None):
+def _loop(snapshot, legs, pitch, contact_layers=None, *, ac=False, passive=None, conductors=None):
     if not isinstance(legs, list) or not legs:
         raise ValueError("expected ordered [net, source pad, sink pad] legs")
     rows, voltages, contacts, parts = [], {}, [], []
@@ -197,6 +197,8 @@ def _loop(snapshot, legs, pitch, contact_layers=None, *, ac=False, passive=None)
                     parts.append(_link(start,end,pitch))
         contacts.append((pins[a], pins[b]))
         parts.append(response["moments"].real)
+        if conductors is not None and "conductor_support" in response:
+            conductors.append(response["moments"].real[response["conductor_support"]])
         if ac:
             assemblies.append((a, response["projection"]))
         voltages[net] = response["pad_V"]
@@ -241,6 +243,49 @@ def _loop(snapshot, legs, pitch, contact_layers=None, *, ac=False, passive=None)
     return info, voltages, (xyz, flow)
 
 
+def _magnetic(a, b, pitch):
+    """Compute one signed transfer in its own copper-relative patch frame."""
+    origin = np.minimum(a[0].min(axis=0), b[0].min(axis=0))
+    patches = [compress(xyz, flow, pitch, origin) for xyz, flow in (a, b)]
+    counts = [len(p[0]) for p in patches]
+    radius = pitch*.45
+    if math.prod(counts)>100_000_000:
+        from .magnetic import solve
+        m, method = solve(*patches, radius)
+        return m, counts, method
+    return mutual(*patches, radius).real, counts, {}
+
+
+def _partial(out, source, receiver, pitch):
+    """Board filaments only. Exclude equipotential fan-in and assumed package links."""
+    rows = []
+    for leg in (source,receiver):
+        if not leg:
+            out["copper_partial_error"] = "missing sheet and barrel current support"
+            return
+        m = np.vstack(leg)
+        if not len(m) or not np.any(m[:,3:]):
+            out["copper_partial_error"] = "no resolved conductor current"
+            return
+        rows.append((m[:,:3],m[:,3:]))
+    try:
+        value, counts, method = _magnetic(*rows, pitch)
+        if not math.isfinite(value):
+            raise ValueError("nonfinite partial inductance")
+    except (ArithmeticError, ValueError) as exc:
+        out["copper_partial_error"] = str(exc)
+        return
+    out["copper_partial_nH"] = value
+    out["conductor_patches"] = counts
+    if method:
+        out["conductor_summation"] = method
+    err = method.get("kernel_error_nH", 0.)
+    if err:
+        out.setdefault("kernel_intervals",{})["copper_partial_nH"] = [value-err,value+err]
+    if value*out["mutual_nH"]<0:
+        out["closure_sensitive"] = True
+
+
 def _evaluate(snapshot, request, pitch, *, ac=False, passive=None):
     contacts = request.get("contact_layers",{})
     if not isinstance(contacts,dict) or not all(
@@ -251,7 +296,9 @@ def _evaluate(snapshot, request, pitch, *, ac=False, passive=None):
                  if isinstance(leg,list) for terminal in leg[1:] if isinstance(terminal,str)}
         if contacts.keys()-known:
             raise ValueError("contact_layers names an unused terminal")
-    drive, volts, a = _loop(snapshot, request["drive"], pitch, contacts, ac=ac, passive=passive)
+    source = [] if "receiver" in request else None
+    drive, volts, a = _loop(snapshot, request["drive"], pitch, contacts,
+                            ac=ac, passive=passive, conductors=source)
     out = dict(pitch_mm=pitch, drive=drive,
                drive_area_mm2=math.hypot(*drive["area_vector_mm2"]),
                drive_resistance_ohm=sum(r["resistance_ohm"] for r in drive["legs"]))
@@ -259,7 +306,8 @@ def _evaluate(snapshot, request, pitch, *, ac=False, passive=None):
         out["contact_layers"] = dict(contacts)
     if "receiver" not in request:
         return out
-    sense, _, b = _loop(snapshot, request["receiver"], pitch, contacts)
+    receiver = []
+    sense, _, b = _loop(snapshot, request["receiver"], pitch, contacts, conductors=receiver)
     shared = {}
     for net, src, dst in request["receiver"]:
         if net in volts:
@@ -267,17 +315,10 @@ def _evaluate(snapshot, request, pitch, *, ac=False, passive=None):
             if src not in v or dst not in v:
                 raise ValueError(f"unresolved shared path on {net}")
             shared[net] = float((v[src]-v[dst]).real)
-    origin = np.minimum(a[0].min(axis=0), b[0].min(axis=0))
-    patches = [compress(xyz, flow, pitch, origin) for xyz, flow in (a, b)]
-    counts = [len(p[0]) for p in patches]
-    # Same regularization as stage.susceptibility. Receiver orientation
-    # defines the positive voltage drop including the shared copper term.
+    m, counts, method = _magnetic(a,b,pitch)
+    if method:
+        out["summation"] = method
     radius = pitch*.45
-    if math.prod(counts)>100_000_000:
-        from .magnetic import solve
-        m, out["summation"] = solve(*patches, radius)
-    else:
-        m = mutual(*patches, radius).real
     out.update(receiver=sense, receiver_area_mm2=math.hypot(*sense["area_vector_mm2"]),
                shared_by_net_ohm=shared, shared_ohm=math.fsum(shared.values()), mutual_nH=m,
                patches=counts, regularization_mm=radius)
@@ -291,6 +332,10 @@ def _evaluate(snapshot, request, pitch, *, ac=False, passive=None):
         if "magnetic_V" in out:
             uncertainty["magnetic_V"] = sorted(v*1e-9*request["di_dt_A_per_s"]
                                                for v in uncertainty["mutual_nH"])
+    if len(source)==len(request["drive"]) and len(receiver)==len(request["receiver"]):
+        _partial(out, source, receiver, pitch)
+    else:
+        out["copper_partial_error"] = "missing conductor current support"
     if not all(math.isfinite(v) for v in out.values() if isinstance(v, float)):
         raise ValueError("nonfinite coupling")
     return out
@@ -330,6 +375,11 @@ def compare_meshes(row, fine):
         if min(values)<0<max(values) and "mutual_nH" not in fine["sign_reversal"]:
             fine["sign_reversal"].append("mutual_nH")
             fine["kernel_polarity_unresolved"] = True
+    if any("copper_partial_nH" in r for r in (row,fine)):
+        values = [v for r in (row,fine) if "copper_partial_nH" in r
+                  for v in r.get("kernel_intervals",{}).get("copper_partial_nH",[r["copper_partial_nH"]])]
+        if min(values)<0<max(values):
+            fine["copper_partial_unresolved"] = True
     fine["same_node_counts"] = all(
         [leg["nodes"] for leg in row[name]["legs"]] ==
         [leg["nodes"] for leg in fine[name]["legs"]]
@@ -350,6 +400,8 @@ def analyze(snapshot, requests, *, pitch=.125, refine=False, ac_drives=(), passi
         if "error" in row:
             continue
         row["model"] = ("DC current shape, straight pad-center component closures. "
+                        "copper_partial_nH uses sheet and barrel currents alone. "
+                        "It excludes ideal contact and package paths and cannot predict pickup by itself. "
                         "Regularized magnetic and shared DC transfer only. No displacement, "
                         "skin, proximity, transient redistribution or receiver loading. "
                         "Requested pitch may be coarsened on large sheets.")
