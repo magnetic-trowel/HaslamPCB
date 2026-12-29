@@ -1,0 +1,110 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Compact physical contrasts on anonymous same-state saved layouts."""
+from haslam.review.trade import _diagnostic, interval, direction
+
+
+# Display conversions only. Compare unrounded samples in original units.
+DIMENSIONS = {
+    "probe_W": ("dc_uW",1e6), "layout_W": ("layout_uW",1e6),
+    "max_drop_V": ("drop_uV",1e6), "board_rise_K": ("board_K",1.),
+    "drive_resistance_ohm": ("loop_mohm",1e3), "drive_area_mm2": ("loop_mm2",1.),
+    "magnetic_V": ("magnetic_uV",1e6), "mutual_nH": ("mutual_pH",1e3),
+    "shared_V": ("shared_uV",1e6), "shared_ohm": ("shared_uohm",1e6),
+    "sense_V": ("sense_uV",1e6), "coupled_pF": ("coupling_fF",1e3),
+    "charge_W": ("charging_uW",1e6), "pulse_W": ("pulse_uW",1e6),
+    "land_warnings": ("reflow_flags",1.), "land_delta_K": ("reflow_K",1.),
+    "uncovered_mm": ("uncovered_mm",1.), "area_mm2": ("exposed_mm2",1.),
+    "magnetic_rms_V": ("carrier_uV",1e6), "injection_rms_A": ("carrier_uA",1e6),
+}
+
+
+def caption(name):
+    prefix,sep,tail = name.partition("/")
+    label,factor = DIMENSIONS.get(prefix,(prefix,1.))
+    return label+sep+tail, factor
+
+
+def span(values, factor):
+    v = [float(f"{x*factor:.5g}") for x in (min(values),max(values))]
+    return v if v[0]!=v[1] else v[0]
+
+
+def candidates(result):
+    baseline = result["baseline"]
+    records = result["records"]
+    denied = result["unresolved"]
+    # Show only independent physical observations when a separate signed
+    # quantity is unresolved. Never rescue missing geometry or loads.
+    ok, caveats = {},{}
+    for key,r in records.items():
+        flags = {}
+        if key in denied:
+            flags["withheld"] = denied[key]
+            partial = _diagnostic(result,key)
+            if partial:
+                flags["independent_readings_only"] = True
+                if partial["unresolved_signed"]:
+                    flags["sign_uncertain"] = {caption(a)[0]:span(v,caption(a)[1])
+                                              for a,v in partial["unresolved_signed"].items()}
+                ok[key] = set(partial["diagnostic_only"])
+        else:
+            ok[key] = set(r["samples"])
+        if r["missing"]:
+            flags["missing"] = r["missing"]
+        for signal in ("contact_limits","fill_precision","land_warnings","return_concerns"):
+            if r.get(signal):
+                flags["inspect_"+signal] = True
+        if flags:
+            caveats[key] = flags
+    return [baseline,*sorted(set(records)-{baseline})],ok,caveats
+
+
+def contrasts(result):
+    """Use all alternative labels and keep uncertainty separate from preferences."""
+    keys,ok,flags = candidates(result)
+    records = result["records"]
+    axes = set.union(set(),*ok.values())
+    preferred = result["prefer"]
+    rows = {}
+    separated,leaders = {},{}
+    signed = {}
+    suppressed = []
+    for a in sorted(axes,key=lambda k:(k!=preferred,k)):
+        family = a.partition("/")[0]
+        if a!=preferred:
+            if family not in DIMENSIONS:
+                suppressed.append(a)
+                continue
+            if family in ("injection_rms_A","magnetic_rms_V") and "/nominal/1/" not in a:
+                suppressed.append(a)
+                continue
+        name,factor = caption(a)
+        if name in rows:
+            raise ValueError("ambiguous display axis")
+        raw = [interval(records[k],a) if a in ok.get(k,()) else None for k in keys]
+        if not any(raw):
+            continue
+        flags_axis = {}
+        for k,v in zip(keys,raw):
+            if not v:
+                continue
+            sign = records[k].get("signed",{}).get(a)
+            if sign:
+                signed.setdefault(name,{})[k] = span(sign,factor)
+            if raw[0] and k!=keys[0]:
+                d = direction(v,raw[0])
+                if d in ("lower","higher"):
+                    flags_axis.setdefault(d,[]).append(k)
+        if flags_axis:
+            separated[name] = flags_axis
+        rows[name] = [span(v,factor) if v else None for v in raw]
+        # Unavailable estimates cannot be used as a reason to prefer any row.
+        if all(raw) and len(keys)>1:
+            lead = [k for i,k in enumerate(keys) if all(j==i or max(raw[i])<min(x) for j,x in enumerate(raw))]
+            if lead:
+                leaders[name] = lead[0]
+    return dict(order=keys,measurements=rows,vs_input=separated,only_separated_minimum=leaders,
+                signed=signed,not_shown=len(suppressed),flags=flags,
+                scope="Lower magnitudes improve individual probes. Intervals are mesh samples. "
+                      "Compare signs too. Null is unknown. Withheld items retain their tradeoffs "
+                      "for investigation and are never ranked as resolved.")

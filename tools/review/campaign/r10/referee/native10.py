@@ -10,6 +10,7 @@ import re
 from pathlib import Path
 import shutil
 import subprocess
+import tempfile
 from time import perf_counter
 from types import SimpleNamespace
 
@@ -245,9 +246,50 @@ def _rules(b):
     return {k:v for k, v in vars(b.rules).items() if k != "source"}
 
 
-def check_identity(source, board, anchors, issues, label, *, before=None, preserve=()):
+def _outline_topology(board):
+    """Keep islands, component-owned cutouts and holes independently protected."""
+    if any(f.edge_cuts for f in board.footprints):
+        return None
+    area = sh.union_all(board.outline)
+    if area.is_empty or not area.is_valid or area.geom_type not in ("Polygon", "MultiPolygon"):
+        return None
+    return sorted(len(g.interiors) for g in sh.get_parts(area))
+
+
+def _analytic_outline(source_path, submitted_path):
+    with tempfile.TemporaryDirectory() as scratch:
+        result = Path(scratch)/"outlines.json"
+        command = [os.environ["HASLAM_KICAD_PYTHON"], str(Path(__file__).with_name("snapshot10.py")),
+                   "--compare-outlines", str(result), str(source_path), str(submitted_path)]
+        subprocess.run(command, check=True, capture_output=True, timeout=120)
+        return read(result)
+
+
+def identity(source, board, anchors, source_path, submitted_path, *, before=None, preserve=()):
+    """Keep every original failure unless the outline alone has an exact proof."""
     errors = cold8.identity(_normalize(source), _normalize(board), anchors,
                             parent=before, protected=preserve)
+    witness = None
+    if "outline" in errors and source_path and submitted_path:
+        # A different drawing order or sub-nm serialization can move vertices
+        # of sampled arcs even when KiCad sees identical analytic controls.
+        u, v = _outline_topology(source), _outline_topology(board)
+        witness = dict(source_holes=u, submitted_holes=v, accepted=False)
+        if u and u == v:
+            proof = _analytic_outline(source_path, submitted_path)
+            witness["native"] = proof
+            if proof["equal"] and proof["source"] and proof["source"] == proof["submitted"]:
+                errors.remove("outline")
+                witness["accepted"] = True
+    return errors, witness
+
+
+def check_identity(source, board, anchors, issues, label, *, before=None, preserve=(),
+                   source_path=None, submitted_path=None, outline_checks=None):
+    errors, witness = identity(source, board, anchors, source_path, submitted_path,
+                               before=before, preserve=preserve)
+    if witness and outline_checks is not None:
+        outline_checks[label] = witness
     geometry = _geometry(source, board, anchors)
     if not geometry["feasible_2d"]:
         errors.append("mechanical feasibility")
@@ -293,6 +335,8 @@ def check(row, record, dest):
     cold8.validate(loads, [], roles, source)
     preserve = set(roles.get("preserve_nets", []))
     edit = parent = None
+    outline = {}
+    identity_settings = dict(source_path=paths["source"], outline_checks=outline)
     if "before" in paths:
         lock = record["lock"]
         request = read(row["edit"]) if row.get("edit") else {}
@@ -303,7 +347,8 @@ def check(row, record, dest):
         if not edit["eligible"]:
             issues.append("edit fidelity")
         parent = load(paths["before"])
-        check_identity(source, parent, anchors, issues, "before")
+        check_identity(source, parent, anchors, issues, "before",
+                       submitted_path=paths["before"], **identity_settings)
     original = drc(paths["candidate"], dest/"submitted.json")
     refill = drc(path, dest/"refill.json", True)
     # A forward KiCad migration can rewrite the project. Pin the source
@@ -318,10 +363,12 @@ def check(row, record, dest):
         if saved[k] != refill[k]:
             issues.append("refill disagreement "+k)
     check_identity(source, load(paths["candidate"]), anchors, issues, "submitted",
-                   before=parent, preserve=preserve)
+                   before=parent, preserve=preserve, submitted_path=paths["candidate"],
+                   **identity_settings)
     board = load(path)
     geometry = check_identity(source, board, anchors, issues, "refilled",
-                              before=parent, preserve=preserve)
+                              before=parent, preserve=preserve, submitted_path=path,
+                              **identity_settings)
     opts = ["candidate", "refill"] + (["before"] if parent else [])
     images = dest/"islands.json"
     subprocess.run([os.environ["HASLAM_KICAD_PYTHON"], str(Path(__file__).with_name("snapshot10.py")),
@@ -346,6 +393,7 @@ def check(row, record, dest):
     submitted_ok = clean(original, "candidate")
     refill_ok = clean(saved, "refill")
     return dict(original=original, refill=refill, saved=saved, edit=edit, geometry=geometry,
+                outline_checks=outline,
                 submitted_clean=submitted_ok, refill_clean=refill_ok, issues=issues,
                 snapshots=snapshots, changed_fill_mm2=changed, nets=groups,
                 saved_sha256=sha(path), snapshot_sha256=sha(images),

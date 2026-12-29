@@ -37,7 +37,7 @@ Start in the repository root with the full solver’s Python environment active 
 c="$PWD/tools/review/campaign"
 r="$c/r10/referee"
 export PYTHONPATH="$r:$c/r9/verification:$c/r9/fidelity:$c:$PWD/haslam/src:$PWD/tools/research/converter:$PWD/tools/research/buck"
-python -m unittest test_referee10 test_stability10 test_ballot10
+python -m unittest test_referee10 test_stability10 test_ballot10 test_transfer10 test_opportunities10 test_evidence10 test_conditional10
 python "$r/preflight10.py" "$case_dir" --start "$unplaced"
 python "$r/run10.py" "$manifest" "$out" --sha256 "$sealed_sha256" --workers 2
 python "$r/score10.py" "$out"
@@ -47,6 +47,14 @@ python "$r/ballot10.py" "$out" baseline "$out/ballots.json"
 ```
 
 Use `preflight10.py` on an unplaced export to validate the contract, anchors, sidecars, terminal identities, closure and heat declarations before any layout decision. It does not score the board. The CLI and Python bindings must be from the same KiCad release.
+
+For the [public protocol](../PUBLIC10.md), check the entire panel before any choice or score. Each inventory entry supplies `name`, `data` and `seeds`. The matching terminal specification supplies the ordered terminal pairs, signed input paths, fixed roles, receiver and heat declarations.
+
+```sh
+python "$r/contracts10.py" "$inventory" "$r/../terminal10.json" "$controls"
+```
+
+`input-supported` means the test was declared and its terminals match the unplaced export. A wildcard must resolve to exactly one ordered pair. An absent waveform or victim remains undeclared. A loop and receiver alone allow a magnetic and shared-return test under the supplied impulse. They cannot supply switching loss or a harmonic emission spectrum. A missing package heat declaration leaves only copper heat. Keep these scopes separate from numerical support after solving.
 
 Use `--through seal`, `--through native` or `--through dc` for staged checks. Continue with the same immutable manifest and output directory to complete the field run. Use `--chosen` to grade selected records only. Use `--reuse OTHER_OUTPUT` for prior compatible results. Cache keys cover the submitted files, backend, numerical modules, fixtures and recipes. A changed input or program invalidates its measurements. Job directories contain private staged boards and reports. Keep them out of public artifacts.
 
@@ -72,6 +80,7 @@ python "$r/challenge10.py" "$manifest" --row 0
 
 * `manifest.json` records input digests and the association of every label with a job. Exact repeated submissions share computation. Timings distinguish measurements from cache hits and include worker and child high-water RSS in KiB. Worker peaks are cumulative within a worker.
 * `native.json` checks original DRC, native refill and saved-file DRC, including opens and excluded errors. It verifies pad and board identity, fixed positions, mechanical bodies, both assembly faces, keepouts, locked copper and project rules. A separate polygon connectivity graph reports every electrical net, including those without a load. Warnings and ignored checks remain visible. A stale pour does not count as a strict clean submission even if regeneration fixes it. Inferred side-entry corridors and planar checks do not certify enclosure, connector or 3D fit.
+* For transfer version 32, an outline rejected by sampled polygon identity can pass only when both valid board outlines have the same component and hole topology and KiCad certifies exactly equal native primitives. The proof covers integer starts, ends, arc centers, midpoints, radii, widths, shape and fill. Comparison preserves multiplicity and ignores record order. Unsupported primitive types and footprint-owned cutouts prevent this fallback. `outline_checks` in `native.json` records any use. Every other gate still applies.
 * `dc.json` solves cut-face finite volumes directly on the native unfractured polygons. Two pitches, two grid phases, via lands and drill-wall contact hypotheses expose discretization and contact sensitivity. An alternate one-nanometre overlay tests whether seams between adjacent pours could silently change current flow. Signed sense voltages are checked using reciprocity.
 * `grids.json` reports topology screening. The same two valid field grids are required across the strict-clean members of a matched fixture. Failed submissions retain their audit evidence and cannot change the meshes used to compare eligible entries. The first candidate pitches are 0.30 and 0.20 mm, with predefined interleaved pitches down to 0.10 mm. Acceptance depends only on contact topology and omitted magnetic segments. Unresolved grids, cross-net merges and artificial links with omitted coupling cannot supply a win.
 * `field.json` records full-board terminal excitation, copper Joule density, magnetic energy, signed loop moments including specified straight closures, selected harmonics, and static Maxwell columns for full and partial panels. All routed nets remain in the mesh. Current concentration is loss-weighted RMS of directional bar and plated-section current densities. A raw local maximum is diagnostic because sharp corners make it grid-sensitive. These values do not establish ampacity.
@@ -96,3 +105,52 @@ python "$r/stability10.py" "$out" "$origin_pass" "$contact_pass" baseline "$out/
 The origin pass independently factors the DC incidence equations at each original pitch and again with half-cell translation in both directions. Each grid must preserve topology. The contact pass checks declared compact or switching rails with two finer cut-face meshes, two phases, via-land and drill-wall sensitivity where present, and an independent triangular mesh and contact extraction. It uses all loaded rails if no compact or switching rail has an imposed load. Fine target pitches are 35 and 18 µm. A local cell budget can enlarge them, and a triangular mesh cap can give the same support twice. Missing or unequal support stays visible in `gaps`.
 
 Each comparison records the signs at both origins and after substituting fine DC losses on the checked rails. `primary_sign_reversal` challenges a separated primary direction. `nominal_sign_reversal` also detects changes to apparent wins inside an overlap. `any_origin_reversal` and `any_contact_reversal` isolate their respective perturbations. The subtotal stress holds switching terms fixed. AC redistribution on the fine mesh and absolute physical error bounds require additional evidence.
+
+## Selection and the observed Pareto front
+
+Run the following on a completed panel that includes every submitted alternative.
+
+```sh
+python "$r/opportunities10.py" "$out" baseline "$out/opportunities.json"
+```
+
+The report groups alternatives by fixture, seed, original board and arm. `pooled` also combines the submitted arms for each start. Its labels include repeats. The front counts each artifact once by its PCB and rule sidecar digests. Repeated jobs for the same physical files must agree on numerical support and evidence. Entries with missing axes, unsupported physics or failed qualification appear in `discarded`. A missing baseline leaves opportunities unmatched.
+
+For each axis, `lower` records alternatives with separated gains over the frozen baseline. `selected_lower` records those that reached a selection. `lower_than_selection` compares an unchosen alternative against every eligible pick in that group. Each voltage tap has its own axis. A design that improves one tap may worsen another, or trade it against stronger coupling, higher temperature or copper loss.
+
+`not_ruled_out` includes every complete observed artifact that survived conservative Pareto elimination. `preserved_artifacts` is its intersection with the selections. `no_unresolved_peer` further excludes survivors with an overlap, a support mismatch or an assumption-dependent reversal without a separate opposing pair of axes. The observed front depends on which alternatives were submitted and measured. For selections-only runs, the diagnostic cannot count missed alternatives. Report unsubmitted and failed attempts separately, retaining all seeds.
+
+## Verify declared evidence
+
+After scoring, compare every fixture declaration and saved output against its independent measurement receipts. The source manifest must still point to the exact files that were submitted. Add `--chosen` if the primary run used that filter.
+
+```sh
+python "$r/evidence10.py" "$out" "$manifest" "$out/source-audit.json"
+```
+
+This check reconstructs the expected axes directly from loads, sense probes, loop definitions, receivers and switching declarations. It also checks signed terminal currents, pulse corners, package heat, the contact variants and saved signal records. A missing quantity in every candidate will still be visible here, even when all pairwise comparisons agree about which axes exist. The report separates ineligible submissions from unsupported measurements on qualified boards. An unsupported qualified board produces a nonzero exit status and a list of gaps.
+
+## Conditional measurements on human references
+
+Some reference layouts pass native connectivity and DRC yet fail the stricter comparison because a refill changes a pour or an inferred component envelope overlaps a courtyard. Keep the original qualification. The following optional DC and magnetic check puts a separate measurement outside the primary results directory.
+
+```sh
+python "$r/conditional10.py" "$out" "$manifest" "$separate_folder" --baseline human
+```
+
+The full source manifest must match the primary seal. Only exact fixture references with clean electrical checks and unchanged anchors qualify for this diagnostic. The program records both copper states when a zone changed and uses the pitches selected by the primary run. Missing topology support stays unavailable. This separate report never supplies primary credit, a Pareto position or an inferred switching waveform.
+
+
+## Compare selectors on fixed menus
+
+To test a new selector without changing the submitted designs, keep the original scored run and seal a second audit containing every original offer for each replayed arm. Only the `chosen` flags may change. Keep the independent control outside the replay. Declare the treatment arms and bind the raw replay with its predeclared SHA-256.
+
+```sh
+python "$r/votes10.py" "$out" "$replay" native "$out/votes.json" \
+  --arms single portfolio --sha256 "$replay_digest" \
+  --picks "$picks" --picks-sha256 "$picks_digest"
+```
+
+The optional picks sidecar is keyed by `board-seed-arm`. Each record gives the eligible offer count, chosen ID and any additional nominations, for example `{"eligible":3,"choice":"a","alternatives":{"loss":"b","signal":null}}`. Supply both picks arguments together. The command checks exact menu coverage, edit parent, request and fixture identity, rebuilds the original scores from the sealed solver receipts, and compares the new vote independently against the original vote and control. It rejects missing ballots. Additional nominations never change the primary outcome.
+
+`axis_support` records separated changes for individually supported quantities even if some other measurement is absent. `opportunity` counts only strict, complete artifacts. Its front cannot give credit to a candidate with missing thermal or field evidence. Several labels for the same artifact provide one physical opportunity.

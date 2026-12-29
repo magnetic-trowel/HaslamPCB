@@ -41,7 +41,7 @@ def msg_geometry(s,data,loads,roles):
     ids=Counter(t.uuid[:8] for t in b.tracks)
     if any(k=="" or n!=1 for k,n in ids.items()):
         raise ValueError("ambiguous track prefix")
-    return dict(title=read(data/"brief.json")["title"],loads_A=loads,high_dv_dt=roles["compact"],
+    return dict(title=read(data/"brief.json").get("title",""),loads_A=loads,high_dv_dt=roles["compact"],
                 preserve_nets=roles["preserve_nets"],critical_loop=read(data/"plan.json")["drive"],
                 copper_mm=s.thickness,minimum_track=r.track_min,edge_clearance=r.edge_clearance,
                 clearance={k:_clearance(b,k) for k in loads},minimum_via=[r.via_min,r.via_drill_min],

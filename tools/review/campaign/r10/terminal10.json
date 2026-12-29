@@ -1,0 +1,493 @@
+{
+  "ca0070b6": {
+    "name": "pixel",
+    "test": "Pixel supply and local reservoir. Assume the light emitter has a fixed viewing position.",
+    "fixed": [
+      "U1"
+    ],
+    "paths": [
+      [
+        0.03,
+        "J1.1",
+        "U1.3",
+        "U1.1",
+        "J1.3"
+      ]
+    ],
+    "sense": {
+      "rail": [
+        "J1.1",
+        "U1.3"
+      ]
+    },
+    "loops": {
+      "pixel": {
+        "drive": [
+          "C2.2",
+          "U1.3",
+          "U1.1",
+          "C2.1"
+        ],
+        "receiver": [
+          "J1.2",
+          "U1.2",
+          "U1.1",
+          "J1.3"
+        ],
+        "current_A": 0.05,
+        "di_dt_A_per_s": 2000000
+      }
+    },
+    "sensitive": [
+      "/DATA_5V"
+    ],
+    "watts": {
+      "U1": 0.065
+    },
+    "seeds": [
+      3479,
+      9091
+    ]
+  },
+  "3040a28e": {
+    "name": "mag",
+    "test": "Supply and separate bypass probes for the two rails on a fixed position sensor.",
+    "fixed": [
+      "U1"
+    ],
+    "paths": [
+      [
+        0.008,
+        "J1.1",
+        "U1.15",
+        "U1.13",
+        "J1.4"
+      ],
+      [
+        0.002,
+        "J1.1",
+        "U1.8",
+        "U1.13",
+        "J1.4"
+      ]
+    ],
+    "loops": {
+      "core": {
+        "drive": [
+          "C1.1",
+          "U1.15",
+          "U1.13",
+          "C1.2"
+        ],
+        "receiver": [
+          "C2.1",
+          "U1.8",
+          "U1.13",
+          "C2.2"
+        ],
+        "current_A": 0.05,
+        "di_dt_A_per_s": 2000000
+      }
+    },
+    "sensitive": [
+      "/I2C1_SCL",
+      "/I2C1_SDA"
+    ],
+    "watts": {
+      "U1": 0.025
+    },
+    "seeds": [
+      3479,
+      9091
+    ]
+  },
+  "64211eef": {
+    "name": "encoder",
+    "test": "Mixed-side encoder supply. Hold the sensor at its mechanical center, compare decoupling and return transfer.",
+    "fixed": [
+      "U2"
+    ],
+    "paths": [
+      [
+        0.004,
+        "J1.6",
+        "U2.13",
+        "U2.8",
+        "J1.5"
+      ],
+      [
+        0.006,
+        "J1.6",
+        "U2.14",
+        "U2.8",
+        "J1.5"
+      ]
+    ],
+    "loops": {
+      "supply": {
+        "drive": [
+          "C1.1",
+          "U2.13",
+          "U2.8",
+          "C1.2"
+        ],
+        "receiver": [
+          "C2.1",
+          "U2.14",
+          "U2.8",
+          "C2.2"
+        ],
+        "current_A": 0.05,
+        "di_dt_A_per_s": 2000000
+      }
+    },
+    "sensitive": [
+      "/SPI_MISO",
+      "/SPI_CSn",
+      "/I2C_SDA",
+      "/I2C_SCL"
+    ],
+    "watts": {
+      "U2": 0.02
+    },
+    "seeds": [
+      3479,
+      9091
+    ]
+  },
+  "4ba628cc": {
+    "name": "bus",
+    "test": "Four branches fed through two paired contacts of a header. External loads only.",
+    "paths": [
+      [
+        0.28,
+        "J5.1",
+        "J1.1",
+        "J1.2",
+        "J5.3"
+      ],
+      [
+        0.15,
+        "J5.1",
+        "J2.1",
+        "J2.2",
+        "J5.3"
+      ],
+      [
+        0.2,
+        "J5.2",
+        "J3.1",
+        "J3.2",
+        "J5.4"
+      ],
+      [
+        0.12,
+        "J5.2",
+        "J4.1",
+        "J4.2",
+        "J5.4"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "J1.2",
+        "J4.2"
+      ]
+    },
+    "loops": {
+      "pulse": {
+        "drive": [
+          "J5.1",
+          "J1.1",
+          "J1.2",
+          "J5.3"
+        ],
+        "receiver": [
+          "J5.5",
+          "J4.4",
+          "J4.2",
+          "J5.4"
+        ],
+        "current_A": 0.05,
+        "di_dt_A_per_s": 2000000
+      }
+    },
+    "sensitive": [
+      "RX",
+      "TX"
+    ],
+    "watts": {},
+    "seeds": [
+      3479,
+      9091
+    ]
+  },
+  "770eb622": {
+    "name": "dual",
+    "test": "Two linear outputs supplied through a switch. Assume jumper connections to the output terminals.",
+    "paths": [
+      [
+        0.04,
+        "J1.1",
+        "S1.2",
+        "S1.1",
+        "U1.3",
+        "U1.2",
+        "J4.1",
+        "J4.2",
+        "J2.2",
+        "J2.1",
+        "J1.2"
+      ],
+      [
+        0.06,
+        "J1.1",
+        "S1.2",
+        "S1.1",
+        "U2.1",
+        "U2.3",
+        "J7.3",
+        "J7.2",
+        "J5.2",
+        "J5.1",
+        "J1.2"
+      ]
+    ],
+    "sense": {
+      "return": [
+        "J2.1",
+        "J5.1"
+      ]
+    },
+    "loops": {
+      "supply": {
+        "drive": [
+          "C1.1",
+          "U2.1",
+          "U2.2",
+          "C1.2"
+        ],
+        "receiver": [
+          "C3.1",
+          "U2.3",
+          "U2.2",
+          "C3.2"
+        ],
+        "current_A": 0.05,
+        "di_dt_A_per_s": 2000000
+      }
+    },
+    "sensitive": [
+      "/ADJ"
+    ],
+    "watts": {
+      "U1": 0.32,
+      "U2": 0.38
+    },
+    "seeds": [
+      3479,
+      9091
+    ]
+  },
+  "ac24e44b": {
+    "name": "motor",
+    "test": "Forward conduction through one output pair of each H bridge. Two simultaneous external motors. Separate bypass pulse.",
+    "paths": [
+      [
+        0.25,
+        "J2.2",
+        "U2.8",
+        "U2.3",
+        "J4.1",
+        "J4.2",
+        "U2.6",
+        "U2.4",
+        "J2.1"
+      ],
+      [
+        0.15,
+        "J2.2",
+        "U3.8",
+        "U3.3",
+        "J3.1",
+        "J3.2",
+        "U3.6",
+        "U3.4",
+        "J2.1"
+      ]
+    ],
+    "sense": {
+      "common": [
+        "U2.4",
+        "U3.4"
+      ]
+    },
+    "loops": {
+      "motor": {
+        "drive": [
+          "C3.*",
+          "U2.8",
+          "U2.4",
+          "C3.*"
+        ],
+        "receiver": [
+          "C5.*",
+          "U3.8",
+          "U3.4",
+          "C5.*"
+        ],
+        "current_A": 0.05,
+        "di_dt_A_per_s": 2000000
+      }
+    },
+    "compact": [
+      "Net-(J4-Pin_1)",
+      "Net-(J4-Pin_2)",
+      "Net-(J3-Pin_1)",
+      "Net-(J3-Pin_2)"
+    ],
+    "watts": {
+      "U2": 0.315,
+      "U3": 0.18
+    },
+    "seeds": [
+      3479,
+      9091
+    ]
+  },
+  "1a70202e": {
+    "name": "node",
+    "test": "Shared supply header powers the MCU, SD and temperature sensor. Module location held for external access.",
+    "fixed": [
+      "U1"
+    ],
+    "paths": [
+      [
+        0.15,
+        "J19.3",
+        "U1.12",
+        "U1.13",
+        "J19.1"
+      ],
+      [
+        0.06,
+        "J19.4",
+        "J9.1",
+        "J9.6",
+        "J19.2"
+      ],
+      [
+        0.012,
+        "J19.4",
+        "J13.1",
+        "J13.2",
+        "J19.2"
+      ]
+    ],
+    "sense": {
+      "return": [
+        "J9.6",
+        "J13.2"
+      ]
+    },
+    "loops": {
+      "pulse": {
+        "drive": [
+          "J19.3",
+          "U1.12",
+          "U1.13",
+          "J19.1"
+        ],
+        "receiver": [
+          "J19.5",
+          "J15.3",
+          "J15.2",
+          "J19.1"
+        ],
+        "current_A": 0.05,
+        "di_dt_A_per_s": 2000000
+      }
+    },
+    "sensitive": [
+      "/D4",
+      "/D5"
+    ],
+    "watts": {
+      "U1": 0.17
+    },
+    "seeds": [
+      3479,
+      9091
+    ]
+  },
+  "b81d3bf7": {
+    "name": "light",
+    "test": "Diagnostic current injection only. L1 carries a conflicting capacitance value. Test commutation and feedback geometry without interpreting the physical inductor or rating the circuit.",
+    "fixed": [
+      "D1"
+    ],
+    "paths": [
+      [
+        0.12,
+        "J1.2",
+        "L1.1",
+        "L1.2",
+        "U1.1",
+        "U1.2",
+        "J1.1"
+      ],
+      [
+        0.04,
+        "J1.2",
+        "L1.1",
+        "L1.2",
+        "D2.2",
+        "D2.1",
+        "Q1.3",
+        "Q1.2",
+        "D1.2",
+        "D1.1",
+        "R1.1",
+        "R1.2",
+        "J1.1"
+      ]
+    ],
+    "loops": {
+      "edge": {
+        "drive": [
+          "U1.1",
+          "D2.2",
+          "D2.1",
+          "C2.*",
+          "C2.*",
+          "U1.2"
+        ],
+        "receiver": [
+          "U1.3",
+          "R6.*",
+          "R6.*",
+          "U1.2"
+        ],
+        "current_A": 0.05,
+        "di_dt_A_per_s": 2000000
+      }
+    },
+    "compact": [
+      "Net-(D2-A)"
+    ],
+    "sensitive": [
+      "Net-(U1-FB)",
+      "/Vset"
+    ],
+    "watts": {
+      "U1": 0.055,
+      "L1": 0.015,
+      "D2": 0.012,
+      "Q1": 0.12
+    },
+    "seeds": [
+      3479,
+      9091
+    ]
+  }
+}

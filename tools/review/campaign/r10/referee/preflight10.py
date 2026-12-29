@@ -24,8 +24,7 @@ def preflight(folder, start=None):
     submitted = native10.load(start)
     anchors = lock.read(files["fixed.json"])
     cfg = inputs10.inputs(folder, submitted)
-    issues = list(cold8.identity(native10._normalize(source), native10._normalize(submitted),
-                                 anchors))
+    issues, proof = native10.identity(source, submitted, anchors, files["source"+lock.PCB], start)
     geometry = native10._geometry(source, submitted, anchors)
     for key in ("changed_anchors", "missing_bodies"):
         if geometry[key]:
@@ -49,7 +48,7 @@ def preflight(folder, start=None):
     if set(roles.get("editable_nets", [])) & protected:
         issues.append("overlapping permissions")
     return dict(case=lock.digest(lock.hashes(files)), start=lock.hashes(lock.board_files(start)),
-                issues=issues, anchors=len(anchors), protected_loads=len(set(cfg["loads"]) & protected),
+                issues=issues, outline_check=proof, anchors=len(anchors), protected_loads=len(set(cfg["loads"]) & protected),
                 nets=len(submitted.nets), layers=len(
                     submitted.stackup.copper), loads=len(cfg["loads"]), sense=len(cfg["sense"]),
                 drives=len(cfg["drives"]), corners=len(cfg["points"]), loops=len(cfg["loops"]),
