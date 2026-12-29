@@ -118,6 +118,8 @@ def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False
                              for r in board.saved.layers],
                 via_columns=["x_mm", "y_mm", "from_layer", "downward_A", "loss_W"],
                 two_pad=resistance, results=rows)
+    if getattr(board,"refill_evidence",None):
+        report["refill_evidence"]=board.refill_evidence
     if board.saved.teardrops:
         report["teardrops"] = board.saved.teardrops
     return report
@@ -447,18 +449,10 @@ def _main(argv=None, *, session=None):
     old_board = snapshot(args.before) if args.before else None
     board = snapshot(args.board, previous=old_board.saved if old_board and not args.refill_record else None)
     if args.refill_record:
-        refill = read(args.refill_record)
-        if (not isinstance(refill, dict) or refill.get("board_sha256") != board.saved.board_sha256
-                or refill.get("fill_inputs_sha256") != digest(board.saved.inputs)
-                or refill.get("refilled") is not True or not isinstance(refill.get("producer"), str)
-                or not refill["producer"].strip()):
-            parser.error("refill attestation must identify the editor, board and exact fill inputs")
-        if "routes" in refill:
-            from .realization import require
-            try:
-                require(board.board,refill["routes"])
-            except ValueError as exc:
-                parser.error(str(exc))
+        try:
+            board=board.with_refill(read(args.refill_record))
+        except ValueError as exc:
+            parser.error(str(exc))
     fixed = switches = ()
     taps = None
     checks = {}
@@ -563,10 +557,6 @@ def _main(argv=None, *, session=None):
                 report["warnings"].insert(0,"Raw --copper edits need separate access checks. Use --assist to stage.")
         except ValueError as exc:
             parser.error(str(exc))
-    if args.refill_record:
-        report["refill_evidence"] = dict(status="externally asserted, not authenticated", producer=refill["producer"])
-        if "routes" in refill:
-            report["refill_evidence"]["routes_matched"] = True
     if args.plan:
         from .placement import plan
         try:

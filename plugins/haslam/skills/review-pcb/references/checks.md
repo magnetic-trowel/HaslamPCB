@@ -92,6 +92,21 @@ stale fill, obtain a fresh refill in the editor. Use `--refill-record` only
 with a trusted external record for this exact snapshot and rules. Never
 construct that claim from report hashes alone.
 
+A pour can disappear completely when another polygon takes priority.
+A missing saved polygon can also mean the editor never refilled. A clean
+DRC report alone cannot distinguish these cases. When a trusted editor
+has independently read back the refilled board and confirmed empty layers,
+its record can include `empty_zone_layers`. This is a list of objects with
+the editor zone `id`, `layer` and `net` for every empty layer. The IDs, net
+names and layers must match the missing layers exactly. Invalid polygons
+remain unavailable. This grants no new copper, connections or edit rights.
+
+Keep the editor's `producer`, `refilled`, `board_sha256` and
+`fill_inputs_sha256` fields with that evidence. Use `refill_records` in
+a portfolio to provide the exact record for each named board that needs
+one. Unverified evidence from the design file, an LLM or a prior revision
+must never be used to lift a hold.
+
 For `--batch`, supply an array of argument arrays. The output has one JSON
 line per review. Paths are relative to the working directory.
 

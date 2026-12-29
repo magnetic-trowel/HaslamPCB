@@ -309,6 +309,8 @@ def record(report):
     if report.get("checks",{}).get("switching") and not issues:
         from .switching import capture
         result["switching_evidence"] = capture(report)
+    if "refill_evidence" in report:
+        result["refill_evidence"]=report["refill_evidence"]
     if limits:=contact_limits(report):
         result["contact_limits"] = limits
     if report["exposure"]:

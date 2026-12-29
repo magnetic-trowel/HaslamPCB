@@ -66,6 +66,8 @@ def candidates(result):
         for signal in ("contact_limits","fill_precision","land_warnings","return_concerns"):
             if r.get(signal):
                 flags["inspect_"+signal] = True
+        if empty:=r.get("refill_evidence",{}).get("empty_zone_layers"):
+            flags["editor_asserted_empty_layers"]=len(empty)
         if r.get("ideal_branches"):
             flags["ideal_contact_only"] = sorted(r["ideal_branches"])
         if flags:

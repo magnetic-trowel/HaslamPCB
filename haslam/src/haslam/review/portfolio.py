@@ -96,7 +96,9 @@ def replay(keys, evaluate, axes, *, pitch=.125, attempts=4):
             row["dominated_by"] = [k for k, other in group.items() if k != key and
                                    not (other.get("fill_precision") or row.get("fill_precision")) and
                                    _dominates(other["ranges"], row["ranges"])]
+    evidence = {k:r["refill_evidence"] for k,r in reports.items() if "refill_evidence" in r}
     return dict(history=history, ranking=rank, choices=_present(rank),
+                **({"refill_evidence":evidence} if evidence else {}),
                 scope="Observed sample ranges only. Signed trace follows axis order, coarse then fine. "
                       "Pitches are requested spacings. Confirm convergence and independent eligibility.")
 
@@ -240,8 +242,8 @@ def load(path, *, refine=False):
     spec = read_json(path)
     if not isinstance(spec, dict) or spec.keys() - {
             "boards", "axes", "loads", "checks", "pitch_mm", "attempts", "film", "baseline", "prefer",
-            "intent", "routes", "observe_nets", "blank"}:
-        raise ValueError("expected boards, axes, baseline or blank, loads, checks, pitch_mm, attempts, film, prefer, intent, observe_nets or routes")
+            "intent", "routes", "refill_records", "observe_nets", "blank"}:
+        raise ValueError("expected boards, axes, baseline or blank, loads, checks, pitch_mm, attempts, film, prefer, intent, observe_nets, refill_records or routes")
     observe_nets = spec.get("observe_nets",[])
     if "observe_nets" in spec and (not ("baseline" in spec or "blank" in spec) or not isinstance(observe_nets,list)
             or not observe_nets or not all(isinstance(n,str) and n for n in observe_nets)
@@ -259,6 +261,9 @@ def load(path, *, refine=False):
     if not isinstance(loads, dict) or not isinstance(checks, dict):
         raise ValueError("expected named loads and checks")
     session = Session()
+    refills = spec.get("refill_records",{})
+    if "refill_records" in spec and (not isinstance(refills,dict) or not refills or not refills.keys()<=files.keys()):
+        raise ValueError("provide trusted refill records by board name")
     routes = spec.get("routes",{})
     if "routes" in spec and (not isinstance(routes,dict) or not routes or not routes.keys()<=files.keys()):
         raise ValueError("provide route receipts by board name")
@@ -272,7 +277,7 @@ def load(path, *, refine=False):
                 realization.require(item.board,row)
             else:
                 realization.verify(item.board,row,loads=loads,checks=checks,intent=request,film=spec.get("film"))
-        return item
+        return item.with_refill(refills[key]) if key in refills else item
 
     independent = "blank" in spec
     if "baseline" in spec or independent:

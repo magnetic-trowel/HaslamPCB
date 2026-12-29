@@ -33,6 +33,12 @@ def screen(item, *, out,tag,pitch):
         return
     tic=time.perf_counter()
     snap=Snapshot(path)
+    if "native_empty" in spec:
+        from haslam.review.summary import digest
+        snap=snap.with_refill(dict(board_sha256=spec["sha256"],refilled=True,
+                              fill_inputs_sha256=digest(snap.saved.inputs),
+                              producer="independent native refill and polygon readback",
+                              empty_zone_layers=spec["native_empty"]))
     start=time.perf_counter()
     rows=loops.analyze(snap,spec["loops"],pitch=pitch,refine=True)
     if lock.sha(path)!=spec["sha256"]:

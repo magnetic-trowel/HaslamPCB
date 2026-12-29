@@ -7,6 +7,8 @@ from .frontier import compare
 def _manufacturing(report, out):
     from .dc_paths import notice
     notice(report, out)
+    if empty := report.get("refill_evidence",{}).get("empty_zone_layers"):
+        out["editor_asserted_empty_layers"] = len(empty)
     if evidence := report.get("teardrops"):
         out["teardrops"] = {key: evidence[key] for key in
                             ("enabled_items", "generated_zones", "generated_with_fill", "action")}

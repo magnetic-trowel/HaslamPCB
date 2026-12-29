@@ -18,7 +18,7 @@ import run10
 TERMS=("mutual_nH","copper_partial_nH")
 
 
-def reference(root):
+def reference(root,*,include_empty=False):
     run10.independent()
     manifest=lock.read(root/"manifest.json")
     if lock.digest(manifest["rows"])!=manifest["manifest_sha256"]:
@@ -45,6 +45,15 @@ def reference(root):
                 continue
             board,_,_=run10.native_sources(path,native)
             requests[key]=dict(path=str(board),sha256=native["saved_sha256"],loops=loops)
+            if include_empty:
+                # native_sources just checked the sealed refill, project, rules
+                # and independent editor snapshot. Never infer a zero from a
+                # missing polygon in the lightweight reader or a DRC status.
+                editor=lock.read(path/"native"/"islands.json")[1]
+                empty=[dict(id=z["uuid"],net=z["net"],layer=z["layer"])
+                       for z in editor["zones"] if z["polygons_nm"]==[]]
+                if empty:
+                    requests[key]["native_empty"]=empty
             for n in loops:
                 values[key,n]=[1.e9*g["terminal"]["loops"][n]["coupling"]["copper_mutual_H"]
                                for g in field["grids"]]
@@ -153,10 +162,11 @@ if __name__=="__main__":
     p.add_argument("root",type=Path)
     p.add_argument("plan",type=Path)
     p.add_argument("--expected")
+    p.add_argument("--include-empty",action="store_true")
     p.add_argument("--screen",type=Path)
     p.add_argument("--out",type=Path)
     a=p.parse_args()
-    data,values,groups=reference(a.root)
+    data,values,groups=reference(a.root,include_empty=a.include_empty)
     if a.expected and a.screen and a.out:
         if lock.sha(a.plan)!=a.expected or lock.read(a.plan)!=data:
             raise ValueError("different geometry")

@@ -178,6 +178,55 @@ class Snapshot:
         self.connectivity["refill_required"] = sorted(n for n, states in self.zones.items()
                                                       if "refill_required" in states)
 
+    def with_refill(self, evidence):
+        """Bind a trusted editor's actual fill result to this exact saved copy.
+
+        An editor may remove an entire island. Only explicit empty-layer
+        attestations can resolve an absent polygon. A generic receipt, an
+        unsupported outline, or a failure to parse copper does not suffice.
+        Never mutate a shared Session snapshot.
+        """
+        from copy import copy
+        from dataclasses import replace
+        from .summary import digest
+
+        if (not isinstance(evidence,dict) or evidence.get("board_sha256")!=self.saved.board_sha256
+                or evidence.get("fill_inputs_sha256")!=digest(self.saved.inputs)
+                or evidence.get("refilled") is not True or not isinstance(evidence.get("producer"),str)
+                or not evidence["producer"].strip()):
+            raise ValueError("refill attestation must identify the editor, board and exact fill inputs")
+        if "routes" in evidence:
+            from .realization import require
+            require(self.board,evidence["routes"])
+        board=copy(self)
+        stamp=board.refill_evidence=dict(status="externally asserted, not authenticated",producer=evidence["producer"])
+        if "routes" in evidence:
+            stamp["routes_matched"]=True
+        if "empty_zone_layers" not in evidence:
+            return board
+        empty=evidence["empty_zone_layers"]
+        if not isinstance(empty,list) or not empty or not all(isinstance(e,dict) and
+                set(e)=={"id","layer","net"} and all(isinstance(v,str) for v in e.values())
+                and e["id"] and e["layer"] and e["net"] for e in empty):
+            raise ValueError("expected explicit nonempty editor list of empty zones with id, net and layer")
+        ids={(e["id"],e["layer"],e["net"]) for e in empty}
+        def key(r):
+            return (r.zone,r.layer,r.net)
+        absent=[r for r in self.saved.layers if r.status=="absent"]
+        address=Counter((r.zone,r.layer) for r in self.saved.layers)
+        if (len(ids)!=len(empty) or len(absent)!=len(empty) or ids!={key(r) for r in absent}
+                or any(address[r.zone,r.layer]!=1 or r.polygons for r in absent)):
+            raise ValueError("empty fills must name exactly the unique absent zone layers")
+        # No hypothetical copper or new contacts. Feed only the saved
+        # polygons to all downstream consumers and surface the attestation.
+        board.saved=replace(self.saved,layers=tuple(
+            replace(r,status="saved_unverified") if key(r) in ids else r for r in self.saved.layers))
+        board.zones=defaultdict(set)
+        for r in board.saved.layers:
+            board.zones[r.net].add(r.status)
+        stamp["empty_zone_layers"]=[dict(e) for e in empty]
+        return board
+
     def _node(self):
         self._parent.append(len(self._parent))
         return len(self._parent)-1
