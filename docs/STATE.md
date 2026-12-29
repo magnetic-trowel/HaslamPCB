@@ -68,7 +68,7 @@ Set one with `--set NAMESPACE.KEY=VALUE`. Listed: settings whose default is a tr
 | `operating` | `''` | placement and routing: the board's operating facts (JSON … |
 | `thermal_vias` | `1` | routing (haslam.route.thermal_vias): 1: each part dissipating … |
 | `width_current_margin` | `0.0` | routing (plan): > 0 sizes each net the evaluator's DC plan gives … |
-| `width_drop` | `1` | routing (plan): 1 sizes each rail the placer's distribution term … |
+| `width_drop` | `0` | routing (plan): 1 sizes each rail the placer's distribution term … |
 | `width_role_floor` | `0.0` | routing (plan): > 0 plans every rail, ground and switch node … |
 | `width_role_floor_poured` | `0` | 1: width_role_floor also on layers where the net has a zone (as … |
 | `minimal_copper` | `''` | routing (haslam.route.power_copper): names of KiCad rule areas … |

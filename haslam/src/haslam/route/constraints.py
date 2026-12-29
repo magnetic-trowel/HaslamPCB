@@ -337,12 +337,15 @@ DEFAULTS = dict(
                                    # (3 mm): a width source other than the net class, for boards whose classes
                                    # were never sized for current (width-beyond-class, 2026-11-29). 0: off (class
                                    # widths as before). 3 = power_copper's current_margin.
-    width_drop=1,                  # routing (plan): 1 sizes each rail the placer's distribution term prices
+    width_drop=0,                  # routing (plan): 1 sizes each rail the placer's distribution term prices
                                    # (haslam.physics.distribution.rail_widths: the evaluator's DC plan, rail chains
                                    # through series parts) for its drop budget on this placement: one current density
                                    # dV / (R_s L_max) in all its nets, at least the heat width; within its rule limits
-                                   # and power_copper's current_cap. 0: off. On by default since pdist-pd4 (routed
-                                   # rail drop x0.35, failing rail nets 53 -> 19 on 71 boards).
+                                   # and power_copper's current_cap. 0: class widths; power copper widens afterwards, a
+                                   # track that still burns counts as open and is laid again wide (final_heavy_first).
+                                   # On from pdist-pd4 until 2026-12-29 (routed rail drop x0.35, failing rail nets
+                                   # 53 -> 19 on 71 boards), before those two steps: with them it cost more open
+                                   # connections than it saved (external-fet-power-path.md section 7).
     width_role_floor=0.0,          # routing (plan): > 0 plans every rail, ground and switch node (haslam.circuit.brief
                                    # roles) at least this x its class width, within its rule limits: corpus humans draw
                                    # power nets at a median 1.5x (quartiles 1.0, 2.5) their class width
