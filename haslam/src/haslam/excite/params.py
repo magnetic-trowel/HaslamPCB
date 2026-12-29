@@ -740,6 +740,7 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None, rect_value=N
         e, vi, Vm = CV.ETA, _mag(vi), _mag((V.typ, V.lo, V.hi))
         D = (max(0.05, 1 - vi[2] * e[2] / Vm[1]) if Vm[1] > 0 else 0.05, 1 - vi[0] * e[1] / Vm[0], min(0.95, 1 - vi[1] * e[0] / Vm[2]))
         clip = " (clipped: Vin >= Vout as the rails read, their voltages are suspect)" if vi[0] >= Vm[0] else ""
+        s.meta["duty_unknown"] = bool(clip)
         out["D"] = _p(L, sid, "D", D[1], min(D), max(D), "", "physics",
                       f"boost D = 1 - Vin eta/V with Vin from {vin_net}, eta {e[0]:g}-{e[2]:g} typical (TI SLVA372){clip}")
     elif cls in ("buck", "inverting") and volts(st.get("vout")) and top == "inverting_buck_boost" and vb:
@@ -758,11 +759,13 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None, rect_value=N
         # gave typ V_out/V_in = 1.25 and a low corner of 1.25 at 5 V -> 6.25 V, against a high corner of 0.98
         D = tuple(min(0.98, max(0.02, a / b)) if b > 0 else 0.98 for a, b in ((vo[1], Vm[2]), (vo[0], Vm[0]), (vo[2], Vm[1])))
         clip = " (clipped: Vout >= Vin as the rails read, their voltages are suspect)" if vo[0] >= Vm[0] else ""
+        s.meta["duty_unknown"] = bool(clip)
         out["D"] = _p(L, sid, "D", D[1], min(D), max(D), "", "physics",
                       f"buck D = Vout/Vin with Vout from {st.get('vout')}{clip}")
     else:
         why = f"input rail {vin_net} has no voltage" if vin_net else "input rail not identified"
         out["D"] = _p(L, sid, "D", 0.5, 0.1, 0.9, "", "prior", f"duty unknown ({why})")
+        s.meta["duty_unknown"] = True
     i, t_i = out["I"].typ, max(out["t_i"].typ, 1e-12)
     s.meta["ring"] = ring_estimate(bd, brief, st, fets, text, gan, dict(
         V=out["V"].typ, L=0.0, I_on=i, I_off=i, didt=abs(i) / max(out["t_on"].typ, 1e-12) if "t_on" in out else abs(i) / t_i, t_off=t_i))

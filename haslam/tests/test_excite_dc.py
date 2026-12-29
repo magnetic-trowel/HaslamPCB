@@ -1246,6 +1246,25 @@ def test_an_assumed_motor_current_takes_what_a_stages_other_loads_leave(stage, m
     assert any("assumed for the motor of U1" in n for n in pl.notes) == (motor < 1.5)
 
 
+@pytest.mark.parametrize("unknown, typ", ((False, 0.2), (True, 0.5)))
+def test_a_duty_nobody_knows_restates_no_rating(unknown, typ):
+    """A boost whose output voltage is a placeholder reads 12 V -> 12 V and duty 0.1: its rating stays as it was."""
+    from types import SimpleNamespace as NS
+
+    from haslam.excite.beliefs import Param
+    pl = DC.Plan()
+    pl.feeds = {"HV": dict(kind="cell", I_assumed_max=1.0, cell=dict(id="c", src="cell:c", cls="boost", vin="VIN"))}
+    pl.volts = {"HV": 60.0, "VIN": 12.0}
+    pl.params = [Param("u", "I_A", 0.3, 0.1, 0.9, "A", "prior", "x")]
+    pl.loads = [dict(ref="U2", rail="HV", key=("u", "I_A"))]
+    load = dict(I_out=(0.5, 0.2, 1.0), source="prior", role="onboard", connectors=[], basis="a test", field="nets.HV.I_A", ask="",
+                D=0.5, topology="boost", R=1.0, R_hi=1.0,
+                ratings=[dict(A=1.0, lo=1.0, hi=1.0, what="switch 2 A = 1 A out", basis="", path="inductor")])
+    src = NS(kind="cell", name="cell:c", meta={"default_load": load, "duty_unknown": unknown})
+    DC.default_loads(pl, [src], {"cell:c": {"D": 0.8}}, None)
+    assert pl.params[0].typ == pytest.approx(typ) and pl.feeds["HV"]["I_assumed_max"] == pytest.approx(2 * typ)
+
+
 @pytest.mark.parametrize("text, lo, hi", (("D Diode_SMD:D_SMA", .5, 1.), ("D_Schottky D_SMA", .5, 1.), ("NOPART99 Diode_SMD:D_SMA", .5, 1.)))
 def test_a_series_diode_that_nothing_describes_has_the_range_of_all_diodes(text, lo, hi):
     """It was priced at a bare 0.4 V, with no range, no ledger row and no question."""

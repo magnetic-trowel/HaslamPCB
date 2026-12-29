@@ -2153,8 +2153,9 @@ def default_loads(pl, srcs, P, export_load):
     done = {ld["key"] for ld in pl.loads if ld.get("key") and
             (ld.get("fixed_resistance") or params[ld["key"]].source == "part_table")}
     for r, f in sorted(cells, key=lambda x: (-len(_chain(pl, x[0])), x[0])):
-        d0 = by[f["cell"]["src"]].meta["default_load"]
-        d = LD.at_duty(d0, _cell_vals(f["cell"], cv)[1])
+        meta = by[f["cell"]["src"]].meta
+        d0 = meta["default_load"]           # a duty nobody knows (rails without, or with contradicting, voltages) restates nothing
+        d = d0 if meta.get("duty_unknown") else LD.at_duty(d0, _cell_vals(f["cell"], cv)[1])
         typ, lo, hi = d["I_out"]
         if f.get("I_assumed_max") and d is not d0:
             f["I_assumed_max"] *= d["R_hi"] / d0["R_hi"]
