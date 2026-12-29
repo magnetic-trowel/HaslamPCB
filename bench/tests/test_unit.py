@@ -793,8 +793,8 @@ def test_unconnected_is_counted_where_the_project_ignores_it(tmp_path, monkeypat
     # prepare: the human layout and the task start are counted the same way
     from haslambench import prepare
     monkeypatch.setattr(tools, "run_drc", lambda b, o: dict(violations=[], unconnected_items=[]))
-    assert prepare._drc(ign, None)["unconnected"] == 1
-    assert prepare._drc(warn, None)["unconnected"] == 0
+    assert prepare._drc(ign, tmp_path / "ign.json")["unconnected"] == 1
+    assert prepare._drc(warn, tmp_path / "warn.json")["unconnected"] == 0
 
 
 def test_tools_get_absolute_paths_under_a_relative_workdir(tmp_path, monkeypatch):
@@ -841,7 +841,7 @@ def test_kicad_killed_by_a_signal_is_retried_once(tmp_path, monkeypatch):
     monkeypatch.setattr(tools, "kicad_cli", lambda: ["kicad-cli"])
     assert tools.run_ops("stats", "b")["n"] == 1 and len(calls) == 2
     calls.clear()
-    assert tools.run_drc(tmp_path / "b.kicad_pcb", tmp_path / "d.json") == {"violations": []}
+    assert tools.run_drc(tmp_path / "b.kicad_pcb", tmp_path / "d.json") == {"violations": [], "track_check": tools.TRACK_CHECK}
     assert len(calls) == 2
 
     calls.clear()
