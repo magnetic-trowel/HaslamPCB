@@ -393,6 +393,18 @@ def _build(snapshot,report,loads,policy,*,pitch,edit,automatic,loops):
                     add(**trial)
             except (ValueError, ArithmeticError, sh.errors.GEOSException) as exc:
                 response["skipped"]["contact-return"] = str(exc)
+        if edit and any(v.get("by",{}).get("kind")=="fill"
+                        for v in response["projection"]["changes"] if v.get("by")):
+            from . import refine
+            base = supplied[0]["edit"] if supplied else {}
+            parent = next((v["edit"] for v in menu if v.get("source")=="contact-transfer"
+                           and preserves_projection(base,v["edit"])),base)
+            try:
+                candidate = refine.refill_trial(snapshot,report,policy,edit,parent)
+                if candidate:
+                    add(**candidate)
+            except (ValueError, ArithmeticError, sh.errors.GEOSException) as exc:
+                response["skipped"]["refill-width"] = str(exc)
     return response
 
 
@@ -550,6 +562,9 @@ def options(report):
                                 "clearance, then refill, check connectivity and remeasure switched copper.")
         if compact & changed:
             row["compact_additions"] = sorted(compact & changed)
+        if item["kind"]=="refill-width":
+            row["scope"] = ("Refill required. Check connectivity and remeasure every affected "
+                            "return, loss, coupling and heat against the original.")
         if item.get("exposed_planes"):
             row["exposed_planes"] = item["exposed_planes"]
         row.update(_estimate(report,item))

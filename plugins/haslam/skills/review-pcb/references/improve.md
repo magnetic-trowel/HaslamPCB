@@ -122,6 +122,12 @@ cuts back saved fills. Regrowth, thermals, islands and custom rules can
 change the outcome. A warning can be conservative and an empty list
 cannot certify connectivity. Verify actual copper after refill.
 
+If an editable pour clips a requested trace width, `refill-width` can
+offer a second trial that lets the editor move the fill boundary. Keep
+the original fit. Measure the rail and its return on the actual refill.
+A wider trace can divert ground current or increase pickup at a tap even
+if both nets stay connected. This trial does not unlock held copper.
+
 ```sh
 haslam-review board.kicad_pcb --loads loads.json --checks checks.json --pitch 0.5 --refine --edit idea.json --assist > run.json
 haslam-review --report run.json --next

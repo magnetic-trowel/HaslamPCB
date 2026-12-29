@@ -339,6 +339,71 @@ def project(snapshot, report, edit, *, fixed=(), compact=(), extra_watts=None):
                 "check protected copper, heat, loop and victim metrics under the same loads"])
 
 
+def refill_trial(snapshot,report,policy,edit,parent):
+    """Recover authored width requests stopped by a saved, editable pour.
+
+    Keep the original proposal. Restore only explicitly requested widths and
+    branches. Reserve the parent's vias and copper before allocating width.
+    This is a distinct trial that needs refill and full return verification.
+    """
+    from . import copper_overlay, edit_screen, stage
+
+    held = set(policy["preserve_nets"]) | set(policy["compact_nets"])
+    held.update(obj.net for group in (snapshot.board.tracks,snapshot.board.vias,
+                                      snapshot.board.zones) for obj in group if obj.locked)
+    solved = {n for n,row in report["results"].items() if "error" not in row}
+    enabled = (set(policy["editable_nets"]) & solved)-held
+    held.update(z.net for z in snapshot.board.zones if z.net and z.net not in enabled)
+    rows = [r for r in snapshot.saved.layers if r.net and r.net in enabled and
+            r.status=="saved_unverified"]
+    movable = {id(g) for r in rows for g in r.polygons}
+    if not movable or not (edit.get("width") or edit.get("tracks")):
+        return
+    view = copy(snapshot)
+    view._shapes = defaultdict(list,{l:[r for r in items if id(r[1]) not in movable]
+                                     for l,items in snapshot._shapes.items()})
+    # Do not grant authority for vias or pours based on a speculative fill.
+    geometry = dict(parent.get("geometry",{}))
+    if parent.keys()-{"tracks","geometry"} or any(item["net"] not in enabled
+              for k in ("tracks","vias","pours") for item in geometry.get(k,())):
+        return
+    # Recheck the requested links if the conservative projection dropped them.
+    if not geometry.get("tracks") and edit.get("geometry",{}).get("tracks"):
+        trial = project(view,report,edit,fixed=held,compact=())
+        links = trial["alternative"].get("geometry",{}).get("tracks")
+        if links:
+            geometry["tracks"] = links
+    reserved = copper_overlay.build(view,{"geometry":geometry},enabled,solids_only=True)
+    widths = _widths(snapshot,report,edit,enabled,(),[],Space(reserved))
+    vias = [Via("",v["net"],*v["at"],v["size"],v["drill"],list(snapshot.z))
+            for v in geometry.get("vias",())]
+    for t in snapshot.board.tracks:
+        if t.uuid in widths:
+            width = min([widths[t.uuid]]+[stage.via_width_limit(snapshot.board,t,v) for v in vias])
+            widths[t.uuid] = math.floor(width*_GRID)/_GRID
+            if widths[t.uuid]<=t.width:
+                del widths[t.uuid]
+    for uid,w in stage._widths(snapshot.board,parent,enabled).items():
+        widths[uid] = max(widths.get(uid,0.),w)
+    if not widths or widths==parent.get("tracks",{}):
+        return
+    proposal = dict(tracks=widths)
+    if geometry:
+        proposal["geometry"] = geometry
+    review = edit_screen.evaluate(snapshot,proposal,editable=enabled,protected=held,preview_fill=True)
+    if review["conflict_count"]:
+        raise ValueError("joint width and return clearance conflict")
+    preview = review.get("fill_preview",{})
+    if not preview or preview.get("unavailable"):
+        raise ValueError("editable fill exposure could not be checked")
+    if preview["split_count"]:
+        raise ValueError("width recovery may disconnect a return after refill")
+    if set(preview["affected"])-enabled:
+        raise ValueError("width recovery may disturb an unapproved net")
+    return dict(kind="refill-width",request=proposal,designer_edit=True,
+                parent_edit_sha256=digest(parent),exposed_planes=sorted(preview["affected"]))
+
+
 def grow(snapshot,report,*,fixed=(),compact=(),scale=4.,extra_watts=None):
     """Try to allocate width jointly on active, editable strokes."""
     _size(scale)
