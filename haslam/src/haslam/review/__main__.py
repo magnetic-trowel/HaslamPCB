@@ -155,6 +155,8 @@ def _main(argv=None, *, session=None):
     parser.add_argument("--refill-record", type=Path, help="trusted editor refill attestation for the candidate")
     parser.add_argument("--receipt", type=Path, help="check staged routes, design and operating inputs after saving")
     parser.add_argument("board", type=Path, nargs="?")
+    parser.add_argument("--simulation", type=Path, help="read a trusted haslam.sim result for this exact board")
+    parser.add_argument("--before-simulation", type=Path, help="matching simulation result for --before")
     parser.add_argument("--report", type=Path, help="read a previous full JSON report without solving again")
     views = parser.add_mutually_exclusive_group()
     views.add_argument("--preflight", action="store_true", help="check an --edit or compare saved terminals with --before, without solving")
@@ -210,6 +212,19 @@ def _main(argv=None, *, session=None):
         except (OSError, ValueError) as exc:
             parser.error(f"{path}: {exc}")
 
+    if args.simulation or args.before_simulation:
+        allowed = {"board", "simulation", "before", "before_simulation", "limit"}
+        if not args.board or not args.simulation or any(
+                k not in allowed and v != parser.get_default(k) for k,v in vars(args).items()):
+            parser.error("use BOARD --simulation FILE with optional --before BOARD --before-simulation FILE or --limit")
+        from .simulation import summarize
+        try:
+            data = summarize(args.board, args.simulation, before=args.before,
+                             baseline=args.before_simulation, limit=limit)
+            print(json.dumps(data, allow_nan=False))
+        except (AttributeError,KeyError,TypeError,IndexError,ArithmeticError,ValueError,OSError) as exc:
+            parser.error(f"invalid simulation evidence ({exc})")
+        return 0
     if args.copper_limit is not None and (not args.copper or args.copper_limit < 1):
         parser.error("--copper-limit requires --copper and a positive integer")
     def comparison_view(report):

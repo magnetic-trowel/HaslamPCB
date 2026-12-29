@@ -39,6 +39,21 @@ def load_board(path, pintypes=None, schematic=None):
     return b
 
 
+def setup_identity(board, source, schematic, pintypes):
+    """Evidence for comparing two evaluations of the same frozen testbench."""
+    def sha(path):
+        return hashlib.sha256(Path(path).read_bytes()).hexdigest() if path else None
+    here = Path(__file__).parent
+    modules = {p.name: sha(p) for p in sorted(here.glob("*.py"))}
+    inputs = dict(input=sha(source or board), schematic=sha(schematic), pintypes=sha(pintypes),
+                  solver=hashlib.sha256(json.dumps(modules, sort_keys=True).encode()).hexdigest())
+    rules = {}
+    for ext in (".kicad_pro", ".kicad_dru"):
+        file = Path(board).with_suffix(ext)
+        rules[ext] = sha(file) if file.is_file() else None
+    return dict(inputs, rules=rules)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="haslam.sim")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -119,6 +134,7 @@ def main(argv=None):
     rep["board"] = dict(file=a.board, sha256=hashlib.sha256(Path(a.board).read_bytes()).hexdigest())
     rep["testbench"] = dict(file=a.testbench, sha256=hashlib.sha256(Path(a.testbench).read_bytes()).hexdigest())
     rep["design_skipped"] = ctx.design.skipped
+    rep["simulation_inputs"] = setup_identity(a.board, a.input, a.schematic, a.pintypes)
     from haslam.hazards import finalize, sim_hazards
     finalize(rep, extra=sim_hazards(rep))
     write(rep, a.out)

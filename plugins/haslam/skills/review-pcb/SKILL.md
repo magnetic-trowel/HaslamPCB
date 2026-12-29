@@ -27,6 +27,9 @@ Keep the original design, its project and rules together.
 * **Connected draft**. Identify the important loads, paths and roles,
   then run the review below. Supply the user's priorities. Avoid making
   an implicit trade between receiver error, efficiency and temperature.
+* **Saved circuit simulation**. Use [the simulation check](references/simulation.md)
+  to match a trusted HaslamPCB result to the saved board and flag missing
+  facts or numerical failures. Never treat a change in switch loss as copper loss.
 
 ## Establish intent
 
