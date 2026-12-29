@@ -65,6 +65,92 @@ def spoke_links(m, layer, w, a, z, gap, k_cu=K_CU):
     return out
 
 
+class LaminateError(ValueError):
+    """Heat or a conducting contact is not representable on this substrate grid."""
+
+
+class Laminate:
+    """Finite-volume support from the board outline less holes (mm).
+
+    A cell has one temperature per layer. Keep its actual face area and shared edge lengths
+    rather than classifying the entire cell by its centre. The centre-to-centre path length
+    remains one pitch, as for the electrical bars. Require a common conducting neighbour
+    if clipping leaves separate pieces of laminate in a single cell.
+    """
+    def __init__(self, m, geometry, copper_geometry=None):
+        import shapely as sh
+
+        if geometry.is_empty or not geometry.is_valid:
+            raise LaminateError("empty or invalid laminate geometry")
+        # Work in mesh coordinates. Cancel roundoff in (x - x0) / pitch when a board
+        # edge lies exactly on a grid line, without a geometric sliver/area cutoff.
+        origin = np.array([m.x0, m.y0])
+
+        def grid(xy):
+            v = (xy - origin) / m.pitch
+            tol = 8 * np.spacing(np.maximum(np.abs(origin), np.abs(xy))) / m.pitch
+            return np.where(np.abs(v - np.rint(v)) <= tol, np.rint(v), v)
+
+        board = sh.transform(geometry, grid)
+        if not board.is_valid:
+            raise LaminateError("laminate detail below coordinate precision")
+        # Every partly covered cell has its centre within sqrt(2)/2 pitches of an edge.
+        # Do geometry intersections only in this band, including on interior rings.
+        band = m.cells_in(geometry.boundary.buffer(m.pitch))
+        j, i = np.nonzero(band)
+        pieces = sh.intersection(sh.box(i, j, i + 1, j + 1), board)
+        parts, owner = sh.get_parts(pieces, return_index=True)
+        # A drill tangent to a grid line leaves two tips, each sharing a positive length
+        # of that edge with the same contiguous material on the other side. The one-node
+        # approximation is local in that case. Refuse to short across e.g. a slot: prove
+        # that just ONE adjacent cell, without any other split cells, joins every piece.
+        for k in np.flatnonzero(np.bincount(owner[sh.area(parts) > 0]) > 1):
+            for dj, di in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                y, x = j[k] + dj, i[k] + di
+                if 0 <= y < m.ny and 0 <= x < m.nx:
+                    other = board.intersection(sh.box(x, y, x + 1, y + 1))
+                    if other.geom_type == "Polygon" and other.union(pieces[k]).geom_type == "Polygon":
+                        break
+            else:
+                raise LaminateError("disconnected laminate within one cell, refine the mesh")
+        self.area = area = m.cells_in(geometry).astype(float)
+        area[j, i] = np.clip(sh.area(pieces), 0., 1.)
+        self.active = active = area > 0
+        self.aperture = {}
+        for o, dj, di in (("x", 0, 1), ("y", 1, 0)):
+            a, b = np.s_[:m.ny - dj, :m.nx - di], np.s_[dj:, di:]
+            adjacent = active[a] & active[b]
+            j, i = np.nonzero(adjacent & (band[a] | band[b]))
+            start = np.column_stack((i + di, j + dj))
+            faces = sh.linestrings(np.stack((start, start + [dj, di]), axis=1))
+            # A collinear outline is a free edge, not an inter-cell connection.
+            contact = sh.difference(sh.intersection(faces, board), board.boundary)
+            width = self.aperture[o] = adjacent.astype(float)
+            width[j, i] = np.clip(sh.length(contact), 0., 1.)
+        # Filaments paint centre-line cells, so even a *full* cell next to an aligned
+        # edge can carry overhanging copper. Check the physical width, including for
+        # tracks wider than a pitch. A cell centre is at most one pitch from its strip.
+        witness = area < 1
+        if copper_geometry is not None:
+            width = max(max((w for w, _ in m.thin.values()), default=0.),
+                        max((strip[5] for strip in m.panel.values()), default=0.))
+            witness |= m.cells_in(geometry.boundary.buffer(m.pitch + width / 2)) if width else band
+        for l, layer in enumerate(m.layers):
+            lab = m.lab[l]
+            at_edge = (lab >= 0) & witness
+            for k in np.unique(lab[at_edge]):
+                net = m.nets[k]
+                if copper_geometry is None:
+                    raise LaminateError(f"missing copper geometry for {net} on {layer.name} at board edge")
+                metal = sh.transform(copper_geometry(net, layer.name), grid)
+                j, i = np.nonzero((area < 1) & (lab == k))
+                cells = sh.box(i, j, i + 1, j + 1)
+                if np.any(~active[j, i]) or np.any(sh.area(sh.intersection(cells, metal)) <= 0):
+                    raise LaminateError(f"unresolved copper contact for {net} on {layer.name}, refine the mesh")
+                if sh.area(sh.difference(metal, board)) > 0:
+                    raise LaminateError(f"{net} on {layer.name} extends outside the laminate or into a hole")
+
+
 class Thermal:
     """The conduction network of a mesh. gaps: dielectric thickness (mm) between consecutive layers.
     sinks: [(layer index, G)] with G an (ny, nx) array of W/K per cell from that layer's cells to a sink
@@ -76,13 +162,17 @@ class Thermal:
         """junctions: [(cells, G, G_air)]: cells [(layer, j, i)] under the part's pads, G (W/K) the junction to all of
         them (split equally), G_air (W/K) the junction to the ambient (0: none). solve_j() puts heat into them.
         sheet: (L, ny, nx) sheet conductances (W/K per square) in place of the raster's (a what-if, a derivative check).
-        substrate: (ny, nx) mask of board material. With no mask the whole window is laminate."""
+        substrate: Laminate or (ny, nx) mask of board material. With no mask the whole window is laminate."""
         self.m = m
         L, ny, nx = m.lab.shape
         self.shape = (L, ny, nx)
-        self.substrate = active = np.ones((ny, nx), bool) if substrate is None else np.asarray(substrate, bool)
+        self.laminate = lamina = substrate if isinstance(substrate, Laminate) else None
+        self.substrate = active = (lamina.active if lamina is not None else np.ones((ny, nx), bool)
+                                   if substrate is None else np.asarray(substrate, bool))
         self.sinks = [(int(l), np.where(active, G, 0.0)) for l, G in sinks]
         p = m.pitch * 1e-3
+        area = lamina.area if lamina is not None else active
+        self.face_area_m2 = area * (p * p)
         self.n_cells = n_cells = L * int(active.sum())
         self.full_grid = n_cells == L * ny * nx
         self.junctions = [(list(dict.fromkeys(tuple(c) for c in cells)), float(G), float(Ga)) for cells, G, Ga in junctions]
@@ -114,20 +204,23 @@ class Thermal:
         # so two nets' touching cells pass no heat through copper and a thin track conducts by its own width) beside the
         # laminate; a given sheet: half-cells in series
         for o, sa, sb in (("x", np.s_[:, :, :-1], np.s_[:, :, 1:]), ("y", np.s_[:, :-1, :], np.s_[:, 1:, :])):
+            aperture = 1.0 if lamina is None else lamina.aperture[o]
             if sheet is not None:
                 with np.errstate(divide="ignore"):                # a cell without copper or laminate joins nothing
-                    G = 2.0 / (1.0 / g[sa] + 1.0 / g[sb])
+                    G = 2.0 * aperture / (1.0 / g[sa] + 1.0 / g[sb])
             else:
                 G = np.empty(idx[sa].shape)
                 for l in range(L):
                     w, scale = m.bars(l, o)
-                    G[l] = lam + self.g_cu[l] * w / (m.pitch * scale) * (copper[sa][l] & copper[sb][l])
+                    if lamina is not None and np.any((w > 0) & (aperture == 0)):
+                        raise LaminateError("electrical bar crosses a closed laminate edge, refine the mesh")
+                    G[l] = lam * aperture + self.g_cu[l] * w / (m.pitch * scale) * (copper[sa][l] & copper[sb][l])
                 G = np.where(active[sa[1:]] & active[sb[1:]], G, 0.0)
             link(idx[sa].ravel(), idx[sb].ravel(), G.ravel())
         # between layers: the dielectric under each cell, and the vias' barrels
         for l in range(L - 1):
             gap = gaps[l] * 1e-3
-            link(idx[l].ravel(), idx[l + 1].ravel(), active.ravel() * (k_fr4 * p * p / gap))
+            link(idx[l].ravel(), idx[l + 1].ravel(), area.ravel() * (k_fr4 * p * p / gap))
         for v in m.vias:
             j, i = m.cell(v.x, v.y)
             if not (0 <= j < ny and 0 <= i < nx and active[j, i]):
@@ -157,7 +250,7 @@ class Thermal:
             diag[n_cells + k] += Ga + (0.0 if len(self.jlinks[k][1]) else max(G, 1e-12))   # padless: a floor, never singular
         self.faces = idx[[0, L - 1]][:, active]
         for face in self.faces:
-            diag[face] += h * p * p
+            diag[face] += h * self.face_area_m2[active]
         for l, G in self.sinks:
             diag[idx[l, active]] += G[active]
         A = sp.csc_matrix((vals, (rows, cols)), shape=(n, n)) + sp.diags(diag)
@@ -194,7 +287,7 @@ class Thermal:
         d = np.zeros_like(self.diag)
         if h is not None and h != self.h:
             for face in self.faces:
-                d[face] += (h - self.h) * self.p2
+                d[face] += (h - self.h) * self.face_area_m2[self.substrate]
         new = [(int(l), np.where(self.substrate, G, 0.0)) for l, G in sinks] if sinks is not None else self.sinks
         for (l, G0), (_, G1) in zip(self.sinks, new):
             d[self.idx[l, self.substrate]] += G1[self.substrate] - G0[self.substrate]
@@ -250,6 +343,8 @@ class Thermal:
         grid = np.asarray(grid, dtype=float)
         trailing = grid.shape[3:]
         if not self.full_grid:
+            if self.laminate is not None and np.any(grid[:, ~self.substrate] != 0):
+                raise LaminateError("nonzero source outside the laminate")
             grid = grid[:, self.substrate]
         return grid.reshape((self.n_cells,) + trailing)
 
@@ -278,6 +373,8 @@ class Thermal:
                 da = np.where(den > 0, 2 * gb ** 2 / den, 0.0)
                 db = np.where(den > 0, 2 * ga ** 2 / den, 0.0)
             f = (lam[sa] - lam[sb]) * (T[sa] - T[sb])
+            if self.laminate is not None:
+                f *= self.laminate.aperture["y" if ax == 1 else "x"]
             out[sa] -= da * f
             out[sb] -= db * f
         out[:, ~self.substrate] = 0.0

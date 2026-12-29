@@ -590,6 +590,9 @@ def etc_solve(th, Qp, Qc0, a0, t_sinks=None, pj=None, s=None, tol=TCR_TOL_K, max
     nj = len(th.junctions)
     pj = np.zeros(nj) if pj is None else np.asarray(pj, float)
     s = np.zeros(nj) if s is None else np.asarray(s, float)
+    if th.laminate is not None and np.any(Qc0[:, ~th.substrate] != 0):
+        from haslam.em.thermal import LaminateError
+        raise LaminateError("nonzero copper heat outside the laminate")
     Qc0 = np.where(th.substrate, Qc0, 0.0)
     d = MAT.ALPHA_CU * Qc0
     T0, TJ0 = th.solve_j(Qp + a0 * Qc0, pj, t_sinks)
@@ -733,19 +736,74 @@ def sustained_load_corner(bd, dcp, intent, corner):
     return sustained
 
 
-def _substrate_mask(m, board):
-    from shapely.ops import unary_union
+def _nonplated_holes(board):
     from haslam.board import transform
     from haslam.place.legalize import hole_shape
 
-    outline = unary_union(getattr(board, "outline", None) or [])
-    active = np.ones(m.lab.shape[1:], bool) if outline.is_empty else m.cells_in(outline)
     for fp in board.footprints:
         for p in fp.pads:
             if p.kind == "np_thru_hole" and p.drill:
-                hole = transform.place_geom(hole_shape(p), fp.x, fp.y, fp.rot, fp.side)
-                active &= ~m.cells_in(hole)
+                yield transform.place_geom(hole_shape(p), fp.x, fp.y, fp.rot, fp.side)
+
+
+def _substrate_mask(m, board):
+    """Legacy centre mask. New heat solves use substrate_cells for conservative edge treatment."""
+    from shapely.ops import unary_union
+
+    outline = unary_union(getattr(board, "outline", None) or [])
+    active = np.ones(m.lab.shape[1:], bool) if outline.is_empty else m.cells_in(outline)
+    for hole in _nonplated_holes(board):
+        active &= ~m.cells_in(hole)
     return active
+
+
+def substrate_cells(bm):
+    """The finite-volume substrate of a BoardMesh, including partial cells and NPTH bores."""
+    import shapely as sh
+    from haslam.em.thermal import Laminate, LaminateError
+
+    m, b = bm.m, bm.b
+    try:
+        outline = sh.union_all(getattr(b, "outline", None) or [])
+        if outline.is_empty:
+            outline = sh.box(m.x0, m.y0, m.x0 + m.nx * m.pitch, m.y0 + m.ny * m.pitch)
+        holes = list(_nonplated_holes(b))
+        board = outline.difference(sh.union_all(holes)) if holes else outline
+        return Laminate(m, board, getattr(bm, "copper_geometry", None))
+    except sh.errors.GEOSException as exc:
+        raise LaminateError(f"unresolved substrate geometry: {exc}") from exc
+
+
+def _sustained_injections(dcp, corners, terminals):
+    """Validate the actual thermal patterns, which can differ from the DC peak-load cases."""
+    from haslam.em.thermal import LaminateError
+    from . import dc
+
+    patterns = []
+    for c, cv in enumerate(corners):
+        lost = []
+        injection = dc.injections(dcp, cv, lost)
+        issues = dc.imbalance(dcp, injection, lost)
+        for pad, amps in injection.items():
+            if not np.isfinite(amps):
+                issues.append(f"nonfinite injection at {pad}")
+            elif amps and not terminals.get(pad):
+                issues.append(f"{amps:+.5g} A at unresolved terminal {pad}")
+        if issues:
+            raise LaminateError(f"unrepresented sustained current at corner {c}: " + ", ".join(issues))
+        patterns.append({pad: amps for pad, amps in injection.items() if amps})
+    return patterns
+
+
+def _heated_parts(per, pads_of):
+    """Every dissipating part needs a pad on this mesh, including at non-typical corners."""
+    from haslam.em.thermal import LaminateError
+
+    refs = sorted({ref for _, heat, _, _ in per for ref, w in heat.items() if w > 0})
+    missing = [ref for ref in refs if not pads_of.get(ref)]
+    if missing:
+        raise LaminateError("positive part heat without resolved pad contact: " + ", ".join(missing))
+    return refs
 
 
 def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, notes, intent=None, ac_parts=None,
@@ -759,7 +817,6 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
     import time
     from haslam.em import solve as ES
     from haslam.em import thermal as TH
-    from . import dc as DC
     from . import harm as HA
     t0 = time.time()
     hp = params(bd, dcp, P, intent)
@@ -824,7 +881,16 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
     if up:
         notes.append("thermal: loss not computed (a rail's voltage is unknown; state nets.<rail>.V_V): "
                      + ", ".join(f"{ref} feeding {r}" for r, ref in up))
-    injs = [{q: a for q, a in DC.injections(dcp, cv).items() if q in m.terminals} for cv in cvs]
+    def unsupported(reason):
+        notes.append(f"thermal: {reason}; temperatures not computed")
+        if tcr_out is not None:
+            tcr_out["incomplete"] = True
+        return []
+
+    try:
+        injs = _sustained_injections(dcp, cvs, m.terminals)
+    except TH.LaminateError as exc:
+        return unsupported(exc)
     from .evaluate import _solver_line, _solver_row
     t_band = time.time()
     if any(injs):
@@ -835,15 +901,15 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
         # no DC flow in the copper (only self-powered parts dissipate): no copper heat, nothing to factor
         res = [({}, dict(net=net_dc, x=np.zeros(net_dc.n_br)))] * len(injs)
     if any(V is None for V, _ in res):
-        notes.append("thermal: the DC flow does not close in the copper; temperatures not computed")
-        return []
+        return unsupported("the DC flow does not close in the copper")
     gaps = list(b.stackup.gaps) if len(b.stackup.gaps) == len(m.layers) - 1 else [1.6 / max(len(m.layers) - 1, 1)] * (len(m.layers) - 1)
-    substrate = _substrate_mask(m, b)
+    try:
+        lamina = substrate_cells(bm)
+    except TH.LaminateError as exc:
+        return unsupported(exc)
+    substrate = lamina.active
     if not substrate.any():
-        notes.append("thermal: no substrate cells resolved; temperatures not computed")
-        if tcr_out is not None:
-            tcr_out["incomplete"] = True
-        return []
+        return unsupported("no substrate cells resolved")
     kinds = {e.name: e.kind for e in bd.circuit.elems}
     pads_of = {}
     for t, cells in m.terminals.items():
@@ -913,7 +979,9 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
     for c in range(ncp):
         val = hc[c]
         V, info = res[c]
-        Qc0 = copper_heat(info["net"], info["x"], m.lab.shape) * substrate       # I^2 R at T_REF_C
+        Qc0 = copper_heat(info["net"], info["x"], m.lab.shape)  # I^2 R at T_REF_C, never discard boundary heat
+        if np.any(Qc0[:, ~substrate] != 0):
+            return unsupported("copper heat outside the laminate")
         lc, ts = {}, {}
         start = len(records)
         heat = part_heat(bd, dcp, cvs[c], val, injs[c], {k: v[c] for k, v in (ac_parts or {}).items()}, losses=lc,
@@ -929,7 +997,10 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
                 lc[ref] = lc.get(ref, 0.0) + w
                 ts.setdefault(ref, []).append((w, MAT.ALPHA_CU, MAT.T_REF_C))
         per.append((Qc0, heat, lc, ts))
-    jrefs = sorted({r for _, heat, _, _ in per for r, w in heat.items() if w > 0 and pads_of.get(r)})
+    try:
+        jrefs = _heated_parts(per, pads_of)
+    except TH.LaminateError as exc:
+        return unsupported(exc)
     jk = {r: k for k, r in enumerate(jrefs)}
     npins_of = {}
     for t in m.terminals:
@@ -959,19 +1030,23 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
         Tamb = val[("heat", "T_amb_C")]
         sinks, t_sinks = [], []
         for k, li, mask, tc in regions:
+            weight = mask * lamina.area
             if (f"heat:sink{k}", "G_W_K") in val:
                 G = val[(f"heat:sink{k}", "G_W_K")]
-                sinks.append((li, mask * (G / mask.sum())))
+                sinks.append((li, weight * (G / weight.sum())))
             else:
                 G = val[(f"heat:sink{k}", "h_W_m2K")]
-                sinks.append((li, mask * (G * (m.pitch * 1e-3) ** 2)))
+                sinks.append((li, weight * (G * (m.pitch * 1e-3) ** 2)))
             t_sinks.append((tc[0] - Tamb) if tc else 0.0)
         jl = jlinks(val, h)
         # one factorization, at the first corner (the typical point); every other corner's cooling and junction links
         # differ by a small symmetric change and are solved on it by preconditioned CG
         if "base" not in th_cache:
-            th_cache["base"] = TH.Thermal(m, gaps, h=h, sinks=sinks, cut=cut, links=links, substrate=substrate,
-                                          junctions=[(pads_of[r], G, Ga) for r, (G, Ga) in zip(jrefs, jl)])
+            try:
+                th_cache["base"] = TH.Thermal(m, gaps, h=h, sinks=sinks, cut=cut, links=links, substrate=lamina,
+                                              junctions=[(pads_of[r], G, Ga) for r, (G, Ga) in zip(jrefs, jl)])
+            except TH.LaminateError as exc:
+                return unsupported(exc)
         th = th_cache["base"] if c == 0 else th_cache["base"].variant(h=h, sinks=sinks, junctions=jl)
         Qc0, heat, lc, ts = per[c]
         for ref, w in lc.items():

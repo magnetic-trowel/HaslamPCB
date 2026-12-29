@@ -175,8 +175,12 @@ class BoardMesh:
         for v in vias:
             for layer in span(v.layers):
                 add(v.net, layer, Point(v.x, v.y).buffer(v.size / 2, quad_segs=8))
+        # Keep the geometry actually painted, for checking support in thermal boundary cells.
+        # A raster label alone is insufficient (a forced pad claim or topology repair can add one).
+        self._painted, self._thin = {}, thin
         for (net, layer), gs in geo.items():
-            m.paint(self.li[layer], net, unary_union(gs).intersection(win))
+            copper = self._painted[net, layer] = unary_union(gs).intersection(win)
+            m.paint(self.li[layer], net, copper)
         for t, pts in thin:
             m.paint_line(self.li[t.layer], t.net, pts, t.width)
         # a pad that kept no cell of its own (smaller than a cell, or every cell it touches covered more by other
@@ -217,6 +221,14 @@ class BoardMesh:
         if topology:
             from . import topology as T
             self.topology = T.check(self, repair=topology == "repair")
+
+    def copper_geometry(self, net, layer):
+        """Net polygons in this window, including the physical width of filamentary tracks."""
+        from shapely import LineString, union_all
+
+        thin = [LineString(pts).buffer(t.width / 2, quad_segs=8).intersection(self.win)
+                for t, pts in self._thin if t.net == net and t.layer == layer]
+        return union_all([self._painted.get((net, layer)), *thin])
 
     def reliefs(self, max_gap=2.0, step=0.05):
         """Thermal reliefs between pads and their pours, read from KiCad's refill (which has applied every zone's
