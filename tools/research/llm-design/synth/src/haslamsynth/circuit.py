@@ -891,7 +891,9 @@ class CircuitChecks:
         s = plain(name) or plain(text)
         head = re.split(r"[/_ ]", re.sub(r"\d$", "", s))[0]
         bar = "~" in name or "~" in text or name.startswith(("/", "n")) or bool(re.search(r"(_N|#|/)$", name))
-        said = (r.params.get("en_high_V") or r.params.get("en_rising_V") or {}).get("cond", "") if r else ""
+        # an ON/OFF pin's levels have keys of their own: most such pins turn the part off when high
+        said = next((r.params[k].get("cond", "") for k in ("en_high_V", "en_rising_V", "on_off_high_V", "en_off_threshold_V")
+                     if r.params.get(k)), "") if r else ""
         if re.search(r"active[- ]low", text, re.I) or re.search(r"\b(off|disabled|shut ?down)\b", said, re.I) \
                 and not re.search(r"\bon\b(?!/)|enabled", re.sub(r"ON/OFF", "", said)):
             return "low"
@@ -943,7 +945,8 @@ class CircuitChecks:
         need = None
         if r:
             need = next((r.value(k, w) for k, w in (("en_high_V", ("min", "typ", "max")), ("en_rising_V", ("typ", "max")),
-                                                    ("en_threshold_V", ("typ", "max"))) if r.value(k, w)), None)
+                                                    ("on_off_high_V", ("min", "typ", "max")), ("en_threshold_V", ("typ", "max")))
+                         if r.value(k, w)), None)
         if volts <= 0.0 or (need and volts < need):
             self.add("circuit.enable_off", "error",
                      f"{who} is held at {volts:.3g} V {how}" + (f", below the {need:g} V it needs ({r.label})" if need and volts > 0
