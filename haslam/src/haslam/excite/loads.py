@@ -166,6 +166,29 @@ def stated_rail_current(intent, vout):
     return intent_value(intent, "nets", vout, "I_A") if vout else None
 
 
+def at_duty(d, D):
+    """The default load d (stage_default) of a stage that runs at duty D. d's part ratings were turned into output
+    current at the duty known there, 0.5 where a rail's voltage was not: a boost's 3.25 A switch then passed for 1.6 A
+    out, and the loads below it for real, where at a ratio of five it gives 0.6 A."""
+    if d["source"] == "intent" or abs(D - d["D"]) <= 1e-3:
+        return d
+    def k(path):
+        """Output current per ampere of the rated part at D, over that at d's duty."""
+        out = lambda D: CV.output_from_inductor(d["topology"], 1.0, D) / (
+            max(CV.rectifier_current(d["topology"], 1.0, D), 1e-3) if path == "rectifier" else 1.0)
+        return 1.0 if path == "output" else out(D) / out(d["D"])
+    ratings = sorted((dict(x, **{f: round(x[f] * k(x["path"]), 4) for f in ("A", "lo", "hi")}) for x in d["ratings"]),
+                     key=lambda x: x["A"])
+    R, R_hi = ratings[0]["A"], min(x["hi"] for x in ratings)
+    if R == round(d["R"], 4) and R_hi == round(d["R_hi"], 4):
+        return d
+    typ, lo, hi = (x * R / d["R"] for x in d["I_out"])
+    said = f"at the duty {D:.2g} the stage runs at"
+    return dict(d, D=D, ratings=ratings, R=R, R_hi=R_hi, R_basis=f"{ratings[0]['what'].split(' = ')[0]}, {R:.3g} A out {said}",
+                I_out=(typ, lo, min(hi, R_hi)), basis=f"{d['basis']}; {typ:.3g} A {said}",
+                ask=f"{d['ask']} The assumption is {typ:.3g} A {said}.")
+
+
 def stage_default(sid, st, brief, bd, intent, text, top, vi, vo, eta=None):
     """The operating load of cell sid without a stated one: dict(role, role_basis, connectors, fraction, R, ratings,
     I_out (typ, lo, hi), source, basis, ask, field), or None (not a DC-DC topology, or the model is missing).
@@ -190,9 +213,9 @@ def stage_default(sid, st, brief, bd, intent, text, top, vi, vo, eta=None):
     stated = stated_rail_current(intent, vout)
     ratings = []                                     # (output A, label, detail, (lo, hi) output A)
 
-    def add(I, I_out, label, detail, span=None):
+    def add(I, I_out, label, detail, span=None, path="output"):
         conv = f" = {I_out:.3g} A out" if abs(I_out - I) > 0.005 * I else ""
-        ratings.append((I_out, f"{label}{conv}", detail, span or (I_out, I_out)))
+        ratings.append((I_out, f"{label}{conv}", detail, span or (I_out, I_out), path))
     unrated = None
     fets = external_fets(st, brief, bd)
     outside = "main" in fets
@@ -210,7 +233,7 @@ def stage_default(sid, st, brief, bd, intent, text, top, vi, vo, eta=None):
         # no output current rated: the switch current limit bounds the inductor current, as a rating of the inductor does
         v = tab["I_sw_max_A"][0]
         add(v, CV.output_from_inductor(top, v, D), f"controller {c} switch limit {v:g} A",
-            f"datasheet switch current limit, no output current rated ({str(tab['I_sw_max_A'][3])[:120]})")
+            f"datasheet switch current limit, no output current rated ({str(tab['I_sw_max_A'][3])[:120]})", path="inductor")
     else:
         row = table_row(part_number(parts.get(st.get("controller")) or {}, intent) or text)
         if row and row[2]:
@@ -218,7 +241,7 @@ def stage_default(sid, st, brief, bd, intent, text, top, vi, vo, eta=None):
                 f"rated output in haslam.circuit.part_limits.SWITCHER_TABLE ({row[5]})")
         elif row and row[3]:
             add(row[3], CV.output_from_inductor(top, row[3], D), f"controller {c} switch limit {row[3]:g} A",
-                f"switch current limit in haslam.circuit.part_limits.SWITCHER_TABLE ({row[5]})")
+                f"switch current limit in haslam.circuit.part_limits.SWITCHER_TABLE ({row[5]})", path="inductor")
         elif st.get("controller") and not outside:
             # a controller no table knows still carries the stage's current (an integrated switch): its rating is a
             # prior from the library's converters of its class and package, an interval (CLASS_A)
@@ -232,7 +255,7 @@ def stage_default(sid, st, brief, bd, intent, text, top, vi, vo, eta=None):
     if ind:
         add(ind["I"], CV.output_from_inductor(top, ind["I"], D),
             f"inductor {L} {ind['I']:.3g} A" + (" est. from its value and size" if ind["source"] == "prior" else ""),
-            ind["basis"] + (f"; est. interval {ind['lo']:.2g}-{ind['hi']:.2g} A" if ind["source"] == "prior" else ""))
+            ind["basis"] + (f"; est. interval {ind['lo']:.2g}-{ind['hi']:.2g} A" if ind["source"] == "prior" else ""), path="inductor")
     sw = st.get("switches") or {}
     for k in ("high", "low"):
         u = sw.get(k)
@@ -241,7 +264,8 @@ def stage_default(sid, st, brief, bd, intent, text, top, vi, vo, eta=None):
             if "I_d_max_A" in t:
                 refs = next((f[2] for f in fets.values() if f[0] == ref(u)), (ref(u),))
                 v = len(refs) * t["I_d_max_A"][0]
-                add(v, CV.output_from_inductor(top, v, D), f"switch {' and '.join(refs)} {v:g} A", "datasheet I_D max")
+                add(v, CV.output_from_inductor(top, v, D), f"switch {' and '.join(refs)} {v:g} A", "datasheet I_D max",
+                    path="inductor")
     u = sw.get("rectifier")
     if u and u != st.get("controller"):
         t = lookup(ptext(u), value=pvalue(u))
@@ -249,7 +273,7 @@ def stage_default(sid, st, brief, bd, intent, text, top, vi, vo, eta=None):
             v = t["I_f_max_A"][0]
             per = max(CV.rectifier_current(top, 1.0, D), 1e-3)
             add(v, CV.output_from_inductor(top, v / per, D), f"rectifier {ref(u)} {v:g} A",
-                "datasheet I_F max; it carries I_L (1 - D)")
+                "datasheet I_F max; it carries I_L (1 - D)", path="rectifier")
     if role == "power":
         by_ref = {p["ref"]: p for p in parts.values()}
         best = max(((*connector_rating(r, " ".join(str(by_ref[r].get(k) or "") for k in ("value", "lib_id")), bd), r)
@@ -260,7 +284,7 @@ def stage_default(sid, st, brief, bd, intent, text, top, vi, vo, eta=None):
         lo_, v, hi_, n_, why = controller_prior(top, "")
         unrated = ("the stage", v, lo_, hi_, why)
         ratings.append((v, f"class prior {v:g} A ({lo_:g}-{hi_:g})", f"no part rated: the I_out max of {why}",
-                        (lo_, hi_)))
+                        (lo_, hi_), "output"))
     ratings.sort(key=lambda x: x[0])
     R, rb = ratings[0][0], ratings[0][1]
     R_lo, R_hi = min(x[3][0] for x in ratings), min(x[3][1] for x in ratings)
@@ -292,6 +316,7 @@ def stage_default(sid, st, brief, bd, intent, text, top, vi, vo, eta=None):
               f"bounded by {rb}. The converter's output current ({field}), or its limit, settles it."
               if outside and not stated and not any(x[1].startswith(f"controller {c} ") for x in ratings) else ""))
     return dict(cell=sid, rail=vout, role=role, role_basis=rbasis, connectors=conns, fraction=f, R=R, R_hi=R_hi, R_basis=rb,
-                ratings=[dict(A=round(a, 4), lo=round(sp[0], 4), hi=round(sp[1], 4), what=w, basis=b)
-                         for a, w, b, sp in ratings], I_out=(typ, lo, hi), source=src, unrated_controller=bool(unrated),
+                D=D, topology=top,
+                ratings=[dict(A=round(a, 4), lo=round(sp[0], 4), hi=round(sp[1], 4), what=w, basis=b, path=path)
+                         for a, w, b, sp, path in ratings], I_out=(typ, lo, hi), source=src, unrated_controller=bool(unrated),
                 basis=basis, field=field, also=also, ask=ask)

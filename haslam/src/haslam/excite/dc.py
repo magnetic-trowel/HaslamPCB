@@ -67,6 +67,7 @@ from haslam.circuit.part_limits import limits
 from haslam.circuit.roles import AC_PIN, converter_pins
 from haslam.circuit.values import resistance
 
+from . import loads as LD
 from .beliefs import Param
 from .beliefs import lookup as lookup_part
 
@@ -2152,8 +2153,12 @@ def default_loads(pl, srcs, P, export_load):
     done = {ld["key"] for ld in pl.loads if ld.get("key") and
             (ld.get("fixed_resistance") or params[ld["key"]].source == "part_table")}
     for r, f in sorted(cells, key=lambda x: (-len(_chain(pl, x[0])), x[0])):
-        d = by[f["cell"]["src"]].meta["default_load"]
+        d0 = by[f["cell"]["src"]].meta["default_load"]
+        d = LD.at_duty(d0, _cell_vals(f["cell"], cv)[1])
         typ, lo, hi = d["I_out"]
+        if f.get("I_assumed_max") and d is not d0:
+            f["I_assumed_max"] *= d["R_hi"] / d0["R_hi"]
+            f["rating_basis"] = str(d["R_basis"])
         sub = [ld for ld in pl.loads if ld.get("key") and _up_to(pl, ld["rail"], r, cv) is not None]
         stated = sorted({ld["ref"] for ld in sub if params[ld["key"]].source == "intent"})
         if stated and d["source"] != "intent":

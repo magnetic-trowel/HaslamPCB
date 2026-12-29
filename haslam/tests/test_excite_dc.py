@@ -1238,7 +1238,7 @@ def test_an_assumed_motor_current_takes_what_a_stages_other_loads_leave(stage, m
     pl.params = [Param("m", "I_A", 1.5 + own, 0.5, 4.5, "A", "prior", "x"), Param("u", "I_A", 0.3, 0.1, 0.9, "A", "prior", "x")]
     pl.loads = [dict(ref="U1", rail="3V3", key=("m", "I_A"), own_share=own / (1.5 + own), guess=1.5 / (1.5 + own)),
                 dict(ref="U2", rail="3V3", key=("u", "I_A"))]
-    load = dict(I_out=(stage, stage / 3, stage * 3), source="prior", role="onboard", connectors=[], basis="a test", field="cells.c.I_out_A")
+    load = dict(I_out=(stage, stage / 3, stage * 3), source="prior", role="onboard", connectors=[], basis="a test", field="cells.c.I_out_A", D=0.5)
     DC.default_loads(pl, [NS(kind="cell", name="cell:c", meta={"default_load": load})], {}, None)
     m, u = (p.typ for p in pl.params)
     assert u == pytest.approx(others) and m == pytest.approx(motor + own * others / 0.3)

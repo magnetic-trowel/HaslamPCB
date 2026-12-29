@@ -98,7 +98,8 @@ def _plan_with_default(role="onboard", facts=None):
     """test_excite_dc's 12 V -> 3V3 buck board (MCU U2, sensor U3, header J2 on 3V3) with the cell's default load."""
     from test_excite_dc import _cell_board_plan
     dflt = dict(cell="c1", rail="3V3", role=role, role_basis="test", connectors=["J2"] if role == "power" else [],
-                fraction=0.1, R=1.0, R_hi=1.0, R_basis="controller U1 1 A", ratings=[dict(A=1.0, what="controller U1 1 A")],
+                fraction=0.1, R=1.0, R_hi=1.0, R_basis="controller U1 1 A", D=0.5, topology="buck",
+                ratings=[dict(A=1.0, lo=1.0, hi=1.0, what="controller U1 1 A", path="output")],
                 I_out=(0.1, 0.1 / 3, 0.3), source="prior", basis="0.1 x min(controller U1 1 A); test",
                 field="nets.3V3.I_A", also="parts.<ref>.I_A_by_rail.3V3", ask="assumed 0.1 A ... nets.3V3.I_A")
     orig = DC.plan
@@ -228,3 +229,20 @@ def test_a_stage_whose_output_net_is_unknown_asks_for_its_own_current():
     (e,) = _assumed_load_advice(dict(questions=[q]))
     assert d["field"] == "cells.c1.I_out_A" == e["decide"]["needs"][0]["field"]
     assert "None" not in d["ask"] + e["remedy"] + str(e["decide"])
+
+
+def test_a_boosts_rating_is_taken_at_the_duty_it_runs_at():
+    """Where a rail's voltage is not known to the cell, its switch limit was turned into output current at duty 0.5: the
+    loads below a 12 V to 62 V boost then drew twice what its switch passes."""
+    st, brief, bd = _stage(ctrl="LM5158RTER", ind="4.7uH 20A", top="boost")
+    d = LD.stage_default("c1", st, brief, bd, None, "LM5158RTER", "boost", None, None)
+    limit = next(x for x in d["ratings"] if x["path"] == "inductor")
+    assert d["D"] == 0.5 and d["R_hi"] == pytest.approx(limit["hi"])
+    at = LD.at_duty(d, 0.8)
+    assert at["R_hi"] == pytest.approx(0.4 * d["R_hi"], rel=1e-3)          # (1 - 0.8) / (1 - 0.5)
+    assert at["I_out"][0] == pytest.approx(0.4 * d["I_out"][0], rel=1e-3) and at["I_out"][2] <= at["R_hi"]
+    assert "0.8" in at["basis"] and "0.8" in at["ask"]
+    assert LD.at_duty(d, 0.5) is d
+    st, brief, bd = _stage()                                               # a buck delivers its inductor's current
+    d = LD.stage_default("c1", st, brief, bd, None, "TPS5430DDA", "buck", 24.0, 3.3)
+    assert LD.at_duty(d, 0.8) is d
