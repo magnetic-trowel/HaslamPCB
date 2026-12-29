@@ -136,20 +136,28 @@ def regeneration(source, rows):
     return dict(source=counts(before), after_refill={k:counts(r) for k,r in after.items()}, action=action)
 
 
-def select(report, ids, count):
+def select(report, ids, count, *, diversify=False):
     card = next_step(report)
     if not isinstance(card.get("trial"), dict):
         raise ValueError(card["step"])
-    options = assist.options(report)["trials"]
+    menu = assist.options(report)
+    options = menu["trials"]
     by_id = {x["id"]:x for x in options}
     if len(by_id)!=len(options):
         raise ValueError("ambiguous trial ID")
     if ids:
+        if diversify:
+            raise ValueError("choose explicit variants or diversify")
         if len(ids)!=len(set(ids)) or not set(ids)<=by_id.keys():
             raise ValueError("specify unique IDs from this report")
         return [by_id[k] for k in ids]
     if count<1:
         raise ValueError("provide a positive trial count or explicit IDs")
+    if diversify:
+        wanted = menu["planned_tests"][:count]
+        if not wanted:
+            raise ValueError("no ordinary alternatives to diversify")
+        return [by_id[item["id"]] for item in wanted]
     if any(t.get("thermal_reserve") for t in options[:3]):
         return options[:count]
     if options[0]["kind"]=="projected" and any("corridors_from_edit" in t for t in options):
@@ -180,7 +188,7 @@ def select(report, ids, count):
 
 
 def run(board, report, loads, checks, out, *, ids=(), count=2, prefer=None, exe=None, timeout=300, jobs=1,
-        candidate=None):
+        candidate=None, diversify=False):
     if type(jobs) is not int or jobs<1:
         raise ValueError("provide a positive number of native jobs")
     if board.suffix!=".kicad_pcb":
@@ -199,7 +207,7 @@ def run(board, report, loads, checks, out, *, ids=(), count=2, prefer=None, exe=
     if (report["board_sha256"]!=source.saved.board_sha256
             or report["fill_inputs_sha256"]!=digest(source.saved.inputs)):
         raise ValueError("board or rules changed")
-    options = select(report, ids, count)
+    options = select(report, ids, count, diversify=diversify)
     pitches = {row.get("pitch_mm") for row in report["results"].values()}
     if len(pitches)!=1 or any("refinement" not in r for r in report["results"].values()):
         raise ValueError("use --refine with a common pitch")
@@ -424,6 +432,8 @@ def main():
     group.add_argument("--variant", action="append", help="ID from the saved report, repeat for multiple edits")
     group.add_argument("--count", type=int, default=2,
                        help="up to N proposals, 2 includes a compact option, 3 adds intermediate copper and 4–5 try other switch controls when offered")
+    p.add_argument("--diversify", action="store_true",
+                   help="allocate --count trials across authored, independent and complementary alternatives")
     p.add_argument("--prefer", help="Choose a measured axis. Default layout_W for one declared switch, otherwise probe_W")
     p.add_argument("--next", action="store_true", help="one choice and one trade with native results")
     p.add_argument("--kicad-cli", type=Path, help="absolute path to trusted kicad-cli 10, otherwise stage only")
@@ -434,7 +444,7 @@ def main():
         result = run(args.board,read_json(args.report),read_json(args.loads),
                      read_json(args.checks) if args.checks else {},args.out,ids=args.variant,
                      count=args.count,prefer=args.prefer,exe=args.kicad_cli,timeout=args.timeout,jobs=args.jobs,
-                     candidate=args.candidate)
+                     candidate=args.candidate,diversify=args.diversify)
     except RuleInputError as exc:
         print(json.dumps(exc.report(),allow_nan=False))
         return 1

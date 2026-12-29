@@ -130,6 +130,12 @@ def _sense(snapshot, specs, results, refine):
             result = results[net]
             voltage = offset(result,spec)
             row.update(sense_V=voltage,pitch_mm=result["pitch_mm"])
+            for branch in result.get("dc_one_ports",()):
+                if taps.intersection(branch["unloaded_pads"]) and taps.issubset(
+                        set(branch["unloaded_pads"]) | set(branch["boundary_pads"])):
+                    row["one_port"] = dict(**branch,scope="Ideal boundary under these loads. "
+                        "Test actual contact area and tap bias before relying on zero offset.")
+                    break
             if refine:
                 fine = result.get("refinement",{})
                 v = offset(fine,spec)
@@ -143,13 +149,21 @@ def _sense(snapshot, specs, results, refine):
 def roles(requests):
     """Validate the policy shared by the geometry-only and electrical paths."""
     if not isinstance(requests, dict) or not requests or requests.keys() - {
-            "returns", "loops", "sense", "edits", "parts", "preserve_nets", "compact_nets", "suggest", "switching", "heat", "layer_trials"}:
-        raise ValueError("checks expects returns, loops, switching, sense, heat, layer_trials, edits, parts, suggest, compact_nets or preserve_nets")
+            "returns", "loops", "sense", "contacts", "edits", "parts", "preserve_nets", "compact_nets",
+            "compact_widths", "suggest", "switching", "heat", "return_trials", "layer_trials"}:
+        raise ValueError("checks expects returns, loops, switching, sense, contacts, heat, return_trials, layer_trials, "
+                         "edits, parts, suggest, compact_nets, compact_widths or preserve_nets")
+    if "contacts" in requests:
+        from .contacts import validate
+        validate(requests["contacts"])
     if "heat" in requests:
         from .heat import validate
         validate(requests["heat"])
     fixed = protected(requests)
     compact = compact_nets(requests)
+    if "return_trials" in requests:
+        from .copper_return import validate
+        validate(requests["return_trials"],requests.get("loops"),compact)
     drives = set()
     if "switching" in requests:
         from . import switching
@@ -158,16 +172,32 @@ def roles(requests):
             raise ValueError("expected named loops")
         switching.validate(spec, compact, requests.get("loops", {}))
         drives = switching.drives(spec)
+    if "compact_widths" in requests:
+        widths = _names(requests, "compact_widths")
+        switching_nodes = set(requests.get("switching", {}).get("nodes", {}))
+        if (not widths or len(widths)!=len(requests["compact_widths"]) or
+                not widths <= compact-fixed-switching_nodes):
+            raise ValueError("compact_widths requires unique editable compact_nets without a switching model. "
+                             "Use explore_width on modeled switching nodes.")
     return fixed,compact,drives
 
 
 def analyze(snapshot, requests, pitch, refine, *, results=None):
     fixed, compact, drives = roles(requests)
     result = {}
+    if "compact_widths" in requests:
+        result["compact_widths"] = {n:(dict(allowed=True, scope="existing straight strokes, unknown edge cost")
+                                        if n in snapshot.board.nets else dict(error="unknown compact net"))
+                                    for n in sorted(requests["compact_widths"])}
+    if "return_trials" in requests:
+        result["return_trials"] = dict(permissions=dict(request=requests["return_trials"],experimental=True))
     if "layer_trials" in requests:
         result["layer_trials"] = dict(permissions=dict(request=requests["layer_trials"],experimental=True))
     if sense_ports(requests):
         result["sense"] = _sense(snapshot, requests["sense"], results, refine)
+    if "contacts" in requests:
+        from . import contacts
+        result["contacts"] = contacts.analyze(snapshot,requests,results,pitch,refine)
     if "suggest" in requests:
         from . import suggest
         result["suggest"] = suggest.analyze(snapshot, requests["suggest"])

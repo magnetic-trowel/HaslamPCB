@@ -53,6 +53,8 @@ few options may omit a useful trade-off. `assist.copper_choices` in
 |---|---|
 | `contact-transfer`, `contact-channels` | New contacts may help a long thin route reach a parallel sheet. Review every drill, short access trace, neck and displaced plane. A contact screen predicts marginal benefit before combined changes. |
 | `reference` | An optional alternative protects a quiet sense tap or uses signed DC transfer to choose contacts and cuts. Compare `reference_forecast` to the saved input and automatic parent. Check absolute transfer and polarity using the same drive and receiver orientation. |
+| `taper` | With a named `sense` check, `--assist` explores current spreading around power contacts and reserves the unloaded sense path. Inspect `taper_forecast` for signed probes, estimated concentration and retained ideal DC branches. |
+| `return_plane` | An optional paired conductor uses an actual common sheet. Compare signed pickup and shared resistance in `return_forecast` and inspect the area of displaced planes. |
 | `compact` | A smaller switch-node option can cost extra conduction loss while reducing switched charge. Look for `switch_trade` and `switch_forecast`. Check changed pickup and heat as well. |
 | `contact-reflow` | Compare solder-land exit balance with the related option. Assembly risk and steady operating temperature are different checks. |
 | `designer`, `designer_child` | `origin=designer` matches the submitted geometry, `projected` changes it and `derived` uses information from it. `relation=preserves_projection` keeps the projected widths, tracks, drill requests and pour order. Added copper can still change effective fills. `inspired_by_projection` can omit requested operations. |
@@ -61,6 +63,76 @@ With no common conductors there is no shared resistive path in the
 modeled circuit. Magnetic and electric coupling can still matter. A
 sign change close to zero can reflect mesh sensitivity. The signed DC
 quantity does not predict cancellation at the switching frequency.
+
+## A second shared sheet
+
+If you know the drive and receiver, declare them under the same loop in
+`checks.json`. After confirming the orientation and permitted layers, add
+this option to that file and use `--assist`. Replace `pulse` with your
+actual loop key. Leave the option out to avoid extra field solves.
+
+```json
+{"return_trials":{"loops":["pulse"]}}
+```
+
+The trial requires a common loaded, editable, non-compact conductor with
+saved fill on one outer face. It can add copper on the opposite outer
+face. The parent can include a feed reinforcement or paired vias. The
+`mirror` proposal uses available board area. The `local` proposal follows
+the terminal spans of the drive and receiver with a board thickness of
+lateral spread. A shorter loop can still couple more strongly.
+
+The optional `reciprocal` profile starts from the paired trial with the
+lowest estimated absolute shared resistance. It compares drive and
+receiver current distributions and trims proposed pours where the
+shared voltage might fall at little cost in conduction loss. It preserves
+the original conductors and proposed vias. Inspect the actual signed
+transfer estimates. A trim can increase pickup or reverse its polarity,
+even with improved DC performance.
+
+To also explore a pour inside a particular compact conductor’s existing
+convex outline, list that exact net under both `compact_nets` and
+`return_trials.compact_envelopes`. This permission covers the layers
+already carrying tracks on that net. It does not authorize widening a
+compact stroke or drilling a compact pad. The `ordinary` profile leaves
+these extra compact pours out. Check `estimated_compact_added_mm2` and
+the exposed copper around nearby switching and sense nets. Additional
+charge, field coupling and edge losses may remain unresolved.
+
+Inspect `return_forecast.plane_displacement` for area and region counts.
+An existing return can split even when every modeled terminal still
+connects. Inspect crossings and plane continuity after refill. Compare
+the signed shared resistance, mutual inductance and tap voltages
+separately at multiple resolutions. A polarity reversal close to zero
+needs further checks before claiming cancellation.
+
+## Power contacts and Kelvin taps
+
+Use the actual power and sense pad names. A named `sense` check opts
+into extra sheet solves on eligible loaded rails. Keep the original
+operating currents. The `wide` and `spread` trials sample two widths
+around solder lands, via exits and concentrated current paths. A
+`reinforced` or `quiet` profile may include tracks or vias from the
+indicated automatic parent. Review changes to return copper and confirm
+both ends of any parallel path. The same reviewer can expose an option
+for each trade-off in `--variant all`.
+
+When you supply `contacts` cases on a sensed net, inspect
+`taper_forecast.contact_studies` for signed input and trial voltages,
+assumptions and missing coverage. A `setback` profile can reserve the
+original land plus the largest boundary displacement among the declared
+patches. This search distance is independent of fabrication rules. A
+setback can trade higher concentration for lower offset. Compare all
+cases after refill, since a full-land zero can conceal finite-contact
+error. The preview uses one DC pitch and omits solder resistivity.
+
+`target_A_mm2` sizes a trial geometry. It is not a design requirement.
+`j_eff_A_mm2` is the RMS of local current density weighted by Joule loss
+over the actual modeled sheets and barrels. Read it with total loss,
+voltage drop and worst hot region. A change to the denominator can
+raise this average even when total loss falls. Recheck every comparison
+after refill at multiple resolutions. Test plausible contact footprints
+before trusting even a structurally exact zero on an ideal Kelvin tap.
 
 ## Optional experimental through-stack search
 

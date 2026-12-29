@@ -27,14 +27,14 @@ def _pad(p, f, copper):
     return [p.number, p.net, _mm(pad_xy(f, p, 0, 0, 0)), layers, box, drill]
 
 
-def _rings(area, owners):
+def _rings(area, owners, labels):
     f = owners[area.footprint] if area.footprint else None
 
     def point(x, y):
         # Unlike library-frame geometry these coordinates already reflect side.
         return _mm(rotate(x-f.x, y-f.y, -f.rot) if f else (x, y))
 
-    return dict(owner=f.ref if f else None, layers=area.layers,
+    return dict(owner=labels[f.uuid] if f else None, layers=area.layers,
                 rings=[[point(*p) for p in r.coords]
                        for r in (area.outline.exterior, *area.outline.interiors)])
 
@@ -49,15 +49,30 @@ def brief(snapshot, fixed=()):
     refs = Counter(f.ref for f in b.footprints)
     if isinstance(fixed, str) or set(fixed) - set(refs):
         raise ValueError("fixed must list known references")
-    if any(not ref or count != 1 for ref, count in refs.items()):
+    if any(f.pads and (not f.ref or refs[f.ref]!=1) for f in b.footprints):
         raise ValueError("assign unique references before sketching")
     owners = {f.uuid: f for f in b.footprints}
+    labels = {}
+    if len(owners)!=len(b.footprints):
+        raise ValueError("ambiguous footprint identity")
+    # Repeated artwork labels are legal. Give each padless, immovable
+    # obstacle its own local name without editing the design or leaking IDs.
+    index = 0
+    for f in b.footprints:
+        label = f.ref
+        if not label or refs[label]!=1:
+            while True:
+                index += 1
+                label = f"fixed-art-{index}"
+                if label not in refs:
+                    break
+        labels[f.uuid] = label
     parts = {}
     for f in sorted(b.footprints, key=lambda x: x.ref):
         anchor = f.locked or f.ref in fixed or not f.pads or bool(f.edge_cuts)
         if anchor and "haslam_pose_unknown" in f.attrs:
             raise ValueError("fixed part has no pose: " + f.ref)
-        parts[f.ref] = dict(
+        parts[labels[f.uuid]] = dict(
             value=f.value, side=f.side,
             fixed=_mm((f.x, f.y, f.rot)) if anchor else None,
             bounds={face: _bounds(g) for face, g in _extent(f, 0, holes=True).items()},
@@ -74,9 +89,9 @@ def brief(snapshot, fixed=()):
               "Check access, board rules and actual copper in CAD.",
         outline=[[_mm(p) for p in g.exterior.coords] for g in b.outline],
         slots=[[_mm(p) for p in r.coords] for g in b.outline for r in g.interiors],
-        keepouts=[dict(**_rings(k, owners), forbid=[a for a in kinds if getattr(k, a)])
+        keepouts=[dict(**_rings(k, owners, labels), forbid=[a for a in kinds if getattr(k, a)])
                   for k in b.keepouts],
-        zones=[dict(**_rings(z, owners), net=z.net, connect=z.connect) for z in b.zones],
+        zones=[dict(**_rings(z, owners, labels), net=z.net, connect=z.connect) for z in b.zones],
         existing_routes=dict(tracks=len(b.tracks), vias=len(b.vias)),
         copper_mm=snapshot.thickness,
         minima=dict(track=r.track_min, edge=r.edge_clearance, drill_gap=r.hole_to_hole,
@@ -124,14 +139,22 @@ def planning(snapshot, spec, *, solve, loads, checks, intent=None):
             raise ValueError("--sketch accepts fixed and drive, use --layout for a placement")
         result.update(geometry=geometry, drive=spec.get("drive", []), loads_A=loads,
                       compact_nets=sorted(compact), preserve_nets=sorted(sensitive))
+        from .escape_path import pin_exits
+        exits = pin_exits(snapshot,set(sensitive))
+        if exits:
+            result["pin_exits"] = exits
         if intent is not None:
             result.update(intent=intent)
         return result
     from .layout_search import propose
-    placement = propose(snapshot, spec, loads=loads, checks=checks, intent=intent)
+    search = {k:v for k,v in spec.items() if k!="pickup"}
+    placement = propose(snapshot, search, loads=loads, checks=checks, intent=intent)
     if intent is not None:
         from .intent import screen_placement
         screen_placement(snapshot, intent, placement)
+    if "pickup" in spec:
+        from .layout_pickup import annotate
+        annotate(snapshot,placement,spec["pickup"],checks,intent)
     result.update(placement=placement, inputs=dict(spec=spec, loads=loads, checks=checks, intent=intent))
     return result
 
@@ -165,6 +188,8 @@ def compact(report, key=None):
     if not row:
         out.update(step=plan.get("reason", "Review the placement constraints."),
                    conflicts=plan["conflicts"][:5])
+        if "escape" in plan:
+            out["escape"] = plan["escape"]
     elif key=="all":
         out.update(alternatives=[dict(id=r["id"], kind=r["kind"], estimates=r["estimates"])
                                  for r in plan["alternatives"]])
@@ -173,6 +198,8 @@ def compact(report, key=None):
                    step="Stage this ID on a copy. Keep the parent, route, refill and compare actual results.")
         if row.get("routing"):
             hints = out["routing"] = dict(row["routing"])
+            if not key and "pickup" in hints:
+                hints["pickup"] = {k:v for k,v in hints["pickup"].items() if k!="scenarios"}
             vias = hints.get("test_via_escapes", [])
             if not key and len(vias)>1:
                 hints["via_sites"] = len(vias)

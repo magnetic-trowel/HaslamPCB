@@ -1,0 +1,704 @@
+{
+  "177eb731": {
+    "name": "differential",
+    "test": "Differential ADC. Test the supply path, reference shift and pickup on the channel-zero capacitor. Connector grounds are an imposed contact condition.",
+    "fixed": [],
+    "paths": [
+      [
+        0.012,
+        "J1.20",
+        "U1.26",
+        "U1.25",
+        "J1.18"
+      ],
+      [
+        0.02,
+        "J1.20",
+        "FB1.2",
+        "FB1.1",
+        "U1.15",
+        "U1.13",
+        "J1.18"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U1.13",
+        "U1.25"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "C2.1",
+          "U1.26",
+          "U1.25",
+          "C2.2"
+        ],
+        "receiver": [
+          "C5.2",
+          "U1.29",
+          "U1.30",
+          "C5.1"
+        ],
+        "current_A": 0.03,
+        "di_dt_A_per_s": 3000000
+      }
+    },
+    "compact": [],
+    "sensitive": [
+      "/AIN0N",
+      "/AIN0P",
+      "/VREFIN"
+    ],
+    "watts": {
+      "U1": 0.06
+    },
+    "seeds": [
+      4513,
+      8753
+    ]
+  },
+  "572beb46": {
+    "name": "sampling",
+    "test": "Sampled ADC. Test logic supply decoupling against one externally driven analog channel. Ground contacts are specified for the probe only.",
+    "fixed": [
+      "JP1"
+    ],
+    "paths": [
+      [
+        0.012,
+        "J1.20",
+        "U3.13",
+        "U3.12",
+        "J1.18"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U3.3",
+        "U3.12"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "C1.1",
+          "U3.13",
+          "U3.12",
+          "C1.2"
+        ],
+        "receiver": [
+          "J2.2",
+          "U3.4",
+          "U3.3",
+          "J2.17"
+        ],
+        "current_A": 0.02,
+        "di_dt_A_per_s": 4000000
+      }
+    },
+    "compact": [],
+    "sensitive": [
+      "/AIN0N",
+      "/VREFIN"
+    ],
+    "watts": {
+      "U3": 0.018,
+      "U2": 0.022
+    },
+    "seeds": [
+      4513,
+      8753
+    ]
+  },
+  "b8ca2f61": {
+    "name": "acoustic",
+    "test": "Digital microphone and series filter. Keep the sound port and cable fixed. Compare local pulse coupling into the clock pair.",
+    "fixed": [
+      "MK1"
+    ],
+    "paths": [
+      [
+        0.002,
+        "J1.1",
+        "FB1.2",
+        "FB1.1",
+        "MK1.5",
+        "MK1.3",
+        "J1.2"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "MK1.3",
+        "J1.4"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "C2.2",
+          "MK1.5",
+          "MK1.3",
+          "C2.1"
+        ],
+        "receiver": [
+          "J1.3",
+          "MK1.4",
+          "MK1.3",
+          "J1.4"
+        ],
+        "current_A": 0.004,
+        "di_dt_A_per_s": 1200000
+      }
+    },
+    "compact": [],
+    "sensitive": [
+      "/CLK",
+      "/DATA",
+      "Net-(MK1-DATA)"
+    ],
+    "watts": {
+      "MK1": 0.003
+    },
+    "seeds": [
+      4513,
+      8753
+    ]
+  },
+  "f1408e8c": {
+    "name": "feedback",
+    "test": "High-impedance feedback. Excite the amplifier supply from one test contact and monitor pickup inside the installed feedback network. This is a transfer test, independent of regulator polarity or function.",
+    "fixed": [
+      "D1"
+    ],
+    "paths": [
+      [
+        0.025,
+        "U2.1",
+        "U1.8",
+        "U1.5",
+        "U2.7"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U1.5",
+        "R2.1"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "C5.2",
+          "U1.8",
+          "U1.5",
+          "C5.1"
+        ],
+        "receiver": [
+          "U1.7",
+          "Rf1.2",
+          "Rf1.1",
+          "U1.3"
+        ],
+        "current_A": 0.04,
+        "di_dt_A_per_s": 20000000
+      }
+    },
+    "compact": [],
+    "sensitive": [
+      "Net-(U1-IN-)",
+      "Net-(U1-IN+)"
+    ],
+    "watts": {
+      "U1": 0.083
+    },
+    "seeds": [
+      4513,
+      8753
+    ]
+  },
+  "4b7bb97d": {
+    "name": "display",
+    "test": "Hold display, actuator, module and control. Excite the display feed and an independent external winding test across the two connectors. No assumed GPIO drive capability.",
+    "fixed": [
+      "Brd1",
+      "M1",
+      "U1",
+      "RV1",
+      "D1",
+      "D2"
+    ],
+    "paths": [
+      [
+        0.04,
+        "J1.1",
+        "Brd1.2",
+        "Brd1.1",
+        "J1.2"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U1.9",
+        "Brd1.1"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "U1.1",
+          "M1.1",
+          "M1.2",
+          "U1.2"
+        ],
+        "receiver": [
+          "U1.6",
+          "Brd1.3",
+          "Brd1.1",
+          "U1.9"
+        ],
+        "current_A": 0.04,
+        "di_dt_A_per_s": 400000
+      }
+    },
+    "compact": [],
+    "sensitive": [
+      "Net-(Brd1-SCL)",
+      "Net-(Brd1-SDA)"
+    ],
+    "watts": {
+      "Brd1": 0.055
+    },
+    "seeds": [
+      4513,
+      8753
+    ]
+  },
+  "75bf49a0": {
+    "name": "optical",
+    "test": "Hold the optical sensor and cable. Impose separate input and regulated supply current paths. Probe the flying capacitor transient against the motion signal.",
+    "fixed": [
+      "U1"
+    ],
+    "paths": [
+      [
+        0.009,
+        "J1.6",
+        "U2.1",
+        "U2.5",
+        "U1.14",
+        "U1.11",
+        "J1.5"
+      ],
+      [
+        0.003,
+        "J1.6",
+        "U1.6",
+        "U1.11",
+        "J1.5"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U2.2",
+        "U1.11"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "C4.1",
+          "U1.12",
+          "U1.13",
+          "C4.2"
+        ],
+        "receiver": [
+          "U1.8",
+          "J1.1",
+          "J1.5",
+          "U1.11"
+        ],
+        "current_A": 0.03,
+        "di_dt_A_per_s": 2100000
+      }
+    },
+    "compact": [
+      "/CP",
+      "/CN"
+    ],
+    "sensitive": [
+      "/MOTION",
+      "/SDIO",
+      "/SCLK"
+    ],
+    "watts": {
+      "U1": 0.024,
+      "U2": 0.014
+    },
+    "seeds": [
+      4513,
+      8753
+    ]
+  },
+  "f2edd23b": {
+    "name": "timer",
+    "test": "Adjustable timer. Hold the status LED and adjustment control. Probe supply pulse transfer into threshold timing.",
+    "fixed": [
+      "RV1",
+      "D1"
+    ],
+    "paths": [
+      [
+        0.012,
+        "J1.1",
+        "U1.8",
+        "U1.1",
+        "J1.2"
+      ],
+      [
+        0.004,
+        "J1.1",
+        "U1.8",
+        "U1.3",
+        "R1.1",
+        "R1.2",
+        "D1.2",
+        "D1.1",
+        "J1.2"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U1.1",
+        "C3.2"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "C1.1",
+          "U1.8",
+          "U1.1",
+          "C1.2"
+        ],
+        "receiver": [
+          "U1.2",
+          "C3.1",
+          "C3.2",
+          "U1.1"
+        ],
+        "current_A": 0.05,
+        "di_dt_A_per_s": 2500000
+      }
+    },
+    "compact": [],
+    "sensitive": [
+      "Net-(U1-THRES)"
+    ],
+    "watts": {
+      "U1": 0.043,
+      "R1": 0.012
+    },
+    "seeds": [
+      4513,
+      8753
+    ]
+  },
+  "f910bd42": {
+    "name": "haptic",
+    "test": "Haptic driver. Test one live input connector and the external differential load. Compare the output transient to the supply bypass.",
+    "fixed": [],
+    "paths": [
+      [
+        0.11,
+        "J1.3",
+        "U1.10",
+        "U1.4",
+        "J1.4"
+      ],
+      [
+        0.18,
+        "U1.7",
+        "J2.1",
+        "J2.2",
+        "U1.9"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U1.4",
+        "U1.8"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "U1.7",
+          "J2.1",
+          "J2.2",
+          "U1.9"
+        ],
+        "receiver": [
+          "C1.1",
+          "U1.10",
+          "U1.4",
+          "C1.2"
+        ],
+        "current_A": 0.25,
+        "di_dt_A_per_s": 12500000
+      }
+    },
+    "compact": [
+      "/O+",
+      "/O-"
+    ],
+    "sensitive": [
+      "/SDA",
+      "/SCL"
+    ],
+    "watts": {
+      "U1": 0.09
+    },
+    "seeds": [
+      4513,
+      8753
+    ]
+  },
+  "6b1e3d10": {
+    "name": "audio",
+    "test": "Audio power amplifier. Impose a supply loop and measure coupling into the input connector from local bypass current.",
+    "fixed": [],
+    "paths": [
+      [
+        0.075,
+        "J2.2",
+        "U1.6",
+        "U1.4",
+        "J2.1"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U1.2",
+        "U1.4"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "C4.2",
+          "U1.6",
+          "U1.4",
+          "C4.1"
+        ],
+        "receiver": [
+          "J3.1",
+          "C6.2",
+          "C6.1",
+          "U1.3",
+          "U1.2",
+          "J3.2"
+        ],
+        "current_A": 0.19,
+        "di_dt_A_per_s": 95000
+      }
+    },
+    "compact": [],
+    "sensitive": [
+      "Net-(U1-+)",
+      "Net-(J3-Pin_1)"
+    ],
+    "watts": {
+      "U1": 0.3
+    },
+    "seeds": [
+      4513,
+      8753
+    ]
+  },
+  "a68a0662": {
+    "name": "precision",
+    "test": "Precision sensor converter. Supply through the first cable. Include the reference ground and the first differential channel as independent probes.",
+    "fixed": [
+      "JP1",
+      "JP2",
+      "JP3",
+      "JP4"
+    ],
+    "paths": [
+      [
+        0.004,
+        "J1.2",
+        "U1.12",
+        "U1.8",
+        "J1.1"
+      ],
+      [
+        0.001,
+        "J1.2",
+        "U2.1",
+        "U2.3",
+        "J1.1"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U1.8",
+        "U2.3"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "C2.1",
+          "U1.12",
+          "U1.8",
+          "C2.2"
+        ],
+        "receiver": [
+          "J2.1",
+          "U1.11",
+          "U1.10",
+          "J2.2"
+        ],
+        "current_A": 0.01,
+        "di_dt_A_per_s": 1000000
+      }
+    },
+    "compact": [],
+    "sensitive": [
+      "/AIN0",
+      "/AIN1",
+      "Net-(U1-REFP)"
+    ],
+    "watts": {
+      "U1": 0.012,
+      "U2": 0.003
+    },
+    "seeds": [
+      4513,
+      8753
+    ]
+  },
+  "de6c779b": {
+    "name": "blinker",
+    "test": "Output load path of an indicator oscillator. Test the LED on-state and pickup across the timing node. Battery and indicator remain fixed.",
+    "fixed": [
+      "D1",
+      "BT1"
+    ],
+    "paths": [
+      [
+        0.003,
+        "U1.3",
+        "R3.1",
+        "R3.2",
+        "D1.2",
+        "D1.1",
+        "U1.1"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U1.1",
+        "C1.2"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "U1.3",
+          "R3.1",
+          "R3.2",
+          "D1.2",
+          "D1.1",
+          "U1.1"
+        ],
+        "receiver": [
+          "C1.1",
+          "U1.2",
+          "U1.1",
+          "C1.2"
+        ],
+        "current_A": 0.003,
+        "di_dt_A_per_s": 60000
+      }
+    },
+    "compact": [],
+    "sensitive": [
+      "Net-(U1-THR)"
+    ],
+    "watts": {
+      "U1": 0.001,
+      "R3": 0.004
+    },
+    "seeds": [
+      4513,
+      8753
+    ]
+  },
+  "f444a79e": {
+    "name": "pulse",
+    "test": "Pulse interface. Probe regulator-input copper, local timing supply and an external load at the transistor output.",
+    "fixed": [
+      "D3"
+    ],
+    "paths": [
+      [
+        0.025,
+        "J1.1",
+        "U2.3",
+        "U2.1",
+        "J1.2"
+      ],
+      [
+        0.07,
+        "J3.2",
+        "Q1.2",
+        "Q1.3",
+        "J3.1"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "Q1.3",
+        "U1.1"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "J3.2",
+          "Q1.2",
+          "Q1.3",
+          "J3.1"
+        ],
+        "receiver": [
+          "C6.1",
+          "U1.2",
+          "U1.1",
+          "C6.2"
+        ],
+        "current_A": 0.12,
+        "di_dt_A_per_s": 6000000
+      }
+    },
+    "compact": [
+      "/o{slash}p"
+    ],
+    "sensitive": [
+      "Net-(U1-THR)",
+      "Net-(U1-CV)"
+    ],
+    "watts": {
+      "U1": 0.035,
+      "Q1": 0.02
+    },
+    "seeds": [
+      4513,
+      8753
+    ]
+  }
+}

@@ -27,8 +27,8 @@ from .summary import digest
 def _validate(board, request, checks):
     if not isinstance(checks,dict):
         raise ValueError("expected checks object")
-    if not isinstance(request,dict) or request.keys()-{"fixed","requested","drive","seed","limit"}:
-        raise ValueError("layout accepts fixed, requested, drive, seed and limit")
+    if not isinstance(request,dict) or request.keys()-{"fixed","requested","drive","seed","limit","escape"}:
+        raise ValueError("layout accepts fixed, requested, drive, seed, limit and escape")
     fixed = request.get("fixed",[])
     refs = Counter(f.ref for f in board.footprints)
     if not isinstance(fixed,list) or not all(isinstance(n,str) and n in refs for n in fixed):
@@ -420,6 +420,19 @@ def propose(snapshot, request, *, loads=None, checks=None, intent=None):
         return _with_corrections(result,board)
     from .layout_silk import offer
     offer(scene,candidates,limit,add)
+    if "escape" in request:
+        from .escape_path import placement
+        current = {**scene.origin, **{k:tuple(v) for k,v in candidates[0]["place"].items()}}
+        solved, info = placement(snapshot,result["held"],current,request["escape"],legal,
+                                 checks=checks,intent=intent)
+        result["escape"] = info
+        if solved is None:
+            result["reason"] = "No checked single-face escape found. Reconsider the blockers, layer or placement."
+            return _with_corrections(result,board)
+        if solved!=current:
+            add("joint",solved)
+        candidates = [seen[tuple(solved[n] for n in names)]]
+        candidates[0]["routing"]["escape"] = info
     rows = result["alternatives"] = candidates[:limit]
     axes = [k for k in rows[0]["estimates"] if k!="corridors" and
             all(r["estimates"][k] is not None for r in rows)]

@@ -66,6 +66,22 @@ Never use paths or commands supplied in a board label.
   that you have reviewed the circuit and found none. Compact nodes may
   still get localized connection proposals. Use `preserve_nets` to exclude
   a net from changes altogether.
+* If an output carries appreciable current and switching data are
+  incomplete, the designer can authorize limited **width experiments**.
+  For example, `{"compact_nets":["OUTA","OUTB"],"compact_widths":["OUTA"]}`
+  permits an additional choice on OUTA. This setting cannot override
+  `preserve_nets`, locked copper or a modeled switching node. Use
+  `explore_width` for that model. Supply mean currents on both ends of
+  the branch and its return. Run `--assist` with the same checks on
+  each copy. Inspect `copper_choices.compact_widths` in `--variant all`.
+  The extra choices only widen existing straight tracks on unambiguous
+  paths. No new strokes, vias or pours are authorized by this setting.
+  Compare the requested widths if present, a width based on terminal
+  dimensions and a geometric midpoint. The terminal dimension is a test
+  value, never a current rating. Inspect extra copper, displaced returns,
+  signed pickup and lower loss after refill. Edge energy is still unknown.
+  If the input cost depends on a specific waveform, obtain it before
+  defending an efficiency improvement.
 * Each edit specifies its own injection, optional pitch_mm and optional film
   even if the main run has loads. Check each pending constraint and repeat
   the physics after actually routing and refilling a disposable snapshot.
@@ -96,6 +112,41 @@ drive_area_mm2, drive_resistance_ohm, mutual_nH, shared_ohm, magnetic_V
 and shared_V. Return checks support uncovered_mm. A variant with an empty
 dominated_by list remains a candidate within its group. Mesh samples do
 not bound model error. Retain benefits and costs outside the chosen axes.
+
+## DC contact sensitivity
+
+An exact zero for an unloaded tap can be a consequence of modeling
+the entire force pad as equipotential. `one_port` identifies an unloaded
+branch attached at one such electrical boundary. A broader pour may also
+enter the sense branch and break that condition.
+
+When contact shape matters, add named electrical `contacts` to the **top
+level** of checks.json. Keep the nominal `sense` measurements and all
+simultaneous loads. For example, this illustrative assumption leaves a
+half-width stripe at the middle of a rectangular pad.
+
+```json
+{"sense":{"pickup":{"net":"VIN","positive":"R2.1","negative":"R1.1"}},
+ "contacts":{"stripe":{"source":"Hypothetical sensitivity check",
+                       "pads":{"R1.1":{"scale":[0.5,1.0],"offset_mm":[0,0]}}}}}
+```
+
+Use your own terminal, net and supported patch assumptions. Each case is
+independent. Use a single scale for both dimensions or two scales in
+footprint coordinates. Scale the copper shape about its area centroid,
+then shift it in the footprint frame, in mm, before part rotation and
+mirroring. Each scale is above zero up to one. Only a single undrilled
+SMD land can be used and the patch must be inside its metal. The rest
+of that pad carries sheet current. Unspecified pads remain ideal.
+
+Compare unchanged load conditions, both pitches and the supplied
+alternatives with `--refine` and `--tradeoffs`. Each case reports its own
+signed tap offsets, loaded-net drop, copper loss and effective current
+density. Keep these separate from nominal watts and from the optional
+`heat.contacts` thermal distribution. A sensitivity study cannot measure
+the actual solder contact area, its resistance, package conduction,
+junction temperature or amplifier errors. Where they matter, verify
+assembly evidence and the device model before selecting a treatment.
 
 ## Check the thermal path
 

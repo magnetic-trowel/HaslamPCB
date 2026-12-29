@@ -15,9 +15,14 @@ POLICY = dict(literal=["raw", "retry"], hybrid=["fit", "coach"],
               evidence=["native", "measured"], resolution="same seed and same rules")
 
 
-def lock(panel, source, wheel):
+def lock(panel, source, wheel, *, end_to_end=False):
     cases, known = {}, {}
-    specifications = read(source/"terminal10.json")
+    scripts = SCRIPTS
+    if end_to_end:
+        scripts = tuple(f for f in scripts if f!="terminal10.json") + (
+            "terminal17.json", "END17.md", "coach10.py", "vote10.py", "cad.py",
+            "cohort10.py", "public_ledger.py", "ledger.py", "run.sha256")
+    specifications = read(source/("terminal17.json" if end_to_end else "terminal10.json"))
     for job in panel:
         data = Path(job["data"])
         info = read(data/"reset.json")
@@ -39,7 +44,7 @@ def lock(panel, source, wheel):
     if set(cases)!={s["name"] for s in specifications.values()}:
         raise ValueError("panel omission")
     return dict(protocol=POLICY, wheel=sha(wheel), cases=cases,
-                source={f:sha(source/f) for f in SCRIPTS}, model="gpt-6.3-astra")
+                source={f:sha(source/f) for f in scripts}, model="gpt-6.3-astra")
 
 
 def options(origin, first, second):
@@ -56,9 +61,10 @@ if __name__=="__main__":
     p=ArgumentParser(description=__doc__)
     for key in ("panel", "source", "wheel", "work", "spool"):
         p.add_argument(key, type=Path)
+    p.add_argument("--end-to-end", action="store_true", help="freeze the END17 panel and run identities")
     args=p.parse_args()
     panel=read(args.panel)
-    receipt=lock(panel,args.source,args.wheel)
+    receipt=lock(panel,args.source,args.wheel,end_to_end=args.end_to_end)
     args.work.mkdir(parents=True)
     save(args.work/"frozen.json",receipt)
     print("sealed",sha(args.work/"frozen.json"), flush=True)

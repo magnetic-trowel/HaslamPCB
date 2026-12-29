@@ -159,3 +159,75 @@ per-case median CPU times gave 2.1% of the warm full DC solve time
 (seven topology checks and three solves per case). The focused test
 file checks 144 seeded graphs against independent vertex deletion and
 both driven and idle branches on physical fixture geometry.
+
+## Power contacts and sense taps
+
+A tap can be equipotential in the ideal-land model while a small
+electrode inside the same land sees a considerable drop. Use the same
+declared `sense`, `contacts` and load cases for every trial.
+
+The taper search recovers signed face currents from the sheet assembly.
+It spreads the electrode exits and adds overlapping same-face paths,
+sized from the original load-weighted RMS current density. It reserves
+the unloaded branch and checks its complete ideal-electrode witness after
+clipping. A parallel contact and its access arms are kept together.
+The search compares new sheet and barrel losses over all affected
+conductors including displaced planes, tracks and drills.
+
+Four ordinary taper trials across the two released monitor starts
+passed native refill and independent qualification. At the wider setting
+the independent DC scores fell from 9.186 to 8.263 mW and from 11.306
+to 10.067 mW. Both ideal unloaded taps stayed at zero. The first
+start's positive offset with the centered half-size contact, at
+0.125 mm pitch and 2 A, rose from 28.53 to 62.77 µV on the preview.
+Reserving each original land plus its largest boundary displacement
+over the user-supplied windows yielded 28.67 µV at 8.428 mW, compared
+with the same preview's input of 8.836 mW. The second start yielded
+29.62 µV versus 29.46 µV at 10.197 versus 10.781 mW. The milder
+offset comes at some cost in current concentration. These setback
+numbers are projected at one pitch. Keep the independent results and
+the contact study separate.
+
+Tests in `test_review_r10copper_taper.py` include shifted contact windows,
+permission checks, loaded and ideal branch voltages, signed offsets,
+measurement of every changed rail and staging on a separate copy.
+
+## Paired returns and reciprocal trim
+
+Use the declared `return_trials` workflow in the skill's copper
+reference. The source and receiver share at least one measured conductor
+with a saved outer sheet. A conventional automatic child provides feed
+copper. The other face can carry a broad second sheet or one localized
+to the two terminal paths. The trial checks all affected terminals,
+proposed through contacts, unloaded taps and any displaced planes. A
+compact hull requires separate permission. Even a hull-constrained
+addition can substantially increase switched area. Keep the variant
+without these additions and recheck charge, relief and continuity.
+
+The first public pilot reused 16 released starts over eight families.
+Two face options per board plus separate compact controls produced 36
+projections passing offline preflight. Two meshes at 0.5 and 0.25 mm
+gave lower DC loss than input for all 36. Compared with the input,
+32 showed lower absolute shared transfer across separated intervals
+and 26 showed lower absolute mutual inductance. Four had higher mutual
+and six overlapped. The profiled median per board was 7.14 CPU seconds,
+including preview checks. Timing excludes the independent mesh replay
+and the additional reciprocal option below.
+
+The second pilot took the lowest absolute shared transfer among the
+paired trials at the first pitch. The signed reciprocal derivative
+identifies regions to trim from proposed pours. Rebuilding the clipped
+sheet on both meshes gave a separated transfer reduction over that
+parent on ten starts, an increase on two and overlap on four. Mutual
+inductance worsened on three. The trim preserves the other options.
+
+Twelve starts had a qualifying archived unassisted alternative. Counting
+the best available estimate on each axis separately, the paired menu
+with trim offered lower DC loss on nine, lower absolute shared transfer
+on seven and lower absolute mutual on four. Six mutual comparisons
+overlapped. The first paired menu without trim had three lower shared
+transfer results. Some archived unassisted edits directly altered compact
+strokes that the paired search must leave in place. These counts measure
+which alternatives the software can offer on released inputs.
+The new geometry used predicted fill throughout. Native refill, DRC and
+independent field checks remain necessary.

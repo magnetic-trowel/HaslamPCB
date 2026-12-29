@@ -129,25 +129,45 @@ k.PCB_IO_MGR.Save(k.PCB_IO_MGR.KICAD_SEXP,dest,b)
 """
 
 
+def plane_layer(board,net):
+    """Pick one neutral host return layer without consulting any previous routes."""
+    stack = board.stackup
+    layers = list(stack.copper)
+    if len(layers)<2 or layers[0]!="F.Cu" or layers[-1]!="B.Cu":
+        raise ValueError("expected an ordered copper stack with both outer faces")
+    if len(layers)==2:
+        return layers[-1]
+    # A through pad reaches inner copper directly. For surface grounds
+    # start on the buried layer with the shortest total vertical travel.
+    z = [0.]
+    for a,gap,b in zip(stack.cu_thickness,stack.gaps,stack.cu_thickness[1:]):
+        z.append(z[-1]+.5*(a+b)+gap)
+    if len(z)!=len(layers) or not all(y>x for x,y in zip(z,z[1:])):
+        raise ValueError("unable to determine buried return depth")
+    faces = [z[i] for f in board.footprints for p in f.pads
+             if p.net==net and p.kind=="smd" for i in (0,-1) if layers[i] in p.layers]
+    return layers[min(range(1,len(z)-1),key=lambda i:sum(abs(v-z[i]) for v in faces))]
+
+
 def reference_plane(path):
-    """Optional two-layer re-layout trial. Rebuild the return from the
-    outline and a single common ground, never from human pour geometry.
-    """
+    """Rebuild one neutral return from outline, stack and a single ground."""
     from haslam.circuit.names import GND_RE
     from .copper import _append_zones,STAGE_ZONE_MIN_THICKNESS
     from .integrate import board_inside
     board = load(path)
     nets = {p.net for f in board.footprints for p in f.pads
             if p.net and GND_RE.search(p.net.split("/")[-1] or p.net)}
-    if len(nets)!=1 or len(board.stackup.copper)!=2 or board.zones or board.tracks or board.vias:
-        raise ValueError("requires a blank two-layer host and one unambiguous ground")
+    if len(nets)!=1 or board.zones or board.tracks or board.vias:
+        raise ValueError("requires a blank host and one unambiguous ground")
     shape = board_inside(board)
     if shape is None or shape.is_empty:
         raise ValueError("no groundable outline")
     net, = nets
-    zones = [(net,"B.Cu",[list(g.exterior.coords),*[list(h.coords) for h in g.interiors]],
+    layer = plane_layer(board,net)
+    zones = [(net,layer,[list(g.exterior.coords),*[list(h.coords) for h in g.interiors]],
               "host-return",0,STAGE_ZONE_MIN_THICKNESS) for g in sh.get_parts(shape)]
     _append_zones(path,zones)
+    return layer
 
 
 def prepare(source,dest,*,fixed=()):

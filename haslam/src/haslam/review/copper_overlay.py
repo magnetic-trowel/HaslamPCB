@@ -121,6 +121,19 @@ def build(snapshot,request,editable,*,solids_only=False):
             view._shapes[layer].extend((n,p,None) for p in parts)
     return view,exposed
 
+
+def affected(view, request, exposed):
+    """All modeled conductors changed by a clipped child.
+
+    Trimming a proposal can remove its last pour on a rail while leaving
+    a widened track, a solid shunt or a drill. Include those nets too.
+    """
+    nets = {track.net for track in view._broad.values()}
+    geometry = request.get("geometry",{})
+    nets.update(q["net"] for key in ("vias","tracks","pours") for q in geometry.get(key,()))
+    return nets | set(exposed)
+
+
 def solid_access(view,flex=()):
     """Scan the predicted open apertures, including room in new trial pours."""
     solid = R._view(view)

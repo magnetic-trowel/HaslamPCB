@@ -110,18 +110,27 @@ def _compose(snapshot, geometry, files, seed):
     return _render(snapshot,geometry,files,seed)[0]
 
 
-def _render(snapshot,geometry,files,seed):
+def _render(snapshot,geometry,files,seed,*,retain=False):
     """Pure CAD serialization. Screen separately before writing any deliverable."""
-    bare(snapshot)
+    if not retain:
+        bare(snapshot)
     text=files[".kicad_pcb"].decode("utf-8")
     W.require_kicad10(text)
     edits,end,priority=stage._source_edits(text,{})
-    if edits:
+    if edits and not retain:
         raise ValueError("unexpected changes on a blank board")
     items,blocks=_make(snapshot,geometry,priority,seed)
-    output=text[:end]+"".join(blocks)+text[end:]
+    pieces=[]
+    cursor=0
+    # With empty width and removal maps the only edited spans are obsolete
+    # filled_polygon and fill_segments caches. Keep all authored copper.
+    for a,b,value in edits+[(end,end,"".join(blocks))]:
+        pieces.extend([text[cursor:a],value])
+        cursor=b
+    output="".join(pieces)+text[cursor:]
     parsed=from_tree(parse_board(output),Path(snapshot.board.path),text_length=len(output),rules=False)
-    if (_signatures(items["tracks"],items["vias"])!=_signatures(parsed.tracks,parsed.vias)
+    if (_signatures(snapshot.board.tracks+items["tracks"],snapshot.board.vias+items["vias"])
+            !=_signatures(parsed.tracks,parsed.vias)
             or len(parsed.zones)!=len(snapshot.board.zones)+len(geometry["pours"])):
         raise ValueError("saved object identity mismatch")
     return output.encode("utf-8"),parsed
@@ -157,6 +166,9 @@ def _screen(s,geometry,checks,intent):
 
 
 def plan(s, spec, *, checks, intent):
+    if isinstance(spec,dict) and "connect" in spec:
+        from .escape_path import plan as connect
+        return connect(s,spec,checks=checks,intent=intent)
     bare(s)
     access_guard.require(s,intent)
     g=expand(s,spec)
@@ -228,6 +240,9 @@ def compact(report, key=None):
     selected=options[:1] if key is None else [x for x in options if key in (x["id"],"all")]
     if key and key!="all" and not selected:
         raise ValueError("unknown drawing option")
+    if key is None and "connect" in report["initial"]:
+        selected = [dict(id=r["id"],changes=[{k:v for k,v in row.items() if k!="points"}
+                    for row in r["changes"]]) for r in options]
     return dict(board_sha256=report["board_sha256"],scope=report["scope"],pending=report["pending"],
                 count=len(options),options=[{k:v for k,v in x.items() if k!="geometry"} for x in selected],
                 initial=report["initial"],rejections=report["rejections"])
@@ -246,7 +261,8 @@ def write(snapshot, report, key, destination):
     row,=(x for x in fresh["options"] if x["id"]==key)
     geometry=row["geometry"]
     from . import realization
-    content,parsed=_render(live,geometry,files,digest([fresh["request_sha256"],key]))
+    content,parsed=_render(live,geometry,files,digest([fresh["request_sha256"],key]),
+                           retain="connect" in fresh["inputs"]["spec"])
     routes=realization.receipt(realization.inventory(parsed))
     if stage._files(source)!=files or sha256(files[".kicad_pcb"]).hexdigest()!=fresh["board_sha256"]:
         raise ValueError("source changed while drawing")

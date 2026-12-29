@@ -191,9 +191,13 @@ def present(report, *, limit=5, evidence=None):
             if kind == "loops" and "model" in row:
                 brief["model"] = row["model"]
             if kind == "sense":
-                brief.update({k:row[k] for k in ("net","positive","negative")})
+                brief.update({k:row[k] for k in ("net","positive","negative","one_port") if k in row})
                 if "refinement" in row:
                     brief["refinement"]["sense_V"] = row["refinement"]["sense_V"]
+            if kind=="contacts" and "error" not in row:
+                brief.update(source=row["source"],model=row["model"],
+                             samples={n:[dict(taps=v["taps"],loss_W=v["loss_W"],drop_V=v["drop_V"])
+                                         for v in nets] for n,nets in row["nets"].items()})
             old = prior.get(key)
             if old is not None and kind != "edits" and delta.get("design_changed"):
                 brief["change"] = dict(unresolved=True, design_changed=True)
@@ -275,6 +279,7 @@ def present(report, *, limit=5, evidence=None):
         "loops": "Compare loop geometry and signed coupling at both pitches under identical excitation.",
         "switching": "Compare pulse-path and switch-node charging costs on the refilled copper.",
         "sense": "Check the voltage between the named taps at both pitches under the same loads.",
+        "contacts": "Check the contact assumptions and signed tap voltages with the original loads.",
         "edits": "Check trial constraints and verify the realized geometry on a copy.",
         "contact": "Inspect the contact and check for an intentional net tie or jumper.",
         "split": "Check the listed terminal groups against the intended connection and refilled copper.",

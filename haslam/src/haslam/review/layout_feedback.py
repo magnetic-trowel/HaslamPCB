@@ -36,6 +36,37 @@ def _loaded(row):
     return out
 
 
+def tap_role(row, spec):
+    """Classify an observation under the declared load alone, without guessing circuit intent."""
+    currents = row.get("injection_A")
+    if not isinstance(currents,dict) or not currents:
+        return None
+    pins = [spec[k] for k in ("positive","negative")]
+    loaded = [p for p in pins if currents.get(p)]
+    role = ("unloaded_pair","tap_to_loaded_pad","loaded_pair")[len(loaded)]
+    if len(loaded)==2 and {p for p,i in currents.items() if i}==set(pins):
+        role = "end_to_end"
+    return dict(role=role, loaded_pads=loaded, unloaded_pads=[p for p in pins if p not in loaded])
+
+
+def _tap_feedback(taps,results):
+    rows = {}
+    for name,spec in taps:
+        if not all(k in spec for k in ("net","positive","negative","sense_V")):
+            continue
+        row = results.get(spec["net"],{})
+        role = tap_role(row,spec)
+        if role:
+            detail = rows[name] = dict(net=spec["net"], positive=spec["positive"],
+                                        negative=spec["negative"],**role)
+            fine = spec.get("refinement",{})
+            if fine.get("sign_reversal"):
+                detail["polarity_unresolved"] = True
+            if spec.get("one_port"):
+                detail["ideal_boundary"] = True
+    return rows
+
+
 def _coupling(row):
     fine = row.get("refinement",{})
     out = {k:samples(row,k) for k in ("drive_area_mm2","receiver_area_mm2","drive_resistance_ohm",
@@ -102,6 +133,12 @@ def feedback(report, limit=3):
     if taps:=tests.get("sense"):
         out["sense_V"] = {n:samples(r,"sense_V") for n,r in trim(list(taps.items())) if "sense_V" in r}
         out["sense_count"] = len(taps)
+        roles = _tap_feedback(trim(list(taps.items())),report.get("results",{}))
+        if roles:
+            out["tap_roles"] = roles
+            out["tap_test"] = ("For loaded pads compare their path and return drops. "
+                "For an unloaded tap keep its branch out of force-current copper up to its intended "
+                "landing. Check real contact extent, input current and polarity before relying on cancellation.")
     if "board" in tests.get("heat",{}):
         from .heat import notice
         out["temperature"] = notice(tests["heat"]["board"])

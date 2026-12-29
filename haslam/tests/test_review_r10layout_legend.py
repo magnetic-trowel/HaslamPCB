@@ -179,6 +179,18 @@ def test_placement_reports_anchor_ink_obstruction_without_moving_parts(tmp_path)
     assert "fixed_silk" not in clear["alternatives"][0]["routing"]
 
 
+def test_live_draft_retains_the_same_fixed_ink_warning(tmp_path):
+    from haslam.review import draft
+    p = project(tmp_path,part("A1",-3,6,owner="(locked yes)")+part("B2",3,2))
+    spec = dict(layout=dict(fixed=["A1"],requested={"B2":[3,0,0]}),
+                paths=dict(traces=[["V","F.Cu",.3,"A1.1","B2.1"]]))
+    result = draft.compose(p,spec,loads={},checks={})
+    assert result["ready"] and result["placement"]=="exact"
+    warning = result["fixed_silk"]
+    assert warning["example"]["fixed"]=="A1" and warning["example"]["movable"]=="B2"
+    assert warning==draft.compact(result)["fixed_silk"]
+
+
 def test_original_electrical_scope_remains_verifiable(tmp_path):
     path = project(tmp_path,part("A1",-3,6)+part("B2",3,2)+track(-3,3))
     s = Snapshot(path)
@@ -194,3 +206,56 @@ def test_original_electrical_scope_remains_verifiable(tmp_path):
     assert checked["inputs_matched"]==["loads"]
     with pytest.raises(ValueError,match="--loads"):
         realization.verify(actual.board,receipt,loads={},**args)
+
+
+def test_writer_drift_cannot_change_a_label_silently(tmp_path,monkeypatch):
+    p = project(tmp_path,part("A1",0))
+    original = p.read_bytes()
+    fmt = silk_text.writer.fmt
+    monkeypatch.setattr(silk_text.writer,"fmt",lambda v:fmt(v+.001))
+    with pytest.raises(ValueError,match="readback"):
+        silk_text.compose(p,{"move":["A1"]},tmp_path/"copy")
+    assert not (tmp_path/"copy").exists() and p.read_bytes()==original
+
+
+def test_original_change_aborts_staging(tmp_path,monkeypatch):
+    p = project(tmp_path,part("A1",0))
+    before = silk_text._edit
+    def concurrent(*args,**kwargs):
+        result = before(*args,**kwargs)
+        p.write_bytes(p.read_bytes()+b" ")
+        return result
+    monkeypatch.setattr(silk_text,"_edit",concurrent)
+    with pytest.raises(ValueError,match="source changed"):
+        silk_text.compose(p,{"move":"all"},tmp_path/"copy")
+    assert not (tmp_path/"copy").exists()
+
+
+def test_authorized_bold_field_retains_its_format(tmp_path):
+    p = project(tmp_path,part("A1",0,font="(bold yes)"))
+    out = tmp_path/"copy"
+    assert silk_text.compose(p,{"move":"all"},out)["staged"]
+    assert "(bold yes)" in (out/"board.kicad_pcb").read_text()
+
+
+def test_paired_displacement_is_atomic_and_never_displaces_immutable_ink(tmp_path,monkeypatch):
+    p = project(tmp_path,part("A1",-3)+part("B2",3))
+    board = Snapshot(p).board
+    marks = silk_text._walls(board)
+    labels,_ = silk_text._fields(board,p.read_text(),marks)
+    original = {n:r[2] for n,r in labels.items()}
+    # Isolate the assignment by giving each field one legal spot,
+    # initially occupied by the other. Geometry is tested separately.
+    choices = {"A1":[original["B2"]],"B2":[original["A1"]]}
+    def spots(row,marks,edge,gap,omitted):
+        assert omitted=={r[0] for r in labels.values()}
+        return choices[row[1].ref]
+    monkeypatch.setattr(silk_text,"_spots",spots)
+    _,assign = silk_text._allocate(set(labels),labels,marks,None,.15)
+    assert assign("A1",original,False) is None
+    swap = assign("A1",original,True)
+    assert tuple(swap["A1"])==original["B2"] and tuple(swap["B2"])==original["A1"]
+    choices["B2"] = []
+    _,assign = silk_text._allocate(set(labels),labels,marks,None,.15)
+    assert assign("A1",original,True) is None
+    assert original=={n:r[2] for n,r in labels.items()}

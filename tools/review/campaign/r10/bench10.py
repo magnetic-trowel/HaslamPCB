@@ -57,30 +57,35 @@ def propose(work, key, python, driver, pitch, *, machine_count=3):
             policy=tuple(v for row in rows[:4] for v in ("--variant",row["id"]))
         else:
             raise ValueError("expected three or four machine slots")
-        offline(out,python,"stage",driver,*flags,"--report","review.out",*policy,"--out","copies")
-        stage = read(out/"copies"/"result.json")
-        options = {v["id"]:v for v in r["assist"]["variants"]}
-        if stage["parent_sha256"] != r["board_sha256"]:
-            raise ValueError("unbound stage")
-        choices = [(k,v) for k,v in stage["rows"].items() if k!="input"]
-        # Driver row names are the trial number, including failed stages.
-        for i,(name,item) in enumerate(sorted(choices),1):
-            if i>machine_count or item["id"] not in options:
-                raise ValueError("unplanned proposal")
-            slot = "t"+str(i)
-            opt = options[item["id"]]
-            outcome = result["staged"][slot] = dict(kind=opt["kind"],id=opt["id"],status=item["status"])
-            if name in stage["boards"]:
-                child = out/"copies"/name
-                if (child/PCB).resolve()!=(out/"copies"/stage["boards"][name]).resolve():
-                    raise ValueError("unexpected staged path")
-                save(child/"request.json",opt["edit"])
-                outcome.update(folder=name, files=files(child/PCB), request=sha(child/"request.json"),
-                               inventory=item["routes"])
+        materialize(out,python,driver,r,flags,policy,result)
     result["hashes"] = {x.name:sha(x) for x in out.glob("*.out")}
     save(out/"manifest.json",result)
     return result
 
+
+def materialize(out,python,driver,r,flags,policy,result):
+    """Build exactly the requested copies from a bound review."""
+    machine_count = result["machine_count"]
+    offline(out,python,"stage",driver,*flags,"--report","review.out",*policy,"--out","copies")
+    stage = read(out/"copies"/"result.json")
+    options = {v["id"]:v for v in r["assist"]["variants"]}
+    if stage["parent_sha256"] != r["board_sha256"]:
+        raise ValueError("unbound stage")
+    choices = [(k,v) for k,v in stage["rows"].items() if k!="input"]
+    # Driver row names are the trial number, including failed stages.
+    for i,(name,item) in enumerate(sorted(choices),1):
+        if i>machine_count or item["id"] not in options:
+            raise ValueError("unplanned proposal")
+        slot = "t"+str(i)
+        opt = options[item["id"]]
+        outcome = result["staged"][slot] = dict(kind=opt["kind"],id=opt["id"],status=item["status"])
+        if name in stage["boards"]:
+            child = out/"copies"/name
+            if (child/PCB).resolve()!=(out/"copies"/stage["boards"][name]).resolve():
+                raise ValueError("unexpected staged path")
+            save(child/"request.json",opt["edit"])
+            outcome.update(folder=name, files=files(child/PCB), request=sha(child/"request.json"),
+                           inventory=item["routes"])
 
 def lab(work,key):
     """A separate native process never alters either parent or offline staging."""

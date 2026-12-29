@@ -171,6 +171,15 @@ def propose(snapshot, *, opens=(), exclude_nets=(), intent=None):
                 for points in _detours(space,net,face,width,a,b):
                     if _option(space,net,face,width,points):
                         options.append((sh.LineString(points).length,len(points),face,points))
+                direct = Track("",net,face,width,a,b)
+                obstruction = space.room(direct)[1] if not options else None
+                if obstruction and obstruction.get("kind")=="pad":
+                    # Only reported opens pay for a free-angle path through
+                    # the remaining channel. Retain all earlier reservations.
+                    from .path_search import _detour
+                    points = _detour(space,net,face,width,a,b)
+                    if points:
+                        options.append((sh.LineString(points).length,len(points),face,points))
             # Per-net spatial indices include most of the board. Release
             # them once the last elbow on this net has been tested.
             space.trees.pop((net,face),None)

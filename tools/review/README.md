@@ -192,6 +192,16 @@ Omit `--kicad-cli` to stage only. Supply `--variant ID` once per selected
 edit to override the default two trials. Use `--count 3` for a third trial
 including an intermediate switch pour when offered. `--count 4` and
 `--count 5` prioritize remaining switch controls. Use a new output directory.
+
+For a model-assisted proposal, use `--edit idea.json --assist` when preparing
+the report. The optional `--diversify --count 4` driver policy tries the
+author's projected idea, a separate generated solution, a compatible
+extension and a different physical approach when available. Read
+`planned_tests` in `--report run.json --variant all` before staging. The
+policy spends a trial budget without assigning a physical score to
+missing estimates. Select experimental layer options by explicit ID.
+After native checks use `--report trials/comparison.json --tradeoffs` to
+see complementary choices and which measured quantities they sacrifice.
 If you already have a different copper layout for the **same placement**,
 append `--candidate alternative/board.kicad_pcb` to compare it alongside
 the proposals. Keep identical matching project and custom rule files with

@@ -254,6 +254,77 @@ and temporary verification were included. Native verification was excluded.
 Repeated layouts share schematics and do not constitute
 independent samples of new board families.
 
+The same algorithm then ran on 12 additional direct drawings and eight
+higher-seed public copies. Editable reference warnings fell from 88 to 19
+and 31 to 3 respectively. Across all 39 drawings, 135 moves reduced editable
+reference warnings from 207 to 30 and all silk warnings from 494 to 317.
+The remaining 104 locked-reference, 20 Value and 163 artwork warnings
+were outside scope. Both copies of all 39 drawings passed native error
+and connectivity checks. No new warning identity appeared. The integrated
+wheel reproduced the 39 proposed outputs byte for byte in 0.546 s median
+in-process time per board.
+
+An intentionally separate diagnostic used seven unrouted placements
+rejected before routing. At four motor placements with strict silk rules,
+translation removed all 18 editable reference errors. Two placements
+cleared native errors and two retained 16 locked-reference errors between
+them. The other three placements retained their original courtyard
+conflicts. These checks give no routing credit. See the
+[legend guide](../../../../../plugins/haslam/skills/review-pcb/references/legend.md)
+for scope and retained constraints.
+
+## Diagnose terminal escape and return cuts
+
+The [escape guide](../../../../../plugins/haslam/skills/review-pcb/references/escape.md)
+describes the distinct authorizations to inspect local exits, move a
+blocker during placement and add one open connection on a copy. Preserve
+the parent and route a fresh placement from scratch when an existing
+terminal has no path at the specified width.
+
+For a released native-clean manifest of `[{id, file, pcb_sha256}]`, use
+the host development environment and set `HASLAM_KICAD_CLI`. Use only
+authorized benchmark copies. Keep a separate denominator for fixtures
+without an eligible branch.
+
+```sh
+python escape_check.py released.json bend --save-open --jobs 2
+python escape_check.py released.json miter --save-open --few-bends --jobs 2
+```
+
+The branch challenge checks the original, removes one stable-hash-selected
+constant-width, single-layer, two-pad branch from a fresh copy and checks
+that exactly one open results. The harness requests those same terminals,
+layer and width. It checks the new drawing with native refill and verifies
+every retained segment and via. Its measurements include input loading in
+the search time and replay during staging. They exclude native verification.
+
+The 39 released drawings in the legend study supplied 16 eligible trials.
+An initial path-only version recovered 15. It closed the sixteenth signal
+but split the return to a connector. The revision checks the displaced
+plane and tries reserving one declared plane web at the endangered pad.
+Both revised variants passed all 16 trials after refill, with the same
+warning counts by type and all 1,270 unrelated segments and 126 vias
+preserved. Seven trials offered the additional miter option.
+
+| Path policy | Segments | Total length, mm | Median plan, s | Median stage, s |
+| --- | ---: | ---: | ---: | ---: |
+| Archived paths | 69 | 200.004 | — | — |
+| Clearance path | 369 | 188.527 | 0.741 | 1.010 |
+| Miter when available | 49 | 189.364 | 0.697 | 0.809 |
+
+The clearance run preceded the additional display option. Timings reflect
+machine contention and are descriptive. Six other historical attempts
+with an actual open on one schematic all recovered by adding a named
+0.25 mm path. Their original ground fills remained geometrically identical
+after refill. One additional placement had no admissible same-face escape.
+Moving the interfering part alone transferred the open to the next pin.
+With adjacent clearance and path length included in the placement search,
+the same router budget and seed produced a complete route and 12 vias
+instead of 14. Estimated supply loss rose from 3.67 to 4.12 µW at 10 mA
+on the 0.25 mm grid. Direction agreed at 0.50 mm. These comparisons use
+released, repeated layouts, including an infeasible parent. They cannot
+establish a general success rate or physical dominance.
+
 ## Count starts and costs
 
 For the initial frozen two-sketch cohort, run the path-free ledger against the two input/session directories, two physical trial directories and every ballot directory. The optional `--audit` binds every choice to the list released for independent grading.
@@ -273,3 +344,39 @@ python public_ledger.py "$origin" "$literal_retry" "$coach_retry" \
 ```
 
 This ledger validates all five menus. The literal sketch has native-only feedback. The coached sketch pays for the first measurement and any reserved-connection plan, even for the native-only chooser ablation. The automatic arm uses one placement without a model. Its single result still gets measured. Logical opportunities include the full charged cost. The unique execution total removes shared stages and includes planning work that yielded no eligible reservation.
+## Optional pre-route pickup diagnostic
+
+Give `layout.pickup` the name of a `checks.loops` drive/receiver pair.
+See [escape.md](../../../../../plugins/haslam/skills/review-pcb/references/escape.md).
+The diagnostic runs after placement and does not authorize a copper edit
+or rank a candidate. The production wheel needs no native program.
+
+For local calibration, prepare an array of records with `id` (opaque
+referee job), `board` (schematic), `key` (loop name), `file` (posed
+blank), `files` (SHA256 by board and sidecar extension), `checks` (path)
+and `checks_sha256`. Only after predictions have been saved and hashed,
+join the independent post-route field files by job ID in a separate object
+whose values contain `file` and `sha256`. Use fresh output names.
+
+```sh
+python pickup_check.py predict poses.json projection.json
+python pickup_check.py compare projection.json "$PREDICTION_SHA256" fields.json score.json
+```
+
+Development observations on released starts only, with both routing
+orders, with and without package closures, and 0.5 / 0.25 mm
+quadrature. A sign change expands the magnitude span to zero. Compare
+only separated absolute ranges on the same circuit and loop.
+
+| Panel | Poses | Independent field files | Pose projections | Field-separated pairs | Lower correctly / incorrectly | Overlap / tie / missing | Median projection |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| public02 | 58 | 51 | 50 | 145 | 31 / 0 | 62 / 28 / 24 | 25.5 ms |
+| layouts01, receiver declared | 64 | 64 | 64 | 186 | 0 / 0 | 183 / 3 / 0 | 14.5 ms |
+
+These pairs reuse placements. Only three public02 circuits had separated
+predictions and none of the second panel did. Eight public02 placements
+needed unsupported layer transfers. Of 37 and 63 cases respectively with
+stable signs on both sides, polarity disagreed on nine in each panel.
+Never assume cancellation. Timings exclude parsing and pose generation.
+The experiment used solid or thermal non-footprint zones. A subsequent
+guard rejects disconnected and package-owned reference sheets.

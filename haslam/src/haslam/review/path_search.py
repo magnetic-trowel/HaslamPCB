@@ -97,6 +97,60 @@ def _detour(space,n,l,w,a,b):
         return min(paths,key=lambda pts:(sum(map(math.dist,pts,pts[1:])),len(pts)))
 
 
+def _miter(a,b,c,d):
+    """Intersection in front of a and behind d with a non-reversing turn."""
+    u,v = b[0]-a[0],b[1]-a[1]
+    x,y = d[0]-c[0],d[1]-c[1]
+    det = u*y-v*x
+    if not det or u*x+v*y<0:
+        return
+    p,q = d[0]-a[0],d[1]-a[1]
+    t,s = (p*y-q*x)/det, (u*q-v*p)/det
+    if t<=0 or s<=0:
+        return
+    try:
+        return stage._point((a[0]+u*t,a[1]+v*t))
+    except ValueError:
+        # A nearly parallel pair can intersect outside the editor grid.
+        return None
+
+
+def tidy(space, net, layer, width, points):
+    """Replace runs of tiny tangent chords while staying inside both trace tubes."""
+    pts = list(points)
+    i = 0
+    while i+3<len(pts):
+        direction = 0
+        j = i+2
+        while j<len(pts):
+            a,b,c = pts[j-2:j+1]
+            turn = (b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0])
+            if direction*turn<0:
+                break
+            if turn:
+                direction = turn
+            j += 1
+        for k in range(j-1,i+2,-1):
+            arc = sh.LineString(pts[i:k+1])
+            z = _miter(pts[i],pts[i+1],pts[k-1],pts[k])
+            if z is None or z in (pts[i],pts[k]):
+                continue
+            legs = [pts[i],z,pts[k]]
+            simple = sh.LineString(legs)
+            if (not arc.buffer(width/2).covers(simple) or not simple.buffer(width/2).covers(arc)
+                    or not _option(space,net,layer,width,legs)):
+                continue
+            pts[i+1:k] = [z]
+            break
+        i += 1
+    if len(pts)>=len(points):
+        return
+    source,trial = sh.LineString(points),sh.LineString(pts)
+    if (trial.is_simple and trial.buffer(width/2).covers(source) and source.buffer(width/2).covers(trial)
+            and _option(space,net,layer,width,pts)):
+        return pts
+
+
 def _space(s,geometry,intent):
     view=copy(access_guard.constrained(s,access_guard.regions(intent)))
     view._shapes=defaultdict(list,{l:list(r) for l,r in view._shapes.items()})

@@ -49,7 +49,7 @@ def _text(g):
     return g.buffer(edge/9,join_style="mitre")
 
 
-def _marks(board,state,mask,*,expand=True):
+def _marks(board,state,mask,*,expand=True,openings=False):
     """Owner, board side, kind and geometry in the placement frame."""
     for f in board.footprints:
         x,y,a = state.get(f.ref,(f.x,f.y,f.rot))
@@ -63,12 +63,13 @@ def _marks(board,state,mask,*,expand=True):
                         yield f.ref,side,kind,place(_text(g) if expand and kind=="text" else g)
         if not mask:
             continue
-        for layer,polys in (f.graphics or {}).items():
-            if layer.endswith(".Mask"):
-                side = layer[0] if f.side=="F" else flip_layer(layer)[0]
-                for g in polys:
-                    if not g.is_empty:
-                        yield f.ref,side,"mask",place(g)
+        if openings:
+            for layer,polys in (f.graphics or {}).items():
+                if layer.endswith(".Mask"):
+                    side = layer[0] if f.side=="F" else flip_layer(layer)[0]
+                    for g in polys:
+                        if not g.is_empty:
+                            yield f.ref,side,"mask",place(g)
         for pad in f.pads:
             layers = set(pad.layers or ())
             for side in ("F","B"):
@@ -95,7 +96,7 @@ def fixed_silk(board,state):
                                           for f in board.footprints))):
         return
     ink,pads = [],[]
-    for owner,side,kind,g in _marks(board,state,True,expand=False):
+    for owner,side,kind,g in _marks(board,state,True,expand=False,openings=True):
         if kind=="mask" and owner in state:
             pads.append((owner,side,g))
         if kind in ("stroke","text") and owner not in state:

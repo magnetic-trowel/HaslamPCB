@@ -462,6 +462,9 @@ def stage(snapshot, report, key, destination):
     if not isinstance(request, dict) or request.keys() - {"tracks", "width", "geometry"}:
         raise ValueError("only width and additive geometry edits are supported")
     available = editable - compact
+    if handoff["trial"]["kind"] in ("compact-width","compact-extension"):
+        from .compact_width import replay
+        available |= replay(live,report,handoff)
     if handoff["trial"]["kind"] in ("branch-width","branch-paired","branch-flare"):
         from .branch_width import available as branch_access
         available = branch_access(live,report,handoff)

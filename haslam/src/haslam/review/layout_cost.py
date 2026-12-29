@@ -144,7 +144,7 @@ class Geometry:
         self._returns(masks,gaps,board_shape)
 
     def _returns(self,masks,gaps,outline):
-        """Reserve room at the package edge before tracing an opposite plane.
+        """Reserve room at the package edge before reaching a reference plane.
 
         Four local test sites, not an interconnect design. Avoid guessed
         diameters and any unresolved embedded via restrictions.
@@ -165,12 +165,22 @@ class Geometry:
             clearance = self.score.rules[net][0]
             radius = diameter/2
             omit = sh.union_all([k.outline for k in board.keepouts if k.vias])
-            for face,layer in [(1,"B.Cu"),(2,"F.Cu")]:
-                polygons = [z.outline for z in board.zones if z.net==net and layer in z.layers
-                            and z.connect!="none" and not z.footprint]
-                if not polygons:
+            for face,side in ((1,"F.Cu"),(2,"B.Cu")):
+                # A through via can reach any continuous region on another
+                # layer. Erode independently before taking the union so two
+                # complementary slivers cannot promise a nonexistent landing.
+                targets = {}
+                for layer in board.stackup.copper:
+                    if layer==side:
+                        continue
+                    polygons = [z.outline for z in board.zones if z.net==net and layer in z.layers
+                                and z.connect!="none" and not z.footprint]
+                    if polygons:
+                        targets[layer] = sh.union_all(polygons).difference(omit).buffer(-radius)
+                if not targets:
                     continue
-                area = sh.union_all(polygons).difference(omit).buffer(-radius)
+                area = sh.union_all(list(targets.values()))
+                layers = tuple(targets)
                 area = area.intersection(outline.buffer(-radius-rules.edge_clearance))
                 sh.prepare(area)
                 distances = np.maximum(np.maximum(clearance,np.asarray(gaps))+radius,
@@ -181,7 +191,7 @@ class Geometry:
                         if p in known or self.net[p]!=net or masks[p]!=face:
                             continue
                         known.add(p)
-                        self.returns.append((p,area,layer,diameter,distances))
+                        self.returns.append((p,area,layers,diameter,distances))
 
     def _access(self,boxes):
         """Projected local exit occupancy. Same-net pads still need room."""
@@ -380,9 +390,10 @@ class Geometry:
         if self.planes:
             hints["verify_plane_access"] = sorted(self.planes)
         if self.returns:
-            hints["test_via_escapes"] = [dict(pin=self.pin[i],layer=layer,diameter_mm=d,
-                      clear_directions=[axis for axis,ok in zip(("left","right","up","down"),free[0]) if ok])
-                for i,layer,d,free in self._access(b[None,:,:])]
+            hints["test_via_escapes"] = [dict(pin=self.pin[i],diameter_mm=d,
+                      clear_directions=[axis for axis,ok in zip(("left","right","up","down"),free[0]) if ok],
+                      **(dict(layer=layers[0]) if len(layers)==1 else dict(possible_layers=list(layers))))
+                for i,layers,d,free in self._access(b[None,:,:])]
         return hints
 
     def rank(self,n,state,poses):

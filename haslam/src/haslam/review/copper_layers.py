@@ -158,7 +158,7 @@ def _cuts(s,view,planes):
     return lost
 
 
-def _support(view,rails,drills):
+def _support(view,rails,drills,*,require_inner=True):
     """Rebuild finite-area joins instead of trusting the original connectivity."""
     from copy import copy
     graph = copy(view)
@@ -202,7 +202,7 @@ def _support(view,rails,drills):
         terminals = [j for _,j in graph._terminals[n]]
         if not terminals or len({graph._root(j) for j in required[n].union(terminals)})!=1:
             raise ValueError("Detached copper, barrel or terminal on "+n)
-    if not any(layers.difference(_FACES) for layers in attached.values()):
+    if require_inner and not any(layers.difference(_FACES) for layers in attached.values()):
         raise ValueError("No conductive inner-layer landing. Keep the ordinary through options.")
     return {n:dict(row) for n,row in witnesses.items()}
 

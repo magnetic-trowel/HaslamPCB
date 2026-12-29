@@ -170,7 +170,9 @@ if __name__=="__main__":
     dest.mkdir(parents=True)
     def make(item):
         k,r=item
-        panel,=(d.resolve() for d in args.panels if (d/"data"/k/"human.kicad_pcb").exists())
+        panel,=(d.resolve() for d in args.panels
+                if read(d/"inventory.json").get(k,{}).get("status")=="eligible"
+                and (d/"data"/k/"human.kicad_pcb").is_file())
         job=prepare(k,r,panel,dest)
         print(k,job["name"],flush=True)
         return job

@@ -154,3 +154,18 @@ python "$r/votes10.py" "$out" "$replay" native "$out/votes.json" \
 The optional picks sidecar is keyed by `board-seed-arm`. Each record gives the eligible offer count, chosen ID and any additional nominations, for example `{"eligible":3,"choice":"a","alternatives":{"loss":"b","signal":null}}`. Supply both picks arguments together. The command checks exact menu coverage, edit parent, request and fixture identity, rebuilds the original scores from the sealed solver receipts, and compares the new vote independently against the original vote and control. It rejects missing ballots. Additional nominations never change the primary outcome.
 
 `axis_support` records separated changes for individually supported quantities even if some other measurement is absent. `opportunity` counts only strict, complete artifacts. Its front cannot give credit to a candidate with missing thermal or field evidence. Several labels for the same artifact provide one physical opportunity.
+
+
+## Check Kelvin equalities against the geometry
+
+Voltage roundoff and coarse cells can disguise a short bypass around an ideal landing. Run a separate audit on the same frozen source manifest and receipts. Use a fresh output path, and add `--chosen` if that filter was used for the original run.
+
+```sh
+python "$r/kelvin10.py" "$out" "$manifest" "$out/kelvin.json" --sha256 "$manifest_digest"
+```
+
+The test removes one whole equipotential electrode at a time from the saved polygons, preserving vertical connections elsewhere. If the probes have no path to any nonzero current injection except through this electrode, the passive remainder has a single potential on its conducting boundary. Its Joule integral vanishes. The ideal DC difference is exactly zero for positive conductivities. The report labels aliases separately and counts nonzero loads at their declared values. A missing certificate is inconclusive. A floating or disconnected probe cannot establish equality.
+
+`nominal` requires the proof across the tested native and one-nanometre fill overlays, via-land electrodes and, where present, barrel-wall electrodes. `database_diagonal` repeats the test while dilating passive copper and eroding the contact cut by a KiCad database grid diagonal. Nominal contact aliases remain fixed. This perturbation is a numerical sensitivity check. It cannot certify manufacturing tolerances.
+
+To explore contact spreading, append `--scale 0.75 0.5 0.25` using a different output file. Each factor scales the linear dimensions of the chosen force contact about its centroid, leaving all pad copper in place. The full-contact rerun must reproduce the original finite-volume samples. Stress cases require a single planar force contact and complete finite-volume data. They illustrate sensitivity to assumed current transfer, with no default production cutoff. The audit reports individual solver voltages, never rewrites primary measurements, and gives no guarantee of zero high-frequency pickup or real solder-joint error.

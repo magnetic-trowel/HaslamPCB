@@ -170,6 +170,9 @@ def confirm(snapshot,report,row,loads,checks,pitch,film):
         axes["max_drop_V"].append(max(axes["drop_V/"+n][-1] for n in loads))
         from .crowding import attach
         attach(row,report["results"],refined)
+    if "contacts" in checks and not row["issues"]:
+        from .contacts import confirm as check_contacts
+        check_contacts(snapshot,report,row,checks,h)
     if not checks.get("loops"):
         if "heat" in checks and not row["issues"]:
             from .heat import confirm as check_heat
@@ -224,8 +227,13 @@ def load(path, *, refine=False):
     spec = read_json(path)
     if not isinstance(spec, dict) or spec.keys() - {
             "boards", "axes", "loads", "checks", "pitch_mm", "attempts", "film", "baseline", "prefer",
-            "intent", "routes"}:
-        raise ValueError("expected boards, axes or baseline, loads, checks, pitch_mm, attempts, film, prefer, intent or routes")
+            "intent", "routes", "observe_nets"}:
+        raise ValueError("expected boards, axes or baseline, loads, checks, pitch_mm, attempts, film, prefer, intent, observe_nets or routes")
+    observe_nets = spec.get("observe_nets",[])
+    if "observe_nets" in spec and ("baseline" not in spec or not isinstance(observe_nets,list)
+            or not observe_nets or not all(isinstance(n,str) and n for n in observe_nets)
+            or len(observe_nets)!=len(set(observe_nets))):
+        raise ValueError("observe_nets requires distinct net names and a baseline")
     request = spec.get("intent")
     if "intent" in spec and not isinstance(request,dict):
         raise ValueError("intent must be an inline JSON object")
@@ -266,6 +274,9 @@ def load(path, *, refine=False):
         baseline = spec["baseline"]
         fixed = protected(checks)
         from .spokes import changes, observe
+        from .trade import changed_metal
+        from .checks import compact_nets
+        monitor = compact_nets(checks) | set(observe_nets)
         prior = None
         with quadratures():
             for key in dict.fromkeys([baseline,*files]):
@@ -283,7 +294,17 @@ def load(path, *, refine=False):
                 elif report["preserved_sha256"]!=stamp:
                     from .access_guard import protected_changes
                     records[key]["protected_changes"]=protected_changes(parent,snapshot,fixed)
-                identities[key]=copper_identity(snapshot)
+                # Compare actual metal on each layer after refill. An extra
+                # pour primitive can have no effect. Equal total area can
+                # also hide a move right across a victim.
+                if set(observe_nets)-snapshot.board.nets.keys():
+                    raise ValueError("unknown net in observe_nets")
+                surfaces = {n:{} for n in monitor}
+                identities[key]=copper_identity(snapshot,collect=surfaces)
+                if key==baseline:
+                    originals = surfaces
+                elif monitor:
+                    records[key]["metal_change"] = changed_metal(originals,surfaces)
         from .switching import default_axis
         return verification(rank(records, spec["baseline"], prefer=spec.get("prefer",default_axis(checks))), identities)
     if refine:

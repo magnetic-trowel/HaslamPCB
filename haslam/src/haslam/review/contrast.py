@@ -12,6 +12,8 @@ DIMENSIONS = {
     "magnetic_V": ("magnetic_uV",1e6), "mutual_nH": ("mutual_pH",1e3),
     "shared_V": ("shared_uV",1e6), "shared_ohm": ("shared_uohm",1e6),
     "sense_V": ("sense_uV",1e6), "coupled_pF": ("coupling_fF",1e3),
+    "contact_sense_V": ("contact_sense_uV",1e6), "contact_drop_V": ("contact_drop_uV",1e6),
+    "contact_loss_W": ("contact_loss_uW",1e6), "contact_j_eff_A_mm2": ("contact_j_eff_A_mm2",1.),
     "charge_W": ("charging_uW",1e6), "pulse_W": ("pulse_uW",1e6),
     "land_warnings": ("reflow_flags",1.), "land_delta_K": ("reflow_K",1.),
     "uncovered_mm": ("uncovered_mm",1.), "area_mm2": ("exposed_mm2",1.),
@@ -61,6 +63,8 @@ def candidates(result):
         for signal in ("contact_limits","fill_precision","land_warnings","return_concerns"):
             if r.get(signal):
                 flags["inspect_"+signal] = True
+        if r.get("ideal_branches"):
+            flags["ideal_contact_only"] = sorted(r["ideal_branches"])
         if flags:
             caveats[key] = flags
     return [baseline,*sorted(set(records)-{baseline})],ok,caveats
@@ -115,7 +119,26 @@ def contrasts(result):
             lead = [k for i,k in enumerate(keys) if all(j==i or max(raw[i])<min(x) for j,x in enumerate(raw))]
             if lead:
                 leaders[name] = lead[0]
-    return dict(order=keys,baseline=keys[0],measurements=rows,vs_input=separated,
+    from .complements import additions
+    extra = additions(result)
+    if extra:
+        for item in extra["alternatives"]:
+            for label in ("lower","higher","polarity_changes"):
+                item[label] = [caption(m)[0] for m in item[label]]
+    context = {}
+    if taps:=records[keys[0]].get("tap_roles"):
+        context["tap_roles"] = taps
+    metal = {}
+    for k in keys[1:]:
+        if changes:=records[k].get("metal_change"):
+            metal[k] = {n:("same" if row.get("unchanged") else
+                            [float(f"{row[a]:.5g}") for a in ("added_mm2","removed_mm2")]
+                            if "unknown" not in row else "unknown") for n,row in changes.items()}
+    if metal:
+        context["metal_vs_input"] = dict(by_choice=metal,
+                units="Saved planar copper [added, removed] mm². Check fill, holes, stack and vias separately.")
+    return dict(order=keys,baseline=keys[0],measurements=rows,vs_input=separated,**context,
+                preferred=result.get("recommended"),complements=extra,
                 only_separated_minimum=leaders,retained=result["frontier"],missing=result.get("missing",[]),
                 signed=signed,not_shown=len(suppressed),flags=flags,
                 scope="First column is the input. Compare lower magnitudes one quantity at a time. "

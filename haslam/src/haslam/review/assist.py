@@ -123,6 +123,12 @@ def intent(snapshot, loads, checks):
     result = dict(preserve_nets=sorted(set(fixed)), compact_nets=sorted(set(compact)),
                   hypotheses=hypotheses, compact_declared="compact_nets" in checks,
                   checks_sha256=digest(checks))
+    if "compact_widths" in checks:
+        from .checks import roles
+        roles(checks)
+        result["compact_widths_sha256"] = digest(sorted(checks["compact_widths"]))
+    if "return_trials" in checks:
+        result["return_trials_sha256"] = digest(checks["return_trials"])
     if "layer_trials" in checks:
         result["layer_trials_sha256"] = digest(checks["layer_trials"])
     if "parts" in checks:
@@ -230,6 +236,9 @@ def _build(snapshot,report,loads,policy,*,pitch,edit,automatic,loops):
             response["warnings"].append("Original edit screen unavailable. "+str(exc))
         result = project(snapshot, report, edit, **options)
         response["projection"] = {k:result[k] for k in ("edit_sha256", "changes")}
+        if "compact_widths_sha256" in policy:
+            from .compact_width import targets
+            response["projection"]["compact_targets_mm"] = targets(snapshot,report,policy,edit)
         add("projected", result["alternative"], changes=len(result["changes"]))
     if automatic:
         # A projected designer request is a separate option. Build the standard
@@ -337,6 +346,21 @@ def _build(snapshot,report,loads,policy,*,pitch,edit,automatic,loops):
             except (ValueError, ArithmeticError, sh.errors.GEOSException) as exc:
                 response["skipped"]["transfer"] = str(exc)
                 response["warnings"].append("Parallel copper screen unavailable. " + str(exc))
+        if "compact_widths_sha256" in policy:
+            import shapely as sh
+            from . import compact_width
+            count = len(menu)
+            try:
+                if supplied:
+                    for trial in compact_width.extend(snapshot,report,policy,response["projection"],supplied[0]):
+                        add(**trial)
+                for trial in compact_width.propose(snapshot,report,policy,response.get("projection",{})):
+                    add(**trial)
+                if len(menu)==count:
+                    response["skipped"].setdefault("compact-width",
+                        "No unambiguous loaded path with safe width headroom on the requested nodes.")
+            except (ValueError, ArithmeticError, sh.errors.GEOSException) as exc:
+                response["skipped"]["compact-width"] = str(exc)
         if "layer_trials_sha256" in policy:
             import shapely as sh
             from . import copper_layers
@@ -349,6 +373,26 @@ def _build(snapshot,report,loads,policy,*,pitch,edit,automatic,loops):
                     response["skipped"].setdefault("contact-layers","Duplicates an earlier proposal.")
             except (ValueError, ArithmeticError, sh.errors.GEOSException) as exc:
                 response["skipped"]["contact-layers"] = str(exc)
+        if report.get("checks",{}).get("sense"):
+            import shapely as sh
+            from . import copper_taper
+            try:
+                for trial in copper_taper.propose(snapshot,report,loads,policy,pitch,
+                                                   variants=tuple(menu),skipped=response["skipped"],
+                                                   drive_rows=drive_rows):
+                    add(**trial)
+            except (ValueError, ArithmeticError, sh.errors.GEOSException) as exc:
+                response["skipped"]["contact-taper"] = str(exc)
+        if "return_trials_sha256" in policy:
+            import shapely as sh
+            from . import copper_return
+            try:
+                for trial in copper_return.propose(snapshot,report,loads,policy,pitch,
+                                                    variants=tuple(menu),skipped=response["skipped"],
+                                                    drive_rows=drive_rows):
+                    add(**trial)
+            except (ValueError, ArithmeticError, sh.errors.GEOSException) as exc:
+                response["skipped"]["contact-return"] = str(exc)
     return response
 
 
@@ -465,7 +509,8 @@ def options(report):
         for key in ("thermal_reserve","pulse_allocation","pulse_corridor",
                     "source","parent_edit_sha256","contact_screen_W","designer_edit","added_corridors",
                     "estimated_copper_rise_K","estimated_reflow","reflow_targets",
-                    "switch_trade","switch_forecast","reference_forecast","layer_forecast"):
+                    "switch_trade","switch_forecast","reference_forecast","layer_forecast","taper_forecast",
+                    "return_forecast"):
             if key in item:
                 row[key] = item[key]
         if contrasts and (other:=contrasts.get(edit_key)):
@@ -485,6 +530,11 @@ def options(report):
             row["corridors_from_edit"] = item["corridors_from_edit"]
         additions = item["edit"].get("geometry",{})
         changed = {x["net"] for key in ("tracks","vias","pours") for x in additions.get(key,[])}
+        if item["kind"] in ("compact-width","compact-extension"):
+            row["profile"] = item["profile"]
+            changed.update(item["compact_nodes"])
+            row["scope"] = ("Widen existing current paths only. Edge rate and switching cost unknown. "
+                            "Compare actual exposed metal, field coupling and displaced returns after refill.")
         if "branch" in item:
             changed.add(item["branch"]["net"])
             row["branch"] = item["branch"]
@@ -505,6 +555,34 @@ def options(report):
         row.update(_estimate(report,item))
         rows.append(row)
     choices = _choices(rows)
+    if report.get("checks",{}).get("sense"):
+        extra = [r for r in rows if r.get("source")=="contact-taper"]
+        handle = choices["taper"] = dict(available=bool(extra))
+        if extra:
+            handle.update({k:extra[0][k] for k in ("id","slot","origin","parent_id") if k in extra[0]})
+            handle["profile"] = extra[0]["taper_forecast"]["profile"]
+            handle["count"] = len(extra)
+        else:
+            missing = data.get("skipped",{})
+            handle["reason"] = next((v for k,v in missing.items() if k.startswith("contact-taper")),
+                                     missing.get("all","No supported alternative on the editable rails."))
+    if "compact_widths_sha256" in data["policy"]:
+        enabled = [r for r in rows if r["kind"] in ("compact-width","compact-extension")]
+        handle = choices["compact_widths"] = dict(available=bool(enabled), count=len(enabled))
+        if enabled:
+            handle.update({k:enabled[0][k] for k in ("id","slot","profile","scope")})
+        else:
+            handle["reason"] = data["skipped"].get("compact-width","Run automatic assistance for this option.")
+    if "return_trials_sha256" in data["policy"]:
+        extra = [r for r in rows if r.get("source")=="contact-return"]
+        handle = choices["return_plane"] = dict(available=bool(extra),count=len(extra))
+        if extra:
+            handle.update({k:extra[0][k] for k in ("id","slot","origin","parent_id") if k in extra[0]})
+            handle.update({k:extra[0]["return_forecast"][k] for k in ("profile","loop","common_net","layer")})
+        else:
+            missing = data.get("skipped",{})
+            handle["reason"] = next((v for k,v in missing.items() if k.startswith("contact-return")),
+                                     missing.get("all","No new paired copper was available."))
     if "layer_trials_sha256" in data["policy"]:
         first = next((r for r in rows if r.get("source")=="contact-layers"),None)
         handle = choices["layers"] = dict(experimental=True,available=first is not None)
@@ -514,7 +592,9 @@ def options(report):
         else:
             skipped = data["skipped"]
             handle["reason"] = skipped.get("contact-layers",skipped.get("all","Run automatic assistance for this option."))
+    from .trial_order import order
     return dict(schema="haslam.review.options/1",board_sha256=report["board_sha256"],trials=rows,
+                planned_tests=order(rows),
                 copper_choices=choices,
                 scope="One parent. Provisional sheet estimates before native refill. Missing figures are unknown. "
                       "Recheck return planes, loops, drop, coupling, land balance and DRC on each realized board.")

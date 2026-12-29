@@ -45,7 +45,7 @@ def reset(source, data):
     if set(anchors) != set(mechanics.anchor_parts(board)):
         raise ValueError("undeclared lock")
     save(data/"fixed.json", anchors)
-    mechanics.reference_plane(start)
+    plane = mechanics.reference_plane(start)
     board = load(start)
     if board.tracks or board.vias:
         raise ValueError("starting board contains copper from reference")
@@ -54,7 +54,9 @@ def reset(source, data):
                                  keepouts=len(board.keepouts), zones=len(board.zones),
                                  assumptions=["Retain footprint side.",
                                               "Keep externally accessible and explicitly locked parts.",
-                                              "One new back ground polygon from outline only."]))
+                                              ("One new back ground polygon from outline only."
+                                               if plane=="B.Cu" else
+                                               f"New ground on {plane} from outline and terminal sides only.")]))
 
 
 def run(directory, stage, args, timeout):

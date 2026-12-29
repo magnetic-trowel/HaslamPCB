@@ -18,7 +18,9 @@ Keep the original design, its project and rules together.
   [blank-board workflow](references/blank.md). Name the fixed parts,
   sketch functional groups and have the engine fit them. Use either your
   normal routing tools or `--draft` to place and draw by pad name together.
-  Verify the actual copper before judging the placement.
+  Verify the actual copper before judging the placement. Inspect
+  [assembly labels](references/legend.md) with `--legend` before moving
+  parts to resolve text warnings. Preserve locked and user-placed artwork.
 * **Incomplete route**. Run `haslam-review board.kicad_pcb --next` and
   inspect the actual split, short or missing refill. Repair the named
   connection in the host. Keep the best clean copy for comparison.
@@ -51,9 +53,13 @@ Use [checks.json](references/checks.md) to declare `compact_nets` for fast
 switching nodes and `preserve_nets` for RF, impedance, Kelvin, deliberate
 necks or other fixed copper. Include known loops and reference paths.
 For example, `{"compact_nets":["SW"],"preserve_nets":["FB","USB_P","USB_N"]}`.
+When output edges are unknown, authorize [width tests](references/checks.md)
+only on named current paths. Keep the original area as a comparison.
 For a sensor, feedback divider or Kelvin connection, name the two
 same-net reference pads in `sense`. Less total loss can move their
 voltages farther apart. Check the signed offset under the actual loads.
+For a zero from an ideal pad, test supplied [contact assumptions](references/checks.md)
+before claiming that the error is negligible.
 Replace all examples with supported facts. If currents are unknown, use
 `--two-pad --summary` for connectivity and resistance. Never guess watts.
 
@@ -97,7 +103,11 @@ for a finding. Keep field arrays out of chat.
 ## Try, verify and compare
 
 If authorized to edit, let the program construct exact geometry.
-Keep your own idea. Compare a different construction on a separate copy.
+Keep your own idea. Submit it with `--assist --edit idea.json` to get a
+legal projection and alternatives from the same parent. Inspect changes
+to the projection. To test a small set, read `planned_tests` in
+`--variant all` or use `review_trials.py --diversify --count 4` with the
+[trial driver](references/improve.md). Keep the input as a control.
 Inspect [copper choices](references/copper.md) for alternatives addressing shared return or
 switched area. Before moving a part again, run with `--guide rails --refine
 --actions` instead of `--assist`. Use `replan` to locate the voltage
@@ -126,7 +136,9 @@ Run `--report comparison.json --tradeoffs`. First pick the strongest
 candidate for layout power. Then identify the best response for each
 named receiver or sense pair, checking polarity and mesh spread. Compare
 these candidates against the original on all important axes. Keep the
-actual input when needed. Offer one choice and its cost, or retain a
+actual input when needed. `complements` lists a few alternatives with
+separated gains and the increases they entail. Keep access to the full
+frontier. Offer one choice and its cost, or retain a
 trade-off for the user. `--next` gives a short recommendation under the
 named priority. Use `--summary --limit 0` to inspect all measured layouts.
 Use `--actions` for the rationale. Compare `drive_area_mm2` and `drive_mohm`.

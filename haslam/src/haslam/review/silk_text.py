@@ -64,14 +64,16 @@ def _coordinates(text):
 def _locked(tree):
     """Propagate an enclosing group lock through nested groups."""
     groups = sx.kids(tree,"group")
-    locked = {sx.value(g,"uuid") for g in groups if sx.flag(g,"locked")}
+    def identity(g):
+        return sx.value(g,"uuid") or sx.value(g,"id")
+    locked = {identity(g) for g in groups if sx.flag(g,"locked") and identity(g)}
     while True:
         prior = len(locked)
         for g in groups:
-            if sx.flag(g,"locked") or sx.value(g,"uuid") in locked:
+            if sx.flag(g,"locked") or identity(g) in locked:
                 locked.update((sx.first(g,"members") or [])[1:])
         if len(locked)==prior:
-            return locked-{None}
+            return locked
 
 
 def _approval(spec,board):
@@ -99,10 +101,12 @@ def _fields(board,text,marks):
     for i,(owner,side,kind,g) in enumerate(marks):
         if kind=="text":
             owners[owner,side].append(i)
+    refs = Counter(p[2] for n in nodes for p in sx.kids(n,"property")
+                   if len(p)>2 and p[1]=="Reference" and isinstance(p[2],str))
     result,skip = {},{}
     for number,(f,node) in enumerate(zip(board.footprints,nodes)):
-        fields = [(j,p) for j,p in enumerate(sx.kids(node,"property")) if p[1]=="Reference"]
-        if len(fields)!=1 or len(fields[0][1])<3 or fields[0][1][2]!=f.ref:
+        fields = [(j,p) for j,p in enumerate(sx.kids(node,"property")) if len(p)>2 and p[1]=="Reference"]
+        if len(fields)!=1 or fields[0][1][2]!=f.ref or refs[f.ref]!=1:
             skip[f.ref] = "unresolved reference"
             continue
         j,p = fields[0]
@@ -148,7 +152,7 @@ def _walls(board):
     """Mask openings, existing ink, edges and assembly envelopes in board space."""
     # Estimate existing positions with the loader's usual stroke-font box.
     # Add the larger search margin only when placing a new label.
-    marks = list(_marks(board,{},True,expand=False))
+    marks = list(_marks(board,{},True,expand=False,openings=True))
     for f in board.footprints:
         for which,side in (("extent",f.side),("opposite","B" if f.side=="F" else "F")):
             body = sh.union_all(courtyard(f,which=which))
@@ -349,7 +353,7 @@ def _allocate(candidates,labels,marks,edge,gap):
     return sorted(names,key=lambda n:(freedom(n),n)),assign
 
 
-def _edit(board,text,spec):
+def _edit(board,text,spec,expected=()):
     allowed = _approval(spec,board)
     if not board.outline:
         raise ValueError("legend needs a closed board outline")
@@ -360,6 +364,10 @@ def _edit(board,text,spec):
         raise ValueError("unresolved board edges")
     marks = _walls(board)
     labels,skipped = _fields(board,text,marks)
+    for move in expected:
+        ref = move["ref"]
+        if ref not in labels or ref in skipped or labels[ref][3]!=tuple(move["to_local_mm"]):
+            raise ValueError("reference readback differs from requested translation")
     before = _issues(labels,marks,edge,gap)
     candidates = {n for issue in before for n in issue["refs"] if n in allowed and n not in skipped}
     order,assign = _allocate(candidates,labels,marks,edge,gap)
@@ -434,7 +442,7 @@ def compose(source,spec,destination=None):
             if (context!=realization.context(new.board,{}) or
                     routes!=realization.receipt(realization.inventory(new.board))):
                 raise ValueError("reference projection changed assembly or routing")
-            check,_ = _edit(new.board,updated,{})
+            check,_ = _edit(new.board,updated,{},report["moves"])
             if check["before"]!=report["after"] or check["visible"]!=report["visible"]:
                 raise ValueError("label readback conflicts with projection")
     if stage._files(source)!=files:
@@ -464,4 +472,9 @@ def compact(report):
         out["other_ink"] = report["other_ink"]
     out["blocked"] = {n:report["skipped"][n] for r in report["after"] for n in r["refs"]
                       if n in report["skipped"]}
+    if out["blocked"]:
+        out["review"] = ("Keep locked references fixed. Inspect neighboring mask openings and "
+                         "available space at placement before changing any component.")
+    elif out["remaining"] and not report["authorized"]:
+        out["review"] = "If repositioning is authorized, list the permitted references in move."
     return out

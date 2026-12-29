@@ -60,6 +60,8 @@ def compose(source, spec, *, loads, checks, intent=None, destination=None):
                            "Refill all planes, verify native DRC and connectivity and rerun the physics.",
                            "A draft is not manufacturing or current-carrying approval."])
     placement = plan["placement"]
+    if "escape" in placement:
+        result["escape"] = placement["escape"]
     movable = {f.ref for f in live.board.footprints}-set(placement["held"])
     if set(spec["layout"]["requested"])!=movable:
         raise ValueError("declare each movable part exactly once and name every fixed part")
@@ -74,8 +76,9 @@ def compose(source, spec, *, loads, checks, intent=None, destination=None):
     projected, count = sketch._project(live,placement,chosen,text)
     result.update(moved=count, placement=chosen["kind"], place=chosen["place"],
                   held=placement["held"], placement_id=chosen["id"])
-    if "silkscreen" in chosen.get("routing",{}):
-        result["silkscreen"] = chosen["routing"]["silkscreen"]
+    for warning in ("silkscreen","fixed_silk","pickup"):
+        if warning in chosen.get("routing",{}):
+            result[warning] = chosen["routing"][warning]
 
     with TemporaryDirectory(prefix="haslam-draft-") as root:
         posed, members = _board_in(Path(root)/"posed",files,projected.encode("utf-8"))
@@ -104,6 +107,11 @@ def compose(source, spec, *, loads, checks, intent=None, destination=None):
             return result
         if c["possible_shorts"] or c["split_without_plane"] or c["contact_limits"]:
             result["step"] = "Repair unconnected terminals, point contacts or possible shorts in the drawing."
+            if c["split_without_plane"] and not c["possible_shorts"] and not c["contact_limits"]:
+                from .escape_path import missing
+                hint = missing(board,c["split_without_plane"][0],checks,intent)
+                if hint:
+                    result["open_hint"] = hint
             return result
 
     if stage._files(source)!=files:
@@ -119,8 +127,11 @@ def compose(source, spec, *, loads, checks, intent=None, destination=None):
 
 def compact(report):
     fields = ("ready","staged","step","warnings","pending","variant","moved","placement",
-              "silkscreen","conflicts","options","rejections","board_sha256","parent_sha256","routes","context")
+              "silkscreen","fixed_silk","escape","pickup","conflicts","options","rejections","board_sha256","parent_sha256",
+              "routes","context","open_hint")
     result = {k:report[k] for k in fields if k in report}
+    if "pickup" in result:
+        result["pickup"] = {k:v for k,v in result["pickup"].items() if k!="scenarios"}
     if report.get("placement")=="joint":
         result["place"] = report["place"]
     if "initial" in report:

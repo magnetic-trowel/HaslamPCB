@@ -279,7 +279,18 @@ def record(report):
     if drives := unpaired(report):
         result["drive_without_receiver"] = drives
     if taps:
+        from .layout_feedback import tap_role
         result["sense"] = taps
+        roles = {key:r for key,spec in taps.items()
+                 if (r:=tap_role(nets.get(spec["net"],{}),spec))}
+        if roles:
+            result["tap_roles"] = roles
+        if branches := {k:v["one_port"] for k,v in report["checks"]["sense"].items()
+                        if "one_port" in v}:
+            result["ideal_branches"] = branches
+    if report.get("checks",{}).get("contacts"):
+        from .contacts import attach as contacts
+        contacts(report,result)
     if report.get("neighbors") and not incomplete:
         result["neighbors"] = report["neighbors"]
     if report.get("checks",{}).get("switching") and not issues:
@@ -436,7 +447,7 @@ def rank(records, baseline, *, prefer="probe_W"):
     return result
 
 
-def copper_identity(snapshot):
+def copper_identity(snapshot, *, collect=None):
     """Suppress repeated copper in the follow-up queue, without merging observations."""
     import shapely as sh
     from .fills import drill_mask
@@ -445,14 +456,38 @@ def copper_identity(snapshot):
     for layer, items in snapshot._shapes.items():
         for net, geom, _ in items:
             layers[net,layer].append(geom)
-    def shape(layer,parts):
+    def shape(net,layer,parts):
         face = sh.union_all(sorted(parts,key=lambda g:g.wkb))
-        return clip(layer,face).normalize().simplify(0).normalize().wkb_hex
-    copper = [(net,layer,shape(layer,parts)) for (net,layer),parts in sorted(layers.items())]
+        metal = clip(layer,face).normalize().simplify(0).normalize()
+        if collect is not None and net in collect:
+            collect[net][layer] = metal
+        return metal.wkb_hex
+    copper = [(net,layer,shape(net,layer,parts)) for (net,layer),parts in sorted(layers.items())]
     board = snapshot.board
     poses = sorted((p.ref,p.x,p.y,p.rot,p.side) for p in board.footprints)
     vias = sorted((v.net,v.x,v.y,v.size,v.drill,v.layers,v.type) for v in board.vias)
     return digest([poses,vias,copper])
+
+
+def changed_metal(before,after):
+    """Disclose actual planar growth separately from via or stack changes."""
+    import shapely as sh
+    empty = sh.Polygon()
+    def sizes(net):
+        prior,later = before[net],after[net]
+        if not prior or not later:
+            return dict(unknown="missing conductor surface")
+        layers = {}
+        for name in sorted(set(prior)|set(later)):
+            p,q = prior.get(name,empty),later.get(name,empty)
+            if p.equals(q):
+                continue
+            layers[name] = dict(added_mm2=q.difference(p).area,removed_mm2=p.difference(q).area)
+        return dict(unchanged=not layers, added_mm2=math.fsum(v["added_mm2"] for v in layers.values()),
+                    removed_mm2=math.fsum(v["removed_mm2"] for v in layers.values()),by_layer=layers)
+    if before.keys()!=after.keys():
+        raise ValueError("different metal monitors")
+    return {net:sizes(net) for net in sorted(before)}
 
 
 def verification(result, identities):
@@ -538,7 +573,7 @@ def alternative(result, *, pending=None):
     base, chosen = data[parent],data[best]
     physical = [k for k in base["samples"] if k.startswith(
         ("area_mm2/","plate_pF/","facing_mm2/","facing_pF/"))]
-    taps = [k for k in base["samples"] if k.startswith("sense_V/")]
+    taps = [k for k in base["samples"] if k.startswith(("sense_V/","contact_sense_V/"))]
     measured = set(physical + taps)
     def penalties(row):
         if not (base["samples"].keys()<=row["samples"].keys() and
@@ -731,6 +766,10 @@ def decision(result, limit=0):
                     offset["magnitude_vs_primary"] = direction(interval(record,m),interval(records[key],m))
                 offsets.append(offset)
             show(row,"sense",offsets)
+        if record.get("ideal_branches"):
+            show(row,"ideal_contact_only",sorted(record["ideal_branches"]))
+        show(row,"contact_cases",[dict(probe=m,signed_uV=[fine(v*1e6) for v in record["signed"][m]],
+                                       magnitude=changes[m]) for m in common if m.startswith("contact_sense_V/")])
         show(row,"check_returns",sorted(record.get("return_concerns",{})))
         show(row,"check_facing",sorted(_faces(base,record),key=lambda f:f["change"]!="new"))
         from .neighbors import annotate
@@ -880,6 +919,8 @@ def _diagnostic(own,key):
         if reason.startswith(("sense polarity reversed on ","unresolved sense measurement or polarity on ")):
             name=reason.partition(" on ")[-1]
             axes=["sense_V/"+name]
+        elif reason.startswith("contact polarity reversed on "):
+            axes=[reason.partition(" on ")[-1]]
         elif reason.startswith("coupling polarity reversed on "):
             name=reason.partition(" on ")[-1]
             axes=[a+"/"+name for a in ("mutual_nH","shared_ohm","magnetic_V","shared_V")]
