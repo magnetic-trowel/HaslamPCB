@@ -181,3 +181,27 @@ python plate12.py "$referee" editd highside 31847 parent deterministic highside.
 | Offer lock | `3a75af4f4baba86707c7fa68388ad5af36eb1b17cb46a0e091afc51e25945496` |
 | Remeasurement | `c22b7a8c444da8785f15a61401e2f701922daf1fb6f570763a07e0ff6be4ef3d` |
 | Offer coverage | `4237712f15b57a5ab3694d3bd8ee1aaeb6cba2bec7c615c7363b3319e14c841f` |
+
+## What changed when we halved the starting pitch?
+
+The four initial holds received one additional paired measurement each.
+Every original hold remains visible. On Clock the finer pair no longer
+reversed coupling polarity. Latch now had two usable inductance samples.
+Both kept all three copies. Neither finding clears the original
+discrepancy without considering both pairs. Actuator exhausted distinct
+ground meshes and Pump still had a joined-conductor hold. Further global
+refinement cannot model the jumper. These were development reruns with
+unchanged inputs, charge tests and reviewer.
+
+The four runs took 189.1 seconds in series and 189.0 CPU seconds. Largest
+individual RSS was 729 MiB under a 2 GiB process address limit. All four
+returned a valid measurement or a reason for withholding one.
+
+```sh
+python recheck12.py "$env/bin/haslam-review" offers finer 2048
+```
+
+The plan SHA-256 was
+`5e96e88012ccae54f490aaa3cda16da9fa61aff5e8d578507be9e7355536400f`.
+The result SHA-256 was
+`6be4b3668290184d8e3d1ad228540f2beffee592c576da970c14b70506943ffb`.

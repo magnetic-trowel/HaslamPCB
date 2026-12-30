@@ -131,3 +131,73 @@ record set shrank from 31,994,035 bytes to 599,737 bytes in the
 default JSON summaries. Byte counts cannot establish a model-token saving.
 The private result digest is
 `7811d92fc846206c9be4306369bb7c8d84c415f98acaddfae4c7459f87e87680`.
+
+## Four paired budget replays
+
+All eight routes completed the host process, preserved pose and project
+identity, and reported zero native errors apart from opens. All eight
+inner routing searches timed out, with zero recorded slot wait. None
+of the eight submissions was electrically complete. These placements
+are known failures, unsuitable for loss or efficiency comparisons.
+
+| Circuit, seed | Inner budget s, short / long | Opens, short / long | Vias, short / long | Max stage RSS MiB, short / long | Long unresolved nets seen early | Long pad witnesses seen early |
+|---|---:|---:|---:|---:|---:|---:|
+| Inverter 31847 | 100.0 / 469.7 | 14 / 6 | 121 / 146 | 398 / 1475 | 3 / 6 | 3 / 9 |
+| Inverter 50627 | 105.9 / 480.7 | 2 / 1 | 138 / 142 | 431 / 2154 | 0 / 1 | 0 / 1 |
+| Network 31847 | 101.0 / 474.5 | 19 / 5 | 208 / 235 | 1087 / 2243 | 2 / 5 | 3 / 9 |
+| Network 50627 | 82.8 / 468.9 | 53 / 9 | 142 / 211 | 699 / 2223 | 6 / 6 | 10 / 13 |
+
+The outer comparison uses 210 and 840 s allowances. One short host run
+itself took 238.5 seconds. Compare actual costs as well as allowances.
+The measured route, refill and DRC stages consumed 4,221.7 summed wall
+seconds and 5,372.2 CPU seconds. Max stage RSS is the largest GNU time
+measurement in that trial. It does not sum simultaneous parent and child
+resident sizes. These costs exclude the abandoned policy-mismatch replay
+described above.
+
+The last two columns compare distinct labels reported by native DRC
+within a single pose. Despite the fall from 88 to 21 opens, only 11 of
+18 remaining net names and 16 of 32 named terminals appeared in the
+earlier reports. A missing-connection marker can move from a pad to a
+via or track on the same partial connection. These witnesses do not
+assign blame to particular parts.
+
+### How much local history transfers?
+
+[The diagnostic](witness12.py) examined all 258 saved attempts.
+95 had opens, producing 3,886 native missing-connection markers. Of
+7,772 endpoints, 7,047 were terminals and the rest were copper objects.
+After collapsing identical board bytes at the same seed and pose, 91
+failed observations remained. There were 200 within-circuit pairs from
+different seeds with different placement files and both reports showing
+opens. For each pair count distinct repeated triples of reference,
+pad number and net name. Compare with uniform subsets of the same sizes
+drawn from the union of the blank placement checks. The expected
+intersection within a group of N labels is a × b / N.
+
+| Reference distribution | Expected repeated pad labels | Observed |
+|---|---:|---:|
+| Equal chance across all preflight terminal labels | 4,893 | 7,177 |
+| Preserve each component's number of failed pads | 5,667 | 7,177 |
+| Preserve each net's number of failed pads | 7,066 | 7,177 |
+
+The net-conditioned difference is 1.6%. Many two-terminal nets leave
+little freedom under this conditioning. These comparisons share boards
+and runs. They are descriptive and do not estimate the predictive
+accuracy of a net classifier. Some failures reflect a router running
+out of time. This diagnostic does not prove a physical obstruction.
+
+**Next test.** Reserve capacity for nets that compete for the same
+exit. Compare local congestion and actual path options on a pose with
+the measured needs of the complete net. Retain the option to change
+a nearby part, via site or route. Recompute the competing demands after
+each change. Test this against exact-pad penalties, net history alone
+and additional routing time on new circuits at matched elapsed cost.
+Do not chain a mandatory coordinate change to a DRC marker.
+
+```sh
+python witness12.py "$work" "$diagnostic" witnesses.json
+```
+
+* Recovery report SHA-256 `838517632321040c76f7240a65b00c93c36382a3ab8fb1e61da1b5d5300a1152`
+* Witness summary SHA-256 `7b75eab57c8308e9b521b88aae29fa2fc6b2298c78edeb9d4f8ab4786542247d`

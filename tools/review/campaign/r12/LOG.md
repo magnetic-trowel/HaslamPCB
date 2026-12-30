@@ -325,3 +325,49 @@ Report holds and runtime. Then compare primary and expanded frontier
 coverage and the presence of uniquely best alternatives with the original
 menus. Keep this distinct from an actual new model trial. The next
 prospective experiment needs fresh circuits and matched total cost.
+
+## 12:38 UTC, exploratory follow-up
+
+The two-offer replay has twelve screens, four holds and two ineligible
+parents. After observing the reasons, test exactly those four holds on
+one new initial pair at half the original spacing. Freeze the exact
+portfolio, command and source hashes before this rerun. Retain every
+earlier sign change and failure. A successful finer screen cannot
+erase a conflict across supports. Do not change a selection or count a
+new board. Bound the process address space to 2 GiB while larger field
+jobs share the machine. This is a resource limit, not an engineering
+rule. Report memory failures and do not increase the allowance selectively.
+
+## 13:03 UTC, goal check
+
+The goal remains helping the same author across circuits, with explicit
+failures, independent physics and no imposed ranking. The largest
+practical obstacle on the big designs is still route completion. Copper
+loss improved across six matched freehand starts, but the exact assisted
+submissions also increased receiver capacitance in six of eight comparable
+probes. Four of those six starts lack primary heat coverage. A prettier
+or less resistive layout can be less suitable for a sensitive design.
+
+The two-offer experiment in [the shared-input study](SHARED.md) covered
+more distinct nominal loss and loop leaders than guiding a second author.
+It still missed a current-concentration leader. Only a prospective trial
+can establish whether showing those alternatives changes the author's
+final choice.
+
+Next tests on known failures, kept outside the frozen study
+
+* Count repeated net and pin names in native open witnesses on identical
+  placements at two times. Compare terminal recurrence across placements
+  against a simple uniform model, then condition on the same nets and
+  separately on the same components. Do not infer causation from the
+  endpoints KiCad picks. Future interventions should target shared escape
+  capacity and transfer across circuits.
+* Three electric comparisons exhausted the panel budget in the portable
+  reader. Test bounded interaction blocks and a positive-definite
+  factorization retaining one original triangle for residual verification.
+  Keep the old and expanded comparisons and contradictory evidence.
+  Check geometry breaks, charge reciprocity, condition and residual,
+  independent agreement, CPU and memory. No additional author calls.
+* Keep the independent team on placement, thermal and solver controls.
+  The field contact gap and the human memory failure stay in the primary
+  ledger. A successful numerical sensitivity only supplements it.
