@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Run with the standalone wheel's python -I. No board files or native tools required."""
-from contextlib import redirect_stdout
+from contextlib import redirect_stdout, redirect_stderr
 from hashlib import sha256
 from importlib.metadata import distribution
 from importlib.util import find_spec
@@ -145,10 +145,23 @@ def smoke(root, cli):
     assert abs(case["rms_ac_A"]**2 - (1.-4.*.02/6)) < 1.e-10
     assert abs(case["charge_W"] - node["node_pF"]*144.e-6) < 1.e-12
     assert case["pulse_W"] >= .034 * case["rms_ac_A"]**2
-    # Deliberately change the electrical experiment on these same two saved
-    # routes. A full receipt belongs to the original DC study above.
-    switched = save("switched.json",dict(json.loads(spec.read_text()), checks=PWM,
-                                         routes={"trial":receipt["routes"]}))
+    # A DC authorization cannot authorize a PWM route. Check the error,
+    # then replay the separately authored PWM example in the offline kit.
+    stale = save("stale.json", dict(json.loads(spec.read_text()), checks=PWM))
+    error = StringIO()
+    with redirect_stderr(error), redirect_stdout(StringIO()):
+        try:
+            cli(["--portfolio",str(stale),"--next"])
+        except SystemExit as exc:
+            assert exc.code==2 and "same staged inputs: --checks" in error.getvalue()
+        else:
+            raise AssertionError("changed operating case accepted for staged route")
+    comparison = root / "wider.kicad_pcb"
+    comparison.write_text(BOARD.format(tracks=TRACKS.replace("(width 0.2)","(width 0.4)")),encoding="utf-8")
+    for suffix in (".kicad_pro",".kicad_dru"):
+        comparison.with_suffix(suffix).write_bytes(original[board.with_suffix(suffix)])
+    switched = save("switched.json",dict(baseline="input",loads=LOADS,checks=PWM,
+                        pitch_mm=.25,boards=dict(input=str(board),trial=str(comparison))))
     choice = run("--portfolio", switched, "--next")
     assert choice["recommended"] == "trial"
     assert choice["switching"]["paired"]["layout_W"]["change"] == "lower"
@@ -161,6 +174,23 @@ def smoke(root, cli):
     fixed = save("fixed.json",{"fixed":["J1"]})
     assert run(draft,"--sketch",fixed)["geometry"]["parts"]["U1"]["fixed"] is None
     cooling = save("cooling.json",COOLING)
+    peers = save("peers.json",dict(fixed=["J1"],service=dict(suggest=True)))
+    view = run(draft,"--sketch",peers,"--loads",loads,"--handoff")
+    assert view["facts"]["fixed"]==["J1"] and "geometry" not in view["facts"]
+    assert view["facts"]["loads_A"]==LOADS
+    unconnected = save("open.json",run(draft,"--loads",loads,"--checks",checks,
+                                       "--refine","--assist",expected=1))
+    hold = run("--report",unconnected,"--handoff",expected=1)
+    assert hold["connection_holds"]["split_nets"]==2 and "local" not in hold
+    proof = save("hot.json",run(board,"--loads",loads,"--checks",cooling,
+                                "--pitch",".25","--refine","--assist"))
+    review = run("--report",proof,"--handoff","--priorities","thermal,loss")
+    assert review["coverage"]["loaded_nets"]==2 and review["focus"]["group"]=="thermal"
+    change = run(board,"--report",proof,"--spread","fin")
+    assert change["verify"]["changed_driver"]=="VIN" and change["retain_input"]
+    assert "edit" not in run(board,"--report",proof,"--spread","via",expected=1)
+    first = save("pour.json",change["edit"])
+    assert not run(board,"--loads",loads,"--checks",cooling,"--edit",first,"--preflight")["conflict_count"]
     receipt = run(draft,"--draft",save("drawing.json",DRAFT),"--checks",cooling,
                   "--loads",loads,"--stage",placed)
     assert receipt["ready"] and receipt["staged"] and not receipt["refilled"]
@@ -213,7 +243,7 @@ def main():
     entry, = dist.entry_points.select(group="console_scripts", name="haslam-review")
     with TemporaryDirectory() as directory:
         smoke(Path(directory), entry.load())
-    print(f"haslam-review {dist.version} passed offline netlist, switching, edit, staging, comparison, placement, drawing and thermal checks")
+    print(f"haslam-review {dist.version} passed offline handoffs, spreading, netlist, switching, edit, staging, comparison, placement, drawing and thermal checks")
 
 
 if __name__ == "__main__":

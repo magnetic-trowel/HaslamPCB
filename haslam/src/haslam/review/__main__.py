@@ -233,6 +233,11 @@ def _main(argv=None, *, session=None):
             report = read(args.report)
             if report.get("assist",{}).get("schema")!="haslam.review.assist/1":
                 raise ValueError("need a full --assist --refine review with loads and heat checks")
+            from .exchange import open_review
+            check,held = open_review(report)
+            if held:
+                print(json.dumps(check,allow_nan=False))
+                return 1
             plan = spread(snapshot,report,mode=args.spread)
             print(json.dumps(plan,allow_nan=False))
             return int("edit" not in plan)

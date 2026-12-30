@@ -38,6 +38,22 @@ See [the installation guide](tools/review/README.md). In a clean isolated
 review environment you can test the installation with
 `python -I tools/review/smoke_install.py`.
 
+## Start with a designer or a reviewer
+
+The [handoff guide](plugins/haslam/skills/review-pcb/references/handoff.md)
+shows how to name actual contacts, keep a separate idea, request a focused
+review and check effects on neighboring nets. These prompts stay on your
+machine until you choose to share them.
+
+    haslam-review example/blank.kicad_pcb --sketch example/peers.json --loads example/loads.json --handoff
+    haslam-review example/input.kicad_pcb --loads example/loads.json --checks example/cooling.json --pitch 0.25 --refine --assist > heat.json
+    haslam-review --report heat.json --handoff --priorities thermal,loss
+    haslam-review example/input.kicad_pcb --report heat.json --spread fin > pour.json
+
+Read the proposed edit and `exposure`. No copper has changed. The example
+may add capacitance or alter the return. Stage only after checking the
+intended role. Refill and remeasure a real copy before judging it.
+
 ## Draw a board from a blank
 
 Use a model to propose placement and routes. This example moves U1 and
@@ -154,6 +170,7 @@ def package(wheel, target):
     entries["example/wider.kicad_pcb"]=parent.replace("(width 0.2)","(width 0.4)").encode()
     for name,value in {
         "checks":example.CHECKS,"loads":example.LOADS,"idea":{"tracks":{example.VIN_ID:.4}},
+        "peers":{"fixed":["J1"],"service":{"suggest":True}},
         "fixed":{"fixed":["J1"]},"drawing":example.DRAFT,"cooling":example.COOLING,
         "pwm":example.PWM,
         "switched":dict(baseline="input",loads=example.LOADS,checks=example.PWM,pitch_mm=.25,

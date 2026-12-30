@@ -48,6 +48,52 @@ def design(report):
     return out
 
 
+def open_review(report):
+    """Reuse the normal readiness check even when another loaded rail solved."""
+    from .actions import next_step
+
+    check = next_step(report)
+    c = report["connectivity"]
+    n = {key:len(c[key]) for key in ("split_nets","possible_shorts","refill_required") if c[key]}
+    if n:
+        check["connection_holds"] = n
+    blocked = bool(n or report.get("intent_conflicts") or report.get("change",{}).get("design_changed")
+                   or report.get("change",{}).get("intent_conflicts") or check.get("blocked_count")
+                   or check.get("conflicts") or check.get("circuit_review")
+                   or any(k!="saved_unverified" for k in check.get("fills",{}))
+                   or ("witness" in check and not check.get("experimental")))
+    if blocked:
+        for key in ("trial","placement_id"):
+            check.pop(key,None)
+        check.update(retain_input=True,held=True)
+    return check,blocked
+
+
+def _account(report, check):
+    """Declare scope without implying that explicitly empty cases were measured."""
+    catalog = report.get("checks",{})
+    sections = {}
+    for name in ("loops","sense","switching","returns","heat"):
+        data = catalog.get(name,{})
+        if data:
+            sections[name] = dict(requested=len(data),coarse=sum("error" not in row for row in data.values()),
+                refined=sum(bool(row.get("refinement")) and "error" not in row["refinement"]
+                            for row in data.values()))
+    out = dict(loaded_nets=len(report["results"]), requested_sections=sections,
+               external=["independent schematic comparison","native refill and DRC including opens",
+                         "mechanical and assembly constraints","other operating states and limits"],
+               scope="Only the supplied state. A mesh sample is not evidence of convergence.")
+    if c:=report["connectivity"].get("conditional_nets"):
+        out["conditional_nets"] = c
+    if check.get("roles",{}).get("drive_without_receiver"):
+        out["drive_without_receiver"] = check["roles"]["drive_without_receiver"]
+    for k in ("assembly","fills","contact_limits","unresolved_axes","example_adjustment",
+              "projection","proposal","unresolved","warning_count","cautions"):
+        if k in check:
+            out[k] = check[k]
+    return out
+
+
 def handoff(report, *, priorities=()):
     """Return a single actionable object. No process, network request or stage operation."""
     tag = report.get("schema")
@@ -69,13 +115,15 @@ def handoff(report, *, priorities=()):
         return {k:report[k] for k in ("schema","section","file_type","reason","step") if k in report},True
     if not all(k in report for k in ("board_sha256","results","connectivity")):
         raise ValueError("use a full sketch, placement, review or comparison report")
-    if "assist" in report:
-        from .focus import assess
-        out = assess(report,priorities=priorities)
-    else:
-        from .actions import next_step
-        out = next_step(report)
-    return out,bool(report.get("intent_conflicts") or
-                    any("error" in row for row in report["results"].values()) or
-                    any("error" in row for rows in report.get("checks",{}).values()
-                        for row in rows.values()))
+    if priorities:
+        from .concepts import priorities as validate
+        validate(priorities)
+    check,blocked = open_review(report)
+    if blocked or "assist" not in report:
+        return check,blocked
+    from .focus import assess
+    out = assess(report,priorities=priorities)
+    out["coverage"] = _account(report,check)
+    out["step"] = ("Propose one reversible change to the original. Check both ends, its return and "
+                   "neighbors. Retain alternatives. Fill and compare the actual saved copies.")
+    return out,False

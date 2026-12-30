@@ -1,5 +1,16 @@
 # Haslam Review wheel
 
+Start with the [review-pcb skill](../../plugins/haslam/skills/review-pcb/SKILL.md).
+Version 0.10 adds a [designer and editor handoff](../../plugins/haslam/skills/review-pcb/references/handoff.md).
+Keep the model's floorplan, associate two-terminal parts with their
+actual service pins, and compete with a rotated, escape-aware alternative.
+Give a fresh reviewer one measured problem and compare its response
+with independent local edits. Use optional `--spread fin` and `--spread via`
+on a saved heat review. The edit is data. Always check new electrical
+coupling, routing, fill and assembly on the real copy. The package
+requires no account, network, benchmark corpus, editor or model server.
+Use a native host for the final connectivity and DRC checks.
+
 Version 0.7 adds [placement and named-pad drawing](../../plugins/haslam/skills/review-pcb/references/blank.md),
 local fitting and steering, explicit ground access checks, copper alternatives,
 driven and sensed path feedback, harmonic pickup and a two-face thermal
