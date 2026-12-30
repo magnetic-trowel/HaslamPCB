@@ -3,7 +3,7 @@
 Scope: `haslam.layout` and the skill `layout-pcb`: which part of placing and routing a two-layer board the LLM does and which the code, the runs behind that split, what failed. Not here: reviewing a finished layout -> [physics-advisor](physics-advisor.md).
 Keys: layout kit, layout-pcb skill, LLM layout, intent file, kit explore, kit finish, LLM versus code, blind drawing review, simulated harm, power copper from intent, layout lint
 
-Status: live line on branch `skill/layout-kit`, started from `df51c35`. The split below lowers simulated harm but loses every blind review; the floorplan is to go back to the LLM (Known faults, 0). Interim numbers, one or two runs per cell. No board was built or measured.
+Status: live line on branch `skill/layout-kit`, started from `df51c35`. The split below lowers simulated harm but loses every blind review; the floorplan is to go back to the LLM (Known faults, 0). Interim numbers, one or two runs per cell. No board was built or measured. Since then a different approach, the LLM lays out and a fresh agent finishes, has done better: [layout-last-step-2612](layout-last-step-2612.md).
 
 ## The split
 

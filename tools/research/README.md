@@ -81,7 +81,7 @@ boards (instance variance), not solver noise on one board.
 | Script | What it does |
 |---|---|
 | `decap_stats.py` | Heuristic decap-to-IC-power-pin distance statistics from `.kicad_pcb` files (stdlib only) |
-| `layout-kit/` | experiments beside `haslam.layout`: power copper from intent, search round a floorplan, polishing, the judge | [layout-kit-2612](../../docs/research/layout-kit-2612.md) |
+| `layout-kit/` | experiments beside `haslam.layout`: power copper from intent, search round a floorplan, polishing, the judge, and the last step | [layout-kit-2612](../../docs/research/layout-kit-2612.md), [layout-last-step-2612](../../docs/research/layout-last-step-2612.md) |
 
 Results: [docs/topics/data/measured-priors.md](../../docs/topics/data/measured-priors.md).
 Input boards are third-party and are not redistributed here; see
