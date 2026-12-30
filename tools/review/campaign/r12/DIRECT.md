@@ -132,3 +132,60 @@ python plate12.py "$referee" drawings photo 25229 native hybrid photo.png --scop
 * Paired intervals CSV SHA-256 `08de6cdcfb451de5e75239acc4b0fc610704ec27e41fca5518645c883303e917`
 * Paired summary SHA-256 `1b365f299dcdac7795af2fc338f3dcebd899f6b9217f8ecb55432b0b88036304`
 * Observed frontiers SHA-256 `d155a5b53f5f6c73d5046c18232ce02b59d819f10373198d071d0dd46e128a49`
+
+## Diagnostic contact extension on the larger board
+
+The original finite-volume contact meshes failed for both Chassis
+starts. The [independent extension](referee/SUPPLEMENTS.md) retains
+those failures, applies the same additional supports to both submitted
+layouts, and requires matched saved geometry. The two field pitches
+are 0.30 and 0.20 mm. The alternate contact pitches are 0.219542 and
+0.177 mm. These results never enter primary eligibility or selection.
+
+| Chassis, 30 movable parts | Assisted loss mW | Unaided loss mW | Assisted board rise K | Unaided board rise K |
+|---|---|---|---|---|
+| 8087 | 0.655–0.658 | 0.775–0.776 | 12.874–13.272 | 12.883–13.302 |
+| 25229 | 0.939–0.941 | 1.049–1.051 | 12.657–13.099 | 12.670–13.114 |
+
+Loss ranges here span the supplemental finite-volume tests. The field
+order agrees. Heat is the alternate area/split model. Repeating the
+comparison on all fourteen scheduled starts yields eight lower
+assisted loss, drop and RMS density results across **four circuits**,
+five holds and one missing assisted ballot. Peak density fell on four
+and overlapped on four. The alternate thermal model found three cooler
+boards and five overlaps. These are the original six paired starts plus
+two more, without resampling the author.
+
+The Chassis loop-area and mutual results improve in 8087 and worsen
+in 25229. In 8087 all three receiver couplings and exterior charge
+increased. In 25229 all four electrical exposure ranges overlapped.
+Across the eight matched starts this leaves nine increases in receiver
+coupling and five overlaps, counting the fourteen separate probes.
+There is no evidence of reduced receiver exposure against unaided Astra
+in this set.
+
+The original human Chassis layout passed the submitted electrical and
+geometric checks. Its copper changed on native refill. It had higher
+modeled loss at 8.341–8.455 mW but lower mutual magnitude at 0.922 nH
+versus 3.348 and 3.316 nH assisted. Magnetic area was about 680 versus
+783 and 807 mm². Its supplemental rise range of 12.548–12.679 K was
+lower on the first comparison and overlapped the second. The original
+steady model favors the human on both starts. They share one original.
+The published design uses 219 vias, versus 29 and 25 on the assisted
+copies. Geometry and conductive returns changed together. No causal
+claim about via count follows.
+
+Across the eight assisted-to-original matched starts in the supplemental
+comparison, loss and drop were lower on all eight and the alternate
+heat estimate was lower on six, higher on one and overlapping on one.
+Five other starts had holds and one lacked a ballot. The comparison
+uses the electrically intact as-saved human layouts, which have
+different support from the unaided model panel.
+
+```sh
+python plate12.py "$referee" drawings chassis 8087 native hybrid chassis.png --scope nominated --contacts "$referee/drawings-contacts-native.json"
+python plate12.py "$referee" drawings chassis 8087 human hybrid original.png --scope paired --contacts "$referee/drawings-contacts-human.json"
+```
+
+* Native contact diagnostic SHA-256 `384f1a889b4778b13040db199b84dfb85025ca93173aadf1de65e6d34a07bb36`
+* Human contact diagnostic SHA-256 `a311cd081f3b338e20869de6d44cb3bfdcd45dfc7790e28518885f80937dd459`

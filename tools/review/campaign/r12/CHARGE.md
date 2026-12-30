@@ -109,3 +109,65 @@ The repeat plan SHA-256 is
 `96eb3d4946b95c8bf8074c38d8af75f89284f8ff3e98b5e1ba82147a6457b54d`.
 The checker verifies the pair list, inputs, script, saved tests, digest
 binding and identity of successful runs.
+
+## Larger comparisons in 0.10.13
+
+The three budget holds had not reached a physical solve. The revised
+reader first attempts the original grids. If that geometry does not
+fit and the caller asks for `--refine`, a second partition can use up
+to 5,400 panels per solve. All copies get common registration. The
+decision is made on geometry alone. Missing electrodes, failed
+conditioning, sign conflicts and numerical errors do not trigger the
+larger partition.
+
+In development, doubling the original panel counts gave common grids
+but a failed physical sign in two Chassis samples on the second seed.
+Tripling the original budget allowed a finer common partition with no
+sign failure there. The comparison on that seed remained unresolved.
+Keep this sensitivity in mind when interpreting a near-zero calculated
+charge. In the first synthetic block test an out-of-stack negative layer
+coordinate produced a nonphysical image distance. I repeated it with
+the two modeled surfaces at 0 and 1.6 mm. This fixture error did not
+affect the generated boards.
+
+The interaction matrix still includes every pair. Working in blocks of
+384, the solver builds one triangle at a time and stores symmetric
+entries. It keeps the lower triangle and the original diagonal to verify
+the residual by symmetric matrix-vector products after an upper
+Cholesky factorization. The code checks positive definiteness, reciprocal
+condition and voltage residual. Regressions compare the blocked and
+ordinary solutions on multiple electrode masks and reject singular,
+indefinite, ill-conditioned and nonfinite matrices. A separate
+randomized two-surface comparison at up to 1,473 panels gave a maximum
+capacitance difference of 2.7e-15 pF and maximum potential residual
+below 2e-14 V. These compare implementations of the same matrix.
+They do not bound how well the matrix represents the board.
+
+| Release | Measurements /45 | Median s | CPU s | Elapsed s | Peak MiB |
+|---|---:|---:|---:|---:|---:|
+| 0.10.9 | 42 | 10.10 | 514 | 551 | 229 |
+| 0.10.13 | 45 | 11.10 | 647 | 684 | 359 |
+
+All 42 prior comparisons were identical after removing only the release
+tag. The extracted skill under an isolated interpreter with no tools on
+PATH reproduced the three new installed results exactly, in 82.6, 65.3
+and 52.5 seconds. The new maximum panel count in those runs was 5,281.
+All eight previously missing receiver ranges are now present. Seven
+overlap and one separates toward higher pickup. With only the eight
+freehand matched pairs and the independent two-model electric check,
+the reviewer separated four of nine independently higher receiver
+probes. Five were unresolved by the reviewer. The independent reference
+itself did not separate the other five probes. The reviewer gave a
+lower indication on one of those. Treat unresolved effects as uncertain.
+These are recalculations of inspected cases.
+
+```sh
+python charge12.py "$panel" "$env/bin/haslam-review" expanded
+python charge_delta12.py previous expanded transitions.json
+python parity12.py run previous "$panel" "$skill/scripts/haslam-review.pyz" "$python" packed
+python parity12.py check previous expanded packed
+```
+
+* Plan SHA-256 `7712f5c680c9735e12842e6f44bfc6a9ff04bf6a6a7045129b714519de523bd1`
+* Change report SHA-256 `cdb04bcaec77757572a19d0b4c15c4896d60dd1c45f66a2f1692bb66b9c24fd1`
+* Archive check SHA-256 `637c69596bca36df097e12239f9f3737e7788ea5f8476678792a5be7251d14a3`

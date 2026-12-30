@@ -3,6 +3,8 @@
 
 These checks retain all strict holds, selected artifacts, primary intervals,
 original omissions and common support choices. They add no primary credit.
+One incomplete human job has its own [direct solver sensitivity](SPARSE12.md)
+with three controls and a documented resource hold.
 Run after sealing all choices and completing the original field and native
 receipts. Use the same Linux environment and source versions as the
 [reference runner](README.md), including assertion-enabled Python.
@@ -115,3 +117,34 @@ an additional contact sweep for only one side of a pair.
 The data contain no PCB file paths, but the run and fixture identifiers
 still require review before any public export. Keep all raw inputs, contact
 sweeps and deployment-specific paths outside the repository.
+
+## Matched layout supplements
+
+The same observations can compare frozen layout decisions. Each run needs
+a human label on every seed to preserve the denominator. The thermal join
+binds the case, seed, job, arm and choice ID. A circuit identifier alone
+cannot distinguish drawings returned on separate seeds.
+
+For a direct run named `drawings`, keep the run and its diagnostic directories
+together under `checks` as `sealed12/drawings`, `area12`, `split12`, `contact12`
+and `human-contact12`. Use the matching drawing plan and repeat both contact
+checks for each affected family. Complete the area and split steps above first.
+
+```sh
+n=drawings
+r="$checks/sealed12/$n"
+python "$ref/contact12.py" "$r" "$plan" "$checks/contact12/$n" "$board"
+python "$ref/human_contacts12.py" "$r" "$plan" "$checks/human-contact12/$n" "$board"
+python "$ref/layout_contacts12.py" "$checks" "$n" native hybrid hybridblind
+python "$ref/layout_contacts12.py" "$checks" "$n" human hybrid native
+```
+
+Use the appropriate arm names for placement runs. The nominated scope
+compares selected automated arms. The paired scope compares each arm
+separately to the same submitted human geometry, retaining both its strict
+status and its independent as-saved eligibility. Human repetitions across
+seeds do not create additional independent references. Each output records
+the full case count and missing ballots separately from measured pairs.
+Field-only quantities in `field_extra` include current-density and magnetic
+and electrostatic proxies. Inspect each signed direction independently.
+An improved DC result is insufficient to claim lower interference.

@@ -33,6 +33,11 @@ class ContactTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             c.extra([.1,.1])
 
+    def test_case_is_not_a_chosen_artifact(self):
+        r=dict(arm="a",id="turn4",case="fixture",seed=1,job="x")
+        choices={e.alias(q)for q in (r,dict(r,seed=2),dict(r,seed=2,job="y"))}
+        self.assertEqual(len(choices),3)
+
     def test_signs(self):
         a={"wall":dict(low=0,high=1),"land":dict(low=1,high=2)}
         self.assertEqual(e.direction(a,a,True),"same")

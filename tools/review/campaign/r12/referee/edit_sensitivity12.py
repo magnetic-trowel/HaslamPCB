@@ -13,6 +13,12 @@ AXES = ("dc_W", "max_drop_V")
 DIRECTIONS = ("lower", "higher", "overlap", "equal", "reversal", "same", "missing", "held")
 
 
+def alias(row):
+    # A case binds the electrical scenario. Two seeds can reuse the same
+    # choice label for distinct artifacts, or the same file on both seeds.
+    return row["arm"], row["id"], row["case"], row["seed"], row["job"]
+
+
 def direction(a, b, same):
     if not a or not b or set(a) != set(b):
         return "missing"
@@ -98,7 +104,7 @@ def observations(run, item, reference, case, thermal, supplements, scope):
                 ya = dict(y[axis], peec=joined[1][1][axis])
                 status[f"{name}_both/{axis}"] = direction(xa, ya, same)
     for label, records in thermal.items():
-        u, v = [records[q["arm"], q["id"], q["case"]] for q in pair]
+        u, v = [records[alias(q)] for q in pair]
         result = b.compare(u, v, scope)
         if result is not None:
             status[label] = result["direction"]
@@ -120,7 +126,8 @@ def cohort(run, area, split, contacts, arms):
         for item, obs in zip(primary["records"], dataset["records"], strict=True):
             assert all(item[k] == obs[k] for k in ("arm","id","seed","board","job","strict","chosen"))
             assert item["artifact_sha"] == obs["artifact"]
-            records[item["arm"], item["id"], item["case"]] = obs
+            assert alias(item) not in records
+            records[alias(item)] = obs
         thermal[label] = records
     cases = defaultdict(list)
     supplements = {}

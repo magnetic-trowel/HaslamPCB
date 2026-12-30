@@ -18,7 +18,53 @@ LABELS={"unaided":"Unaided","r12":"Assisted","r11":"R11",
         "native":"Unaided","hybrid":"Assisted","human":"Published reference"}
 
 
-def illustration(root,group,board,seed,first,second,scope):
+def supplemental(grade,contacts,new,old,scope):
+    """Show the paired contact sensitivity separately, with original field samples only."""
+    from outcomes12 import coherent
+    from evidence12 import supported,PROBES
+    if (contacts["primary"]!=grade["manifest"] or not supported(new) or not supported(old)
+            or new["case"]!=old["case"] or new["artifact_sha"]==old["artifact_sha"]):
+        raise ValueError("not an eligible supplemental comparison")
+    case,=[r for r in contacts["records"] if (r["board"],r["seed"],r["arm"],r["baseline"],r["scope"])==
+           (new["board"],new["seed"],new["arm"],old["arm"],scope)]
+    a,b=case["supports"]
+    m,n=(r["measurements"][scope] for r in (new,old))
+    if (not case["contact_substitution"] or a["fv_mm"]!=b["fv_mm"] or len(set(a["fv_mm"]))!=2
+            or len(set(m["probe_mm"]))!=2 or m["probe_mm"]!=n["probe_mm"]):
+        raise ValueError("unmatched supplemental grids")
+    for h in m["probe_mm"]:
+        x,y=(row["fields"][str(h)] for row in (new,old))
+        if any(x[k]!=y[k] for k in ("window","shape")):
+            raise ValueError("unmatched field geometry")
+    for r,info in ((new,a),(old,b)):
+        if (r["artifact_sha"]!=info["artifact"] or r["id"]!=info["id"] or r["arm"]!=info["arm"]
+                or info["field_mm"]!=m["probe_mm"]):
+            raise ValueError("different candidate")
+    axes={}
+    for table in ("axes","extra","electric"):
+        for key in m[table].keys()|n[table].keys():
+            name=key if table=="extra" else key.split("/",1)[0]
+            if name not in PROBES:
+                continue
+            x,y=(dict(data[table].get(key,{})) for data in (m,n))
+            if name in ("dc_W","max_drop_V"):
+                for values,v in ((x,a),(y,b)):
+                    if values.get("peec")!=v["field"][key]:
+                        raise ValueError("stale field sample")
+                    values.update(v["finite_volume"][key])
+            sign=coherent(x,y)
+            if table=="electric" and set(x)!={"coverage","panel"}:
+                sign="unavailable"
+            if name in ("dc_W","max_drop_V") and sign!=case["status"]["contact_both/"+key]:
+                raise ValueError("contact result did not reproduce")
+            axes[key]=name,sign,x,y
+    if a["thermal"] and b["thermal"]:
+        x,y=({"area":v["thermal"]} for v in (a,b))
+        axes["cut_cell_K"]=("cut_cell_K",coherent(x,y),x,y)
+    return dict(complete="held",evidence="supplemental contacts"),axes
+
+
+def illustration(root,group,board,seed,first,second,scope,contacts=None):
     grade=packet(root/"sealed12"/group/"judgments.json")
     heat=packet(root/"area12"/(group+"-balance.json"))
     sides=bind(grade,heat)
@@ -36,7 +82,10 @@ def illustration(root,group,board,seed,first,second,scope):
         choice,=[v for v in menu if v["arm"]==arm and v["chosen"]]
         return choice
     old,new=option(first),option(second)
-    state,values=inspect_pair(new,old,scope,sides)
+    if contacts:
+        state,values=supplemental(grade,packet(contacts),new,old,scope)
+    else:
+        state,values=inspect_pair(new,old,scope,sides)
     if not values:
         raise ValueError("ineligible or no matched electrical comparison")
     data=[]
@@ -96,6 +145,8 @@ def illustration(root,group,board,seed,first,second,scope):
         fields="as-saved human"
     elif state["evidence"]=="electrical-only":
         fields="electrical only"
+    if contacts:
+        fields=("as-saved human, " if "human" in (first,second) else "")+"supplemental contacts"
     text(46,151,f'Seed {seed}    ·    {grids[0]:g} and {grids[1]:g} mm field grids    ·    {fields} evidence    ·    Saved geometry',25)
     with TemporaryDirectory() as tmp:
         for i,(role,record) in enumerate(((first,old),(second,new))):
@@ -140,7 +191,8 @@ if __name__=="__main__":
         p.add_argument(k,choices=LABELS)
     p.add_argument("output",type=Path)
     p.add_argument("--scope",choices=["nominal","paired","nominated","all"],default="nominal")
+    p.add_argument("--contacts",type=Path)
     args=p.parse_args()
-    plate=illustration(args.root,args.group,args.board,args.seed,args.first,args.second,args.scope)
+    plate=illustration(args.root,args.group,args.board,args.seed,args.first,args.second,args.scope,args.contacts)
     with args.output.open("xb") as f:
         plate.save(f,format="PNG")
