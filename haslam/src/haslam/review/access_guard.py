@@ -178,6 +178,9 @@ def protected_changes(original_snapshot, new_snapshot, fixed):
     a, p = _protected_index(original_snapshot, keep)
     b, q = _protected_index(new_snapshot, keep)
     other = [key for key in p if p[key] != q[key]]
+    from .trade import fixed_drawing
+    if fixed_drawing(original_snapshot)!=fixed_drawing(new_snapshot):
+        other.append("fixed_copper_drawing")
     if old != new:
         other.append("locked_nets")
     rows = []

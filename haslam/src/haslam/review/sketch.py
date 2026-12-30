@@ -193,6 +193,8 @@ def compact(report, key=None):
     out = {k:report[k] for k in ("board_sha256","request_sha256")}
     out.update(scope=plan["scope"], held=plan["held"], pending=plan["coverage"]["pending"],
                count=len(plan["alternatives"]))
+    if "exit_plan" in plan:
+        out["exit_plan"] = plan["exit_plan"]
     if report.get("warnings"):
         out["warnings"] = report["warnings"]
     if plan.get("padless"):

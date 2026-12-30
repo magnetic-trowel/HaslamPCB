@@ -183,6 +183,38 @@ def _retain(order,original,probes,holds):
     return [k for k in order if survives(k)],leaders
 
 
+def _offers(comparison, active, kept, risks, holds):
+    """Explain saved changes against the registered input on unrounded common axes."""
+    from .trade import _changed_signs, direction, interval
+    base = comparison["baseline"]
+    records = comparison["records"]
+    proposals = comparison["proposals"]
+    result = dict(original=base, proposals=proposals, changes={}, withheld=sorted(set(proposals)-set(active)),
+                  scope="Declared authorship, checked file digests. Keep the original. "
+                        "Ranges are sample envelopes. No native signoff or overall winner.")
+    if holds or base not in active:
+        result["suspended"] = True
+        return result
+    original = records[base]
+    j = active.index(base)
+    for i,key in enumerate(active):
+        if key==base:
+            continue
+        row = records[key]
+        signs = _changed_signs(row,original)
+        entry = dict(retained=key in kept, polarity_changes=signs, lower=[], higher=[], overlap=[])
+        for axis in sorted(row["samples"].keys() & original["samples"].keys()):
+            change = direction(interval(row,axis),interval(original,axis))
+            if change!="same" and axis not in signs:
+                entry[change].append(axis)
+        for net,axis,spans in risks:
+            change = direction(spans[i],spans[j])
+            if change!="same":
+                entry[change].append(dict(source=net,axis=axis))
+        result["changes"][key] = entry
+    return result
+
+
 def alternatives(path,request,*,refine=False):
     """Screen the union of independently proposed copies without choosing for the designer."""
     from .summary import read_json
@@ -216,6 +248,8 @@ def alternatives(path,request,*,refine=False):
     if any(rows[k].get("fill_precision") for k in keys):
         holds["fill_precision"]="inspect reported joins"
     kept,leaders=_retain(active,comparison["dominated_by"],risks,holds)
+    if "proposals" in comparison:
+        view["offers"] = _offers(comparison,active,kept,risks,holds)
     # The underlying proposal and its complement list do not see the new
     # field probes. Do not expose those as a decision on jointly measured axes.
     view.pop("preferred",None)

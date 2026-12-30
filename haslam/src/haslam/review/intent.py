@@ -331,6 +331,11 @@ def screen_placement(snapshot, request, result):
     result["intent_rejections"] = rejected
     for key in ("frontier", "alternatives"):
         result[key] = [r for r in result[key] if r["id"] not in blocked]
+    if "exit_plan" in result:
+        from .exit_capacity import plan
+        result.pop("exit_plan")
+        if result["alternatives"]:
+            result["exit_plan"] = plan(result["alternatives"])
     if "frontier_axes" in result:
         # A rejected joint placement may have dominated a surviving one.
         options = result["alternatives"]

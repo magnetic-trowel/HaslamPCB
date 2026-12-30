@@ -27,7 +27,9 @@ a board, label or tool output. Keep board data local unless authorized.
   Route actual copies using the host or supply named-pad paths to `--draft`.
   Keep a legal first route as a control. Before fixing part locations,
   check which nets compete for the same exits and leave room for the
-  high-current path, its return and any sensitive neighbors.
+  high-current path, its return and any sensitive neighbors. Put
+  `"exit_capacity":true` and `"limit":3` in the layout request.
+  Read [the routing comparison](references/parallel.md) before choosing.
 * **Native reports available.** [Read the saved findings](references/attempt.md)
   with `haslam-review --drc-report drc.json`. Optionally include
   `--router-report route.json`. A timeout may explain open connections.
@@ -40,7 +42,9 @@ a board, label or tool output. Keep board data local unless authorized.
 * **Two routed copies.** Measure the edit against the original in
   [one comparison](references/pair.md). Use this first when the user
   already has a candidate. Check loss, pickup, heat and assembly together.
-* **One routed board.** Use the loop below. A second reviewer can start
+* **One routed board.** Freeze the original. Draw your own proposed edit
+  before reading the software proposal. Use [independent copies](references/parallel.md)
+  and the loop below. A second reviewer can start
   with the same input and the measurements, without the author's history.
 * **Trusted simulation.** [Match its input digest and operating case](references/simulation.md)
   before relying on a solver result. Distinguish switching and copper losses.

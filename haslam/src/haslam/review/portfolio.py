@@ -247,7 +247,7 @@ def evaluate(spec, *, manifest=None, refine=False, session=None, observed=None):
     root = manifest.parent if manifest is not None else Path.cwd()
     if not isinstance(spec, dict) or spec.keys() - {
             "boards", "axes", "loads", "checks", "pitch_mm", "attempts", "film", "baseline", "prefer",
-            "intent", "routes", "refill_records", "observe_nets", "blank", "priorities", "independent"}:
+            "intent", "routes", "refill_records", "observe_nets", "blank", "priorities", "independent", "proposals"}:
         raise ValueError("expected boards, axes, baseline or blank, loads, checks, pitch_mm, attempts, film, prefer, intent, observe_nets, refill_records or routes")
     if "independent" in spec and "priorities" not in spec:
         raise ValueError("an independent receipt requires priorities")
@@ -272,6 +272,16 @@ def evaluate(spec, *, manifest=None, refine=False, session=None, observed=None):
             k and isinstance(v, str) and v for k,v in files.items()):
         raise ValueError("provide at least two named board paths or one nominee with blank and priorities")
     loads = spec.get("loads", {})
+    proposals = spec.get("proposals")
+    if "proposals" in spec:
+        if (not isinstance(proposals,dict) or proposals.keys()!=files.keys()
+                or spec.get("baseline") not in files):
+            raise ValueError("proposals require an explicit baseline and one record for each board")
+        for name,item in proposals.items():
+            if (not isinstance(item,dict) or set(item)!={"role","board_sha256"} or
+                    item["role"] not in ("original","model","software","hybrid") or
+                    (item["role"]=="original")!=(name==spec["baseline"])):
+                raise ValueError("mark only the baseline original and each proposal model, software or hybrid with board_sha256")
     checks = spec.get("checks", {})
     if not isinstance(loads, dict) or not isinstance(checks, dict):
         raise ValueError("expected named loads and checks")
@@ -286,6 +296,8 @@ def evaluate(spec, *, manifest=None, refine=False, session=None, observed=None):
 
     def open_board(key, previous=None):
         item = session.snapshot(root/Path(files[key]), previous=None if key in refills else previous)
+        if proposals and proposals[key]["board_sha256"]!=item.saved.board_sha256:
+            raise ValueError("saved proposal changed since registration: "+key)
         if key in routes:
             from . import realization
             row = routes[key]
@@ -407,6 +419,8 @@ def evaluate(spec, *, manifest=None, refine=False, session=None, observed=None):
                     scope="Input refers to the comparison column only. No incumbent or edit authorization.")
         if result.get("prefer"):
             verification(result,identities)
+        if proposals:
+            result["proposals"] = proposals
         if "menu" in result:
             result["nominee"] = result["recommended"]
             if result["verification_status"]!="verified":

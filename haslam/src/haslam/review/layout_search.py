@@ -27,8 +27,10 @@ from .summary import digest
 def _validate(board, request, checks):
     if not isinstance(checks,dict):
         raise ValueError("expected checks object")
-    if not isinstance(request,dict) or request.keys()-{"fixed","requested","drive","seed","limit","escape","fixed_overlaps"}:
-        raise ValueError("layout accepts fixed, fixed_overlaps, requested, drive, seed, limit and escape")
+    if not isinstance(request,dict) or request.keys()-{"fixed","requested","drive","seed","limit","escape","fixed_overlaps","exit_capacity"}:
+        raise ValueError("layout accepts fixed, fixed_overlaps, requested, drive, seed, limit, exit_capacity and escape")
+    if type(request.get("exit_capacity",False)) is not bool:
+        raise ValueError("exit_capacity must be boolean")
     fixed = request.get("fixed",[])
     refs = Counter(f.ref for f in board.footprints)
     if not isinstance(fixed,list) or not all(isinstance(n,str) and n in refs for n in fixed):
@@ -316,6 +318,7 @@ def propose(snapshot, request, *, loads=None, checks=None, intent=None, competit
     fixed,requested,sensitive,compact = _validate(board,request,checks)
     pairs,owners,drive,closed = _directions(board,loads,request,checks)
     seed,limit = request.get("seed",0),request.get("limit",3)
+    capacity = request.get("exit_capacity",False)
     counts = Counter(f.ref for f in board.footprints)
     held = {f.ref for f in board.footprints if counts[f.ref]!=1 or f.locked or not f.pads
             or f.edge_cuts or "haslam_pose_unknown" in f.attrs} | set(fixed)
@@ -359,7 +362,7 @@ def propose(snapshot, request, *, loads=None, checks=None, intent=None, competit
         result["fixed_geometry"] = assembly
         result["request"]["fixed_overlaps"] = request.get("fixed_overlaps", [])
         conflicts.extend(r for r in assembly if r["status"] == "approval_required")
-    if board.tracks or board.vias or board.copper or snapshot.saved.artwork:
+    if board.tracks or board.vias or board.copper or (snapshot.saved.artwork and not capacity):
         result["reason"] = "layout requires an unrouted board without tracks, vias or fixed copper artwork"
     elif not board.outline or not sh.union_all(board.outline).area:
         result["reason"] = "placement needs a closed board outline"
@@ -384,6 +387,12 @@ def propose(snapshot, request, *, loads=None, checks=None, intent=None, competit
             roles = controls
             result["coverage"]["checked"].append("declared orientation and planar access")
     scene = _Scene(board,names,set(fixed),set(),specified_plugs=roles.plugs if roles else ())
+    if snapshot.saved.artwork:
+        from .exit_capacity import reserve_artwork
+        if not reserve_artwork(scene,snapshot.saved.artwork):
+            result["reason"] = "fixed artwork conflicts with a fixed contact or cannot be resolved"
+            return _with_corrections(result,board)
+        result["coverage"]["checked"].append("fixed netless drawing clearance to pads and drills")
     target = {**scene.origin,**requested}
     if any(scene.shape(n,p[2])[1] is None for n,p in target.items()):
         result["reason"] = "missing component extent and land geometry"
@@ -430,6 +439,10 @@ def propose(snapshot, request, *, loads=None, checks=None, intent=None, competit
         metrics.update(max_displacement_mm=max(math.dist(target[n][:2],state[n][:2]) for n in names),
                        rotations=sum(target[n][2]!=state[n][2] for n in names))
         hints = model.routing(state)
+        if capacity:
+            from .exit_capacity import inspect
+            pressure,hints["exit_capacity"] = inspect(model,state,loads)
+            metrics.update(pressure)
         if loads:
             tree = forecast(model,state,loads)
             metrics["trace_tree_A2_squares"] = tree and tree["weighted_squares_A2"]
@@ -458,9 +471,11 @@ def propose(snapshot, request, *, loads=None, checks=None, intent=None, competit
             add("guided",guide.refine(aligned,aligned=True))
             add("aligned",aligned)
     search = Search(model,seed,roles)
-    independent = search.construct() if len(candidates)<limit else None
+    independent = search.construct() if len(candidates)<limit or (capacity and limit>1) else None
     if independent:
         add("automatic",search.refine(independent))
+        if capacity and limit>1 and candidates[-1]["kind"]=="automatic":
+            candidates.insert(1 if len(candidates)>1 else 0,candidates.pop())
     if not requested and prior:
         add("unchanged",prior)
         if len(candidates)<limit:
@@ -521,6 +536,9 @@ def propose(snapshot, request, *, loads=None, checks=None, intent=None, competit
         candidates = [seen[tuple(solved[n] for n in names)]]
         candidates[0]["routing"]["escape"] = info
     rows = result["alternatives"] = candidates[:limit]
+    if capacity:
+        from .exit_capacity import plan
+        result["exit_plan"] = plan(rows)
     axes = [k for k in rows[0]["estimates"] if k!="corridors" and
             all(r["estimates"][k] is not None for r in rows)]
     result["frontier_axes"] = axes

@@ -99,6 +99,16 @@ def _facing_axes(records):
     return result
 
 
+def fixed_drawing(snapshot):
+    """Keep drawing geometry, layer and electrical ownership through external routing."""
+    areas = [("",layer,g.normalize().wkb_hex)
+             for layer,shapes in snapshot.saved.artwork.items() for g in shapes]
+    areas.extend((net,layer,g.normalize().wkb_hex)
+                 for net,layers in snapshot.board.copper.items()
+                 for layer,shapes in layers.items() for g in shapes)
+    return sorted(areas)
+
+
 def preserved(snapshot, fixed, *, from_blank=False):
     """Bind edits to actual protected geometry, not just existing net names.
 
@@ -128,7 +138,11 @@ def preserved(snapshot, fixed, *, from_blank=False):
                       for net in keep for terminal,g,layers in snapshot.pads.get(net,()))
     fills = sorted((net,layer,shape(g)) for net in keep
                    for layer,geoms in snapshot.fills.get(net,{}).items() for g in geoms)
-    return digest([sorted(keep), poses, areas, paths, contacts, fills])
+    data = [sorted(keep), poses, areas, paths, contacts, fills]
+    # Preserve existing signatures for designs with no such drawings.
+    if drawing:=fixed_drawing(snapshot):
+        data.append(drawing)
+    return digest(data)
 
 
 def _pair(row, metric):

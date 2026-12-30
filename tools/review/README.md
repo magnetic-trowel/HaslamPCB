@@ -11,6 +11,11 @@ coupling, routing, fill and assembly on the real copy. The package
 requires no account, network, benchmark corpus, editor or model server.
 Use a native host for the final connectivity and DRC checks.
 
+Version 0.11 adds [competing pin exits and independent submissions](../../plugins/haslam/skills/review-pcb/references/parallel.md).
+Use `exit_capacity` on the placement request to compare alternative starting
+layouts. Register the original and alternative board hashes with `proposals`
+to see each measured gain and penalty on a common set of probes.
+
 Version 0.10.15 checks conditional plated through-hole pad lands by layer.
 It preserves requested end rings, saved zone connections, live same-net
 contacts and the drill obstacle. See [layer checks](../../plugins/haslam/skills/review-pcb/references/checks.md).
@@ -202,7 +207,7 @@ rule vocabularies and CLI in a Python zipapp. No HaslamPCB installation,
 KiCad, network access or environment change is needed for local review.
 
 ```sh
-python tools/review/pack_review.py --skill dist/haslam_review-0.10.15-py3-none-any.whl review-pcb.zip
+python tools/review/pack_review.py --skill dist/haslam_review-0.11.0-py3-none-any.whl review-pcb.zip
 python -m zipfile -e review-pcb.zip skills
 python -I skills/review-pcb/scripts/haslam-review.pyz --help
 ```

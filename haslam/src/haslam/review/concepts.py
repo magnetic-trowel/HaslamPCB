@@ -177,6 +177,9 @@ def compete(snapshot, spec, *, loads, checks, intent):
             row["estimates"]["pickup_nH/"+k] = (details["magnitude_span_nH"][-1]
                                                   if details["status"]=="projection" else None)
     front, meta = _contenders(rows,spec)
+    if spec.get("exit_capacity") and rows:
+        from .exit_capacity import plan as exit_plan
+        result["exit_plan"] = exit_plan(rows,spec.get("tried",[]))
     _exit_trial(meta,audit,rows)
     result.update(frontier=front,**meta)
     chosen = [s["id"] for s in meta["shortlist"]]

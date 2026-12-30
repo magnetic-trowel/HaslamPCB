@@ -107,6 +107,7 @@ class Geometry:
             boxes.extend(collect(n,_contacts(score.at(n,self.origin[n]))))
             self.parts[n] = slice(start,len(self.owner))
         self.base = np.asarray(boxes,float).reshape(-1,4)
+        self.faces, self.pad_gaps = masks, gaps
         self.nets = {k:np.array(v,int) for k,v in nets.items() if len(v)>1}
         self.members = {n:tuple(sorted(set(self.net[s]) & self.nets.keys()))
                         for n,s in self.parts.items()}

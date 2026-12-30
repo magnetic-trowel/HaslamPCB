@@ -90,3 +90,22 @@ def _path_order(planned, rows, edits):
             seen.add(key)
         unique.append(slot)
     return unique+later
+
+
+def independent_offers(rows):
+    """Return a small routing experiment without promoting an estimated winner."""
+    options = [r for r in rows if r.get("origin")=="automatic"]
+    if not options:
+        return {}
+    result = {"first":options[0]}
+    predicted = [r for r in options if r.get("estimated_total_uW") is not None]
+    if predicted:
+        result["forecast"] = min(predicted,key=lambda r:r["estimated_total_uW"])
+    quiet = next((r for r in options if r["kind"]=="switch-held"),None)
+    if quiet:
+        result["compact"] = quiet
+    if len({r["id"] for r in result.values()})<2:
+        other = next((r for r in options if r["kind"]!=options[0]["kind"]),None)
+        if other:
+            result["contrast"] = other
+    return {k:r["id"] for k,r in result.items()}

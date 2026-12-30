@@ -626,8 +626,9 @@ def options(report):
         else:
             skipped = data["skipped"]
             handle["reason"] = skipped.get("contact-layers",skipped.get("all","Run automatic assistance for this option."))
-    from .trial_order import order
+    from .trial_order import independent_offers, order
     return dict(schema="haslam.review.options/1",board_sha256=report["board_sha256"],trials=rows,
+                independent_offers=independent_offers(rows),
                 planned_tests=order(rows,edits={v['id']:v['edit'] for _,v in variants}),
                 copper_choices=choices,
                 scope="One parent. Provisional sheet estimates before native refill. Missing figures are unknown. "
