@@ -171,6 +171,9 @@ def smoke(root, cli):
     for suffix in (".kicad_pro",".kicad_dru"):
         comparison.with_suffix(suffix).write_bytes(original[board.with_suffix(suffix)])
     sources = save("signals.json",dict(sources=[dict(net="VIN",victims=["GND"])]))
+    shared=run("--portfolio",spec,"--tradeoffs","--charge",sources)
+    assert shared["measurements"]==observed["measurements"] and shared["recommended"] is None
+    assert shared["charge"]["sources"]["VIN"]["axes"]["victim_pF/GND"][1][0]>0
     charges = run(comparison,"--before",board,"--charge",sources,"--refine")
     response = charges["tests"]["VIN"]
     assert len(response["levels"]) == 3 and not charges["holds"]

@@ -172,7 +172,8 @@ def compare(left,right):
     return "overlap"
 
 
-def evaluate(copies,test,shift):
+def columns(copies,test,shift):
+    """Use one registered support for every eligible drawing of the same design."""
     receivers=test.get("victims",[])
     refs=test.get("reference",[])
     surfaces=[electric._faces(s,test["net"],receivers+refs) for s in copies]
@@ -180,9 +181,17 @@ def evaluate(copies,test,shift):
     if any((d,h)!=(depth,er) for _,d,h in surfaces):
         raise ValueError("different dielectric conditions")
     supports=_common([f for f,_,_ in surfaces],shift)
+    panels=[(pitch,origin,[_column(m,depth,er,receivers,refs) for m in variants])
+            for pitch,origin,variants in supports]
+    return depth,er,panels
+
+
+def evaluate(copies,test,shift):
+    if len(copies) not in (1,2):
+        raise ValueError("expected one or two saved copies")
+    depth,er,panels=columns(copies,test,shift)
     rows=[]
-    for pitch,origin,variants in supports:
-        records=[_column(m,depth,er,receivers,refs) for m in variants]
+    for pitch,origin,records in panels:
         item=dict(pitch_mm=pitch,origin_mm=origin,after=records[-1])
         if len(copies)==2:
             item["before"]=records[0]

@@ -32,6 +32,7 @@ RUNS={
     "pair":f"example/wider.kicad_pcb --before {ROUTED} {LOADS} --checks example/checks.json --charge example/signals.json --pitch 0.25 --refine --tradeoffs",
     "actions":f"{MENU} --actions",
     "comparison":MENU,
+    "shared":f"{MENU} --tradeoffs --charge example/signals.json --refine",
     "winner":"--report comparison.json --next",
     "summary":"--report comparison.json --summary --limit 0",
     "deep":f"{MENU} --refine --next",

@@ -94,7 +94,9 @@ more evidence.
    Add `--charge sources.json` to the [paired command](references/pair.md).
    Use [the fresh review and pour checks](references/handoff.md).
 3. Compare your idea with a [deterministic alternative](references/copper.md)
-   on the same parent. Use [the edit and verification commands](references/improve.md).
+   on the same parent. Save it separately, even if the model proposes a
+   change. Keep both and the input for a [joint comparison](references/pair.md).
+   Use [the edit and verification commands](references/improve.md).
    A supplied edit may be altered, rejected or replaced. Inspect the actual
    geometry and [assembly labels](references/legend.md).
 4. Refill each saved copy and run native DRC, including opens. Verify

@@ -116,3 +116,120 @@ def review(board,before,loads,*,checks=None,film=None,intent=None,pitch=None,ref
         raise ValueError("board or project rules changed during paired review")
     docs["status"]="held" if holds else "screen_only"
     return docs
+
+
+def _common_electric(copies,sources,refine):
+    """Every apparent minimum uses the same two grids and every eligible peer."""
+    from math import isfinite
+    from shapely.errors import GEOSException
+    result,missing={},{}
+    objectives=[]
+    for test in sources:
+        net=test["net"]
+        try:
+            depth,er,panels=charge.columns(copies,test,refine)
+            bad={label for _,_,variants in panels for r in variants for label in r["invalid_sign"]}
+            axes={}
+            current=dict(pitch_mm=[h for h,_,_ in panels],origin_mm=[c for _,c,_ in panels],
+                         dielectric_mm=depth,effective_er=er,axes=axes)
+            keys=sorted({label for _,_,variants in panels for r in variants for label in r["values"]}-bad)
+            fronts=[]
+            for name in keys:
+                spans=[]
+                for index in range(len(copies)):
+                    values=[x for _,_,group in panels for x in group[index]["values"][name]]
+                    if not all(isfinite(x) and x>0 for x in values):
+                        raise ValueError("unresolved electrode charge")
+                    spans.append([min(values),max(values)])
+                axes[name]=spans
+                # A reference's share can increase when its clamping improves.
+                # Keep it descriptive. Slew is common, not a separate vote.
+                if name!="reference_pF":
+                    fronts.append((net,name,spans))
+                if name.startswith("victim_pF/") and "dv_dt_V_s" in test:
+                    scale=test["dv_dt_V_s"]*1e-12
+                    currents=[[z*scale for z in span] for span in spans]
+                    if any(not isfinite(v) or v<=0 for item in currents for v in item):
+                        raise ValueError("unrepresentable displacement current")
+                    axes[name.replace("victim_pF/","clamped_A/",1)]=currents
+            result[net]=current
+            objectives.extend(fronts)
+            if bad:
+                missing[net]=sorted(bad)
+        except (ValueError,GEOSException) as err:
+            missing[net]=[str(err)]
+    return result,missing,objectives
+
+
+def _retain(order,original,probes,holds):
+    """A risk can veto removal. Never promote a partial measurement to a winner."""
+    if holds or len(order)<2 or not probes:
+        return list(order),[]
+    leaders=[]
+    for source,axis,ranges in probes:
+        for i,key in enumerate(order):
+            if all(i==j or ranges[i][1]<v[0] for j,v in enumerate(ranges)):
+                leaders.append(dict(source=source,axis=axis,id=key))
+    index={key:i for i,key in enumerate(order)}
+    def survives(key):
+        for peer in original.get(key,[]):
+            if peer in index and all(v[index[peer]][1]<=v[index[key]][0] for _,_,v in probes):
+                return False
+        return True
+    return [k for k in order if survives(k)],leaders
+
+
+def alternatives(path,request,*,refine=False):
+    """Screen the union of independently proposed copies without choosing for the designer."""
+    from .summary import read_json
+    manifest=read_json(path)
+    if (not isinstance(manifest,dict) or not ("blank" in manifest or "baseline" in manifest)
+            or len(manifest.get("boards",{}))<2 or "independent" in manifest):
+        raise ValueError("use two or more saved boards with baseline or blank. Verify the final choice separately")
+    tests=charge.validate(request)
+    saved={}
+    comparison=evaluate(manifest,manifest=path,refine=refine,observed=saved)
+    rows=comparison["records"]
+    view=contrasts(comparison)
+    keys=view["order"]
+    holds={}
+    if comparison["unresolved"]:
+        holds["paired"]=comparison["unresolved"]
+    if comparison["missing"]:
+        holds["missing"]=comparison["missing"]
+    active=[k for k in keys if k not in comparison["unresolved"]]
+    problems={k:charge.issues(saved[k]) for k in active}
+    problems={k:v for k,v in problems.items() if v}
+    if problems:
+        holds["copper"]=problems
+    grids,miss,risks={}, {}, []
+    if len(active)<2:
+        holds["charge"]="need two comparable layouts"
+    elif not problems:
+        grids,miss,risks=_common_electric([saved[k] for k in active],tests,refine)
+        if miss:
+            holds["charge"]=miss
+    if any(rows[k].get("fill_precision") for k in keys):
+        holds["fill_precision"]="inspect reported joins"
+    kept,leaders=_retain(active,comparison["dominated_by"],risks,holds)
+    # The underlying proposal and its complement list do not see the new
+    # field probes. Do not expose those as a decision on jointly measured axes.
+    view.pop("preferred",None)
+    view.pop("complements",None)
+    if holds:
+        view["only_separated_minimum"]={}
+    view.update(schema="haslam.review.alternatives/1",solver_version=__version__,
+          board_sha256={k:rows[k]["board_sha256"] for k in keys},
+          case_sha256=digest(dict(portfolio=manifest,sources=request)),
+          holds=holds,native="unchecked",recommended=None,status="held" if holds else "screen_only",
+          land_warnings={k:rows[k]["land_warnings"] for k in keys if rows[k].get("land_warnings")},
+          conditional_nets={k:rows[k]["conditional_nets"] for k in keys if rows[k].get("conditional_nets")},
+          refill_evidence={k:rows[k]["refill_evidence"] for k in keys if rows[k].get("refill_evidence")},
+          confirmation={k:rows[k]["confirmation"] for k in keys if rows[k].get("confirmation")},
+          warnings={k:saved[k].warnings for k in keys if saved[k].warnings},
+          retained=kept,charge=dict(order=active,sources=grids,only_separated_minimum=leaders,
+            scope="Ranges per named axis in charge.order. One volt with all other conductors clamped. "
+                  "Reference charge is descriptive. No receiver voltage, radiation or insulation model."),
+          retention="Keep all comparable proposals on a hold. Otherwise electric pickup, exterior "
+                    "and drive charge can veto ordinary portfolio dominance. Check withheld cases separately.")
+    return view

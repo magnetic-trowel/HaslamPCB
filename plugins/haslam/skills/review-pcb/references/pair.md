@@ -64,3 +64,31 @@ For multiple placements, blank-board trials, full harmonics, exact samples
 or independent simulation receipts, use the [portfolio](measurement.md).
 For charge reciprocity, grid details and residuals, repeat the
 [charge-only command](charge.md).
+
+## Keep both proposals
+
+Give the deterministic tool and the designer separate copies of the same
+parent. Check that both changed the intended copper. Never count an
+unchanged parent twice. If one fails, report the failure and retain the
+other. Put the inputs in a [portfolio file](measurement.md) with named
+boards, a baseline, balanced loads and the same checks for all. For example,
+adapt the terminal names and loads in this minimal file.
+
+```json
+{"baseline":"input","boards":{"input":"board.kicad_pcb","designer":"manual.kicad_pcb","automatic":"auto.kicad_pcb"},"loads":{"VIN":{"J1.1":1,"U1.1":-1},"GND":{"U1.2":1,"J1.2":-1}},"pitch_mm":0.25}
+```
+
+```sh
+haslam-review --portfolio portfolio.json --tradeoffs --charge sources.json --refine
+```
+
+Read ordinary measurements in `order`, then charge ranges in
+`charge.order`. Each source uses the same grids for all comparable
+copies. Compare named victims separately. `retained` keeps a copy when
+a lower-loss rival could worsen pickup, exterior field or drive charge.
+A separated minimum on one axis is only a reason to inspect a layout.
+No overall choice is issued. A hold suspends elimination. Revisit every
+withheld copy, check the per-board land warnings and compare edits
+individually for changes to terminals or reliefs. One-volt charge assumes
+clamped conductors. Use the actual receiver and edge for final validation.
+Keep native DRC and independent signoff separate from this screen.

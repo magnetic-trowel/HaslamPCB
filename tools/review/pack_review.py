@@ -84,6 +84,7 @@ adds 9.83 mΩ. Doubling only the feed width should reduce total loss from
 
     haslam-review example/wider.kicad_pcb --before example/input.kicad_pcb --loads example/loads.json --checks example/checks.json --charge example/signals.json --pitch 0.25 --refine --tradeoffs
     haslam-review --portfolio example/portfolio.json --actions
+    haslam-review --portfolio example/portfolio.json --tradeoffs --charge example/signals.json --refine
     haslam-review --portfolio example/portfolio.json > comparison.json
     haslam-review --report comparison.json --next
     haslam-review --report comparison.json --summary --limit 0

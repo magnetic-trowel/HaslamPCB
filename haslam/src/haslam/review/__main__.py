@@ -270,6 +270,21 @@ def _main(argv=None, *, session=None):
         print(json.dumps(output,allow_nan=False))
         return int(bool(output["holds"]))
 
+    if args.charge and getattr(args,"portfolio",None):
+        allowed={"charge","portfolio","tradeoffs","refine"}
+        if not args.tradeoffs or any(k not in allowed and v!=parser.get_default(k)
+                                     for k,v in vars(args).items()):
+            parser.error("use --portfolio FILE --tradeoffs --charge FILE with optional --refine")
+        from .pair import alternatives
+        try:
+            output=alternatives(args.portfolio,read(args.charge),refine=args.refine)
+        except RuleInputError:
+            raise
+        except (OSError,KeyError,TypeError,ValueError) as exc:
+            parser.error(str(exc))
+        print(json.dumps(output,allow_nan=False))
+        return int(bool(output["holds"]))
+
     if args.charge:
         allowed = {"board","charge","before","refill_record","refine"}
         if not args.board or any(k not in allowed and v!=parser.get_default(k) for k,v in vars(args).items()):

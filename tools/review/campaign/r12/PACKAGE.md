@@ -19,6 +19,27 @@ A saved report handoff needs only Python. The full package ZIP contains
 the wheel and verification scripts. Neither ZIP bundles the numerical
 libraries. Authoring and release checks remain separate.
 
+## Release 0.10.12
+
+This version keeps independent proposals in a [common comparison](../../../../plugins/haslam/skills/review-pcb/references/pair.md).
+A lower loss cannot eliminate a rival when its clamped receiver pickup,
+exterior charge or drive capacitance could be worse. The reference
+electrode stays descriptive. A hold suspends elimination and the user
+retains the final tradeoff. A comparison never issues release approval.
+
+| Artifact | Bytes | SHA-256 |
+|---|---:|---|
+| Portable skill | 843488 | `9ba79935f81ee919bcdfb74763366e5bd31b22591258d9c1a9f45f6f696de0ac` |
+| Offline examples, skill and wheel | 883621 | `d8a1c9f5f68b82d64d168ce6f7f32f1888d5566816cc487685ccf8e9a316ef94` |
+| Wheel | 769574 | `23833ec6736de774ee1100022e42ad65eed7706985f4dc13780f4dafac5a52a4` |
+
+The review and geometry suite passed 986 tests and four subtests.
+Both packaged workflows passed isolated smoke tests without external
+programs on PATH. The installed and portable versions produced matching
+results for 20 examples, including the common comparison. Five report
+readbacks passed without site packages. The skill format and rule tables
+validated. All three exported files passed SHA-256 checks after copying.
+
 ## Release 0.10.11
 
 The [host-report check](ROUTING.md) joins the one-call comparison in this
@@ -167,3 +188,28 @@ substantially. Two exploratory runs combining timed stack diagnostics
 and profiling failed with signal 11. Replaying without the asynchronous
 stack dump succeeded. Neither process submitted a competition candidate.
 Use the uninstrumented comparison for release estimates.
+
+### Eight paired timing replays
+
+All 32 runs completed. Replacing only the version tag left identical
+bytes on all eight inputs, including the two whose downstream routers
+failed. The reported time for a board is the median of two runs of a
+given version. Peak RSS is per process.
+
+| Sample | 0.10.6 s | 0.10.7 s | Speed ratio | Old peak MiB | New peak MiB |
+|---|---:|---:|---:|---:|---:|
+| button 50627 | 13.08 | 11.27 | 1.16 | 78.80 | 78.72 |
+| transceiver 31847 | 36.05 | 35.08 | 1.03 | 89.30 | 91.29 |
+| relay 31847 | 155.13 | 108.54 | 1.43 | 113.65 | 115.45 |
+| filter 31847 | 317.95 | 215.31 | 1.48 | 176.14 | 186.64 |
+| network 50627 | 528.58 | 220.95 | 2.39 | 142.71 | 145.55 |
+| hbridge 31847 | 143.65 | 104.69 | 1.37 | 121.01 | 124.38 |
+| actuator 31847 | 133.30 | 74.94 | 1.78 | 113.57 | 117.80 |
+| inverter 50627 | 243.77 | 117.16 | 2.08 | 125.09 | 129.93 |
+
+Median per-case ratio 1.45. Summed medians changed from 1,571.50 to
+887.93 wall seconds and 1,570.74 to 886.93 CPU seconds. This 43.5%
+reduction concerns the fitted placement step on saved inputs. It does
+not shorten the CAD router or model calls and carries some memory cost.
+
+Timing record SHA-256 `9c2cd7c7b4b2f48df2d2b5e7b199442dcd25bacc7e0e58293624757995705168`.

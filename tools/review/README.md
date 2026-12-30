@@ -11,6 +11,13 @@ coupling, routing, fill and assembly on the real copy. The package
 requires no account, network, benchmark corpus, editor or model server.
 Use a native host for the final connectivity and DRC checks.
 
+Version 0.10.12 keeps an independent deterministic proposal alongside the
+designer's proposal. Compare all saved boards including the original with
+`--portfolio portfolio.json --tradeoffs --charge sources.json --refine`.
+Common grids show when reducing copper loss could worsen exposure on a
+named receiver. Missing evidence suspends elimination and the reader
+makes no overall choice. See [comparing proposals](../../plugins/haslam/skills/review-pcb/references/pair.md).
+
 Version 0.10.11 reads [native attempt reports](../../plugins/haslam/skills/review-pcb/references/attempt.md)
 without launching the host. Run `haslam-review --drc-report drc.json` and
 optionally include the matching `--router-report route.json` to distinguish
@@ -179,7 +186,7 @@ rule vocabularies and CLI in a Python zipapp. No HaslamPCB installation,
 KiCad, network access or environment change is needed for local review.
 
 ```sh
-python tools/review/pack_review.py --skill dist/haslam_review-0.10.11-py3-none-any.whl review-pcb.zip
+python tools/review/pack_review.py --skill dist/haslam_review-0.10.12-py3-none-any.whl review-pcb.zip
 python -m zipfile -e review-pcb.zip skills
 python -I skills/review-pcb/scripts/haslam-review.pyz --help
 ```

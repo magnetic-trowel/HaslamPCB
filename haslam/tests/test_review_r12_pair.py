@@ -99,3 +99,47 @@ def test_unrouted_copy_is_held(tmp_path):
     assert data["holds"]["terminal_changes"] and data["holds"]["paired"]["after"]
     assert data["holds"]["charge"]["after"]
     assert data["recommended"] is None
+
+def test_shared_measurement_rescues_exposure_and_is_order_invariant(tmp_path,capsys):
+    from haslam.review.pair import alternatives
+    old,new=example(tmp_path)
+    third=pcb(tmp_path,pad("J1",0)+pad("J2",6)+track(0,6,w=.5)
+              +pad("A",0,3,net="S")+pad("B",6,3,net="S")
+              +track(0,6,y=3,net="S"),"third")
+    saved=dict(start=str(old),model=str(new),automatic=str(third))
+    spec=dict(boards=saved,baseline="start",loads=LOADS)
+    src,menu=[tmp_path/(n+".json") for n in ("sources","menu")]
+    src.write_text(json.dumps(SOURCES))
+    menu.write_text(json.dumps(spec))
+    args=["--portfolio",str(menu),"--tradeoffs","--charge",str(src),"--refine"]
+    assert main(args)==0
+    measured=json.loads(capsys.readouterr().out)
+    assert measured["schema"]=="haslam.review.alternatives/1"
+    assert measured["status"]=="screen_only" and measured["native"]=="unchecked"
+    assert measured["recommended"] is None and "preferred" not in measured
+    assert set(measured["retained"])==set(saved)
+    def spans(run):
+        charge=run["charge"]
+        return dict(zip(charge["order"],charge["sources"]["V"]["axes"]["victim_pF/S"]))
+    first=spans(measured)
+    assert first["start"][1]<first["model"][0]
+    menu.write_text(json.dumps(dict(spec,boards=dict(reversed(saved.items())))))
+    other=alternatives(menu,SOURCES,refine=True)
+    assert spans(other)==first
+    assert measured["measurements"]==other["measurements"]
+    with pytest.raises(SystemExit):
+        main(args+["--refill-record",str(src)])
+    menu.write_text(json.dumps(dict(spec,independent={})))
+    with pytest.raises(ValueError):
+        alternatives(menu,SOURCES)
+
+
+def test_shared_measurement_does_not_eliminate_on_an_uncertain_axis():
+    from haslam.review.pair import _retain
+    peers=["a","b","c"]
+    dominated={"b":["a"],"c":["a"]}
+    axes=[("V","drive",[[1,2],[3,4],[3,4]]),("V","pickup",[[1,2],[1,3],[3,5]])]
+    remain,minima=_retain(peers,dominated,axes,{})
+    assert remain==["a","b"] and minima==[dict(source="V",axis="drive",id="a")]
+    assert _retain(peers,dominated,axes,{"charge":"held"})==(peers,[])
+    assert _retain(peers,dominated,[],{})==(peers,[])

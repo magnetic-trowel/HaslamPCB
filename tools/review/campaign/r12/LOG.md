@@ -291,3 +291,37 @@ recommendation. Test a fresh offline reader without telling them the
 expected direction. Check the cost and whether they preserve the competing
 choices. Continue the fixed evaluation, keeping all new findings out of
 its saved decisions.
+
+## 12:18 UTC, goal check
+
+**Goal.** Improve the same model's odds of a better verified layout across
+sizes. Avoid optimizing an attractive number on one drawing. Keep the
+user's priorities outside the measurement procedure.
+
+**Evidence.** The second independent offline reader got the loss reduction,
+increase in pickup and two land warnings in one invocation. The first
+reader needed 14 calls. This is an observation from two readers, not a
+controlled efficiency estimate. The condensed native reader preserved
+the reported open counts and error categories in 445 available records.
+Its local clearance does not imply that the complete gate passed.
+
+**Gap.** On the six shared starts with at least two comparable primary
+layouts, all five uniquely lowest copper losses were available in the
+deterministic pool. Only two were selected there. The competing menus
+had none of those five. Adding three electrical exposure axes on the
+same support changed five dominance decisions into conflicts. The gap is
+both the set of choices offered and how losses are weighed against risk.
+The independent team stays on the blank, freehand and shared evaluations.
+
+**Next test, exploratory after seeing the held cases.** Preserve one
+independent software proposal even when the first model edit exists.
+Replay the 18 shared starts with the locked input, first model proposal
+(`origin`, if any) and `automatic`. Admit only independently clean
+copies and deduplicate by submitted board digest. Missing edits remain
+missing. Do not promote a later critique into the first slot. Before any
+field grades enter the replay, record every offer and its hash. Use a
+0.5 mm first grid and the existing loads, checks and named charge probes.
+Report holds and runtime. Then compare primary and expanded frontier
+coverage and the presence of uniquely best alternatives with the original
+menus. Keep this distinct from an actual new model trial. The next
+prospective experiment needs fresh circuits and matched total cost.

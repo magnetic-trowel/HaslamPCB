@@ -46,7 +46,7 @@ directory containing `dist`. With compatible dependencies already present
 use the exact local filename, for example
 
 ```sh
-python -m pip install --no-index dist/haslam_review-0.10.11-py3-none-any.whl
+python -m pip install --no-index dist/haslam_review-0.10.12-py3-none-any.whl
 python -m pip check
 haslam-review --help
 ```

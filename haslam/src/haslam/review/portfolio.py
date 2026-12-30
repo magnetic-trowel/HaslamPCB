@@ -236,7 +236,7 @@ def load(path, *, refine=False):
     return evaluate(read_json(path),manifest=path,refine=refine)
 
 
-def evaluate(spec, *, manifest=None, refine=False, session=None):
+def evaluate(spec, *, manifest=None, refine=False, session=None, observed=None):
     """One portfolio implementation for local manifests and direct comparisons."""
     from pathlib import Path
     from .__main__ import inspect
@@ -332,6 +332,8 @@ def evaluate(spec, *, manifest=None, refine=False, session=None):
         with quadratures():
             for key in (files if independent else dict.fromkeys([baseline,*files])):
                 snapshot=open_board(key, None if independent or key==baseline else parent.saved)
+                if observed is not None:
+                    observed[key]=snapshot
                 report=assess(snapshot,loads,checks,pitch,spec.get("film"),request=request)
                 if independent:
                     # Compare only protection present on the common blank.
