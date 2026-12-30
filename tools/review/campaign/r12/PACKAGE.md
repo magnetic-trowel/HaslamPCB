@@ -19,6 +19,29 @@ A saved report handoff needs only Python. The full package ZIP contains
 the wheel and verification scripts. Neither ZIP bundles the numerical
 libraries. Authoring and release checks remain separate.
 
+## Release 0.10.13
+
+[Refined one-volt comparisons](CHARGE.md) can now fit larger conductors
+without a second dense matrix. The normal numerical budgets are
+unchanged. A request for refinement can retry a geometric budget
+failure once with a common partition of up to 5,400 panels. Assembly
+uses bounded blocks. The solve retains half of the original coefficients
+plus the diagonal to check the residual after Cholesky factorization.
+A failed physical sign or bad conditioning does not trigger another
+geometry choice.
+
+| Artifact | Bytes | SHA-256 |
+|---|---:|---|
+| Portable skill | 844895 | `2738d8d07cbc25866ffd0452508291fc2023ad24dd0619c73d60ba54be04511e` |
+| Offline examples, skill and wheel | 885013 | `97a2a7c27bef269baab846105f7bebb99db4da10346d1729ebf8bff142eec32e` |
+| Wheel | 770699 | `2fd90a41559e1c133f1354e94488f223f03293204b42b3e9a30466390e7f1811` |
+
+The focused suite passed 989 tests and four subtests. Archive and
+installed examples matched in 20 runs, plus five readbacks using
+only the standard library. Both isolated distributions passed smoke
+tests and all three transfer digests matched. No external programs
+were on PATH for the layout checks.
+
 ## Release 0.10.12
 
 This version keeps independent proposals in a [common comparison](../../../../plugins/haslam/skills/review-pcb/references/pair.md).

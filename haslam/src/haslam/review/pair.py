@@ -23,6 +23,8 @@ def _electric(report):
             axes[name]=dict(ranges=intervals,direction=values["direction"])
         out[net]=dict(axes=axes,pitch_mm=[v["pitch_mm"] for v in levels],
                       displaced_check=len(levels)>2,held=test["held"])
+        if test.get("expanded_panel_budget"):
+            out[net]["expanded_panel_budget"]=True
     return dict(sources=out,warnings=report["warnings"],scope=(
         "One source at 1 V, others clamped to zero. world_pF measures exterior charge per volt. "
         "No receiver voltage, leakage current or radiation prediction."))
@@ -132,6 +134,8 @@ def _common_electric(copies,sources,refine):
             axes={}
             current=dict(pitch_mm=[h for h,_,_ in panels],origin_mm=[c for _,c,_ in panels],
                          dielectric_mm=depth,effective_er=er,axes=axes)
+            if charge.expanded(panels):
+                current["expanded_panel_budget"]=True
             keys=sorted({label for _,_,variants in panels for r in variants for label in r["values"]}-bad)
             fronts=[]
             for name in keys:

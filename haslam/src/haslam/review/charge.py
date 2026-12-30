@@ -54,7 +54,23 @@ def issues(snapshot):
     return sorted(set(holds))
 
 
-def _common(sets,shift,*,focus=frozenset()):
+class _PanelBudget(ValueError):
+    """No common partition within the panel count at this resource level."""
+
+
+def _common(sets,shift):
+    try:
+        return _grids(sets,shift,scale=1)
+    except _PanelBudget:
+        if not shift:
+            raise
+        # A request for refinement can recover a geometry budget failure.
+        # Select the shared grids before solving. Never respond to a sign
+        # or a direction by changing the grid and discarding the evidence.
+        return _grids(sets,shift,scale=3)
+
+
+def _grids(sets,shift,*,scale,focus=frozenset()):
     """Keep registration identical across copies, including moved source edges."""
     target=sh.union_all([g for faces in sets for code,_,g in faces if code==1])
     if not target.area:
@@ -81,14 +97,14 @@ def _common(sets,shift,*,focus=frozenset()):
     # independent half-step registration to expose alignment sensitivity.
     for _ in range(12):
         levels=[]
-        for pitch,offset,limit in ((2*step,0.,1040),(step,0.,1800),(step,.5,1800))[:3 if shift else 2]:
+        for pitch,offset,limit in ((2*step,0.,1040),(step,0.,electric.STANDARD_PANELS),(step,.5,electric.STANDARD_PANELS))[:3 if shift else 2]:
             origin=centre+offset*pitch
             span=2*max(abs(x-origin[i%2]) for faces in sets for _,_,g in faces
                        for i,x in enumerate(g.bounds))
             series=[]
             for faces in sets:
                 panels=[]
-                left=limit
+                left=limit*scale
                 for code,z,g in faces:
                     part=electric._panels(code,z,g,target,origin,span,pitch,left)
                     if part is None or not len(part):
@@ -114,11 +130,11 @@ def _common(sets,shift,*,focus=frozenset()):
                 if not focus:
                     # One geometry-only retry, shared and independent of
                     # the measured direction. Never enlarge the solve.
-                    return _common(sets,shift,focus=missing)
+                    return _grids(sets,shift,scale=scale,focus=missing)
                 raise ValueError("no distinct finer charge mesh on every named electrode")
             return levels
         step*=1.25
-    raise ValueError("common conductors exceed the dense panel budget")
+    raise _PanelBudget("common conductors exceed the dense panel budget")
 
 
 def _column(panels,depth,er,receivers,refs):
@@ -221,7 +237,15 @@ def evaluate(copies,test,shift):
             if "direction" in result:
                 current["direction"]=result["direction"]
             axes[name.replace("victim_pF/","clamped_A/",1)]=current
-    return dict(spec=test,held=held,axes=axes,levels=rows,dielectric_mm=depth,effective_er=er)
+    result=dict(spec=test,held=held,axes=axes,levels=rows,dielectric_mm=depth,effective_er=er)
+    if expanded(panels):
+        result["expanded_panel_budget"]=True
+    return result
+
+
+def expanded(panels):
+    return any(col["panels"]>(electric.STANDARD_PANELS if i else 1040)
+               for i,(_,_,group) in enumerate(panels) for col in group)
 
 
 def run(after,request,*,before=None,shift=False):

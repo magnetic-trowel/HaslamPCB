@@ -149,3 +149,54 @@ def test_independent_snapshots_still_need_a_refill_check(tmp_path):
     result=charge.run(checked,spec,before=first)
     assert "after" not in result["holds"]
     assert result["refill_evidence"]["after"]["producer"]=="test"
+
+
+def test_bounded_symmetric_factor_keeps_residual_and_condition():
+    gen=np.random.default_rng(112)
+    a=gen.normal(size=(89,89))
+    a=a@a.T+np.eye(len(a))
+    rhs=gen.normal(size=(len(a),3))
+    scratch=np.asfortranarray(a)
+    x,error=electric._panel_voltages(scratch,rhs)
+    np.testing.assert_array_equal(np.tril(a),np.tril(scratch))
+    np.testing.assert_allclose(x,np.linalg.solve(a,rhs),atol=1e-12)
+    assert error<1.e-10 and np.max(np.abs(a@x-rhs))<1.e-10
+    for v in (-1.,0.,1.e-30,np.nan):
+        with pytest.raises(ValueError):
+            electric._panel_voltages(np.asfortranarray(np.diag([1.,v])),np.ones((2,1)))
+
+
+def test_tile_positions_and_solution_match_dense_reference(monkeypatch):
+    gen=np.random.default_rng(22)
+    for n in (31,109,585):
+        p=np.column_stack((gen.uniform(-10,10,(n,2)),gen.choice([0.,1.6],n),
+                           gen.uniform(.001,.1,n),gen.choice([-1.,1.,0.],n)))
+        other=[p[:,4]==-1]
+        with monkeypatch.context() as temp:
+            temp.setattr(electric,"STANDARD_PANELS",4)
+            temp.setattr(electric,"_INTERACTION_TILE",43)
+            tiled=electric._maxwell(p,1.6,4.,observe=other)
+        direct=electric._maxwell(p,1.6,4.,observe=other)
+        assert tiled[2]<1.e-10
+        for a,b in zip(tiled[:2],direct[:2]):
+            np.testing.assert_allclose(a,b,atol=1.e-10,rtol=1.e-9)
+
+
+def test_only_refinement_retries_a_geometric_budget(monkeypatch):
+    scales=[]
+    def budget(sets,shift,*,scale):
+        scales.append(scale)
+        if scale==1:
+            raise charge._PanelBudget("input over budget")
+        return "resolved"
+    monkeypatch.setattr(charge,"_grids",budget)
+    with pytest.raises(charge._PanelBudget):
+        charge._common([],False)
+    assert scales==[1]
+    assert charge._common([],True)=="resolved" and scales==[1,1,3]
+    def unrelated(sets,shift,*,scale):
+        assert scale==1
+        raise ValueError("no distinct grid")
+    monkeypatch.setattr(charge,"_grids",unrelated)
+    with pytest.raises(ValueError,match="no distinct grid"):
+        charge._common([],True)

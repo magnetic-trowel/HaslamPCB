@@ -136,7 +136,7 @@ def _mesh(faces, fine, *, recovery=False):
     span = 2*max(abs(x-centre[i%2]) for _,_,g in faces for i,x in enumerate(g.bounds))
     # Bound dense work. Publish the realized pitch and fail closed when
     # panel counts no longer increase on the requested refinement.
-    limit = 1800 if recovery else 1040 if fine else 440
+    limit = STANDARD_PANELS if recovery else 1040 if fine else 440
     h = max(math.sqrt(target.area)/6, max(x1-x0,y1-y0)/32.)
     pitch = h/3 if recovery else h/2 if fine else h
     for _,_,shape in faces:
@@ -250,6 +250,47 @@ def _field(r2, var, images):
     return field+tail
 
 
+STANDARD_PANELS=1800
+_INTERACTION_TILE=384
+
+
+def _panel_voltages(a,active):
+    """Preserve the lower triangle for an independent residual without a second dense array."""
+    from scipy.linalg import blas,lapack
+    if not a.flags.f_contiguous or a.dtype!=np.float64 or not np.isfinite(a).all():
+        raise ValueError("invalid electrostatic matrix")
+    scale=lapack.dlange("1",a)
+    diagonal=np.diag(a).copy()
+    factor,info=lapack.dpotrf(a,lower=0,overwrite_a=1,clean=0)
+    if info:
+        raise ValueError("unresolved electrostatic panel system")
+    reciprocal,info=lapack.dpocon(factor,scale,uplo="U")
+    if info or not np.isfinite(reciprocal) or reciprocal<np.finfo(float).eps:
+        raise ValueError("ill-conditioned electrostatic panel system")
+    q,info=lapack.dpotrs(factor,active,lower=0)
+    if info or not np.isfinite(q).all():
+        raise ValueError("unresolved electrostatic panel solution")
+    # POTRF leaves the lower triangle intact. Discard the factor
+    # and evaluate every equation using only the original coefficients.
+    np.fill_diagonal(a,diagonal)
+    residual=max(float(np.max(np.abs(blas.dsymv(1.,a,col,lower=1)-v)))
+                 for col,v in zip(q.T,active.T,strict=True))
+    return q,residual
+
+
+def _pair_blocks(first,second,diagonal,block):
+    """Visit each unordered interaction once without an entire layer of work arrays."""
+    for start in range(0,len(first),block):
+        row=first[start:start+block]
+        for left in range(0,start+1 if diagonal else len(second),block):
+            col=second[left:left+block]
+            if diagonal and start==left:
+                i,j=np.triu_indices(len(row))
+                yield row[i],row[j]
+            else:
+                yield np.repeat(row,len(col)),np.tile(col,len(row))
+
+
 def _maxwell(panels, depth, er, *, observe=()):
     """Solve driven, tracking or reciprocal conditions with one factorization.
 
@@ -259,31 +300,37 @@ def _maxwell(panels, depth, er, *, observe=()):
     x, y, z, area, code = panels.T
     variance = area*(3*np.pi/32)**2
     n = len(x)
-    a = np.empty((n,n))
+    # Keep the existing small-grid solver and numerical order. One
+    # additional panel level can use less workspace than a second matrix.
+    bounded=n>STANDARD_PANELS
+    block=_INTERACTION_TILE if bounded else max(n,1)
+    a = np.empty((n,n),order="F" if bounded else "C")
     groups = [np.flatnonzero(z==v) for v in np.unique(z)]
+    # A dense array is still appropriate at this size. Bound temporary
+    # distance, image and index arrays on large layers. Matrix assembly
+    # order can change. All interactions and the positivity check remain.
     for u, group in enumerate(groups):
         for v in range(u+1):
-            other = groups[v]
-            if u == v:
-                i,j = np.triu_indices(len(group))
-                i,j = group[i],group[j]
-            else:
-                i,j = np.repeat(group,len(other)), np.tile(other,len(group))
-            r2 = (x[i]-x[j])**2+(y[i]-y[j])**2
-            order, images = _images(z[i[0]],z[j[0]],depth,er)
-            a[i,j] = a[j,i] = _field(r2,variance[i]+variance[j],images)/er
+            other=groups[v]
+            order,images=_images(z[group[0]],z[other[0]],depth,er)
+            for i,j in _pair_blocks(group,other,u==v,block):
+                r2=(x[i]-x[j])**2+(y[i]-y[j])**2
+                a[i,j]=a[j,i]=_field(r2,variance[i]+variance[j],images)/er
     driven = [code==1.]
     if (code==2.).any():
         driven.append(code>0.)
     driven.extend(observe)
     active = np.array(driven, dtype=float).T
-    with warnings.catch_warnings():
-        warnings.simplefilter("error", linalg.LinAlgWarning)
-        try:
-            q = linalg.solve(a,active,assume_a="pos",check_finite=True)
-        except (linalg.LinAlgError, linalg.LinAlgWarning) as exc:
-            raise ValueError("unresolved electrostatic panel system") from exc
-    residual = float(np.max(np.abs(a @ q-active)))
+    if bounded:
+        q,residual=_panel_voltages(a,active)
+    else:
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", linalg.LinAlgWarning)
+            try:
+                q = linalg.solve(a,active,assume_a="pos",check_finite=True)
+            except (linalg.LinAlgError, linalg.LinAlgWarning) as exc:
+                raise ValueError("unresolved electrostatic panel system") from exc
+        residual = float(np.max(np.abs(a @ q-active)))
     q *= 4*math.pi*EPS_PF_MM
     pf = np.sum(active*q,axis=0)
     if not np.all(np.isfinite(pf) & (pf>0)) or not residual < 1.e-7:

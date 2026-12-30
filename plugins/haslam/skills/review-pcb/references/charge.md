@@ -64,3 +64,12 @@ mask, component bodies, edge dielectric and external wiring. A floating,
 tracking or simultaneously switching conductor needs a different boundary
 condition. No result here establishes leakage through insulation, receiver
 voltage, radiated emissions, stability or EMC compliance.
+
+If a large layout exhausts the panel budget, retry with `--refine`.
+When the ordinary partition does not fit, the refined call can use up
+to 5,400 panels per solve. It marks larger runs with
+`expanded_panel_budget`. This can take tens of seconds and several
+hundred MiB. It applies the same support to every drawing in a comparison.
+An invalid charge sign, polarity reversal or missing conductor still
+needs investigation. A finer solve cannot dismiss earlier contradictory
+evidence. Never interpret a missing receiver or an overlap as immunity.
