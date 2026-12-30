@@ -203,3 +203,29 @@ Break down added and lost clean routes, actual choices and retained
 alternatives by size. Examine how often a proposed gain disappears
 when other conductors, contacts and assembly are counted. Keep new
 diagnostics out of the frozen policy comparison.
+
+## 10:21 UTC, final lock before independent results
+
+All routing opportunities are closed. Both authorship starts, every
+alternative, the chosen layouts and the costs of the secondary retry
+policy have been recorded. The 18 shared parents match the six early
+releases exactly. The other two circuits remain in the placement
+denominator. The 14 direct-drawing starts remain a separate experiment.
+No tuning on the submitted drawings, verification outcomes or observed
+frontiers is allowed to affect any of these nominations.
+
+Private receipts, SHA-256
+
+| Ledger | Digest |
+|---|---|
+| All placement artifacts | `ea200c39de576bc142300f48fe089d490ce12a8819c32d97610e12de17e94272` |
+| Candidates and nominees | `82c347ad0f7f72fbbb2562109973667c46a28a32140bd399d1d7a1869034aa1a` |
+| Shared parents | `26d6de87f5bad4219bc91d34d42bfcaedd2c9a8b738252ee01f4f5fa2b8bba85` |
+| Placement lock | `719bd87b8f5cda832dc1bc91e560a1bd903929cb2065f00dcb72d267d30156be` |
+| Primary costs | `7ffed6be716717e403123b5001b4007bfce68edfa747d81c612ad0adefd37d81` |
+| Conditional policies and costs | `1a65a3073f6246ac28fce44ae050825180b38d158528c6d49777f9b9b1136f01` |
+| Direct-drawing ballots | `bf2298b632a0bf3b7ffe52343ac4e61a6162af180149b1ae917ed70ae50938a9` |
+| Direct-drawing costs | `e4251948da615cd3ba293de80fc5879f0df49885fe28b9f3e7882fc06c656b7e` |
+| Shared editor, six groups | `5fdb2aea249289521f4b401c8057fc64d966a73ef24b417c8cec743229f793fd` |
+| Editor closure | `31acbb934bf4fb7e4b05862b63a15292b2361b6d4283e37bd1c734d92a7cdcbe` |
+| Editor costs | `2a8c781946d8d4fa8efde41445076a2cbe8e52558a625380306ceb091be89c5d` |
