@@ -22,6 +22,11 @@ def verify(folder):
         if find_spec(lib) is not None:
             raise ValueError("use an interpreter with only the numerical dependencies")
     sys.path.insert(0,str(source))
+    # The readback path cannot require a solver just because the report
+    # includes proposed copper or exposure measurements.
+    from haslam_review.review.edit_exposure import compact
+    brief=compact(dict(available=True, gaps=[], facing=[]))
+    assert brief["available"] and not any(k in sys.modules for k in ("shapely","scipy","numpy"))
     from haslam_review.board import dru_vocab
     assert Path(dru_vocab.__file__).is_relative_to(source)
     names=dru_vocab.labels()

@@ -235,6 +235,12 @@ def _layer(s, layer, items, space, old, saved, gaps, allowed, out):
     bores = _Nearby([(h,n) for n,h in s._plated.get(layer,())] + [(h,None) for h in s._holes])
     keepouts = _Nearby((k.outline,k) for k in b.keepouts if layer in k.layers)
     zones = _Nearby((z.outline,z,saved.get((z.uuid,layer))) for z in b.zones if layer in z.layers)
+    # Interchange formats can supply actual copper without zone settings
+    # or a refill outline. A missing editor object never removes the metal.
+    matched = {id(row) for _,z,row in zones.rows if row and getattr(row,"net",z.net)==z.net}
+    frozen = _Nearby((poly,row.net) for row in saved.values()
+                     if row.layer==layer and id(row) not in matched
+                     for poly in row.polygons)
     simultaneous = _Nearby((t.spine,i,t) for i,t in enumerate(items) if not t.pour)
     gap_max = max(gaps.values())
     reach = max([r.hole_clearance+ARC_ERR,r.hole_to_hole+ARC_ERR,gap_max,
@@ -259,6 +265,15 @@ def _layer(s, layer, items, space, old, saved, gaps, allowed, out):
             blocked = k.copperpour if a.pour else (k.vias if is_via else k.tracks)
             if blocked:
                 note("keepout", name=k.name)
+        for d,(_,n) in frozen.near(a,max(a.gap,reach)):
+            if a.net == n:
+                continue
+            gap = max(gaps[a.net], gaps.get(n,0.), a.gap)
+            cap = 2*(d-gap)
+            if d <= a.width/2 or _exceeds(a.width,cap) or (
+                    is_via and _exceeds(a.drill,2*(d-r.hole_clearance))):
+                note("fixed fill", plane=n, limit_mm=_cap(cap),
+                     reason="Saved copper without a matching refill outline")
         for _,(_,z,row) in zones.near(a,max(a.gap,reach)):
             if z.net == a.net:
                 continue
@@ -421,8 +436,17 @@ def preflight(snapshot, *, edit=None, before=None, loads=None, checks=None, inte
     screened = evaluate(snapshot,edit,editable=loads,protected=policy["preserve_nets"],
                         compact=policy["compact_nets"],limit=limit,preview_fill=True,
                         fit=not constraints and not unavailable)
+    from . import edit_preview
+    if constraints or unavailable or screened["conflict_count"]:
+        board.update(edit_preview.unavailable("Resolve preflight holds before previewing the request"))
+    else:
+        b = snapshot.board
+        locked = {x.net for items in (b.tracks,b.vias,b.zones) for x in items if x.locked}
+        allowed = set(loads)-set(policy["preserve_nets"])-locked
+        board.update(edit_preview.preview(snapshot,edit,allowed,policy=policy,declarations=checks))
     if snapshot.saved.layers:
         board["input_thermal_relief"] = changes(observe(snapshot),limit=limit)
     return dict(schema="haslam.review.preflight/1",**board,**screened,edit_sha256=digest(edit),
                 policy=policy,blocked_by=constraints,unresolved_fill=dict(input=unavailable),
-                evidence="Geometry on named loaded nets only. No field, load feasibility or native rule solve.")
+                evidence="Counts describe edit geometry. Inspect estimated_reflow and edit_exposure separately. "
+                         "No field, load feasibility or native rule solve.")

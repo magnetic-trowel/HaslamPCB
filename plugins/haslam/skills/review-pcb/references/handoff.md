@@ -137,6 +137,8 @@ haslam-review board.kicad_pcb --report review.json --spread via > via.json
   through `--edit idea.json --preflight` and `--edit idea.json --assist`
   with the original loads, checks and intent. A projected or declined edit
   is not the requested drawing. Verify actual saved fills and clearances.
+  Check `estimated_reflow` and `edit_exposure` on both [previews](improve.md).
+  The requested width and the one that fits can have different risks.
   Refill and remeasure every retained copy. If the main review needed a
   trusted refill record, supply the same record here. Never promote a
   width, via or pour merely because it was suggested.

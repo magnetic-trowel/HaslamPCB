@@ -11,6 +11,12 @@ coupling, routing, fill and assembly on the real copy. The package
 requires no account, network, benchmark corpus, editor or model server.
 Use a native host for the final connectivity and DRC checks.
 
+Version 0.10.6 checks the exact proposed change for extra solder
+imbalance, reduced local gaps to other nets and changed overlap across
+layers. Inspect [the preview](../../plugins/haslam/skills/review-pcb/references/improve.md#preview-the-copper) for both the requested and projected edits before
+applying either. The advisory gives the author places to inspect.
+It has no vote in route acceptance or final electrical ranking.
+
 Version 0.10.5 includes footprints without pads in the inherited
 courtyard check. It keeps repeated graphics distinct and exposes cases
 with no known mechanical envelope. Inspect [the placement inputs](../../plugins/haslam/skills/review-pcb/references/blank.md)
@@ -152,7 +158,7 @@ rule vocabularies and CLI in a Python zipapp. No HaslamPCB installation,
 KiCad, network access or environment change is needed for local review.
 
 ```sh
-python tools/review/pack_review.py --skill dist/haslam_review-0.10.5-py3-none-any.whl review-pcb.zip
+python tools/review/pack_review.py --skill dist/haslam_review-0.10.6-py3-none-any.whl review-pcb.zip
 python -m zipfile -e review-pcb.zip skills
 python -I skills/review-pcb/scripts/haslam-review.pyz --help
 ```

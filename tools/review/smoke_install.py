@@ -101,6 +101,8 @@ def smoke(root, cli):
                  "--refine", "--edit", idea, "--assist")
     saved = save("run.json", report)
     card = run("--report", saved, "--next")
+    preview = run("--report", saved, "--handoff")["choices"]["projected"]
+    assert preview["edit_exposure"]["available"] and "estimated_reflow" in preview
     assert card["largest_exclusive_stroke"]["direct_resize_mm"] == .4
     assert card["build"]["copper_source"] == "assumed"
     key = card["trial"]["id"]

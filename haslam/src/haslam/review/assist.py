@@ -162,7 +162,8 @@ def _identity(report, policy, item):
 def build(snapshot, report, loads, policy, *, pitch, edit=None, automatic=True, loops=None):
     """Trials are mutually exclusive children of the same saved board."""
     from .distribute import reuse_unions
-    with reuse_unions():
+    from haslam.route.land_balance import reuse_entries
+    with reuse_unions(), reuse_entries():
         return _build(snapshot,report,loads,policy,pitch=pitch,edit=edit,automatic=automatic,loops=loops)
 
 
@@ -223,6 +224,11 @@ def _build(snapshot,report,loads,policy,*,pitch,edit,automatic,loops):
                 return
         seen.add(digest(request))
         item = dict(kind=kind, edit=request, **details)
+        if kind=="projected":
+            # Screen the exact, admissible overlay. The other trials may
+            # add different metal even when they originate from this edit.
+            from .edit_preview import preview as screen_edit
+            item.update(screen_edit(snapshot,request,policy["editable_nets"],policy=policy,report=report))
         item["id"] = _identity(report, policy, item)
         response["variants"].append(item)
 
@@ -535,6 +541,9 @@ def options(report):
                     "return_forecast"):
             if key in item:
                 row[key] = item[key]
+        if "edit_exposure" in item:
+            from .edit_exposure import compact as compact_exposure
+            row["edit_exposure"] = compact_exposure(item["edit_exposure"])
         if contrasts and (other:=contrasts.get(edit_key)):
             detail = other["switch_trade"]
             row["compact_alternative"] = dict(id=other["id"],net=detail["node"],

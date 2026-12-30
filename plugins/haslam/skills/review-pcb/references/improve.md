@@ -91,7 +91,9 @@ original idea available for comparison.
 haslam-review board.kicad_pcb --loads loads.json --checks checks.json --edit idea.json --preflight
 ```
 
-With 0.6.1, run this read-only check before requesting a projection.
+## Preview the copper
+
+Run this read-only check before requesting a projection.
 Pass the same `--intent` where applicable. It checks all requested
 widths and geometry together. Two paths 1.30 mm apart with 0.15 mm
 required clearance have 2.30 mm of combined width available. A requested
@@ -101,6 +103,37 @@ rerouting. Addition indices start at zero. Use `--limit 0` for all
 findings. Check displaced fill. Exit 1 means inspect the report and
 resolve conflicts or missing evidence. Exit 0 can include advisories.
 Custom rules, fill behavior and electrical performance need separate checks.
+
+With 0.10.6, read two advisories even when there are no conflicts.
+The preflight describes the exact request. On a full assisted report
+find the variant with `kind: projected` and inspect its own advisories.
+`--handoff` gives a short version under `choices.projected`. If the edit
+changed, do not transfer either forecast to the other trial. Missing,
+unavailable or unsolved evidence needs another check.
+
+* `estimated_reflow` looks at both ends of two-land parts. A single
+  wider stroke can change how fast one pad heats. Inspect new flags and
+  compare the exits on the affected part. Check its assembly process.
+  Inspect `changed_contours` for a nearby drill. It can reduce entry width
+  further from the land even if the nearest sample stays unchanged.
+  The screen masks through holes, plated slots and the actual via span.
+  This geometric signal cannot predict a reflow defect.
+* `edit_exposure` looks at the added metal, same-layer gaps and facing
+  areas on adjacent layers. Compare `added_gap_mm` at the change with
+  the minimum over the whole net pair. A faraway tight gap can hide a
+  second one. Look for lost return coverage as well as added overlap
+  with a sensitive path. The short reply lists selected neighbors and
+  omission counts. Even the full list of same-layer probes selects
+  nearby or named nets. Specify receivers and returns explicitly.
+  These are geometry estimates with provisional fills. Include each
+  affected source and victim in the field checks on the refilled copy.
+  Added ground can provide shielding. Neither a distance nor a facing
+  area determines the voltage picked up.
+
+On a neutral board, a saved fill can have no editable zone settings.
+Treat it as fixed copper. A conflict still counts, and an edit on the
+same layer may require an editor refill before any preview is possible.
+A width equal to the existing track width should leave the fill intact.
 
 From 0.6.3, keep the unaffected operations from your sketch intact.
 If `width_fit` is present, inspect its changes. Use `--limit 0` to get

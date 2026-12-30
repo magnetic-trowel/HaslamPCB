@@ -61,7 +61,7 @@ def build(snapshot,request,editable,*,solids_only=False):
     start = {l:len(view._shapes[l]) for l in view.z}
     start_holes = {l:len(view._plated[l]) for l in view.z}
     for i,t in enumerate(view.board.tracks):
-        if t.uuid in widths:
+        if t.uuid in widths and t.width!=widths[t.uuid]:
             updated = replace(t,width=widths[t.uuid])
             view.board.tracks[i] = updated
             enlarged = R._reserve(updated)
@@ -101,8 +101,11 @@ def build(snapshot,request,editable,*,solids_only=False):
             kept = []
             for p in faces.get(layer,()):
                 zone = settings.get(id(p))
-                if not zone:
-                    raise ValueError("missing zone settings")
+                if not zone or n!=zone.net or layer not in zone.layers:
+                    if changes[layer]:
+                        raise ValueError("missing zone settings")
+                    kept.append(p)
+                    continue
                 left = _cut(p,n,zone.clearance,changes[layer],clearances)
                 if left is not p and left.area < p.area-D._GRID**2:
                     if n not in editable:
@@ -119,6 +122,8 @@ def build(snapshot,request,editable,*,solids_only=False):
     for n,faces in view.fills.items():
         for layer,parts in faces.items():
             view._shapes[layer].extend((n,p,None) for p in parts)
+    from .summary import digest
+    view._overlay_identity = (digest(request), frozenset(exposed))
     return view,exposed
 
 

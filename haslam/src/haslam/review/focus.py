@@ -175,9 +175,18 @@ def _trials(report):
         if row:
             options.append((purpose,row))
     fields = ("id","origin","kind","counts","relation","estimated_total_uW","estimated_layout_uW",
-              "estimated_worst_mV","estimated_compact_added_mm2")
-    return {purpose:{k:r[k] for k in fields if k in r}
-            for purpose,r in options}, len(by_id)
+              "estimated_worst_mV","estimated_compact_added_mm2","edit_exposure")
+    result = {purpose:{k:r[k] for k in fields if k in r} for purpose,r in options}
+    for purpose,row in options:
+        if purpose=="projected" and (info:=row.get("estimated_reflow")):
+            small = {k:info[k] for k in ("available","reason","changed_parts","example") if k in info}
+            for key in ("new_flags","cleared_flags"):
+                if info.get(key):
+                    small[key]=info[key][:3]
+                    small[key+"_count"]=len(info[key])
+            small["verify"]="Compare refilled lands and the assembly process. This is a preview."
+            result[purpose]["estimated_reflow"]=small
+    return result,len(by_id)
 
 
 def _target(group,evidence):

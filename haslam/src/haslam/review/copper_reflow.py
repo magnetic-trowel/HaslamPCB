@@ -66,6 +66,36 @@ def predict(view,report):
     return result,after if result["available"] else None
 
 
+def projected(view, exposed, before):
+    """Show one changed two-land attachment on the proposed copper."""
+    result, after = predict(view, {"lands":before})
+    if after is None:
+        return result
+    result["displaced_nets"] = sorted(exposed)
+    # A geometric advisory may change in the opposite direction from
+    # the thermal estimate. Show both, with one affected part as a witness.
+    changed=[]
+    for x,y in zip(before["rows"],after["rows"]):
+        if x["pads"]==y["pads"]:
+            continue
+        old,new=(r["entry_reflow"]["worst_abs_dt"] for r in (x,y))
+        changed.append((bool(y["why"]) and not x["why"],abs(new-old),x["ref"],x,y))
+    result["changed_parts"]=len(changed)
+    if changed:
+        *_,x,y=max(changed,key=lambda r:r[:3])
+        changes=[]
+        for i,offset in enumerate(x["offsets_mm"]):
+            w,v=([p["exits_mm"][i] for p in row["pads"]] for row in (x,y))
+            if w!=v:
+                changes.append(dict(offset_mm=offset,before_mm=w,after_mm=v))
+        result["example"]=dict(ref=x["ref"],changed_contours=changes,pads=[p["number"] for p in x["pads"]],
+            layers=[p["layer"] for p in x["pads"]],offset_mm=x["offsets_mm"][0],
+            first_exits_mm=[[p["exits_mm"][0] for p in r["pads"]] for r in (x,y)],
+            worst_abs_delta_K=[r["entry_reflow"]["worst_abs_dt"] for r in (x,y)],
+            advisory=[x["why"],y["why"]])
+    return result
+
+
 def _masks(view,geometry,assessment,rails):
     pads = {(n,k,l):g for n,rows in view.pads.items() for k,g,layers in rows for l in layers}
     masks = defaultdict(list)

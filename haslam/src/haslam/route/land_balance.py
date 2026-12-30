@@ -12,9 +12,12 @@ from __future__ import annotations
 
 import math
 from collections import defaultdict
+from contextlib import contextmanager
+from contextvars import ContextVar
+from functools import lru_cache
 from pathlib import Path
 
-from shapely import LineString, Point, STRtree, get_parts, union_all
+from shapely import LineString, Point, STRtree, get_parts, get_precision, union_all
 from shapely.errors import GEOSException
 
 from . import land_model as PB
@@ -26,8 +29,12 @@ _EPS = 1e-6  # KiCad's nanometre coordinate grid, in mm
 
 
 def _index(board, fills, keys):
+    from haslam.board.transform import place_geom
+    from haslam.place.legalize import hole_shape
     metal = defaultdict(list)
     errors = {}
+    layers = {layer for _, layer in keys}
+    holes = defaultdict(list)
 
     def add(key, g):
         if g.is_empty or not g.is_valid or not math.isfinite(g.area) or g.area <= 0:
@@ -43,42 +50,91 @@ def _index(board, fills, keys):
         if key in keys:
             points = [t.start, t.end] if t.mid is None else arc_points(t.start, t.mid, t.end)
             add(key, LineString(points).buffer(t.width / 2))
+    # A stroke or plane can cover the drill on a via or a pad. Cut through
+    # the complete metal union, including the parts on either side of a
+    # clipped zone. Blind vias only cross their own layer span.
     for v in board.vias:
+        c = Point(v.x, v.y)
+        bore = c.buffer(v.drill / 2)
         for layer in v.layers:
+            if layer in layers:
+                holes[layer].append(bore)
             if (v.net, layer) in keys:
-                c = Point(v.x, v.y)
-                add((v.net, layer), c.buffer(v.size / 2).difference(c.buffer(v.drill / 2)))
+                add((v.net, layer), c.buffer(v.size / 2))
     for f in board.footprints:
         for p in f.pads:
+            slot = hole_shape(p)
+            if slot is not None:
+                hole = place_geom(slot, f.x, f.y, f.rot, f.side)
+                for layer in layers:
+                    holes[layer].append(hole)
+            if p.kind == "np_thru_hole":
+                continue
             for layer in p.layers:
                 if (p.net, layer) in keys:
                     add((p.net, layer), pad_poly(f, p, layer))
-    return {key: STRtree(gs) for key, gs in metal.items()}, errors
+    return ({key: STRtree(gs) for key, gs in metal.items()},
+            {layer: STRtree(gs) for layer, gs in holes.items()}, errors)
 
 
-def _land(tree, g, offsets):
+_cache = ContextVar("land_sampling", default=None)
+
+
+@contextmanager
+def reuse_entries():
+    """Keep exact local exit samples only during a family of related proposals."""
+    if _cache.get() is not None:
+        yield
+        return
+    sampler = lru_cache(maxsize=512)(_sample)
+    token = _cache.set(sampler)
+    try:
+        yield
+    finally:
+        _cache.reset(token)
+        sampler.cache_clear()
+
+
+def _land(tree, g, offsets, holes=None):
     # Clip before tracing connectivity. A separate arm whose only connection
     # is outside the measurement contour must not count as an extra exit.
-    indexes = tree.query(g.buffer(offsets[-1]))
-    local = tree.geometries.take(indexes)
-    widths, attachments = [], []
+    outer = g.buffer(offsets[-1] + _EPS)
+    local = tree.geometries.take(tree.query(outer))
+    drills = () if holes is None else tuple(
+        holes.geometries.take(holes.query(outer, predicate="intersects")))
+    sampler = _cache.get()
+    if sampler is None:
+        samples = _sample(g, offsets, local, drills, None)
+    else:
+        # Same net name or reference is insufficient. A barrel, changed
+        # polygon, different precision or any altered track must miss.
+        precision = (get_precision(g), *get_precision(local), *get_precision(drills))
+        samples = sampler(g, tuple(offsets), tuple(local), drills, precision)
+    widths = [v for v, _ in samples]
+    attachments = [TS.attachment(zone="solid", zone_name="full copper enclosure")
+                   if solid else TS.attachment(tracks=1, track_w_mm=v) for v, solid in samples]
+    return widths, attachments
+
+
+def _sample(g, offsets, local, drills, precision):
+    """Return immutable readings. Process conditions are applied by the caller."""
+    result = []
+    cut = union_all(drills) if drills else None
     for d in offsets:
         window = g.buffer(d)
         # Keep the measurement line strictly inside the clipping window. GEOS
         # may lose coincident arcs if the same boundary is used for both.
         clip = g.buffer(d + _EPS)
         pieces = union_all([p.intersection(clip) for p in local])
+        if cut is not None:
+            pieces = pieces.difference(cut)
         connected = [p for p in get_parts(pieces) if p.area and p.intersection(g).area > 0]
         ring = window.boundary
         width = sum(p.intersection(ring).length for p in connected)
         if not math.isfinite(width) or width <= _EPS:
             raise ValueError("no resolved copper exit")
-        widths.append(round(width, 6))
-        if width >= ring.length - _EPS:
-            attachments.append(TS.attachment(zone="solid", zone_name="full copper enclosure"))
-        else:
-            attachments.append(TS.attachment(tracks=1, track_w_mm=widths[-1]))
-    return widths, attachments
+        result.append((round(width, 6), width >= ring.length - _EPS))
+    return tuple(result)
 
 
 def screen(board, fills=None, *, refs=None, sizes=PB.SIZES, operating=None):
@@ -105,7 +161,7 @@ def screen(board, fills=None, *, refs=None, sizes=PB.SIZES, operating=None):
     requested = None if refs is None else ({refs} if isinstance(refs, str) else set(refs))
     parts = [part for part in PB._parts(board, sizes) if requested is None or part[0].ref in requested]
     keys = {(p.net, layer) for _, lands, *_ in parts for p, _, layer in lands if p.net}
-    trees, errors = _index(board, fills, keys)
+    trees, holes, errors = _index(board, fills, keys)
     rows, missing = [], []
     for fp, lands, size, kind, _, _ in parts:
         try:
@@ -125,7 +181,7 @@ def screen(board, fills=None, *, refs=None, sizes=PB.SIZES, operating=None):
                         z.net == p.net and layer in z.layers and z.outline.distance(g) <= offsets[-1]
                         for z in board.zones):
                     raise ValueError(f"missing refill of {p.net} on {layer}")
-                widths, records = _land(trees[key], g, offsets)
+                widths, records = _land(trees[key], g, offsets, holes.get(layer))
                 samples.append(records)
                 pads.append(dict(number=p.number, net=p.net, layer=layer, exits_mm=widths))
             part = dict(size=size, kind=kind, pad_w=w, pad_l=length)
