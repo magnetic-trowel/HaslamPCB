@@ -86,3 +86,5 @@ python fin12.py pairs.json REVISED-FIN ORIGINAL-FIN
 ```
 
 The pair file records board, seed, arm, original and resulting IDs, file hashes and source manifest digest. For supplemental edits the ordinary request still applies to the original routed board. The pair file names the revised parent for attribution.
+
+For portable CAD handoff, the saved numeric request is passed by filename with its SHA-256 digest. This avoids process argument limits on large contour polygons. The bridge checks the bytes once, then uses the local CAD editor’s existing duplicate-key rejection and application function. Never retry a rejected CAD application. The only migration in the held campaign applied the existing request after an operating-system refusal before the editor launched. Keep that launch record alongside the file-transport receipt.

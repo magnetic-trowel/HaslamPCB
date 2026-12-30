@@ -6,7 +6,6 @@ from pathlib import Path
 import os
 import time
 
-from advice8 import short
 from experiment9 import PCB, execute, files, native, read, restore, save, sha
 from fidelity import gate9
 from routed12 import answer, checked, prompt, schedule
@@ -57,8 +56,9 @@ def realize(base,row,d,edit,*,report=None,pick=None):
                 shutil.copyfile((d/"stage"/PCB).with_suffix(ext),pcb.with_suffix(ext))
         else:
             restore(base/PCB,pcb)
-            cmd = [os.environ["HASLAM_KICAD_PYTHON"],os.getenv("R12_CAD",CAD),
-                   base/PCB,pcb,short(edit)]
+            bridge=Path(__file__).resolve().with_name("cadfile12.py")
+            cmd = [os.environ["HASLAM_KICAD_PYTHON"],bridge,os.getenv("R12_CAD",CAD),
+                   base/PCB,pcb,d/"request.json",evidence["edit_sha256"]]
             run=execute(d,"apply",cmd)
             if run["exit"] or not pcb.is_file():
                 raise ValueError("editor refused geometry")

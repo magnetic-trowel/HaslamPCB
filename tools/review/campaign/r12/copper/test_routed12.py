@@ -114,3 +114,29 @@ def test_independent_batches_and_duplicate_board_input(tmp_path,monkeypatch):
     with pytest.raises(ValueError,match="different registered batch"):
         handoff12.join(tmp_path/"invalid",[(roots[0][0],"0"*64)])
     assert not (tmp_path/"invalid").exists()
+
+
+def test_oversized_geometry_transport_and_digest(tmp_path):
+    from types import SimpleNamespace
+    from cadfile12 import apply
+    from experiment9 import sha
+    p=tmp_path/"request.json"
+    data=dict(geometry=dict(tracks=[dict(net="P",layer="F.Cu",width=.5,start=[i,2.],
+               end=[i+1,2.]) for i in range(2400)]))
+    save(p,data)
+    assert p.stat().st_size>131072
+    digest=sha(p)
+    calls=[]
+    def unique(pairs):
+        if len(pairs)!=len(dict(pairs)):
+            raise ValueError("duplicate")
+        return dict(pairs)
+    editor=SimpleNamespace(unique=unique,edit=lambda *args:calls.append(args))
+    apply("a","b",p,digest,editor)
+    assert calls==[("a","b",data)]
+    p.write_text('{"geometry":{},"geometry":{}}')
+    with pytest.raises(ValueError,match="changed"):
+        apply("a","b",p,digest,editor)
+    with pytest.raises(ValueError,match="duplicate"):
+        apply("a","b",p,sha(p),editor)
+    assert len(calls)==1
