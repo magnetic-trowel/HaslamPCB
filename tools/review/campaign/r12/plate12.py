@@ -119,7 +119,7 @@ if __name__=="__main__":
     for k in ("first","second"):
         p.add_argument(k,choices=LABELS)
     p.add_argument("output",type=Path)
-    p.add_argument("--scope",choices=["nominal","paired","nominated"],default="nominal")
+    p.add_argument("--scope",choices=["nominal","paired","nominated","all"],default="nominal")
     args=p.parse_args()
     plate=illustration(args.root,args.group,args.board,args.seed,args.first,args.second,args.scope)
     with args.output.open("xb") as f:

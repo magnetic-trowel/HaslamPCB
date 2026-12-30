@@ -12,7 +12,7 @@ uses no model call or assumed switching waveform.
 On 30 December at 11:15 UTC, fix the screen for this diagnostic at
 wheel SHA-256 `d98e1692542f005028636a5c14ca4a3483d10be2bfe45987275ea7b25f14a417`.
 The treatment has no access to the independent electric columns.
-The signed decision list contains 126 scheduled comparisons. Its
+The frozen decision list contains 126 scheduled comparisons. Its
 SHA-256 is `4babd7ddd6d9f0ba243348743794de717d7a7360cd2967da70d28c56e38ddb69`.
 Use [the placement sources](sources.json) and [the independent drawing
 sources](pencil_sources.json) with the exact same source, reference and
@@ -35,7 +35,9 @@ unseen end-to-end advantage for a new policy.
    separately from examiner work.
 3. Match against both independent field representations using the
    preregistered primary supports first. A topology-only common ladder
-   for nominees is a separate diagnostic. For source, victim, reference
+   for nominees is a separate diagnostic. Use the additional whole-panel
+   common ladder separately to include eligible inputs that no editor
+   ultimately selected. A missing probe remains missing at each support. For source, victim, reference
    and exterior charge, require sign agreement and strict separation
    of sampled intervals. Count overlaps, unavailable polarities,
    invalidities, grid reversals and absent supports. Include actual
@@ -55,3 +57,17 @@ per-million criterion failed. The regression now checks the direction
 and the calculable fourth-moment bound of the truncation for all three
 quantities, plus agreement with the intended approximate inverse. This
 bounds the kernel step on that test, not the error on arbitrary PCBs.
+
+## Follow-up after numerical review, 11:32 UTC
+
+Repeat the diagnostic without changing any inputs using wheel SHA-256
+`7040dbdd52579016ed356fb813f3679e2ba22bde9da6fac9434b1b0564a98829`.
+A constructed case in the independent review translated a small driving
+pad, a receiving pad and a ground pad 95.5 mm on a homogeneous slab.
+In 0.10.8 an extra ground tile on each copy counted as refinement and
+the victim intervals could separate by about 9%. This cannot reflect a
+physical change in the model. Version 0.10.9 requires actual refinement
+of every named net per copy, with one bounded geometry-based retry.
+All three intervals on the translation problem now overlap. A distant
+unresolvable electrode withholds the comparison. The replay is a
+sensitivity test of the same post hoc sample.

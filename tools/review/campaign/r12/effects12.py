@@ -158,7 +158,7 @@ def report(study,primary,secondary,pins,parents,out,*,partial=False):
         if left!=arms[0] and right not in (arms[-1],"control","native","unaided"):
             continue
         summaries=result[left+"-"+right]={}
-        for scope in ("nominal","paired" if right=="human" else "nominated"):
+        for scope in (("nominal","paired") if right=="human" else ("nominal","nominated","all")):
             records=[]
             for ident,choices in sorted(games.items()):
                 a,b=choices.get(left),choices.get(right)

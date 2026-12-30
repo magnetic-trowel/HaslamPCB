@@ -24,7 +24,8 @@ def test_reject_unknown_or_ambiguous_scenarios():
             charge.validate(invalid)
     for change in (dict(victims=["V"]),dict(victims="GND"),dict(reference=[""]),
                    dict(victims=["F"],reference=["F"]),dict(victims=["F","F"]),dict(reference=False),
-                   dict(dv_dt_V_s=float("nan")),dict(dv_dt_V_s=0),dict(dv_dt_V_s=True),dict(hz=1)):
+                   dict(dv_dt_V_s=10**400),dict(dv_dt_V_s=float("nan")),
+                   dict(dv_dt_V_s=0),dict(dv_dt_V_s=True),dict(hz=1)):
         with pytest.raises(ValueError):
             charge.validate({"sources":[dict(net="V",**change)]})
 
@@ -109,3 +110,42 @@ def test_both_geometries_and_registration_depend_on_union_only():
         assert h==pitch and c==centre
         np.testing.assert_array_equal(raw[0],rev[1])
         np.testing.assert_array_equal(raw[1],rev[0])
+
+
+def test_translation_cannot_earn_a_win_from_a_new_ground_tile(monkeypatch):
+    def floor(dx):
+        return [(1,0.,sh.box(dx,0,dx+.5,.5)),(-1,0.,sh.box(dx+1.8,.35,dx+2.2,.75)),
+                (0,0.,sh.box(dx+.65,1.15,dx+.85,1.35))]
+    monkeypatch.setattr(electric,"_faces",lambda dx,*args:(floor(dx),1.6,4.2))
+    result=charge.evaluate([0.,95.5],{"net":"V","victims":["S"]},False)
+    for side in ("before","after"):
+        x,y=[z[side] for z in result["levels"]]
+        assert y["driven_panels"]>x["driven_panels"]
+        assert y["clamped_panels"]["S"]>x["clamped_panels"]["S"]
+    assert all(x["direction"]=="overlap" for x in result["axes"].values())
+
+
+def test_far_receiver_needs_its_own_grid_evidence():
+    faces=[(1,0.,sh.box(0,0,1,1)),(-1,0.,sh.box(48,0,49,1))]
+    c,d=charge._common([faces],False)
+    assert np.count_nonzero(c[2][0][:,4]==-1)<np.count_nonzero(d[2][0][:,4]==-1)
+    faces[1]=(-1,0.,sh.box(48.0001,.0001,48.0002,.0002))
+    with pytest.raises(ValueError,match="every named electrode"):
+        charge._common([faces],False)
+
+
+def test_independent_snapshots_still_need_a_refill_check(tmp_path):
+    from haslam.review.summary import digest
+    spec={"sources":[{"net":"V"}]}
+    base=pad("J1",0)+pad("J2",11)+'''
+        (zone (net "V") (layer "F.Cu")
+          (polygon (pts (xy 0 -2)(xy 11 -2)(xy 11 2)(xy 0 2)))
+          (filled_polygon (layer "F.Cu") (pts (xy 0 -.5)(xy 11 -.5)(xy 11 .5)(xy 0 .5))))'''
+    first=Snapshot(pcb(tmp_path,base,"old"))
+    new=Snapshot(pcb(tmp_path,base+track(1,10,.2,.65,net="other"),"new"))
+    assert "refill_required" in charge.run(new,spec,before=first)["holds"]["after"]
+    checked=new.with_refill(dict(board_sha256=new.saved.board_sha256,
+        fill_inputs_sha256=digest(new.saved.inputs),refilled=True,producer="test"))
+    result=charge.run(checked,spec,before=first)
+    assert "after" not in result["holds"]
+    assert result["refill_evidence"]["after"]["producer"]=="test"

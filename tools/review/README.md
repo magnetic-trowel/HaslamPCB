@@ -11,7 +11,7 @@ coupling, routing, fill and assembly on the real copy. The package
 requires no account, network, benchmark corpus, editor or model server.
 Use a native host for the final connectivity and DRC checks.
 
-Version 0.10.8 adds a [one-volt electric pickup check](../../plugins/haslam/skills/review-pcb/references/charge.md).
+Version 0.10.9 requires individual electrode refinement in the [one-volt electric pickup check](../../plugins/haslam/skills/review-pcb/references/charge.md).
 Run `--charge sources.json` on saved copper. Pass `--before` for common
 tiles and `--refine` to vary registration. No invented waveform is
 needed. This screen has no effect on nomination or design-rule gates.
@@ -169,7 +169,7 @@ rule vocabularies and CLI in a Python zipapp. No HaslamPCB installation,
 KiCad, network access or environment change is needed for local review.
 
 ```sh
-python tools/review/pack_review.py --skill dist/haslam_review-0.10.8-py3-none-any.whl review-pcb.zip
+python tools/review/pack_review.py --skill dist/haslam_review-0.10.9-py3-none-any.whl review-pcb.zip
 python -m zipfile -e review-pcb.zip skills
 python -I skills/review-pcb/scripts/haslam-review.pyz --help
 ```

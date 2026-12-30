@@ -119,7 +119,7 @@ def assess(root,referee):
         binding[name]=sha(f)
         primary[name]={(r["job"],r["seed"]):r for r in group["records"]}
     result={}
-    for scope in ("nominal","nominated"):
+    for scope in ("nominal","nominated","all"):
         details=[]
         for t in tests:
             if t["status"]!="test":

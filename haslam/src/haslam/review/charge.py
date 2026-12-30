@@ -7,6 +7,7 @@ optionally the conductors that could pick up its field.
 """
 from math import isfinite, sqrt
 from statistics import median
+from sys import float_info
 
 import numpy as np
 import shapely as sh
@@ -34,7 +35,7 @@ def validate(request):
         seen.add(v["net"])
         if "dv_dt_V_s" in v:
             rate=v["dv_dt_V_s"]
-            if type(rate) not in (int,float) or not isfinite(rate) or rate<=0:
+            if type(rate) not in (int,float) or rate<=0 or not rate<=float_info.max:
                 raise ValueError("supply a positive slew magnitude in V/s or omit dv_dt_V_s")
     return request["sources"]
 
@@ -53,15 +54,25 @@ def issues(snapshot):
     return sorted(set(holds))
 
 
-def _common(sets,shift):
+def _common(sets,shift,*,focus=frozenset()):
     """Keep registration identical across copies, including moved source edges."""
     target=sh.union_all([g for faces in sets for code,_,g in faces if code==1])
     if not target.area:
         raise ValueError("no driven copper")
-    sh.prepare(target)
     x0,y0,x1,y1=target.bounds
     centre=np.array([(x0+x1)/2,(y0+y1)/2])
     step=max(sqrt(target.area)/18,max(x1-x0,y1-y0)/96)
+    # A comparison can move the driven pad across most of a board.
+    # A long empty gap is not part of either local source scale.
+    if 1 in focus:
+        def local_step(faces):
+            copper=sh.union_all([g for code,_,g in faces if code==1])
+            a,b,c,d=copper.bounds
+            return max(sqrt(copper.area)/18,max(c-a,d-b)/96)
+        step=min(map(local_step,sets))
+    if focus:
+        target=sh.union_all([target,*[g for faces in sets for code,_,g in faces if code in focus]])
+    sh.prepare(target)
     for faces in sets:
         for _,_,g in faces:
             sh.prepare(g)
@@ -93,9 +104,18 @@ def _common(sets,shift):
                 continue
             break
         else:
-            for initial,refined in zip(levels[0][2],levels[1][2]):
-                if len(initial)>=len(refined):
-                    raise ValueError("no distinct finer charge mesh")
+            # Count by role on each copy. A new ground cell alone says
+            # nothing about resolution of a small emitter or receiver.
+            missing=set()
+            for initial,refined in zip(levels[0][2],levels[1][2],strict=True):
+                missing.update(k for k in set(initial[:,4]) if k and
+                               np.count_nonzero(initial[:,4]==k)>=np.count_nonzero(refined[:,4]==k))
+            if missing:
+                if not focus:
+                    # One geometry-only retry, shared and independent of
+                    # the measured direction. Never enlarge the solve.
+                    return _common(sets,shift,focus=missing)
+                raise ValueError("no distinct finer charge mesh on every named electrode")
             return levels
         step*=1.25
     raise ValueError("common conductors exceed the dense panel budget")
@@ -136,7 +156,8 @@ def _column(panels,depth,er,receivers,refs):
         if refs:
             values["reference_pF"]=[sum(values["reference_pF"])]
     return dict(values=values,invalid_sign=held,panels=len(panels),residual_V=residual,
-                driven_panels=int((codes==1).sum()))
+                driven_panels=int((codes==1).sum()),
+                clamped_panels={n:int(m.sum()) for n,m in zip(receivers+refs,masks,strict=True)})
 
 
 def limits(values):
@@ -215,6 +236,13 @@ def run(after,request,*,before=None,shift=False):
             doc["holds"]["identity"]=["different electrical design, rules, outline or stack"]
     for key,s in zip(("before","after")[-len(copies):],copies):
         found=issues(s)
+        evidence=getattr(s,"refill_evidence",None)
+        if evidence:
+            doc.setdefault("refill_evidence",{})[key]=evidence
+        elif before and key=="after" and "refill_required" not in found:
+            # Library callers may have loaded the copies separately.
+            if any(r.status=="refill_required" for r in s.saved.compared_to(before.saved).layers):
+                found.append("refill_required")
         if found:
             doc["holds"][key]=found
     if doc["holds"]:

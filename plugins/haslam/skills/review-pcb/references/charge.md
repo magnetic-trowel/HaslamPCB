@@ -45,7 +45,13 @@ For each source inspect `tests[net].axes`.
 | `clamped_A/name` | Optional current into an ideal clamp, before receiver impedance |
 
 The ranges span two nested grids and reciprocal victim tests. `--refine`
-adds a half-cell translation of the finer grid. Direction requires
+adds a half-cell translation of the finer grid. Each named source,
+victim and reference must gain panels between the centered grids on
+each copy. If an electrode misses the first refinement, the solver
+tries one local refinement within the same memory budget. If that
+fails, preserve both layouts. Inspect `driven_panels`, `clamped_panels`
+and the editor provenance in `refill_evidence` when present. The
+editor's attestation is an external assertion. Direction requires
 nonoverlapping ranges across these samples. Read `levels` for actual
 pitch, panel count and residual. Numerical agreement across these
 samples cannot bound modeling error. Keep both choices if changes

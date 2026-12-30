@@ -257,3 +257,37 @@ on the pairs that actually pass, including the user cost of those gains.
 Check the alternative parents, holds and human reference under their
 original gates. Keep the thermal support investigation and diagnostics
 separate from the preregistered results.
+
+## 11:33 UTC, goal check
+
+The task is to help the same LLM produce better real layouts. A clean
+drawing or a faster suggestion alone is insufficient. The shared
+experiments retained clean fallback copies at the same rate in all four
+arms. Six of seven changed deterministic edits with independent matched
+finite-volume evidence reduce copper loss. The seventh overlaps. This is
+useful assistance, though few edits clear the full set of field checks.
+
+**Most important missing decision.** A small latch is a useful counterexample
+to optimization on one axis. An independent first-time user of the skill
+reported 1.871 to 0.546 mW, a 7.9% increase in gate coupling and two
+new land warnings. The independent field solver also finds lower loss and
+higher gate charge. The reader used 14 tool invocations including a failed
+attempt to read a simple before-and-after report as a portfolio. Model
+billing for that user is unavailable. This is a workflow probe on known
+data, outside the scored trial.
+
+**Allocation and evidence.** Keep the field examiner running, especially
+on large boards, unresolved contacts and human references. Split off an
+adversarial numerical review and a first-use test. The numerical reviewer
+constructed a spurious improvement by rigidly translating three electrodes.
+Only a ground tile had split. The correction requires panel growth on
+every named electrode on both copies. It passes the translation, distant
+electrode and stale-pour regressions. Replay the 45 distinct comparisons
+on the original and corrected releases separately.
+
+**Next test.** Make the paired command present the matched physical ranges,
+charge, land changes, conditions and holds together with no default
+recommendation. Test a fresh offline reader without telling them the
+expected direction. Check the cost and whether they preserve the competing
+choices. Continue the fixed evaluation, keeping all new findings out of
+its saved decisions.
