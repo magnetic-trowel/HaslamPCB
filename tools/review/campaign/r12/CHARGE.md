@@ -1,0 +1,57 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# Electric pickup without a waveform
+
+A clean revision can consume less copper power but push more charge into
+a gate. When a designer cannot supply real edges, the cheapest useful
+question may be about source and victim identity. The [standalone
+test](../../../../plugins/haslam/skills/review-pcb/references/charge.md)
+uses no model call or assumed switching waveform.
+
+## Additional test specified after the primary decisions
+
+On 30 December at 11:15 UTC, fix the screen for this diagnostic at
+wheel SHA-256 `d98e1692542f005028636a5c14ca4a3483d10be2bfe45987275ea7b25f14a417`.
+The treatment has no access to the independent electric columns.
+The signed decision list contains 126 scheduled comparisons. Its
+SHA-256 is `4babd7ddd6d9f0ba243348743794de717d7a7360cd2967da70d28c56e38ddb69`.
+Use [the placement sources](sources.json) and [the independent drawing
+sources](pencil_sources.json) with the exact same source, reference and
+victim roles. The latch, relay and servo boards informed development,
+including an inspection of their independent outcomes. Report them
+separately in this test. Native outcomes and nominations are already
+known throughout the campaign. This extension cannot establish an
+unseen end-to-end advantage for a new policy.
+
+1. Compare the two actual submissions for placement (R12 versus
+   unaided), direct drawing (assisted versus native), and each editor
+   against its own common parent. Require two different, eligible
+   artifacts. Preserve counts of holds, empty submissions and unchanged
+   copper. Do not select by either model's scores.
+2. Check the exact project files and independent receipts. Issue a
+   local refill assertion only from a qualifying, rerun native check
+   with stable filled copper. Run the installed wheel on the saved
+   pair. Use one thread, common registered cells, two pitches, and
+   a translated fine lattice. Include the installed application costs
+   separately from examiner work.
+3. Match against both independent field representations using the
+   preregistered primary supports first. A topology-only common ladder
+   for nominees is a separate diagnostic. For source, victim, reference
+   and exterior charge, require sign agreement and strict separation
+   of sampled intervals. Count overlaps, unavailable polarities,
+   invalidities, grid reversals and absent supports. Include actual
+   errors where both methods give a value. A thermal hold alone does
+   not disable the independent charge measurement. Keep it a hold
+   for the whole-board decision.
+4. Never infer lower EMI, receiver voltage or leakage current solely
+   from a change in charge. Retain both clean choices on a tradeoff.
+
+The panel kernel also has an analytic test. For two equal-area Gaussian
+patches in vacuum, the potential matrix has equal diagonals and a
+closed-form axial interaction. The reference uses the scaled complementary
+error function. The far branch of the portable kernel keeps only the
+second moment. In the 2 mm separation test the source estimate was
+0.02208303 pF against 0.02208330 pF analytically. A provisional one-part-
+per-million criterion failed. The regression now checks the direction
+and the calculable fourth-moment bound of the truncation for all three
+quantities, plus agreement with the intended approximate inverse. This
+bounds the kernel step on that test, not the error on arbitrary PCBs.
