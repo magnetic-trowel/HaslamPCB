@@ -44,27 +44,37 @@ def illustration(root,group,board,seed,first,second,scope):
         items=sorted(key for key in values if key==k or key.startswith(k+"/"))
         if not items:
             return
-        key=items[0]
-        axis,verdict,a,b=values[key]
-        if model not in a or model not in b or verdict=="unavailable":
-            return
-        if len(items)>1:
-            title+=" · "+key[len(k)+1:]
-        def fmt(v):
-            return f'{factor*v[model]["median"]:.4g}'
-        data.append((title,fmt(b),fmt(a),verdict))
+        for key in items:
+            axis,verdict,a,b=values[key]
+            name=title
+            if len(items)>1:
+                name+=" · "+key[len(k)+1:]
+            if model not in a or model not in b or verdict=="unavailable":
+                data.append((name,"—","—","unavailable"))
+                continue
+            def fmt(v):
+                return f'{factor*v[model]["median"]:.4g}'
+            data.append((name,fmt(b),fmt(a),verdict))
     add("Copper loss    mW  ·  PEEC","dc_W","peec",1e3)
     add("Copper loss    mW  ·  finite volume","dc_W","wall",1e3)
     add("Current density    A/mm²  ·  RMS","concentration_A_mm2","peec",1.)
+    add("Peak density    A/mm²  ·  mesh sample","copper/maximum_A_mm2","peec",1.)
     add("Peak drop    mV","max_drop_V","peec",1.e3)
+    add("Sense error    mV  ·  magnitude","sense_V","peec",1.e3)
+    add("Peak via current    A","copper/via_peak_A","peec",1.)
+    add("Peak via current density    A/mm²","copper/via_peak_A_mm2","peec",1.)
     add("Via loss    µW","copper/via_W","peec",1.e6)
     add("Loop inductance    nH","loop_H","peec",1.e9)
+    add("Loop area    mm²","loop_area_mm2","peec",1.)
     add("Mutual inductance    pH  ·  magnitude","copper_mutual_H","peec",1.e12)
     add("Shared resistance    µΩ","shared_ohm","peec",1.e6)
+    add("Drive capacitance    fF  ·  coverage","source_F","coverage",1.e15)
     add("Receiver coupling    fF  ·  coverage","victim_F","coverage",1.e15)
     add("Exterior charge per volt    fF","world_F","coverage",1.e15)
     add("Board rise    K  ·  primary","thermal_rise_K","steady",1.)
     add("Board rise    K  ·  supplemental","cut_cell_K","area",1.)
+    if "thermal_rise_K" not in values:
+        data.append(("Board rise    K  ·  primary","—","—","unavailable"))
     width,height=1632,1150+len(data)*58
     canvas=Image.new("RGB",(width,height),"#f2f6f6")
     pen=ImageDraw.Draw(canvas)
@@ -82,6 +92,10 @@ def illustration(root,group,board,seed,first,second,scope):
     fields="primary" if state["complete"]!="held" and scope=="nominal" else "supplemental"
     text(44,76,board.title()+"   /   "+LABELS[first]+" and "+LABELS[second],47,bold=True)
     grids=old["measurements"][scope]["probe_mm"]
+    if "human" in (first,second):
+        fields="as-saved human"
+    elif state["evidence"]=="electrical-only":
+        fields="electrical only"
     text(46,151,f'Seed {seed}    ·    {grids[0]:g} and {grids[1]:g} mm field grids    ·    {fields} evidence    ·    Saved geometry',25)
     with TemporaryDirectory() as tmp:
         for i,(role,record) in enumerate(((first,old),(second,new))):
@@ -97,17 +111,20 @@ def illustration(root,group,board,seed,first,second,scope):
             pen.rounded_rectangle((x,215,x+757,817),16,fill="#0b1926")
             canvas.paste(photo,(x+(757-photo.width)//2,215+(602-photo.height)//2))
             count=sum(v["via"] for v in record["inventory"].values())
-            text(x,834,LABELS[role]+f'    ·    {count} vias',30,bold=True,color=teal)
+            area=sum(v["plan_area_mm2"] for v in record["inventory"].values())
+            text(x,834,LABELS[role]+f'   ·   {count} vias   ·   {area:.4g} mm² copper',27,
+                 bold=True,color=teal,maxlen=751)
     text(46,890,"Orange front     ·     Cyan back     ·     Gold pads     ·     Purple inner copper where present",23,color="#426069")
     for x,v in zip((52,790,1050,1324),("Probe",LABELS[first],LABELS[second],"Right vs left")):
         text(x,955,v,24,bold=True,maxlen=250)
+    ink={"higher":"#a34616","lower":teal,"reversal":"#a34616"}
     for i,row in enumerate(data):
         y=1004+i*58
         if i%2==0:
             pen.rectangle((44,y-8,1587,y+48),fill="#ffffff")
         for column,(x,v) in enumerate(zip((52,790,1050,1324),row)):
             text(x,y,v,27,bold=column==3,maxlen=717 if not column else 239,
-                 color=teal if column==3 else "#12303a")
+                 color=ink.get(v,"#526879") if column==3 else "#12303a")
     text(46,height-122,"Medians under the declared test loads. Directions require separation across like models. Overlap is unresolved.",23)
     text(46,height-80,"Supplemental heat uses cut cells. Charge is a field proxy. No product or emissions qualification.",23)
     return canvas
