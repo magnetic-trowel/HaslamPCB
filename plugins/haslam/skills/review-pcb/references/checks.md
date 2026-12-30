@@ -123,10 +123,31 @@ the manifest and the axes the user wants minimized in magnitude.
 ```
 
 Use rise_K only with matched cooling. Optional loop axes include
-drive_area_mm2, drive_resistance_ohm, mutual_nH, shared_ohm, magnetic_V
+drive_area_mm2, drive_copper_nH, drive_resistance_ohm, mutual_nH, shared_ohm, magnetic_V
 and shared_V. Return checks support uncovered_mm. A variant with an empty
 dominated_by list remains a candidate within its group. Mesh samples do
 not bound model error. Retain benefits and costs outside the chosen axes.
+
+### Drive copper inductance
+
+`drive_copper_nH` estimates the driven path's own partial inductance.
+It uses DC sheet currents and signed finite-length barrel sections.
+The via contribution `drive_barrel_nH` is already included. Unlike
+`copper_partial_nH`, which measures transfer to a receiver, this
+quantity can be requested with the drive alone. Never add the two.
+
+Verify the drive and return pads, layer contacts and component closures.
+With `--refine`, the finer result can include `drive_copper_limit_nH`,
+a zero-pitch sensitivity using twice the fine estimate less the coarse
+one. The comparison spans both actual solves, any summation uncertainty
+and this sensitivity. An invalid extrapolation holds the axis. An
+overlap is unresolved. The estimate excludes package paths, internal
+electrodes and frequency-dependent redistribution. Do not convert it
+directly into a switching spike or an EMI prediction.
+
+If loss falls but inductance rises, test another return entry or a
+paired layer transition on a copy. Keep the rest of the route fixed
+where possible and recheck both the affected and nearby conductors.
 
 ## DC contact sensitivity
 

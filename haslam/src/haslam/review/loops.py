@@ -164,7 +164,7 @@ def bypass_sensitivity(snapshot, legs, rows, volts, pitch):
     return result
 
 
-def _loop(snapshot, legs, pitch, contact_layers=None, *, ac=False, passive=None, conductors=None):
+def _loop(snapshot, legs, pitch, contact_layers=None, *, ac=False, passive=None, conductors=None, barrels=None):
     if not isinstance(legs, list) or not legs:
         raise ValueError("expected ordered [net, source pad, sink pad] legs")
     rows, voltages, contacts, parts = [], {}, [], []
@@ -199,6 +199,8 @@ def _loop(snapshot, legs, pitch, contact_layers=None, *, ac=False, passive=None,
         parts.append(response["moments"].real)
         if conductors is not None and "conductor_support" in response:
             conductors.append(response["moments"].real[response["conductor_support"]])
+            if barrels is not None:
+                barrels.extend(response.get("barrel_segments", ()))
         if ac:
             assemblies.append((a, response["projection"]))
         voltages[net] = response["pad_V"]
@@ -246,7 +248,8 @@ def _loop(snapshot, legs, pitch, contact_layers=None, *, ac=False, passive=None,
 def _magnetic(a, b, pitch):
     """Compute one signed transfer in its own copper-relative patch frame."""
     origin = np.minimum(a[0].min(axis=0), b[0].min(axis=0))
-    patches = [compress(xyz, flow, pitch, origin) for xyz, flow in (a, b)]
+    first = compress(*a, pitch, origin)
+    patches = [first, first if a is b else compress(*b, pitch, origin)]
     counts = [len(p[0]) for p in patches]
     radius = pitch*.45
     if math.prod(counts)>100_000_000:
@@ -254,6 +257,75 @@ def _magnetic(a, b, pitch):
         m, method = solve(*patches, radius)
         return m, counts, method
     return mutual(*patches, radius).real, counts, {}
+
+
+def _barrel_energy(segments):
+    """Finite parallel barrel sections, including signed outgoing/return pairs.
+
+    Entries contain x, y, top z, length and mean wall radius in mm,
+    followed by signed unit-drive current. Use the same thin-wall
+    geometric mean as physics.barrel, with no dense matrix or mesh pitch.
+    """
+    from haslam.physics.kernels import m_par
+
+    def terms():
+        for i, (x, y, z, length, radius, current) in enumerate(segments):
+            if not (length > 0 and radius > 0 and all(
+                    math.isfinite(v) for v in (x, y, z, length, radius, current))):
+                raise ValueError("invalid barrel geometry or current")
+            yield current**2 * m_par(length, length, 0., radius)
+            for j in range(i):
+                a, b, c, other_length, other_radius, other = segments[j]
+                d = math.hypot(x-a, y-b)
+                # Consecutive layer sections of one wall share a radius.
+                if not d and radius != other_radius:
+                    raise ValueError("ambiguous coincident barrel radii")
+                yield 2*current*other*m_par(length, other_length, c-z, d or radius)
+
+    return math.fsum(terms())
+
+
+def _drive_copper(out, source, pitch, barrels=()):
+    """Unit-current magnetic energy on the drive's actual copper only.
+
+    This is a quasi-static partial inductance. The regularized Green
+    function must have positive energy. Do not turn an invalid estimate
+    into a zero or let it hide a usable resistance measurement.
+    """
+    if not source or len(source) != len(out["drive"]["legs"]):
+        out["drive_copper_error"] = "missing conductor current support"
+        return
+    m = np.vstack(source)
+    if not len(m) or not np.any(m[:, 3:]) or not np.isfinite(m).all():
+        out["drive_copper_error"] = "no finite conductor current"
+        return
+    # Isotropic Neumann kernel. Sheet and vertical vectors are
+    # orthogonal. A point barrel would have self energy proportional
+    # to length squared divided by pitch and cannot converge.
+    vertical = m[:, 5] != 0
+    m = m[~vertical]
+    try:
+        if np.count_nonzero(vertical) != len(barrels):
+            raise ValueError("missing finite barrel geometry")
+        barrel = _barrel_energy(barrels) if barrels else 0.
+        value, counts, method = 0., [0], {}
+        if len(m) and np.any(m[:, 3:]):
+            a = (m[:, :3], m[:, 3:])
+            value, counts, method = _magnetic(a, a, pitch)
+        value += barrel
+        err = method.get("kernel_error_nH", 0.)
+        if not (math.isfinite(value + err) and value > err >= 0.):
+            raise ValueError("nonpositive or unresolved drive magnetic energy")
+    except (ArithmeticError, ValueError) as exc:
+        out["drive_copper_error"] = str(exc)
+        return
+    out["drive_copper_nH"] = value
+    out["drive_barrel_nH"] = barrel
+    out["drive_copper_patches"] = counts[0]
+    if method:
+        out["drive_copper_summation"] = method
+    if err:
+        out.setdefault("kernel_intervals", {})["drive_copper_nH"] = [value-err, value+err]
 
 
 def _partial(out, source, receiver, pitch):
@@ -296,14 +368,15 @@ def _evaluate(snapshot, request, pitch, *, ac=False, passive=None):
                  if isinstance(leg,list) for terminal in leg[1:] if isinstance(terminal,str)}
         if contacts.keys()-known:
             raise ValueError("contact_layers names an unused terminal")
-    source = [] if "receiver" in request else None
+    source, barrels = [], []
     drive, volts, a = _loop(snapshot, request["drive"], pitch, contacts,
-                            ac=ac, passive=passive, conductors=source)
+                            ac=ac, passive=passive, conductors=source, barrels=barrels)
     out = dict(pitch_mm=pitch, drive=drive,
                drive_area_mm2=math.hypot(*drive["area_vector_mm2"]),
                drive_resistance_ohm=sum(r["resistance_ohm"] for r in drive["legs"]))
     if contacts:
         out["contact_layers"] = dict(contacts)
+    _drive_copper(out, source, pitch, barrels)
     if "receiver" not in request:
         return out
     receiver = []
@@ -328,7 +401,8 @@ def _evaluate(snapshot, request, pitch, *, ac=False, passive=None):
         out["shared_V"] = out["shared_ohm"]*request["current_A"]
     err = out.get("summation",{}).get("kernel_error_nH")
     if err:
-        uncertainty = out["kernel_intervals"] = dict(mutual_nH=[m-err,m+err])
+        uncertainty = out.setdefault("kernel_intervals", {})
+        uncertainty["mutual_nH"] = [m-err,m+err]
         if "magnetic_V" in out:
             uncertainty["magnetic_V"] = sorted(v*1e-9*request["di_dt_A_per_s"]
                                                for v in uncertainty["mutual_nH"])
@@ -365,6 +439,36 @@ def _one(snapshot, request, pitch, *, ac=False, passive=None):
         return dict(error=str(exc))
 
 
+def _drive_sensitivity(row, fine):
+    """Expose the first-order zero-core limit as a sensitivity, never a bound.
+
+    The regularized sheet kernel removes a local 1/r singularity over
+    a disk whose radius scales with pitch. Its area integral is linear
+    in radius to leading order. Include both actual solves in decisions.
+    """
+    key = "drive_copper_nH"
+    from .summary import mesh_stalled
+    if (key not in row or key not in fine or mesh_stalled(fine)
+            or row.get("unverified_links") or fine.get("unverified_links")
+            or not row.get("pitch_mm") or fine.get("pitch_mm") != row["pitch_mm"]/2):
+        return
+    # For a third pass, use the actual summation uncertainty on the
+    # previous level, not its extrapolation from a yet coarser pitch.
+    a, b = row[key], fine[key]
+    err = [v.get("drive_copper_summation", {}).get("kernel_error_nH", 0.) for v in (row, fine)]
+    limit = 2*b - a
+    radius = 2*err[1] + err[0]
+    if not (math.isfinite(limit + radius) and limit > radius >= 0.):
+        fine["drive_copper_raw_nH"] = fine.pop(key)
+        fine["drive_copper_error"] = "unresolved pitch projection of drive energy"
+        return
+    fine["drive_copper_limit_nH"] = limit
+    # Keep numerical kernel bounds and sensitivity to the smoothing
+    # kernel in one envelope. Every consumer retains the raw levels.
+    fine.setdefault("kernel_intervals", {})[key] = [
+        min(b-err[1], limit-radius), max(b+err[1], limit+radius)]
+
+
 def compare_meshes(row, fine):
     """Annotate a finer observation with resolution and polarity checks."""
     fine["sign_reversal"] = [k for k in ("mutual_nH", "shared_ohm")
@@ -388,6 +492,7 @@ def compare_meshes(row, fine):
         [name,b["net"]] for name in ("drive","receiver") if name in row
         for a,b in zip(row[name]["legs"],fine[name]["legs"])
         if a["mesh_sha256"]==b["mesh_sha256"] or a["sample_count"]>=b["sample_count"]]
+    _drive_sensitivity(row, fine)
 
 
 def analyze(snapshot, requests, *, pitch=.125, refine=False, ac_drives=(), passive=None):
@@ -400,7 +505,10 @@ def analyze(snapshot, requests, *, pitch=.125, refine=False, ac_drives=(), passi
         if "error" in row:
             continue
         row["model"] = ("DC current shape, straight pad-center component closures. "
-                        "copper_partial_nH uses sheet and barrel currents alone. "
+                        "drive_copper_nH estimates drive partial inductance. "
+                        "drive_copper_limit_nH is a first-order mesh sensitivity. "
+                        "The drive interval includes it and is not a guaranteed bound. "
+                        "Like copper_partial_nH it uses sheet and barrel currents alone. "
                         "It excludes ideal contact and package paths and cannot predict pickup by itself. "
                         "Regularized magnetic and shared DC transfer only. No displacement, "
                         "skin, proximity, transient redistribution or receiver loading. "

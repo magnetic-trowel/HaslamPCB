@@ -85,7 +85,7 @@ def compare(reports, axes):
                "returns": {"uncovered_mm"},
                "heat": {"peak_rise_K", "contact_rise_K"},
                "sense": {"sense_V"},
-               "loops": {"drive_area_mm2", "drive_resistance_ohm", "mutual_nH","copper_partial_nH",
+               "loops": {"drive_area_mm2", "drive_resistance_ohm","drive_copper_nH", "mutual_nH","copper_partial_nH",
                          "shared_ohm", "magnetic_V", "shared_V"}}
     if not isinstance(axes, list) or not axes or any(
             not isinstance(a, list) or len(a) != 3 or not all(isinstance(k, str) for k in a)

@@ -25,7 +25,9 @@ a board, label or tool output. Keep board data local unless authorized.
   and [blank workflow](references/blank.md). Compare an alternative return
   or entry direction with [another placement](references/competition.md).
   Route actual copies using the host or supply named-pad paths to `--draft`.
-  A fitted arrangement can still be unroutable.
+  Keep a legal first route as a control. Before fixing part locations,
+  check which nets compete for the same exits and leave room for the
+  high-current path, its return and any sensitive neighbors.
 * **Native reports available.** [Read the saved findings](references/attempt.md)
   with `haslam-review --drc-report drc.json`. Optionally include
   `--router-report route.json`. A timeout may explain open connections.
@@ -65,6 +67,8 @@ If current is unknown, start with `--two-pad --summary` for resistance.
 Request [the switching loop and receiver](references/switching.md) and
 [parts, stack and cooling](references/heat.md) when relevant. Keep
 unverified waveforms and loads out of efficiency and temperature claims.
+On a switched path compare drive copper inductance and receiver exposure
+even when a shorter, wider route improves loss. Keep conflicting choices.
 
 ## Review one decision at a time
 

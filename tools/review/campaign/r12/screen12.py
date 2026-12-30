@@ -95,7 +95,7 @@ def summarize(report):
     specs={
         "heat":[("thermal_rise_K","peak_rise_K",1)],
         "sense":[("sense_V","sense_V",1)],
-        "loops":[("loop_area_mm2","drive_area_mm2",1),("copper_mutual_H","copper_partial_nH",1.e-9),
+        "loops":[("loop_H","drive_copper_nH",1.e-9),("loop_area_mm2","drive_area_mm2",1),("copper_mutual_H","copper_partial_nH",1.e-9),
                   ("shared_ohm","shared_ohm",1)],
     }
     for group,mapping in specs.items():
@@ -112,6 +112,8 @@ def summarize(report):
                     held[name]="closure"
                     continue
                 value,error=envelope(probe,field,factor)
+                if value and target=="loop_H" and "drive_copper_limit_nH" in probe[1]:
+                    value["fine"]=probe[1]["drive_copper_limit_nH"]*factor
                 if error:
                     held[name]=error
                 else:

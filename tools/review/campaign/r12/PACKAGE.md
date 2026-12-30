@@ -19,6 +19,30 @@ A saved report handoff needs only Python. The full package ZIP contains
 the wheel and verification scripts. Neither ZIP bundles the numerical
 libraries. Authoring and release checks remain separate.
 
+## Release 0.10.14
+
+The loop review now measures drive copper partial inductance separately
+from area, mutual coupling and resistance. It integrates the vertical
+sections at their actual lengths and thin-wall radii. A requested
+refinement also tests a first-order estimate at zero sheet kernel radius.
+Use raw and projected values together. See [the new checks](../../../../plugins/haslam/skills/review-pcb/references/checks.md#drive-copper-inductance).
+
+| Artifact | Bytes | SHA-256 |
+|---|---:|---|
+| Portable skill | 847049 | `37df3e12a4dd06bfd9efb9713825f7cf3a52ba8eaf84e3a40448e95f465d348e` |
+| Offline examples, skill and wheel | 887294 | `aa6a07da3856ae904b883b3760a6d670d1f2dd663609bc928c73eb046f10d721` |
+| Wheel | 772450 | `4f93d51fe3ca4b1cd4c7d6db717af8e9563d366f4c14322d5fc933735176be18` |
+
+The focused source suite passed 995 tests and four subtests. The
+installed wheel passed eight source and 25 trial checks. The campaign
+suite passed 39 tests and the independent examiner passed 22 separately.
+The wheel and portable archive passed workflows with an empty program
+path. All 20 worked examples agreed and five saved reports were read
+without third-party imports. The skill validator and all three transfer
+digests passed. The first package check identified a fragment-only
+target mismatch in the offline index. The shipped guide links directly
+to the checks file and the complete package passed on a fresh build.
+
 ## Release 0.10.13
 
 [Refined one-volt comparisons](CHARGE.md) can now fit larger conductors

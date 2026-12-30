@@ -184,7 +184,7 @@ def present(report, *, limit=5, evidence=None):
     for kind, checks in report.get("checks", {}).items():
         prior = delta.get("previous_checks", {}).get(kind, {})
         for key, row in checks.items():
-            axes = ("uncovered_mm", "projected_mm", "drive_area_mm2", "drive_resistance_ohm", "sense_V",
+            axes = ("uncovered_mm", "projected_mm", "drive_area_mm2", "drive_resistance_ohm","drive_copper_nH", "sense_V",
                     "pulse_W", "charge_W", "switching_W", "node_pF", "peak_rise_K", "peak_board_C",
                     "mutual_nH","copper_partial_nH", "shared_ohm", "magnetic_V", "shared_V", "delta_W", "delta_V", "delta_K")
             brief = {k: row[k] for k in (*axes, "error", "reference", "unavailable", "loss_direction",

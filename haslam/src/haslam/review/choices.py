@@ -11,7 +11,7 @@ GOALS = {
     "thermal": ("board_rise_K","contact_rise_K","j_eff_A_mm2"),
     "pickup": ("magnetic_V","shared_V","mutual_nH","shared_ohm","coupled_pF"),
     "sensing": ("sense_V","contact_sense_V","shared_V"),
-    "loop": ("drive_area_mm2","drive_resistance_ohm","copper_partial_nH"),
+    "loop": ("drive_area_mm2","drive_resistance_ohm","drive_copper_nH","copper_partial_nH"),
     "routing": ("uncovered_mm","j_eff_A_mm2","max_drop_V"),
     "fabrication": ("via_count","drill_sizes","outer_imbalance_mm2"),
 }

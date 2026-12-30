@@ -23,7 +23,7 @@ def compact(report, limit=5):
     for item in summary["findings"]:
         row = {k:v for k,v in item.items() if k in {
             "id","kind","net","request","error","unavailable","warnings","drop_V","loss_W","rise_K",
-            "closure_sensitive","copper_partial_error","copper_partial_nH","mutual_nH","drive_area_mm2","drive_resistance_ohm","uncovered_mm","change","conditional",
+            "closure_sensitive","drive_copper_error","drive_copper_nH","copper_partial_error","copper_partial_nH","mutual_nH","drive_area_mm2","drive_resistance_ohm","uncovered_mm","change","conditional",
             "sense_V","positive","negative","pulse_W","charge_W","switching_W","node_pF","peak_board_C","peak_rise_K",
             "nets","layer","xy_mm","sign_reversal","transitions","attribution_errors",
             "reference","projected_mm","shared_ohm","shared_V","magnetic_V","experiment","delta_W",
@@ -41,7 +41,7 @@ def compact(report, limit=5):
                 row["net"] = value["request"].get("net")
             if kind == "loops":
                 row["mesh"] = {k:v for k,v in value.get("refinement", {}).items()
-                               if k in ("copper_partial_nH","copper_partial_error","closure_sensitive",
+                               if k in ("drive_copper_nH","drive_copper_error","copper_partial_nH","copper_partial_error","closure_sensitive",
                                         "copper_partial_unresolved","mutual_nH", "shared_ohm", "magnetic_V", "shared_V")}
         if "refinement" in item:
             row.setdefault("mesh", {}).update({k:v for k,v in item["refinement"].items()

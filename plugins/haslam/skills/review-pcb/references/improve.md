@@ -408,7 +408,7 @@ determine magnetic coupling or shared impedance. These hints carry no
 score. Use `--summary --limit 0` for the full list.
 
 The table includes the original, recommended and other measured layouts.
-For a switching loop compare `drive_area_mm2` and `drive_mohm` by loop
+For a switching loop compare `drive_area_mm2`, `drive_copper_nH` and `drive_mohm` by loop
 name as well as `switch_mm2` by net. A short path may still put a large
 loop around the return. To isolate the switch contribution, compare the
 full edit with the held control. Comparing the held and compact options

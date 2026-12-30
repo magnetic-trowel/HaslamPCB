@@ -194,7 +194,7 @@ def confirm(snapshot,report,row,loads,checks,pitch,film):
         reversed_sign = bool(fine["sign_reversal"])
         if fine.get("closure_sensitive") and name not in row.get("closure_sensitive",()):
             row.setdefault("closure_sensitive",[]).append(name)
-        for m in ("drive_area_mm2","drive_resistance_ohm","mutual_nH","copper_partial_nH","magnetic_V","shared_ohm","shared_V"):
+        for m in ("drive_area_mm2","drive_resistance_ohm","drive_copper_nH","mutual_nH","copper_partial_nH","magnetic_V","shared_ohm","shared_V"):
             key = m+"/"+name
             if key not in axes:
                 continue

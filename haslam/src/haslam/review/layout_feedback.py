@@ -69,7 +69,7 @@ def _tap_feedback(taps,results):
 
 def _coupling(row):
     fine = row.get("refinement",{})
-    out = {k:samples(row,k) for k in ("drive_area_mm2","receiver_area_mm2","drive_resistance_ohm",
+    out = {k:samples(row,k) for k in ("drive_area_mm2","receiver_area_mm2","drive_resistance_ohm","drive_copper_nH",
             "magnetic_V","shared_V","mutual_nH","copper_partial_nH","shared_ohm") if k in row}
     legs = row.get("drive",{}).get("legs",[])
     out["drive_legs"] = [[leg["net"],leg["source"],leg["sink"],number(leg["resistance_ohm"])]

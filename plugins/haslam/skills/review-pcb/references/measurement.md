@@ -121,7 +121,8 @@ separated gains and the increases they entail. Keep access to the full
 frontier. Offer one choice and its cost, or retain a
 trade-off for the user. `--next` gives a short recommendation under the
 named priority. Use `--summary --limit 0` to inspect all measured layouts.
-Use `--actions` for the rationale. Compare `drive_area_mm2` and `drive_mohm`.
+Use `--actions` for the rationale. Compare `drive_area_mm2`, `drive_mohm`
+and [drive copper inductance](checks.md).
 Equal switch surfaces can hide very different loops.
 Inspect `check_facing` for switching copper over a new or more exposed
 victim. Equal overlap totals can hide a shift from a shield to a sensor.

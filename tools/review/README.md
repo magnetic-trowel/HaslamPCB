@@ -11,6 +11,13 @@ coupling, routing, fill and assembly on the real copy. The package
 requires no account, network, benchmark corpus, editor or model server.
 Use a native host for the final connectivity and DRC checks.
 
+Version 0.10.14 adds [drive copper inductance](../../plugins/haslam/skills/review-pcb/references/checks.md#drive-copper-inductance).
+Compare the actual current and return paths with `--refine`. A smaller
+loop area or lower resistance can accompany a higher inductance.
+Keep an independently routed reference as an option. See the
+[paired experiment](campaign/r12/RESULTS.md) for the strengths and
+limitations of assisted layout.
+
 Version 0.10.13 supports larger one-volt comparisons with `--refine`.
 It assembles interactions in blocks and keeps the original matrix
 triangle for residual checks. Only a geometric panel limit triggers
@@ -191,7 +198,7 @@ rule vocabularies and CLI in a Python zipapp. No HaslamPCB installation,
 KiCad, network access or environment change is needed for local review.
 
 ```sh
-python tools/review/pack_review.py --skill dist/haslam_review-0.10.13-py3-none-any.whl review-pcb.zip
+python tools/review/pack_review.py --skill dist/haslam_review-0.10.14-py3-none-any.whl review-pcb.zip
 python -m zipfile -e review-pcb.zip skills
 python -I skills/review-pcb/scripts/haslam-review.pyz --help
 ```

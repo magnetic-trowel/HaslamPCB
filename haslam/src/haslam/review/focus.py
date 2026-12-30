@@ -115,7 +115,7 @@ def _evidence(report):
         if "error" in row:
             gaps["loop/"+name] = row["error"]
             continue
-        out = loops[name] = _samples(row,"drive_area_mm2","drive_resistance_ohm","mutual_nH",
+        out = loops[name] = _samples(row,"drive_area_mm2","drive_resistance_ohm","drive_copper_nH","mutual_nH",
                                       "magnetic_V","shared_ohm","shared_V")
         legs = row.get("drive",{}).get("legs",[])
         if legs:

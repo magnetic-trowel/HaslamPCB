@@ -646,6 +646,10 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
                     **({"pad_V": {k:complex(V[nodes[k]]) for k,_,_ in ps if active[nodes[k]]}} if ports_only else {}),
                     **({'moments':np.vstack(moments), 'sheet_power':sheet_power, 'contact_origins_mm':origins,
                         'conductor_support':np.concatenate(conductor_support),
+                        'barrel_segments':tuple((x,y,depths[layer],h,
+                            A/(2*math.pi*mat.VIA_PLATING_MM), float(amp.real))
+                            for (_,_,A,h,x,y,layer),amp in zip(barrels,branch)
+                            if amp.real*h != 0.),
                         'transport_voltage':V,
                         'pad_origins_mm':{k:tuple(origins[i]) for i,(k,_,_) in enumerate(ps) if k in loads}}
                        if loss_map=='closed' else {}),

@@ -134,7 +134,7 @@ def preserved(snapshot, fixed, *, from_blank=False):
 def _pair(row, metric):
     other = row.get("refinement", {})
     from .summary import unresolved_drive
-    blocked = unresolved_drive if metric in ("drive_area_mm2","drive_resistance_ohm") else uncertain_refinement
+    blocked = unresolved_drive if metric in ("drive_area_mm2","drive_resistance_ohm","drive_copper_nH") else uncertain_refinement
     if "error" in row or blocked(other):
         return None
     x, y = row.get(metric), other.get(metric)
@@ -218,9 +218,11 @@ def record(report):
         if row.get("unverified_links"):
             links[k] = row["unverified_links"]
             missing.append("external_links/"+k)
+        if row.get("drive_copper_error") or ("drive_copper_nH" in fine and "drive_copper_nH" not in row):
+            missing.append("drive_copper_nH/"+k)
         if row.get("copper_partial_error") or ("copper_partial_nH" in fine and "copper_partial_nH" not in row):
             missing.append("copper_partial_nH/"+k)
-        for m in ("drive_area_mm2","drive_resistance_ohm","mutual_nH","copper_partial_nH","magnetic_V","shared_ohm","shared_V"):
+        for m in ("drive_area_mm2","drive_resistance_ohm","drive_copper_nH","mutual_nH","copper_partial_nH","magnetic_V","shared_ohm","shared_V"):
             if m not in row:
                 continue
             key = m+"/"+k
@@ -905,7 +907,8 @@ def table(result, limit=0):
         for prefix,label in (("area_mm2/","switch_mm2"),("plate_pF/","plate_pF"),
                              ("node_pF/","node_pF"),("switching_W/","switching_W"),
                              ("coupled_pF/","coupled_pF"),("coupled_tracking_pF/","coupled_tracking_pF"),
-                             ("drive_area_mm2/","drive_area_mm2")):
+                             ("drive_area_mm2/","drive_area_mm2"),
+                             ("drive_copper_nH/","drive_copper_nH")):
             by_net = {k[len(prefix):]:rounded(v[-1]) for k,v in values.items() if k.startswith(prefix)}
             if by_net:
                 row[label] = by_net
@@ -988,7 +991,7 @@ def _diagnostic(own,key):
         return [float(f"{op(v):.6g}") for op in (min,max)]
     values={a:pair(interval(record,a)) for a in sorted(record.get("samples",{}))
             if a.startswith(("probe_W","max_drop_V","board_rise_K","layout_W","land_delta_K",
-                             "drive_area_mm2/","drive_resistance_ohm/","charge_W/","pulse_W/"))}
+                             "drive_area_mm2/","drive_resistance_ohm/","drive_copper_nH/","charge_W/","pulse_W/"))}
     if not values:
         return None
     readings={a:pair(v) for a,v in sorted(signed(record).items()) if v}
@@ -1023,7 +1026,7 @@ def ranges(own):
     """Short multi-option view. Always keep signed evidence and missing coverage."""
     from .spectral_axes import MAGNETIC, LINKED, INJECTION
     names = ("via_count", "drill_sizes", "outer_imbalance_mm2", "layout_W", "probe_W", "max_drop_V", "j_eff_A_mm2", "land_delta_K", "land_warnings", "pulse_W/",
-             "charge_W/", "drive_area_mm2/", "drive_resistance_ohm/", "coupled_pF/", "magnetic_V/",
+             "charge_W/", "drive_area_mm2/", "drive_resistance_ohm/", "drive_copper_nH/", "coupled_pF/", "magnetic_V/",
              "mutual_nH/", "copper_partial_nH/", "shared_ohm/", "shared_V/", "sense_V/", "board_rise_K", "uncovered_mm/", "coupled_tracking_pF/")
     rows = {}
     for k,record in own["records"].items():

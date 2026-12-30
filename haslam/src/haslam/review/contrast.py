@@ -10,7 +10,7 @@ DIMENSIONS = {
     "j_eff_A_mm2": ("j_eff_A_mm2",1.),
     "drive_resistance_ohm": ("loop_mohm",1e3), "drive_area_mm2": ("loop_mm2",1.),
     "magnetic_V": ("magnetic_uV",1e6), "mutual_nH": ("mutual_pH",1e3),
-    "copper_partial_nH": ("copper_partial_pH",1e3),
+    "drive_copper_nH": ("drive_copper_nH",1.), "copper_partial_nH": ("copper_partial_pH",1e3),
     "shared_V": ("shared_uV",1e6), "shared_ohm": ("shared_uohm",1e6),
     "sense_V": ("sense_uV",1e6), "coupled_pF": ("coupling_fF",1e3),
     "contact_sense_V": ("contact_sense_uV",1e6), "contact_drop_V": ("contact_drop_uV",1e6),
@@ -131,6 +131,9 @@ def contrasts(result):
             for label in ("lower","higher","polarity_changes"):
                 item[label] = [caption(m)[0] for m in item[label]]
     context = {}
+    if any(a.startswith("drive_copper_nH/") for a in axes):
+        context["drive_scope"] = ("Drive copper nH is a partial inductance from DC sheet and barrel currents. "
+                                  "It excludes component paths and high-frequency redistribution.")
     if any(a.startswith("copper_partial_nH/") for a in axes):
         context["magnetic_scope"] = ("Copper partial uses sheet and barrel currents alone. "
                                      "Mutual adds ideal pad and component paths. Never sum the two. "
