@@ -139,6 +139,34 @@ examples use a POSIX shell. Use the exact wheel path where globbing is absent.
 No public package index release is assumed. The wheel includes GPL-3.0-or-later
 license text. Preserve applicable licenses when redistributing dependencies.
 
+## One folder for an agent
+
+Build the wheel below, then make a standalone skill. The same numerical
+dependencies must be available. The archive includes the source, design
+rule vocabularies and CLI in a Python zipapp. No HaslamPCB installation,
+KiCad, network access or environment change is needed for local review.
+
+```sh
+python tools/review/pack_review.py --skill dist/haslam_review-0.10.2-py3-none-any.whl review-pcb.zip
+python -m zipfile -e review-pcb.zip skills
+python -I skills/review-pcb/scripts/haslam-review.pyz --help
+```
+
+Share the complete `review-pcb` folder with the agent. Verify the archive
+SHA-256 through a trusted channel. Keep the board in its own directory.
+The script honors the same flags as `haslam-review`. The `-I` flag keeps
+the board directory and Python environment variables off the import path.
+A skill report alone cannot establish final connectivity or native DRC.
+
+For a distribution test use Python with the three numerical dependencies
+and no installed HaslamPCB or Haslam Review. From a trusted checkout run
+`python -I tools/review/verify_portable.py skills/review-pcb`. This checks
+the extracted checksums, loads the rule tables inside the app and runs the
+same offline smoke tests as the installed command.
+
+Omit `--skill` to bundle an installable wheel, the same Markdown skill,
+worked examples, a netlist checker and offline verification scripts.
+
 ## Start with one decision
 
 Compare the board with a separate netlist before editing when one is

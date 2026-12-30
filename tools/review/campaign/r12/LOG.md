@@ -72,3 +72,37 @@ the same simple, intermediate and complex circuits.
 | Direct grid plan | `c8cd5ca63339e23ed1403d453accf1a8ac73203d90943a92711af025a4868e06` |
 | Direct program and policy | `9c625cea7b261002bcdba20acdc5b52b30f8baa9d08057205ca32ffec1ef2844` |
 | Direct first questions | `7b1a5caeccfc8bbdd37009f81e4df445c1605f9071c20f209929dada26db8a61` |
+
+## 08:33 UTC, goal check
+
+The most important unresolved question remains whether the **selected**
+artifact improves beyond the same model on the same task. More completed
+layouts can help without improving the physics of the already routable
+ones. Keep that distinction visible even if the yield difference is large.
+
+* The first 80 route attempts and both sets of 40 placement revisions
+  are recorded. A returned answer is not automatically valid. Lock the
+  two-slot choices before opening scores. Measure the human layout in its
+  own right, then compare over common supports. Add the re-ranker control
+  on identical literal candidates to separate selection from drafting.
+* Reallocate independent examination toward the irrevocable shared parents
+  first while the blank routes complete. Fourteen have been released by
+  fixed order. Eight have complete proposed edit ledgers, including
+  abstentions and failures. A separate freehand author now tests the whole
+  trace task from two to 51 movable components without common routing.
+* Eight regression tests cover the independent decision analysis and the
+  comparison to the installed wheel. Withhold unsupported directions,
+  non-refined paths and sign changes across analytic bounds. Report
+  missing estimates per axis even when a layout passes native checks.
+* Development profiling only, not a held-out result. A symmetric minimum
+  degree column ordering took 6.45 versus 3.53 s on the finer Pixels
+  thermal matrix and 4.32 versus 2.23 s on Preamp. Keep the original
+  factorization. Reusing the existing electrical vertex indexing method
+  reduced the four index steps from 0.18–0.55 s to 0.04–0.07 s with
+  identical vertices, inverse maps and complete JSON. The whole solve is
+  still dominated by geometry and field calculations.
+* Next test the installed workflow on every eligible submitted geometry
+  against the sealed independent results. Inventory missing coverage by
+  complexity, losses incurred at gates, proposals with conflicting
+  objectives, and changes that the final decision actually retains.
+  If no improvement survives matching, report it.

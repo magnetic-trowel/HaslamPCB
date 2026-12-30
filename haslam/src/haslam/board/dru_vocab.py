@@ -114,12 +114,21 @@ def verify(vocab: dict, cli: list, workers: int = 12) -> dict:
     return out
 
 
+def _vocab():
+    # Keep source checkouts writable for the generation commands. The
+    # portable review skill reads its bundled tables straight from a zip.
+    if HERE.is_dir() or not __package__:
+        return HERE
+    from importlib.resources import files
+    return files(__package__) / "dru_vocab"
+
+
 def load(label: str) -> dict:
-    return json.loads((HERE / f"{label}.json").read_text())
+    return json.loads((_vocab() / f"{label}.json").read_text(encoding="utf-8"))
 
 
 def labels() -> list[str]:
-    return sorted(p.stem for p in HERE.glob("*.json"))
+    return sorted(p.name[:-5] for p in _vocab().iterdir() if p.name.endswith(".json") and p.is_file())
 
 
 def diff(old: dict, new: dict) -> list[str]:

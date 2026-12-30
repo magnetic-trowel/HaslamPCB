@@ -1,6 +1,28 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Run locally
 
+## Portable skill
+
+When the skill directory contains `scripts/haslam-review.pyz`, you can run
+the packaged reviewer directly. Verify the original archive checksum from
+a trusted source first. Extract the complete `review-pcb` directory into
+the host's skills directory. Keep the script and references together.
+Python 3.11+, NumPy, SciPy 1.12+ and Shapely 2.1+ are required. With those
+libraries present the zipapp needs no installation, network or editor.
+
+```sh
+python -I "/path/to/review-pcb/scripts/haslam-review.pyz" --help
+```
+
+Resolve the script path relative to `SKILL.md`. Keep the working directory
+with the board and its project files. Substitute this invocation for
+`haslam-review` in all examples. The isolated Python flag avoids loading
+modules from the board directory. Prefer the packaged version over an
+unrelated copy on PATH. If any dependencies are missing, report which
+ones and use a suitable trusted environment.
+
+## Installed command
+
 For a HaslamPCB source installation use its existing environment and
 `python -m haslam.review` in place of `haslam-review`. For a separate
 install, get the small Haslam Review wheel and its checksum from a trusted
@@ -14,7 +36,7 @@ directory containing `dist`. With compatible dependencies already present
 use the exact local filename, for example
 
 ```sh
-python -m pip install --no-index dist/haslam_review-0.10.1-py3-none-any.whl
+python -m pip install --no-index dist/haslam_review-0.10.2-py3-none-any.whl
 python -m pip check
 haslam-review --help
 ```

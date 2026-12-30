@@ -15,6 +15,7 @@ import shapely as sh
 import warnings
 
 from haslam.materials import K_CU, K_FR4_IN, K_FR4_THROUGH, VIA_PLATING_MM
+from haslam.physics.copper_sheet import index_vertices
 
 # 0.1 nm overlay precision, also used for the electrical sheets. These are
 # allocation limits on the offline screen, never a fabrication or heat limit.
@@ -102,7 +103,7 @@ def tessellate(domain,metal,pitch,*,shift=False):
     tri = sh.get_coordinates(faces).reshape(-1,4,2)[:,:3].round(7)
     if not len(tri) or len(tri)*len(metal)>2*MAX_UNKNOWNS:
         raise ValueError("unsupported thermal mesh size")
-    pts, index = np.unique(tri.reshape(-1,2),axis=0,return_inverse=True)
+    pts, index = index_vertices(tri.reshape(-1,2), dtype=np.intp)
     ix = index.reshape(-1,3)
     if len(pts)*len(metal)>MAX_UNKNOWNS:
         raise ValueError("thermal node budget exceeded")

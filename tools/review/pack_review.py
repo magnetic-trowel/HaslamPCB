@@ -3,6 +3,7 @@
 """Package a trusted local wheel, the offline skill and an analytic example."""
 import argparse
 from hashlib import sha256
+from io import BytesIO
 import json
 from pathlib import Path
 import re
@@ -136,7 +137,7 @@ def guide():
             +installation).rstrip()+"\n"
 
 
-def package(wheel, target):
+def verify_wheel(wheel):
     if not re.fullmatch(r"haslam_review-[0-9.]+-py3-none-any\.whl", wheel.name):
         raise ValueError("expected the trusted Haslam Review build output")
     data=wheel.read_bytes()
@@ -147,6 +148,44 @@ def package(wheel, target):
     with ZipFile(wheel) as archive:
         if archive.testzip() is not None or "haslam_review/review/__main__.py" not in archive.namelist():
             raise ValueError("invalid review package")
+    return data, line
+
+
+def portable(wheel, data):
+    """Keep the pure Python source and resource tables inside one zipapp."""
+    root = "review-pcb/"
+    skill=ROOT/SKILL
+    bundle = {root+path.relative_to(skill).as_posix(): path.read_bytes()
+              for path in [skill/"SKILL.md", *sorted((skill/"references").glob("*.md"))]}
+    for license_file in ("LICENSE", "LICENSES/CC-BY-4.0.txt"):
+        bundle[root+license_file] = (ROOT/license_file).read_bytes()
+    with ZipFile(BytesIO(data)) as archive:
+        names=archive.namelist()
+        if (len(set(names)) != len(names)
+                or not any(name.startswith("haslam_review/board/dru_vocab/") for name in names)
+                or any(normpath(name)!=name or "\\" in name or not (
+                    name.startswith("haslam_review/") or
+                    name.startswith(wheel.name.split("-py3")[0]+".dist-info/"))
+                       for name in names)):
+            raise ValueError("expected the pure Python reviewer with its rule tables")
+        app = {name:archive.read(name) for name in names}
+    app["__main__.py"]=(ROOT/"tools/review/portable_entry.py").read_bytes()
+    stream=BytesIO()
+    with ZipFile(stream,"w") as z:
+        write_members(z,app)
+    bundle[root+"scripts/haslam-review.pyz"]=stream.getvalue()
+    return bundle
+
+
+def package(wheel, target, *, skill=False):
+    data,line = verify_wheel(wheel)
+    entries=portable(wheel,data) if skill else workshop(wheel,data,line)
+    write_checked(target,entries, prefix="review-pcb/" if skill else "")
+    print(wheel.name,sha256(data).hexdigest())
+    print(target.name,target.stat().st_size,sha256(target.read_bytes()).hexdigest())
+
+
+def workshop(wheel,data,line):
     entries={"dist/"+wheel.name:data, "dist/"+wheel.name+".sha256":(line+"\n").encode(),
              "tools/review/README.md":guide().encode(),
              "START.md":START.format(wheel=wheel.name).encode()}
@@ -179,28 +218,35 @@ def package(wheel, target):
                          boards=dict(input="input.kicad_pcb",wider="wider.kicad_pcb"))
     }.items():
         entries["example/"+name+".json"]=(json.dumps(value,indent=2)+"\n").encode()
+    return entries
+
+
+def write_members(archive, entries):
+    for name,raw in sorted(entries.items()):
+        entry=ZipInfo(name,date_time=(2026,1,1,0,0,0))
+        entry.create_system=3
+        entry.external_attr=0o100644<<16
+        archive.writestr(entry,raw,compress_type=ZIP_DEFLATED)
+
+
+def write_checked(target,entries,*,prefix):
     for name,raw in entries.items():
         if name.endswith(".md"):
             for href in re.findall(r"\]\(([^)]+)\)",raw.decode()):
                 if normpath((Path(name).parent/href).as_posix()) not in entries:
                     raise ValueError(f"missing offline reference in {name}: {href}")
-    entries["SHA256SUMS"]="".join(f"{sha256(v).hexdigest()}  {k}\n" for k,v in sorted(entries.items())).encode()
+    entries[prefix+"SHA256SUMS"]="".join(f"{sha256(v).hexdigest()}  {k.removeprefix(prefix)}\n" for k,v in sorted(entries.items())).encode()
     with ZipFile(target,"x") as archive:
-        for name,raw in sorted(entries.items()):
-            entry=ZipInfo(name,date_time=(2026,1,1,0,0,0))
-            entry.create_system=3
-            entry.external_attr=0o100644<<16
-            archive.writestr(entry,raw,compress_type=ZIP_DEFLATED)
+        write_members(archive,entries)
     with ZipFile(target) as archive:
         if archive.testzip() or any(archive.read(k)!=v for k,v in entries.items()):
             raise ValueError("package contents changed")
-    print(wheel.name,checksum)
-    print(target.name,target.stat().st_size,sha256(target.read_bytes()).hexdigest())
 
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("wheel",type=Path)
     parser.add_argument("destination",type=Path)
+    parser.add_argument("--skill",action="store_true",help="one portable review-pcb skill folder with an offline zipapp")
     args=parser.parse_args()
-    package(args.wheel,args.destination)
+    package(args.wheel,args.destination,skill=args.skill)

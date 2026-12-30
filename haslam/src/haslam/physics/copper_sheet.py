@@ -221,6 +221,21 @@ def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pi
     return r
 
 
+def index_vertices(xy, dtype=np.int32):
+    """Return sorted unique FEM vertices and a flat inverse map.
+
+    Preserve lexicographic numbering without sorting structured NumPy
+    records. Callers supply finite, rounded pairs and cap the mesh size.
+    """
+    order = np.lexsort((xy[:, 1], xy[:, 0]))
+    sorted_xy = xy[order]
+    first = np.r_[True, np.any(sorted_xy[1:] != sorted_xy[:-1], axis=1)]
+    pts = sorted_xy[first]
+    ids = np.empty(len(order), dtype=dtype)
+    ids[order] = np.cumsum(first, dtype=dtype) - 1
+    return pts, ids
+
+
 @lru_cache(maxsize=12)
 def _mesh(ts, fs, vs, ps, props, height, pitch, electrical_only, adaptive, loss_map, grid=None):
     """One bounded, immutable-by-convention assembly per geometric net.
@@ -298,15 +313,7 @@ def _mesh(ts, fs, vs, ps, props, height, pitch, electrical_only, adaptive, loss_
         tri = _triangles(domain, pitch, adaptive, grid)
         if not len(tri):
             continue
-        # Keep the same lexicographic numbering without structured-record sorting.
-        xy = tri.reshape(-1, 2)
-        order = np.lexsort((xy[:, 1], xy[:, 0]))
-        sorted_xy = xy[order]
-        first = np.r_[True, np.any(sorted_xy[1:] != sorted_xy[:-1], axis=1)]
-        pts = sorted_xy[first]
-        ids = np.empty(len(order), dtype=np.int32)
-        ids[order] = np.cumsum(first, dtype=np.int32) - 1
-        del order, sorted_xy, first, xy
+        pts, ids = index_vertices(tri.reshape(-1, 2))
         labels = np.full(len(pts), -1)
         tree = sh.STRtree(sh.points(pts))
         for i, g in contacts:
