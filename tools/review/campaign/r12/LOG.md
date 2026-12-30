@@ -229,3 +229,31 @@ Private receipts, SHA-256
 | Shared editor, six groups | `5fdb2aea249289521f4b401c8057fc64d966a73ef24b417c8cec743229f793fd` |
 | Editor closure | `31acbb934bf4fb7e4b05862b63a15292b2361b6d4283e37bd1c734d92a7cdcbe` |
 | Editor costs | `2a8c781946d8d4fa8efde41445076a2cbe8e52558a625380306ceb091be89c5d` |
+
+## 10:48 UTC, goal check
+
+Help the same designer ship a better, buildable layout. Local gains count
+only with a clean saved board and independent evidence. Of 40 paired
+placement starts, the hybrid has a clean choice in 27 and submits one in
+23, compared to 22 and 22 unaided. Four individual starts improve and
+three regress. In the disjoint 14-start freehand panel, submissions pass
+10 times assisted and 9 times unaided. A one-start lead in either panel
+does not establish repeatable superiority. The two highest part counts
+remain out of reach. There are 342 model calls on record across authoring,
+choice and edit experiments, with shared calls counted just once.
+
+**Largest gap and allocation.** Keep independent workers on full fields
+and paired supports. Free editor and direct-drawing capacity for grading.
+Move integration effort to two failure sources. Distinct electrical pitches
+can request identical capped heat grids. Replaying with a separate thermal
+pair recovered two fitted proposals. A copper jumper needs a joined-domain
+solution. Preserve both other holds and distinguish intended bridges from
+a real short. In both replays the choices in the locked ledgers stand.
+
+**Next test.** Compare timed placement on identical inputs with ordered
+bulk geometry and staged exact key evaluation. Require equal output bytes.
+Then measure whether assisted selection improves any whole-board objective
+on the pairs that actually pass, including the user cost of those gains.
+Check the alternative parents, holds and human reference under their
+original gates. Keep the thermal support investigation and diagnostics
+separate from the preregistered results.
