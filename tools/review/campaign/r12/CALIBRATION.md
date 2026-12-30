@@ -224,3 +224,24 @@ measurements. Timing and memory can change on replay.
 | Drawing drive check | `4094dc40ae0ceef486f3e2c3d1050ba57ecb2a5d8bf65084bd7c2d5b7debea33` |
 | Placement drive check | `7471698e2353357640bbe0ea562096857ae7b599d81e3c46df2e21a16de52e4a` |
 | Native pad comparison | `41ae0e726a882b23b51ddc8b7d2499bd5e6424990f636a2cd77d76ff38902ce8` |
+| 0.10.15 drawing drive check | `78705b0dc0d5a754d25c3749455b16f74a1f9c3b7a7f24c58d6a1050020c4214` |
+| 0.10.15 placement drive check | `75c56c4de617eb97d45e87cc67d4c5ea0fd8b55e56f40dbae5c2e538560856cb` |
+
+## Closing the release check
+
+The installed 0.10.15 reviewer replayed all 128 placement jobs and 49
+drawing jobs. Matching by file, all 177 exported measurement records,
+including unavailable results, and all 177 decisions to hold or proceed
+agreed exactly with 0.10.14. The aggregated errors and direction counts
+matched on every support. The change to pad layers removes erroneous
+contact reports on already held boards. It did not create a new
+electrical result. Twelve placements and six drawings remain on hold.
+Drive estimates were available for 112 placements and 43 drawings.
+
+On this replay, placement used 836 CPU seconds, median 6.4 elapsed
+seconds per job and peak 724 MiB. Drawings used 486 CPU seconds, median
+10.4 elapsed seconds per job and peak 745 MiB. Host contention varied
+between replays, so these observations describe the cost of the run
+and cannot establish a speed improvement. The check uses saved layouts.
+A new authoring sample is still required to test whether the feedback
+changes design choices.

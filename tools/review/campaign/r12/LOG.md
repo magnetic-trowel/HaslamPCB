@@ -455,3 +455,18 @@ calibration checks. No changes to past contests. No new authoring.
   the privacy and distribution checks, and close the campaign. The
   next authoring intervention is the independent proposal and early
   exit-capacity test on new circuits. No new author calls here.
+
+## 15:30 UTC, release evidence
+
+* Replayed the installed 0.10.15 wheel on all 177 saved jobs. All
+  measurement records, hold decisions and aggregate comparisons
+  reproduced the previous version. Eighteen jobs remain held. See
+  [calibration](CALIBRATION.md) for native layer checks, coverage and
+  costs, and [package tests](PACKAGE.md) for offline installation.
+* Keep the model's own drawing alongside independent proposals. The
+  strongest direct loss result still came with receiver exposure.
+  The next blind comparison should test pin exit capacity and return
+  continuity before placement freezes, including both simple and
+  crowded boards. Separate submission quality from the quality of
+  the available alternatives. No later replay changes the frozen
+  authoring results.
