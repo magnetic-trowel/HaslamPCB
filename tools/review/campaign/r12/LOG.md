@@ -435,3 +435,23 @@ resolutions. Keep the span of both raw samples and the estimate for
 cautious comparison. Report both raw and extended decisions. A failed
 projection must never supply a decision. These are retrospective
 calibration checks. No changes to past contests. No new authoring.
+
+## 15:18 UTC, goal check
+
+* The new closed-drive check improves the information available before
+  keeping a placement. On the nominal placement grids the projection
+  cut median error from 14.71% to 5.18%. All observed levels remain in
+  the sensitivity span. That makes fewer predictions. Of ten higher
+  drive inductances found on matched submitted placement comparisons,
+  it flagged five and was unresolved on five.
+* Against the separate drawing set the median fell from 6.7% to 2.9%
+  on twelve primary jobs. The primary determinations did not reverse
+  a separated reference. One exposure leader is still lost by a
+  selection rule that omits the charge comparison.
+* Investigating the eighteen held offline checks found conditional
+  pad rings and net joins. On 49 saved drawings the layer correction
+  removed 48 false contacts while preserving all 36 declared-join
+  contacts. Compare the final wheel with earlier observations, finish
+  the privacy and distribution checks, and close the campaign. The
+  next authoring intervention is the independent proposal and early
+  exit-capacity test on new circuits. No new author calls here.

@@ -56,6 +56,7 @@ class SavedCopper:
     inputs: dict[str, str]
     teardrops: dict | None = None
     reliefs: tuple | None = None
+    conditional_pads: tuple = ()
 
     def compared_to(self, previous):
         """Reused islands on an edited layer need a refill check, even across nets.
@@ -155,6 +156,19 @@ def _teardrops(tree, reader, generated):
                            "and each trial in KiCad before comparing. Counts cannot prove freshness.")
 
 
+def _conditional_pads(tree, board):
+    """Preserve file identity even when pad numbers and references repeat."""
+    from haslam.board.sexpr import flag
+    fps = (n for n in tree if isinstance(n, list) and n and n[0] in ("footprint", "module"))
+    for i, (node, part) in enumerate(zip(fps, board.footprints, strict=True)):
+        for j, (raw, pad) in enumerate(zip(kids(node, "pad"), part.pads, strict=True)):
+            if pad.kind != "thru_hole" or not flag(raw, "remove_unused_layers"):
+                continue
+            # The saved zone decisions are in board coordinates.
+            zones = first(raw, "zone_layer_connections") or []
+            yield i, j, flag(raw, "keep_end_layers"), tuple(zones[1:])
+
+
 def read_saved_copper(path, *, with_board=False):
     """Return saved islands per zone and layer, including copper with no net.
 
@@ -214,8 +228,8 @@ def read_saved_copper(path, *, with_board=False):
     # A box is not evidence of electrical contact with a glyph.
     graphics = [e for e in tree if not isinstance(e, list) or not e or e[0] != "gr_text"]
     artwork = _netless_copper(graphics, geom.ARC_TOL, reader)
-    for text in kids(tree, "gr_text"):
-        if value(text, "layer", "").endswith(".Cu"):
+    for label in kids(tree, "gr_text"):
+        if value(label, "layer", "").endswith(".Cu"):
             warnings.append("copper text requires native glyph check")
     for fp in kids(tree, "footprint") + kids(tree, "module"):
         if any(first(z, "keepout") is None for z in kids(fp, "zone")):
@@ -232,6 +246,8 @@ def read_saved_copper(path, *, with_board=False):
         from haslam.board.kicad_file import from_tree
         rules = False if neutral else rule_inputs.checked(path, tree, sidecars)
         board = from_tree(tree, path, text_length=len(text), rules=rules, explicit_stack=neutral)
+        if "remove_unused_layers" in text:
+            saved = replace(saved, conditional_pads=tuple(_conditional_pads(tree, board)))
         if neutral and board.stackup.source != "file":
             raise ValueError("could not resolve explicit stackup")
         return saved, board

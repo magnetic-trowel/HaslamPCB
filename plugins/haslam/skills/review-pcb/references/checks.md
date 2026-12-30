@@ -149,6 +149,19 @@ If loss falls but inductance rises, test another return entry or a
 paired layer transition on a copy. Keep the rest of the route fixed
 where possible and recheck both the affected and nearby conductors.
 
+## Unused through-hole pad rings
+
+On multilayer boards the editor may omit unused annular rings on some
+layers. Inspect `connectivity.omitted_pad_rings` before moving copper
+around a reported contact. The plated drill remains a physical obstacle.
+Keep saved same-net contacts and requested end rings. Confirm the refill
+and actual copper layers in the host, especially after moving a component.
+This check covers ordinary plated pads with a declared net. It does not
+resolve custom padstacks, optional via lands or joined-net current flow.
+Treat a declared jumper as a possible intentional connection. Verify
+its pin mapping and model the joined conductors before accepting a
+current estimate that depends on it.
+
 ## DC contact sensitivity
 
 An exact zero for an unloaded tap can be a consequence of modeling

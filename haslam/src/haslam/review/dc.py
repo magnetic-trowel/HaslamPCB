@@ -133,6 +133,8 @@ class Snapshot:
         self._local_gap = {}
         self.warnings = list(self.saved.warnings) + list(b.warnings)
         self._tie_owner = {} if any(f.net_ties for f in b.footprints) else None
+        modes = {(i,j):(ends,zones) for i,j,ends,zones in self.saved.conditional_pads}
+        pending = defaultdict(list)
         for idx, f in enumerate(b.footprints):
             if f.cu_text:
                 self.warnings.append(f"{f.ref} copper text requires native glyph check")
@@ -144,7 +146,7 @@ class Snapshot:
                         if f.net_ties:
                             self._tie_owner[id(g)] = (idx, None, g)
                         self._add(layer, "", g)
-            for p in f.pads:
+            for ordinal, p in enumerate(f.pads):
                 layers = [l for l in p.layers if l in self.z]
                 hole = hole_shape(p)
                 if hole is not None:
@@ -171,6 +173,11 @@ class Snapshot:
                     if f.net_ties:
                         self._tie_owner[id(land)] = (idx, p.number, land)
                     self._add(l, p.net, land, contact)
+                    mode = modes.get((idx, ordinal))
+                    if mode and hole is not None and p.net and not f.net_ties:
+                        ends, forced = mode
+                        if l not in forced and not (ends and l in (st.copper[0],st.copper[-1])):
+                            pending[l].append((p.net,key,contact,hole,land,layers))
                 if any(not lands[0].equals(g) for g in lands[1:]):
                     self.issues[p.net].add("layer-dependent padstack")
                 if len(layers) > 1 and p.kind != "thru_hole":
@@ -204,7 +211,10 @@ class Snapshot:
         for l, shapes in self.saved.artwork.items():
             for g in shapes:
                 self._add(l, "", g)
+        removed = self._remove_unused(pending)
         self.connectivity = self._connect()
+        if removed:
+            self.connectivity["omitted_pad_rings"] = removed
         from .fill_precision import inspect as inspect_fills
         self.grid_variants, alerts = inspect_fills(self.fills)
         if alerts:
@@ -277,6 +287,41 @@ class Snapshot:
             i = self._parent[i]
         return i
 
+    def _remove_unused(self, pending):
+        """Resolve conditional through-hole lands against the entire saved copy.
+
+        Evaluate every candidate before removing any. A same-net trace,
+        pad, via or saved zone contact keeps the land. The plated hole
+        still occupies every layer even where its annulus is absent.
+        """
+        removed = []
+        plan = defaultdict(list)
+        for layer, pads in pending.items():
+            items = self._shapes[layer]
+            tree = sh.STRtree([g for _,g,_ in items])
+            for net,key,node,hole,land,layers in pads:
+                if any(items[i][2]!=node and items[i][0]==net
+                       for i in tree.query(land, predicate="intersects")):
+                    continue
+                plan[node].append((net,key,layer,hole,layers))
+        discard = defaultdict(set)
+        self._bare_barrels = defaultdict(list)
+        for node, entries in plan.items():
+            net,key,_,_,layers = entries[0]
+            if len(entries)==len(layers):
+                self.issues[net].add("no confirmed copper layer on conditional through-hole pad")
+                continue
+            for _,_,layer,hole,_ in entries:
+                layers.remove(layer)
+                discard[layer].add(node)
+                self._bare_barrels[layer].append((net,hole))
+                removed.append(dict(pin=key,layer=layer))
+        for layer, nodes in discard.items():
+            self._shapes[layer] = [item for item in self._shapes[layer] if item[2] not in nodes]
+            if not self._shapes[layer]:
+                del self._shapes[layer]
+        return removed
+
     def _connect(self):
         shorts, thin = {}, []
         ties, named = [], {}
@@ -286,6 +331,18 @@ class Snapshot:
         for layer, items in self._shapes.items():
             shapes = [row[1] for row in items]
             tree = sh.STRtree(shapes)
+            for net,hole in getattr(self, "_bare_barrels", {}).get(layer, ()):
+                for i in tree.query(hole, predicate="intersects"):
+                    other,land,_ = items[i]
+                    if other==net:
+                        self.issues[net].add("unresolved contact on a bare barrel")
+                        continue
+                    pair = tuple(sorted((net,other)))
+                    p = hole.intersection(land).representative_point()
+                    shorts[layer, pair] = dict(layer=layer,nets=pair,xy_mm=[p.x,p.y],
+                                               bare_barrel=True)
+                    for n in pair:
+                        self.issues[n].add("foreign or unassigned copper contact")
             for hole in self._holes:
                 for i in tree.query(hole, predicate="intersects"):
                     self.issues[items[i][0]].add("nonplated hole intersects copper")

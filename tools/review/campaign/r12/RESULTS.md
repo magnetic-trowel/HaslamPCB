@@ -137,6 +137,18 @@ is a proxy. It cannot establish radiated emissions, immunity, actual
 leakage current, complete converter efficiency or hardware temperature.
 Missing evidence never breaks a tie.
 
+## What changed after the experiment
+
+The [independent calibration](CALIBRATION.md) found a gap between loop
+area and drive inductance. The portable review now measures both and
+keeps the raw mesh results alongside a projected value. A replay found
+five of the ten assisted placement regressions in drive inductance.
+The other five were unresolved. A second correction removed 48 false
+plane contacts on through-hole pads without suppressing legal-join
+warnings. See the [offline package](PACKAGE.md) for installation and
+costs. Authors in this study never saw those changes. Only a fresh
+paired campaign can measure their effect on decisions.
+
 ## Next blind test
 
 * Before fixing placement, estimate how many nets must share each escape,

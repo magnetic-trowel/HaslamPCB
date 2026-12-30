@@ -19,6 +19,26 @@ A saved report handoff needs only Python. The full package ZIP contains
 the wheel and verification scripts. Neither ZIP bundles the numerical
 libraries. Authoring and release checks remain separate.
 
+## Release 0.10.15
+
+The installed reviewer and one-folder skill now read conditional annular
+rings on through-hole pads. [The native cross-check](CALIBRATION.md)
+compares layer memberships by pad UUID. This changes the list of possible
+contacts, so the earlier study and both previous release measurements
+remain separately identifiable.
+
+| Artifact | Bytes | SHA-256 |
+|---|---:|---|
+| Portable skill | 848265 | `5d1e0200facfeceabf29e2551b35cfb6de6ba258414d82f23e1e6763d41e133f` |
+| Offline examples, skill and wheel | 888479 | `80d96ac185363e7f06fdf506eafadab8074edeea0bcd8fb7865233f78c76e60e` |
+| Wheel | 773442 | `ed6c186a02a965deef53ef08cb28c119c058b3abed586ac4ce500defcd644254` |
+
+All 998 focused tests and four subtests passed. The installed wheel
+passed 33 additional checks. The standalone and installed tools passed
+the isolated smoke tests with external programs absent from the path,
+20 matching worked examples and five standard-library readbacks.
+The skill validator and all three artifact digest checks passed.
+
 ## Release 0.10.14
 
 The loop review now measures drive copper partial inductance separately

@@ -11,6 +11,10 @@ coupling, routing, fill and assembly on the real copy. The package
 requires no account, network, benchmark corpus, editor or model server.
 Use a native host for the final connectivity and DRC checks.
 
+Version 0.10.15 checks conditional plated through-hole pad lands by layer.
+It preserves requested end rings, saved zone connections, live same-net
+contacts and the drill obstacle. See [layer checks](../../plugins/haslam/skills/review-pcb/references/checks.md).
+
 Version 0.10.14 adds [drive copper inductance](../../plugins/haslam/skills/review-pcb/references/checks.md#drive-copper-inductance).
 Compare the actual current and return paths with `--refine`. A smaller
 loop area or lower resistance can accompany a higher inductance.
@@ -198,7 +202,7 @@ rule vocabularies and CLI in a Python zipapp. No HaslamPCB installation,
 KiCad, network access or environment change is needed for local review.
 
 ```sh
-python tools/review/pack_review.py --skill dist/haslam_review-0.10.14-py3-none-any.whl review-pcb.zip
+python tools/review/pack_review.py --skill dist/haslam_review-0.10.15-py3-none-any.whl review-pcb.zip
 python -m zipfile -e review-pcb.zip skills
 python -I skills/review-pcb/scripts/haslam-review.pyz --help
 ```
