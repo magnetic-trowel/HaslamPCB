@@ -40,6 +40,52 @@ def overlaps(regions):
                     yield dict(pair=[a,b], side=s, kind=[k,h], mm2=round(hit.area, 6)), hit
 
 
+def obstacle_labels(board):
+    """Give each fixed, padless item its own local label in file order.
+
+    Artwork can have empty or repeated references. Do not overwrite another
+    instance or disclose board IDs. Populated references stay unchanged and
+    must pass the caller's ordinary uniqueness checks.
+    """
+    refs = Counter(f.ref for f in board.footprints)
+    index = 0
+    for f in board.footprints:
+        label = f.ref
+        if not f.pads and (not label or refs[label]!=1):
+            while True:
+                index += 1
+                label = f"fixed-art-{index}"
+                if label not in refs:
+                    break
+        yield label, f
+
+
+def with_fixed_objects(board, anchors):
+    """Preserve the host's electrical keys and include every passive obstacle."""
+    result = dict(anchors)
+    for name,f in obstacle_labels(board):
+        if not f.pads:
+            if name in result and result[name] is not f:
+                raise ValueError("ambiguous fixed object")
+            result[name] = f
+    return result
+
+
+def obstacle_inventory(board):
+    """Separate declared envelopes from estimates and unknown artwork."""
+    items = {}
+    for label,f in obstacle_labels(board):
+        if f.pads:
+            continue
+        kinds = {}
+        if f.courtyard or f.body:
+            kinds[f.side] = "courtyard" if f.courtyard else "estimated_body"
+        if f.courtyard_back:
+            kinds["B" if f.side=="F" else "F"] = "courtyard"
+        items[label] = kinds
+    return items
+
+
 def fixed_geometry(anchors, approvals=()):
     """Shared inherited assembly screen. A project DRC suppression is not mating evidence.
 
@@ -51,8 +97,6 @@ def fixed_geometry(anchors, approvals=()):
         raise ValueError("fixed_overlaps must list approved pairs")
     regions, identity = [], {}
     for name, f in sorted(anchors.items()):
-        if not f.pads:
-            continue
         opposite = "F" if f.side == "B" else "B"
         for face, which in ((f.side, "extent"), (opposite, "opposite")):
             explicit = which == "opposite" or bool(f.courtyard)

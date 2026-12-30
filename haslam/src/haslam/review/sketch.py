@@ -51,21 +51,10 @@ def brief(snapshot, fixed=()):
     if any(f.pads and (not f.ref or refs[f.ref]!=1) for f in b.footprints):
         raise ValueError("assign unique references before sketching")
     owners = {f.uuid: f for f in b.footprints}
-    labels = {}
     if len(owners)!=len(b.footprints):
         raise ValueError("ambiguous footprint identity")
-    # Repeated artwork labels are legal. Give each padless, immovable
-    # obstacle its own local name without editing the design or leaking IDs.
-    index = 0
-    for f in b.footprints:
-        label = f.ref
-        if not label or refs[label]!=1:
-            while True:
-                index += 1
-                label = f"fixed-art-{index}"
-                if label not in refs:
-                    break
-        labels[f.uuid] = label
+    from .intent import obstacle_labels
+    labels = {f.uuid:name for name,f in obstacle_labels(b)}
     parts = {}
     for f in sorted(b.footprints, key=lambda x: x.ref):
         anchor = f.locked or f.ref in fixed or not f.pads or bool(f.edge_cuts)
@@ -136,9 +125,9 @@ def planning(snapshot, spec, *, solve, loads, checks, intent=None):
     if not solve:
         if set(spec)-{"fixed", "fixed_overlaps", "drive", "service"}:
             raise ValueError("--sketch accepts fixed, fixed_overlaps, service and drive, use --layout for a placement")
-        from .intent import fixed_geometry
+        from .intent import fixed_geometry, with_fixed_objects
         held = {f.ref:f for f in snapshot.board.footprints if f.pads and geometry["parts"][f.ref]["fixed"] is not None}
-        assembly = fixed_geometry(held, spec.get("fixed_overlaps", ()))
+        assembly = fixed_geometry(with_fixed_objects(snapshot.board, held), spec.get("fixed_overlaps", ()))
         if "service" in spec:
             from .layout_service import Service
             from .layout_search import _directions
@@ -206,6 +195,10 @@ def compact(report, key=None):
                count=len(plan["alternatives"]))
     if report.get("warnings"):
         out["warnings"] = report["warnings"]
+    if plan.get("padless"):
+        out["padless"] = plan["padless"]
+    if plan.get("fixed_geometry"):
+        out["fixed_geometry"] = plan["fixed_geometry"]
     if "shortlist" in plan and key is None:
         out.update(shortlist=plan["shortlist"], unavailable=plan["unavailable"],
                    estimates_only=plan["estimates_only"], priorities=plan["priorities"],

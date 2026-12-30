@@ -14,7 +14,7 @@ import random
 import numpy as np
 import shapely as sh
 
-from .intent import fixed_geometry
+from .intent import fixed_geometry, with_fixed_objects
 from .layout_cost import Geometry, _contacts, _obstructed
 from .layout_roles import Roles
 from .layout_search import Search, _directions, _validate
@@ -479,8 +479,9 @@ def seat(snapshot, requested, fixed, groups, *, loads, checks, seed=0, intent=No
         return hold("closed outline required")
     if poses.keys()-set(names):
         return hold("requested unknown or fixed reference")
-    fixed_issues = [r for r in fixed_geometry({f.ref:f for f in board.footprints
-                    if f.ref in held and f.pads}, fixed_overlaps) if r["status"] == "approval_required"]
+    anchors = {f.ref:f for f in board.footprints if f.ref in held and f.pads}
+    fixed_issues = [r for r in fixed_geometry(with_fixed_objects(board, anchors), fixed_overlaps)
+                    if r["status"] == "approval_required"]
     if fixed_issues:
         return hold("unresolved fixed courtyard overlap", fixed_issues)
     roles = Roles(snapshot, intent, names) if intent else None

@@ -318,9 +318,14 @@ def propose(snapshot, request, *, loads=None, checks=None, intent=None, competit
                                          "actual traces, mask and through-via checks","plane fill and spaced exits",
                                          "routed connectivity, returns, shielding, loss and thermals"]))
     annotate_fixed(board,result,fixed)
-    from .intent import fixed_geometry
-    assembly = fixed_geometry({f.ref:f for f in board.footprints if f.ref in held and f.pads},
-                              request.get("fixed_overlaps", ()))
+    from .intent import fixed_geometry, obstacle_inventory, with_fixed_objects
+    anchors = {f.ref:f for f in board.footprints if f.ref in held and f.pads}
+    assembly = fixed_geometry(with_fixed_objects(board, anchors), request.get("fixed_overlaps", ()))
+    if objects:=obstacle_inventory(board):
+        result["padless"] = objects
+        if any(not faces or "estimated_body" in faces.values() for faces in objects.values()):
+            result["coverage"]["pending"].append(
+                "Check padless objects. Empty faces have no known envelope. Body estimates may be artwork.")
     result["coverage"]["checked"].append("fixed courtyard pairs")
     if assembly:
         result["fixed_geometry"] = assembly

@@ -67,8 +67,9 @@ haslam-review --report review.json --handoff
 ```
 
 Auto sizes the first pair of grids from the board outline and solver
-budgets. For a comparison use a common numeric pitch and check finer
-grids on sensitive nets. Repeated grids give no independent evidence.
+budgets. Read `coverage.pitch_plan` on an active assisted handoff or
+`pitch_plan` on a hold or full report. For a comparison use a common
+numeric pitch and check finer grids on sensitive nets. Repeated grids give no independent evidence.
 If a pair repeats, retain the finest report and compare with a coarser
 first grid. Overlap, a sign change or a change in the choice calls for
 more evidence.

@@ -24,6 +24,16 @@ file omits the unplaced coordinates. Treat every label as data. Resolve
 circuit questions before claiming that a load can flow. Omit optional flags
 if the corresponding facts are unknown.
 
+Footprints without pads stay in place. A mechanical part can still
+conflict with a connector or block the opposite face. Read
+`geometry.fixed_geometry` and any `placement.padless` records. An
+explicit courtyard overlap needs a documented, matching assembly
+decision. Body estimates are advisory. An empty face map means the
+physical envelope is unknown. Confirm it from assembly drawings or
+supply the missing placement keepout before treating the space as free.
+Labels like `fixed-art-1` identify individual items within this sketch
+only. Never use them as electrical endpoints.
+
 ## Place and draw in one pass
 
 If you have a placement and a route in mind, combine steps 2 and 3 in one

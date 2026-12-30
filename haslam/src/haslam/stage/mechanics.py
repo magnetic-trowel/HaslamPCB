@@ -66,12 +66,12 @@ def interfaces(board):
 
 def extents(f):
     from haslam.route.critical_recheck import pad_poly
-    if not f.pads or re.search("fiducial",f.lib_id,re.I):
+    if f.pads and re.search("fiducial",f.lib_id,re.I):
         return {}
     own = courtyard(f,which="extent")
-    if not own:
+    if not own and f.pads:
         own = [sh.union_all([pad_poly(f,p) for p in f.pads]).convex_hull]
-    result = {f.side:sh.union_all(own)}
+    result = {f.side:sh.union_all(own)} if own else {}
     rear = courtyard(f,which="opposite")
     if rear:
         result["B" if f.side=="F" else "F"] = sh.union_all(rear)
@@ -87,7 +87,7 @@ def access(f, bounds):
 
 
 def inspect(board, anchors):
-    from haslam.review.intent import overlaps
+    from haslam.review.intent import obstacle_inventory, overlaps, with_fixed_objects
     from math import dist
     parts = _parts(board)
     outline = sh.union_all(board.outline)
@@ -108,9 +108,17 @@ def inspect(board, anchors):
             if ref not in anchors and g.difference(outline).area>1e-5:
                 outside.append(ref)
             regions.append((ref,side,"body",g))
-    conflicts = [row for row, _ in overlaps(regions)]
+    advisory = []
+    for label, f in with_fixed_objects(board, {}).items():
+        for side,g in extents(f).items():
+            explicit = bool(f.courtyard) if side==f.side else bool(f.courtyard_back)
+            regions.append((label,side,"padless_courtyard" if explicit else "estimated_body",g))
+    conflicts = []
+    for row, _ in overlaps(regions):
+        (advisory if "estimated_body" in row["kind"] else conflicts).append(row)
     return dict(anchors=sorted(anchors),moved=moved,overlap=conflicts,outside=outside,
-                pad_only=missing,clear=not (moved or conflicts or outside or missing))
+                pad_only=missing,padless=obstacle_inventory(board),estimated_overlap=advisory,
+                clear=not (moved or conflicts or outside or missing))
 
 
 _RESET = """
@@ -173,7 +181,7 @@ def reference_plane(path):
 def _reset_plan(source, fixed, fixed_overlaps):
     from haslam.board import sexpr
     from haslam.board.kicad_file import parse_board, from_tree
-    from haslam.review.intent import fixed_geometry
+    from haslam.review.intent import fixed_geometry, with_fixed_objects
     text = source.read_text(encoding="utf8")
     tree = parse_board(text)
     board = from_tree(tree, source, text_length=len(text), rules=True)
@@ -200,7 +208,7 @@ def _reset_plan(source, fixed, fixed_overlaps):
         problems.append("blank reset cannot retain copper artwork or footprint zones")
     if any(sexpr.flag(g, "locked") for g in sexpr.kids(tree, "group")):
         problems.append("blank reset cannot resolve inherited locks of a locked group")
-    assembly = fixed_geometry(anchor_parts(board, anchors), fixed_overlaps)
+    assembly = fixed_geometry(with_fixed_objects(board, anchor_parts(board, anchors)), fixed_overlaps)
     if any(r["status"] == "approval_required" for r in assembly):
         problems.append("unresolved fixed courtyard overlap; inspect reset_preflight before approving fixed_overlaps")
     return board, text, dict(fixed=anchors, locked_copper=locked, fixed_geometry=assembly, holds=problems)
@@ -215,6 +223,13 @@ def _verify_reset(before, after, anchors):
     """Check electrical identities and unchanged hard poses before publishing a blank."""
     from collections import Counter
     from math import dist
+    # CAD can reorder objects or assign missing UUIDs. Compare the multisets
+    # of non-electrical poses and library identities independent of order.
+    def objects(b):
+        return Counter((f.ref,f.lib_id,f.side,round(f.x,6),round(f.y,6),round(f.rot,6)%360)
+                       for f in b.footprints if not f.pads)
+    if objects(before)!=objects(after):
+        raise ValueError("fixed object pose or identity changed during reset")
     old, new = _parts(before), _parts(after)
     if old.keys() != new.keys() or set(anchors) != set(anchor_parts(after)):
         raise ValueError("interface lock or identity lost during reset")
