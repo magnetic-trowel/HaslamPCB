@@ -47,3 +47,7 @@ require separated intervals. Report primary gaps, temperature sensitivity
 and unchanged mechanical/DRC eligibility separately. Partial results provide
 evidence about temperature only and confer no extra primary Pareto credit.
 Thermal rise is a steady board estimate subject to the declared heat inputs.
+
+For a separate check of passive disconnected fragments, see the
+[split-cell diagnostic and tests](SUPPLEMENTS.md). This leaves the original
+area solution, including its unresolved cases, unchanged.

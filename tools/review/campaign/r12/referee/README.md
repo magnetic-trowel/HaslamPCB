@@ -61,6 +61,10 @@ python "$ref/run12.py" measure --out "$path/run" --plan "$path/plan" --stage gal
 
 ## Interpreting the output
 
+For a sealed edit panel, the [additional diagnostics and tests](SUPPLEMENTS.md)
+cover empty via electrodes, disconnected laminate cells, unchanged choices
+and paired outcomes with their original coverage. They grant no primary credit.
+
 * `support/` records geometry-only rejections and every tested pitch. Nominal, eligible nominees, nominees with originals, all valid alternatives and original-only groups each have separate availability. A failed common mesh cannot substitute a favorable single-mesh result.
 * `judgments.json` retains gate failures, intervals, model-specific differences, missing evidence, thermal and current peaks, fill-only and overlapping heat, per-net comparisons, and distinct complete Pareto survivors. The midpoint classifier gives each branch a single attribution and keeps unresolved centers separate. Plated sections may include through-hole transfers.
 * `gallery/index.html` is an offline comparison view. Its local SVG drawings derive from the exact submitted copper snapshot. Export only the reviewed gallery folder with neutral names. Private receipts include solver paths, raw net identities and experiment artifacts. Keep them outside a public checkout.
