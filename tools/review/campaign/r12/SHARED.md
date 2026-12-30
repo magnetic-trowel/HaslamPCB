@@ -205,3 +205,29 @@ The plan SHA-256 was
 `5e96e88012ccae54f490aaa3cda16da9fa61aff5e8d578507be9e7355536400f`.
 The result SHA-256 was
 `6be4b3668290184d8e3d1ad228540f2beffee592c576da970c14b70506943ffb`.
+
+## What else did the thermal offers change?
+
+An independent [changed-net calculation](referee/changed12.py) checked
+the heat-spreading variants against their own inputs, including conductors
+other than the originally nominated aggressor. This diagnostic concerns
+offers. They did not all reach the editor's submission. There were 18
+variants off the original, 13 off the guided review and 10 off the plain
+review. Eleven had no submitted change, two were withheld and one had a
+partial result due to a matrix sign check. The 27 complete comparisons
+span 12 distinct starts. These are repeated measurements on related
+geometry, separate from the frontier set above.
+
+| Unit potential test | Higher | Lower | Overlap | Comparisons with at least one increase |
+|---|---:|---:|---:|---:|
+| Changed net to receiver | 17 | 0 | 23 | 15/27 |
+| Changed net to surroundings | 24 | 1 | 3 | 24/27 |
+| Changed net self capacitance | 17 | 0 | 11 | 17/27 |
+
+Counts in the middle columns are individual probes. One variant raised
+one exterior coupling and lowered another. The direction requires
+separation across the matching numerical models. Preserve the original
+when a thermal edit changes pickup and the drive is unknown. A large
+ground patch can act as a shield or provide a return. Its unit-voltage
+response is evidence to check the actual reference voltage and return
+path, not a prediction of increased emissions.

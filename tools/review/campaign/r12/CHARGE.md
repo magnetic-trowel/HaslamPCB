@@ -171,3 +171,53 @@ python parity12.py check previous expanded packed
 * Plan SHA-256 `7712f5c680c9735e12842e6f44bfc6a9ff04bf6a6a7045129b714519de523bd1`
 * Change report SHA-256 `cdb04bcaec77757572a19d0b4c15c4896d60dd1c45f66a2f1692bb66b9c24fd1`
 * Archive check SHA-256 `637c69596bca36df097e12239f9f3737e7788ea5f8476678792a5be7251d14a3`
+
+## Independent comparison after the placement lock
+
+The 126 scheduled comparisons included 20 missing pairs, 15 holds,
+43 unchanged and 48 tests. Collapsing repeated inputs left 45 distinct
+pairs. Seven involve development circuits (Latch, Relay or Servo).
+The other 38 give a retrospective calibration separate from those
+circuits. Each named probe counts once per distinct pair. Several
+probe names can correspond to one source. None of these results
+affected the authoring study.
+
+In the following cells read **agreed / screen overlap / reference
+unresolved / no reference**. There were zero reversals of a separated
+reference result and zero unavailable screen measurements in 0.10.13.
+The grids are alternative supports on the same cases. Do not add rows.
+
+| Scope | Pairs | Receiver | Source | Reference electrode | Surroundings |
+|---|---:|---:|---:|---:|---:|
+| Primary, other | 38 | 36/11/7/11 | 19/9/7/7 | 22/9/4/7 | 26/5/4/7 |
+| Primary, development | 7 | 2/0/0/5 | 1/0/1/5 | 1/0/1/5 | 1/0/1/5 |
+| Nominated, other | 38 | 16/7/8/34 | 12/1/8/21 | 12/6/3/21 | 14/3/4/21 |
+| Nominated, development | 7 | 3/4/0/0 | 2/3/2/0 | 2/3/2/0 | 5/1/1/0 |
+| All candidates, other | 38 | 40/13/12/0 | 21/11/10/0 | 25/10/7/0 | 30/7/5/0 |
+| All candidates, development | 7 | 3/4/0/0 | 2/3/2/0 | 2/3/2/0 | 5/1/1/0 |
+
+On the primary grids outside development the median absolute relative
+differences versus coverage / panel estimates were 5.1% / 7.9% for
+receivers, 4.6% / 11.4% for source, 4.7% / 11.8% for reference and
+2.3% / 2.7% for surroundings. These compare nonzero reference values
+in the individual before and after measurements. Requiring both
+models to resolve a direction can hide excess confidence. On the
+primary grids the screen separated two nondevelopment receiver
+probes and one development exterior probe which the reference did
+not resolve. On the all-candidate grids the counts were three and
+one respectively. Do not use an isolated indication to discard a route.
+
+For all circuits together, primary direction agreements across all
+four quantities were 111, 107 and 108 for 0.10.8, 0.10.9 and 0.10.13
+respectively. The denominator includes repeated source observations
+and 52 absent primary probes. Increased numerical coverage alone
+does not establish a better selector. The corresponding agreements
+on the common all-candidate support were 141, 126 and 128. Read
+these counts with the numerical caveats above.
+
+```sh
+python checkcharge12.py expanded "$panel" expanded-comparison.json
+```
+
+Comparison SHA-256
+`c236f3b5aed7476406d2e7bbf96b9aea9ffaa2c20eb1f0a267732bc857df1bc6`.

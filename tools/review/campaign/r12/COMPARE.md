@@ -1,6 +1,8 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # The assisted editor and the independent examiner
 
+See the [combined results](RESULTS.md) and [placement study](PLACEMENT.md).
+
 The reusable [skill](../../../../plugins/haslam/skills/review-pcb/SKILL.md)
 and [standalone wheel](../../README.md) work locally. This folder contains
 the experiment, which additionally needs native CAD, the full research

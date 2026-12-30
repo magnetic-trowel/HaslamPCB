@@ -371,3 +371,25 @@ Next tests on known failures, kept outside the frozen study
 * Keep the independent team on placement, thermal and solver controls.
   The field contact gap and the human memory failure stay in the primary
   ledger. A successful numerical sensitivity only supplements it.
+
+## 13:48 UTC, goal check
+
+* The target remains more usable layouts from the same designer. One
+  extra strict start per blank panel falls short of consistent improvement.
+  Dense boards still fail on shared exits. Increasing router time alone
+  left all four long runs open. Recover independently clean options before
+  asking the author to spend more tokens.
+* Keep the model and deterministic alternatives independent. Of 27
+  measurable thermal offers on 12 shared starts, 15 raised a receiver
+  sensitivity. Do not proxy exposure by loss or total copper area.
+  A wider current path deserves a competing return-aware option.
+* Expanded portable checks completed all three previously oversized
+  comparisons with no changes to the other 42 outputs. All 37 campaign
+  tests and 22 independent referee tests passed in separate processes.
+  Preserve the import boundary between review and grading.
+* Freeze authoring work. The independent team is finishing placement,
+  matched heat checks and the gallery. There are 357 probe receipts so
+  far. Next compare the portable directions with common reference
+  supports, report missing evidence and measure whether the strict
+  options reached the visible frontier. The next blind intervention
+  belongs on a fresh panel.
