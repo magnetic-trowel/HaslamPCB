@@ -78,18 +78,52 @@ def _directions(board, loads, spec, checks):
 def _free_bands(cuts, y, bounds, forbidden):
     """Nearest vertical gaps per x event, without building the full x-y grid."""
     left,top,right,bottom = bounds
-    for x in dict.fromkeys(min(right,max(left,u)) for u in [*cuts,left,right]):
-        blocked = sorted((a,b) for l,a,r,b in forbidden if l<x<r)
-        lo = hi = min(bottom,max(top,y))
-        for a,b in blocked:
-            if a<hi<b:
-                hi = b+_SNAP
-        for a,b in sorted(blocked,key=lambda p:-p[1]):
-            if a<lo<b:
-                lo = a-_SNAP
-        for v in (lo,hi,top,bottom):
+    xs = tuple(dict.fromkeys(min(right,max(left,u)) for u in [*cuts,left,right]))
+    # Sweep the same intervals in the scalar sort order for every column.
+    # Stable ordering matters when several boxes share a boundary.
+    ab = sorted(forbidden, key=lambda p:(p[1],p[3]))
+    x = np.array(xs, float)
+    lo = np.full(len(x), min(bottom,max(top,y)), dtype=float)
+    hi = lo.copy()
+    for l,a,r,b in ab:
+        hi[(l<x)&(x<r)&(a<hi)&(hi<b)] = b+_SNAP
+    for l,a,r,b in sorted(ab, key=lambda p:-p[3]):
+        lo[(l<x)&(x<r)&(a<lo)&(lo<b)] = a-_SNAP
+    for i, value in enumerate(xs):
+        for v in (lo[i],hi[i],top,bottom):
             if top<=v<=bottom:
-                yield x,v
+                yield value,v
+
+
+def _clear_positions(points, obstacles, outline, limit):
+    """Filter candidate translations without changing event order or contact rules.
+
+    The open rectangles are Minkowski differences. At exact tangency both
+    faces are legal under this broad-phase test. The polygon check and the
+    final pad/clearance checks remain separate. Bound the temporary arrays
+    independently of the number of poses and blocked windows.
+    """
+    if not points:
+        return
+    points = list(points)
+    if obstacles:
+        left, top, right, bottom = np.asarray(obstacles, float).T
+    chunk = max(1, 262144 // max(len(obstacles), 1))
+    for start in range(0, len(points), chunk):
+        group = points[start:start+chunk]
+        x, y = np.asarray(group, float).T
+        if obstacles:
+            blocked = ((left < x[:, None]) & (x[:, None] < right) &
+                       (top < y[:, None]) & (y[:, None] < bottom))
+            idx = np.flatnonzero(~blocked.any(axis=1))
+        else:
+            idx = np.arange(len(group))
+        if outline is not None and len(idx):
+            a,b,c,d = limit
+            footprint = sh.box(x[idx]+a, y[idx]+b, x[idx]+c, y[idx]+d)
+            idx = idx[sh.covers(outline,footprint)]
+        for i in idx:
+            yield group[i]
 
 
 class Search:
@@ -159,13 +193,7 @@ class Search:
                 seen = dict.fromkeys((round(float(min(r,max(l,u))),6),
                                       round(float(min(b,max(t,v))),6)) for u,v in points)
                 any_free = False
-                for u,v in seen:
-                    if any(x0<u<x1 and y0<v<y1 for x0,y0,x1,y1 in forbidden):
-                        continue
-                    if self.outline is not None:
-                        p,q,s,z = limit
-                        if not self.outline.covers(sh.box(u+p,v+q,u+s,v+z)):
-                            continue
+                for u,v in _clear_positions(seen, forbidden, self.outline, limit):
                     if extra and any(a0<u<a1 and b0<v<b1 for a0,b0,a1,b1 in extra) and (
                             self.roles.check(n,(u,v,angle))):
                         continue

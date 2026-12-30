@@ -403,9 +403,9 @@ def connectivity_changes(before, after, *, limit=5):
                 if len(parts) > 1:
                     rows.append(dict(net=net, kind="new split", groups=list(parts.values())))
 
-    def short_keys(c):
-        return {(tuple(sorted(x["nets"])),x["layer"]) for x in c.get("possible_shorts",[])}
-    for nets,layer in sorted(short_keys(b) - short_keys(a)):
+    from .net_tie import contact_delta
+    added,_ = contact_delta(a,b)
+    for layer,*nets in added:
         rows.append(dict(nets=list(nets), layer=layer, kind="new possible short"))
     return dict(count=len(rows), changes=rows[:limit or None],
                 scope="Saved terminal connectivity only. Check requested nets, fill, DRC and dangling copper separately.")

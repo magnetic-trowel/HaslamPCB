@@ -46,6 +46,10 @@ def heat_notice(row):
     out = dict(peak_board_C=[float(f"{r['peak_board_C']:.6g}") for r in readings],
                hotspot_mm=last["xy_mm"],layer=last["layer"],injected_W=last["board_W"],
                scope="Only declared heat and loaded copper. This is a steady board estimate, not a junction limit.")
+    if all("thermal_grid" in r for r in readings):
+        out["thermal_step_mm"] = [r["thermal_grid"]["step_mm"] for r in readings]
+        if reason := row["thermal_grid"].get("adjustment"):
+            out["thermal_adjustment"] = reason
     if "through_contacts" in row:
         out["through_contacts"] = contact_notice(contact_probes(row))
     if "balance_limit" in last:
@@ -53,6 +57,9 @@ def heat_notice(row):
     if last["contact_rise_K"]:
         ref = max(last["contact_rise_K"],key=last["contact_rise_K"].get)
         out["warmest_source_contact"] = dict(ref=ref, rise_K=last["contact_rise_K"][ref])
+        if support := last.get("contact_support",{}).get(ref):
+            out["warmest_source_contact"].update(face=support["face"],union_mm2=support["union_mm2"],
+                                                 lands=len(support["lands"]))
     if last["area_distributed_induced_W"]:
         out["check_induced_heat_W"] = last["area_distributed_induced_W"]
     if "refinement" in row and not row["refinement"].get("denser"):
@@ -203,13 +210,23 @@ def connection_context(c):
             tie,x=max(contacts,key=lambda t:t[1]["outside_member_pad_mm2"])
         else:
             tie=ties[0]
-        context={k:tie[k] for k in ("ref","pads","nets","status","reason","hold") if k in tie}
+        context={k:tie[k] for k in ("ref","pads","nets","status","reason","hold",
+                                      "bridges","unconfirmed_pads") if k in tie}
+        if tie.get("pad_landings"):
+            context["pad_landing_count"] = len(tie["pad_landings"])
+        from .net_tie import contact_holds
+        context["contact_holds"] = contact_holds(c)
         if contacts:
             context.update(external=x,external_count=len(contacts),
                 check="Inspect this external copper against the declared member pads. "
                       "A declared tie does not authorize a separate contact. Refill and rerun native checks.")
+        elif "possible_shorts" in context["contact_holds"]:
+            context["check"]="Inspect the separate unassigned contact. A local tie cannot authorize it."
+        elif tie.get("bridges"):
+            context["check"]=("Confirm the intended jumper position against these pad groups. "
+                              "Do not remove intentional copper. Joined currents need a combined sheet solve.")
         else:
-            context["check"]="Check the declared pads and their physical bridge before combining conductors."
+            context["check"]="Check each declared pad and its physical bridge in the native editor."
         out.update(tie=context,tie_count=len(ties))
     return out
 

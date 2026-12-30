@@ -54,7 +54,9 @@ def open_review(report):
 
     check = next_step(report)
     c = report["connectivity"]
-    n = {key:len(c[key]) for key in ("split_nets","possible_shorts","refill_required") if c[key]}
+    from .net_tie import contact_holds
+    n = {key:len(c[key]) for key in ("split_nets","refill_required") if c[key]}
+    n.update(contact_holds(c))
     if n:
         check["connection_holds"] = n
     blocked = bool(n or report.get("intent_conflicts") or report.get("change",{}).get("design_changed")

@@ -50,7 +50,16 @@ def geometry(s):
         raise ValueError("resolve connectivity and fill issues before evaluating heat")
     plated = [g for _,g in s._plated.get(layers[0],())]
     holes = merge([*s._holes,*plated])
-    domain = surface_only(sh.difference(merge(s.board.outline),holes,grid_size=SNAP))
+    board = merge(s.board.outline)
+    # The model puts one complete wall around every plated bore. A partial
+    # rim at an edge or routed slot cannot carry that assumed conductance.
+    sh.prepare(board)
+    for hole in plated:
+        if not board.contains_properly(sh.set_precision(hole,SNAP)):
+            p = hole.centroid
+            raise ValueError(f"incomplete plated wall at ({p.x:g}, {p.y:g}) mm. "
+                             "Check edge cuts and slots. Edge plating requires a separate model.")
+    domain = surface_only(sh.difference(board,holes,grid_size=SNAP))
     if not domain.area or not domain.is_valid:
         raise ValueError("invalid board surface")
     if plated and not math.isclose(holes.area,math.fsum(g.area for g in (*s._holes,*plated)),
@@ -67,17 +76,47 @@ class ConditioningError(ValueError):
     """Rejected thermal solve. No node temperatures may be used."""
 
 
-def tessellate(domain,metal,pitch,*,shift=False):
-    """Node the union of boundaries once. Classification is exact per triangle."""
+def grid(domain,metal,pitch):
+    """Bound only the regular background grid. Keep every material contour."""
     a,b,c,d = domain.bounds
     if not math.isfinite(pitch) or pitch<=0:
         raise ValueError("expected a positive thermal mesh pitch")
-    # Reserve nodes for the copper, board and barrel boundaries. Report the
-    # true density. Equal capped grids cannot claim refinement.
-    cap = MAX_GRID/len(metal)
-    step = max(pitch,grid_floor(c-a,d-b,cap))
-    nx = max(1,math.ceil((c-a)/step))
-    ny = max(1,math.ceil((d-b)/step))
+    floor = grid_floor(c-a,d-b,MAX_GRID/len(metal))
+    step = max(pitch,floor)
+    return dict(step_mm=step,floor_mm=floor,
+                divisions=[max(1,math.ceil(span/step)) for span in (c-a,d-b)])
+
+
+def plan(domain,metal,pitch):
+    """Select two thermal grids from geometry alone, before either solve.
+
+    If both requests map to the same capped subdivisions, preserve the
+    finest supported regular grid and double its spacing for the first
+    sample. For a one-cell request, instead bisect the longer span.
+    Electrical field pitches and all post-solve checks stay independent.
+    """
+    first,last = grid(domain,metal,pitch),grid(domain,metal,pitch/2)
+    if first["divisions"] != last["divisions"]:
+        return first,last
+    if first["divisions"] == [1,1]:
+        a,b,c,d = domain.bounds
+        step = max(c-a,d-b)
+        reason = "Both requests fit in one cell. Bisect the longer span."
+    else:
+        step = 2*last["step_mm"]
+        reason = "Both requests reach the same subdivisions. Double the capped thermal step first."
+    pair = grid(domain,metal,step),grid(domain,metal,step/2)
+    if pair[0]["divisions"] == pair[1]["divisions"]:
+        return first,last
+    for item in pair:
+        item["adjustment"] = reason
+    return pair
+
+
+def tessellate(domain,metal,pitch,*,shift=False):
+    """Node the union of boundaries once. Classification is exact per triangle."""
+    a,b,c,d = domain.bounds
+    nx,ny = grid(domain,metal,pitch)["divisions"]
     if shift:
         # Split the first and last strip. Keep all physical contours and
         # maximum edge spacing unchanged.
@@ -125,6 +164,7 @@ class Mesh:
     def __init__(self,s,domain,metal,barrels,pitch,films,*,shift=False):
         pts,ix,edge,area,mask,faces = tessellate(domain,metal,pitch,shift=shift)
         self.pts,self.ix,self.area,self.faces = pts,ix,area,faces
+        self.copper = mask
         self.n = n = len(pts)
         self.layers = layers = tuple(s.z)
         self.hash = sha256(pts.tobytes()+ix.tobytes()).hexdigest()
@@ -197,11 +237,16 @@ class Mesh:
             self._index = sh.STRtree(self.faces)
         return self._index
 
-    def land(self, polygons):
-        """Positive thermal load over the actual contact, including cut cells."""
-        shape = merge(polygons)
+    def overlap(self, shape, layer):
+        """Contact areas on laminate triangles, optionally requiring face copper."""
         ids = self.index.query(shape,predicate="intersects")
-        areas = sh.area(sh.intersection(self.faces[ids],shape))
+        if layer is not None:
+            ids = ids[self.copper[layer][ids]]
+        return ids,sh.area(sh.intersection(self.faces[ids],shape))
+
+    def land(self, polygons, *, layer=None):
+        """Positive thermal load over the actual contact, including cut cells."""
+        ids,areas = self.overlap(merge(polygons),layer)
         if not areas.sum()>0:
             raise ValueError("component heat pad has no land on board")
         weights = np.bincount(self.ix[ids].ravel(),weights=np.repeat(areas/3,3),minlength=self.n)
@@ -220,7 +265,9 @@ class Mesh:
             a,f = self.index.query_nearest(points[missing],max_distance=4*SNAP,all_matches=False)
             ids[np.flatnonzero(missing)[a]] = f
         if (ids<0).any():
-            raise ValueError("current field lies outside thermal surface")
+            x,y = pts[np.flatnonzero(ids<0)[0]]
+            raise ValueError(f"current field lies outside thermal surface on {layer} at ({x:g}, {y:g}) mm. "
+                             "Check outline, slots and drill clearances.")
         idx = self.ix[ids]
         tri = self.pts[idx]
         a = tri[:,0]-tri[:,2]

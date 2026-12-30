@@ -17,7 +17,7 @@ import shapely as sh
 from .intent import fixed_geometry, with_fixed_objects
 from .layout_cost import Geometry, _contacts, _obstructed
 from .layout_roles import Roles
-from .layout_search import Search, _directions, _validate
+from .layout_search import Search, _clear_positions, _directions, _validate
 from .settle import _Scene, _Score, _SNAP, _bounds, _center, _pack, _paths
 
 
@@ -356,17 +356,33 @@ class _Seating:
         coords = np.asarray(poses, float)
         locations = np.stack([m.local(n, a) for _, _, a in poses]) + coords[:, None, [0, 1, 0, 1]]
         free = self.closed(n, locations) | other
-        pos = np.broadcast_to((boxes[:, :2]+boxes[:, 2:])/2, (len(poses), len(boxes), 2)).copy()
-        pos[:, own] = (locations[:, :, :2]+locations[:, :, 2:])/2
-        costs = m.rank(n, state, poses)
-        # Only a matching native open earns priority over the ordered paths.
+        # The score is lexicographic. Keep every tie, in input order,
+        # but don't compute a lower-priority key for a seat already beaten.
+        # Index 0 remains the reference even if an open can be recovered.
+        pool = np.arange(len(poses))
+        for mask in (self.by_pin, self.by_net):
+            if mask.any():
+                key = free[pool, 0][:, mask].sum(axis=1)
+                pool = pool[key == key.min()]
+        if len(pool) > 1 and self.contours.paths:
+            protected, cost = self.contours.priority(boxes, own, locations[np.r_[0,pool]])
+            select = protected[1:] == protected[1:].min()
+            pool, cost = pool[select], cost[1:][select]
+            pool = pool[cost == cost.min()]
+        if len(pool) > 1:
+            counts = free[pool, 0].sum(axis=1)
+            pool = pool[counts == counts.min()]
+        if len(pool) > 1 and self.pairs:
+            pos = np.broadcast_to((boxes[:, :2]+boxes[:, 2:])/2, (len(pool), len(boxes), 2)).copy()
+            pos[:, own] = (locations[pool, :, :2]+locations[pool, :, 2:])/2
+            counts = self.crossings(pos)
+            pool = pool[counts == counts.min()]
+        if len(pool) == 1:
+            return poses[pool[0]]
         # A blocked spare via site costs a landing pitch, not a failed net.
-        costs += free[:, 1] @ self.lane_pitch
-        regressed, paths = self.contours.priority(boxes, own, locations)
-        order = np.lexsort((costs, self.crossings(pos), free[:, 0].sum(axis=1), paths,
-                            regressed, free[:, 0, self.by_net].sum(axis=1),
-                            free[:, 0, self.by_pin].sum(axis=1)))
-        return poses[order[0]]
+        costs = m.rank(n, state, [poses[i] for i in pool])
+        costs += (free[:, 1] @ self.lane_pitch)[pool]
+        return poses[pool[np.argmin(costs)]]
 
 
 def _seats(search, plan, n, state):
@@ -403,6 +419,7 @@ def _seats(search, plan, n, state):
         l, t, r, b = scene.interval(n, angle)
         obstacles = [(h[0]-g[2], h[1]-g[3], h[2]-g[0], h[3]-g[1])
                      for s, k, g in walls for u, v, h in fixed if s == u and not (k and v)]
+        candidates = {}
         for ref, rows in by_ref.items():
             # The supplier can be immovable. Work in the common face.
             ts = [_center(boxes[j]) for _, _, j in rows]
@@ -430,15 +447,10 @@ def _seats(search, plan, n, state):
                             u, v = round(float(u), 6), round(float(v), 6)
                             if not (l <= u <= r and t <= v <= b):
                                 continue
-                            if any(a < u < c and z < v < w for a, z, c, w in obstacles):
-                                continue
-                            if search.outline is not None:
-                                p, q, h, k = limit
-                                if not search.outline.covers(sh.box(u+p, v+q, u+h, v+k)):
-                                    continue
-                            if search.roles and search.roles.check(n, (u, v, angle)):
-                                continue
-                            yield u, v, angle
+                            candidates[u,v] = None
+        for u,v in _clear_positions(candidates,obstacles,search.outline,limit):
+            if not search.roles or not search.roles.check(n,(u,v,angle)):
+                yield u,v,angle
 
 
 def seat(snapshot, requested, fixed, groups, *, loads, checks, seed=0, intent=None,

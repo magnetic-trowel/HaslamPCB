@@ -325,39 +325,46 @@ class Mesh:
 
     def __init__(self, poly):
         tris = shapely.constrained_delaunay_triangles(poly)
-        self.xy = []
-        ids = {}
-        self.tris = []
-        for t in getattr(tris, "geoms", []):
-            cs = list(t.exterior.coords)[:3]
-            vs = []
-            for c in cs:
-                k = (c[0], c[1])
-                if k not in ids:
-                    ids[k] = len(self.xy)
-                    self.xy.append(k)
-                vs.append(ids[k])
-            a, b, c = (self.xy[x] for x in vs)
-            area = _ccw(a, b, c)
-            if abs(area) < 1e-18:
-                continue
-            if area < 0:
-                vs = [vs[0], vs[2], vs[1]]
-            self.tris.append(_Tri(vs))
-        edges = {}
-        for ti, t in enumerate(self.tris):
-            for i in range(3):
-                a, b = t.v[i], t.v[(i + 1) % 3]
-                edges.setdefault((min(a, b), max(a, b)), []).append((ti, i))
-        for lst in edges.values():
-            if len(lst) == 2:
-                (t1, i1), (t2, i2) = lst
-                self.tris[t1].nb[i1] = t2
-                self.tris[t2].nb[i2] = t1
-        self.P = np.array(self.xy) if self.xy else np.zeros((0, 2))
-        polys = [Polygon([self.xy[x] for x in t.v]) for t in self.tris]
-        self.tree = shapely.STRtree(polys) if polys else None
-        self.polys = polys
+        # GEOS returns a collection of closed triangles. Extract their
+        # vertices together. The first appearance of a vertex defines its
+        # ID, including vertices on a subsequently discarded sliver.
+        rings = shapely.get_coordinates(tris).reshape(-1,4,2)
+        corners = rings[:,:3,:].reshape(-1,2)
+        points = list(map(tuple, corners.tolist()))
+        self.xy = list(dict.fromkeys(points))
+        self.P = np.asarray(self.xy, dtype=float).reshape(-1,2)
+        ids = {point:i for i,point in enumerate(self.xy)}
+        indices = np.fromiter(map(ids.__getitem__, points), dtype=np.int64,
+                              count=len(points)).reshape(-1,3)
+        del ids, points, corners
+        a = rings[:,1] - rings[:,0]
+        b = rings[:,2] - rings[:,0]
+        area = a[:,0]*b[:,1] - a[:,1]*b[:,0]
+        flip = area < 0.
+        indices[flip,1:] = indices[flip,2:0:-1]
+        indices = indices[np.abs(area) >= 1e-18]
+        self.tris = [_Tri(v) for v in indices.tolist()]
+        if not self.tris:
+            self.polys, self.tree = [], None
+            return
+
+        # Pair exactly two incident triangles, ignoring boundary and
+        # non-manifold edges. Each edge key is independent of orientation.
+        start = indices.ravel()
+        end = np.roll(indices,-1,axis=1).ravel()
+        keys = np.minimum(start,end)*len(self.xy) + np.maximum(start,end)
+        order = np.argsort(keys, kind="stable")
+        ordered = keys[order]
+        same = np.r_[False,ordered[1:]==ordered[:-1],False]
+        pairs = np.flatnonzero(~same[:-2] & same[1:-1] & ~same[2:])
+        adjacent = np.full(len(keys), None, dtype=object)
+        left, right = order[pairs], order[pairs+1]
+        adjacent[left], adjacent[right] = right//3, left//3
+        for tri, neighbors in zip(self.tris, adjacent.reshape(-1,3).tolist()):
+            tri.nb = neighbors
+        # Build the same CCW rings for boundary ties in locate().
+        self.polys = list(shapely.polygons(self.P[indices]))
+        self.tree = shapely.STRtree(self.polys)
 
     def locate(self, p):
         if self.tree is None:

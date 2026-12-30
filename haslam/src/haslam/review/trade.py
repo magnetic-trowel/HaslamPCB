@@ -157,9 +157,10 @@ def record(report):
     issues = list(intent_issues(report))
     if not report.get("design_sha256") or not report.get("results"):
         issues.append("missing design or loads")
+    from .net_tie import contact_holds
     for name in ("split_nets","possible_shorts","refill_required"):
         if c[name]:
-            issues.append(name)
+            issues.extend(contact_holds(c) if name == "possible_shorts" else (name,))
     incomplete = [z for z in report["zone_layers"] if z["status"]!="saved_unverified"]
     if incomplete:
         issues.append("incomplete saved fills")

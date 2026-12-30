@@ -695,10 +695,9 @@ def _main(argv=None, *, session=None):
                 delta["neighbors"] = pair
         a, b = set(old["connectivity"]["split_nets"]), set(report["connectivity"]["split_nets"])
         delta["split_nets"] = dict(added=sorted(b-a), removed=sorted(a-b))
-        def contacts(result):
-            return {(r["layer"], *r["nets"]) for r in result["connectivity"]["possible_shorts"]}
-        a, b = contacts(old), contacts(report)
-        delta["possible_shorts"] = dict(added=sorted(b-a), removed=sorted(a-b))
+        from .net_tie import contact_delta
+        added,removed = contact_delta(old["connectivity"],report["connectivity"])
+        delta["possible_shorts"] = dict(added=added, removed=removed)
         def terminals(result):
             return {net: sorted(k for g in groups for k in g)
                     for net, groups in result["connectivity"]["terminal_groups"].items()}

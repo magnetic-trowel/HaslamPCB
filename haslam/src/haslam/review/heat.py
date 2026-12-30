@@ -6,6 +6,8 @@ import math
 import numpy as np
 import shapely as sh
 
+from haslam.board.transform import place_geom
+from haslam.place.legalize import pad_shape
 from haslam.materials import K_CU, K_FR4_IN, K_FR4_THROUGH, VIA_PLATING_MM
 from . import heat_mesh as fem
 from .readback import heat_notice as notice, show_heat as show
@@ -86,33 +88,56 @@ def preliminary(snapshot, spec):
     return answer
 
 
-def contacts(snapshot, mesh, spec):
+def contacts(snapshot, mesh, spec, *, support=None):
     """By default share heat by exposed land area on the mounting face."""
     sources = {}
     for ref,watts in spec["part_W"].items():
         mounts = [fp for fp in snapshot.board.footprints if fp.ref==ref]
         if len(mounts)!=1:
             raise ValueError("unknown or ambiguous thermal source "+ref)
-        face = mounts[0].side+".Cu"
+        fp = mounts[0]
+        face = fp.side+".Cu"
+        if face not in (mesh.layers[0],mesh.layers[-1]):
+            raise ValueError(ref+" has no mounting surface on "+face)
         j = mesh.layers.index(face)
         shapes = defaultdict(list)
-        for pads in snapshot.pads.values():
-            for key,poly,layers in pads:
-                root,_,pin = key.rpartition(".")
-                if root==ref and face in layers:
-                    shapes[pin].append(poly)
-        if not shapes:
-            raise ValueError("no mounting face copper for "+ref)
         requested = spec.get("contacts",{}).get(ref)
+        lands = []
+        # Padstacks can differ on the reverse side. Resolve each physical
+        # land on the mounted face, even for repeated pin numbers. A union
+        # alone can silently reallocate all watts from an unsupported pad.
+        for pad in fp.pads:
+            if face not in pad.layers or pad.kind=="np_thru_hole":
+                continue
+            pin = pad.number
+            if requested and pin not in requested:
+                continue
+            placed = place_geom(pad_shape(pad,face),fp.x,fp.y,fp.rot,fp.side)
+            shape = fem.merge([placed])
+            _,cut = mesh.overlap(shape,face)
+            area = float(cut.sum())
+            if not area>0.:
+                raise ValueError(f"{ref}.{pin} has no copper contact on {face} over laminate. "
+                                 "Check footprint placement, outline, slots and drills.")
+            shapes[pin].append(shape)
+            lands.append(dict(pin=pin,shape_mm2=shape.area,copper_mm2=area))
+        if requested and requested.keys()-shapes.keys():
+            missing = sorted(requested.keys()-shapes.keys())
+            raise ValueError(f"unknown heat pad on {ref} {face}: {', '.join(missing)}")
+        if not shapes:
+            raise ValueError(f"no mounting face copper for {ref} on {face}. "
+                             "Part heat needs a physical land. Body-only contact is unsupported.")
+        combined = [v for polygons in shapes.values() for v in polygons]
         if requested:
-            if requested.keys()-shapes.keys():
-                raise ValueError("unknown heat pad on "+ref)
             weights = np.zeros(mesh.n)
             for pin,fraction in requested.items():
-                share = mesh.land(shapes[pin])
+                share = mesh.land(shapes[pin],layer=face)
                 weights += fraction*share/share.sum()
         else:
-            weights = mesh.land(v for polygons in shapes.values() for v in polygons)
+            weights = mesh.land(combined,layer=face)
+        if support is not None:
+            union = mesh.overlap(fem.merge(combined),face)[1].sum() if requested else weights.sum()
+            support[ref] = dict(face=face,union_mm2=float(union),lands=lands)
         weights /= weights.sum()
         mesh.power[j] += watts*weights
         active = np.flatnonzero(weights)
@@ -172,10 +197,15 @@ def switching(s, mesh, signals, pitch, *, fine):
     return active["pulse_W"],induced
 
 
-def sample(s, spec, films, surface, results, signals, pitch, *, fine):
+def sample(s, spec, films, surface, results, signals, pitch, *, fine, grid=None):
+    if grid is None:
+        grid = fem.grid(*surface[:2],pitch)
+
     def run(shift):
-        mesh = fem.Mesh(s,*surface,pitch,films,shift=shift)
-        return _distribute(s,spec,mesh,results,signals,pitch,fine=fine)
+        mesh = fem.Mesh(s,*surface,grid["step_mm"],films,shift=shift)
+        data = _distribute(s,spec,mesh,results,signals,pitch,fine=fine)
+        data["thermal_grid"] = grid
+        return data
     try:
         data = run(False)
     except fem.ConditioningError as exc:
@@ -191,7 +221,8 @@ def sample(s, spec, films, surface, results, signals, pitch, *, fine):
 
 
 def _distribute(s,spec,mesh,results,signals,pitch,*,fine):
-    sources = contacts(s,mesh,spec)
+    support = {}
+    sources = contacts(s,mesh,spec,support=support)
     parts = math.fsum(spec["part_W"].values())
     mean = 0.
     for net,row in results.items():
@@ -212,7 +243,7 @@ def _distribute(s,spec,mesh,results,signals,pitch,*,fine):
         raise ValueError("incomplete thermal input accounting")
     data["balance_limit"] = heat_balance(spec, data["board_mm2"], power=data["board_W"])
     data["balance_limit"]["copper_W"] = mean+pulse
-    data.update(pitch_mm=pitch,ambient_C=spec["ambient_C"],part_W=parts,dc_W=mean,pulse_W=pulse,
+    data.update(pitch_mm=pitch,contact_support=support,ambient_C=spec["ambient_C"],part_W=parts,dc_W=mean,pulse_W=pulse,
                 area_distributed_induced_W=induced,peak_board_C=data["peak_rise_K"]+spec["ambient_C"],
                 contact_rise_K={k:float(theta[j,ids]@weights) for k,(j,ids,weights) in sources.items()})
     return data
@@ -225,13 +256,17 @@ def analyze(s, spec, results, signals, pitch, refine):
     films = validate(spec)
     try:
         surface = fem.geometry(s)
-        row = sample(s,spec,films,surface,results,signals,pitch,fine=False)
+        first,last = fem.plan(*surface[:2],pitch) if refine else (None,None)
+        row = sample(s,spec,films,surface,results,signals,pitch,fine=False,grid=first)
     except _ERRORS as exc:
         return {"error":str(exc)}
     row["assumptions"] = dict(
         input=spec, plating_mm=VIA_PLATING_MM,
         k_W_mK=dict(copper=K_CU,laminate_xy=K_FR4_IN,laminate_z=K_FR4_THROUGH),
-        contacts="Mounting face pad areas or specified fractions. Contact averages are not junction estimates.",
+        contacts="Mounting face copper over laminate, shared by union area or specified fractions. "
+                 "Contact averages exclude package and junction resistance.",
+        grid="pitch_mm requests electrical fields. thermal_grid records the bounded regular grid "
+             "before adding physical contours or shifting the origin.",
         sources="Specified part-to-board watts plus loaded copper at fixed 20 °C resistivity. "
                 "AC leg heat follows its sheet modes. Passive induced watts spread by metal volume. "
                 "Driver and charging dissipation require explicit part_W.",
@@ -247,7 +282,9 @@ def analyze(s, spec, results, signals, pitch, refine):
             "Pin fit, wetting, lead material and interface resistance are unknown.")
     if refine:
         try:
-            b = sample(s,spec,films,surface,results,signals,pitch/2,fine=True)
+            if first["divisions"]==last["divisions"]:
+                raise ValueError("no distinct thermal subdivisions within the regular grid budget")
+            b = sample(s,spec,films,surface,results,signals,pitch/2,fine=True,grid=last)
             b.update(same_mesh=b["mesh_sha256"]==row["mesh_sha256"],denser=b["triangles"]>row["triangles"],
                      delta_K=b["peak_rise_K"]-row["peak_rise_K"])
             row["refinement"] = b
@@ -268,7 +305,8 @@ def record(row,axes,issues,missing):
     if row.get("error"):
         return
     if not fine or uncertain_refinement(fine) or fine.get("pitch_mm")!=row["pitch_mm"]/2:
-        issues.append("unresolved thermal refinement")
+        reason = fine.get("error","no independent denser thermal sample. Check both thermal grids.")
+        issues.append("unresolved thermal refinement — "+reason)
         return
     if row["area_distributed_induced_W"] or fine["area_distributed_induced_W"]:
         missing.append("spatial distribution of induced heat")

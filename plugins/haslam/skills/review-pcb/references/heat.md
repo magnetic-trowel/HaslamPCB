@@ -21,6 +21,14 @@ For example, the following is an illustrative sensitivity test.
 }
 ```
 
+Inspect `thermal_grid` at each level alongside the electrical pitch.
+If both thermal requests have the same subdivisions, the program tries
+a coarser initial heat mesh or bisects a one-cell board. An adjustment
+leaves the two electrical requests alone. Distinct grids are necessary
+for this sensitivity check. They cannot prove convergence. A heat contact
+with no supporting metal on the mounting face needs investigation even
+when another pad of the same part has a good contact.
+
 Use a single film coefficient for identical external faces or give both.
 A zero coefficient models an insulated face. Some heat must escape. List
 part watts **entering the PCB**. If a package also heats a case or airflow,

@@ -204,3 +204,9 @@ receiver's signed drops and mutual response and the declared heat sources.
 Choose between [editing the clean route](improve.md) and trying another
 placement. Compare at the same loads and rules. Keep independent alternatives
 when lower DC loss conflicts with loop area, pickup, access or thermal behavior.
+
+If a declared net tie gives `joined_conductor_analysis_required`,
+keep the physical bridge and check its intended population and current
+path. A legal connection inside a jumper can transfer current between
+two named nets. Treat their losses and dependent measurements as unresolved
+until the combined path is analyzed. Check any outside contact separately.

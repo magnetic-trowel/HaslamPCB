@@ -30,7 +30,8 @@ def _loads(snapshot, report):
     spec = row["assumptions"]["input"]
     films = heat.validate(spec)
     pitch = row["pitch_mm"]
-    mesh = heat_mesh.Mesh(snapshot,*heat_mesh.geometry(snapshot),pitch,films,
+    step = row.get("thermal_grid",{}).get("step_mm",pitch)
+    mesh = heat_mesh.Mesh(snapshot,*heat_mesh.geometry(snapshot),step,films,
                           shift=bool(row.get("mesh_recovery")))
     if mesh.hash!=row["mesh_sha256"]:
         raise ValueError("changed heat mesh")

@@ -45,8 +45,11 @@ def _obstructed(a,b,boxes,gap):
     inverse = 1./np.where(delta==0,1e-12,delta)
     p = (boxes[:,:,:2]-gap-a)*inverse
     q = (boxes[:,:,2:]+gap-a)*inverse
-    start = np.maximum(0.,np.minimum(p,q).max(axis=2))
-    end = np.minimum(1.,np.maximum(p,q).min(axis=2))
+    # Two slabs, always. Avoid the two generic reductions over millions
+    # of tiny two-element rows. In particular, preserve parallel grazes.
+    near, far = np.minimum(p,q), np.maximum(p,q)
+    start = np.maximum(0.,np.maximum(near[:,:,0],near[:,:,1]))
+    end = np.minimum(1.,np.minimum(far[:,:,0],far[:,:,1]))
     return np.maximum(end-start,0.)*np.linalg.norm(delta,axis=2)
 
 
@@ -193,19 +196,37 @@ class Geometry:
                         known.add(p)
                         self.returns.append((p,area,layers,diameter,distances))
 
-    def _access(self,boxes):
+    def _access(self,boxes,moved=None):
         """Projected local exit occupancy. Same-net pads still need room."""
         for i,area,layer,diameter,distances in self.returns:
-            a,b,c,d = boxes[:,i].T
+            # For a stationary via probe, check other stationary contacts
+            # once. Only pads belonging to the trial component can change
+            # availability. Moving probes still need all the contacts.
+            fixed = moved is not None and not moved.start <= i < moved.stop
+            sample = boxes[:1] if fixed else boxes
+            a,b,c,d = sample[:,i].T
             x,y = (a+c)/2,(b+d)/2
             step = distances[i]+_SNAP
             u = np.stack((a-step,c+step,x,x),axis=1)
             v = np.stack((y,y,b-step,d+step),axis=1)
             open_ = sh.contains_xy(area,u,v)
+            if fixed:
+                mask = np.ones(len(distances),bool)
+                mask[moved] = False
+                static = boxes[0,mask]
+                dx = np.maximum(0.,np.maximum(static[:,0]-u.T,u.T-static[:,2]))
+                dy = np.maximum(0.,np.maximum(static[:,1]-v.T,v.T-static[:,3]))
+                open_ &= ~np.any(dx*dx+dy*dy < distances[mask]**2,axis=1)
+                open_ = np.broadcast_to(open_,(len(boxes),4)).copy()
+                nearby,d2 = boxes[:,moved],distances[moved]**2
+            else:
+                nearby,d2 = boxes,distances**2
             for site in range(4):
-                dx = np.maximum(0.,np.maximum(boxes[:,:,0]-u[:,site,None],u[:,site,None]-boxes[:,:,2]))
-                dy = np.maximum(0.,np.maximum(boxes[:,:,1]-v[:,site,None],v[:,site,None]-boxes[:,:,3]))
-                open_[:,site] &= ~np.any(dx*dx+dy*dy<distances**2,axis=1)
+                if fixed and not open_[0,site]:
+                    continue
+                dx = np.maximum(0.,np.maximum(nearby[:,:,0]-u[:,site,None],u[:,site,None]-nearby[:,:,2]))
+                dy = np.maximum(0.,np.maximum(nearby[:,:,1]-v[:,site,None],v[:,site,None]-nearby[:,:,3]))
+                open_[:,site] &= ~np.any(dx*dx+dy*dy<d2,axis=1)
             yield i,layer,diameter,open_
 
     def _local(self, n, angle):
@@ -455,6 +476,6 @@ class Geometry:
             x,y = p[:,:,0],p[:,:,1]
             twice = abs(x*np.roll(y,1,axis=1)-y*np.roll(x,1,axis=1))
             cost += np.sqrt(twice.sum(axis=1)/2)
-        for i,_,diameter,free in self._access(boxes):
+        for i,_,diameter,free in self._access(boxes, self.parts[n] if n is not None else None):
             cost += diameter*(1.-free.mean(axis=1))
         return cost

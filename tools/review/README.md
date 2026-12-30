@@ -11,6 +11,12 @@ coupling, routing, fill and assembly on the real copy. The package
 requires no account, network, benchmark corpus, editor or model server.
 Use a native host for the final connectivity and DRC checks.
 
+Version 0.10.7 separates thermal grid planning from electrical pitches,
+checks each physical land that injects heat and distinguishes a declared
+bridge from a foreign short. A joined conductor without a solved current
+path stays unresolved. Placement evaluates expensive tie breakers only
+where earlier keys are equal, with the original order preserved.
+
 Version 0.10.6 checks the exact proposed change for extra solder
 imbalance, reduced local gaps to other nets and changed overlap across
 layers. Inspect [the preview](../../plugins/haslam/skills/review-pcb/references/improve.md#preview-the-copper) for both the requested and projected edits before
@@ -158,7 +164,7 @@ rule vocabularies and CLI in a Python zipapp. No HaslamPCB installation,
 KiCad, network access or environment change is needed for local review.
 
 ```sh
-python tools/review/pack_review.py --skill dist/haslam_review-0.10.6-py3-none-any.whl review-pcb.zip
+python tools/review/pack_review.py --skill dist/haslam_review-0.10.7-py3-none-any.whl review-pcb.zip
 python -m zipfile -e review-pcb.zip skills
 python -I skills/review-pcb/scripts/haslam-review.pyz --help
 ```
