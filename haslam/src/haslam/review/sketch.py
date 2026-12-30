@@ -135,11 +135,23 @@ def planning(snapshot, spec, *, solve, loads, checks, intent=None):
         from .heat import preliminary
         result["balance_limit"] = preliminary(snapshot,checks["heat"])
     if not solve:
-        if set(spec)-{"fixed", "fixed_overlaps", "drive"}:
-            raise ValueError("--sketch accepts fixed, fixed_overlaps and drive, use --layout for a placement")
+        if set(spec)-{"fixed", "fixed_overlaps", "drive", "service"}:
+            raise ValueError("--sketch accepts fixed, fixed_overlaps, service and drive, use --layout for a placement")
         from .intent import fixed_geometry
         held = {f.ref:f for f in snapshot.board.footprints if f.pads and geometry["parts"][f.ref]["fixed"] is not None}
         assembly = fixed_geometry(held, spec.get("fixed_overlaps", ()))
+        if "service" in spec:
+            from .layout_service import Service
+            from .layout_search import _directions
+            _,_,drive,_ = _directions(snapshot.board,loads,spec,checks)
+            result["service"] = Service(snapshot.board,spec["service"],held,drive,checks).catalog()
+            # Include only named board probes, never file names, coordinates or user notes.
+            result["observations"] = dict(
+                sense={k:{n:row[n] for n in ("net","positive","negative") if n in row}
+                       for k,row in checks.get("sense",{}).items()},
+                loops={k:{n:row[n] for n in ("drive","receiver","current_A","di_dt_A_per_s") if n in row}
+                       for k,row in checks.get("loops",{}).items()},
+                part_W=checks.get("heat",{}).get("part_W",{}))
         if assembly:
             geometry["fixed_geometry"] = assembly
         result.update(geometry=geometry, drive=spec.get("drive", []), loads_A=loads,
@@ -153,7 +165,7 @@ def planning(snapshot, spec, *, solve, loads, checks, intent=None):
         return result
     from .layout_search import propose
     search = {k:v for k,v in spec.items() if k!="pickup"}
-    competing = bool(spec.keys() & {"concepts","priorities","tried"})
+    competing = bool(spec.keys() & {"concepts","priorities","tried","service"})
     if competing:
         from .concepts import compete
         placement = compete(snapshot,spec,loads=loads,checks=checks,intent=intent)
@@ -199,6 +211,16 @@ def compact(report, key=None):
         out.update(shortlist=plan["shortlist"], unavailable=plan["unavailable"],
                    estimates_only=plan["estimates_only"], priorities=plan["priorities"],
                    blocked_concepts=[k for k,v in plan["concept_audit"].items() if not v["ids"]])
+        if "service" in report["inputs"]["spec"]:
+            out["service"] = {}
+            for label,entry in plan["concept_audit"].items():
+                trial = entry.get("service",{})
+                out["service"][label] = dict(id=trial.get("id"),parent=trial.get("parent"),
+                    ready=trial.get("ready",False),changed=trial.get("changed",[]),
+                    reason=trial.get("reason",entry.get("reason")),
+                    rejected=trial.get("rejected",{}),
+                    inferred=[k for k,r in trial.get("matched",{}).items() if r["basis"]!="declared"],
+                    diagnostics=trial.get("diagnostics",[])[:3])
         if not plan["shortlist"] and row:
             out["step"] = "All drawings have been tried. Retain the earlier trials or supply a new concept."
             return out

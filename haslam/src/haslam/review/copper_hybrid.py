@@ -36,7 +36,7 @@ def _drives(snapshot,report,loads,rails,pitch,drive_rows):
     pulses = drive_rows or commutate._drive(snapshot,powers,set(rails),pitch)
     for leg in powers["legs"]:
         name = leg["net"]
-        if name in pulses:
+        if name in cases and name in pulses:
             states = bank.states(pulses[name])
             factor = leg["ac_W"]/math.fsum(r["loss_W"] for r in states)
             cases[name].extend((r["injection_A"],factor) for r in states)

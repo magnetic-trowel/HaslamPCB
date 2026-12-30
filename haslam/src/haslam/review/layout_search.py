@@ -280,7 +280,7 @@ class Search:
         return self.align(state)
 
 
-def propose(snapshot, request, *, loads=None, checks=None, intent=None, competition=False):
+def propose(snapshot, request, *, loads=None, checks=None, intent=None, competition=False, service=None):
     """All free footprints may move. Never alter the saved board or change side."""
     loads = {} if loads is None else loads
     checks = {} if checks is None else checks
@@ -292,6 +292,10 @@ def propose(snapshot, request, *, loads=None, checks=None, intent=None, competit
     held = {f.ref for f in board.footprints if counts[f.ref]!=1 or f.locked or not f.pads
             or f.edge_cuts or "haslam_pose_unknown" in f.attrs} | set(fixed)
     names = sorted(counts.keys()-held)
+    duties = None
+    if service is not None:
+        from .layout_service import Service
+        duties = Service(board, service, held, drive, checks)
     conflicts = [dict(ref=n,reason="fixed or ineligible reference" if n in counts else "unknown reference")
                  for n in requested if n not in names]
     result = dict(schema="haslam.review.layout/1",board_sha256=snapshot.saved.board_sha256,
@@ -398,6 +402,10 @@ def propose(snapshot, request, *, loads=None, checks=None, intent=None, competit
             metrics["trace_tree_A2_squares"] = tree and tree["weighted_squares_A2"]
             if tree:
                 hints["trace_tree"] = tree
+        if duties is not None and duties.named:
+            links = duties.spans(state)
+            metrics.update(service_worst_mm=max(links.values()),service_total_mm=math.fsum(links.values()))
+            hints["declared_spans_mm"] = links
         if competition:
             from .layout_evidence import screen
             screen(model,state,loads,checks,metrics,hints)
@@ -428,6 +436,31 @@ def propose(snapshot, request, *, loads=None, checks=None, intent=None, competit
         add("constructed",independent)
     if requested and not prior:
         result["seed_issue"] = "requested poses could not be jointly legalized"
+    if duties is not None:
+        from .layout_seat import seat
+        # Keep every earlier eligible proposal. Try a single additional
+        # family member on the closest legal parent, or diagnose a blocked
+        # sketch when construction itself failed.
+        candidates[:] = candidates[:limit]
+        seen = {k:r for k,r in seen.items() if any(r is item for item in candidates)}
+        parent = candidates[0] if candidates else None
+        poses = {**scene.origin, **parent["place"]} if parent else target
+        groups,audit = duties.resolve(poses)
+        trial = seat(snapshot,poses,fixed,groups,loads=loads,checks=checks,seed=seed,
+                     intent=intent,fixed_overlaps=request.get("fixed_overlaps",()))
+        duties.exits(trial)
+        next_pose = trial.pop("requested")
+        result["service"] = dict(matched=audit,skipped=duties.skipped,rejected=duties.invalid,
+                                 parent=parent and parent["id"],**trial)
+        if trial["ready"]:
+            state = {n:tuple(next_pose[n]) for n in names}
+            add("seated",state)
+            staged = seen.get(tuple(state[n] for n in names))
+            if staged is None:
+                result["service"].update(ready=False,reason="rejected in placement recheck")
+            else:
+                result["service"]["id"] = staged["id"]
+        limit = len(candidates)
     if not candidates:
         result["reason"] = "no checked placement found. Keep the original and inspect conflicts."
         return _with_corrections(result,board)

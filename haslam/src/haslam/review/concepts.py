@@ -9,7 +9,7 @@ from .summary import digest
 GROUPS = {
     "loss": ("trace_tree_A2_squares", "distribution_squares", "tree_peak_A_per_mm"),
     "routing": ("trapped_plane_pins", "projected_crossings", "direct_obstruction_mm", "net_span_mm"),
-    "loop": ("fan_mm2", "drive_mm", "compact_span_mm"),
+    "loop": ("fan_mm2", "drive_mm", "compact_span_mm", "service_worst_mm", "service_total_mm"),
     "sensing": ("reference_A/", "sensitive_exposure_mm", "sensitive_span_mm"),
     "pickup": ("pickup_nH/", "sensitive_exposure_mm", "compact_span_mm"),
     "thermal": ("neighbour_W_per_mm", "tree_peak_A_per_mm"),
@@ -96,6 +96,30 @@ def _distance(row, other, rows):
     return (score+len(a.keys()^b.keys()))/max(1,len(a.keys()|b.keys())**2)
 
 
+def _exit_trial(meta, audit, rows):
+    # Do not require a native open to have appeared in a projected Pareto
+    # display. A real failed attempt supplies information the proxy lacked.
+    candidates = {r["id"]:r for r in rows if r["id"] not in meta["tried"]}
+    evidence = []
+    for test in audit.values():
+        trial = test.get("service",{})
+        change = trial.get("exit_change",{})
+        if (not trial.get("ready") or trial.get("parent") not in meta["tried"]
+                or trial.get("id") not in candidates or not change.get("cleared")
+                or change.get("crowded")):
+            continue
+        evidence.append((trial,change))
+    if not evidence:
+        return
+    trial,delta = min(evidence,key=lambda v:(-len(v[1]["cleared"]),v[0]["id"]))
+    row = candidates[trial["id"]]
+    axes = meta["frontier_axes"]
+    suggestion = dict(id=row["id"],reason="clears a blocked exit on a previously open net",
+                      concepts=row["concepts"],kind=row["kind"],witness=delta,
+                      estimates={a:row["estimates"][a] for a in axes if a in row["estimates"]})
+    meta["shortlist"] = [suggestion,*[r for r in meta["shortlist"] if r["id"]!=row["id"]][:2]]
+
+
 def compete(snapshot, spec, *, loads, checks, intent):
     entries = spec.get("concepts",{})
     if (not isinstance(entries,dict) or set(entries)&{"original","automatic"} or
@@ -103,7 +127,9 @@ def compete(snapshot, spec, *, loads, checks, intent):
         raise ValueError("concepts must map distinct labels to nonempty pose maps")
     if "escape" in spec:
         raise ValueError("reserve a path separately after comparing the drawings")
-    base = {k:v for k,v in spec.items() if k not in ("concepts","priorities","requested","tried","pickup")}
+    base = {k:v for k,v in spec.items() if k not in ("concepts","priorities","requested","tried","pickup","service")}
+    if "service" in spec and not isinstance(spec["service"],dict):
+        raise ValueError("service must be an object")
     given = spec.get("requested",{})
     if not isinstance(given,dict):
         raise ValueError("requested must be a pose map")
@@ -113,7 +139,7 @@ def compete(snapshot, spec, *, loads, checks, intent):
     results, unique, audit = [], {}, {}
     for label,poses in jobs:
         plan = propose(snapshot,dict(base,requested=poses),loads=loads,checks=checks,
-                       intent=intent, competition=True)
+                       intent=intent, competition=True,service=spec.get('service'))
         if intent is not None:
             from .intent import screen_placement
             screen_placement(snapshot,intent,plan)
@@ -121,12 +147,18 @@ def compete(snapshot, spec, *, loads, checks, intent):
         audit[label] = dict(source_sha256=digest(poses),reason=plan.get("reason"),
                             conflicts=plan["conflicts"],ids=[r["id"] for r in plan["alternatives"]],
                             rejected=plan.get("intent_rejections",[]))
+        trial = plan.get("service")
+        if trial is not None:
+            if trial.get("ready") and trial["id"] not in audit[label]["ids"]:
+                trial.update(ready=False,reason="rejected in declared access recheck")
+            audit[label]["service"] = trial
         for r in plan["alternatives"]:
             item = unique.setdefault(r["id"],r)
             if item["place"]!=r["place"]:
                 raise ValueError("placement ID collision")
             item.setdefault("concepts",[]).append(label)
     result = results[0]
+    result.pop("service",None)
     rows = result["alternatives"] = list(unique.values())
     result["concept_audit"] = audit
     if rows:
@@ -144,6 +176,7 @@ def compete(snapshot, spec, *, loads, checks, intent):
             row["estimates"]["pickup_nH/"+k] = (details["magnitude_span_nH"][-1]
                                                   if details["status"]=="projection" else None)
     front, meta = _contenders(rows,spec)
+    _exit_trial(meta,audit,rows)
     result.update(frontier=front,**meta)
     chosen = [s["id"] for s in meta["shortlist"]]
     rows.sort(key=lambda r:chosen.index(r["id"]) if r["id"] in chosen else len(chosen))

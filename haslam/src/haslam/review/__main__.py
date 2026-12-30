@@ -161,6 +161,8 @@ def _main(argv=None, *, session=None):
     views = parser.add_mutually_exclusive_group()
     views.add_argument("--preflight", action="store_true", help="check an --edit or compare saved terminals with --before, without solving")
     views.add_argument("--actions", action="store_true", help="compact measurements and screened editor actions")
+    parser.add_argument("--priorities", help="comma-separated ordered goals for --handoff on a saved --assist report")
+    views.add_argument("--handoff", action="store_true", help="compact designer or reviewer brief from --sketch or a full saved report")
     views.add_argument("--next", action="store_true", help="one next step or blocking witness")
     views.add_argument("--summary", action="store_true", help="show compact findings and evidence IDs")
     views.add_argument("--tradeoffs", action="store_true", help="side-by-side physical ranges for a baseline comparison")
@@ -190,6 +192,10 @@ def _main(argv=None, *, session=None):
     if session is None:
         parser.add_argument("--portfolio", type=Path, help="remeasure matched layouts with mesh replay")
     args = parser.parse_args(argv)
+    if args.priorities is not None and not (args.handoff and args.report):
+        parser.error("--priorities requires --report and --handoff")
+    if args.handoff and (not (args.report or args.sketch) or args.limit is not None):
+        parser.error("use --handoff with --sketch or --report")
     if args.tradeoffs and not (args.report or getattr(args,"portfolio",None)):
         parser.error("--tradeoffs requires a saved comparison or a baseline portfolio")
     limit = 5 if args.limit is None else args.limit
@@ -272,7 +278,19 @@ def _main(argv=None, *, session=None):
             return batch(read(args.batch))
         except ValueError as exc:
             parser.error(str(exc))
+    def relay(report):
+        from .exchange import handoff
+        try:
+            goals = [g.strip() for g in args.priorities.split(",")] if args.priorities is not None else []
+            view,blocked = handoff(report,priorities=goals)
+            print(json.dumps(view,allow_nan=False))
+            return int(blocked)
+        except (KeyError,TypeError,ValueError,AttributeError,IndexError) as exc:
+            parser.error(f"invalid handoff: {exc}")
+
     def output(report):
+        if args.handoff:
+            return relay(report)
         if args.tradeoffs and (not isinstance(report,dict) or report.get("schema")!="haslam.review.choices/1"):
             parser.error("--tradeoffs requires a saved baseline comparison")
         try:
@@ -391,7 +409,7 @@ def _main(argv=None, *, session=None):
     if args.sketch or args.layout:
         # This is a geometry-only exchange. On an unrouted design the net
         # currents describe future use. Do not solve the placeholder copper.
-        allowed = {"board","sketch","layout","loads","checks","intent"}
+        allowed = {"board","sketch","layout","loads","checks","intent","handoff"}
         if not args.board or any(k not in allowed and v != parser.get_default(k)
                                  for k, v in vars(args).items()):
             parser.error("use BOARD with --sketch or --layout and optional --loads, --checks, --intent")
@@ -403,6 +421,8 @@ def _main(argv=None, *, session=None):
                               loads=read(args.loads) if args.loads else {},
                               checks=read(args.checks) if args.checks else {},
                               intent=read(args.intent) if args.intent else None)
+            if args.handoff:
+                return relay(result)
             print(json.dumps(result, allow_nan=False))
         except RuleInputError:
             raise
@@ -444,8 +464,8 @@ def _main(argv=None, *, session=None):
             parser.error("check and refill inputs require a board")
         if args.board or args.before or args.loads or args.film or args.field or args.tracks or args.two_pad or args.refine or args.pitch is not None or args.probe_width_mm:
             parser.error("--report cannot be combined with board inputs or solver options")
-        if not (args.summary or args.tradeoffs or args.evidence or args.actions or args.next or args.variant or args.netlist):
-            parser.error("choose --next, --summary, --actions, --variant, --netlist or --evidence for --report")
+        if not (args.summary or args.tradeoffs or args.evidence or args.actions or args.next or args.variant or args.netlist or args.handoff):
+            parser.error("choose --handoff, --next, --summary, --actions, --variant, --netlist or --evidence for --report")
         return output(read(args.report))
     if not args.board:
         parser.error("expected a board or --report")

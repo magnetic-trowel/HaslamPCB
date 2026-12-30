@@ -101,14 +101,18 @@ class Snapshot:
         self._plated = defaultdict(list)
         self._local_gap = {}
         self.warnings = list(self.saved.warnings) + list(b.warnings)
-        for f in b.footprints:
+        self._tie_owner = {} if any(f.net_ties for f in b.footprints) else None
+        for idx, f in enumerate(b.footprints):
             if f.cu_text:
                 self.warnings.append(f"{f.ref} copper text requires native glyph check")
             for local, shapes in f.graphics.items():
                 layer = flip_layer(local, len(self.z)) if f.side == "B" else local
                 if layer in self.z:
                     for shape in shapes:
-                        self._add(layer, "", place_geom(shape, f.x, f.y, f.rot, f.side))
+                        g = place_geom(shape, f.x, f.y, f.rot, f.side)
+                        if f.net_ties:
+                            self._tie_owner[id(g)] = (idx, None, g)
+                        self._add(layer, "", g)
             for p in f.pads:
                 layers = [l for l in p.layers if l in self.z]
                 hole = hole_shape(p)
@@ -133,6 +137,8 @@ class Snapshot:
                     land = shape.difference(hole) if hole is not None else shape
                     mask = p.mask_margin if p.mask_margin is not None else b.rules.mask_margin
                     self._local_gap[id(land)] = max(p.clearance, b.rules.mask_to_copper + mask, 0.)
+                    if f.net_ties:
+                        self._tie_owner[id(land)] = (idx, p.number, land)
                     self._add(l, p.net, land, contact)
                 if any(not lands[0].equals(g) for g in lands[1:]):
                     self.issues[p.net].add("layer-dependent padstack")
@@ -242,6 +248,10 @@ class Snapshot:
 
     def _connect(self):
         shorts, thin = {}, []
+        ties, named = [], {}
+        if getattr(self, "_tie_owner", None) is not None:
+            from .net_tie import inspect
+            ties, named = inspect(self)
         for layer, items in self._shapes.items():
             shapes = [row[1] for row in items]
             tree = sh.STRtree(shapes)
@@ -259,11 +269,16 @@ class Snapshot:
                         same.append((i,j))
                 else:
                     pair = tuple(sorted((a, b)))
-                    if (layer, pair) not in shorts:
+                    tie = named.get((layer, min(id(ga), id(gb)), max(id(ga), id(gb)))) if named else None
+                    # Preserve the contact gate. An actual foreign contact on the
+                    # same nets and layer always takes priority over a local tie.
+                    prior = shorts.get((layer, pair))
+                    if not prior or ("tie_ref" in prior and not tie):
                         p = ga.intersection(gb).representative_point()
-                        shorts[layer, pair] = dict(layer=layer, nets=pair, xy_mm=[p.x, p.y])
-                    for n in pair:
-                        self.issues[n].add("foreign or unassigned copper contact")
+                        shorts[layer, pair] = dict(layer=layer, nets=pair, xy_mm=[p.x, p.y], **(tie or {}))
+                    if not tie:
+                        for n in pair:
+                            self.issues[n].add("foreign or unassigned copper contact")
             for i,j,touch in _finite_joins(shapes,same):
                 a,ga,u = items[i]
                 _,gb,v = items[j]
@@ -293,6 +308,8 @@ class Snapshot:
             groups[net] = sorted(sorted(s) for s in parts.values())
         result = dict(terminal_groups=groups, split_nets=sorted(n for n, g in groups.items() if len(g)>1),
                       possible_shorts=list(shorts.values()))
+        if ties:
+            result["net_ties"] = ties
         if thin:
             result["contact_limits"] = [
                 dict(layer=l,net=n,xy_mm=[p.x,p.y],kind=reason,
