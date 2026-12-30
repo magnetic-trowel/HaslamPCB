@@ -1,0 +1,22 @@
+{
+  "clock": {"sources":[{"net":"Net-(U2-Pad1)","victims":["Net-(U1-Pad6)"],"reference":["GND"]}]},
+  "bridge": {"sources":[{"net":"VCC","victims":["D+","D-"],"reference":["GND"]}]},
+  "latch": {"sources":[{"net":"VOUT","victims":["Net-(Q1-G)"],"reference":["GND"]}]},
+  "indicators": {"sources":[{"net":"/PMOD_P1","victims":["/PMOD_P2"],"reference":["GND"]}]},
+  "hall": {"sources":[{"net":"SCLK","victims":["ADC"],"reference":["GND"]},{"net":"Net-(U3-PA5)","victims":["ADC"],"reference":["GND"]}]},
+  "highside": {"sources":[{"net":"/pout","victims":["Net-(U1-IS)","Net-(J1-Pin_4)"],"reference":["GND"]}]},
+  "pump": {"sources":[{"net":"Net-(U2-C1+)","victims":["AIN0","AIN1"],"reference":["AVSS","GND"]},{"net":"Net-(U2-C1-)","victims":["AIN0","AIN1"],"reference":["AVSS","GND"]}]},
+  "stepper": {"sources":[{"net":"Net-(J4-Pin_1)","victims":["Net-(U2-VREF)"],"reference":["GND"]},{"net":"Net-(J4-Pin_2)","victims":["Net-(U2-VREF)"],"reference":["GND"]}]},
+  "transceiver": {"sources":[{"net":"Net-(D6-A1)","victims":["/TxD"],"reference":["GND"]}]},
+  "inverter": {"sources":[{"net":"/PHASE1","victims":["/IA","/IA_SENSE"],"reference":["GND"]},{"net":"/PHASE2","victims":["/IA","/IA_SENSE"],"reference":["GND"]}]},
+  "beacon": {"sources":[{"net":"/1_DRAIN","victims":["Net-(Group_2-G)"],"reference":["/GND"]}]},
+  "servo": {"sources":[{"net":"5V","victims":["PWM1"],"reference":["GND"]}]},
+  "actuator": {"sources":[{"net":"Net-(D1-K)","victims":["Net-(U4-VSENSE)","/BAT_AIN"],"reference":["GND"]}]},
+  "hbridge": {"sources":[{"net":"Net-(J3-Pin_1)","victims":["XTAL1","XTAL2"],"reference":["GND"]},{"net":"Net-(J3-Pin_2)","victims":["XTAL1","XTAL2"],"reference":["GND"]}]},
+  "filter": {"sources":[{"net":"+12V","victims":["Net-(J1-PadT)"],"reference":["GND"]}]},
+  "debug": {"sources":[{"net":"/TCK_TXD_A","victims":["/USB_D+","/USB_D-"],"reference":["GND"]}]},
+  "network": {"sources":[{"net":"/VREG_LX","victims":["/XIN","/XOUT"],"reference":["GND"]}]},
+  "button": {"sources":[{"net":"Net-(J2-Pin_2)","victims":["Net-(U1A-+)"],"reference":["GND"]}]},
+  "relay": {"sources":[{"net":"Net-(D2-Pad1)","victims":["/CH1_ADC"],"reference":["GND"]}]},
+  "codec": {"sources":[{"net":"/I2S_BCLK","victims":["/LLIN","/RLIN"],"reference":["GND"]}]}
+}

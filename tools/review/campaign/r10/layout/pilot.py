@@ -90,7 +90,8 @@ def decision(args, s, intent, runner):
                 limit=1 if args.arm in ("layout","fit","auto") else 3)
     if getattr(args,"competition",None):
         extra = read(args.competition)
-        if (args.arm!="layout" or not runner.wheel or set(extra)!={"concepts","priorities","tried"}):
+        if (args.arm!="layout" or not runner.wheel or not isinstance(extra,dict) or
+                set(extra)-{"service"}!={"concepts","priorities","tried"}):
             raise ValueError("competition requires a staged layout and explicit priorities")
         spec.update(extra,limit=3)
     if runner.wheel:
@@ -116,6 +117,12 @@ def decision(args, s, intent, runner):
     else:
         from haslam.review import layout_search
         report = layout_search.propose(s,spec,loads=loads,checks=checks)
+    if name:=getattr(args,"seat_from",None):
+        trial = report["concept_audit"][name].get("service",{})
+        chosen = None
+        if trial.get("ready") and trial.get("id") not in report["tried"]:
+            chosen = next((r for r in report["alternatives"] if r["id"]==trial["id"]),None)
+        return report,chosen
     if "shortlist" in report and not report["shortlist"]:
         return report,None
     rows = report["alternatives"]
@@ -386,8 +393,13 @@ def experiment(args):
             posed = placed
             placed = reserve(runner,posed,args.reserve,args.reservation_id,intent[1],args.intent)
             if placed is None:
-                case["status"] = "no reservation"
-                return
+                if not getattr(args,"optional_reserve",False):
+                    case["status"] = "no reservation"
+                    return
+                # A geometric screen declined the prewire. No route has
+                # been attempted, so spend the slot on the original pose.
+                case["reservation_declined"] = True
+                placed = posed
             verify(stage,Snapshot(placed),{})
         if args.placement_only:
             case["status"] = "placed"
@@ -476,6 +488,10 @@ if __name__ == "__main__":
                         help="pair exact matching physical trials, charge their full shared stage costs")
     parser.add_argument("--pose", type=Path)
     parser.add_argument("--competition", type=Path)
+    parser.add_argument("--seat-from",choices=("original","automatic"),
+                        help="ablate the pin-service operation on one specific seed")
+    parser.add_argument("--optional-reserve",action="store_true",
+                        help="permit the unmodified pose if no prewire is proposed")
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--seed", required=True, type=int)
     parser.add_argument("--arm", required=True,
@@ -492,6 +508,10 @@ if __name__ == "__main__":
     parser.add_argument("--reserve",type=Path,help="test one optional connection policy on a copy")
     parser.add_argument("--reservation-id",default="all",help="reservation ID or all (default)")
     args = parser.parse_args()
+    if args.seat_from and not args.competition:
+        parser.error("--seat-from requires an explicit competition request")
+    if args.optional_reserve and not args.reserve:
+        parser.error("--optional-reserve requires a named prewire request")
     if args.wheel_python and args.reuse:
         parser.error("frozen wheel validation always runs independent fresh stages")
     if (args.reserve or args.intent) and (not args.wheel_python or args.v1):
