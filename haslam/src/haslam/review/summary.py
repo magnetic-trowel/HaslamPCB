@@ -261,7 +261,7 @@ def present(report, *, limit=5, evidence=None):
                                 errors=sum("error" in t for t in trials),
                                 trials=trials[:limit] if limit else trials)
     if "thermal_relief" in report:
-        from .spokes import notice
+        from .readback import spoke_notice as notice
         notice(report,header,limit=limit)
     if evidence is not None:
         if evidence not in index:
@@ -320,7 +320,7 @@ def present(report, *, limit=5, evidence=None):
         action = "Check the preflight witnesses before editing or routing."
     if header.get("design_changed"):
         action = "Confirm the changed design before comparing measurements."
-    from .fill_precision import notice as precision_notice
+    from .readback import precision_notice
     precision_notice(report, header, limit)
     if "neighbors" in delta:
         from .neighbors import direct

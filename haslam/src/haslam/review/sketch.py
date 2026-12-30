@@ -2,12 +2,6 @@
 """Compact blank-layout interchange. No pose hints for movable parts."""
 from collections import Counter
 
-from haslam.board.transform import pad_xy, place_geom, rotate
-from haslam.place.legalize import hole_shape, pad_shape
-
-from .placement import _extent
-from .probe import _clearance
-
 
 def _mm(pt):
     return [round(v, 6) for v in pt]
@@ -18,6 +12,8 @@ def _bounds(g):
 
 
 def _pad(p, f, copper):
+    from haslam.board.transform import pad_xy, place_geom
+    from haslam.place.legalize import hole_shape, pad_shape
     layers = [layer for layer in p.layers if layer in copper]
     shapes = [place_geom(pad_shape(p, layer), 0, 0, 0, f.side) for layer in layers]
     hole = hole_shape(p)
@@ -28,6 +24,7 @@ def _pad(p, f, copper):
 
 
 def _rings(area, owners, labels):
+    from haslam.board.transform import rotate
     f = owners[area.footprint] if area.footprint else None
 
     def point(x, y):
@@ -45,6 +42,8 @@ def brief(snapshot, fixed=()):
     Boxes and rule minima are planning aids. The native CAD checks remain necessary.
     No UUIDs, file paths, metadata, drawings, fills, or existing movable poses.
     """
+    from .placement import _extent
+    from .probe import _clearance
     b = snapshot.board
     refs = Counter(f.ref for f in b.footprints)
     if isinstance(fixed, str) or set(fixed) - set(refs):
@@ -258,6 +257,7 @@ def compact(report, key=None):
 
 def _verify(before, after, poses):
     """Read back all pads, including unchanged footprints and back-side poses."""
+    from haslam.board.transform import pad_xy
     from haslam.board.transform import pad_xy
     from math import dist, remainder
     if len(after.footprints) != len(before.footprints):

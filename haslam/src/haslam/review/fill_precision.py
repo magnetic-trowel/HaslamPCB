@@ -4,6 +4,7 @@ from copy import copy
 import math
 
 import shapely as sh
+from .readback import precision_notice as notice
 
 # KiCad stores board coordinates in integer nanometres. Opposite rounding of
 # two points can change their separation by at most one grid cell diagonal.
@@ -72,19 +73,3 @@ def measure(snapshot, net, injection, pitch, film):
         return dict(error=str(exc))
     return {key:trial[key] for key in ("error","drop_V","loss_W","rise_K",
                                        "concentration_W_A2_mm4","j_eff_A_mm2") if key in trial}
-
-
-def notice(report, out, limit=3):
-    alerts = report["connectivity"].get("fill_precision")
-    if not alerts:
-        return
-    examples = alerts[:limit or None]
-    out["fill_precision"] = dict(count=len(alerts),examples=examples,
-        action="Inspect near-coincident same-net fill edges. Copper union changes at 1 nm precision. "
-               "Compare both DC solves and regenerate the join before relying on a ranking.")
-    for net in sorted({a["net"] for a in examples}):
-        row = report["results"].get(net,{})
-        if "grid_check" in row:
-            fine = row.get("refinement",{})
-            out["fill_precision"].setdefault("loss_W",{})[net] = [
-                [v.get("loss_W"),v.get("grid_check",{}).get("loss_W")] for v in (row,fine) if v]

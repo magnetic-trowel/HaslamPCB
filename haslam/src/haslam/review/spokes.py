@@ -18,6 +18,7 @@ from ..board.transform import place_geom
 from ..place.legalize import pad_shape
 from . import rule_inputs, trace_paths
 from .fills import _areas, _fill_inputs, legacy_names
+from .readback import spoke_notice as notice
 
 _GRID = 1e-6  # KiCad's integer nanometre grid, expressed in mm
 
@@ -298,23 +299,3 @@ def observe(snapshot):
     except (ArithmeticError, ValueError, sh.errors.GEOSException) as exc:
         return dict(rows=[],minimum_spokes=None,rule_source="unavailable",
                     skipped={"relief geometry unresolved: "+str(exc):1})
-
-
-def notice(report, out, *, limit=1):
-    """Keep compact results small. The full record includes unresolved cases."""
-    info = report.get("thermal_relief")
-    if info and (info["advisory_count"] or info["other_reductions"] or info["skipped"] or
-                 info.get("unverified_count") or any(k!="observed" for k in info.get("states",{}))):
-        out["thermal_relief"] = dict(advisory_count=info["advisory_count"],
-                                    advisories=info["advisories"][:limit or None],
-                                    other_reductions=info["other_reductions"],
-                                    skipped=info["skipped"],verify="Check thermal reliefs after native refill.")
-        row = out["thermal_relief"]
-        for key in ("minimum_spokes","rule_source","states","observed_counts"):
-            if key in info:
-                row[key] = info[key]
-        if info.get("unverified_count"):
-            row.update(unverified_count=info["unverified_count"],
-                       unverified=info["unverified"][:limit or None],
-                       reason="Zero or one saved relief path. Check the effective minimum in the editor. "
-                              "A trace can connect a pad electrically while its relief remains incomplete.")

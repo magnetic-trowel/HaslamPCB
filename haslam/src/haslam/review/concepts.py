@@ -2,7 +2,6 @@
 """Compete reversible drawings without scoring length as power or deleting a concept."""
 import math
 
-from .layout_search import propose
 from .summary import digest
 
 
@@ -121,6 +120,7 @@ def _exit_trial(meta, audit, rows):
 
 
 def compete(snapshot, spec, *, loads, checks, intent):
+    from .layout_search import propose
     entries = spec.get("concepts",{})
     if (not isinstance(entries,dict) or set(entries)&{"original","automatic"} or
             any(not k or not isinstance(v,dict) or not v for k,v in entries.items())):

@@ -1,6 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """A saved report is evidence. Do not use it to bypass an unresolved route."""
 import json
+from pathlib import Path
+import subprocess
+import sys
 
 import pytest
 
@@ -61,3 +64,19 @@ def test_an_incomplete_second_solve_is_never_silently_omitted(tmp_path,capsys):
     r["results"]["V"]["refinement"]={"error":"incomplete"}
     check,held=handoff(r)
     assert held and check["blocked_measurements"][0]["mesh"]=="fine" and "local" not in check
+
+
+def test_standard_library_reads_a_real_thermal_screen(tmp_path,capsys):
+    path,full=review(tmp_path,capsys,BOARD)
+    Path(path).rename(tmp_path/"offline.kicad_pcb")
+    expected=handoff(json.loads(Path(full).read_text()),priorities=["thermal","loss"])
+    # A consumer should be able to open this without site packages,
+    # the layout author's environment, working directory, board or CAD.
+    launch=("import runpy,sys; sys.path.insert(0,sys.argv.pop(1)); "
+            "runpy.run_module('haslam.review',run_name='__main__')")
+    root=Path(__file__).resolve().parents[1]/"src"
+    result=subprocess.run([sys.executable,"-I","-S","-c",launch,str(root),"--report",full,
+                           "--handoff","--priorities","thermal,loss"],
+                          stdin=subprocess.DEVNULL,capture_output=True,cwd=tmp_path)
+    assert result.returncode==int(expected[1]),result.stderr
+    assert json.loads(result.stdout)==expected[0]

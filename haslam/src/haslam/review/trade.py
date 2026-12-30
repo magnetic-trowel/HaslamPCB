@@ -280,7 +280,7 @@ def record(report):
     if enclosure:
         result["grid_samples"] = enclosure
     if c.get("fill_precision"):
-        from .fill_precision import notice as precision_notice
+        from .readback import precision_notice
         precision_notice(report,result)
         # Include grid variants in ranges only. Keep primary and refined
         # saved-copper samples in order for nominal reporting.
@@ -465,7 +465,7 @@ def rank(records, baseline, *, prefer="probe_W", independent=False):
     if (contact_study and not independent and best != baseline and baseline in front and
             (prefer == "board_rise_K" or prefer.startswith("contact_rise_K/")) and
             not preserves(records[best],base,prefer=prefer)):
-        from .heat_contacts import compare
+        from .readback import compare_contacts as compare
         result["contact_review"] = dict(withheld=best, evidence=compare(records[best],base))
         best = baseline
     after = records[best]["samples"]
@@ -763,10 +763,10 @@ def decision(result, limit=0):
                    saved_uW=fine((base["samples"]["probe_W"][-1]-samples["probe_W"][-1])*1e6),
                    worst_mV=fine(samples["max_drop_V"][-1]*1e3),
                    loss=changes["probe_W"], drop=changes["max_drop_V"])
-        from .spokes import notice
+        from .readback import spoke_notice as notice
         notice(record,row,limit=limit)
         if "board_rise_K" in samples:
-            from .heat import show as show_heat
+            from .readback import show_heat
             show_heat(row,record,base)
         if "layout_W" in samples:
             row.update(**_layout(samples), layout=changes["layout_W"],
@@ -880,10 +880,10 @@ def table(result, limit=0):
                                 probe_uW=rounded(values["probe_W"][-1]*1e6),
                                 worst_mV=rounded(values["max_drop_V"][-1]*1e3))
         row.update(_layout(values))
-        from .spokes import notice
+        from .readback import spoke_notice as notice
         notice(record,row)
         if "board_rise_K" in values:
-            from .heat import show as show_heat
+            from .readback import show_heat
             show_heat(row,record,base)
         if "layout_W" in values:
             row["layout"] = direction(interval(record,"layout_W"),interval(base,"layout_W"))
@@ -1041,7 +1041,7 @@ def ranges(own):
                 values[a] = x[0] if x[0]==x[1] else x
         row = rows[k] = dict(absolute=values)
         if "through_contacts" in record:
-            from .heat_contacts import compare
+            from .readback import compare_contacts as compare
             row["through_contacts"] = compare(record,own["records"][own["baseline"]])
         signed = {name:[float(f"{op(v):.5g}") for op in (min,max)]
                   for name,v in record.get("signed",{}).items() if name in values}
@@ -1105,6 +1105,6 @@ def compact(result, limit=5):
         out["conditional_nets"] = result["records"][key]["conditional_nets"]
         out["land_warnings"] = result["records"][key]["land_warnings"]
         out["lands_checked"] = result["records"][key]["lands_checked"]
-        from .spokes import notice
+        from .readback import spoke_notice as notice
         notice(result["records"][key],out,limit=limit)
     return out

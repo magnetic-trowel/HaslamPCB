@@ -8,8 +8,6 @@ A connected pair establishes neither operation nor the direction of current.
 from collections import Counter, defaultdict
 import re
 
-from haslam.circuit.netlist import Netlist
-
 
 _UNIT = re.compile(r"^\s*(?:\d+(?:[.,]\d*)?|[.,]\d+)\s*[pnumµμ]?\s*([FH])(?:$|[\s/])", re.I)
 
@@ -50,6 +48,7 @@ def _reach(net, by_net, parts, skip):
 
 
 def survey(board, specs=None, roles=None):
+    from haslam.circuit.netlist import Netlist
     nl = Netlist.from_board(board)
     counts = Counter(p.refdes for p in nl.parts.values())
     roles = roles or {}

@@ -25,10 +25,20 @@ Haslam never calls an AI model. It is free, open source, and runs on your own co
 
 ## Try it
 
-### Review an existing layout without KiCad
+### Help a coding agent lay out and review a PCB offline
 
-Give a coding agent the [review-pcb skill](plugins/haslam/skills/review-pcb/SKILL.md)
-and the [small Python package](tools/review/README.md). After installation try
+Give the agent the [review-pcb skill](plugins/haslam/skills/review-pcb/SKILL.md).
+Use the [portable folder](tools/review/README.md#one-folder-for-an-agent)
+with Python 3.11+, NumPy, SciPy 1.12+ and Shapely 2.1+. It works without
+installing HaslamPCB or KiCad. For example, replace `haslam-review` below
+with `python -I /path/to/review-pcb/scripts/haslam-review.pyz`.
+The [wheel](tools/review/README.md) provides the installed command.
+
+On a blank board, ask the agent to preserve the mechanical interfaces,
+identify each critical pin pair and propose a floorplan. The reviewer can
+fit it, check pin escapes and offer alternatives. Route copies with the
+host or supply explicit paths. Compare the actual saved copper before
+choosing a placement. On an existing layout, start with
 
 ```sh
 haslam-review board.kicad_pcb --two-pad --summary
@@ -44,7 +54,7 @@ With known currents and critical nets, use the [load and check format](plugins/h
 
 ```sh
 haslam-review board.kicad_pcb --loads loads.json --checks checks.json --pitch 0.5 --refine --assist > run.json
-haslam-review --report run.json --next
+haslam-review --report run.json --handoff
 ```
 
 The saved report keeps the detailed measurements local. The agent can

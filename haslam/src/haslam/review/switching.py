@@ -10,10 +10,6 @@ or device switching energy without a circuit model.
 from functools import lru_cache
 import math
 
-import numpy as np
-
-from haslam.em.skin import delta
-
 
 SCHEMA = "haslam.review.switching/1"
 MODEL = ("Specified centered trapezoid in the ordered loop. Passive reduction of lateral currents, "
@@ -102,6 +98,8 @@ def spectrum(f, d, rise, fall, thickness_mm):
     derivatives. Sum the excess over DC explicitly. Keep omitted variance
     visible even for edges much faster than the modeled harmonics.
     """
+    import numpy as np
+    from haslam.em.skin import delta
     r, t = f*rise, f*fall
     variance = d*(1-d) - (r+t)/6
     n = np.arange(1, 4097, dtype=float)
@@ -238,6 +236,7 @@ def _add_bank(sample, snapshot, node, loop, other, passive, *, refine=False):
 
 def analyze(snapshot, spec, compact, loops, refine, *, preserve=(), passive=None):
     """Price the same physical case on both meshes. Do not sum unrelated edges."""
+    import numpy as np
     from .electric import sweep
     from .summary import uncertain_refinement, unresolved_drive
     import shapely as sh

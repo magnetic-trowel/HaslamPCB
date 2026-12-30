@@ -21,6 +21,16 @@ modules from the board directory. Prefer the packaged version over an
 unrelated copy on PATH. If any dependencies are missing, report which
 ones and use a suitable trusted environment.
 
+Reading a saved report is lighter. With the trusted portable script and
+Python 3.11+ the agent can read the handoff from a previous calculation
+without the numerical dependencies. Keep the complete report for tracing
+the calculation. A saved comparison is a screen unless its independent
+verification is present and matches.
+
+```sh
+python -I "/path/to/review-pcb/scripts/haslam-review.pyz" --report run.json --handoff
+```
+
 ## Installed command
 
 For a HaslamPCB source installation use its existing environment and
@@ -36,7 +46,7 @@ directory containing `dist`. With compatible dependencies already present
 use the exact local filename, for example
 
 ```sh
-python -m pip install --no-index dist/haslam_review-0.10.2-py3-none-any.whl
+python -m pip install --no-index dist/haslam_review-0.10.3-py3-none-any.whl
 python -m pip check
 haslam-review --help
 ```

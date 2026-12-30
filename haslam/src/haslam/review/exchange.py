@@ -108,8 +108,13 @@ def handoff(report, *, priorities=()):
         out = compact(report)
         return out,not bool(out["count"])
     if tag=="haslam.review.choices/1":
-        from .choices import delivery
-        out = delivery(report)
+        from .trade import decision
+        out = decision(report)
+        if "menu" not in report:
+            # A baseline comparison is a screen. Expose its provisional
+            # choice without promoting it to an independently verified one.
+            out["nominee"] = out["recommended"]
+            out.update(recommended=None,status="screen_only",withheld=report["unresolved"])
         return out,bool(out["withheld"])
     if tag=="haslam.review.blocked/1":
         return {k:report[k] for k in ("schema","section","file_type","reason","step") if k in report},True

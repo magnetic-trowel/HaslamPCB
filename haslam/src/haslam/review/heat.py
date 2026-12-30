@@ -8,6 +8,7 @@ import shapely as sh
 
 from haslam.materials import K_CU, K_FR4_IN, K_FR4_THROUGH, VIA_PLATING_MM
 from . import heat_mesh as fem
+from .readback import heat_notice as notice, show_heat as show
 
 
 def number(x):
@@ -255,28 +256,6 @@ def analyze(s, spec, results, signals, pitch, refine):
     return row
 
 
-def notice(row):
-    readings = [r for r in (row,row.get("refinement",{})) if "peak_board_C" in r]
-    if not readings:
-        return dict(error=row.get("error","unresolved board heat"))
-    last = readings[-1]
-    out = dict(peak_board_C=[float(f"{r['peak_board_C']:.6g}") for r in readings],
-               hotspot_mm=last["xy_mm"],layer=last["layer"],injected_W=last["board_W"],
-               scope="Only declared heat and loaded copper. This is a steady board estimate, not a junction limit.")
-    if "through_contacts" in row:
-        from .heat_contacts import collect, notice as contact_notice
-        out["through_contacts"] = contact_notice(collect(row))
-    if "balance_limit" in last:
-        out["balance_limit"] = last["balance_limit"]
-    if last["contact_rise_K"]:
-        ref = max(last["contact_rise_K"],key=last["contact_rise_K"].get)
-        out["warmest_source_contact"] = dict(ref=ref, rise_K=last["contact_rise_K"][ref])
-    if last["area_distributed_induced_W"]:
-        out["check_induced_heat_W"] = last["area_distributed_induced_W"]
-    if "refinement" in row and not row["refinement"].get("denser"):
-        out["unresolved"] = row["refinement"].get("error","no denser thermal mesh")
-    return out
-
 def readings(row):
     yield "board_rise_K",row["peak_rise_K"]
     for ref,rise in row["contact_rise_K"].items():
@@ -315,20 +294,3 @@ def confirm(s,report,ranked,spec,signals,pitch):
         attach(ranked,report["checks"]["heat"]["board"],b)
     for key,value in readings(b):
         ranked["samples"][key].append(value)
-
-
-def show(row,record,base):
-    from .trade import direction,interval
-    key = "board_rise_K"
-    if key not in record["samples"]:
-        return
-    values = record["samples"][key]
-    row.update(board_rise_K=[float(f"{x:.6g}") for x in values],
-               board_heat=direction(interval(record,key),interval(base,key)))
-    if "through_contacts" in record or "through_contacts" in base:
-        from .heat_contacts import compare
-        row["through_contacts"] = compare(record,base)
-    contacts = [n for n in record["samples"] if n.startswith("contact_rise_K/")]
-    if contacts:
-        worst = max(contacts,key=lambda k:record["samples"][k][-1])
-        row["warmest_source"] = dict(ref=worst.split("/",1)[1],rise_K=record["samples"][worst][-1])

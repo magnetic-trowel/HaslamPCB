@@ -144,7 +144,7 @@ def feedback(report, limit=3):
                 "For an unloaded tap keep its branch out of force-current copper up to its intended "
                 "landing. Check real contact extent, input current and polarity before relying on cancellation.")
     if "board" in tests.get("heat",{}):
-        from .heat import notice
+        from .readback import heat_notice as notice
         out["temperature"] = notice(tests["heat"]["board"])
     if c.get("conditional_nets"):
         out["check_refill"] = sorted(c["conditional_nets"])

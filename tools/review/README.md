@@ -147,7 +147,7 @@ rule vocabularies and CLI in a Python zipapp. No HaslamPCB installation,
 KiCad, network access or environment change is needed for local review.
 
 ```sh
-python tools/review/pack_review.py --skill dist/haslam_review-0.10.2-py3-none-any.whl review-pcb.zip
+python tools/review/pack_review.py --skill dist/haslam_review-0.10.3-py3-none-any.whl review-pcb.zip
 python -m zipfile -e review-pcb.zip skills
 python -I skills/review-pcb/scripts/haslam-review.pyz --help
 ```

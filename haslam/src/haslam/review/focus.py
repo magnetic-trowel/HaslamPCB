@@ -3,7 +3,7 @@
 from collections import defaultdict
 from math import fsum, isfinite
 
-from . import access_guard, assist, concepts, heat, returns, switching
+from . import access_guard, assist, concepts, readback, returns, switching
 
 
 def _number(value):
@@ -73,7 +73,7 @@ def _runs(rail, thickness):
 
 def _heat(row):
     """Actual declared power, independently of contact temperature ordering."""
-    info = heat.notice(row)
+    info = readback.heat_notice(row)
     sources = row["assumptions"]["input"]["part_W"]
     fine = row.get("refinement",{})
     info.update(part_W=row["part_W"], dc_W=row["dc_W"], pulse_W=row["pulse_W"],

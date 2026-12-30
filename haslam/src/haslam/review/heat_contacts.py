@@ -18,6 +18,10 @@ from haslam.board.transform import place_geom
 from haslam.place.legalize import hole_shape, pad_shape
 from . import heat_mesh as fem
 from .summary import digest
+from .readback import (
+    _matched, _owned, compare_contacts as compare,
+    contact_notice as notice, contact_probes as collect,
+)
 
 
 def _check(condition, message):
@@ -212,42 +216,6 @@ def retry(row, shifted):
         else:
             first["recovery_error"] = other["reason"]
 
-def collect(row, extra=None):
-    """Capture matched probes by case, never as unrelated global extremes."""
-    if "through_contacts" not in row:
-        return None
-    levels = [row] + ([row["refinement"]] if "refinement" in row else [])
-    if extra is not None:
-        levels.append(extra)
-    probes = [level.get("through_contacts", {}) for level in levels]
-    first = probes[0]
-    info = dict(mode=first["mode"], status="unavailable")
-    if all(z.get("status") == "not_applicable" for z in probes):
-        return dict(info, status="not_applicable", reason=first["reason"])
-    for level,p in zip(levels,probes):
-        if p.get("status") != "ok":
-            return dict(info, reason=p.get("reason", "missing contact refinement"))
-        origin = p.get("recovery", {}).get("original_mesh_sha256", p["mesh_sha256"])
-        if not origin or origin != level.get("mesh_sha256"):
-            return dict(info, reason="contact evidence on a different thermal mesh")
-        if (first["pattern_sha256"], first["board_sha256"]) != (p["pattern_sha256"], p["board_sha256"]):
-            return dict(info, reason="contact geometry or board changed within refinement")
-    samples, envelopes = {}, []
-    for p in probes:
-        for case, response in p["probes"].items():
-            envelopes.extend(response["independent_K"])
-            for side in ("mount", "half", "fillet"):
-                values = samples.setdefault(case+"/"+side, {})
-                for key, value in response[side].items():
-                    values.setdefault(key, []).append(value)
-    for level in levels:
-        envelopes.append(level["peak_rise_K"])
-    return dict(info, status="ok", pattern_sha256=first["pattern_sha256"],
-                board_sha256=first["board_sha256"], samples=samples,
-                shifted_levels=sum("recovery" in p for p in probes),
-                independent_K=[min(envelopes), max(envelopes)],
-                heated_packages=first["heated_packages"], plated_pads=first["plated_pads"])
-
 
 def attach(record, row, extra=None):
     data = collect(row, extra)
@@ -258,33 +226,6 @@ def attach(record, row, extra=None):
     record["through_contacts"] = data
     if data["status"] == "unavailable":
         record["missing"] = sorted(set(record["missing"]) | {"through-contact sensitivity"})
-
-
-def _owned(record):
-    info = record.get("through_contacts")
-    if info and info["status"] == "ok" and info["board_sha256"] != record.get("board_sha256"):
-        return dict(status="unavailable", reason="contact evidence on a different board")
-    return info
-
-
-def _matched(a, b):
-    if not (a or b):
-        return None
-    if not a or not b:
-        return "missing contact study"
-    if a["status"] == b["status"] == "not_applicable":
-        return None
-    for item in (a,b):
-        if item["status"] != "ok":
-            return item["reason"]
-    if a["pattern_sha256"] != b["pattern_sha256"]:
-        return "different through-contact geometry, stack or loading"
-    if a["samples"].keys() != b["samples"].keys():
-        return "different contact scenarios"
-    for name, axes in a["samples"].items():
-        if axes.keys() != b["samples"][name].keys():
-            return "different heated contacts"
-    return None
 
 
 def preserves(better, other, *, prefer=None):
@@ -299,39 +240,3 @@ def preserves(better, other, *, prefer=None):
                    for name,axes in a["samples"].items())
     return all(max(values) <= min(b["samples"][name][key])
                for name,axes in a["samples"].items() for key,values in axes.items())
-
-
-def notice(info):
-    out = {k:info[k] for k in ("status","mode","reason","heated_packages","plated_pads",
-                               "independent_K","shifted_levels") if k in info}
-    if info["status"] == "ok":
-        out["scope"] = ("Mounted, equal and opposite land heat with the same plated walls. "
-                        + ("Includes a solid Cu pin probe. " if info["mode"] == "lands_and_pin" else "")
-                        + "Mounted-face readings and an independent board-rise envelope in K. "
-                        "Ranking samples matching contacts only. "
-                        "Pin fit and solder coverage unknown.")
-    return out
-
-
-def compare(record, base):
-    """Retain original directions and identify contact-dependent conclusions."""
-    from .trade import direction, interval
-    a, b = (_owned(record), _owned(base))
-    if not (a or b):
-        return None
-    if reason := _matched(a,b):
-        return dict(status="unmatched", reason=reason, ranking="unavailable")
-    out = notice(a)
-    if a["status"] != "ok":
-        return out
-    changed = {}
-    for case, axes in a["samples"].items():
-        for key, x in axes.items():
-            old = direction(interval(record,key),interval(base,key))
-            new = direction([min(x),max(x)], [min(b["samples"][case][key]),max(b["samples"][case][key])])
-            if old != new:
-                changed.setdefault(key, {"nominal":old})[case] = new
-    out["ranking"] = "contact_dependent" if changed else "unchanged_in_matched_probes"
-    if changed:
-        out["changes"] = changed
-    return out

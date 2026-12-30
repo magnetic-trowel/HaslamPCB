@@ -10,6 +10,11 @@ def launch():
         raise SystemExit("Haslam Review requires Python 3.11 or later.")
     if not sys.flags.isolated:
         raise SystemExit('Use python -I "path/to/haslam-review.pyz" with your normal review arguments.')
+    # Reading a saved handoff is pure Python. The shared CLI validates
+    # option combinations and never reopens a board for this operation.
+    if "--handoff" in sys.argv and any(v=="--report" or v.startswith("--report=") for v in sys.argv):
+        from haslam_review.review.__main__ import main
+        return main()
     required = []
     for package,minimum in (("numpy",None),("scipy",(1,12)),("shapely",(2,1))):
         try:

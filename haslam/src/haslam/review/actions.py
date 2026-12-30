@@ -161,7 +161,7 @@ def next_step(report):
                step=s["next_experiment"], scope="Saved-board screen only. Confirm schematic and native checks.")
     _switching(report,out)
     _manufacturing(report, out)
-    from .spokes import notice
+    from .readback import spoke_notice as notice
     notice(report,out)
     if "fill_precision" in s:
         out["fill_precision"] = s["fill_precision"]
@@ -188,7 +188,7 @@ def next_step(report):
     if failures:
         out.update(blocked_measurements=failures[:3], blocked_count=len(failures))
     if thermal := report.get("checks",{}).get("heat"):
-        from .heat import notice as heat_notice
+        from .readback import heat_notice
         out["board_heat"] = heat_notice(thermal["board"])
     if probes := report.get("checks",{}).get("sense"):
         out["sense"] = dict(list(probes.items())[:3])

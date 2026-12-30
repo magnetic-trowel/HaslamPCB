@@ -126,6 +126,9 @@ def smoke(root, cli):
     loss = comparison["primary"]["probe_W"]
     assert comparison["recommended"] == "trial" and max(loss["after"]) < min(loss["before"])
     measured = save("comparison.json", run("--portfolio", spec))
+    handoff = run("--report", measured, "--handoff")
+    assert handoff["status"] == "screen_only" and handoff["recommended"] is None
+    assert handoff["nominee"] == run("--report", measured, "--next")["recommended"]
     observed=run("--report",measured,"--tradeoffs")
     assert observed==run("--portfolio",spec,"--tradeoffs")
     assert observed["only_separated_minimum"]["dc_uW"]=="trial"
