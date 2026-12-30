@@ -139,7 +139,8 @@ def compete(snapshot, spec, *, loads, checks, intent):
     results, unique, audit = [], {}, {}
     for label,poses in jobs:
         plan = propose(snapshot,dict(base,requested=poses),loads=loads,checks=checks,
-                       intent=intent, competition=True,service=spec.get('service'))
+                       intent=intent, competition=True,service=spec.get('service'),
+                       tried=spec.get("tried",[]))
         if intent is not None:
             from .intent import screen_placement
             screen_placement(snapshot,intent,plan)

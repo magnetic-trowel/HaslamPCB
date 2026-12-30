@@ -280,7 +280,7 @@ class Search:
         return self.align(state)
 
 
-def propose(snapshot, request, *, loads=None, checks=None, intent=None, competition=False, service=None):
+def propose(snapshot, request, *, loads=None, checks=None, intent=None, competition=False, service=None, tried=()):
     """All free footprints may move. Never alter the saved board or change side."""
     loads = {} if loads is None else loads
     checks = {} if checks is None else checks
@@ -446,9 +446,17 @@ def propose(snapshot, request, *, loads=None, checks=None, intent=None, competit
         parent = candidates[0] if candidates else None
         poses = {**scene.origin, **parent["place"]} if parent else target
         groups,audit = duties.resolve(poses)
+        # Native opens only describe one particular attempted pose. No
+        # transfer to the automatic family or a second designer's revision.
+        use_opens = bool(duties.opens and parent and isinstance(tried,(list,tuple))
+                          and len(tried)==1 and parent["id"]==tried[0])
         trial = seat(snapshot,poses,fixed,groups,loads=loads,checks=checks,seed=seed,
+                     failed_nets=sorted(duties.opens) if use_opens else (),
                      intent=intent,fixed_overlaps=request.get("fixed_overlaps",()))
-        duties.exits(trial)
+        if use_opens and trial.get("ready") and "open_evidence" in trial:
+            duties.exits(trial)
+        elif duties.opens:
+            trial["opens_held"] = "need a single matching tried placement ID and its unaltered legal parent"
         next_pose = trial.pop("requested")
         result["service"] = dict(matched=audit,skipped=duties.skipped,rejected=duties.invalid,
                                  parent=parent and parent["id"],**trial)

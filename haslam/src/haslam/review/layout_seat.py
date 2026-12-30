@@ -18,7 +18,7 @@ from .intent import fixed_geometry
 from .layout_cost import Geometry, _contacts, _obstructed
 from .layout_roles import Roles
 from .layout_search import Search, _directions, _validate
-from .settle import _Scene, _Score, _SNAP, _bounds, _center, _pack
+from .settle import _Scene, _Score, _SNAP, _bounds, _center, _pack, _paths
 
 
 def _facts(board, groups, movable, messages):
@@ -51,6 +51,9 @@ def _facts(board, groups, movable, messages):
             (f, p), (g, q) = pins[a][0], pins[b][0]
             if f.ref != n or g.ref == n or not p.net or p.net != q.net:
                 reason = "use matched-net pins of satellite and service part"
+                break
+            if "haslam_pose_unknown" in g.attrs:
+                reason = "unresolved service pose"
                 break
             if n not in movable:
                 reason = "fixed, locked or otherwise ineligible satellite"
@@ -132,7 +135,7 @@ def _gates(scene, state, moving):
         if not pin or not net or count[net] < 2 or layer not in ("F.Cu", "B.Cu"):
             continue
         nc = board.rules.netclasses.get(board.nets[net].netclass)
-        w = max(scene.width, nc.track_width or 0. if nc else 0.)
+        w = max(scene.width, (nc and nc.track_width) or 0.)
         if w <= 0:
             continue
         side = layer[0]
@@ -178,15 +181,81 @@ def _gates(scene, state, moving):
             yield pin, net, 1 if side == "F" else 2, route.bounds, w/2, gap, axis, (x, y), end, diameter, drill
 
 
+
+class _Contours:
+    """Compare explicit excitations and victims without guessing a return path."""
+    def __init__(self, model, idx, checks):
+        self.paths = {}
+        cuts = {frozenset((i,j)): (i,j,other,gap) for i,j,other,gap,_ in model.corridors}
+        for key, spec in sorted(checks.get("loops", {}).items()):
+            for role in ("drive", "receiver"):
+                legs = spec.get(role, [])
+                if not legs:
+                    continue
+                # A span can be projected even when the external closure is
+                # unknown. Only a closed sequence of packages has a loop area.
+                closed = len(legs) > 1 and all(
+                    b.rsplit(".", 1)[0] == a.rsplit(".", 1)[0]
+                    for (_, _, b), (_, a, _) in zip(legs, legs[1:]+legs[:1]))
+                path = [idx[p] for _, a, b in legs for p in (a, b)]
+                known = [cuts[frozenset((i, j))] for i, j in zip(path[::2], path[1::2])
+                         if frozenset((i, j)) in cuts]
+                self.paths[key + "/" + role] = (np.array(path), closed, known)
+
+    def values(self, boxes):
+        pos = (boxes[:, :, :2]+boxes[:, :, 2:])/2
+        for name, (path, closed, known) in self.paths.items():
+            p = pos[:, path]
+            a, b = boxes[:, path[::2]], boxes[:, path[1::2]]
+            gap = np.maximum(0., np.maximum(a[:, :, :2]-b[:, :, 2:], b[:, :, :2]-a[:, :, 2:]))
+            row = dict(span_mm=np.linalg.norm(p[:, ::2]-p[:, 1::2],axis=2).sum(axis=1),
+                       max_box_gap_mm=np.linalg.norm(gap,axis=2).max(axis=1))
+            if closed:
+                # Absolute triangular areas avoid rewarding a crossed loop.
+                p -= p.mean(axis=1, keepdims=True)
+                x, y = p[:, :, 0], p[:, :, 1]
+                cross = x*np.roll(y, 1, axis=1)-y*np.roll(x, 1, axis=1)
+                row["fan_area_mm2"] = abs(cross).sum(axis=1)/2
+            if known:
+                row["projected_obstruction_mm"] = sum(
+                    _obstructed(pos[:, i],pos[:, j],boxes[:, others],gap[:,None]).sum(axis=1)
+                    for i,j,others,gap in known)
+            yield name,row
+
+    def report(self, boxes):
+        return {key:dict({k:float(v[0]) for k,v in row.items()},
+                         probed_legs=len(self.paths[key][2]), legs=len(self.paths[key][0])//2)
+                for key,row in self.values(boxes[None])}
+
+    def priority(self, boxes, own, locations):
+        # The first alternative is always the feasible incumbent. Compare each
+        # declared contour separately before optimizing speculative spare lanes.
+        protected = np.zeros(len(locations),bool)
+        cost = np.zeros(len(locations))
+        if not self.paths:
+            return protected,cost
+        batch = np.broadcast_to(boxes, (len(locations), *boxes.shape)).copy()
+        batch[:, own] = locations
+        for _, row in self.values(batch):
+            for axis, values in row.items():
+                protected |= values > values[0]
+                cost += np.sqrt(values) if axis == "fan_area_mm2" else values
+        return protected,cost
+
+
 class _Seating:
-    def __init__(self, model, state, parts):
+    def __init__(self, model, state, parts, quiet, checks, pins, nets):
         self.m = model
         self.parts = parts
         self.idx = {p: i for i, p in enumerate(model.pin) if p}
         self.gates = list(_gates(model.scene, state, set(parts)))
+        self.contours = _Contours(model, self.idx, checks)
+        self.by_pin = np.array([g[0] in pins for g in self.gates], bool)
+        self.by_net = np.array([g[1] in nets and g[0] not in pins for g in self.gates], bool)
         # Gate by pad masks for each moved component. Other seats can
         # share a lane blocker, so count the union once, never per object.
         gates = len(self.gates)
+        self.lane_pitch = np.array([g[9]+2*g[5] for g in self.gates])
         self.via = np.array([g[8] for g in self.gates], float).reshape(-1, 2)
         self.watch = {}
         for n in parts:
@@ -203,6 +272,7 @@ class _Seating:
                         if pin is None:
                             via[j, i] = max(via[j, i], drill/2+model.scene.board.rules.hole_to_hole)
             self.watch[n] = rect, via*via
+        self.quiet = quiet
         self.pairs = []
         for links in parts.values():
             for num, (net, a, b) in enumerate(links):
@@ -257,7 +327,20 @@ class _Seating:
         blocked = self.occupied(boxes)
         lengths = {n:sum(math.dist(pos[self.idx[a]], pos[self.idx[b]]) for _, a, b in links)
                    for n, links in self.parts.items()}
-        return dict(service_mm=sum(lengths.values()), by_part_mm=lengths,
+        quiet = []
+        for i, j, other, gap, _ in self.m.corridors:
+            key = frozenset((self.m.pin[i], self.m.pin[j]))
+            if key not in self.quiet:
+                continue
+            clipped = _obstructed(pos[i], pos[j], boxes[None, other], gap[:, None])[0]
+            if clipped.any():
+                k = other[clipped.argmax()]
+                quiet.append(dict(pins=sorted(key), blocker=self.m.pin[k] or "keepout or drill",
+                                  projected_overlap_mm=float(clipped.sum())))
+        return dict(contours=self.contours.report(boxes),
+                    observed_pin_blocks=int(blocked[0, self.by_pin].sum()),
+                    observed_net_blocks=int(blocked[0, self.by_net].sum()),
+                    service_mm=sum(lengths.values()), by_part_mm=lengths, quiet_obstructions=quiet,
                     crossed_pairs=int(self.crossings(pos[None])[0]),
                     probed_exits=len(self.gates), probed_via_sites=sum(int(bool(g[9])) for g in self.gates),
                     crowded_pins=[row[0] for row, hit in zip(self.gates, blocked[0]) if hit],
@@ -276,9 +359,13 @@ class _Seating:
         pos = np.broadcast_to((boxes[:, :2]+boxes[:, 2:])/2, (len(poses), len(boxes), 2)).copy()
         pos[:, own] = (locations[:, :, :2]+locations[:, :, 2:])/2
         costs = m.rank(n, state, poses)
-        # Order alternatives by the number of occupied pad exits and crossed
-        # service pairs, then by the existing feed, loop and exposure score.
-        order = np.lexsort((costs, self.crossings(pos), free[:, 1].sum(axis=1), free[:, 0].sum(axis=1)))
+        # Only a matching native open earns priority over the ordered paths.
+        # A blocked spare via site costs a landing pitch, not a failed net.
+        costs += free[:, 1] @ self.lane_pitch
+        regressed, paths = self.contours.priority(boxes, own, locations)
+        order = np.lexsort((costs, self.crossings(pos), free[:, 0].sum(axis=1), paths,
+                            regressed, free[:, 0, self.by_net].sum(axis=1),
+                            free[:, 0, self.by_pin].sum(axis=1)))
         return poses[order[0]]
 
 
@@ -354,15 +441,20 @@ def _seats(search, plan, n, state):
                             yield u, v, angle
 
 
-def seat(snapshot, requested, fixed, groups, *, loads, checks, seed=0, intent=None, fixed_overlaps=()):
+def seat(snapshot, requested, fixed, groups, *, loads, checks, seed=0, intent=None,
+         failed_exits=(), failed_nets=(), fixed_overlaps=()):
     """Generate one placement alternative on an unrouted board.
 
     Each group is {"part": "C1", "connections": [["C1.1", "U1.3"], ["C1.2", "U1.2"]]}.
     Service pins can belong to different parts. Connections convey intent, never
     permission to route, or to change an existing pad, net, side or constraint.
-    Keep the fitted parent as a separate candidate for routed comparison.
+    Pass failed_exits (pins) or failed_nets only from a native open report
+    for this exact starting placement. No result is inferred from a spare
+    via test. Keep the fitted parent as a separate routed alternative.
     """
     board = snapshot.board
+    if not isinstance(fixed, (list, tuple, set, dict)):
+        raise ValueError("fixed must identify held components")
     req = dict(fixed=list(fixed), requested=requested, seed=seed)
     fixed, poses, sensitive, compact = _validate(board, req, checks)
     count = Counter(f.ref for f in board.footprints)
@@ -371,7 +463,7 @@ def seat(snapshot, requested, fixed, groups, *, loads, checks, seed=0, intent=No
     names = sorted(count.keys()-held)
     messages = []
     out = dict(schema="haslam.review.layout_seat/1", ready=False, changed=[],
-               requested={n:list(p) for n, p in poses.items()}, diagnostics=messages,
+               requested={n:list(p) for n, p in requested.items()}, diagnostics=messages,
                baseline={}, estimates={},
                scope="Placement estimate only. Keep the input and compare after routing, refill and DRC.")
     parts = _facts(board, groups, set(names), messages)
@@ -419,16 +511,38 @@ def seat(snapshot, requested, fixed, groups, *, loads, checks, seed=0, intent=No
         if not state or check(state):
             return hold("cannot legalize satellites alone; supply a legal fit", conflicts)
         out["legalized"] = sorted(n for n in parts if target[n] != state[n])
-    pairs, owners, drive, closed = _directions(board, loads, req, checks)
-    known = {(net, frozenset((a, b))) for net, a, b, _ in pairs}
-    for links in parts.values():
+    pairs, owners, _, closed = _directions(board, loads, req, checks)
+    # A signal crossing an unoccupied quiet-reference corridor has no
+    # direct pull from its own net. Include the named terminals explicitly.
+    quiet = [leg for spec in checks.get("loops", {}).values() for leg in spec.get("receiver", [])]
+    quiet.extend([spec["net"], spec["positive"], spec["negative"]]
+                 for spec in checks.get("sense", {}).values())
+    _paths(board, {}, quiet)
+    known = {(net, frozenset((a, b))) for net, a, b, current in pairs if current is None}
+    for links in (*parts.values(), quiet):
         for net, a, b in links:
             key = net, frozenset((a, b))
             if key not in known:
                 pairs.append((net, a, b, None))
                 known.add(key)
     model = Geometry(_Score(scene, pairs, owners), compact, sensitive, closed)
-    plan = _Seating(model, state, parts)
+    def names_in(values, known, kind):
+        if not isinstance(values, (list, tuple, set)) or any(
+                not isinstance(k, str) or not k or k not in known for k in values):
+            raise ValueError(f"{kind} requires known names from this starting board")
+        return set(values)
+
+    unique = Counter(p for p in model.pin if p)
+    pins = names_in(failed_exits, {k for k, count in unique.items() if count == 1}, "failed_exits")
+    nets = names_in(failed_nets, model.nets, "failed_nets")
+    if (pins or nets) and state != target:
+        messages.append(dict(reason="placement changed during legalization, native opens ignored"))
+        pins, nets = set(), set()
+    plan = _Seating(model, state, parts, {frozenset((a, b)) for _, a, b in quiet}, checks, pins, nets)
+    if pins or nets:
+        out["open_evidence"] = dict(pins=sorted(pins), nets=sorted(nets),
+            unprobed_pins=sorted(pins - {g[0] for g in plan.gates}),
+            unprobed_nets=sorted(nets - {g[1] for g in plan.gates}))
     search = Search(model, seed, roles)
     order = sorted(parts)
     random.Random(seed).shuffle(order)

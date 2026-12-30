@@ -162,6 +162,7 @@ def _main(argv=None, *, session=None):
     views.add_argument("--preflight", action="store_true", help="check an --edit or compare saved terminals with --before, without solving")
     views.add_argument("--actions", action="store_true", help="compact measurements and screened editor actions")
     parser.add_argument("--priorities", help="comma-separated ordered goals for --handoff on a saved --assist report")
+    views.add_argument("--spread", choices=("fin","via"), help="screen a thermal pour or via trial on BOARD from a matching --report")
     views.add_argument("--handoff", action="store_true", help="compact designer or reviewer brief from --sketch or a full saved report")
     views.add_argument("--next", action="store_true", help="one next step or blocking witness")
     views.add_argument("--summary", action="store_true", help="show compact findings and evidence IDs")
@@ -218,6 +219,27 @@ def _main(argv=None, *, session=None):
         except (OSError, ValueError) as exc:
             parser.error(f"{path}: {exc}")
 
+    if args.spread:
+        allowed = {"board","report","spread","refill_record"}
+        if not (args.board and args.report) or any(
+                k not in allowed and v != parser.get_default(k) for k,v in vars(args).items()):
+            parser.error("use BOARD --report FILE --spread fin|via and optional --refill-record")
+        from .dc import Snapshot
+        from .focus_probe import spread
+        try:
+            snapshot = (session.snapshot if session else Snapshot)(args.board)
+            if args.refill_record:
+                snapshot = snapshot.with_refill(read(args.refill_record))
+            report = read(args.report)
+            if report.get("assist",{}).get("schema")!="haslam.review.assist/1":
+                raise ValueError("need a full --assist --refine review with loads and heat checks")
+            plan = spread(snapshot,report,mode=args.spread)
+            print(json.dumps(plan,allow_nan=False))
+            return int("edit" not in plan)
+        except RuleInputError:
+            raise
+        except (OSError,KeyError,ValueError,TypeError,IndexError,AttributeError,ArithmeticError) as exc:
+            parser.error(f"invalid spreading request ({exc})")
     if args.simulation or args.before_simulation:
         allowed = {"board", "simulation", "before", "before_simulation", "limit"}
         if not args.board or not args.simulation or any(

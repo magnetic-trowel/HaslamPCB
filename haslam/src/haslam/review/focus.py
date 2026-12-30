@@ -3,7 +3,7 @@
 from collections import defaultdict
 from math import fsum, isfinite
 
-from . import assist, concepts, heat, returns, switching
+from . import access_guard, assist, concepts, heat, returns, switching
 
 
 def _number(value):
@@ -174,8 +174,47 @@ def _trials(report):
         row = next(filter(select,rows),None)
         if row:
             options.append((purpose,row))
-    return {purpose:{k:r[k] for k in ("id","origin","kind","counts","relation") if k in r}
+    fields = ("id","origin","kind","counts","relation","estimated_total_uW","estimated_layout_uW",
+              "estimated_worst_mV","estimated_compact_added_mm2")
+    return {purpose:{k:r[k] for k in fields if k in r}
             for purpose,r in options}, len(by_id)
+
+
+def _target(group,evidence):
+    """One concrete observation. Different dimensions are never pooled."""
+    if group=="thermal":
+        trial = next(iter(evidence["heat"].values()))
+        return {k:trial[k] for k in ("warmest_source_contact","hotspot_mm","layer","unresolved") if k in trial}
+    if group=="routing":
+        pressure = [(row["uncovered_mm"],name) for name,row in evidence["returns"].items()
+                    if row.get("uncovered_mm",0)>0]
+        if pressure:
+            value,name = max(pressure)
+            return dict(probe=name,uncovered_mm=value)
+    if group=="loss" and evidence["switching"]:
+        # A named large pulse loss may live on intentionally constrained copper.
+        pairs = [(r["pulse_uW"],name) for name,r in evidence["switching"].items()
+                 if _number(r.get("pulse_uW"))]
+        if pairs:
+            _,name=max(pairs)
+            return dict(node=name,**evidence["switching"][name])
+    metrics = {
+        "loop":("loops","drive_area_mm2"),
+        "pickup":("loops","magnetic_V","mutual_nH"),
+        "sensing":("sense","sense_V"),
+        "routing":("rails","j_eff_A_mm2","drop_V"),
+        "loss":("rails","loss_W")}
+    if group not in metrics:
+        return None
+    table,*fields=metrics[group]
+    for field in fields:
+        candidates = [(max(map(abs,r[field])),name) for name,r in evidence[table].items() if r.get(field)]
+        if candidates:
+            _,name=max(candidates)
+            row=evidence[table][name]
+            flags = {k:row[k] for k in ("polarity_unresolved","check_closure","repeated_mesh_or_node_count",
+                                        "refinement_error","access") if k in row}
+            return dict(probe=name,metric=field,samples=row[field],**flags)
 
 
 def assess(report, *, priorities=()):
@@ -184,6 +223,7 @@ def assess(report, *, priorities=()):
             report.get("assist",{}).get("schema")!="haslam.review.assist/1"):
         raise ValueError("one-fault review requires --loads, --refine and --assist")
     goals = concepts.priorities(priorities) if priorities not in ((),[]) else ["loss","routing"]
+    access_guard.bound_intent(report)
     evidence,runs = _evidence(report)
     handles,total = _trials(report)
     loops,sense = evidence["loops"],evidence["sense"]
@@ -202,7 +242,9 @@ def assess(report, *, priorities=()):
             options["thermal"] = ("Check the hottest source land, spreading path and opposite-face copper. Recheck assembly separately.", "taper")
         if runs or evidence["returns"] or any("via" in r for r in rails.values()):
             options["routing"] = ("Test the most loaded exit and its receiving metal before adding more drills.", "contacts")
-        options["loss"] = ("Test one loaded path including both endpoints. Compare feed and return after refill.", "automatic")
+        options["loss"] = (("Trace pulse loss through its actual contacts and return. Compare DC loss and charging separately."
+                            if evidence["switching"] else
+                            "Test one loaded path including both endpoints. Compare feed and return after refill."), "automatic")
     if report.get("lands",{}).get("checked"):
         options["fabrication"] = ("Inspect solder balance at the changed lands, thermal reliefs and added drills.", "assembly")
     key = next((k for k in [*goals,"loss","routing","loop","fabrication"] if k in options),None)
@@ -214,9 +256,10 @@ def assess(report, *, priorities=()):
                "Signed transfer is DC. Pickup assumes the declared field excitation, not measured EMI.")
     if key:
         question,method = options[key]
-        out["focus"] = dict(group=key,question=question,trial=handles.get(method))
+        out["focus"] = dict(group=key,question=question,trial=handles.get(method),
+                            target=_target(key,evidence))
     if runs and "all" not in report["assist"].get("skipped",{}):
-        run = max(runs,key=lambda t:t["isolated_saving_W"])
+        run = max(runs,key=lambda t:(t["isolated_saving_W"],t["net"],t["lead"]["uuid"]))
         edits = run.pop("edits")
         out["local"] = dict(**run,edit=dict(tracks=edits),
             scope="Connected same-net width trial only. Isolated savings exclude redistribution, overlaps and moved fills. "

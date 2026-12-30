@@ -112,3 +112,58 @@ def test_declared_orientation_and_shape_of_access(tmp_path):
     assert out["ready"] and out["requested"]["C"][2] == 90
     out = run(s, intent={"orientation":{"C":{"side":"B","confidence":"declared","angle_deg":90}}})
     assert not out["ready"]
+
+def test_dont_invent_a_closure_or_equate_a_spare_landing_with_an_open(tmp_path):
+    s = fixture(tmp_path)
+    checks = {"loops":{"pulse":{
+        "drive":[["V","C.1","U.1"],["G","U.2","C.2"]],
+        "receiver":[["S","J.1","U.3"]]}}}
+    out = seat(s,REQ,["J","P"],[SERVICE],loads={},checks=checks)
+    for stage in ("baseline", "estimates"):
+        role = out[stage]["contours"]
+        assert role["pulse/drive"]["fan_area_mm2"] > 0
+        assert role["pulse/drive"]["probed_legs"] == 2
+        assert "fan_area_mm2" not in role["pulse/receiver"]
+        assert role["pulse/receiver"]["span_mm"] == pytest.approx(12)
+        assert out[stage]["observed_pin_blocks"] == out[stage]["observed_net_blocks"] == 0
+    assert out["estimates"]["contours"]["pulse/drive"]["max_box_gap_mm"] < (
+        out["baseline"]["contours"]["pulse/drive"]["max_box_gap_mm"])
+
+
+def test_open_names_are_validated_and_stale_feedback_is_ignored(tmp_path):
+    s = fixture(tmp_path)
+    for bad in ({"failed_exits":["U.8"]}, {"failed_exits":"U.3"}, {"failed_nets":["other"]}):
+        with pytest.raises(ValueError):
+            run(s,**bad)
+    unknown = run(s,failed_exits=["C.2"])
+    assert unknown["open_evidence"]["unprobed_pins"] == ["C.2"]
+    start = {**REQ, "C":REQ["U"][:]}
+    out = run(s,request=start,failed_exits=["U.3"])
+    assert out["ready"] and out["legalized"] and "open_evidence" not in out
+    assert "native opens ignored" in str(out["diagnostics"])
+
+
+def test_a_native_open_gets_priority_over_a_shorter_bypass(tmp_path):
+    # A tight-fitting bypass blocks the package's nominal outward signal
+    # track. Its location is only speculative evidence until a router fails.
+    c = [("1","V",0,-.5), ("2","G",0,.5)]
+    u = [("1","V",-1,-1), ("2","G",-1,1), ("3","S",-1,0), ("4","Q",1,0)]
+    s = Snapshot(pcb(tmp_path, FRAME + component("U",u) + component("C",c,-7) +
+                     component("D",c,8) + pad("J",-12,0,net="S") + pad("P",12,net="Q")))
+    s.board.rules.track_min = .2
+    s.board.rules.clearance = .15
+    s.board.rules.via_min = .9
+    s.board.rules.via_drill_min = .35
+    start = {**REQ,"C":[-1,0,0]}
+    keep = run(s,request=start)
+    assert keep["requested"] == start and "U.3" in keep["estimates"]["crowded_pins"]
+    pin = run(s,request=start,failed_exits=["U.3"])
+    net = run(s,request=start,failed_nets=["S"])
+    assert pin["baseline"]["observed_pin_blocks"] == 1
+    assert net["baseline"]["observed_pin_blocks"] == 0
+    assert net["baseline"]["observed_net_blocks"] == 1
+    assert net["baseline"]["contours"]["load/drive"]["fan_area_mm2"] == pytest.approx(1.5)
+    for out in (pin,net):
+        assert out["changed"] == ["C"] and "U.3" not in out["estimates"]["crowded_pins"]
+        assert out["estimates"]["service_mm"] > keep["estimates"]["service_mm"]
+        assert out["estimates"]["contours"]["load/drive"]["projected_obstruction_mm"] == 0

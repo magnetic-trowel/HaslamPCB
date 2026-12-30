@@ -61,3 +61,25 @@ Before the first blind drawing, 30 December 2026 UTC, local benchmark clock.
   separately. Different objectives or numerical overlap are not victories
   by a tie-breaker. Human-as-saved comparisons remain separate when
   refill changes the input.
+
+## Implementation lock
+
+At 07:54 UTC before selection or viewing any holdout outcomes, the
+R12 placement and editing engine was sealed. The wheel SHA-256 is
+`7030f94c5623ba372f2926234d69ecab1f219fc61da5012d9e00831007da624b`.
+The wheel and benchmark source list digest is
+`0a3b94014e9b4bd819bd5b1106fa6293f4d41b3d20e08db0b6890eec54ca4447`.
+The anonymized intent receipt digest is
+`880826774b8d45dccfdae63b4d16c5eac37e0d2220158c8b34a7a17d53fb9696`.
+Use the same response and pose rules even when a new feature or
+presentation change is made later. Freeze late editor and referee
+implementations individually before feeding them the held-out drafts.
+
+The R11 comparison uses the prior release for layout and nomination
+with the same stated priorities as R12. The unaided model receives
+native diagnostics. The assisted model sees feedback about its first
+fitted pose. If two valid literal drawings survive, unaided selection
+is by a separate native-only model call. An additional reranking arm
+holds those drawings constant and changes only who chooses. Thus the
+blank comparison measures authoring and selection **with a common route
+backend**. It cannot establish an advantage over freehand trace drawing.
