@@ -86,6 +86,38 @@ and current versions separately.
    R12 wheel. The model supplies the entire intended copper on each try.
    This measures a different operation from the placement experiment.
 
-Use `python -m unittest test_outcomes12` for the independent comparison
-checks. Consult each experiment's README for its additional tests, costs
+## Replay selection and verify the distribution
+
+From this directory run the following checks with Python and pytest.
+The retention analysis requires the original `routed12` and `cost12.json`
+files under the working directory. It compares the displayed alternatives
+on each start to an independently reconstructed set. Count a menu only
+when at least two distinct outputs clear all gates and have complete data.
+Also report singleton menus and failures. A withheld candidate and a
+dominated candidate are different states. The pooled comparison asks how
+much each method contributed when looking across *all* the submissions.
+
+```sh
+python -m pytest -q test_outcomes12.py test_retain12.py test_screen12.py
+python outcomes12.py "$grade" "$work/selection/pins.json" paired.json r12 r11 unaided seat automatic rerank human
+python retain12.py "$grade" "$work" retention.json
+python screen12.py "$grade" calibration "$review" "$work/routed12/candidates.json" --workers 2
+```
+
+Here `grade` is the sealed judgment file and `review` is the installed CLI
+in a fresh virtual environment. Put the single distribution wheel beside
+the environment directory. This solver check uses the physical inputs
+from the fixture and the nominated and unselected board files. No
+independent values are passed to the reviewer. Match on file digests,
+project rules, terminal cases and probe keys. Use absolute pickup
+magnitudes only where polarity stays resolved. A change in precision,
+a repeated mesh, an unrefined current leg or an analytic kernel interval
+straddling zero cannot establish a direction on its own. Interpret
+relative errors carefully, particularly at near-zero taps.
+
+See [the portable skill instructions](../../README.md#one-folder-for-an-agent)
+for the install-free folder or the wheel. The local workflow and referee
+do not share a Python installation.
+
+Consult each experiment's README for its additional tests, costs
 and limitations. No evidence here constitutes clearance to manufacture.

@@ -76,7 +76,8 @@ def summarize(report):
         if any(not item or item.get("error") for item in pair):
             held[name]="missing measurement"
             return False
-        if pair[1].get("same_mesh") or pair[1].get("same_node_counts"):
+        if (pair[1].get("same_mesh") or pair[1].get("same_node_counts")
+                or pair[1].get("denser") is False):
             held[name]="repeated discretization or node count"
             return False
         if pair[1].get("unrefined_legs"):
@@ -181,7 +182,7 @@ def report(grades,measurements,scope):
         if j not in measurements or not in_scope(r,scope) or r["arm"]=="human":
             continue
         fast=measurements[j]["values"]
-        gold=r["measurements"][scope]["axes"]
+        gold=r["fv"] if scope=="FV" else r["measurements"][scope]["axes"]
         games[r["board"],r["seed"]][r["artifact_sha"]]=fast,gold
         if j in unique:
             continue
@@ -230,7 +231,7 @@ def main(a):
     start=perf_counter()
     with ThreadPoolExecutor(a.workers) as pool:
         measured=dict(pool.map(screen,eligible.values()))
-    res={k:report(ref["records"],measured,k) for k in ("nominal","nominated","all")}
+    res={k:report(ref["records"],measured,k) for k in ("nominal","nominated","all","FV")}
     times=[m["seconds"] for m in measured.values()]
     save(a.out/"calibration.json",dict(results=res,binding=sha(a.judgments),
         charged_seconds=statistics(times),sum_worker_s=fsum(times),elapsed_s=perf_counter()-start,
