@@ -57,10 +57,13 @@ def illustration(root,group,board,seed,first,second,scope):
     add("Copper loss    mW  ·  finite volume","dc_W","wall",1e3)
     add("Current density    A/mm²  ·  RMS","concentration_A_mm2","peec",1.)
     add("Peak drop    mV","max_drop_V","peec",1.e3)
+    add("Via loss    µW","copper/via_W","peec",1.e6)
     add("Loop inductance    nH","loop_H","peec",1.e9)
     add("Mutual inductance    pH  ·  magnitude","copper_mutual_H","peec",1.e12)
+    add("Shared resistance    µΩ","shared_ohm","peec",1.e6)
     add("Receiver coupling    fF  ·  coverage","victim_F","coverage",1.e15)
     add("Exterior charge per volt    fF","world_F","coverage",1.e15)
+    add("Board rise    K  ·  primary","thermal_rise_K","steady",1.)
     add("Board rise    K  ·  supplemental","cut_cell_K","area",1.)
     width,height=1632,1150+len(data)*58
     canvas=Image.new("RGB",(width,height),"#f2f6f6")
@@ -106,7 +109,7 @@ def illustration(root,group,board,seed,first,second,scope):
             text(x,y,v,27,bold=column==3,maxlen=717 if not column else 239,
                  color=teal if column==3 else "#12303a")
     text(46,height-122,"Medians under the declared test loads. Directions require separation across like models. Overlap is unresolved.",23)
-    text(46,height-80,"Thermal sensitivity uses cut cells. Charge is a field proxy. No product or emissions qualification.",23)
+    text(46,height-80,"Supplemental heat uses cut cells. Charge is a field proxy. No product or emissions qualification.",23)
     return canvas
 
 

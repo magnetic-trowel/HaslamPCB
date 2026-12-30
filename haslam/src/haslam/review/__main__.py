@@ -151,6 +151,8 @@ def _main(argv=None, *, session=None):
         parser.add_argument("--batch", type=Path, help="ordered JSON array of argument arrays, one report per line")
         parser.add_argument("--stage", type=Path, help="write only one variant into a new, empty directory")
         parser.add_argument("--frontier", type=Path, help="compare named full reports on explicit physical axes")
+    parser.add_argument("--drc-report",type=Path,help="summarize native KiCad DRC JSON, opens and conflict anchors")
+    parser.add_argument("--router-report",type=Path,help="inspect a HaslamPCB routing log, optionally with --drc-report")
     parser.add_argument("--charge",type=Path,help="one-volt capacitance and clamped victim tests, JSON sources")
     parser.add_argument("--checks", type=Path, help="JSON with suggest, parts, preserve_nets, compact_nets, returns, loops, switching or edits")
     placement = parser.add_mutually_exclusive_group()
@@ -228,6 +230,18 @@ def _main(argv=None, *, session=None):
             return read_json(path)
         except (OSError, ValueError) as exc:
             parser.error(f"{path}: {exc}")
+
+    if args.drc_report or args.router_report:
+        if any(k not in {"drc_report","router_report","limit"} and v!=parser.get_default(k)
+               for k,v in vars(args).items()):
+            parser.error("use --drc-report FILE and/or --router-report FILE with optional --limit")
+        from .attempt import read_attempt
+        try:
+            observation=read_attempt(args.drc_report,args.router_report,limit=limit)
+        except (OSError,ValueError) as exc:
+            parser.error(str(exc))
+        print(json.dumps(observation,allow_nan=False))
+        return int(bool(observation["holds"]))
 
     if args.tradeoffs and args.before:
         allowed={"tradeoffs","board","before","refill_record","charge","refine","pitch","receipt",

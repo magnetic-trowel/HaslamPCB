@@ -94,8 +94,20 @@ def verify(o):
         invoke(root,"check-"+name,[o.installed,*common],args)
         if digest(root/("reader-"+name+".json"))!=digest(root/("check-"+name+".json")):
             raise ValueError("different standard-library handoff")
+    # This is an explicit synthetic readback control, never gate evidence.
+    native=dict(violations=[],unconnected_items=[],included_severities=["error","warning"])
+    router=dict(status="routed",router=dict(timed_out=False,report=dict(final_state="TIMED_OUT")))
+    for file,value in (("native.json",native),("router.json",router)):
+        (root/file).write_text(json.dumps(value),encoding="utf8")
+    args="--drc-report native.json --router-report router.json"
+    invoke(root,"saved-attempt",[o.python,"-I","-S",app],args)
+    invoke(root,"check-attempt",[o.installed,*common],args)
+    observed=json.loads((root/"saved-attempt.json").read_text())
+    if (observed["verified"] or not observed["route"]["interrupted"]
+            or digest(root/"saved-attempt.json")!=digest(root/"check-attempt.json")):
+        raise ValueError("different attempt readback")
     (o.out/"receipt.json").write_text(json.dumps(run,sort_keys=True,allow_nan=False),encoding="utf8")
-    print(len(RUNS),"matching examples and four standard-library readbacks")
+    print(len(RUNS),"matching examples and five standard-library readbacks")
 
 
 if __name__=="__main__":

@@ -77,6 +77,11 @@ def smoke(root, cli):
 
     # Request a known width to make the staged result and comparison deterministic.
     # Also require automatic trials to exercise the installed proposal modules.
+    diagnostics=save("native.json",dict(included_severities=["error","warning"],
+        unconnected_items=[dict(severity="error")],violations=[]))
+    log=save("router.json",dict(status="routed",router=dict(timed_out=False,report=dict(final_state="TIMED_OUT"))))
+    attempt=run("--drc-report",diagnostics,"--router-report",log,expected=1)
+    assert attempt["route"]["interrupted"] and attempt["native"]["opens"]==1 and not attempt["verified"]
     loads = save("loads.json", LOADS)
     checks = save("checks.json", CHECKS)
     idea = save("idea.json", {"tracks": {VIN_ID: .4}})

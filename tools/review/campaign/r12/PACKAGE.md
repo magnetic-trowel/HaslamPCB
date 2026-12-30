@@ -19,6 +19,26 @@ A saved report handoff needs only Python. The full package ZIP contains
 the wheel and verification scripts. Neither ZIP bundles the numerical
 libraries. Authoring and release checks remain separate.
 
+## Release 0.10.11
+
+The [host-report check](ROUTING.md) joins the one-call comparison in this
+release. The report reader requires only Python. The scientific libraries
+are still needed for actual board analysis.
+
+| Artifact | Bytes | SHA-256 |
+|---|---:|---|
+| Portable skill | 840716 | `4dfd960ff9843be8d35b5e70e550bbc83113bee3f9cdc5d7f418e36bdc06adc0` |
+| Offline examples, skill and wheel | 880802 | `1509bee687994a17fcd47e8277063d52b5c2a518df2069bbf7409322054b6893` |
+| Wheel | 767481 | `2daa3a8b0902a00d41d9b97b0e471b7b893b0fc989cff9f9ac4c96a0e6107c84` |
+
+984 tests and four subtests passed. Both distributions passed the smoke
+and rule table checks without external tools on PATH. All 19 examples
+matched and five saved readbacks worked in the portable command with
+only the standard library. The standard-library check caught an early
+entry point that required the numerical packages before decoding a
+route log. The release uses the same pure-Python reader from both entry
+points. Archive digests and the skill validator passed.
+
 ## A single paired call
 
 The [direct comparison](../../../../plugins/haslam/skills/review-pcb/references/pair.md)
@@ -40,7 +60,7 @@ All 980 targeted tests, 4 subtests and 30 campaign checks passed.
 The installed command and portable skill passed offline smoke checks,
 19 matching CLI examples including paired charge and four readbacks
 with the standard library. The skill validator and archive checksums
-also passed. No KiCad or network was available to these commands.
+also passed. The tests used no KiCad or network services.
 
 ### First-use probe
 

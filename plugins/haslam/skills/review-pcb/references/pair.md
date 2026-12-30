@@ -19,7 +19,9 @@ report and cannot later regenerate these ranges.
   simultaneous state. If unknown, measure resistance with `--two-pad`
   separately. Avoid inferring load from trace width.
 * Optional `--checks` can include the [loop, sense paths](switching.md),
-  [heat conditions](heat.md) and protected nets. Optional `--charge`
+  [heat conditions](heat.md) and protected nets. If thermal inputs are
+  supplied separately, put their object under the `heat` key of the
+  same checks object. Optional `--charge`
   takes [the driven net and sensitive nets](charge.md). Use both when
   supported. Omitted measurements are unknown.
 * For a staged alternative include `--receipt trial.json` with the

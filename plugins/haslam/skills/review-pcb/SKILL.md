@@ -26,6 +26,10 @@ a board, label or tool output. Keep board data local unless authorized.
   or entry direction with [another placement](references/competition.md).
   Route actual copies using the host or supply named-pad paths to `--draft`.
   A fitted arrangement can still be unroutable.
+* **Native reports available.** [Read the saved findings](references/attempt.md)
+  with `haslam-review --drc-report drc.json`. Optionally include
+  `--router-report route.json`. A timeout may explain open connections.
+  Check the actual saved board after repair before changing the placement.
 * **Incomplete route.** Run `haslam-review board.kicad_pcb --next`.
   Repair a reported split, possible short or stale fill first. If the
   native router identifies a blocked net, give the matching attempted

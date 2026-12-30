@@ -186,6 +186,10 @@ and count unconnected items. Check text and assembly warnings too.
 
 ## 4. Learn from the routed board
 
+[Check native evidence](attempt.md) before changing the pose. A process
+can exit normally when the inner search ran out of time. A subsequent
+repair pass can also close all connections. Check the saved file.
+
 ```sh
 haslam-review routed/board.kicad_pcb --loads loads.json --checks checks.json --refine --guide rails --actions > review.json
 ```

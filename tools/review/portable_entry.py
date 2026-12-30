@@ -10,9 +10,10 @@ def launch():
         raise SystemExit("Haslam Review requires Python 3.11 or later.")
     if not sys.flags.isolated:
         raise SystemExit('Use python -I "path/to/haslam-review.pyz" with your normal review arguments.')
-    # Reading a saved handoff is pure Python. The shared CLI validates
-    # option combinations and never reopens a board for this operation.
-    if "--handoff" in sys.argv and any(v=="--report" or v.startswith("--report=") for v in sys.argv):
+    # Report readers and help use only the standard library. The CLI
+    # still validates all combinations, including the explicit file paths.
+    flags={v.split("=",1)[0] for v in sys.argv[1:]}
+    if ({"--report","--handoff"}<=flags or flags & {"--drc-report","--router-report","--help","-h"}):
         from haslam_review.review.__main__ import main
         return main()
     required = []
