@@ -1,0 +1,454 @@
+{
+  "d49cb4a6": {
+    "name": "feed",
+    "test": "LED plus two-wire breakout with a pass-through supply, separate data receiver probe.",
+    "fixed": [],
+    "paths": [
+      [
+        0.08,
+        "J1.2",
+        "J2.2",
+        "J2.1",
+        "J1.1"
+      ],
+      [
+        0.003,
+        "J1.2",
+        "D1.2",
+        "D1.1",
+        "R1.1",
+        "R1.2",
+        "J1.1"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "J2.1",
+        "J1.1"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "J1.4",
+          "J2.4",
+          "J2.1",
+          "J1.1"
+        ],
+        "receiver": [
+          "J2.3",
+          "J1.3",
+          "J1.1",
+          "J2.1"
+        ],
+        "current_A": 0.003,
+        "di_dt_A_per_s": 300000
+      }
+    },
+    "watts": {
+      "D1": 0.006,
+      "R1": 0.004
+    },
+    "sensitive": [
+      "/SDA"
+    ],
+    "compact": [],
+    "seeds": [
+      8087,
+      25229
+    ]
+  },
+  "48b7a48e": {
+    "name": "photo",
+    "test": "Logic-side power and optical signal current. Separate receiver. Isolation and creepage unevaluated.",
+    "fixed": [],
+    "paths": [
+      [
+        0.008,
+        "J3.10",
+        "U1.6",
+        "U1.5",
+        "J3.2"
+      ],
+      [
+        0.005,
+        "J1.4",
+        "R1.1",
+        "R1.2",
+        "U1.1",
+        "U1.2",
+        "J1.5"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "J3.2",
+        "U1.5"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "J1.4",
+          "R1.1",
+          "R1.2",
+          "U1.1",
+          "U1.2",
+          "J1.5"
+        ],
+        "receiver": [
+          "U1.4",
+          "J3.1",
+          "J3.2",
+          "U1.5"
+        ],
+        "current_A": 0.005,
+        "di_dt_A_per_s": 100000
+      }
+    },
+    "watts": {
+      "U1": 0.028,
+      "R1": 0.0055
+    },
+    "sensitive": [
+      "Net-(J3-Pad1)"
+    ],
+    "compact": [],
+    "seeds": [
+      8087,
+      25229
+    ]
+  },
+  "1a79e83f": {
+    "name": "thermometer",
+    "test": "Daisy-chain sensor, downstream supply dominates. No current assumed across optional address or LED links.",
+    "fixed": [],
+    "paths": [
+      [
+        0.03,
+        "J1.2",
+        "J2.2",
+        "J2.1",
+        "J1.1"
+      ],
+      [
+        0.00002,
+        "J1.2",
+        "U1.A1",
+        "U1.A2",
+        "J1.1"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "J1.1",
+        "U1.A2"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "J1.4",
+          "U1.B2",
+          "U1.A2",
+          "J1.1"
+        ],
+        "receiver": [
+          "U1.C2",
+          "J2.3",
+          "J2.1",
+          "U1.A2"
+        ],
+        "current_A": 0.002,
+        "di_dt_A_per_s": 200000
+      }
+    },
+    "watts": {
+      "U1": 0.000066
+    },
+    "sensitive": [
+      "SDA",
+      "A0"
+    ],
+    "compact": [],
+    "seeds": [
+      8087,
+      25229
+    ]
+  },
+  "7a7944b0": {
+    "name": "joystick",
+    "test": "Small controller with display and backlight. Representative linear power and data edges. Body access reserved.",
+    "fixed": [
+      "DIS1"
+    ],
+    "paths": [
+      [
+        0.025,
+        "J1.A4",
+        "U3.1",
+        "U3.5",
+        "U1.9",
+        "U1.7",
+        "J1.A1"
+      ],
+      [
+        0.02,
+        "J1.A4",
+        "U3.1",
+        "U3.5",
+        "DIS1.10",
+        "DIS1.8",
+        "J1.A1"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "DIS1.8",
+        "U1.7"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "U1.15",
+          "DIS1.4",
+          "DIS1.8",
+          "U1.7"
+        ],
+        "receiver": [
+          "U1.16",
+          "DIS1.3",
+          "DIS1.8",
+          "U1.7"
+        ],
+        "current_A": 0.012,
+        "di_dt_A_per_s": 3000000
+      }
+    },
+    "watts": {
+      "U3": 0.0765,
+      "U1": 0.075,
+      "DIS1": 0.055
+    },
+    "sensitive": [
+      "/LCD_MOSI",
+      "/NRST",
+      "/USB_DP",
+      "/USB_DM"
+    ],
+    "compact": [],
+    "seeds": [
+      8087,
+      25229
+    ]
+  },
+  "21efaf96": {
+    "name": "converter",
+    "test": "Mixed-signal ADC and DAC. Controller and analog branch share the regulator and the reference copper.",
+    "fixed": [],
+    "paths": [
+      [
+        0.019,
+        "J3.1",
+        "U2.1",
+        "U2.5",
+        "U1.17",
+        "U1.16",
+        "J3.2"
+      ],
+      [
+        0.002,
+        "J3.1",
+        "U2.1",
+        "U2.5",
+        "L1.1",
+        "L1.2",
+        "U3.1",
+        "U3.7",
+        "J3.2"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U3.7",
+        "J2.2"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "U1.11",
+          "U3.3",
+          "U3.7",
+          "U1.16"
+        ],
+        "receiver": [
+          "J2.1",
+          "U1.7",
+          "U1.16",
+          "J2.2"
+        ],
+        "current_A": 0.012,
+        "di_dt_A_per_s": 4000000
+      }
+    },
+    "watts": {
+      "U1": 0.055,
+      "U2": 0.036,
+      "U3": 0.006
+    },
+    "sensitive": [
+      "ADC_IN1",
+      "DAC_OUT"
+    ],
+    "compact": [],
+    "seeds": [
+      8087,
+      25229
+    ]
+  },
+  "0911d06b": {
+    "name": "chassis",
+    "test": "One bridge driving a motor. Separate pickup receiver down a sensor cable interface. Quiescent supplies omitted.",
+    "fixed": [],
+    "paths": [
+      [
+        0.3,
+        "J19.1",
+        "U5.8",
+        "U5.3",
+        "J2.1",
+        "J2.2",
+        "U5.6",
+        "U5.4",
+        "J19.2"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U6.31",
+        "J19.2"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "J19.1",
+          "U5.8",
+          "U5.3",
+          "J2.1",
+          "J2.2",
+          "U5.6",
+          "U5.4",
+          "J19.2"
+        ],
+        "receiver": [
+          "J4.3",
+          "R3.1",
+          "R3.2",
+          "U6.38",
+          "U6.31",
+          "J4.4"
+        ],
+        "current_A": 0.3,
+        "di_dt_A_per_s": 3000000
+      }
+    },
+    "watts": {
+      "U5": 0.46,
+      "U6": 0.06,
+      "U4": 0.08
+    },
+    "sensitive": [
+      "ECHO_LEFT",
+      "ECHO_RIGHT",
+      "ECHO_FRONT"
+    ],
+    "compact": [
+      "Net-(J2-Pin_1)",
+      "Net-(J2-Pin_2)"
+    ],
+    "seeds": [
+      8087,
+      25229
+    ]
+  },
+  "bf89e1b2": {
+    "name": "radio",
+    "test": "Switching charger in imposed continuous conduction. External electronic load across the output lands. On and freewheel currents averaged using 0.72 duty at 0.5 A. Single representative pins. RF, configuration links and charge safety unevaluated.",
+    "fixed": [],
+    "paths": [
+      [
+        0.36,
+        "J2.A4",
+        "U3.1",
+        "U3.3",
+        "L1.1",
+        "L1.2",
+        "R5.1",
+        "R5.2",
+        "C9.1",
+        "C9.2",
+        "J2.A1"
+      ],
+      [
+        0.14,
+        "D3.1",
+        "L1.1",
+        "L1.2",
+        "R5.1",
+        "R5.2",
+        "C9.1",
+        "C9.2",
+        "D3.2"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U1.1",
+        "U3.6"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "C8.1",
+          "U3.1",
+          "U3.3",
+          "D3.1",
+          "D3.2",
+          "C8.2"
+        ],
+        "receiver": [
+          "C11.1",
+          "U1.6",
+          "U1.11",
+          "C11.2"
+        ],
+        "current_A": 0.5,
+        "di_dt_A_per_s": 40000000
+      }
+    },
+    "watts": {
+      "U3": 0.27,
+      "L1": 0.016,
+      "R5": 0.013,
+      "D3": 0.076
+    },
+    "sensitive": [
+      "/ADC_BATT",
+      "/XTAL_32K_P",
+      "/XTAL_32K_N",
+      "/USB-C D-",
+      "/USB-C D+"
+    ],
+    "compact": [
+      "Net-(D3-K)"
+    ],
+    "seeds": [
+      8087,
+      25229
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# The assisted editor and the independent examiner
+
+The reusable [skill](../../../../plugins/haslam/skills/review-pcb/SKILL.md)
+and [standalone wheel](../../README.md) work locally. This folder contains
+the experiment, which additionally needs native CAD, the full research
+solvers and a model for generation. Keep all three separate. Start with
+the [protocol](PROTOCOL.md), [registration](REGISTRY.md) and
+[decision log](LOG.md).
+
+## What transferred
+
+Both developments descend from R9. Both reserve functional judgment for
+the designer, try real copper on copies and give feedback. They split the
+work at different points.
+
+| Task | R11, revision 2ab0e771 | Layout kit, revision 9ebf6f00 | R12 choice |
+|---|---|---|---|
+| Functional knowledge | Pin roles, loads, signed paths, optional intent and access | Blocks, pin customers, protected signals, clocked parts | Ask for priorities and verified pin relationships with no coordinates, retain uncertainty |
+| Arrangement | Legalize the author's drawing and compare with constructed arrangements | Construct eight placements from intent | Preserve the drawing, try an extra local placement around actual pins and compare with an independent construction |
+| Routing | Support named-pad geometry, optional editor integration and matching of saved copper | Custom maze routing for two layers, power expansion, incremental rebuild and ground-via variants | Keep the host or the author's traces. Use failed exits on one matching pose. Test a connected run, a via or a warm copper patch on a separate copy |
+| Revision | Diagnose a saved route, expose candidate edits, keep the physical tradeoffs | In the later workflow, give a new editor independent authority to raise and close open points | Give a fresh reviewer one measured question with evidence and any holds. Check nearby exposure even when the changing conductor is a nominally quiet supply |
+| Decision | Compare separate physical axes and solver support | Representative simulated harm and blind reviewer votes | Separate legality, application priorities, support, physical tradeoffs and author preference |
+| Dependencies | Standalone reader and geometry engine, optional CAD | Checkout, numerical stack and KiCad | Transfer a Python wheel and skill. Use native CAD for release checks and a separate solver to measure the experiment |
+
+The [original layout study](https://github.com/magnetic-trowel/HaslamPCB/blob/9ebf6f001a0b0361276105dbbb852dbaeba8fdee/docs/research/layout-kit-2612.md)
+reported impressive improvements in its own loss function but no wins in
+12 drawing judgments of fresh automatically composed layouts. The
+[later critique study](https://github.com/magnetic-trowel/HaslamPCB/blob/9ebf6f001a0b0361276105dbbb852dbaeba8fdee/docs/research/layout-last-step-2612.md)
+won 21 of 24 overall votes. Electrical-only votes were 9 to 8 with 7
+ties. Connector markings, warnings, polarity, thermal reliefs and access
+mattered. The R11 campaign used different problems and criteria. These
+votes cannot be added to independent comparisons. We transferred the
+division of work and the critique approach. We did not import the entire
+router, a mandatory second model or a weighted design score.
+
+## Replaying the evidence
+
+Run from the full HaslamPCB research environment. Keep original project
+files, raw model messages, local path manifests and unredacted solver
+receipts in a private experiment directory. Keep the interpreter, native
+KiCad executables, seed, board rules and routing backend fixed. Use
+`OPENBLAS_NUM_THREADS=1`, `OMP_NUM_THREADS=1`, `MKL_NUM_THREADS=1`
+and `PYTHONHASHSEED=0`. Put the campaign directory, its `r9`, `r10`,
+`r10/layout` and this folder on the research PYTHONPATH. Run the
+standalone reviewer from its own isolated environment. Check the earlier
+and current versions separately.
+
+1. Apply the R10 source, schematic and mechanical preflight. Use the
+   selected source digests and terminal definitions in [terminals.json](terminals.json)
+   with `r10/ports10.py`. Seal with `sources12.py` using the historical
+   circuit index. Check the human and reset pin groups and preserved
+   interfaces. Freeze the independent [mesh and field probes](referee/README.md)
+   on the resulting fixtures before routing.
+2. Generate the anonymous shared drawings with `r10/seed10.py`. Generate
+   designer-only requests with `roles12.py`. Collect one immutable receipt
+   per question. The harness expects a matching prompt digest, response,
+   duration and usage report. No model calls happen in the reviewer.
+3. Run `route12.py first` and `constructor`. After the first results use
+   `r10/coach10.py` twice, once without assistance for `retry` and once with
+   `--assisted` for `coach`. Collect both sets with `seed10.py`.
+   Run `route12.py native`, `old` and `new`. Use the R11 pilot and
+   wheel for first, native and old and the R12 pilot and wheel for
+   constructor and new. Each call takes the work root, pilot, CAD adapter
+   and isolated wheel interpreter. A missing response is charged. No
+   cherry-picking among unsuccessful starts.
+4. Run `decide12.py vote` and `collect` using the same private vote
+   directory. Use the native-only chooser on eligible alternative
+   literals. Run the other nominations with their matching wheel
+   executables and freeze them all with `decide12.py seal`. Use
+   `cost12.py` for effort and the independent referee on every nominated
+   and unselected candidate. Use `outcomes12.py` with the judgment file,
+   pin manifest, an unused JSON destination, and the ordered arms.
+   Put `human` last. Keep submitted, refilled and as-saved diagnostics
+   separate. The program recomputes the observed frontier and rejects a
+   mismatch with the referee.
+5. For the [shared draft test](copper/README.md), `early12.py` releases
+   irrevocable parents as soon as every preceding choice is accounted
+   for. Match its releases against the complete sealed parent file.
+   Preserve the original even if the second editor chooses an edit.
+   Thermal supplements are a separate experiment.
+6. For the direct-drawing challenge use [pencil.json](pencil.json) and
+   [pencil_sources.json](pencil_sources.json) with the same admission
+   criteria. Exclude all 20 main layout circuits from this additional
+   panel. Use the [R10 drawing protocol](../r10/DRAW10.md) with the locked
+   R12 wheel. The model supplies the entire intended copper on each try.
+   This measures a different operation from the placement experiment.
+
+Use `python -m unittest test_outcomes12` for the independent comparison
+checks. Consult each experiment's README for its additional tests, costs
+and limitations. No evidence here constitutes clearance to manufacture.
