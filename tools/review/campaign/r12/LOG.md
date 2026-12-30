@@ -157,3 +157,49 @@ the extended choices to the examiner and publish the lost, withheld and
 incomplete cases. Keep shared-draft and freehand outcomes separate.
 The ranking experiment remains on its original wheel. There is no
 held-out claim for changes made in the consumer tests.
+
+## 10:03 UTC, goal check
+
+**Question.** Where does help change the result for the same author?
+Treat routing, editor decisions, assembly and physical directions
+separately. Hand-editing a particular board cannot answer that question.
+
+**Evidence so far.** 305 of 320 placement opportunities have receipts.
+The second independent timing pass covers 136 archived routes at each
+of two review settings. The direct drawing panel has 112 opportunities,
+136 actual model sessions including 38 choices, 4,292,528 gross tokens
+including 1,011,840 cached inputs, 10,046 s of summed service time,
+2,477 s local elapsed time with two workers and 770 MiB largest recorded
+child. The independent record covers 104 distinct submitted jobs under
+170 labels. Keep the entire trial ledger, including uncompiled starts.
+Seventeen shared-draft parents have been released, with one circuit
+still pending. No independent outcomes have been opened to tune a
+selector. The fixed, automatic and conditional policies retain their
+earlier definitions.
+
+**Where the editor needs help.** The [independent development
+retest](DEVELOPMENT.md) identified two genuine electrical opens. It also
+predicted a 0.41424 µW saving on a single 8 mA path. Independent
+matched finite-volume savings span 0.41294 to 0.41892 µW. The PEEC mean
+saving is 0.41460 µW. Both field models show about 3% more coupling to
+the receiver. The absolute change is about 0.054 fF. A local reflow
+advisory was missing at projection time. Verify the same precise edit
+for opposing effects before copying it. Do not treat an assembly
+warning as a proven manufacturing failure.
+
+**Allocation.** A separate agent is working on local exposure of
+changed metal. Reuse the overlay for solder balance. The independent
+examiner is checking inherited padless mechanical obstacles as a
+supplement, leaving the original gates untouched. The lead owns
+caching, integration, the retry lock, missing-data accounting and
+paired comparisons. On the development case, 20 copper overlays had
+identical entry measurements in four runs. The two cached runs reused
+713 of 960 samples each and took 10.88 and 15.25 CPU seconds. Without
+reuse the same work took 16.45 and 16.80 CPU seconds. This is a local
+kernel test under concurrent load.
+
+**Next test.** Lock the remaining proposals before opening the examiner.
+Break down added and lost clean routes, actual choices and retained
+alternatives by size. Examine how often a proposed gain disappears
+when other conductors, contacts and assembly are counted. Keep new
+diagnostics out of the frozen policy comparison.

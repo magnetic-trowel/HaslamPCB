@@ -79,12 +79,38 @@ and current versions separately.
    for. Match its releases against the complete sealed parent file.
    Preserve the original even if the second editor chooses an edit.
    Thermal supplements are a separate experiment.
-6. For the direct-drawing challenge use [pencil.json](pencil.json) and
+6. For the [direct-drawing challenge](pen/README.md) use [pencil.json](pencil.json) and
    [pencil_sources.json](pencil_sources.json) with the same admission
    criteria. Exclude all 20 main layout circuits from this additional
    panel. Use the [R10 drawing protocol](../r10/DRAW10.md) with the locked
    R12 wheel. The model supplies the entire intended copper on each try.
    This measures a different operation from the placement experiment.
+
+## Reproduce the panel and check the examples
+
+Use `python inventory12.py "$work/selection" "$work/direct/fixtures" panel.csv`
+to regenerate the [27-circuit inventory](panel.csv). The total includes
+padless objects. Assigned nets include singletons. Routable nets have
+more than one distinct reference and number. The count does not require
+a track when the terminals already share metal. Electrical support is
+limited to the source declarations. See [the consumer test](DEVELOPMENT.md)
+for the separate development cases.
+
+To compare the installation and portable archive, first verify their
+trusted checksums. Extract both to fresh folders, install the wheel
+offline in one numerical environment and leave a second environment
+with only the numerical dependencies. Supply the paths to both Python
+interpreters. Use a new output directory.
+
+```sh
+python examples12.py "$workshop" "$skill" "$installed" "$numerical" receipts
+```
+
+The test runs all 18 documented JSON examples twice in separate working
+directories. It compares the staged copper bytes, verifies that the
+original routed input was unchanged and checks four saved handoffs
+using the standard library alone. The smoke tests additionally prevent
+network and child process access. None of these steps runs native DRC.
 
 ## Replay selection and verify the distribution
 
