@@ -165,6 +165,11 @@ def smoke(root, cli):
     comparison.write_text(BOARD.format(tracks=TRACKS.replace("(width 0.2)","(width 0.4)")),encoding="utf-8")
     for suffix in (".kicad_pro",".kicad_dru"):
         comparison.with_suffix(suffix).write_bytes(original[board.with_suffix(suffix)])
+    sources = save("signals.json",dict(sources=[dict(net="VIN",victims=["GND"])]))
+    charges = run(comparison,"--before",board,"--charge",sources,"--refine")
+    response = charges["tests"]["VIN"]
+    assert len(response["levels"]) == 3 and not charges["holds"]
+    assert response["axes"]["victim_pF/GND"]["after"]["low"] > 0
     switched = save("switched.json",dict(baseline="input",loads=LOADS,checks=PWM,
                         pitch_mm=.25,boards=dict(input=str(board),trial=str(comparison))))
     choice = run("--portfolio", switched, "--next")

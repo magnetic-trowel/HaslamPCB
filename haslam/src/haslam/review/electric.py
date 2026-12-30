@@ -250,8 +250,8 @@ def _field(r2, var, images):
     return field+tail
 
 
-def _maxwell(panels, depth, er):
-    """Solve for two boundary conditions with one factorization if requested.
+def _maxwell(panels, depth, er, *, observe=()):
+    """Solve driven, tracking or reciprocal conditions with one factorization.
 
     Electrode codes: 1 = excited rail, 2 = bootstrap followers,
     0 = fixed copper, -1, -2, ... = individual fixed potential victims.
@@ -275,6 +275,7 @@ def _maxwell(panels, depth, er):
     driven = [code==1.]
     if (code==2.).any():
         driven.append(code>0.)
+    driven.extend(observe)
     active = np.array(driven, dtype=float).T
     with warnings.catch_warnings():
         warnings.simplefilter("error", linalg.LinAlgWarning)

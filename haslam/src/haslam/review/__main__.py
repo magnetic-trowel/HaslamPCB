@@ -151,6 +151,7 @@ def _main(argv=None, *, session=None):
         parser.add_argument("--batch", type=Path, help="ordered JSON array of argument arrays, one report per line")
         parser.add_argument("--stage", type=Path, help="write only one variant into a new, empty directory")
         parser.add_argument("--frontier", type=Path, help="compare named full reports on explicit physical axes")
+    parser.add_argument("--charge",type=Path,help="one-volt capacitance and clamped victim tests, JSON sources")
     parser.add_argument("--checks", type=Path, help="JSON with suggest, parts, preserve_nets, compact_nets, returns, loops, switching or edits")
     placement = parser.add_mutually_exclusive_group()
     placement.add_argument("--reserve", type=Path, help="optional local connections for a placed unrouted board")
@@ -227,6 +228,26 @@ def _main(argv=None, *, session=None):
             return read_json(path)
         except (OSError, ValueError) as exc:
             parser.error(f"{path}: {exc}")
+
+    if args.charge:
+        allowed = {"board","charge","before","refill_record","refine"}
+        if not args.board or any(k not in allowed and v!=parser.get_default(k) for k,v in vars(args).items()):
+            parser.error("use BOARD --charge SOURCES with optional --before, --refill-record and --refine")
+        from .dc import Snapshot
+        from . import charge
+        snapshot=session.snapshot if session else Snapshot
+        try:
+            old=snapshot(args.before) if args.before else None
+            after=snapshot(args.board,previous=old.saved if old and not args.refill_record else None)
+            if args.refill_record:
+                after=after.with_refill(read(args.refill_record))
+            result=charge.run(after,read(args.charge),before=old,shift=args.refine)
+        except RuleInputError:
+            raise
+        except (OSError, ValueError) as err:
+            parser.error(str(err))
+        print(json.dumps(result,allow_nan=False))
+        return int(bool(result["holds"]))
 
     if args.spread:
         allowed = {"board","report","spread","refill_record"}

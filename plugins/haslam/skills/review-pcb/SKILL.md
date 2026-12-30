@@ -82,6 +82,8 @@ more evidence.
    after a constriction, through vias, and back. A thin segment can matter
    for a low-current reference. Moving a capacitor can improve one path
    and starve another. Check return continuity, nearby signals and heat.
+   When changing copper near a sensitive net, compare the saved copies
+   for [one-volt pickup](references/charge.md) even when edge rates are unknown.
    Use [the fresh review and pour checks](references/handoff.md).
 3. Compare your idea with a [deterministic alternative](references/copper.md)
    on the same parent. Use [the edit and verification commands](references/improve.md).
