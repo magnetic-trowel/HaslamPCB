@@ -103,6 +103,15 @@ Not settled: three seeds per arm on one board show the width gain, not whether c
 - **A power plane is chosen by budgets where the congestion estimate cannot tell** (`route/ref_planes.py` `plane_choice`). On a board with 13 motor drivers the second plane went to the 12 V rail (6 pads) and not to 1.8 V (62 pads), because an estimate said 0 connections would stay open instead of 1 or 2, while 1.8 V as tracks exceeded its drop budget six times. The first route then left 21-28 connections open; on the start where 1.8 V got the plane, none. The estimate's measured uncertainty, already used against "no plane", now holds between planes too, but only to avoid an exceeded budget.
 - **A net tied to ground by 1 Ω or less is no supply** (`circuit/roles.py` `_rails`), even if its symbol types the pin as a power output. A stepper driver's sense pin was read as a 5 V rail: 50 A in each of five 0.1 Ω resistors, 250 A in the ground net, and burnt tracks that are none.
 
+**All follow-ups together, routed:** 146 boards × 2 seeds, 8348994f against main 4bf1b577. Main ran again at the branch's load on the 103 pairs where a first run was cut short.
+
+- 228 pairs with neither run cut short: open connections 973 → 756 (19 pairs better, 5 worse), errors 1155 → 1155, clean boards 199 → 201.
+- All 292 pairs: 49 better, 16 worse, clean boards 201 → 204, errors 4959 → 4977. Open 5555 → 6302 in sum, and 3408 → 2806 without one board of 1,006 nets.
+- **Open: that board.** Neither arm finishes it. The router's work budget ends inside its first pass, and at class width more is unrouted by then on every start (2147 → 3496 open over two seeds).
+- Burnt connections 58 → 19. Nets over their heat limit 742 → 791, over their drop limit 294 → 312, of 2,123; copper loss 400 → 409 W (at the width gate's currents).
+- The branch takes 13 % longer for the same number of starts, and so was cut short more often (52 pairs against 36).
+- One board at seed 0 got 3 errors, copper of the second router too near the edge; one at seed 1 got 10, vias left too close when the last mile ran out of time.
+
 The width gate and the copper search still cool every track like a 5 mm strip, so the rise they give for a 0.25 mm track is about five times too high. The burnt check does not use that film.
 
 Corpus, plan only (1500 boards, 32 with an external-FET cell), main 8ecb35f0 against this branch at 1acc5c09: 123 boards changed (rails on 96, planned currents on 98, width need on 87); boards without a plan 5 → 1, none new.
