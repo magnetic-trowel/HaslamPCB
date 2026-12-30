@@ -119,21 +119,37 @@ def summarize(report):
     return dict(values=axes,held=held)
 
 
+def pitch_value(value):
+    if value=="auto":
+        return value
+    pitch=float(value)
+    if not isfinite(pitch) or pitch<=0:
+        raise ValueError("pitch must be finite and positive")
+    return pitch
+
+
+def identity(spec):
+    return sha256(json.dumps(spec,sort_keys=True,allow_nan=False).encode("utf-8")).hexdigest()
+
+
 def measure(exe,out,record,fixture,path,pitch):
     if path.suffix!=".kicad_pcb" or sha(path)!=record["file_sha"]:
         raise ValueError("changed candidate")
-    dest=out/record["job"]
+    project={}
     base=fixture/"reference.kicad_pcb"
     for suffix in (".kicad_pro",".kicad_dru"):
         x,y=path.with_suffix(suffix),base.with_suffix(suffix)
         if x.exists()!=y.exists() or x.exists() and sha(x)!=sha(y):
             raise ValueError("project rules differ")
+        if x.exists():
+            project[suffix]=sha(x)
     loads,checks=inputs(fixture)
-    spec=dict(version=sha(Path(__file__)),file=sha(path),name=record["job"],pitch=pitch,loads=loads,
+    spec=dict(version=sha(Path(__file__)),file=sha(path),project=project,pitch=pitch,loads=loads,
               checks=checks,entry=sha(exe),wheel=sha(next(exe.resolve().parents[2].glob("*.whl"))))
+    dest=out/identity(spec)
     if (dest/"fast.json").exists():
         r=read(dest/"fast.json")
-        if read(dest/"spec.json")!=spec or r["spec"]!=sha(dest/"spec.json") or r["hash"]!=sha(dest/"output.json"):
+        if read(dest/"locked.json")!={"measurement":sha(dest/"fast.json")} or read(dest/"spec.json")!=spec or r["spec"]!=sha(dest/"spec.json") or r["hash"]!=sha(dest/"output.json"):
             raise ValueError("changed light screen")
         return r
     dest.mkdir()
@@ -152,16 +168,22 @@ def measure(exe,out,record,fixture,path,pitch):
     meta=dict(spec=sha(dest/"spec.json"),hash=sha(dest/"output.json"),seconds=elapsed,returncode=rc,
               peak_kib=int(timed[0]),cpu_s=fsum(map(float,timed[1:])),values={},held={})
     if rc in (0,1):
-        r=read(dest/"output.json")
-        if r.get("board_sha256")!=record["file_sha"] or r.get("schema")!="haslam.review.dc/1":
+        try:
+            r=read(dest/"output.json")
+        except (json.JSONDecodeError,UnicodeError):
+            r={}
+            meta["invalid_output"]=True
+        if not isinstance(r,dict) or r.get("board_sha256")!=record["file_sha"] or r.get("schema")!="haslam.review.dc/1":
             meta["refused"]=True
         else:
+            meta["pitch_plan"]=r.get("pitch_plan")
             c=r["connectivity"]
             if c["split_nets"] or c["possible_shorts"] or c["refill_required"]:
                 meta["objection"]=True
             else:
                 meta.update(summarize(r))
     save(dest/"fast.json",meta)
+    save(dest/"locked.json",{"measurement":sha(dest/"fast.json")})
     return meta
 
 
@@ -220,21 +242,32 @@ def main(a):
     for p in a.manifests:
         for row in read(p):
             path=Path(row["file"])
-            files[sha(path)]=(Path(row["data"]),path)
+            tag=sha(path)
+            if row["pcb_sha256"]!=tag:
+                raise ValueError("candidate digest differs from manifest")
+            key=(row["board"],tag)
+            f=Path(row["data"])
+            if key in files and f!=files[key][0]:
+                raise ValueError("incompatible fixture")
+            files[key]=(f,path)
     eligible={r["job"]:r for r in ref["records"] if r["strict"] and r["arm"]!="human"}
     a.out.mkdir(exist_ok=True,parents=True)
     for r in eligible.values():
-        if r["file_sha"] not in files:
+        if (r["board"],r["file_sha"]) not in files:
             raise ValueError("missing eligible file")
     def screen(r):
-        return r["job"],measure(a.exe,a.out,r,*files[r["file_sha"]],a.pitch)
+        return r["job"],measure(a.exe,a.out,r,*files[r["board"],r["file_sha"]],a.pitch)
     start=perf_counter()
+    group={}
+    for r in eligible.values():
+        group[(r["board"],r["file_sha"])]=r
     with ThreadPoolExecutor(a.workers) as pool:
-        measured=dict(pool.map(screen,eligible.values()))
+        seen=dict(pool.map(screen,group.values()))
+    measured={key:seen[group[r["board"],r["file_sha"]]["job"]] for key,r in eligible.items()}
     res={k:report(ref["records"],measured,k) for k in ("nominal","nominated","all","FV")}
     times=[m["seconds"] for m in measured.values()]
     save(a.out/"calibration.json",dict(results=res,binding=sha(a.judgments),
-        charged_seconds=statistics(times),sum_worker_s=fsum(times),elapsed_s=perf_counter()-start,
+        pitch=a.pitch,charged_seconds=statistics(times),sum_worker_s=fsum(times),elapsed_s=perf_counter()-start,
         peak_kib=max((v["peak_kib"] for v in measured.values()),default=None),
         status=Counter(v["returncode"] for v in measured.values()),
         refused=sum(v.get("refused",False) for v in measured.values()),
@@ -252,6 +285,6 @@ if __name__=="__main__":
     p.add_argument("out",type=Path)
     p.add_argument("exe",type=Path)
     p.add_argument("manifests",nargs="+",type=Path)
-    p.add_argument("--pitch",type=float,default=.5)
+    p.add_argument("--pitch",type=pitch_value,default=.5)
     p.add_argument("--workers",type=int,default=2)
     main(p.parse_args())

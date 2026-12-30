@@ -83,3 +83,31 @@ is by a separate native-only model call. An additional reranking arm
 holds those drawings constant and changes only who chooses. Thus the
 blank comparison measures authoring and selection **with a common route
 backend**. It cannot establish an advantage over freehand trace drawing.
+
+## Conditional retry experiment, 09:30 UTC
+
+Add a secondary replay before opening any independent scores. The fixed
+comparison above is unchanged. At registration the first, constructor and
+literal retry batches were complete. Combined together, 99 of their 200
+slots had a submitted native-clean route. We know the aggregate count,
+the number of native-only ballots and the common-parent release count.
+These tests are **exploratory**, on the same circuits as the main set.
+
+When the first drawing does not result in saved copper with zero native
+opens and zero native errors, try an independent automatic construction
+in the second slot. The construction receives the blank and the same
+seed. It sees neither the first drawing nor a solver grade. Submit the
+construction provisionally if it passes the same native gate. Otherwise
+record no submission. The first trial is charged even when it fails.
+A native pass never overrides the independent gate.
+
+If the first trial passes, keep the original second turn and original
+choice exactly. Run this policy from both the literal start (same second
+turn and voter as unaided) and the fitted start (same second turn and
+selector as R12). The causal question is whether to ask the author to
+retry a failed pose or to change the source of the placement. This does
+not choose between two solved candidates retrospectively. Compare only
+on fixed supports independent of which alternatives were nominated.
+Give no credit for rerunning a failed drawing or for dropping a competing
+physical objective. Save the routing decisions and cost before opening
+the independent results.

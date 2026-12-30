@@ -98,10 +98,11 @@ dominated candidate are different states. The pooled comparison asks how
 much each method contributed when looking across *all* the submissions.
 
 ```sh
-python -m pytest -q test_outcomes12.py test_retain12.py test_screen12.py
+python -m pytest -q test_outcomes12.py test_retain12.py test_screen12.py test_rescue12.py
 python outcomes12.py "$grade" "$work/selection/pins.json" paired.json r12 r11 unaided seat automatic rerank human
 python retain12.py "$grade" "$work" retention.json
 python screen12.py "$grade" calibration "$review" "$work/routed12/candidates.json" --workers 2
+python screen12.py "$grade" automatic-grid "$review" "$work/routed12/candidates.json" --workers 2 --pitch auto
 ```
 
 Here `grade` is the sealed judgment file and `review` is the installed CLI
@@ -114,6 +115,37 @@ magnitudes only where polarity stays resolved. A change in precision,
 a repeated mesh, an unrefined current leg or an analytic kernel interval
 straddling zero cannot establish a direction on its own. Interpret
 relative errors carefully, particularly at near-zero taps.
+
+During a long trial, `prime12.py "$work/nominations" calibration "$review" first.json`
+can measure the already-locked artifacts without loading a single grade.
+The cache identity includes the candidate bytes and project files,
+terminal map, checks, wheel, entry point, measurement code and pitch.
+Each cache entry binds its input and output digests. The summary filters
+independent strict eligibility, charges the measurements and reports
+their peak memory. A warm replay's elapsed time excludes the earlier
+worker time. Automatic grids use a separate folder.
+
+### Conditional second slot
+
+In the [secondary test](REGISTRY.md#conditional-retry-experiment-0930-utc)
+record the choice and cost **before reading grades**. Use the sealed
+cost and trial receipts from the primary study. A valid first drawing
+retains its original second trial and choice. A failed first drawing
+triggers a separate automatic construction, which has no access to
+the model. A successful construction is a provisional submission.
+Every author and each slot is charged. Designer intent for the assisted
+arm is charged up front, split across its repeat starts.
+
+```sh
+python rescue12.py lock "$work" conditional.json
+# Save the printed SHA-256 separately as lock_hash before opening grades.
+python rescue12.py report "$grade" "$work/selection/pins.json" conditional.json retry.json "$lock_hash"
+```
+
+This test uses no additional route or model draws. Report its results
+as dependent replays. Use only fixed supports and finite-volume outcomes.
+A mesh available only under the earlier nominations cannot confirm this
+new selection. No trial from this replay enters the primary comparison.
 
 See [the portable skill instructions](../../README.md#one-folder-for-an-agent)
 for the install-free folder or the wheel. The local workflow and referee

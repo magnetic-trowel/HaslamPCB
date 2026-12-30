@@ -55,3 +55,33 @@ def test_partial_electromagnetic_support_preserves_a_separate_dc_check():
     assert compared["distinct_per_pair_directions"]["dc_W"]["agreed"]==1
     data["2"]["values"]["dc_W"]=bounds([.1,.1])
     assert report(rows,data,"FV")["distinct_per_pair_directions"]["dc_W"]["reversed"]==1
+
+
+def test_calibration_cache_identifies_the_full_problem():
+    from screen12 import identity, pitch_value
+    x=dict(file="a",pitch=.5,loads={"v":.1},checks={"loop":True},entry="e",wheel="w",project={"pro":"q"})
+    assert identity(x)==identity(dict(reversed(list(x.items()))))
+    for f in x:
+        assert identity(x)!=identity(dict(x,**{f:"different"}))
+    assert pitch_value("auto")=="auto" and pitch_value("0.50")==.5
+    for s in ("0","nan","-3","infinity"):
+        with pytest.raises(ValueError):
+            pitch_value(s)
+
+
+def test_warm_only_submitted_digests_without_referee(tmp_path):
+    from prime12 import pool_of
+    from screen12 import save, sha
+    pcb=tmp_path/"blank.kicad_pcb"
+    pcb.write_bytes(b"same")
+    x=dict(pcb_sha256=sha(pcb),file=str(pcb),data="fixture",board="K")
+    p=tmp_path/"frozen.json"
+    save(p,dict(events=[x,x]))
+    assert len(pool_of([p]))==1
+    q=tmp_path/"other.json"
+    save(q,dict(events=[dict(x,board="Q")]))
+    with pytest.raises(ValueError,match="conflicting"):
+        pool_of([p,q])
+    pcb.write_bytes(b"changed")
+    with pytest.raises(ValueError,match="changed route"):
+        pool_of([p])
