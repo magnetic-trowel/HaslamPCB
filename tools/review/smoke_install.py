@@ -170,6 +170,12 @@ def smoke(root, cli):
     response = charges["tests"]["VIN"]
     assert len(response["levels"]) == 3 and not charges["holds"]
     assert response["axes"]["victim_pF/GND"]["after"]["low"] > 0
+    paired=run(changed,"--before",board,"--tradeoffs","--loads",loads,"--checks",checks,
+               "--pitch",".25","--charge",sources,"--receipt",save("staged.json",receipt))
+    assert paired["status"]=="screen_only" and paired["recommended"] is None
+    assert paired["measurements"]==observed["measurements"]
+    assert paired["staged"]["routes_matched"] and paired["staged"]["relative_to_before"]
+    assert paired["charge"]["sources"]["VIN"]["axes"]["victim_pF/GND"]["ranges"][1][0]>0
     switched = save("switched.json",dict(baseline="input",loads=LOADS,checks=PWM,
                         pitch_mm=.25,boards=dict(input=str(board),trial=str(comparison))))
     choice = run("--portfolio", switched, "--next")

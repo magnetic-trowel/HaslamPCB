@@ -19,6 +19,58 @@ A saved report handoff needs only Python. The full package ZIP contains
 the wheel and verification scripts. Neither ZIP bundles the numerical
 libraries. Authoring and release checks remain separate.
 
+## A single paired call
+
+The [direct comparison](../../../../plugins/haslam/skills/review-pcb/references/pair.md)
+ships in 0.10.10. It calls the existing terminal check, baseline
+comparison and optional one-volt test on the two saved files. Manifest
+and direct baseline comparisons now check copied islands on changed
+layers. An editor can attest to an actual refill on the exact inputs.
+A staging receipt alone does not do that. The compact report has no
+overall recommendation, reports native status as unchecked and never
+prunes an alternative on a subset of the requested measurements.
+
+| Artifact | Bytes | SHA-256 |
+|---|---:|---|
+| Portable skill | 835172 | `370540afa1d101596d7175d65fa6c87016d575d0c1153a7ee4d9bea6805af605` |
+| Offline examples, skill and wheel | 875073 | `d7aa1b88b366c4920dc877161aed49002069a004ab11f98cde9b90acc238d9d5` |
+| Wheel | 763794 | `059f7eb268d4c4b2813605cd4e79bedc74e164e7b32318e45abd21c26b12f58a` |
+
+All 980 targeted tests, 4 subtests and 30 campaign checks passed.
+The installed command and portable skill passed offline smoke checks,
+19 matching CLI examples including paired charge and four readbacks
+with the standard library. The skill validator and archive checksums
+also passed. No KiCad or network was available to these commands.
+
+### First-use probe
+
+Two fresh agents received copies of the same latch input, a saved
+alternative, stated load case, loop, sense, heat and alternative refill
+record. Neither received the other reader's conclusions. No schematic,
+actual slew, native signoff or gate margin was in the brief. Both
+retained the original, saw lower DC loss (about 71%), greater gate
+pickup and two additional land warnings, and identified remaining
+signoff work. The independent grade agrees on the directions of loss
+and electric coupling.
+
+| Development trial | Reviewer invocations | Shell calls | Elapsed |
+|---|---:|---:|---:|
+| 0.10.8 | 14 including help and one rejected view | 18 | about 330 s |
+| 0.10.10 | 1 | 7 | about 138 s |
+
+The second reader used the direct call with automatic pitch. It ran
+in 54.661 s and emitted 5,244 bytes. A separate replay at 0.25 mm
+matched all 17 displayed measurements of the earlier portfolio and
+all four ranges from the standalone 0.10.9 charge test. It took 59.7 s
+and 448 MiB peak RSS. The first reader had tried to read a DC report
+as a portfolio and had inspected extra signals. The second reader
+had a shorter navigation path and still had to combine the supplied
+heat and loop files. These are two different readers on a single
+development input. Neither exact model-token counts nor a controlled
+timing advantage can be inferred from this usability exercise.
+
+## Earlier distribution check
+
 The 0.10.8 build produced the following artifacts. Checksums identify
 the files tested here, including this build's metadata.
 

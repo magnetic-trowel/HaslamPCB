@@ -31,7 +31,10 @@ a board, label or tool output. Keep board data local unless authorized.
   native router identifies a blocked net, give the matching attempted
   placement ID and net to the fitter. Never transfer that failure to a
   different drawing.
-* **Routed board.** Use the loop below. A second reviewer can start
+* **Two routed copies.** Measure the edit against the original in
+  [one comparison](references/pair.md). Use this first when the user
+  already has a candidate. Check loss, pickup, heat and assembly together.
+* **One routed board.** Use the loop below. A second reviewer can start
   with the same input and the measurements, without the author's history.
 * **Trusted simulation.** [Match its input digest and operating case](references/simulation.md)
   before relying on a solver result. Distinguish switching and copper losses.
@@ -84,6 +87,7 @@ more evidence.
    and starve another. Check return continuity, nearby signals and heat.
    When changing copper near a sensitive net, compare the saved copies
    for [one-volt pickup](references/charge.md) even when edge rates are unknown.
+   Add `--charge sources.json` to the [paired command](references/pair.md).
    Use [the fresh review and pour checks](references/handoff.md).
 3. Compare your idea with a [deterministic alternative](references/copper.md)
    on the same parent. Use [the edit and verification commands](references/improve.md).

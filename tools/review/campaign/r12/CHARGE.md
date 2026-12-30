@@ -71,3 +71,41 @@ of every named net per copy, with one bounded geometry-based retry.
 All three intervals on the translation problem now overlap. A distant
 unresolvable electrode withholds the comparison. The replay is a
 sensitivity test of the same post hoc sample.
+
+### What changed on the same drawings?
+
+The two ledgers contain 48 eligible changed pairs, 45 after collapsing
+repeated artifact pairs. The other scheduled decisions include 43
+identical layouts, 20 without both copies and 15 held. The three
+development cases still count as development. Compare the actual fields
+separately from this software sensitivity check.
+
+| One-volt check | Jobs without holds | Median elapsed | CPU sum | Wall | Peak RSS |
+|---|---:|---:|---:|---:|---:|
+| 0.10.8 | 41/45 | 8.74 s | 475 s | 515 s | 229 MiB |
+| 0.10.9 | 42/45 | 10.10 s | 514 s | 551 s | 229 MiB |
+
+On 37 of 45 jobs at least one range changed. Across 72 requested
+receiver observations 40 stayed separated in the same direction. Eight
+shifted from separated to overlap, one from higher to unavailable,
+three from overlap to lower and two from unavailable to lower. None
+reversed from lower to higher or vice versa. Four remained unavailable,
+three went from overlap to unavailable and eleven still overlapped.
+Clamping is a modeling choice. These are receiver observations clustered
+within board pairs and do not represent 72 independent wins.
+
+Two chassis starts and one converter start exceeded the revised dense
+panel budget. Four earlier holds concerned sign failures. A change in
+sign availability is a reason to inspect both samplings. No earlier
+hold has been reclassified. The wall timings include simultaneous
+independent grading and folder setup. RSS is the maximum of individual
+job measurements.
+
+```sh
+python charge_delta12.py "$work/chargeQ" "$work/chargeS" change.json
+```
+
+The repeat plan SHA-256 is
+`96eb3d4946b95c8bf8074c38d8af75f89284f8ff3e98b5e1ba82147a6457b54d`.
+The checker verifies the pair list, inputs, script, saved tests, digest
+binding and identity of successful runs.

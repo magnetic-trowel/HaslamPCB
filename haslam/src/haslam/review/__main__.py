@@ -176,7 +176,7 @@ def _main(argv=None, *, session=None):
     views.add_argument("--handoff", action="store_true", help="compact designer or reviewer brief from --sketch or a full saved report")
     views.add_argument("--next", action="store_true", help="one next step or blocking witness")
     views.add_argument("--summary", action="store_true", help="show compact findings and evidence IDs")
-    views.add_argument("--tradeoffs", action="store_true", help="side-by-side physical ranges for a baseline comparison")
+    views.add_argument("--tradeoffs", action="store_true", help="side-by-side ranges with BOARD --before ORIGINAL --loads FILE, or a portfolio comparison")
     views.add_argument("--evidence", help="expand one finding ID")
     views.add_argument("--variant", help="expand a trial ID or use 'all' for a small table from --report")
     views.add_argument("--netlist", action="store_true", help="compact schematic evidence for role confirmation")
@@ -207,8 +207,8 @@ def _main(argv=None, *, session=None):
         parser.error("--priorities requires --report and --handoff")
     if args.handoff and (not (args.report or args.sketch) or args.limit is not None):
         parser.error("use --handoff with --sketch or --report")
-    if args.tradeoffs and not (args.report or getattr(args,"portfolio",None)):
-        parser.error("--tradeoffs requires a saved comparison or a baseline portfolio")
+    if args.tradeoffs and not (args.report or getattr(args,"portfolio",None) or (args.board and args.before)):
+        parser.error("--tradeoffs requires BOARD --before ORIGINAL --loads FILE, a saved comparison or a baseline portfolio")
     limit = 5 if args.limit is None else args.limit
     if limit < 0:
         parser.error("--limit must be nonnegative")
@@ -228,6 +228,33 @@ def _main(argv=None, *, session=None):
             return read_json(path)
         except (OSError, ValueError) as exc:
             parser.error(f"{path}: {exc}")
+
+    if args.tradeoffs and args.before:
+        allowed={"tradeoffs","board","before","refill_record","charge","refine","pitch","receipt",
+                 "loads","checks","intent","film"}
+        if not args.board or not args.loads or any(
+                k not in allowed and v!=parser.get_default(k) for k,v in vars(args).items()):
+            parser.error("use BOARD --before ORIGINAL --loads FILE --tradeoffs with optional "
+                         "--checks, --intent, --film, --receipt, --refill-record, --charge, --pitch or --refine")
+        from .pair import review
+        def optional(path):
+            if path is None:
+                return None
+            value=read(path)
+            if not isinstance(value,dict):
+                parser.error("expected a JSON object in "+str(path))
+            return value
+        try:
+            output=review(args.board,args.before,read(args.loads),checks=optional(args.checks),
+                          film=optional(args.film),intent=optional(args.intent),pitch=args.pitch,
+                          refill=optional(args.refill_record),sources=optional(args.charge),receipt=optional(args.receipt),
+                          refine=args.refine,session=session)
+        except RuleInputError:
+            raise
+        except (OSError,KeyError,TypeError,ValueError) as exc:
+            parser.error(str(exc))
+        print(json.dumps(output,allow_nan=False))
+        return int(bool(output["holds"]))
 
     if args.charge:
         allowed = {"board","charge","before","refill_record","refine"}
@@ -349,7 +376,8 @@ def _main(argv=None, *, session=None):
         if args.handoff:
             return relay(report)
         if args.tradeoffs and (not isinstance(report,dict) or report.get("schema")!="haslam.review.choices/1"):
-            parser.error("--tradeoffs requires a saved baseline comparison")
+            parser.error("--tradeoffs requires a saved baseline comparison. To compare two boards directly, "
+                         "use BOARD --before ORIGINAL --loads FILE --tradeoffs")
         try:
             if isinstance(report,dict) and report.get("schema") in ("haslam.review.lanes/1","haslam.review.drawing/1"):
                 if report["schema"]=="haslam.review.drawing/1":

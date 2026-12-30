@@ -29,6 +29,7 @@ RUNS={
     "run":f"{ROUTED} {LOADS} --checks example/checks.json --refine --pitch 0.25 --edit example/idea.json --assist",
     "next":"--report run.json --next",
     "variants":"--report run.json --variant all",
+    "pair":f"example/wider.kicad_pcb --before {ROUTED} {LOADS} --checks example/checks.json --charge example/signals.json --pitch 0.25 --refine --tradeoffs",
     "actions":f"{MENU} --actions",
     "comparison":MENU,
     "winner":"--report comparison.json --next",

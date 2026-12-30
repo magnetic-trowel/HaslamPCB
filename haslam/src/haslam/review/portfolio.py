@@ -233,19 +233,26 @@ def confirm(snapshot,report,row,loads,checks,pitch,film):
 
 def load(path, *, refine=False):
     """Trusted local manifest. Keep editor eligibility separate from numerical ranking."""
+    return evaluate(read_json(path),manifest=path,refine=refine)
+
+
+def evaluate(spec, *, manifest=None, refine=False, session=None):
+    """One portfolio implementation for local manifests and direct comparisons."""
     from pathlib import Path
     from .__main__ import inspect
     from .checks import analyze, protected, sense_ports
     from .session import Session
     from haslam.physics.incremental import quadratures
 
-    spec = read_json(path)
+    root = manifest.parent if manifest is not None else Path.cwd()
     if not isinstance(spec, dict) or spec.keys() - {
             "boards", "axes", "loads", "checks", "pitch_mm", "attempts", "film", "baseline", "prefer",
             "intent", "routes", "refill_records", "observe_nets", "blank", "priorities", "independent"}:
         raise ValueError("expected boards, axes, baseline or blank, loads, checks, pitch_mm, attempts, film, prefer, intent, observe_nets, refill_records or routes")
     if "independent" in spec and "priorities" not in spec:
         raise ValueError("an independent receipt requires priorities")
+    if "independent" in spec and manifest is None:
+        raise ValueError("attach independent evidence through the portfolio manifest")
     if "priorities" in spec:
         from .concepts import priorities
         priorities(spec["priorities"])
@@ -268,7 +275,8 @@ def load(path, *, refine=False):
     checks = spec.get("checks", {})
     if not isinstance(loads, dict) or not isinstance(checks, dict):
         raise ValueError("expected named loads and checks")
-    session = Session()
+    if session is None:
+        session = Session()
     refills = spec.get("refill_records",{})
     if "refill_records" in spec and (not isinstance(refills,dict) or not refills or not refills.keys()<=files.keys()):
         raise ValueError("provide trusted refill records by board name")
@@ -276,8 +284,8 @@ def load(path, *, refine=False):
     if "routes" in spec and (not isinstance(routes,dict) or not routes or not routes.keys()<=files.keys()):
         raise ValueError("provide route receipts by board name")
 
-    def open_board(key):
-        item = session.snapshot(path.parent/Path(files[key]))
+    def open_board(key, previous=None):
+        item = session.snapshot(root/Path(files[key]), previous=None if key in refills else previous)
         if key in routes:
             from . import realization
             row = routes[key]
@@ -313,7 +321,7 @@ def load(path, *, refine=False):
                 raise ValueError("blank must name the common unrouted board")
             from .__main__ import _design
             from .trade import preserved
-            source = session.snapshot(path.parent/Path(spec["blank"]))
+            source = session.snapshot(root/Path(spec["blank"]))
             board = source.board
             if (board.tracks or board.vias or board.copper or source.fills
                     or any(z.locked for z in board.zones)):
@@ -323,7 +331,7 @@ def load(path, *, refine=False):
         prior = None
         with quadratures():
             for key in (files if independent else dict.fromkeys([baseline,*files])):
-                snapshot=open_board(key)
+                snapshot=open_board(key, None if independent or key==baseline else parent.saved)
                 report=assess(snapshot,loads,checks,pitch,spec.get("film"),request=request)
                 if independent:
                     # Compare only protection present on the common blank.
@@ -387,7 +395,7 @@ def load(path, *, refine=False):
                 nominee = result.get("recommended")
                 if not nominee:
                     raise ValueError("no eligible nominee to verify")
-                attach(result,path,spec["independent"],path.parent/files[nominee],loads,checks)
+                attach(result,manifest,spec["independent"],root/files[nominee],loads,checks)
         else:
             result = rank(records,baseline,prefer=spec.get("prefer",default_axis(checks)),
                           independent=independent)

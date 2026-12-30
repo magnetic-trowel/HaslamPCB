@@ -82,6 +82,7 @@ pads. The 0.2 mm feed has about 24.57 mΩ of resistance. Its 0.5 mm return
 adds 9.83 mΩ. Doubling only the feed width should reduce total loss from
 34.4 to about 22.11 mW. Compare the two complete saved files directly.
 
+    haslam-review example/wider.kicad_pcb --before example/input.kicad_pcb --loads example/loads.json --checks example/checks.json --charge example/signals.json --pitch 0.25 --refine --tradeoffs
     haslam-review --portfolio example/portfolio.json --actions
     haslam-review --portfolio example/portfolio.json > comparison.json
     haslam-review --report comparison.json --next
@@ -211,7 +212,7 @@ def workshop(wheel,data,line):
         "checks":example.CHECKS,"loads":example.LOADS,"idea":{"tracks":{example.VIN_ID:.4}},
         "peers":{"fixed":["J1"],"service":{"suggest":True}},
         "fixed":{"fixed":["J1"]},"drawing":example.DRAFT,"cooling":example.COOLING,
-        "pwm":example.PWM,
+        "pwm":example.PWM,"signals":dict(sources=[dict(net="VIN",victims=["GND"])]),
         "switched":dict(baseline="input",loads=example.LOADS,checks=example.PWM,pitch_mm=.25,
                         boards=dict(input="input.kicad_pcb",wider="wider.kicad_pcb")),
         "portfolio":dict(baseline="input",loads=example.LOADS,checks=example.CHECKS,pitch_mm=.25,

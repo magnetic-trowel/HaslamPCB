@@ -36,3 +36,26 @@ def test_reversal_receipt_and_support_checks():
     a["fields"]["0.3"]["shape"]=[7,4]
     with pytest.raises(ValueError,match="different"):
         compare(a,b,"nominal",report,spec)
+
+
+def test_release_change_records_loss_of_evidence_and_refuses_input_drift(monkeypatch):
+    import charge_delta12 as versions
+    from copy import deepcopy
+    _,_,screen,spec=pair()
+    screen.update(dict.fromkeys(("request_sha256","board_sha256","before_sha256","design_sha256"),"ok"))
+    pair_id="one-two"
+    trial=dict(board="sample",group="routed",after="one",before="two",status="test",seed=1,pilot=False)
+    setup=dict(inputs=dict(sources=dict(sample=spec)),pairs=[trial],script="a",wheel="b")
+    timing=dict(seconds=1,records={pair_id:dict(seconds=1,cpu_s=.8,exit=0,peak_KiB=100)})
+    packets=[(setup,timing,{pair_id:screen}),deepcopy((setup,timing,{pair_id:screen}))]
+    monkeypatch.setattr(versions,"load_pairs",lambda i:packets[i])
+    packets[1][2][pair_id]["tests"]={}
+    stats=versions.delta(0,1)
+    assert stats["transitions"]["source_F"]=={"lower to held":1}
+    assert stats["changes"][0]["new"]=="held"
+    packets[1][2][pair_id]["board_sha256"]="another"
+    with pytest.raises(ValueError,match="different charge"):
+        versions.delta(0,1)
+    packets[1][0]["pairs"]=[]
+    with pytest.raises(ValueError,match="changed inputs"):
+        versions.delta(0,1)
