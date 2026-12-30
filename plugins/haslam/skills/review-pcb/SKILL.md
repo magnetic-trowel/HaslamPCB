@@ -62,9 +62,16 @@ unverified waveforms and loads out of efficiency and temperature claims.
 ## Review one decision at a time
 
 ```sh
-haslam-review board.kicad_pcb --loads loads.json --checks checks.json --assist --refine > review.json
+haslam-review board.kicad_pcb --loads loads.json --checks checks.json --assist --pitch auto --refine > review.json
 haslam-review --report review.json --handoff
 ```
+
+Auto sizes the first pair of grids from the board outline and solver
+budgets. For a comparison use a common numeric pitch and check finer
+grids on sensitive nets. Repeated grids give no independent evidence.
+If a pair repeats, retain the finest report and compare with a coarser
+first grid. Overlap, a sign change or a change in the choice calls for
+more evidence.
 
 1. Read the compact reply. Resolve holds before editing. Exit 1 signals
    incomplete evidence. Read the JSON even on exit 0. Use

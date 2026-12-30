@@ -136,6 +136,15 @@ def main(argv=None, *, session=None):
         return 1
 
 
+def pitch_request(value):
+    if value == "auto":
+        return value
+    try:
+        return float(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError("expected a pitch in mm or auto") from None
+
+
 def _main(argv=None, *, session=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     if session is None:
@@ -173,7 +182,7 @@ def _main(argv=None, *, session=None):
     parser.add_argument("--limit", type=int, help="rows, 0 for all (default 5, all changes in a comparison --next)")
     parser.add_argument("--loads", type=Path, help='JSON by net, e.g. {"VIN":{"J1.1":1,"U1.3":-1}}')
     parser.add_argument("--film", type=Path, help="effective W/(m² K) by copper layer in JSON for per-net rise")
-    parser.add_argument("--pitch", type=float, help="requested mesh pitch in mm (default 0.125)")
+    parser.add_argument("--pitch", type=pitch_request, help="mesh pitch in mm (default 0.125), or auto for a geometry-sized first pair with --refine")
     parser.add_argument("--field", action="store_true", help="include every triangle's center, density vector and loss")
     parser.add_argument("--tracks", action="store_true", help="attribute loaded-net sheet loss to individual tracks")
     parser.add_argument("--guide", choices=("rails","traces","experiments"),
@@ -527,6 +536,16 @@ def _main(argv=None, *, session=None):
             taps = sense_ports(checks)
         except ValueError as exc:
             parser.error(str(exc))
+    sizing = None
+    if args.pitch == "auto":
+        if not args.refine:
+            parser.error("--pitch auto needs --refine for a distinct second sample")
+        from .dc import pitch_plan
+        try:
+            sizing = pitch_plan(board, old_board, heat=bool(checks.get("heat")))
+        except ValueError as exc:
+            parser.error(str(exc))
+        args.pitch = sizing["first_mm"]
     inventory = None
     if args.inspect or args.intent or args.netlist:
         from .intent import inspect as inspect_intent
@@ -569,6 +588,8 @@ def _main(argv=None, *, session=None):
     report = inspect(board, loads, pitch=args.pitch, field=args.field, two_pad=args.two_pad, refine=args.refine,
                      tracks=args.tracks, widths=args.probe_width_mm, film=film, fixed=fixed, compact=switches,
                      sections=bool(guide),probe_snapshot=search,taps=taps)
+    if sizing is not None:
+        report["pitch_plan"] = sizing
     if args.receipt:
         report["staging_evidence"] = confirmation
     if args.checks:

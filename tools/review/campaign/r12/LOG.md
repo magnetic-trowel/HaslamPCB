@@ -106,3 +106,54 @@ ones. Keep that distinction visible even if the yield difference is large.
   complexity, losses incurred at gates, proposals with conflicting
   objectives, and changes that the final decision actually retains.
   If no improvement survives matching, report it.
+
+## 09:18 UTC, goal check
+
+**Goal.** The same model should deliver better working copper. The risk
+is spending a model call to fix a local problem that a deterministic
+proposal can already solve, or dropping a better board when presenting
+the options. Neither an interesting proposal nor a lower isolated trace
+resistance establishes that a complete design wins.
+
+**Operational update.** All 80 initial and 80 non-model trials and the
+40 native retries have receipts. All 28 final freehand revisions have
+service replies. Sixteen common parents have been released in order, with
+the rest pending. The first 14 locked submissions yielded 6 initial,
+8 plain-editor, 10 guided-editor, 14 automatic, 13 connected-width and
+13 hybrid passes in the respective proposal checks. Those are interim
+proposal counts on the same drafts. They are not independent scores,
+nominations or evidence that one method wins. Keep the authoring and
+selection rules unchanged. A native-clean thermal trial with an invalid
+polygon has no usable physics score. Its oversized request failed before
+the editor ran. Record both transport attempts and verify the unchanged
+input through a file. Do not retry application errors.
+
+**Fresh consumer test.** A different agent received only the portable
+skill, a numerical Python interpreter and two older development boards.
+The tie declaration and the split pins could only be understood by
+opening the large report. The expanded handoff now identifies both
+separate pins and the external ground contact extending 0.111699 mm²
+outside the member pad in the example. No permission to join, erase or
+edit that metal follows from the flag. On the second board the original
+assisted command ran for 110 s and stalled on repeated sampling. A new
+optional geometry-based first pair, 0.534 and 0.267 mm in this case,
+needed 46.6 s and had distinct grids on every driven net. Last samples
+changed by 0.57% for loss and 3.27% for partial mutual coupling compared
+with the previous finer request. The mutual value was outside the range
+of the two new samples. **Two readings are not an error bound.**
+Use the same settings across candidates and recheck close decisions.
+
+Reading two saved reports with the standalone script took 4.54 and 3.46 s
+before separating presentation from the geometry imports, then 1.11 and
+0.67 s with only Python and the supplied archive. Median of three calls
+per case during concurrent local trials. The corresponding installed
+command went from 2.04 and 1.57 s to 0.43 and 0.22 s. Responses were
+identical before adding the new hold details.
+
+**Next.** Compare the released application with the fixed 0.50/0.25 mm
+setting against all eligible blank artifacts. Measure the optional
+automatic pair separately on the same artifacts if time allows. Match
+the extended choices to the examiner and publish the lost, withheld and
+incomplete cases. Keep shared-draft and freehand outcomes separate.
+The ranking experiment remains on its original wheel. There is no
+held-out claim for changes made in the consumer tests.

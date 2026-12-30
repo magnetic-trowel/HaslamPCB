@@ -15,7 +15,7 @@ import shapely as sh
 import warnings
 
 from haslam.materials import K_CU, K_FR4_IN, K_FR4_THROUGH, VIA_PLATING_MM
-from haslam.physics.copper_sheet import index_vertices
+from haslam.physics.copper_sheet import grid_floor, index_vertices
 
 # 0.1 nm overlay precision, also used for the electrical sheets. These are
 # allocation limits on the offline screen, never a fabrication or heat limit.
@@ -75,7 +75,7 @@ def tessellate(domain,metal,pitch,*,shift=False):
     # Reserve nodes for the copper, board and barrel boundaries. Report the
     # true density. Equal capped grids cannot claim refinement.
     cap = MAX_GRID/len(metal)
-    step = max(pitch,math.sqrt((c-a)*(d-b)/cap),(c-a)/cap,(d-b)/cap)
+    step = max(pitch,grid_floor(c-a,d-b,cap))
     nx = max(1,math.ceil((c-a)/step))
     ny = max(1,math.ceil((d-b)/step))
     if shift:

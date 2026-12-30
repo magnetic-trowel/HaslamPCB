@@ -174,3 +174,72 @@ def show_heat(row,record,base):
     if contacts:
         worst = max(contacts,key=lambda k:record["samples"][k][-1])
         row["warmest_source"] = dict(ref=worst.split("/",1)[1],rise_K=record["samples"][worst][-1])
+
+
+def connection_context(c):
+    """Display a bounded set of independent checks. Never excuse a contact."""
+    out={}
+    splits=c.get("split_nets",[])
+    if splits:
+        sample=[]
+        for net in splits[:3]:
+            groups=sorted((g for g in c["terminal_groups"][net] if g),
+                          key=lambda g:(len(g),g[0]))
+            if len(groups)<2:
+                continue
+            small,big=groups[0],groups[-1]
+            sample.append(dict(net=net,groups=len(groups),separate=small[:3],group_pins=len(small),
+                               other_group_example=big[0],conditional=net in c.get("conditional_nets",[])))
+        if sample:
+            out.update(splits=sample,split_count=len(splits),
+                       inspect="Check the named groups against the schematic and filled copper. "
+                               "The example pin identifies another island, not a routing endpoint.")
+    ties=c.get("net_ties",[])
+    if ties:
+        # This is the solver's direct owner lookup. Never infer a tie
+        # from a nearby short, particular net name or reference prefix.
+        contacts=[(tie,x) for tie in ties for x in tie.get("external_contacts",[])]
+        if contacts:
+            tie,x=max(contacts,key=lambda t:t[1]["outside_member_pad_mm2"])
+        else:
+            tie=ties[0]
+        context={k:tie[k] for k in ("ref","pads","nets","status","reason","hold") if k in tie}
+        if contacts:
+            context.update(external=x,external_count=len(contacts),
+                check="Inspect this external copper against the declared member pads. "
+                      "A declared tie does not authorize a separate contact. Refill and rerun native checks.")
+        else:
+            context["check"]="Check the declared pads and their physical bridge before combining conductors."
+        out.update(tie=context,tie_count=len(ties))
+    return out
+
+
+def refinement_context(problems):
+    """Summarize all unresolved support types without copying full DC arrays."""
+    from .summary import mesh_stalled
+    groups={}
+    for item in problems:
+        fine=item.get("refinement",{})
+        if "error" in item or "error" in fine:
+            issue="solve_or_input"
+        elif item.get("unverified_links"):
+            issue="verify_links"
+        elif mesh_stalled(fine):
+            issue="repeated_grid" if fine.get("same_mesh") else "no_confirmed_refinement"
+        elif fine.get("sign_reversal") or item.get("sign_reversal"):
+            issue="polarity"
+        else:
+            issue="missing_or_uncertain"
+        row=groups.setdefault(issue,dict(count=0,observations=[]))
+        row["count"]+=1
+        if len(row["observations"])<4:
+            row["observations"].append(dict(kind=item["kind"],id=item["id"],
+                name=item.get("net",item.get("request")),**{k:fine[k] for k in
+                    ("nodes","same_mesh","denser","same_node_counts","sign_reversal") if k in fine}))
+    return groups
+
+
+def held_measurement(item):
+    """Keep the finding id so the author can request the full evidence."""
+    return {k:({a:b for a,b in v.items() if a not in ("vias","pad_V","ideal_pad_groups")}
+               if k=="refinement" else v) for k,v in item.items()}

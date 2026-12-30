@@ -95,13 +95,21 @@ def _axis(start, stop, pitch, features):
     return edges[:-1], edges[1:]
 
 
+GRID_CELLS = 12000
+
+
+def grid_floor(width, height, cells):
+    """Nominal grid pitch floor, including the long thin rectangle case."""
+    return max(math.sqrt(width * height / cells), width / cells, height / cells)
+
+
 @lru_cache(maxsize=16)
 def _triangles(poly, pitch, adaptive=False, grid=None):
     """Clip to a common grid before triangulation so narrow features survive."""
     if not hasattr(sh, "constrained_delaunay_triangles") or sh.geos_version < (3, 10):
         raise Unsupported("requires Shapely >=2.1 with GEOS >=3.10")
     x, y, u, v = poly.bounds
-    cells = 12000
+    cells = GRID_CELLS
     if grid:
         # Interactive sheets may use a bounded reserve. Beyond the regular
         # budget, doubling requested linear resolution doubles cell work
@@ -110,7 +118,7 @@ def _triangles(poly, pitch, adaptive=False, grid=None):
         demand = max(math.sqrt(u-x)*math.sqrt(v-y)/pitch,
                      math.sqrt((u-x)/pitch), math.sqrt((v-y)/pitch))
         cells = max(cells, min(2*cells, math.sqrt(cells)*demand))
-    pitch = max(pitch, math.sqrt((u - x) * (v - y) / cells), (u - x) / cells, (v - y) / cells)
+    pitch = max(pitch, grid_floor(u - x, v - y, cells))
     # A tensor grid keeps shared edges conforming. Bound the fully split
     # mesh by the same cell budget as the uniform solver.
     if adaptive:

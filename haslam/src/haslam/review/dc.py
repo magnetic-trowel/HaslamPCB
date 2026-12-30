@@ -59,6 +59,37 @@ def _finite_joins(shapes, pairs):
             yield left,right,None if resolved else touch
 
 
+def pitch_plan(board, previous=None, *, heat=False):
+    """Request two useful grid scales without learning anything from the scores.
+
+    Aim the first DC grid at the regular cell budget. The second request
+    can then use the bounded reserve. Heat has no reserve, so size its
+    second grid to the per-layer limit. The normal post-solve refinement
+    tests remain authoritative on clipped copper and constrained meshes.
+    """
+    from haslam.physics.copper_sheet import GRID_CELLS, grid_floor
+    sizes = []
+    for snapshot in (board, previous):
+        if snapshot is None:
+            continue
+        bounds = [g.bounds for g in snapshot.board.outline if not g.is_empty]
+        if not bounds:
+            raise ValueError("auto sizing needs a board outline, supply an explicit pitch in mm")
+        x,y,u,v = zip(*bounds)
+        w,h = max(u)-min(x),max(v)-min(y)
+        if not (w>0 and h>0 and math.isfinite(w*h) and snapshot.z):
+            raise ValueError("invalid extents or stack for automatic sizing")
+        item = dict(span_mm=[w,h],layers=len(snapshot.z),dc_mm=grid_floor(w,h,GRID_CELLS))
+        if heat:
+            from .heat_mesh import MAX_GRID
+            item["thermal_mm"] = grid_floor(w,h,MAX_GRID/len(snapshot.z))
+        sizes.append(item)
+    first = max(.125, *(s["dc_mm"] for s in sizes), *(2*s.get("thermal_mm",0) for s in sizes))
+    return dict(first_mm=first,second_mm=first/2,geometry=sizes,
+                scope="Requested screening grids. Confirm distinct samples and stability. "
+                      "Use a shared numeric pitch across alternatives on different outlines.")
+
+
 def _mesh(points):
     """Identify sampled cells independently of triangle order and pitch requests."""
     import numpy as np

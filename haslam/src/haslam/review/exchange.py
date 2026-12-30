@@ -88,7 +88,7 @@ def _account(report, check):
     if check.get("roles",{}).get("drive_without_receiver"):
         out["drive_without_receiver"] = check["roles"]["drive_without_receiver"]
     for k in ("assembly","fills","contact_limits","unresolved_axes","example_adjustment",
-              "projection","proposal","unresolved","warning_count","cautions"):
+              "projection","proposal","unresolved","warning_count","cautions","pitch_plan"):
         if k in check:
             out[k] = check[k]
     return out

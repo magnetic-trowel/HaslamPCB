@@ -159,6 +159,8 @@ def next_step(report):
     c = report["connectivity"]
     out = dict(schema="haslam.review.next/1", board_sha256=report["board_sha256"],
                step=s["next_experiment"], scope="Saved-board screen only. Confirm schematic and native checks.")
+    if "pitch_plan" in report:
+        out["pitch_plan"] = report["pitch_plan"]
     _switching(report,out)
     _manufacturing(report, out)
     from .readback import spoke_notice as notice
@@ -249,6 +251,9 @@ def next_step(report):
                     placement_id=placement["alternatives"][0]["id"],
                     alternatives=len(placement["alternatives"])-1, split_nets=len(c["split_nets"]))
     if c["split_nets"] or c["possible_shorts"] or c["refill_required"]:
+        from .readback import connection_context
+        if details := connection_context(c):
+            out["connection_review"] = details
         return dict(out, witness=s["findings"][0], counts=s["counts"])
     if any(k!="saved_unverified" for k in s["fill_status"]):
         return dict(out, step="Resolve absent or unsupported zone fills in the editor and repeat.")
@@ -265,8 +270,15 @@ def next_step(report):
         step = ("Verify loop order and links between components before using these estimates."
                 if problems[0].get("unverified_links") else
                 "Resolve missing inputs or numerical uncertainty before comparing changes.")
-        return dict(out, step=step,
-                    witness=problems[0], problems=len(problems))
+        from .readback import held_measurement, refinement_context
+        evidence = refinement_context(problems)
+        if {"repeated_grid","no_confirmed_refinement"} & evidence.keys():
+            out["refinement_check"] = (
+                "Keep this report. Repeat with --pitch auto --refine or a coarser first pitch. "
+                "Confirm distinct samples and compare with the finest existing result. "
+                "A repeated grid is not convergence.")
+        return dict(out, step=step, unresolved_measurements=evidence,
+                    witness=held_measurement(problems[0]), problems=len(problems))
     if scenarios and not matches:
         return dict(out, step="Pass one complete scenario's loads object via --loads with --intent. Check each state separately.")
     if "placement" in report:
