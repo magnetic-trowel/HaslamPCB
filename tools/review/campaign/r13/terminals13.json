@@ -1,0 +1,259 @@
+{
+  "868d5801": {
+    "name": "humidity",
+    "test": "Humidity controller on a daisy chain. Impose an MCU and a sensor load through the regulator, then compare an SPI clock step to SDA with shared return.",
+    "fixed": [],
+    "paths": [
+      [
+        0.012,
+        "J3.2",
+        "U2.1",
+        "U2.5",
+        "U3.4",
+        "U3.5",
+        "J3.1"
+      ],
+      [
+        0.001,
+        "J3.2",
+        "U2.1",
+        "U2.5",
+        "U1.5",
+        "U1.2",
+        "J3.1"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U1.2",
+        "U3.5"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "J3.7",
+          "R3.2",
+          "R3.1",
+          "U3.12",
+          "U3.5",
+          "J3.8"
+        ],
+        "receiver": [
+          "U3.2",
+          "U1.1",
+          "U1.2",
+          "U3.5"
+        ],
+        "current_A": 0.006,
+        "di_dt_A_per_s": 1500000
+      }
+    },
+    "watts": {
+      "U2": 0.022,
+      "U1": 0.003,
+      "U3": 0.04
+    },
+    "sensitive": [
+      "SDA"
+    ],
+    "compact": [],
+    "seeds": [
+      32417,
+      65519
+    ]
+  },
+  "f1e8e0d2": {
+    "name": "serial",
+    "test": "Fixed radio module with serial interface. Impose 3.3 V at the expansion header using one module return. Measure bypass switching into USB differential pair. Antenna performance excluded.",
+    "fixed": [
+      "U2"
+    ],
+    "paths": [
+      [
+        0.15,
+        "J4.2",
+        "U2.2",
+        "U2.1",
+        "J4.1"
+      ],
+      [
+        0.012,
+        "J4.2",
+        "U3.6",
+        "U3.3",
+        "J4.1"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U2.1",
+        "U3.3"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "C6.1",
+          "U2.2",
+          "U2.1",
+          "C6.2"
+        ],
+        "receiver": [
+          "J2.3",
+          "U3.4",
+          "U3.5",
+          "J2.2"
+        ],
+        "current_A": 0.1,
+        "di_dt_A_per_s": 5000000
+      }
+    },
+    "watts": {
+      "U2": 0.45,
+      "U3": 0.04
+    },
+    "sensitive": [
+      "/USB_DP",
+      "/USB_DN"
+    ],
+    "compact": [],
+    "seeds": [
+      32417,
+      65519
+    ]
+  },
+  "8206e7b9": {
+    "name": "flyup",
+    "test": "Boost stage imposed transistor on-state path. Observe feedback during diode commutation. Geometry comparison only, excludes high voltage insulation, safety and functional qualification.",
+    "fixed": [],
+    "paths": [
+      [
+        0.35,
+        "J2.9",
+        "L1.1",
+        "L1.2",
+        "Q1.2",
+        "Q1.3",
+        "RS1.1",
+        "RS1.2",
+        "J2.1"
+      ],
+      [
+        0.004,
+        "J2.10",
+        "U1.2",
+        "U1.7",
+        "J2.2"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U1.7",
+        "RS1.2"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "Q1.2",
+          "D1.2",
+          "D1.1",
+          "C5.1",
+          "C5.2",
+          "RS1.2",
+          "RS1.1",
+          "Q1.3"
+        ],
+        "receiver": [
+          "U1.3",
+          "RV1.1",
+          "RV1.2",
+          "R2.1",
+          "R2.2",
+          "U1.7"
+        ],
+        "current_A": 0.45,
+        "di_dt_A_per_s": 12000000
+      }
+    },
+    "watts": {
+      "Q1": 0.095,
+      "L1": 0.03,
+      "RS1": 0.006,
+      "U1": 0.02
+    },
+    "sensitive": [
+      "FB"
+    ],
+    "compact": [
+      "/DRAIN"
+    ],
+    "seeds": [
+      32417,
+      65519
+    ]
+  },
+  "9a391d4e": {
+    "name": "touch",
+    "test": "Capacitive touch matrix. Split controller supply across two contacts. Observe Y0 sample branch during bypass current transient. Electrode and external sensor geometry excluded.",
+    "fixed": [],
+    "paths": [
+      [
+        0.005,
+        "J1.1",
+        "IC1.1",
+        "IC1.5",
+        "IC2.4",
+        "IC2.6",
+        "J1.2"
+      ],
+      [
+        0.005,
+        "J1.1",
+        "IC1.1",
+        "IC1.5",
+        "IC2.27",
+        "IC2.28",
+        "J1.2"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "IC2.6",
+        "IC2.28"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "C5.1",
+          "IC2.4",
+          "IC2.6",
+          "C5.2"
+        ],
+        "receiver": [
+          "IC2.16",
+          "C9.2",
+          "C9.1",
+          "IC2.30"
+        ],
+        "current_A": 0.008,
+        "di_dt_A_per_s": 2000000
+      }
+    },
+    "watts": {
+      "IC2": 0.048,
+      "IC1": 0.005
+    },
+    "sensitive": [
+      "/Y0A",
+      "/Y0B"
+    ],
+    "compact": [],
+    "seeds": [
+      32417,
+      65519
+    ]
+  }
+}

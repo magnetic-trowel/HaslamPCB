@@ -1,0 +1,56 @@
+{
+  "humidity": {
+    "sources": [
+      {
+        "net": "SCLK",
+        "victims": [
+          "SDA"
+        ],
+        "reference": [
+          "GND"
+        ]
+      }
+    ]
+  },
+  "serial": {
+    "sources": [
+      {
+        "net": "+3V3",
+        "victims": [
+          "/USB_DP",
+          "/USB_DN"
+        ],
+        "reference": [
+          "GND"
+        ]
+      }
+    ]
+  },
+  "flyup": {
+    "sources": [
+      {
+        "net": "/DRAIN",
+        "victims": [
+          "FB"
+        ],
+        "reference": [
+          "GND"
+        ]
+      }
+    ]
+  },
+  "touch": {
+    "sources": [
+      {
+        "net": "+5V",
+        "victims": [
+          "/Y0A",
+          "/Y0B"
+        ],
+        "reference": [
+          "GND"
+        ]
+      }
+    ]
+  }
+}
