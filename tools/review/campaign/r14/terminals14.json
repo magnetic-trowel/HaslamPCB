@@ -1,0 +1,538 @@
+{
+  "16b45143": {
+    "name": "gain",
+    "test": "Dual LM386 stages. Hold the volume control, impose both supply currents and measure output stage bypass pickup at the AC input.",
+    "fixed": [
+      "RV1"
+    ],
+    "paths": [
+      [
+        0.012,
+        "J1.1",
+        "U1.6",
+        "U1.4",
+        "J1.4"
+      ],
+      [
+        0.035,
+        "J1.1",
+        "U2.6",
+        "U2.4",
+        "J1.4"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U1.4",
+        "U2.4"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "C7.2",
+          "U2.6",
+          "U2.4",
+          "C7.1"
+        ],
+        "receiver": [
+          "J1.3",
+          "C5.2",
+          "C5.1",
+          "U1.3",
+          "U1.4",
+          "J1.4"
+        ],
+        "current_A": 0.05,
+        "di_dt_A_per_s": 500000
+      }
+    },
+    "watts": {
+      "U1": 0.06,
+      "U2": 0.15
+    },
+    "sensitive": [
+      "in"
+    ],
+    "compact": [],
+    "seeds": [
+      12721,
+      38867,
+      58309
+    ]
+  },
+  "434c5f84": {
+    "name": "sockets",
+    "test": "Two auxiliary ports. Impose two VCC feeds and observe neighboring input pickup on one output edge. Status lights have no fixed viewing pattern.",
+    "fixed": [],
+    "paths": [
+      [
+        0.06,
+        "J3.3",
+        "J4.6",
+        "J4.1",
+        "J3.1"
+      ],
+      [
+        0.04,
+        "J3.4",
+        "J5.6",
+        "J5.1",
+        "J3.2"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "J4.1",
+        "J5.1"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "J3.9",
+          "J4.2",
+          "J4.1",
+          "J3.1"
+        ],
+        "receiver": [
+          "J3.10",
+          "J4.4",
+          "J4.1",
+          "J3.1"
+        ],
+        "current_A": 0.01,
+        "di_dt_A_per_s": 1000000
+      }
+    },
+    "watts": {
+      "R1": 0.002,
+      "R2": 0.002
+    },
+    "sensitive": [
+      "IN0"
+    ],
+    "compact": [],
+    "seeds": [
+      12721,
+      38867,
+      58309
+    ]
+  },
+  "a885f021": {
+    "name": "lights",
+    "test": "Four programmable LEDs with freely chosen positions. Apply four simultaneous loads and observe incoming data during a remote LED current step.",
+    "fixed": [],
+    "paths": [
+      [
+        0.035,
+        "J1.3",
+        "D1.1",
+        "D1.3",
+        "J1.1"
+      ],
+      [
+        0.035,
+        "J1.3",
+        "D2.1",
+        "D2.3",
+        "J1.1"
+      ],
+      [
+        0.035,
+        "J1.3",
+        "D3.1",
+        "D3.3",
+        "J1.1"
+      ],
+      [
+        0.035,
+        "J1.3",
+        "D4.1",
+        "D4.3",
+        "J1.1"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "D1.3",
+        "D4.3"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "C2.1",
+          "D4.1",
+          "D4.3",
+          "C2.2"
+        ],
+        "receiver": [
+          "J1.2",
+          "R1.1",
+          "R1.2",
+          "D1.4",
+          "D1.3",
+          "J1.1"
+        ],
+        "current_A": 0.05,
+        "di_dt_A_per_s": 1000000
+      }
+    },
+    "watts": {
+      "D1": 0.12,
+      "D2": 0.12,
+      "D3": 0.12,
+      "D4": 0.12
+    },
+    "sensitive": [
+      "/SIG_IN"
+    ],
+    "compact": [],
+    "seeds": [
+      12721,
+      38867,
+      58309
+    ]
+  },
+  "57d8b39b": {
+    "name": "scan",
+    "test": "Fine-pitch capacitive scanner. Excite a transmit electrode feed and measure clock pickup on the shared reference. External electrodes excluded.",
+    "fixed": [],
+    "paths": [
+      [
+        0.004,
+        "J2.1",
+        "IC1.7",
+        "IC1.8",
+        "J2.5"
+      ],
+      [
+        0.004,
+        "J2.1",
+        "IC1.38",
+        "IC1.37",
+        "J2.5"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "IC1.8",
+        "IC1.37"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "IC1.33",
+          "J3.1",
+          "J3.16",
+          "IC1.37"
+        ],
+        "receiver": [
+          "J2.3",
+          "R1.1",
+          "R1.2",
+          "IC1.6",
+          "IC1.8",
+          "J2.5"
+        ],
+        "current_A": 0.004,
+        "di_dt_A_per_s": 1000000
+      }
+    },
+    "watts": {
+      "IC1": 0.025
+    },
+    "sensitive": [
+      "/SCL"
+    ],
+    "compact": [],
+    "seeds": [
+      12721,
+      38867,
+      58309
+    ]
+  },
+  "4291cd13": {
+    "name": "rails",
+    "test": "Three linear rails. Compare positive rectifier conduction and the 5 V output return under imposed positive loads. Negative stage ripple and enclosure excluded.",
+    "fixed": [],
+    "paths": [
+      [
+        0.08,
+        "J1.1",
+        "D2.2",
+        "D2.1",
+        "U2.1",
+        "U2.3",
+        "J2.3",
+        "J2.2",
+        "J1.2"
+      ],
+      [
+        0.04,
+        "J1.1",
+        "D2.2",
+        "D2.1",
+        "U1.1",
+        "U1.3",
+        "J2.4",
+        "J2.2",
+        "J1.2"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U1.2",
+        "U2.2"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "J1.1",
+          "D2.2",
+          "D2.1",
+          "C1.1",
+          "C1.2",
+          "J1.2"
+        ],
+        "receiver": [
+          "U1.3",
+          "J2.4",
+          "J2.2",
+          "U1.2"
+        ],
+        "current_A": 0.35,
+        "di_dt_A_per_s": 100000
+      }
+    },
+    "watts": {
+      "D2": 0.09,
+      "U1": 0.42,
+      "U2": 0.24
+    },
+    "sensitive": [
+      "+5V"
+    ],
+    "compact": [],
+    "seeds": [
+      12721,
+      38867,
+      58309
+    ]
+  },
+  "c28af014": {
+    "name": "clip",
+    "test": "Diode clipping network. Keep panel controls fixed. Probe supply return and pickup in a high impedance input branch during a second-stage bypass step.",
+    "fixed": [
+      "RV1",
+      "RV2",
+      "RV3"
+    ],
+    "paths": [
+      [
+        0.006,
+        "J1.1",
+        "R19.1",
+        "R19.2",
+        "U1.8",
+        "U1.4",
+        "J1.4"
+      ],
+      [
+        0.008,
+        "J1.1",
+        "R19.1",
+        "R19.2",
+        "U2.8",
+        "U2.4",
+        "J1.4"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U1.4",
+        "U2.4"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "C21.2",
+          "U2.8",
+          "U2.4",
+          "C21.1"
+        ],
+        "receiver": [
+          "J1.3",
+          "R1.1",
+          "R1.2",
+          "J1.4"
+        ],
+        "current_A": 0.012,
+        "di_dt_A_per_s": 100000
+      }
+    },
+    "watts": {
+      "U1": 0.04,
+      "U2": 0.055,
+      "R19": 0.004
+    },
+    "sensitive": [
+      "in"
+    ],
+    "compact": [],
+    "seeds": [
+      12721,
+      38867,
+      58309
+    ]
+  },
+  "7066d48f": {
+    "name": "register",
+    "test": "Parallel register board. Compare supply return sharing and a clock transition into reset. Indicators may be freely arranged.",
+    "fixed": [],
+    "paths": [
+      [
+        0.012,
+        "J1.2",
+        "U2.16",
+        "U2.8",
+        "J1.1"
+      ],
+      [
+        0.012,
+        "J1.2",
+        "U3.16",
+        "U3.8",
+        "J1.1"
+      ],
+      [
+        0.015,
+        "J1.2",
+        "U4.20",
+        "U4.10",
+        "J1.1"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U2.8",
+        "U4.10"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "J1.4",
+          "U2.7",
+          "U2.8",
+          "J1.1"
+        ],
+        "receiver": [
+          "J1.3",
+          "U3.15",
+          "U3.8",
+          "J1.1"
+        ],
+        "current_A": 0.008,
+        "di_dt_A_per_s": 3000000
+      }
+    },
+    "watts": {
+      "U2": 0.018,
+      "U3": 0.018,
+      "U4": 0.028
+    },
+    "sensitive": [
+      "RESET"
+    ],
+    "compact": [],
+    "seeds": [
+      12721,
+      38867,
+      58309
+    ]
+  },
+  "d95e0433": {
+    "name": "chime",
+    "test": "USB powered radio audio controller. Retain module, microphone, indicators and buttons. Impose separate input and output regulator paths. Observe feedback during input switching. RF and acoustics excluded.",
+    "fixed": [
+      "U2",
+      "U4",
+      "S_RST1",
+      "S_BOOT1",
+      "LED1"
+    ],
+    "paths": [
+      [
+        0.18,
+        "J_USB1.A4",
+        "U1.4",
+        "U1.2",
+        "J_USB1.A1"
+      ],
+      [
+        0.12,
+        "U1.3",
+        "L1.1",
+        "L1.2",
+        "U2.2",
+        "U2.1",
+        "U1.2"
+      ],
+      [
+        0.1,
+        "U1.3",
+        "L1.1",
+        "L1.2",
+        "U3.7",
+        "U3.11",
+        "U1.2"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U1.2",
+        "U2.1"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "C_IN1.1",
+          "U1.4",
+          "U1.2",
+          "C_IN1.2"
+        ],
+        "receiver": [
+          "U1.5",
+          "R_FBB1.1",
+          "R_FBB1.2",
+          "U1.2"
+        ],
+        "current_A": 0.3,
+        "di_dt_A_per_s": 30000000
+      }
+    },
+    "watts": {
+      "U1": 0.06,
+      "L1": 0.01,
+      "U2": 0.32,
+      "U3": 0.08
+    },
+    "sensitive": [
+      "/FB"
+    ],
+    "compact": [
+      "/SW"
+    ],
+    "seeds": [
+      12721,
+      38867,
+      58309
+    ]
+  }
+}
