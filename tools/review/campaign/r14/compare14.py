@@ -80,7 +80,36 @@ def direction(a,b):
     return next(iter(votes)) if len(votes)==1 else "mixed"
 
 
-def contrasts(records, groups, comparisons, case, fields):
+def planned(board):
+    """Every declared probe contributes a row even on a total numerical hold."""
+    folder=Path(__file__).resolve().parent
+    config,=[v for v in read(folder/"terminals14.json").values() if v["name"]==board]
+    sources=read(folder/"sources14.json")[board]["sources"]
+    keys={"dc_W","max_drop_V","concentration_A_mm2","thermal_rise_K"}
+    keys.update("sense_V/"+v for v in config["sense"])
+    for loop in config["loops"]:
+        keys.update(label+"/"+loop for label in
+                    ("loop_H","loop_area_mm2","copper_mutual_H","shared_ohm"))
+    fields={("axes",k) for k in keys}
+    for row in sources:
+        net=row["net"]
+        fields.update(("electric",name+"/"+net) for name in
+                      ("other_F","source_F","to_reference_F","victims_F","world_F"))
+        fields.update(("electric","victim_F/"+net+"/"+v) for v in row["victims"])
+    return fields
+
+
+def required_models(section,axis):
+    if section=="electric":
+        return {"panel"}
+    if axis=="thermal_rise_K":
+        return {"steady"}
+    if axis.partition("/")[0] in ("dc_W","max_drop_V","sense_V"):
+        return {"peec","wall","land","overlay_land","overlay_wall"}
+    return {"peec"}
+
+
+def contrasts(records, groups, comparisons, case, fields, enforce=False):
     for left,right in comparisons:
         x=[records[k] for k in groups[left] if eligible(records[k])]
         y=[records[k] for k in groups[right] if status(records[k],right=="as_saved")]
@@ -94,6 +123,8 @@ def contrasts(records, groups, comparisons, case, fields):
         for group,key in fields:
             a,b=[envelope(r,group,key) if comparable else {} for r in (x,y)]
             vote=direction(a,b)
+            if enforce and (not required_models(group,key)<=set(a) or not required_models(group,key)<=set(b)):
+                vote="missing"
             if not x or not y:
                 vote="no pair"
             elif same and vote!="missing":
@@ -151,7 +182,10 @@ def collect(root,board,phase,totals):
     groups,compare=definitions(phase)
     arms=sorted({arm for g in groups.values() for arm in g}|{HUMAN})
     data=check_circuit(d,board,arms,root.parent.parent/"runner",root.parent.parent/"lead")
-    fields=sorted({(g,k) for r in data.values() for g in PHYSICAL for k in paired(r).get(g,{})})
+    fields=planned(board)
+    unknown={(g,k) for r in data.values() for g in PHYSICAL for k in paired(r).get(g,{})}-fields
+    if unknown:
+        raise ValueError(f"unregistered probe {unknown}")
     for s in SEEDS:
         r={k:data.get((s,k)) for k in arms}
         case=dict(phase=phase,board=board,scale="simple" if board in SMALL else "complex",seed=s)
@@ -181,7 +215,7 @@ def collect(root,board,phase,totals):
                      distinct=len({x["artifact_sha"] for x in valid}),
                      any_supported=any(paired(x).get("complete") for x in valid),
                      all_supported=bool(valid) and all(paired(x).get("complete") for x in valid)))
-        totals["axes"].extend(contrasts(r,groups,compare,case,fields))
+        totals["axes"].extend(contrasts(r,groups,compare,case,sorted(fields),enforce=True))
         for c in d["comparisons"]:
             if c["scope"]!="paired" or c["seed"]!=s:
                 continue

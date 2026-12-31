@@ -67,6 +67,41 @@ def test_method_disagreement_and_nonfinite_measurements():
         values(record((2.,float("nan"))))
 
 
+def test_held_fields_keep_denominators_and_require_declared_models():
+    from compare14 import planned
+    for b in ("lights","scan","gain","sockets","rails","register","clip","chime"):
+        assert len(planned(b))==15
+    assert ("electric","victim_F//SW//FB") in planned("chime")
+    short=record((2.,3.),"x")
+    other=record((3.1,4.),"y")
+    items=list(contrasts({"x":short,"y":other},{"A":("x",),"B":("y",)},
+                        [("A","B")],{},planned("register"),enforce=True))
+    assert len(items)==15 and all(r["decision"]=="missing" for r in items)
+    for v in (short,other):
+        fields=v["measurements"]["paired"]["axes"]["dc_W"]
+        fields.update({k:fields["peec"] for k in ("wall","land","overlay_wall","overlay_land")})
+    q,=contrasts({"x":short,"y":other},{"A":("x",),"B":("y",)},
+                 [("A","B")],{},[("axes","dc_W")],enforce=True)
+    assert q["decision"]=="lower"
+
+
+def test_portable_holds_unchanged_and_repeated_geometry_cannot_vote():
+    from peraxis14 import inspect
+    order=["p","a","b","c"]
+    local=dict(order=order,board_sha256={k:k for k in order},baseline="p",
+               measurements={"dc_uW":[[10,11],[5,6],[5,6],[10,11]]},
+               status="held",holds=["charge"])
+    rows=[dict(record((x/1e6,(x+1)/1e6),h),board="test",seed=1,arm=k,file_sha=k)
+          for k,x,h in zip(order,(10,5,5,10),"xyyx")]
+    def decisions():
+        return [i["decision"] for i in inspect(local,{"records":rows},{"sources":[]})]
+    assert decisions()==["held"]*3
+    local.update(status="screen_only",holds=[])
+    assert decisions()==["agree","repeat","unchanged"]
+    rows[0]["measurements"]["paired"].update(probe_mm=None,complete=False)
+    assert decisions()==["incomplete"]*3
+
+
 def test_sealed_grades_must_survive_readback(tmp_path):
     f=tmp_path/"test.json"
     a={"records":[]}

@@ -62,13 +62,20 @@ def inspect(local,grade,sources):
     board,seed=next(iter(cohort))
     held=set(local["holds"])
     paired={k:v["measurements"].get("paired",{}) for k,v in refs.items()}
-    grids={tuple(x.get("probe_mm",())) for x in paired.values()}
-    supported=len(grids)==1 and len(set(next(iter(grids))))>=2
+    from compare14 import support
+    grids={support(x) for x in paired.values()}
+    supported=len(grids)==1 and None not in grids
+    seen=set()
     for axis,measured,section,key,method,factor in axes(local,sources):
         for k in order:
             if k==control:
                 continue
+            token=(axis,refs[k]["artifact_sha"])
+            kind=("unchanged" if token[1]==refs[control]["artifact_sha"] else
+                  "repeat" if token in seen else "distinct")
+            seen.add(token)
             item=dict(board=board,seed=seed,candidate=k,sha256=refs[k]["file_sha"],
+                      kind=kind,artifact=token[1],
                       axis=axis,method=method,screen=local["status"],
                       complete=all(paired[e].get("complete",False) for e in (control,k)),
                       local="",reference="",decision="missing",midpoint_error_pct="")
@@ -86,6 +93,13 @@ def inspect(local,grade,sources):
                     item["decision"]=("reference_overlap" if item["reference"]=="overlap" else
                                       "local_overlap" if item["local"]=="overlap" else
                                       "agree" if item["local"]==item["reference"] else "reverse")
+            item["diagnostic"]=item["decision"]
+            if held:
+                item["decision"]="held"
+            elif not item["complete"]:
+                item["decision"]="incomplete"
+            elif kind!="distinct":
+                item["decision"]=kind
             yield item
 
 
