@@ -245,7 +245,7 @@ def _loop(snapshot, legs, pitch, contact_layers=None, *, ac=False, passive=None,
     return info, voltages, (xyz, flow)
 
 
-def _magnetic(a, b, pitch):
+def _magnetic(a, b, pitch, capture=None, reference=None):
     """Compute one signed transfer in its own copper-relative patch frame."""
     origin = np.minimum(a[0].min(axis=0), b[0].min(axis=0))
     first = compress(*a, pitch, origin)
@@ -253,8 +253,14 @@ def _magnetic(a, b, pitch):
     counts = [len(p[0]) for p in patches]
     radius = pitch*.45
     if math.prod(counts)>100_000_000:
-        from .magnetic import solve
+        from .magnetic import solve, transfer
+        if reference is not None:
+            diff = transfer(reference,*patches,radius)
+            if diff is not None:
+                return diff[0],counts,diff[1]
         m, method = solve(*patches, radius)
+        if capture is not None:
+            capture.append((*patches,radius,m,method))
         return m, counts, method
     return mutual(*patches, radius).real, counts, {}
 
@@ -328,7 +334,7 @@ def _drive_copper(out, source, pitch, barrels=()):
         out.setdefault("kernel_intervals", {})["drive_copper_nH"] = [value-err, value+err]
 
 
-def _partial(out, source, receiver, pitch):
+def _partial(out, source, receiver, pitch, reference=None):
     """Board filaments only. Exclude equipotential fan-in and assumed package links."""
     rows = []
     for leg in (source,receiver):
@@ -341,7 +347,7 @@ def _partial(out, source, receiver, pitch):
             return
         rows.append((m[:,:3],m[:,3:]))
     try:
-        value, counts, method = _magnetic(*rows, pitch)
+        value, counts, method = _magnetic(*rows,pitch,None,reference)
         if not math.isfinite(value):
             raise ValueError("nonfinite partial inductance")
     except (ArithmeticError, ValueError) as exc:
@@ -388,7 +394,8 @@ def _evaluate(snapshot, request, pitch, *, ac=False, passive=None):
             if src not in v or dst not in v:
                 raise ValueError(f"unresolved shared path on {net}")
             shared[net] = float((v[src]-v[dst]).real)
-    m, counts, method = _magnetic(a,b,pitch)
+    full = []
+    m, counts, method = _magnetic(a,b,pitch,full)
     if method:
         out["summation"] = method
     radius = pitch*.45
@@ -407,7 +414,7 @@ def _evaluate(snapshot, request, pitch, *, ac=False, passive=None):
             uncertainty["magnetic_V"] = sorted(v*1e-9*request["di_dt_A_per_s"]
                                                for v in uncertainty["mutual_nH"])
     if len(source)==len(request["drive"]) and len(receiver)==len(request["receiver"]):
-        _partial(out, source, receiver, pitch)
+        _partial(out,source,receiver,pitch,*full)
     else:
         out["copper_partial_error"] = "missing conductor current support"
     if not all(math.isfinite(v) for v in out.values() if isinstance(v, float)):

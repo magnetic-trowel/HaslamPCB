@@ -82,11 +82,15 @@ def _far(x, u, y, v, r, step, scale, shape, origin, heights):
         field,bound = _spectrum(x[g],u[g],origin,step,n,m)
         left.append((z,field))
         leb = max(leb,bound)
-    for w in heights[1]:
-        g = y[:,2]==w
-        right,bound = _spectrum(y[g],v[g],origin,step,n,m)
-        leb = max(leb,bound)
-        for z,field in left:
+    symmetric = x is y and u is v
+    for i,w in enumerate(heights[1]):
+        if symmetric:
+            right = left[i][1]
+        else:
+            g = y[:,2]==w
+            right,bound = _spectrum(y[g],v[g],origin,step,n,m)
+            leb = max(leb,bound)
+        for z,field in (left[:i+1] if symmetric else left):
             d = np.sqrt(distance2+(z-w)**2)
             # K is separately even on x and y. A DCT-I on the quadrant
             # gives the full kernel spectrum including its two Nyquist lines.
@@ -95,33 +99,42 @@ def _far(x, u, y, v, r, step, scale, shape, origin, heights):
                 return np.einsum("ijk,ijk->jk",a,b)
             powers = dot(field.real,right.real)+dot(field.imag,right.imag)
             powers[:,1:-1] *= 2.
-            total.append(np.sum(f*powers[:n+1])+np.sum(f[1:-1]*powers[-1:n:-1]))
+            energy = np.sum(f*powers[:n+1])+np.sum(f[1:-1]*powers[-1:n:-1])
+            total.append(2*energy if symmetric and z!=w else energy)
         del right
     return math.fsum(total)/(4*n*m),float(leb)
 
 
-def _boxes(x, u, origin, side):
-    cells = np.floor((x-origin)/side).astype(np.int64)
-    keys, inv = np.unique(cells,axis=0,return_inverse=True)
-    idx = inv.ravel()
-    slices = np.split(np.argsort(idx,kind="stable"),np.cumsum(np.bincount(idx))[:-1])
-    return {tuple(k):(x[s],u[s]) for k,s in zip(keys,slices,strict=True)}
+def _boxes(x,u,origin,side):
+    cells=np.floor((x-origin)/side).astype(np.int64)
+    order=np.lexsort(cells.T[::-1])
+    ordered=cells[order]
+    starts=np.r_[0,1+np.flatnonzero(np.any(ordered[1:]!=ordered[:-1],axis=1))]
+    p,w=x[order],u[order]
+    return {tuple(ordered[i]):(p[i:j],w[i:j]) for i,j in zip(starts,np.r_[starts[1:],len(order)])}
 
 
 def _near(x,u,y,v,r,scale,work):
-    """Every pair closer than the cutoff belongs to adjacent cells."""
+    """Adjacent cells contain every pair inside the bounded erfc tail."""
     side = _CUT/scale
     origin = np.minimum(x.min(axis=0),y.min(axis=0))
-    a,b = (_boxes(pos,vec,origin,side) for pos,vec in ((x,u),(y,v)))
-    total = []
-    pairs = 0
+    a = _boxes(x,u,origin,side)
+    symmetric = x is y and u is v
+    b = a if symmetric else _boxes(y,v,origin,side)
+    offsets = [(i,j,k) for i in (-1,0,1) for j in (-1,0,1) for k in (-1,0,1)
+               if not symmetric or (i,j,k)<=(0,0,0)]
+    total,pairs = [],0
     for (i,j,k),(X,U) in a.items():
-        groups = [b[i+p,j+q,k+s] for p in (-1,0,1) for q in (-1,0,1)
-                  for s in (-1,0,1) if (i+p,j+q,k+s) in b]
+        groups = [b[i+p,j+q,k+s] for p,q,s in offsets if (i+p,j+q,k+s) in b]
         if not groups:
             continue
         Y,V = map(np.concatenate,zip(*groups))
         pairs += len(X)*len(Y)
+        if symmetric:
+            # Self cell is last and includes both orders already. The
+            # concatenated vectors are a copy, never the supplied currents.
+            V[:-len(U)] *= 2.
+            pairs += len(X)*(len(Y)-len(U))
         if pairs>work:
             raise ValueError("local magnetic sum exceeds work budget, try a coarser pitch")
         for first in range(0,len(Y),_CELLS):
@@ -131,8 +144,12 @@ def _near(x,u,y,v,r,scale,work):
                 d = cdist(X[z],Y[t],"sqeuclidean")
                 d += r*r
                 np.sqrt(d,out=d)
-                short = erfc(scale*d)
-                short /= d
+                # The same analytic bound covers *all* omitted pairs
+                # outside the sphere, even those inside neighboring boxes.
+                active = d<=side
+                local = d[active]
+                short = np.zeros_like(d)
+                short[active] = erfc(scale*local)/local
                 total.append(np.sum(U[z]*(short@V[t])))
     return math.fsum(total),pairs
 
@@ -193,13 +210,14 @@ def solve(a,b,radius):
     if pairs<=_DENSE:
         return _tiled(x,u,y,v,radius)
     l,X,z,dx = _planes(x,radius)
-    t,Y,w,dy = _planes(y,radius)
+    t,Y,w,dy = (l,X,z,dx) if a is b else _planes(y,radius)
     if X is None or Y is None:
         return _tiled(x,u,y,v,radius)
     remaining = pairs-len(X)*len(Y)
     if remaining>_WORK:
         raise ValueError("off-layer magnetic sum exceeds work budget, try a coarser pitch")
-    U,V = u[l],v[t]
+    U = u[l]
+    V = U if a is b else v[t]
     origin = np.minimum(X.min(axis=0),Y.min(axis=0))[:2]
     extent = np.maximum(X.max(axis=0),Y.max(axis=0))[:2]-origin
     # Cache only the less populous layer set. Keep all vector components,
@@ -232,3 +250,49 @@ def solve(a,b,radius):
                       kernel_error_nH=envelope, storage_estimate_bytes=storage,
                       scope="Analytic kernel interpolation, layer grouping and omitted tail. "
                             "Excludes floating point, current mesh and model error.")
+
+
+def _difference(new, old):
+    """A signed multiset difference. Cancel only byte-identical vector patches."""
+    def rows(pair):
+        x,u=pair
+        return np.ascontiguousarray(np.column_stack((x,u.real)),dtype=np.float64)
+    a,b=rows(new),rows(old)
+    dtype=np.dtype((np.void,a.dtype.itemsize*a.shape[1]))
+    # Cancel one equal occurrence per unique row. Extra occurrences, if
+    # present, remain as explicit terms with their full multiplicity.
+    _,i,j=np.intersect1d(a.view(dtype).ravel(),b.view(dtype).ravel(),return_indices=True)
+    left,right=np.ones(len(a),bool),np.ones(len(b),bool)
+    left[i]=False
+    right[j]=False
+    delta=np.concatenate((a[left],b[right]))
+    delta[int(left.sum()):,3:]*=-1
+    return delta[:,:3],delta[:,3:]
+
+
+def transfer(reference, first, second, radius):
+    """Reuse only the immediately preceding full-loop solve on this mesh.
+
+    For full moments A,B and conductor-only C,D, the difference from
+    M(A,B) is M(C-A,B) + M(C,D-B). Both corrections use the exact kernel,
+    including every pair across patch boundaries and different origins.
+    Their only approximation is floating point, excluded from the bound
+    in the same way as in solve(). Never persist the basis across reports.
+    """
+    a,b,r,value,base=reference
+    if (radius!=r or base.get("method")!="free-space Ewald" or
+            any(x.ndim!=2 or x.shape[1]!=3 or x.shape!=u.shape or np.any(u.imag)
+                or x.dtype!=np.float64 or u.real.dtype!=np.float64 for x,u in (a,b,first,second))):
+        return
+    da,db=_difference(first,a),_difference(second,b)
+    work=len(da[0])*len(b[0])+len(db[0])*len(first[0])
+    if work>min(_WORK,base["near_pairs"]+base["direct_pairs"]):
+        return
+    def correction(delta,other):
+        return _exact(*delta,other[0],np.ascontiguousarray(other[1].real),r)
+    result=math.fsum((value,.1*correction(da,b),.1*correction(db,first)))
+    if not math.isfinite(result):
+        raise ValueError("nonfinite correction to full transfer")
+    return result,dict(method="full loop plus direct correction",
+                       pairs=len(first[0])*len(second[0]),correction_pairs=work,
+                       kernel_error_nH=base["kernel_error_nH"],scope=base["scope"])
