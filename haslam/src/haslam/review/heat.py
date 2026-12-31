@@ -20,8 +20,10 @@ def number(x):
 def validate(spec):
     required = {"ambient_C","h_W_m2K","part_W"}
     if not isinstance(spec,dict) or not required<=spec.keys() or spec.keys()-required-{
-            "source","assumptions","contacts","through_contacts"}:
-        raise ValueError("heat expects ambient_C, h_W_m2K, part_W and optional contacts, through_contacts, source, assumptions")
+            "source","assumptions","contacts","through_contacts","pin_sharing"}:
+        raise ValueError("heat expects ambient_C, h_W_m2K, part_W and optional contacts, pin_sharing, through_contacts, source, assumptions")
+    if "pin_sharing" in spec and spec["pin_sharing"]!="area_and_equal":
+        raise ValueError("pin_sharing must be area_and_equal")
     if "through_contacts" in spec and spec["through_contacts"] not in ("lands","lands_and_pin"):
         raise ValueError("through_contacts must be lands or lands_and_pin")
     if not number(spec["ambient_C"]) or spec["ambient_C"]<=-273.15:
@@ -223,6 +225,9 @@ def sample(s, spec, films, surface, results, signals, pitch, *, fine, grid=None)
 def _distribute(s,spec,mesh,results,signals,pitch,*,fine):
     support = {}
     sources = contacts(s,mesh,spec,support=support)
+    if "pin_sharing" in spec:
+        nominal = mesh.power
+        mesh.power = np.zeros_like(nominal)
     parts = math.fsum(spec["part_W"].values())
     mean = 0.
     for net,row in results.items():
@@ -234,7 +239,12 @@ def _distribute(s,spec,mesh,results,signals,pitch,*,fine):
         transport(mesh,[field],field["loss_W"])
         mean += field["loss_W"]
     pulse,induced = switching(s,mesh,signals,pitch,fine=fine)
-    if "through_contacts" in spec:
+    if "pin_sharing" in spec:
+        from .heat_sharing import study
+        copper = mesh.power
+        mesh.power = nominal+copper
+        theta,data = study(s,mesh,spec,sources,support,copper)
+    elif "through_contacts" in spec:
         from .heat_contacts import solve
         theta,data = solve(s,mesh,spec,sources)
     else:
@@ -325,6 +335,11 @@ def analyze(s, spec, results, signals, pitch, refine):
                 "Driver and charging dissipation require explicit part_W.",
         model="Steady sheet conduction with laminate, plated walls and two exterior films. "
               "No convection through holes, edge sinks, chassis contact or package spreading.")
+    if "pin_sharing" in spec:
+        row["assumptions"]["pin_sharing"] = (
+            "Compare area weighting with equal power per numbered pin on the mounted face. "
+            "Repeated pads share that pin's power by union area. Explicit fractions stay fixed. "
+            "All uncertain parts change together. The range covers only tested hypotheses.")
     if "through_contacts" in spec:
         row["assumptions"]["through_contacts"] = (
             "Hold total watts and each source pin share fixed. Transfer none, half or all "
@@ -370,6 +385,9 @@ def confirm(s,report,ranked,spec,signals,pitch):
         ranked["confirmation"]["thermal"] = "No denser board heat mesh. Retained first two samples."
         return
     ranked["confirmation"]["thermal"] = dict(triangles=b["triangles"],peak_board_C=b["peak_board_C"])
+    if "pin_sharing" in spec:
+        from .heat_sharing import enclose
+        enclose([b],ranked.setdefault("grid_samples",{}),ranked["issues"])
     if "through_contacts" in spec:
         from .heat_contacts import attach
         attach(ranked,report["checks"]["heat"]["board"],b)

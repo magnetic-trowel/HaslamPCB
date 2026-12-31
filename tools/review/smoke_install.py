@@ -37,6 +37,7 @@ DRAFT = dict(layout=dict(fixed=["J1"], requested={"U1":[12,3,0]}),
              paths=dict(traces=[["VIN","F.Cu",.4,"J1.1","U1.1"],["GND","F.Cu",.5,"J1.2","U1.2"]],
                         route_sensitive=["GND"]))
 COOLING = dict(CHECKS, heat=dict(ambient_C=25.,h_W_m2K=10.,part_W={"U1":.075},
+                                pin_sharing="area_and_equal",
                                 source="Illustrative operating point",
                                 assumptions=["75 mW through U1. Two faces exposed to still air."]))
 
@@ -227,6 +228,8 @@ def smoke(root, cli):
     assert not scored["connectivity"]["split_nets"] and not scored["connectivity"]["possible_shorts"]
     thermal = scored["checks"]["heat"]["board"]
     assert thermal["peak_board_C"]>25 and thermal["refinement"]["denser"]
+    assert thermal["pin_sharing"]["status"]=="ok"
+    assert thermal["pin_sharing"]["equal"]["mesh_sha256"]==thermal["mesh_sha256"]
     # The new centres are 9 mm apart. Only 8 mm separates the pad edges.
     exact = .0172e-3 * 8 / .035 * (1/.4+1/.5)
     assert abs(sum(r["loss_W"] for r in scored["results"].values())-exact)<1.e-6

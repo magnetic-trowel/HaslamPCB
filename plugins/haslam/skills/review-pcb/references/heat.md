@@ -22,9 +22,11 @@ For example, the following is an illustrative sensitivity test.
 ```
 
 Inspect `thermal_grid` at each level alongside the electrical pitch.
-If both thermal requests have the same subdivisions, the program tries
-a coarser initial heat mesh or bisects a one-cell board. An adjustment
-leaves the two electrical requests alone. Distinct grids are necessary
+When the regular grid reaches its memory limit, the coarser heat sample
+requests twice the supported fine spacing. For a single-cell pair the
+tool tries bisecting the longer span. Check actual divisions and triangle
+counts alongside the requested spacing. The electrical requests stay
+unchanged. Distinct grids are necessary
 for this sensitivity check. They cannot prove convergence. A heat contact
 with no supporting metal on the mounting face needs investigation even
 when another pad of the same part has a good contact.
@@ -90,6 +92,21 @@ drill rules with the fabricator. Board temperature, contact temperature,
 reflow balance and semiconductor junction temperature are different quantities.
 This steady calculation cannot certify junction temperatures, transient
 overload, enclosure performance or product safety.
+
+## Check unknown heat sharing
+
+When a package has several pins and no measured heat split, add
+`"pin_sharing": "area_and_equal"` inside `heat`. The reviewer compares
+two assumptions for the same input watts. The nominal estimate spreads
+package heat over the mounting copper by area. The second gives each
+distinct numbered pin the same share, with repeated lands of one pin
+sharing by copper area. Supplied `contacts` always take priority.
+
+Check `pin_sharing` in the result and `tested_board_rise_K` in comparisons.
+The ranges include both trials and any requested through-pin scenarios.
+Keep conflicting temperature rankings open. All unspecified components
+change together, so this only tests those assumptions. Ask for package
+heat paths if they would affect the design choice.
 
 ## Check heat through component leads
 

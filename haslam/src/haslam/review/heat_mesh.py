@@ -94,21 +94,24 @@ def grid(domain,metal,pitch):
 def plan(domain,metal,pitch):
     """Select two thermal grids from geometry alone, before either solve.
 
-    If both requests map to the same capped subdivisions, preserve the
-    finest supported regular grid and double its spacing for the first
-    sample. For a one-cell request, instead bisect the longer span.
-    Electrical field pitches and all post-solve checks stay independent.
+    Preserve the requested twofold change in regular spacing when the
+    fine level reaches its floor. A cap between the requested pitches
+    can otherwise yield nearly identical grids with different hashes.
+    For a one-cell pair, try bisecting the longer span. Electrical field
+    pitches and all post-solve checks stay independent.
     """
     first,last = grid(domain,metal,pitch),grid(domain,metal,pitch/2)
-    if first["divisions"] != last["divisions"]:
+    same = first["divisions"] == last["divisions"]
+    if not same and last["step_mm"] == pitch/2:
         return first,last
-    if first["divisions"] == [1,1]:
+    if same and first["divisions"] == [1,1]:
         a,b,c,d = domain.bounds
         step = max(c-a,d-b)
         reason = "Both requests fit in one cell. Bisect the longer span."
     else:
         step = 2*last["step_mm"]
-        reason = "Both requests reach the same subdivisions. Double the capped thermal step first."
+        reason = ("Both requests reach the same subdivisions. Double the capped thermal step first."
+                  if same else "Fine thermal grid limited. Double its regular step for the coarse sample.")
     pair = grid(domain,metal,step),grid(domain,metal,step/2)
     if pair[0]["divisions"] == pair[1]["divisions"]:
         return first,last

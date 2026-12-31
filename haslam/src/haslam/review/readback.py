@@ -50,6 +50,16 @@ def heat_notice(row):
         out["thermal_step_mm"] = [r["thermal_grid"]["step_mm"] for r in readings]
         if reason := row["thermal_grid"].get("adjustment"):
             out["thermal_adjustment"] = reason
+    if "pin_sharing" in row:
+        cases = [v.get("pin_sharing",{}) for v in readings]
+        if all(v.get("status")=="ok" for v in cases):
+            out["pin_sharing"] = dict(status="ok",parts=cases[0]["parts"],
+                equal_pin_rise_K=[v["equal"]["peak_rise_K"] for v in cases],
+                scope="Unspecified packages change together. Declared shares stay fixed.")
+        else:
+            entry = next(v for v in cases if v.get("status")!="ok")
+            out["pin_sharing"] = dict(status=entry.get("status","unavailable"),
+                                      reason=entry.get("reason","missing equal-pin case"))
     if "through_contacts" in row:
         out["through_contacts"] = contact_notice(contact_probes(row))
     if "balance_limit" in last:
@@ -175,6 +185,8 @@ def show_heat(row,record,base):
     values = record["samples"][key]
     row.update(board_rise_K=[float(f"{x:.6g}") for x in values],
                board_heat=direction(interval(record,key),interval(base,key)))
+    if record.get("grid_samples",{}).get(key):
+        row["tested_board_rise_K"] = interval(record,key)
     if "through_contacts" in record or "through_contacts" in base:
         row["through_contacts"] = compare_contacts(record,base)
     contacts = [n for n in record["samples"] if n.startswith("contact_rise_K/")]

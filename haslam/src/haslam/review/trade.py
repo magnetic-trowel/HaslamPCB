@@ -261,6 +261,10 @@ def record(report):
     if heat := report.get("checks",{}).get("heat"):
         from .heat import record as heat_record
         heat_record(heat["board"],axes,issues,missing)
+        board_heat = heat["board"]
+        if "pin_sharing" in board_heat and "board_rise_K" in axes:
+            from .heat_sharing import enclose
+            enclose([board_heat,board_heat["refinement"]],enclosure,issues)
     return_concerns = {}
     for k,row in report.get("checks",{}).get("returns",{}).items():
         flags = concerns(row)
