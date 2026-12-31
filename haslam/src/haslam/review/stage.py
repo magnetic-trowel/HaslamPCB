@@ -533,9 +533,13 @@ def stage(snapshot, report, key, destination):
                 parent_fill_inputs_sha256=handoff["fill_inputs_sha256"], loads_sha256=handoff["loads_sha256"],
                 files=hashes, counts=dict(counts), refilled=False, protected_nets=sorted(protected), routes=routes,
                 context=realization.context(live.board,
-                    {"film":report.get("assumptions",{}).get("effective_film_W_m2K")},bound=handoff),
+                    {"film":report.get("assumptions",{}).get("effective_film_W_m2K"),
+                     "charge":report["assist"].get("charge_request")},bound=handoff),
                 pending=["Refill all zones and compare protected fills with the original in the native editor.",
                          "Check connectivity, native DRC, masks, assembly and actual electrical performance."])
+    if "charge_request" in report["assist"]:
+        receipt["charge_request"] = report["assist"]["charge_request"]
+        receipt["pending"].append("Remeasure saved copper with the same named charge sources and victims.")
     if live.saved.teardrops:
         receipt["parent_teardrops"] = live.saved.teardrops
         receipt["pending"].insert(0, live.saved.teardrops["action"])

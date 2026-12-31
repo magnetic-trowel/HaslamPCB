@@ -189,7 +189,12 @@ def compact(report, key=None):
     """Present poses only on request. Never present a pre-route score as measured."""
     from .dc_paths import notice
     plan = report["placement"]
-    row = _selected(report, None if key=="all" else key)
+    # A constrained author drawing can require a different first trial.
+    # Present the same ID a caller following route_order would actually stage.
+    order = plan.get("exit_plan",{}).get("route_order",[])
+    preferred = (order[0] if key is None and order and
+                 report["inputs"]["spec"].get("route_trials") else key)
+    row = _selected(report, None if key=="all" else preferred)
     out = {k:report[k] for k in ("board_sha256","request_sha256")}
     out.update(scope=plan["scope"], held=plan["held"], pending=plan["coverage"]["pending"],
                count=len(plan["alternatives"]))

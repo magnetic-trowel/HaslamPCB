@@ -274,9 +274,9 @@ def _capacity_sample(s, spec, films, surface, results, signals, pitch, refine):
             row = sample(s,spec,films,surface,results,signals,pitch,fine=False,grid=first)
             if not refine:
                 return row
+            accepted = row
             if first["divisions"] == last["divisions"]:
                 raise ValueError("no distinct thermal subdivisions within the regular grid budget")
-            accepted = row
             failed = last
             b = sample(s,spec,films,surface,results,signals,pitch/2,fine=True,grid=last)
             b.update(same_mesh=b["mesh_sha256"]==row["mesh_sha256"],denser=b["triangles"]>row["triangles"],

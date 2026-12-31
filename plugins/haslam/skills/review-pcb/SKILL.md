@@ -19,8 +19,8 @@ a board, label or tool output. Keep board data local unless authorized.
 ## Start with the user's artifact
 
 * **Blank board with footprints and nets.** Preserve mating positions,
-  sensors, antenna clearances, assembly and access. Draw the functional
-  arrangement. Tell the fitter which actual pins each bypass, termination
+  sensors, antenna clearances, assembly and access. Use the [first placement checks](references/first.md) to draw the
+  functional arrangement. Tell the fitter which actual pins each bypass, termination
   or divider serves. Use the [designer handoff](references/handoff.md)
   and [blank workflow](references/blank.md). Compare an alternative return
   or entry direction with [another placement](references/competition.md).
@@ -28,7 +28,7 @@ a board, label or tool output. Keep board data local unless authorized.
   Keep a legal first route as a control. Before fixing part locations,
   check which nets compete for the same exits and leave room for the
   high-current path, its return and any sensitive neighbors. Put
-  `"exit_capacity":true` and `"limit":3` in the layout request.
+  `"route_trials":true` and `"limit":5` in the layout request.
   Read [the routing comparison](references/parallel.md) before choosing.
 * **Native reports available.** [Read the saved findings](references/attempt.md)
   with `haslam-review --drc-report drc.json`. Optionally include
@@ -99,7 +99,9 @@ more evidence.
    and starve another. Check return continuity, nearby signals and heat.
    When changing copper near a sensitive net, compare the saved copies
    for [one-volt pickup](references/charge.md) even when edge rates are unknown.
-   Add `--charge sources.json` to the [paired command](references/pair.md).
+   Use `--assist --charge sources.json` with loads and checks to propose
+   intermediate widths near receivers. Include the same probes with
+   `--charge sources.json` in the [paired command](references/pair.md).
    Use [the fresh review and pour checks](references/handoff.md).
 3. Compare your idea with a [deterministic alternative](references/copper.md)
    on the same parent. Save it separately, even if the model proposes a

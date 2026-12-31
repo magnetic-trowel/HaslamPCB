@@ -94,7 +94,7 @@ def _path_order(planned, rows, edits):
 
 def independent_offers(rows):
     """Return a small routing experiment without promoting an estimated winner."""
-    options = [r for r in rows if r.get("origin")=="automatic"]
+    options = [r for r in rows if r.get("origin")=="automatic" and r["kind"]!="exposure-width"]
     if not options:
         return {}
     result = {"first":options[0]}
@@ -108,4 +108,7 @@ def independent_offers(rows):
         other = next((r for r in options if r["kind"]!=options[0]["kind"]),None)
         if other:
             result["contrast"] = other
+    for row in rows:
+        if row.get("origin")=="automatic" and row["kind"]=="exposure-width":
+            result.setdefault(row["coupling_forecast"]["profile"], row)
     return {k:r["id"] for k,r in result.items()}

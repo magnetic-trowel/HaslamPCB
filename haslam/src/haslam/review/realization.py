@@ -115,7 +115,7 @@ def placement(board):
 def context(board, inputs, *, bound=None):
     """Bind any declared operating facts. A missing optional study may be added later."""
     from .__main__ import _design
-    required = {k:digest(inputs[k]) for k in ("loads","checks","intent","film")
+    required = {k:digest(inputs[k]) for k in ("loads","checks","intent","film","charge")
                 if inputs.get(k) is not None and (inputs[k] or k=="intent")}
     if bound is not None:
         for key in ("loads","checks","intent"):
@@ -126,22 +126,34 @@ def context(board, inputs, *, bound=None):
                 required=required)
 
 
-def verify(board, staged, *, loads, checks, intent, film):
+def verify(board, staged, *, loads, checks, intent, film, charge=None):
     """An editor can reserialize and refill a board but cannot silently change the task."""
     if not isinstance(staged,dict) or not isinstance(staged.get("context"),dict):
         raise ValueError("expected a staging receipt with review context")
     expected = staged["context"]
     if (expected.get("schema")!=CONTEXT or not isinstance(expected.get("required"),dict)
-            or expected["required"].keys()-{"loads","checks","intent","film"}):
+            or expected["required"].keys()-{"loads","checks","intent","film","charge"}):
         raise ValueError("invalid staging receipt context")
+    provenance = {}
+    if "charge" in expected["required"] or "charge_request" in staged:
+        from .charge_request import validate
+        original = staged.get("charge_request")
+        validate(original)
+        key = digest(original)
+        if key != expected["required"].get("charge"):
+            raise ValueError("missing or changed staged charge request")
+        # A geometry or DC-only check can still verify the provenance of a
+        # staged offer. A newly supplied probe set must match it exactly.
+        provenance = dict(staged_charge_sha256=key, charge_request_matched=charge is not None)
     require(board,staged.get("routes"))
-    current = context(board,dict(loads=loads,checks=checks,intent=intent,film=film))
+    current = context(board,dict(loads=loads,checks=checks,intent=intent,film=film,charge=charge))
     if any(expected.get(k)!=current[k] for k in ("placement_sha256","design_sha256")):
         raise ValueError("design, rules or placement changed since staging")
-    missing = sorted("--"+k for k,v in expected["required"].items()
+    required = {k:v for k,v in expected["required"].items() if k!="charge" or charge is not None}
+    missing = sorted("--"+k for k,v in required.items()
                      if not isinstance(v,str) or current["required"].get(k)!=v)
     if missing:
         raise ValueError("recheck with the same staged inputs: " + ", ".join(missing))
-    return dict(routes_matched=True, design_matched=True, inputs_matched=sorted(expected["required"]),
+    return dict(routes_matched=True, design_matched=True, inputs_matched=sorted(required), **provenance,
                 receipt_sha256=digest(staged),
                 scope="Matches the supplied receipt. Refill, rule checks and authority are separate.")

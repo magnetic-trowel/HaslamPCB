@@ -285,7 +285,17 @@ def _main(argv=None, *, session=None):
         print(json.dumps(output,allow_nan=False))
         return int(bool(output["holds"]))
 
-    if args.charge:
+    proposal_charge = None
+    if args.charge and args.assist:
+        allowed = {"board","charge","assist","loads","checks","intent","edit","film","pitch",
+                   "refine","refill_record","receipt","limit","lands","guide","summary","tracks","field"}
+        if (not args.board or not args.loads or not args.checks or
+                any(k not in allowed and v!=parser.get_default(k) for k,v in vars(args).items())):
+            parser.error("use BOARD --assist --charge SOURCES --loads FILE --checks FILE for joint proposals")
+        proposal_charge = read(args.charge)
+        if not isinstance(proposal_charge,dict) or not proposal_charge:
+            parser.error("expected a nonempty object of charge sources")
+    elif args.charge:
         allowed = {"board","charge","before","refill_record","refine"}
         if not args.board or any(k not in allowed and v!=parser.get_default(k) for k,v in vars(args).items()):
             parser.error("use BOARD --charge SOURCES with optional --before, --refill-record and --refine")
@@ -638,7 +648,7 @@ def _main(argv=None, *, session=None):
         from . import realization
         try:
             confirmation = realization.verify(board.board,read(args.receipt),loads=loads,checks=checks,
-                                              intent=request if args.intent else None,film=film)
+                                              intent=request if args.intent else None,film=film,charge=proposal_charge)
         except ValueError as exc:
             parser.error(str(exc))
     guide = args.guide or ("traces" if args.assist or args.edit else None)
@@ -700,7 +710,8 @@ def _main(argv=None, *, session=None):
                 if args.edit and not isinstance(proposal, dict):
                     parser.error("--edit requires an object with proposed edits")
                 report["assist"] = build(board, report, loads, policy, pitch=args.pitch,
-                                         edit=proposal, automatic=args.assist, loops=checks.get("loops"))
+                                         edit=proposal, automatic=args.assist, loops=checks.get("loops"),
+                                         **({"charge":proposal_charge} if proposal_charge is not None else {}))
         except ValueError as exc:
             parser.error(str(exc))
     if old_board is not None or "lands" in report or board.saved.layers:

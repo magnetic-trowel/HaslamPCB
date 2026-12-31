@@ -159,15 +159,15 @@ def _identity(report, policy, item):
     return digest([_binding(report), policy, {k:v for k,v in item.items() if k!="id"}])[:16]
 
 
-def build(snapshot, report, loads, policy, *, pitch, edit=None, automatic=True, loops=None):
+def build(snapshot, report, loads, policy, *, pitch, edit=None, automatic=True, loops=None, charge=None):
     """Trials are mutually exclusive children of the same saved board."""
     from .distribute import reuse_unions
     from haslam.route.land_balance import reuse_entries
     with reuse_unions(), reuse_entries():
-        return _build(snapshot,report,loads,policy,pitch=pitch,edit=edit,automatic=automatic,loops=loops)
+        return _build(snapshot,report,loads,policy,pitch=pitch,edit=edit,automatic=automatic,loops=loops,charge=charge)
 
 
-def _build(snapshot,report,loads,policy,*,pitch,edit,automatic,loops):
+def _build(snapshot,report,loads,policy,*,pitch,edit,automatic,loops,charge=None):
     from .distribute import propose
     from .refine import grow, project
     if policy.get("checks_sha256") != report.get("checks_sha256",digest({})):
@@ -185,6 +185,13 @@ def _build(snapshot,report,loads,policy,*,pitch,edit,automatic,loops):
                         "Confirm roles, permitted geometry, impedance and access.",
                         "Edit a separate copy, refill, check connectivity, protected geometry, masks and native DRC.",
                         "Compare actual copper, drop, loop, pickup, thermal relief and assembly with the parent."])
+    if charge is not None:
+        policy["charge_sha256"] = digest(charge)
+        response["charge_request"] = charge
+        probes = _probes(report, response)
+        names = {n for p in probes for n in [p["net"], *p.get("victims", ()), *p.get("reference", ())]}
+        if not names <= set(snapshot.board.nets):
+            raise ValueError("unknown charge nets: " + ", ".join(sorted(names - set(snapshot.board.nets))))
     if "parts_sha256" in policy:
         parts = report.get("checks", {}).get("parts", {})
         failed = [ref for ref, row in parts.items() if "error" in row]
@@ -421,7 +428,30 @@ def _build(snapshot,report,loads,policy,*,pitch,edit,automatic,loops):
                     add(**candidate)
             except (ValueError, ArithmeticError, sh.errors.GEOSException) as exc:
                 response["skipped"]["refill-links"] = str(exc)
+        if charge is not None:
+            import shapely as sh
+            from . import copper_joint
+            try:
+                for trial in copper_joint.propose(snapshot, report, loads, policy, pitch, tuple(menu),
+                                                  probes, response["skipped"], drive_rows):
+                    add(**trial)
+            except (ValueError, ArithmeticError, sh.errors.GEOSException) as exc:
+                response["skipped"]["exposure-width"] = str(exc)
     return response
+
+
+def _probes(report, data):
+    """Bind the exact charge request to every trial identity, including stage."""
+    from .charge_request import validate
+    policy = data.get("policy", {})
+    if "charge_sha256" not in policy and "charge_request" not in data:
+        return ()
+    if (not report.get("checks_sha256") or report["checks_sha256"] == digest({})
+            or policy.get("checks_sha256") != report["checks_sha256"]):
+        raise ValueError("charge assistance requires the original nonempty --checks")
+    if "charge_request" not in data or policy.get("charge_sha256") != digest(data["charge_request"]):
+        raise ValueError("missing or changed charge request")
+    return validate(data["charge_request"])
 
 
 def _counts(edit):
@@ -509,6 +539,7 @@ def options(report):
     data = report.get("assist")
     if not data:
         raise ValueError("a trial list requires a saved --assist or --edit report")
+    _probes(report, data)
     compact = set(data["policy"]["compact_nets"])
     balance = {v["parent_edit_sha256"]:v for v in data["variants"] if v.get("source")=="contact-reflow"}
     contrasts = {v["parent_edit_sha256"]:v for v in data["variants"] if v.get("source")=="contact-compact"}
@@ -538,7 +569,7 @@ def options(report):
                     "source","parent_edit_sha256","contact_screen_W","designer_edit","added_corridors",
                     "estimated_copper_rise_K","estimated_reflow","reflow_targets",
                     "switch_trade","switch_forecast","reference_forecast","layer_forecast","taper_forecast",
-                    "return_forecast"):
+                    "return_forecast","coupling_forecast"):
             if key in item:
                 row[key] = item[key]
         if "edit_exposure" in item:
@@ -589,6 +620,19 @@ def options(report):
         row.update(_estimate(report,item))
         rows.append(row)
     choices = _choices(rows)
+    if "charge_sha256" in data["policy"]:
+        extra = [r for r in rows if r["kind"] == "exposure-width"]
+        handle = choices["coupling"] = dict(available=bool(extra))
+        if extra:
+            handle.update({k:extra[0][k] for k in ("id","slot","origin","parent_id") if k in extra[0]})
+            handle["profiles"] = {r["coupling_forecast"]["profile"]:
+                                  {k:r[k] for k in ("id","estimated_total_uW") if k in r}
+                                  for r in extra}
+            handle["verify"] = "Compare saved loss and named receiver charge after refill."
+        else:
+            handle["reason"] = next((v for k,v in data.get("skipped",{}).items()
+                                     if k.startswith("exposure-width")),
+                                    "No distinct supported source growth. Keep the original for comparison.")
     if report.get("checks",{}).get("sense"):
         extra = [r for r in rows if r.get("source")=="contact-taper"]
         handle = choices["taper"] = dict(available=bool(extra))
@@ -683,6 +727,7 @@ def preview(report, limit=5):
 def expand(report, key):
     """Detect edits or cross-board handoffs before sending to a trusted host."""
     data = report.get("assist", {})
+    _probes(report, data)
     items = [r for r in data.get("variants", ()) if r.get("id")==key]
     if len(items)!=1 or _identity(report, data["policy"], items[0])!=key:
         raise ValueError("unknown, duplicate or changed variant")

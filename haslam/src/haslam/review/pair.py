@@ -49,7 +49,7 @@ def review(board,before,loads,*,checks=None,film=None,intent=None,pitch=None,ref
     checked=current.with_refill(refill) if refill is not None else current
     if receipt is not None:
         from .realization import verify
-        staged=verify(checked.board,receipt,loads=loads,checks=checks,intent=intent,film=film)
+        staged=verify(checked.board,receipt,loads=loads,checks=checks,intent=intent,film=film,charge=sources)
         if "parent_sha256" in receipt:
             staged["relative_to_before"]=receipt["parent_sha256"]==parent.saved.board_sha256
     pins=preflight(checked,before=parent)
@@ -224,7 +224,7 @@ def alternatives(path,request,*,refine=False):
         raise ValueError("use two or more saved boards with baseline or blank. Verify the final choice separately")
     tests=charge.validate(request)
     saved={}
-    comparison=evaluate(manifest,manifest=path,refine=refine,observed=saved)
+    comparison=evaluate(manifest,manifest=path,refine=refine,observed=saved,charge_request=request)
     rows=comparison["records"]
     view=contrasts(comparison)
     keys=view["order"]

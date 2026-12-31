@@ -14,6 +14,56 @@ haslam-review --report run.json --variant all
 haslam-review --report run.json --variant ID
 ```
 
+## Explore loss versus pickup
+
+If edge-driven sources and sensitive receivers are known, add a
+`sources.json` file with the exact board net names. For example,
+
+```json
+{"sources":[{"net":"SW","victims":["FB","ISENSE"],"reference":["GND"]}]}
+```
+
+```sh
+haslam-review board.kicad_pcb --loads loads.json --checks checks.json --charge sources.json --assist --pitch 0.5 > run.json
+haslam-review --report run.json --variant all
+haslam-review board.kicad_pcb --report run.json --variant ID --stage layout > receipt.json
+```
+
+The short `--actions` view exposes the new trial IDs under
+`copper_choices.coupling.profiles`. The full `--variant all` table has
+`independent_offers` plus geometry projections for each trial.
+Keep the original, `independent_offers.first` and `forecast`. When an
+independent trial can grow the source, `joint` and `quiet` may also be
+available. These try successively tighter envelopes around existing
+traces, with less growth near the nearest named receiver. Other rails
+retain the parent proposal. Names describe the search hypothesis only.
+Missing variants can reflect an unavailable control, duplicate geometry
+or a protected plane. See `assist.skipped` in the full report.
+
+The trial's `coupling_forecast` gives projected extra source area and
+closest distance to each original victim. Neither measures pickup.
+Remeasure each staged copy after refill, native DRC and connectivity
+checks using the same loads, checks, sources, stackup and project rules.
+
+```sh
+haslam-review layout/board.kicad_pcb --before board.kicad_pcb --loads loads.json --checks checks.json --charge sources.json --tradeoffs --receipt receipt.json --pitch 0.5 --refine
+```
+
+Use a separate receipt and empty directory per trial. The receipt binds
+the exact source list used to propose the trial, including receiver and
+reference names. A DC-only receipt check can verify its provenance without
+running the charge model. Supply `--charge` in the comparison above to
+evaluate those probes again. Pre-existing receipts without source records
+cannot confirm which probes guided an edit.
+If saving in a different KiCad version rewrites the project settings,
+compare the rule files before continuing. A changed design or ruleset
+requires a new matched comparison.
+
+Inspect the charge holds, receiver ranges, field mesh sensitivity, loss
+and return changes together. Preserve competing alternatives. A smaller
+area can still increase coupling, and clamped charge alone cannot predict
+receiver voltage, loop stability or radiated EMI.
+
 ## Continue from a new layout
 
 Use the same operating inputs from the first drawing through the saved

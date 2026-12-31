@@ -236,7 +236,7 @@ def load(path, *, refine=False):
     return evaluate(read_json(path),manifest=path,refine=refine)
 
 
-def evaluate(spec, *, manifest=None, refine=False, session=None, observed=None):
+def evaluate(spec, *, manifest=None, refine=False, session=None, observed=None, charge_request=None):
     """One portfolio implementation for local manifests and direct comparisons."""
     from pathlib import Path
     from .__main__ import inspect
@@ -304,7 +304,8 @@ def evaluate(spec, *, manifest=None, refine=False, session=None, observed=None):
             if isinstance(row,dict) and row.get("schema")==realization.SCHEMA:
                 realization.require(item.board,row)
             else:
-                realization.verify(item.board,row,loads=loads,checks=checks,intent=request,film=spec.get("film"))
+                realization.verify(item.board,row,loads=loads,checks=checks,intent=request,
+                                   film=spec.get("film"),charge=charge_request)
         return item.with_refill(refills[key]) if key in refills else item
 
     independent = "blank" in spec
