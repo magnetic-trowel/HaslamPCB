@@ -59,10 +59,19 @@ If saving in a different KiCad version rewrites the project settings,
 compare the rule files before continuing. A changed design or ruleset
 requires a new matched comparison.
 
+Check `requested_edit` in `--next`, `--handoff` or `--variant all` when
+you supplied an edit. `not_offered` means no designer trial survived.
+Any automatic ID represents a separate experiment. Inspect any added
+switch area before considering it. An adjusted ID can expand a net
+request into individual tracks, change dimensions or omit operations.
+
 Inspect the charge holds, receiver ranges, field mesh sensitivity, loss
 and return changes together. Preserve competing alternatives. A smaller
 area can still increase coupling, and clamped charge alone cannot predict
-receiver voltage, loop stability or radiated EMI.
+receiver voltage, loop stability or radiated EMI. When a charge sign is
+unresolved, `charge.sources[net].unresolved` names the affected IDs and
+zero-based levels. Keep the whole comparison open. Use the remaining
+validated ranges for diagnosis without eliminating any layout.
 
 ## Continue from a new layout
 

@@ -19,7 +19,10 @@ a board, label or tool output. Keep board data local unless authorized.
 ## Start with the user's artifact
 
 * **Blank board with footprints and nets.** Preserve mating positions,
-  sensors, antenna clearances, assembly and access. Use the [first placement checks](references/first.md) to draw the
+  sensors, antenna clearances, assembly and access. Identify any required
+  optical pattern, airflow path, orientation or isolation boundary before
+  fitting. Lock those relationships or report what remains unverified.
+  Use the [first placement checks](references/first.md) to draw the
   functional arrangement. Tell the fitter which actual pins each bypass, termination
   or divider serves. Use the [designer handoff](references/handoff.md)
   and [blank workflow](references/blank.md). Compare an alternative return

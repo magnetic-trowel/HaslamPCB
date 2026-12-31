@@ -40,7 +40,7 @@ def brief(snapshot, fixed=()):
     """Give an editor only the geometry and connectivity needed to sketch poses.
 
     Boxes and rule minima are planning aids. The native CAD checks remain necessary.
-    No UUIDs, file paths, metadata, drawings, fills, or existing movable poses.
+    No UUIDs, file paths, metadata, decorative drawings, fills or existing movable poses.
     """
     from .placement import _extent
     from .probe import _clearance
@@ -68,7 +68,9 @@ def brief(snapshot, fixed=()):
             pads=[_pad(p, f, snapshot.z) for p in f.pads])
     r = b.rules
     kinds = ("tracks", "vias", "pads", "footprints", "copperpour")
+    from . import fixed_copper
     return dict(
+        **({"fixed_copper":fixed_copper.inventory(snapshot.saved.artwork)} if snapshot.saved.artwork else {}),
         frame="All dimensions mm, +Y down, positive degrees turn rightward vector up. "
               "Local offsets and boxes at 0 degrees include side mirroring. "
               "fixed=[x,y,angle] or null. Boxes=[xmin,ymin,xmax,ymax]. "
@@ -204,6 +206,8 @@ def compact(report, key=None):
         out["warnings"] = report["warnings"]
     if plan.get("padless"):
         out["padless"] = plan["padless"]
+    if plan.get("fixed_copper"):
+        out["fixed_copper"] = plan["fixed_copper"]
     if plan.get("fixed_geometry"):
         out["fixed_geometry"] = plan["fixed_geometry"]
     if "shortlist" in plan and key is None:
@@ -258,8 +262,9 @@ def compact(report, key=None):
 def _verify(before, after, poses):
     """Read back all pads, including unchanged footprints and back-side poses."""
     from haslam.board.transform import pad_xy
-    from haslam.board.transform import pad_xy
     from math import dist, remainder
+    if after.netless!=before.netless:
+        raise ValueError("fixed copper changed during placement")
     if len(after.footprints) != len(before.footprints):
         raise ValueError("component count changed")
     # The writer rounds coordinates and angles to KiCad file precision.

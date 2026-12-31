@@ -97,9 +97,20 @@ def _make(snapshot,geometry,priority,seed):
 
 def bare(snapshot):
     b=snapshot.board
-    if (b.tracks or b.vias or b.copper or snapshot.saved.artwork
-            or any(r.polygons for r in snapshot.saved.layers)):
-        raise ValueError("use a posed blank board with no tracks, vias, filled copper or artwork")
+    if b.tracks or b.vias or b.copper or any(r.polygons for r in snapshot.saved.layers):
+        raise ValueError("use a posed blank board with no tracks, vias or filled copper")
+    # Only permit foreign solids that really participate in both track
+    # and via clearance checks. A text bounding box is not a glyph.
+    if any("copper text" in w for w in snapshot.warnings):
+        raise ValueError("copper text requires a native glyph check before drawing")
+    if snapshot.saved.artwork:
+        from . import fixed_copper
+        actual = {(layer,id(g)) for layer,rows in snapshot._shapes.items()
+                  for net,g,_ in rows if net==""}
+        for key,layer,g in fixed_copper.shapes(snapshot.saved.artwork):
+            if (layer not in b.stackup.copper or g.is_empty or not g.is_valid
+                    or (layer,id(g)) not in actual):
+                raise ValueError(key+" unavailable to the clearance checker. "+fixed_copper.NEXT)
     if not b.outline:
         raise ValueError("need a board outline")
     if any("haslam_pose_unknown" in f.attrs and f.pads for f in b.footprints):
@@ -131,7 +142,8 @@ def _render(snapshot,geometry,files,seed,*,retain=False):
     parsed=from_tree(parse_board(output),Path(snapshot.board.path),text_length=len(output),rules=False)
     if (_signatures(snapshot.board.tracks+items["tracks"],snapshot.board.vias+items["vias"])
             !=_signatures(parsed.tracks,parsed.vias)
-            or len(parsed.zones)!=len(snapshot.board.zones)+len(geometry["pours"])):
+            or len(parsed.zones)!=len(snapshot.board.zones)+len(geometry["pours"])
+            or snapshot.board.netless!=parsed.netless):
         raise ValueError("saved object identity mismatch")
     return output.encode("utf-8"),parsed
 

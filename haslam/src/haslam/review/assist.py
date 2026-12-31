@@ -249,6 +249,8 @@ def _build(snapshot,report,loads,policy,*,pitch,edit,automatic,loops,charge=None
             response["warnings"].append("Original edit screen unavailable. "+str(exc))
         result = project(snapshot, report, edit, **options)
         response["projection"] = {k:result[k] for k in ("edit_sha256", "changes")}
+        response["projection"]["requested_operations"] = (sum(_counts(edit).values())
+                                                         +len(edit.get("width",{})))
         if "compact_widths_sha256" in policy:
             from .compact_width import targets
             response["projection"]["compact_targets_mm"] = targets(snapshot,report,policy,edit)
@@ -462,6 +464,36 @@ def _counts(edit):
     return {k:v for k,v in counts.items() if v}
 
 
+def request_status(data):
+    """Separate the supplied edit from any alternatives, even on old reports."""
+    info = data.get("projection")
+    if info is None:
+        return
+    offered = next((v for v in data.get("variants",()) if v["kind"]=="projected"),None)
+    notice = dict(status="not_offered",offered_operations=0,
+                  message="The requested edit is unavailable. Keep the original. "
+                          "Any automatic trial is a separate proposal.")
+    if offered is not None:
+        exact = digest(offered["edit"])==info["edit_sha256"]
+        notice.update(status="as_requested" if exact else "adjusted",id=offered["id"],
+                      offered_operations=sum(_counts(offered["edit"]).values()),
+                      message="Original edit offered." if exact else
+                      "A counterproposal is available. Check its changes and omissions before staging.")
+    if "requested_operations" in info:
+        notice["requested_operations"]=info["requested_operations"]
+    changes = info.get("changes",[])
+    if changes:
+        notice.update(adjustment_count=len(changes),example=changes[0])
+    elif "projected" in data.get("skipped",{}):
+        notice["reason"]=data["skipped"]["projected"]
+    if offered is None and data.get("variants"):
+        first=data["variants"][0]
+        notice["separate_trial"]=first["id"]
+        if first.get("estimated_compact_added_mm2"):
+            notice["first_trial_compact_area_change_mm2"]=first["estimated_compact_added_mm2"]
+    return notice
+
+
 def _estimate(report, item):
     """Whole-board probes only when the trial priced all directly affected nets."""
     import math
@@ -671,7 +703,9 @@ def options(report):
             skipped = data["skipped"]
             handle["reason"] = skipped.get("contact-layers",skipped.get("all","Run automatic assistance for this option."))
     from .trial_order import independent_offers, order
+    notice=request_status(data)
     return dict(schema="haslam.review.options/1",board_sha256=report["board_sha256"],trials=rows,
+                **({"requested_edit":notice} if notice else {}),
                 independent_offers=independent_offers(rows),
                 planned_tests=order(rows,edits={v['id']:v['edit'] for _,v in variants}),
                 copper_choices=choices,
@@ -690,6 +724,8 @@ def preview(report, limit=5):
         changes = data["projection"]["changes"]
         out.update(adjustments=changes[:limit or None], adjustment_count=len(changes))
     menu = options(report)
+    if "requested_edit" in menu:
+        out["requested_edit"]=menu["requested_edit"]
     out["copper_choices"] = menu["copper_choices"]
     rows = menu["trials"]
     if rows and data["variants"][0].get("nets"):

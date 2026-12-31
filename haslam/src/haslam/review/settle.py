@@ -394,7 +394,8 @@ class _Scene:
                 else:
                     gap=max(c,d)
                 if g.intersects(h) or g.distance(h)+1e-9<gap:
-                    return [dict(ref=n,pin=pin,blocker=other,reason="copper or drill spacing",required_mm=gap)]
+                    from .fixed_copper import contact
+                    return [dict(ref=n,**contact(pin,layer,g,other,l,h,gap))]
         return []
 
 def _paths(board, loads, drive):

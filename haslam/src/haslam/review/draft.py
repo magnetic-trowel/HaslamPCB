@@ -50,7 +50,12 @@ def compose(source, spec, *, loads, checks, intent=None, destination=None):
     if files!=stage._files(source) or sha256(files[".kicad_pcb"]).hexdigest()!=live.saved.board_sha256:
         raise ValueError("board changed during import")
     request = dict(spec=spec, loads=loads, checks=checks, intent=intent)
-    plan = sketch.planning(live, dict(spec["layout"], limit=1), solve=True,
+    layout = dict(spec["layout"], limit=1)
+    if live.saved.artwork:
+        # This path must register netless artwork before judging the
+        # requested placement. It cannot use the ordinary empty-board fit.
+        layout.setdefault("exit_capacity",True)
+    plan = sketch.planning(live, layout, solve=True,
                            loads=loads, checks=checks, intent=intent)
     result = dict(schema="haslam.review.draft/1", solver_version=__version__,
                   parent_sha256=live.saved.board_sha256, request_sha256=digest(request),
@@ -60,6 +65,8 @@ def compose(source, spec, *, loads, checks, intent=None, destination=None):
                            "Refill all planes, verify native DRC and connectivity and rerun the physics.",
                            "A draft is not manufacturing or current-carrying approval."])
     placement = plan["placement"]
+    if "fixed_copper" in placement:
+        result["fixed_copper"] = placement["fixed_copper"]
     if "escape" in placement:
         result["escape"] = placement["escape"]
     movable = {f.ref for f in live.board.footprints}-set(placement["held"])
@@ -128,7 +135,7 @@ def compose(source, spec, *, loads, checks, intent=None, destination=None):
 def compact(report):
     fields = ("ready","staged","step","warnings","pending","variant","moved","placement",
               "silkscreen","fixed_silk","escape","pickup","conflicts","options","rejections","board_sha256","parent_sha256",
-              "routes","context","open_hint")
+              "routes","context","open_hint","fixed_copper")
     result = {k:report[k] for k in fields if k in report}
     if "pickup" in result:
         result["pickup"] = {k:v for k,v in result["pickup"].items() if k!="scenarios"}

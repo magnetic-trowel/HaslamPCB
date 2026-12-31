@@ -167,6 +167,9 @@ def next_step(report):
     notice(report,out)
     if "fill_precision" in s:
         out["fill_precision"] = s["fill_precision"]
+    from .assist import request_status
+    if notice := request_status(report.get("assist",{})):
+        out["requested_edit"]=notice
     if screening := report.get("assist",{}).get("preflight"):
         out["original_request"] = dict(
             conflict_count=screening["conflict_count"], advisory_count=screening["advisory_count"],
@@ -376,6 +379,10 @@ def next_step(report):
     if exploratory:
         out["step"] = ("Polarity changed with mesh refinement. Use the ID only as a separate experiment. "
                        "Check the signed ranges and refine before selecting any layout.")
+    rejected=out.get("requested_edit",{})
+    if rejected.get("status")=="not_offered":
+        out["step"]=rejected["message"]+" Review its separate effects before staging any ID. "+(
+            out["step"] if exploratory else "Check paths, return, switch area and coupling after refill.")
     return out
 
 

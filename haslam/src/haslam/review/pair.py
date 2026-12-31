@@ -160,6 +160,13 @@ def _common_electric(copies,sources,refine):
             objectives.extend(fronts)
             if bad:
                 missing[net]=sorted(bad)
+                # A common-grid refusal can originate on a single variant.
+                # Name the implicated copies without disclosing invalid values
+                # or dropping a peer in order to obtain a favorable range.
+                current["unresolved"]=[
+                    dict(copy_index=i,level=j,axes=sorted(set(r["invalid_sign"])))
+                    for j,(_,_,group) in enumerate(panels)
+                    for i,r in enumerate(group) if r["invalid_sign"]]
         except (ValueError,GEOSException) as err:
             missing[net]=[str(err)]
     return result,missing,objectives
@@ -243,6 +250,9 @@ def alternatives(path,request,*,refine=False):
         holds["charge"]="need two comparable layouts"
     elif not problems:
         grids,miss,risks=_common_electric([saved[k] for k in active],tests,refine)
+        for source in grids.values():
+            for issue in source.get("unresolved",[]):
+                issue["id"]=active[issue.pop("copy_index")]
         if miss:
             holds["charge"]=miss
     if any(rows[k].get("fill_precision") for k in keys):

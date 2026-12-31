@@ -485,7 +485,10 @@ def seat(snapshot, requested, fixed, groups, *, loads, checks, seed=0, intent=No
         out["reason"] = reason
         return out
 
-    if board.tracks or board.vias or board.copper or snapshot.saved.artwork:
+    if snapshot.saved.artwork and not (board.tracks or board.vias or board.copper):
+        from .fixed_copper import NEXT
+        return hold(NEXT)
+    if board.tracks or board.vias or board.copper:
         return hold("requires an unrouted board without fixed copper artwork")
     if not board.outline or not sh.union_all(board.outline).area:
         return hold("closed outline required")

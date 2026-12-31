@@ -105,7 +105,11 @@ def propose(snapshot, *, opens=(), exclude_nets=(), intent=None):
                   scope="Optional routes on a copy of this placement. No copper has been added.",
                   pending=["Verify width, current, impedance and pair intent.",
                            "Route remaining nets, refill and check connectivity and native DRC."])
-    if board.tracks or board.vias or board.copper or snapshot.saved.artwork:
+    if snapshot.saved.artwork and not (board.tracks or board.vias or board.copper):
+        from . import fixed_copper
+        result.update(reason=fixed_copper.NEXT,fixed_copper=fixed_copper.inventory(snapshot.saved.artwork))
+        return result
+    if board.tracks or board.vias or board.copper:
         result["reason"] = "Use an unrouted copy. Leave the routed and protected copper intact."
         return result
     if not board.outline:

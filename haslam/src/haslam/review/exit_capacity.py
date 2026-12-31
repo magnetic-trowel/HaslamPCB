@@ -12,22 +12,20 @@ from .probe import _clearance
 def reserve_artwork(scene, artwork):
     """Preserve board-level copper graphics as foreign copper on the exact layer."""
     rules = scene.board.rules
+    from . import fixed_copper
     fixed = []
-    for layer,polygons in artwork.items():
-        if layer not in scene.board.stackup.copper:
+    for key,layer,polygon in fixed_copper.shapes(artwork):
+        if layer not in scene.board.stackup.copper or polygon.is_empty or not polygon.is_valid:
             return False
-        for polygon in polygons:
-            if polygon.is_empty or not polygon.is_valid:
+        for side,net,pin,g,gap in scene.static:
+            if side not in (layer,"*") or net is None:
+                continue
+            clearance = rules.hole_clearance if side=="*" else max(gap,rules.clearance)
+            if polygon.intersects(g) or g.distance(polygon)+1e-9<clearance:
+                scene.art_conflict = fixed_copper.contact(pin,side,g,key,layer,polygon,clearance)
                 return False
-            for side,net,_,g,gap in scene.static:
-                if side not in (layer,"*") or net is None:
-                    continue
-                clearance = rules.hole_clearance if side=="*" else max(gap,rules.clearance)
-                if polygon.intersects(g) or polygon.distance(g)+1e-9<clearance:
-                    return False
-            # Empty net is checked as foreign copper by _Scene.check.
-            # None would indicate a keepout and skip the contact test.
-            fixed.append((layer,"",None,polygon,rules.clearance))
+        # Empty net means foreign copper. None would skip the contact check.
+        fixed.append((layer,"",key,polygon,rules.clearance))
     scene.static.extend(fixed)
     return True
 

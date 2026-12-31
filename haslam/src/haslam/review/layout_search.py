@@ -365,8 +365,13 @@ def propose(snapshot, request, *, loads=None, checks=None, intent=None, competit
         result["fixed_geometry"] = assembly
         result["request"]["fixed_overlaps"] = request.get("fixed_overlaps", [])
         conflicts.extend(r for r in assembly if r["status"] == "approval_required")
-    if board.tracks or board.vias or board.copper or (snapshot.saved.artwork and not capacity):
+    if snapshot.saved.artwork:
+        from . import fixed_copper
+        result["fixed_copper"] = fixed_copper.inventory(snapshot.saved.artwork)
+    if board.tracks or board.vias or board.copper:
         result["reason"] = "layout requires an unrouted board without tracks, vias or fixed copper artwork"
+    elif snapshot.saved.artwork and not capacity:
+        result["reason"] = fixed_copper.NEXT
     elif not board.outline or not sh.union_all(board.outline).area:
         result["reason"] = "placement needs a closed board outline"
     elif any(r["status"] == "approval_required" for r in assembly):
@@ -394,6 +399,8 @@ def propose(snapshot, request, *, loads=None, checks=None, intent=None, competit
         from .exit_capacity import reserve_artwork
         if not reserve_artwork(scene,snapshot.saved.artwork):
             result["reason"] = "fixed artwork conflicts with a fixed contact or cannot be resolved"
+            if hasattr(scene,"art_conflict"):
+                result["conflicts"].append(scene.art_conflict)
             return _with_corrections(result,board)
         result["coverage"]["checked"].append("fixed netless drawing clearance to pads and drills")
     target = {**scene.origin,**requested}

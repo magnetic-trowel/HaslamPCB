@@ -34,6 +34,16 @@ supply the missing placement keepout before treating the space as free.
 Labels like `fixed-art-1` identify individual items within this sketch
 only. Never use them as electrical endpoints.
 
+Check `geometry.fixed_copper` for board artwork on copper layers. Regions
+use keys such as `art:B.Cu:1`. A hollow outline can leave its center free.
+Bounds and hole boxes are for navigation only. Use `"route_trials":true`
+in `--layout` to place around these shapes. A pad collision reports the
+layer, nearest points and required spacing. You can also submit explicit
+traces and vias to `--draft` or `--paths`. Keep the artwork intact. If
+automatic reservation or seating is unavailable, stage the placement
+and route the copy in the host. Inspect text, fills and all clearance
+rules in native CAD.
+
 ## Place and draw in one pass
 
 If you have a placement and a route in mind, combine steps 2 and 3 in one

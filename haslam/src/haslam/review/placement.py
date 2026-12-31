@@ -276,7 +276,8 @@ def project(snapshot, requested, *, fixed=(), protected=(), radius_mm=3., step_m
                         continue
                     if g.intersects(h) or g.distance(h)<clearance_mm:
                         yield dict(ref=n,blocker=m,side=side,
-                                   reason="keepout" if area or k else "extent or clearance")
+                                   reason="keepout" if area or k else "extent or clearance",
+                                   obstacle_bounds_mm=[round(v,6) for v in h.bounds])
         return conflicts
 
     placed = {}

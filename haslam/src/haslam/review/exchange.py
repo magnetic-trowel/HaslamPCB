@@ -43,8 +43,11 @@ def design(report):
                     "service.exclude into a layout request. Use service.suggest only for provisional alternatives.")
     if not service:
         out["step"] = "First add service with suggest set to true to the sketch request to see physical peer options."
-    if report.get("warnings") or geo.get("fixed_geometry"):
+    if report.get("warnings") or geo.get("fixed_geometry") or geo.get("fixed_copper"):
         out["mechanical_review"] = dict(warnings=report.get("warnings",[]),fixed=geo.get("fixed_geometry",[]))
+        if geo.get("fixed_copper"):
+            out["mechanical_review"]["fixed_copper"] = [r["key"] for r in geo["fixed_copper"]["regions"]]
+            out["mechanical_review"]["step"] = "Read geometry.fixed_copper. Use route_trials for placement."
     return out
 
 
@@ -126,6 +129,10 @@ def handoff(report, *, priorities=()):
         from .concepts import priorities as validate
         validate(priorities)
     check,blocked = open_review(report)
+    from .assist import request_status
+    notice=request_status(report.get("assist",{}))
+    if notice:
+        check["requested_edit"]=notice
     if blocked or "assist" not in report:
         return check,blocked
     from .focus import assess
@@ -133,4 +140,8 @@ def handoff(report, *, priorities=()):
     out["coverage"] = _account(report,check)
     out["step"] = ("Propose one reversible change to the original. Check both ends, its return and "
                    "neighbors. Retain alternatives. Fill and compare the actual saved copies.")
+    if notice:
+        out["requested_edit"]=notice
+        if notice["status"]!="as_requested":
+            out["step"]=notice["message"]+" "+out["step"]
     return out,False
