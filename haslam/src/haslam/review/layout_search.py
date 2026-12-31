@@ -27,8 +27,10 @@ from .summary import digest
 def _validate(board, request, checks):
     if not isinstance(checks,dict):
         raise ValueError("expected checks object")
-    if not isinstance(request,dict) or request.keys()-{"fixed","requested","drive","seed","limit","escape","fixed_overlaps","exit_capacity"}:
-        raise ValueError("layout accepts fixed, fixed_overlaps, requested, drive, seed, limit, exit_capacity and escape")
+    if not isinstance(request,dict) or request.keys()-{"fixed","requested","drive","seed","limit","escape","fixed_overlaps","exit_capacity","route_trials"}:
+        raise ValueError("layout accepts fixed, fixed_overlaps, requested, drive, seed, limit, exit_capacity, route_trials and escape")
+    if type(request.get("route_trials",False)) is not bool:
+        raise ValueError("route_trials must be boolean")
     if type(request.get("exit_capacity",False)) is not bool:
         raise ValueError("exit_capacity must be boolean")
     fixed = request.get("fixed",[])
@@ -318,7 +320,8 @@ def propose(snapshot, request, *, loads=None, checks=None, intent=None, competit
     fixed,requested,sensitive,compact = _validate(board,request,checks)
     pairs,owners,drive,closed = _directions(board,loads,request,checks)
     seed,limit = request.get("seed",0),request.get("limit",3)
-    capacity = request.get("exit_capacity",False)
+    trials = request.get("route_trials",False)
+    capacity = request.get("exit_capacity",False) or trials
     counts = Counter(f.ref for f in board.footprints)
     held = {f.ref for f in board.footprints if counts[f.ref]!=1 or f.locked or not f.pads
             or f.edge_cuts or "haslam_pose_unknown" in f.attrs} | set(fixed)
@@ -400,6 +403,14 @@ def propose(snapshot, request, *, loads=None, checks=None, intent=None, competit
     score = _Score(scene,pairs,owners)
     score.closed = len(closed)==1 and len(drive)==len(closed[0])
     model = Geometry(score,compact,sensitive,closed)
+    if trials:
+        from . import trial_place
+        objectives = trial_place.Objectives(model,checks)
+        result["request"]["route_trials"] = True
+        result["estimates_only"] += (
+            " Temporary paths sample outer-face access. Drive fan uses unsigned triangles, "
+            "feed moment uses relative squared currents and victim exposure uses projected "
+            "distance to declared pads. No plane currents or fields are solved here.")
     result["drive_closed"] = score.closed
     result["baseline"].update(score.score(target,True),**model.measures(target))
     if loads:
@@ -455,8 +466,12 @@ def propose(snapshot, request, *, loads=None, checks=None, intent=None, competit
         if competition:
             from .layout_evidence import screen
             screen(model,state,loads,checks,metrics,hints)
-        candidates.append(dict(id=digest([snapshot.saved.board_sha256,moves])[:16],kind=kind,
-                               place=moves,estimates=metrics,routing=hints))
+        row = dict(id=digest([snapshot.saved.board_sha256,moves])[:16],kind=kind,
+                   place=moves,estimates=metrics,routing=hints)
+        if trials:
+            metrics.update({k:float(v[0]) for k,v in objectives.values(model.boxes(state)[None]).items()})
+            trial_place.inspect(model,state,loads,intent,row)
+        candidates.append(row)
         seen[key] = candidates[-1]
 
     # Projection is the defensible default for an existing design. A shorter
@@ -474,7 +489,7 @@ def propose(snapshot, request, *, loads=None, checks=None, intent=None, competit
     independent = search.construct() if len(candidates)<limit or (capacity and limit>1) else None
     if independent:
         add("automatic",search.refine(independent))
-        if capacity and limit>1 and candidates[-1]["kind"]=="automatic":
+        if capacity and limit>1 and candidates and candidates[-1]["kind"]=="automatic":
             candidates.insert(1 if len(candidates)>1 else 0,candidates.pop())
     if not requested and prior:
         add("unchanged",prior)
@@ -521,6 +536,11 @@ def propose(snapshot, request, *, loads=None, checks=None, intent=None, competit
         result["reason"] = "no checked placement found. Keep the original and inspect conflicts."
         return _with_corrections(result,board)
     from .layout_silk import offer
+    if trials and limit>1 and "escape" not in request:
+        parent = {**scene.origin, **{k:tuple(v) for k,v in candidates[0]["place"].items()}}
+        for kind,trial_state in trial_place.proposals(search,parent,candidates[0],objectives):
+            add(kind,trial_state)
+        candidates = trial_place.select(candidates,limit)
     offer(scene,candidates,limit,add)
     if "escape" in request:
         from .escape_path import placement

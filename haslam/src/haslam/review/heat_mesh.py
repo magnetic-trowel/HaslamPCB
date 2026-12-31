@@ -72,6 +72,10 @@ def geometry(s):
     return domain, metal, plated
 
 
+class GridBudget(ValueError):
+    """Regular subdivisions and mandatory material contours exceed memory."""
+
+
 class ConditioningError(ValueError):
     """Rejected thermal solve. No node temperatures may be used."""
 
@@ -134,18 +138,18 @@ def tessellate(domain,metal,pitch,*,shift=False):
         raise ValueError("thermal contour budget exceeded")
     network = merge(lines)
     if sh.get_num_coordinates(network)>8*MAX_UNKNOWNS:
-        raise ValueError("thermal subdivision budget exceeded")
+        raise GridBudget("thermal subdivision budget exceeded")
     cells = sh.get_parts(sh.polygonize([network]))
     sh.prepare(domain)
     cells = cells[sh.contains(domain,sh.point_on_surface(cells))]
     faces = sh.get_parts(sh.constrained_delaunay_triangles(cells))
     tri = sh.get_coordinates(faces).reshape(-1,4,2)[:,:3].round(7)
     if not len(tri) or len(tri)*len(metal)>2*MAX_UNKNOWNS:
-        raise ValueError("unsupported thermal mesh size")
+        raise GridBudget("unsupported thermal mesh size")
     pts, index = index_vertices(tri.reshape(-1,2), dtype=np.intp)
     ix = index.reshape(-1,3)
     if len(pts)*len(metal)>MAX_UNKNOWNS:
-        raise ValueError("thermal node budget exceeded")
+        raise GridBudget("thermal node budget exceeded")
     edge = np.roll(tri,1,axis=1)-np.roll(tri,-1,axis=1)
     area = abs(edge[:,0,0]*edge[:,1,1]-edge[:,0,1]*edge[:,1,0])/2
     if np.any(area<=0.) or not math.isclose(area.sum(),domain.area,rel_tol=1e-6,abs_tol=1e-8):

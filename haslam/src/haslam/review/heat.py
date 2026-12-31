@@ -252,12 +252,65 @@ def _distribute(s,spec,mesh,results,signals,pitch,*,fine):
 _ERRORS = (ValueError,ArithmeticError,sh.errors.GEOSException,np.linalg.LinAlgError)
 
 
+def _capacity_sample(s, spec, films, surface, results, signals, pitch, refine):
+    """Thin only the background grid after an allocation refusal.
+
+    Mandatory contours can occupy most of the node budget. The finer level
+    of a retried pair avoids the spacing that triggered a refusal. Loads
+    are recomputed at their original pitches. No temperature selects a grid.
+    """
+    domain, metal = surface[:2]
+    first, last = (fem.plan(domain,metal,pitch) if refine else
+                   (fem.grid(domain,metal,pitch), None))
+    attempts = []
+    accepted = None
+    while True:
+        if attempts:
+            for grid in (first,last):
+                if grid:
+                    grid["capacity_retries"] = attempts.copy()
+        failed = first
+        try:
+            row = sample(s,spec,films,surface,results,signals,pitch,fine=False,grid=first)
+            if not refine:
+                return row
+            if first["divisions"] == last["divisions"]:
+                raise ValueError("no distinct thermal subdivisions within the regular grid budget")
+            accepted = row
+            failed = last
+            b = sample(s,spec,films,surface,results,signals,pitch/2,fine=True,grid=last)
+            b.update(same_mesh=b["mesh_sha256"]==row["mesh_sha256"],denser=b["triangles"]>row["triangles"],
+                     delta_K=b["peak_rise_K"]-row["peak_rise_K"])
+            row["refinement"] = b
+            return row
+        except fem.GridBudget as exc:
+            attempts.append(dict(step_mm=failed["step_mm"],reason=str(exc)))
+            # Doubling reaches one division on every finite board. Once
+            # there, no further pair with two distinct levels exists.
+            if first["divisions"] != [1,1]:
+                step = first["step_mm"]
+                if failed is first and refine:
+                    step *= math.sqrt(2.)
+                if refine:
+                    last = fem.grid(domain,metal,step)
+                first = fem.grid(domain,metal,2*step)
+                continue
+            if accepted is None:
+                raise
+            accepted["refinement"] = {"error":str(exc)}
+            return accepted
+        except _ERRORS as exc:
+            if accepted is None:
+                raise
+            accepted["refinement"] = {"error":str(exc)}
+            return accepted
+
+
 def analyze(s, spec, results, signals, pitch, refine):
     films = validate(spec)
     try:
         surface = fem.geometry(s)
-        first,last = fem.plan(*surface[:2],pitch) if refine else (None,None)
-        row = sample(s,spec,films,surface,results,signals,pitch,fine=False,grid=first)
+        row = _capacity_sample(s,spec,films,surface,results,signals,pitch,refine)
     except _ERRORS as exc:
         return {"error":str(exc)}
     row["assumptions"] = dict(
@@ -280,16 +333,6 @@ def analyze(s, spec, results, signals, pitch, refine):
             "a conservative lower and attainable upper board rise per tested conductance. "
             "Only matching discrete probes enter comparisons, with separate solves per board. "
             "Pin fit, wetting, lead material and interface resistance are unknown.")
-    if refine:
-        try:
-            if first["divisions"]==last["divisions"]:
-                raise ValueError("no distinct thermal subdivisions within the regular grid budget")
-            b = sample(s,spec,films,surface,results,signals,pitch/2,fine=True,grid=last)
-            b.update(same_mesh=b["mesh_sha256"]==row["mesh_sha256"],denser=b["triangles"]>row["triangles"],
-                     delta_K=b["peak_rise_K"]-row["peak_rise_K"])
-            row["refinement"] = b
-        except _ERRORS as exc:
-            row["refinement"] = {"error":str(exc)}
     return row
 
 

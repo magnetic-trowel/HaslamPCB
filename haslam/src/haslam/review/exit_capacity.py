@@ -146,9 +146,13 @@ def plan(rows, tried=()):
     # Retain a feasible sketch even if a projection prefers a congested alternative.
     reserve = [control,suggested,independent,*front,*fresh]
     route_order = list(dict.fromkeys(r["id"] for r in reserve if r and r["id"] not in tried))
-    return dict(control=control["id"],independent=independent and independent["id"],
+    result = dict(control=control["id"],independent=independent and independent["id"],
                 route_order=route_order,
                 suggested=suggested and suggested["id"],alternatives=[r["id"] for r in front],
                 scope="Straight tree and pad-box conflicts on outer layers at class widths. "
                       "Planes also count as tree demand. Detours, refill, internal layers, vias and "
                       "simultaneous face choices need actual routing. Keep the original.")
+    if all("route_trials" in r.get("routing",{}) for r in rows):
+        from .trial_place import order
+        return order(result,rows,tried)
+    return result

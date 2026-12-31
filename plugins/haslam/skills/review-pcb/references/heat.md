@@ -29,6 +29,14 @@ for this sensitivity check. They cannot prove convergence. A heat contact
 with no supporting metal on the mounting face needs investigation even
 when another pad of the same part has a good contact.
 
+On boards with many contours, inspect `thermal_grid.capacity_retries`.
+After a node or subdivision budget refusal the reviewer retries with
+fewer background lines while keeping every material boundary and the
+requested electrical pitches. The entries give the refused spacing and
+reason. Use the reported accepted grid steps, mesh hashes, peak spread,
+energy balance and residual when interpreting the result. If a second
+denser mesh is unavailable, leave the thermal comparison unresolved.
+
 Use a single film coefficient for identical external faces or give both.
 A zero coefficient models an insulated face. Some heat must escape. List
 part watts **entering the PCB**. If a package also heats a case or airflow,
