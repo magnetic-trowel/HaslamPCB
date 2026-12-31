@@ -34,19 +34,26 @@ class _PanelBudget(ValueError):
     """No common partition within the panel count at this resource level."""
 
 
-def _common(sets,shift):
+def _common(sets,shift,*,receivers=0):
+    options={}
+    if receivers:
+        # Exclude the return planes. Use the same projected receiver
+        # metal on every copy, including independently moved pads.
+        probe=sh.union_all([g for faces in sets for code,_,g in faces if -receivers<=code<0])
+        sh.prepare(probe)
+        options["probe"]=probe
     try:
-        return _grids(sets,shift,scale=1)
+        return _grids(sets,shift,scale=1,**options)
     except _PanelBudget:
         if not shift:
             raise
         # A request for refinement can recover a geometry budget failure.
         # Select the shared grids before solving. Never respond to a sign
         # or a direction by changing the grid and discarding the evidence.
-        return _grids(sets,shift,scale=3)
+        return _grids(sets,shift,scale=3,**options)
 
 
-def _grids(sets,shift,*,scale,focus=frozenset()):
+def _grids(sets,shift,*,scale,focus=frozenset(),probe=None):
     """Keep registration identical across copies, including moved source edges."""
     target=sh.union_all([g for faces in sets for code,_,g in faces if code==1])
     if not target.area:
@@ -82,7 +89,7 @@ def _grids(sets,shift,*,scale,focus=frozenset()):
                 panels=[]
                 left=limit*scale
                 for code,z,g in faces:
-                    part=electric._panels(code,z,g,target,origin,span,pitch,left)
+                    part=electric._panels(code,z,g,target,origin,span,pitch,left,probe=probe)
                     if part is None or not len(part):
                         break
                     panels.append(part)
@@ -106,7 +113,7 @@ def _grids(sets,shift,*,scale,focus=frozenset()):
                 if not focus:
                     # One geometry-only retry, shared and independent of
                     # the measured direction. Never enlarge the solve.
-                    return _grids(sets,shift,scale=scale,focus=missing)
+                    return _grids(sets,shift,scale=scale,focus=missing,probe=probe)
                 raise ValueError("no distinct finer charge mesh on every named electrode")
             return levels
         step*=1.25
@@ -172,7 +179,7 @@ def columns(copies,test,shift):
     _,depth,er=surfaces[0]
     if any((d,h)!=(depth,er) for _,d,h in surfaces):
         raise ValueError("different dielectric conditions")
-    supports=_common([f for f,_,_ in surfaces],shift)
+    supports=_common([f for f,_,_ in surfaces],shift,receivers=len(receivers))
     panels=[(pitch,origin,[_column(m,depth,er,receivers,refs) for m in variants])
             for pitch,origin,variants in supports]
     return depth,er,panels

@@ -241,15 +241,19 @@ def alternatives(path,request,*,refine=False):
     if comparison["missing"]:
         holds["missing"]=comparison["missing"]
     active=[k for k in keys if k not in comparison["unresolved"]]
-    problems={k:charge.issues(saved[k]) for k in active}
+    # A magnetic sign disagreement blocks joint ranking but need not
+    # suppress an independent measurement of clean conductor surfaces.
+    # Charge has its own connectivity, fill, dielectric and sign checks.
+    problems={k:charge.issues(saved[k]) for k in keys}
     problems={k:v for k,v in problems.items() if v}
     if problems:
         holds["copper"]=problems
+    electric_keys=[k for k in keys if k not in problems]
     grids,miss,risks={}, {}, []
-    if len(active)<2:
+    if len(electric_keys)<2:
         holds["charge"]="need two comparable layouts"
-    elif not problems:
-        grids,miss,risks=_common_electric([saved[k] for k in active],tests,refine)
+    else:
+        grids,miss,risks=_common_electric([saved[k] for k in electric_keys],tests,refine)
         for source in grids.values():
             for issue in source.get("unresolved",[]):
                 issue["id"]=active[issue.pop("copy_index")]
@@ -275,9 +279,12 @@ def alternatives(path,request,*,refine=False):
           refill_evidence={k:rows[k]["refill_evidence"] for k in keys if rows[k].get("refill_evidence")},
           confirmation={k:rows[k]["confirmation"] for k in keys if rows[k].get("confirmation")},
           warnings={k:saved[k].warnings for k in keys if saved[k].warnings},
-          retained=kept,charge=dict(order=active,sources=grids,only_separated_minimum=leaders,
+          retained=kept,pending_review=list(keys) if holds else [],
+          charge=dict(order=electric_keys,sources=grids,only_separated_minimum=leaders,
+            diagnostic_only=bool(holds),
             scope="Ranges per named axis in charge.order. One volt with all other conductors clamped. "
                   "Reference charge is descriptive. No receiver voltage, radiation or insulation model."),
-          retention="Keep all comparable proposals on a hold. Otherwise electric pickup, exterior "
+          retention="On a hold keep every copy in pending_review. Retained alone excludes "
+                    "unresolved copies. Otherwise electric pickup, exterior "
                     "and drive charge can veto ordinary portfolio dominance. Check withheld cases separately.")
     return view

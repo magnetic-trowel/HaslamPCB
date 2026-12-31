@@ -65,6 +65,20 @@ tracking or simultaneously switching conductor needs a different boundary
 condition. No result here establishes leakage through insulation, receiver
 voltage, radiated emissions, stability or EMC compliance.
 
+On a portfolio hold, keep every copy in `pending_review`. An empty
+`retained` list means none qualified for ranking. A magnetic sign
+disagreement can leave the surface-charge measurement available.
+Read those columns in `charge.order` and treat `diagnostic_only`
+values as clues for investigation. They cannot clear any hold.
+
+Compare variants in one call. Changing a shield or a pour can change
+the mesh selected for a single board. Even a correct trend can reverse
+if two independently meshed numbers are subtracted. The common grid
+refines some clipped cells near both electrodes and around guard openings
+before the solve. Reported pitches describe the outer registration.
+Local edge tiles can be a quarter of that pitch. Inspect the full range
+including shifted grids, especially for weak pickup behind a ground plane.
+
 If a large layout exhausts the panel budget, retry with `--refine`.
 When the ordinary partition does not fit, the refined call can use up
 to 5,400 panels per solve. It marks larger runs with

@@ -80,7 +80,32 @@ def _clip(leaf, shape):
     return cropped
 
 
-def _panels(high, z, shape, target, origin, span, pitch, limit, *, _exact=False):
+def _receiver_tiles(cut, parts, owner, keep, areas, target, probe, size):
+    """Mark clipped cells on geometry alone, before any field solution."""
+    delay = np.zeros(len(cut),bool)
+    # Narrow traces can straddle a shielding strip inside one cell. Resolve
+    # the crossing locally, leaving isolated pads and solid planes alone.
+    mixed = sh.dwithin(probe,cut,size/4) & sh.dwithin(target,cut,size/4)
+    eligible = keep & mixed[owner]
+    if eligible.any():
+        b = sh.bounds(cut)[owner[eligible]]
+        p = sh.bounds(parts[eligible])
+        crosses = ((p[:,:2]<=b[:,:2]) | (p[:,2:]>=b[:,2:])).any(axis=1)
+        delay[owner[eligible][crosses]] = True
+
+    # A guard around a slot can put its effective charge centre on the
+    # receiver. Use the same in-plane Gaussian sigma as the Maxwell solve.
+    centre = sh.centroid(parts)
+    sigma = (3*np.pi/32)*np.sqrt(areas)
+    near = keep & ~delay[owner] & sh.dwithin(probe,centre,sigma)
+    if near.any():
+        bad = (~sh.contains(parts[near],centre[near])
+               | (sh.get_num_interior_rings(parts[near])>0))
+        delay[owner[near][bad]] = True
+    return delay
+
+
+def _panels(high, z, shape, target, origin, span, pitch, limit, *, probe=None, _exact=False):
     """Split near the active conductor. Do not turn the whole PCB into a fine raster."""
     size = pitch * 2**max(0, math.ceil(math.log2(span/pitch)))
     centres = np.array([origin])
@@ -100,11 +125,27 @@ def _panels(high, z, shape, target, origin, span, pitch, limit, *, _exact=False)
                     return None
                 out.append(np.column_stack((xy, np.full(len(xy),z),
                                             np.full(len(xy),size**2),np.full(len(xy),high))))
-            parts = sh.get_parts((_exact_clip if _exact else _clip)(leaf[~full],shape))
+            cut = leaf[~full]
+            cropped = (_exact_clip if _exact else _clip)(cut,shape)
+            if probe is None:
+                parts = sh.get_parts(cropped)
+            else:
+                parts,owner = sh.get_parts(cropped,return_index=True)
+                # An exact overlay can contain a nested multipolygon.
+                # Disconnected pieces must never share a charge centre.
+                while (sh.get_type_id(parts)>3).any():
+                    parts,parent = sh.get_parts(parts,return_index=True)
+                    owner = owner[parent]
             # A polygon can meet another tile only at a point. Keep only
             # positive-area material, never a full crossing cell.
             areas = sh.area(parts)
             keep = areas > np.finfo(float).eps*size**2
+            if probe is not None and size>pitch/4 and keep.any():
+                # At most two levels below the common nominal pitch.
+                # Remove each selected parent before emitting its children.
+                delay = _receiver_tiles(cut,parts,owner,keep,areas,target,probe,size)
+                split[np.flatnonzero(~split)[~full]] = delay
+                keep &= ~delay[owner]
             if keep.any():
                 xy = sh.get_coordinates(sh.centroid(parts[keep]))
                 out.append(np.column_stack((xy, np.full(len(xy), z), areas[keep], np.full(len(xy), high))))
@@ -121,7 +162,7 @@ def _panels(high, z, shape, target, origin, span, pitch, limit, *, _exact=False)
                 or np.max(abs(discrepancy))>1.e-10*span*shape.area):
             if _exact:
                 raise ValueError("exact switch panels do not conserve surface area and first moment")
-            return _panels(high,z,shape,target,origin,span,pitch,limit,_exact=True)
+            return _panels(high,z,shape,target,origin,span,pitch,limit,probe=probe,_exact=True)
     return answer
 
 

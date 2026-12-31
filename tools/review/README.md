@@ -11,6 +11,12 @@ coupling, routing, fill and assembly on the real copy. The package
 requires no account, network, benchmark corpus, editor or model server.
 Use a native host for the final connectivity and DRC checks.
 
+Version 0.12.1 refines clipped charge panels near receivers and guard
+openings on the common mesh. [Compare all saved copies together](../../plugins/haslam/skills/review-pcb/references/charge.md).
+Large magnetic calculations reuse reciprocal terms and apply direct
+corrections when full-loop and copper-only patches match. Existing
+numerical bounds and diagnostic holds still apply.
+
 Version 0.12 adds [simultaneous pad escapes](../../plugins/haslam/skills/review-pcb/references/parallel.md),
 [receiver-aware copper trials](../../plugins/haslam/skills/review-pcb/references/copper.md)
 and [contour-preserving thermal retries](../../plugins/haslam/skills/review-pcb/references/heat.md).
@@ -214,7 +220,7 @@ rule vocabularies and CLI in a Python zipapp. No HaslamPCB installation,
 KiCad, network access or environment change is needed for local review.
 
 ```sh
-python tools/review/pack_review.py --skill dist/haslam_review-0.12.0-py3-none-any.whl review-pcb.zip
+python tools/review/pack_review.py --skill dist/haslam_review-0.12.1-py3-none-any.whl review-pcb.zip
 python -m zipfile -e review-pcb.zip skills
 python -I skills/review-pcb/scripts/haslam-review.pyz --help
 ```

@@ -16,8 +16,9 @@ haslam-review blank.kicad_pcb --report place.json --variant ID --stage candidate
 Use a new directory for each ID in `placement.exit_plan.route_order`.
 A checked exact author drawing goes first. When the fitter has to
 change it, the first routing trial can differ from the closest legal fit.
-Compare the exact submitted request to the staged poses. Do not spend both slots on the same ID. If the
-plan is empty, keep your original and check it independently in the host.
+Compare the exact request to the staged poses. Rerouting the same ID
+tests router variation. Pick a distinct ID to test a new placement.
+If the plan is empty, check your original independently in the host.
 Resolve declared conflicts before routing.
 
 * `control` is the first available checked proposal. Inspect its kind.
