@@ -173,7 +173,7 @@ def solve(s, mesh, spec, sources):
         data["through_contacts"] = dict(status="not_applicable", mode=mode, reason="no powered through holes")
         return theta, data
     try:
-        factor = splu(mesh.matrix)
+        factor = mesh.layered if mesh.layered is not None else splu(mesh.matrix)
         theta, data = mesh.solve(factor=factor)
     except (ValueError, RuntimeError) as exc:
         theta, data = mesh.solve()
@@ -190,7 +190,9 @@ def solve(s, mesh, spec, sources):
         del factor                # one numerical factorization resident at a time
         if spec["through_contacts"] == "lands_and_pin":
             core = _with_core(mesh.matrix, links)
-            probes["copper_pin"] = _response(mesh, core, splu(core).solve, modes, sources)
+            action = (splu(core).solve if mesh.layered is None else
+                      lambda rhs: mesh.layered.solve(rhs,matrix=core))
+            probes["copper_pin"] = _response(mesh, core, action, modes, sources)
         result.update(status="ok", pattern_sha256=signature, probes=probes,
                       heated_packages=len(modes), plated_pads=len(links),
                       movable_W=float(sum(w.sum() for _, _, w in modes)))

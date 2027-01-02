@@ -49,9 +49,23 @@ def test_declared_state_requires_exact_explicit_loads(tmp_path, capsys):
     run = command(capsys, args + ["--assist", "--refine", "--intent", str(intent)])
     # The physical edits are the same. An ID cannot be taken to a different
     # brief, even one with an identical current vector on the same copper.
-    def geometry(assist):
-        return dict(assist,variants=[{k:v for k,v in r.items() if k!="id"} for r in assist["variants"]])
-    assert geometry(regular["assist"]) == geometry(run["assist"])
+    def geometry(assist, has_intent):
+        # Every follow-up must point to the matching variant in this brief.
+        # Compare the linked operation, independent of its scoped ID.
+        variants = assist["variants"]
+        keys = {v["id"]:i for i,v in enumerate(variants)}
+        followup = assist["followup"]
+        assert followup["trials"]
+        assert (" --intent INTENT" in followup["recheck"]) == has_intent
+        assert all(t["kind"] == variants[keys[t["id"]]]["kind"] for t in followup["trials"])
+        assert (" --intent INTENT" in followup["review_all"]) == has_intent
+        normalized = dict(followup,
+                          review_all=followup["review_all"].replace(" --intent INTENT",""),
+                          recheck=followup["recheck"].replace(" --intent INTENT",""),
+                          trials=[dict(t,id=keys[t["id"]]) for t in followup["trials"]])
+        return dict(assist,followup=normalized,
+                    variants=[{k:v for k,v in r.items() if k!="id"} for r in variants])
+    assert geometry(regular["assist"], False) == geometry(run["assist"], True)
     assert {v["id"] for v in regular["assist"]["variants"]}.isdisjoint(
         v["id"] for v in run["assist"]["variants"])
     assert "matching_scenarios" not in next_step(regular)

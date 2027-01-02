@@ -27,6 +27,10 @@ Resolve declared conflicts before routing.
 * `author` identifies an exact checked drawing when available.
   `trial_choice` uses projected congestion and the fraction of pins
   without a simultaneous exit. Look at `advice` for an alternative.
+  In the compact reply, `trial_comparison` distinguishes estimated gains
+  from exploration. When none of the displayed estimates improve,
+  `also_inspect` can point to another available ID with a possible gain.
+  Keep the control. An estimate does not establish a physical change.
   Example coordinates are partial. Stage the complete placement by ID.
 * `independent` identifies an automatic construction when one survived.
   It can coincide with the control. Compare unique IDs only.

@@ -112,6 +112,9 @@ def handoff(report, *, priorities=()):
         from .sketch import compact
         out = compact(report)
         return out,not bool(out["count"])
+    if tag=="haslam.review.alternatives/1":
+        from .alternatives_brief import brief
+        return brief(report)
     if tag=="haslam.review.choices/1":
         from .trade import decision
         out = decision(report)
@@ -133,11 +136,17 @@ def handoff(report, *, priorities=()):
     notice=request_status(report.get("assist",{}))
     if notice:
         check["requested_edit"]=notice
+    from .evolution import feedback
+    request = None if blocked else feedback(report)
+    if request:
+        check["evolve"] = request
     if blocked or "assist" not in report:
         return check,blocked
     from .focus import assess
     out = assess(report,priorities=priorities)
     out["coverage"] = _account(report,check)
+    if request:
+        out["evolve"] = request
     out["step"] = ("Propose one reversible change to the original. Check both ends, its return and "
                    "neighbors. Retain alternatives. Fill and compare the actual saved copies.")
     if notice:

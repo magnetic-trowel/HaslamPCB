@@ -1,0 +1,258 @@
+{
+  "40206801": {
+    "name": "mixer",
+    "test": "Digital audio mezzanine. Feed the speaker output and core regulator separately. Probe driver pickup on the left differential microphone pair.",
+    "fixed": [],
+    "paths": [
+      [
+        0.055,
+        "J1.11",
+        "U1.26",
+        "U1.24",
+        "J1.9"
+      ],
+      [
+        0.012,
+        "J1.12",
+        "U2.1",
+        "U2.5",
+        "U1.13",
+        "U1.12",
+        "J1.10"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U1.28",
+        "J2.10"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "J1.11",
+          "U1.26",
+          "U1.24",
+          "J1.9"
+        ],
+        "receiver": [
+          "J2.11",
+          "U1.1",
+          "U1.2",
+          "J2.7"
+        ],
+        "current_A": 0.08,
+        "di_dt_A_per_s": 2500000
+      }
+    },
+    "watts": {
+      "U1": 0.13,
+      "U2": 0.018
+    },
+    "sensitive": [
+      "/LMICP"
+    ],
+    "compact": [],
+    "seeds": [
+      23017,
+      58757
+    ]
+  },
+  "4631dd9b": {
+    "name": "tone",
+    "test": "CMOS inverter analog board. Hold panel controls. Feed the inverter through the supply resistor, drive a local bypass transient, and sense pickup on the input shunt.",
+    "fixed": [
+      "RV1",
+      "RV2"
+    ],
+    "paths": [
+      [
+        0.0008,
+        "J1.1",
+        "R4.1",
+        "R4.2",
+        "U1.1",
+        "U1.8",
+        "J1.4"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U1.8",
+        "J1.4"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "C6.1",
+          "U1.1",
+          "U1.8",
+          "C6.2"
+        ],
+        "receiver": [
+          "J1.3",
+          "R5.2",
+          "R5.1",
+          "J1.4"
+        ],
+        "current_A": 0.002,
+        "di_dt_A_per_s": 100000
+      }
+    },
+    "watts": {
+      "U1": 0.00656,
+      "R4": 0.00064
+    },
+    "sensitive": [
+      "IN"
+    ],
+    "compact": [],
+    "seeds": [
+      23017,
+      58757
+    ]
+  },
+  "062e3a32": {
+    "name": "sampler",
+    "test": "ESP32 and ADC. Keep the antenna module fixed. Feed the radio from output reservoir C15 and the analog rail via the power switch. Test local bypass pickup into the left audio channel.",
+    "fixed": [
+      "U1"
+    ],
+    "paths": [
+      [
+        0.12,
+        "C15.2",
+        "U1.2",
+        "U1.1",
+        "C15.1"
+      ],
+      [
+        0.015,
+        "J4.2",
+        "SW4.1",
+        "SW4.2",
+        "U4.3",
+        "U4.1",
+        "U2.3",
+        "U2.2",
+        "J4.1"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U2.2",
+        "J3.S"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "C1.2",
+          "U1.2",
+          "U1.1",
+          "C1.1"
+        ],
+        "receiver": [
+          "J3.R",
+          "C12.2",
+          "C12.1",
+          "R7.1",
+          "R7.2",
+          "U2.13",
+          "U2.2",
+          "J3.S"
+        ],
+        "current_A": 0.18,
+        "di_dt_A_per_s": 4500000
+      }
+    },
+    "watts": {
+      "U1": 0.34,
+      "U2": 0.075,
+      "U3": 0.324,
+      "U4": 0.015
+    },
+    "sensitive": [
+      "Net-(U2-VINL)"
+    ],
+    "compact": [],
+    "seeds": [
+      23017,
+      58757
+    ]
+  },
+  "be37c909": {
+    "name": "bipolar",
+    "test": "Dual-polarity linear regulator distribution. Load the positive and negative outputs and a second positive rail. Probe a load step against the remote feedback reference.",
+    "fixed": [],
+    "paths": [
+      [
+        0.065,
+        "J1.7",
+        "U1.8",
+        "U1.1",
+        "J4.1",
+        "J4.2",
+        "J1.9"
+      ],
+      [
+        0.045,
+        "J1.10",
+        "J6.3",
+        "J6.4",
+        "U2.5",
+        "U2.2",
+        "J1.15"
+      ],
+      [
+        0.04,
+        "J1.8",
+        "U3.8",
+        "U3.1",
+        "J2.1",
+        "J2.3",
+        "J1.12"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U1.3",
+        "R8.2"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "J1.7",
+          "U1.8",
+          "U1.1",
+          "J4.1",
+          "J4.2",
+          "J1.9"
+        ],
+        "receiver": [
+          "U1.2",
+          "R8.1",
+          "R8.2",
+          "U1.3"
+        ],
+        "current_A": 0.09,
+        "di_dt_A_per_s": 800000
+      }
+    },
+    "watts": {
+      "U1": 0.1625,
+      "U2": 0.1125,
+      "U3": 0.26
+    },
+    "sensitive": [
+      "/adj1"
+    ],
+    "compact": [],
+    "seeds": [
+      23017,
+      58757
+    ]
+  }
+}

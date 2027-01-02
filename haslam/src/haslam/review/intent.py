@@ -336,6 +336,10 @@ def screen_placement(snapshot, request, result):
         result.pop("exit_plan")
         if result["alternatives"]:
             result["exit_plan"] = plan(result["alternatives"])
+            if "evolution" in result:
+                kept = result["alternatives"]
+                if kept[0]["kind"]=="exact" and len(kept)>1:
+                    result["exit_plan"]["evolved"] = kept[1]["id"]
     if "frontier_axes" in result:
         # A rejected joint placement may have dominated a surviving one.
         options = result["alternatives"]

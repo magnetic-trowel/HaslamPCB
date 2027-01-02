@@ -295,6 +295,10 @@ def next_step(report):
         return dict(out,step="Read the netlist. Supply balanced simultaneous pin currents including returns.",
                     resistance_paths=len(report.get("two_pad",{})))
     if "guide" not in report:
+        # A successful load measurement is information, not a blocking
+        # diagnostic. All failed and unresolved findings returned above.
+        if s["findings"] and s["findings"][0]["kind"]=="loaded":
+            return dict(out,measurement=s["findings"][0])
         return dict(out, witness=s["findings"][0]) if s["findings"] else out
     from .assist import brief
     g=report["guide"]

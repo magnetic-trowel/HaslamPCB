@@ -80,9 +80,16 @@ def test_held_fields_keep_denominators_and_require_declared_models():
     for v in (short,other):
         fields=v["measurements"]["paired"]["axes"]["dc_W"]
         fields.update({k:fields["peec"] for k in ("wall","land","overlay_wall","overlay_land")})
-    q,=contrasts({"x":short,"y":other},{"A":("x",),"B":("y",)},
-                 [("A","B")],{},[("axes","dc_W")],enforce=True)
-    assert q["decision"]=="lower"
+    def signed():
+        q,=contrasts({"x":short,"y":other},{"A":("x",),"B":("y",)},
+                     [("A","B")],{},[("axes","dc_W")],enforce=True)
+        return q["decision"]
+    assert signed()=="missing"
+    short["fv_mm"]=[.18,.22]
+    other["fv_mm"]=[.17,.22]
+    assert signed()=="missing"
+    other["fv_mm"]=[.22,.18]
+    assert signed()=="lower"
 
 
 def test_portable_holds_unchanged_and_repeated_geometry_cannot_vote():

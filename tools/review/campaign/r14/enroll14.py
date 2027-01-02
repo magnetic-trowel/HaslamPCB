@@ -25,12 +25,15 @@ def anchors(folder, out):
 def screen(folder, dest):
     from haslam.review.dc import Snapshot
     from haslam.review.intent import fixed_geometry, with_fixed_objects
+    from haslam.stage import mechanics
 
     src = folder / "start.kicad_pcb"
     snapshot = Snapshot(src)
     board = snapshot.board
     reset = json.loads((folder / "reset.json").read_text())
-    fixed = {f.ref:f for f in board.footprints if f.ref in reset["fixed"] and f.pads}
+    fixed = mechanics.anchor_parts(board, reset["fixed"])
+    if set(fixed)!=set(reset["fixed"]):
+        raise ValueError("missing anchor")
     holds = [a for a in fixed_geometry(with_fixed_objects(board, fixed), ())
              if a["status"] == "approval_required"]
     dest.mkdir(parents=True)

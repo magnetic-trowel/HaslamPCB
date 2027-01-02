@@ -65,6 +65,44 @@ or independent simulation receipts, use the [portfolio](measurement.md).
 For charge reciprocity, grid details and residuals, repeat the
 [charge-only command](charge.md).
 
+## Inspect saved alternatives without another solve
+
+Save the charged portfolio output, including any hold. Read the short
+handoff first. For a particular alternative, replace `ID` with its exact
+identifier from the report.
+
+```sh
+haslam-review --portfolio portfolio.json --tradeoffs --charge sources.json --refine > menu.json
+haslam-review --report menu.json --handoff
+haslam-review --report menu.json --variant ID
+```
+
+* `inspect` lists separated minima on the displayed axes. `higher` and
+  `higher_charge` show costs relative to the baseline. In a blank study
+  the baseline can be just the first candidate. `also_retained` lists
+  options without a minimum, including their separated improvements
+  and costs. An empty object means no separated change is listed.
+  Preserve `retained`. Use `polarity_changed` to find sign changes by
+  the same names as the displayed values. A smaller magnitude alone
+  does not establish a better receiver response.
+* Read `unresolved`, `inspect_flags`, `not_shown` and the original
+  report for gaps, signs, closer alternatives and remaining harmonics.
+  A hold returns the complete `pending_review` list instead of minima.
+  No measurement is inferred from a missing record. `not_shown` counts
+  omitted measurement axes. It does not count designs or imply full
+  physics coverage. The ranges span tested models and grids. Numerical
+  agreement can still miss a different contact or grid assumption.
+  Rerun the first command for old files lacking `charge.diagnostic_only`.
+* `--variant ID` returns values in the indicated order, including signed
+  measurements and separate charge ranges for each source. An older
+  report may omit the build and individual net costs. Check the current
+  drawing hashes against the saved ones. Recompute after any change.
+* Check `net_loss_uW/NET` and `net_drop_uV/NET` even when the total loss
+  drops. Less ground copper can increase a reference error. Read `build`
+  for assumed materials and `heat_coverage` for simulated layouts.
+  Single-net rise omits other nets and devices. Empty lists mean no
+  corresponding thermal result. A saved screen never clears native gates.
+
 ## Keep both proposals
 
 Give the deterministic tool and the designer separate copies of the same

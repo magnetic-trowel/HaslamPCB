@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Small, comparable decision records for an editor's independently checked branches."""
+from .anchors import mounting
 from collections import defaultdict
 import math
 
@@ -131,7 +132,7 @@ def preserved(snapshot, fixed, *, from_blank=False):
         if hasattr(item,"outline"):
             data["outline"] = shape(item.outline)
         return digest(data)
-    poses = sorted((f.ref,f.x,f.y,f.rot,f.side) for f in b.footprints if f.locked)
+    poses = sorted((f.ref,f.x,f.y,f.rot,f.side) for f in b.footprints if f.locked or mounting(f))
     areas = sorted(primitive(k) for k in b.keepouts if not k.footprint)
     paths = sorted(primitive(obj) for items in copper for obj in items if obj.net in keep)
     contacts = sorted((net,terminal,shape(g),sorted(layers))
@@ -344,7 +345,8 @@ def record(report):
     if report["exposure"]:
         result["facing"] = {net:_opposite(row["facing"]) for net,row in report["exposure"].items()
                             if "facing" in row and "error" not in row and not incomplete}
-    result["build"] = {k:report["assumptions"][k] for k in ("stackup","copper_source","copper_mm")
+    result["build"] = {k:report["assumptions"][k] for k in ("stackup","copper_source","copper_mm",
+                       "copper_C","via_plating_mm","effective_film_W_m2K")
                        if k in report["assumptions"]}
     if return_concerns:
         result["return_concerns"] = return_concerns

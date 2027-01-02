@@ -6,6 +6,8 @@ from .trade import _diagnostic, _changed_signs, interval, direction
 # Display conversions only. Compare unrounded samples in original units.
 DIMENSIONS = {
     "probe_W": ("dc_uW",1e6), "layout_W": ("layout_uW",1e6),
+    "loss_W": ("net_loss_uW",1e6), "drop_V": ("net_drop_uV",1e6),
+    "rise_K": ("net_rise_K",1.),
     "max_drop_V": ("drop_uV",1e6), "board_rise_K": ("board_K",1.),
     "j_eff_A_mm2": ("j_eff_A_mm2",1.),
     "drive_resistance_ohm": ("loop_mohm",1e3), "drive_area_mm2": ("loop_mm2",1.),
@@ -48,6 +50,8 @@ def candidates(result):
         flags = {}
         if key in denied:
             flags["withheld"] = denied[key]
+            if r.get("placement_locks"):
+                flags["placement_locks"]=r["placement_locks"]
             partial = _diagnostic(result,key)
             if partial:
                 flags["independent_readings_only"] = True
@@ -130,7 +134,14 @@ def contrasts(result):
         for item in extra["alternatives"]:
             for label in ("lower","higher","polarity_changes"):
                 item[label] = [caption(m)[0] for m in item[label]]
-    context = {}
+    builds={k:records[k].get("build") for k in keys}
+    build=builds[keys[0]]
+    context = dict(build=build if all(v==build for v in builds.values()) else {"by_layout":builds},
+                   heat_coverage=dict(
+                       board=[k for k in keys if "board_rise_K" in ok.get(k,())],
+                       single_net=[k for k in keys if any(a.startswith("rise_K/") for a in ok.get(k,()))],
+                       scope="Listed layouts have reported estimates. Missing heat is unknown. "
+                             "Single-net heating excludes other nets and components."))
     if any(a.startswith("drive_copper_nH/") for a in axes):
         context["drive_scope"] = ("Drive copper nH is a partial inductance from DC sheet and barrel currents. "
                                   "It excludes component paths and high-frequency redistribution.")

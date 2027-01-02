@@ -10,7 +10,7 @@ from .trial_paths import route
 
 def inspect(model, state, loads, intent, row):
     metrics, trial, wires, pins = route(model.scene,state,loads,model.sensitive,
-                                       model.planes,intent)
+                                       model.planes,intent,getattr(model,"inner",None))
     row["routing"]["route_trials"] = trial
     row["estimates"].update(metrics)
     # Preserve an inspectable witness. Never stage these centerlines
@@ -40,7 +40,13 @@ class Objectives:
         self.victims = np.array([i for i,n in enumerate(model.net)
                                  if n in victims and model.pin[i]],int)
         self.hot = list(dict.fromkeys([*model.hot,*self.drive]))
-        self.keys = []
+        from .placement_fields import Receivers
+        self.fields = Receivers(model, checks)
+        from .placement_sheet import Preview
+        self.preview = Preview(model,checks)
+        self.keys = ["chord_pickup_nH","uncancelled_nH"] if self.fields.ports else []
+        if self.preview.heaters and not self.preview.missing:
+            self.keys.append("heat_interaction")
         if self.drive:
             self.keys.append("drive_fan_mm2" if model.loops else "drive_span_mm")
         if self.feed:
@@ -51,6 +57,8 @@ class Objectives:
     def values(self, boxes):
         pos = (boxes[:,:,:2]+boxes[:,:,2:])/2
         values = {}
+        if "heat_interaction" in self.keys:
+            values["heat_interaction"]=self.preview.interaction(boxes)
         if self.drive:
             if self.m.loops:
                 area = np.zeros(len(boxes))
@@ -87,7 +95,12 @@ class Objectives:
         """
         state = dict(parent)
         m = self.m
-        if key=="victim_exposure_mm":
+        magnetic = key in ("chord_pickup_nH","uncancelled_nH")
+        if magnetic:
+            pins = self.fields.active
+        elif key=="heat_interaction":
+            pins=[i for ids,_ in self.preview.heaters.values() for i in ids]
+        elif key=="victim_exposure_mm":
             pins = [*self.victims,*(p for leg in self.hot for p in leg)]
         elif key=="feed_moment_mm":
             pins = [p for i,j,w in sorted(self.feed,key=lambda e:-e[2]) for p in (i,j)]
@@ -111,7 +124,7 @@ class Objectives:
                 for k,i in enumerate(group):
                     x,y,a = poses[i]
                     b[k,m.parts[n]] = m.local(n,a)+(x,y,x,y)
-                trial = self.values(b)[key]
+                trial = (self.fields.evaluate(b)[0] if magnetic else self.values(b))[key]
                 candidate = min((v,costs[i],int(i)) for v,i in zip(trial,group))
                 best = candidate if best is None else min(candidate,best)
             state[n] = poses[best[2]]
@@ -147,7 +160,7 @@ def select(rows, limit):
     first = rows[0]
     by_kind = {r["kind"]:r for r in rows}
     keep = {}
-    for key in (first["kind"],"legend","automatic","clearance","drive_fan","drive_span",
+    for key in (first["kind"],"heat_interaction","chord_pickup_nH","drive_fan","uncancelled_nH","legend","automatic","clearance","drive_fan","drive_span",
                 "victim_exposure","feed_moment",*by_kind):
         if key in by_kind:
             r = first if key==first["kind"] else by_kind[key]
@@ -155,6 +168,16 @@ def select(rows, limit):
     for r in rows:
         keep.setdefault(r["id"],r)
     return list(keep.values())[:limit]
+
+
+def compare_levels(before,after):
+    def span(values):
+        lo,hi = sorted(map(abs,values))
+        return (0. if min(values)<=0<=max(values) else lo,hi)
+    a,b = span(before),span(after)
+    direction = "lower" if b[1]<a[0] else "higher" if a[1]<b[0] else "unresolved"
+    return dict(chord_only=direction,alternative_nH=after,
+                polarity_consistent=min(before+after)*max(before+after)>0)
 
 
 def order(plan, rows, tried):
@@ -173,6 +196,40 @@ def order(plan, rows, tried):
     exact = control["kind"]=="exact"
     reserve = [control] if exact and control["id"] not in tried else []
     route_order = list(dict.fromkeys(r["id"] for r in reserve+ranked))
+    # Preserve the first route. Spend the next experiment on a field
+    # alternative, preferring feasible local exits and lower exposure.
+    if len(route_order)>1:
+        index = {r["id"]:r for r in selected}
+        ref = index[route_order[0]]
+        axes = ("chord_pickup_nH","uncancelled_nH")
+        if all(k in ref["estimates"] for k in axes):
+            choices = [index[i] for i in route_order[1:]
+                       if any(index[i]["estimates"][k]<ref["estimates"][k] for k in axes)]
+            if choices:
+                best = min(choices,key=lambda r:(
+                    r["estimates"]["unrouted_branches"],r["estimates"]["unescaped_pads"],
+                    r["estimates"]["chord_pickup_nH"],r["estimates"]["uncancelled_nH"],cost(r)))
+                route_order.remove(best["id"])
+                route_order.insert(1,best["id"])
+    if len(route_order)>1:
+        # Preserve the author's first shot. Explore an opposing Pareto
+        # extreme with measured provisional return or cooling evidence.
+        pool=[index[k] for k in route_order[1:]]
+        axes=[k for k in ("preview_pickup_nH","preview_rise_K","drive_fan_mm2",
+                          "feed_moment_mm","unrouted_branches","unescaped_pads")
+              if k in ref["estimates"] and all(k in r["estimates"] for r in pool)]
+        def dominates(x,y):
+            return all(x["estimates"][k]<=y["estimates"][k] for k in axes) and any(
+                x["estimates"][k]<y["estimates"][k] for k in axes)
+        front=[r for r in pool if not any(dominates(s,r) for s in pool+[ref])]
+        distinct=[r for r in front if any(r["estimates"][k]<ref["estimates"][k]
+                                          for k in axes if k.startswith("preview_"))]
+        if distinct:
+            # A scheduling decision only. Never discard conflicting drawings.
+            best=min(distinct,key=lambda r:(r["estimates"]["unrouted_branches"],
+                     r["estimates"]["unescaped_pads"],*(r["estimates"][k] for k in axes),cost(r)))
+            route_order.remove(best["id"])
+            route_order.insert(1,best["id"])
     plan.update(route_order=route_order,trial_choice=ranked[0]["id"] if ranked else None,
                 author=control["id"] if exact else None)
     plan["scope"] += (" Trial paths are temporary round traces with board and pad clearances. "
@@ -182,10 +239,44 @@ def order(plan, rows, tried):
         chosen,other = [next(r for r in selected if r["id"]==k) for k in route_order[:2]]
         changes = {n:v for n,v in other["place"].items() if chosen["place"].get(n)!=v}
         axes = ("unescaped_pads","unrouted_branches","drive_fan_mm2","feed_moment_mm",
-                "victim_exposure_mm","exit_conflict_mm")
+                "victim_exposure_mm","exit_conflict_mm","chord_pickup_nH","uncancelled_nH")
         deltas = {k:round(other["estimates"][k]-chosen["estimates"][k],5)
                   for k in axes if k in other["estimates"] and k in chosen["estimates"]}
         plan["advice"] = dict(relative_to=chosen["id"],alternative=other["id"],kind=other["kind"],
                               estimate_changes=deltas,example_poses=dict(list(sorted(changes.items()))[:3]),
                               note="Inspect the whole alternative before adopting any individual pose.")
+    if route_order:
+        lead = next(r for r in selected if r["id"]==route_order[0])
+        if lead["routing"].get("receiver_paths"):
+            plan["receiver_paths"] = lead["routing"]["receiver_paths"]
+            if "advice" in plan:
+                alternative = other["routing"]["receiver_paths"]
+                plan["advice"]["receiver_paths"] = plan["receiver_paths"]
+                plan["advice"]["receiver_change"] = {
+                    name: compare_levels(info["signed_nH"],alternative[name]["signed_nH"])
+                    for name,info in plan["receiver_paths"].items()}
+                plan["advice"]["note"] = (
+                    "Compare the indicated drive and sensing legs. Try changing their relative "
+                    "orientation or the return path. Keep the control and verify routed pickup, "
+                    "shared drop, loss and receiver capacitance before choosing.")
+            plan["scope"] += (" Signed terminal-chord estimates use two quadratures. "
+                              "Check actual returns, capacitive transfer and pickup after routing.")
+    if route_order and lead["routing"].get("preview"):
+        plan["verify_pair"]=route_order[:2]
+        if "advice" in plan:
+            plan["advice"]["provisional"]={
+                k:{axis:r["estimates"].get(axis) for axis in ("preview_pickup_nH","preview_rise_K",
+                   "drive_fan_mm2","feed_moment_mm")}
+                for k,r in (("original",lead),("alternative",other))}
+            def ranges(r):
+                info=r["routing"]["preview"]
+                return dict(rise_K=info.get("rise_K",[]),
+                            signed_nH={key:[q["nH"] for q in samples]
+                                       for key,samples in info["ports"].items()},
+                            holds=info["holds"])
+            plan["advice"]["grid_samples"]=[ranges(lead),ranges(other)]
+            plan["advice"]["verification"]=(
+                "Compare signed grid samples in original then alternative order. Hold missing, overlapping "
+                "or polarity-unstable estimates. Route both. Compare actual returns and heat spreading. "
+                "Use matched field extraction for pickup. Missing estimates are unknown.")
     return plan

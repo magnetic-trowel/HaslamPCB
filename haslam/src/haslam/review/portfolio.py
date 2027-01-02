@@ -236,7 +236,64 @@ def load(path, *, refine=False):
     return evaluate(read_json(path),manifest=path,refine=refine)
 
 
-def evaluate(spec, *, manifest=None, refine=False, session=None, observed=None, charge_request=None):
+def _lock_changes(source, candidate):
+    """Explain missing protection separately from actual component motion."""
+    def poses(board):
+        refs={}
+        for f in board.footprints:
+            if f.ref in refs:
+                return None
+            refs[f.ref]=((f.x,f.y,f.rot,f.side),bool(f.locked))
+        return refs
+    a,b=poses(source),poses(candidate)
+    if a is None or b is None:
+        return {"ambiguous_references":True}
+    own={r for r,(_,locked) in a.items() if locked}
+    peer={r for r,(_,locked) in b.items() if locked}
+    changed=(own|peer)&a.keys()&b.keys()
+    return {k:sorted(v) for k,v in (
+            ("missing",own-b.keys()),("added_part",peer-a.keys()),
+            ("removed",(own-peer)&b.keys()),("added",(peer-own)&a.keys()),
+            ("moved",{r for r in changed if a[r][0]!=b[r][0]})) if v}
+
+
+def _context(spec,open_board,source,fixed,charge_request):
+    from .__main__ import _design
+    from .trade import preserved
+    from . import __version__
+    independent="blank" in spec
+    if not independent:
+        source=open_board(spec["baseline"])
+    design=_design(source.board)
+    stamp=preserved(source,fixed)
+    hashes,holds={},{}
+    for name in spec["boards"]:
+        drawing=source if not independent and name==spec["baseline"] else open_board(name)
+        hashes[name]=drawing.saved.board_sha256
+        changes={}
+        if _design(drawing.board)!=design:
+            changes["design_changed"]=True
+        if preserved(drawing,fixed,from_blank=independent)!=stamp:
+            changes["protection_changed"]=True
+            if diff:=_lock_changes(source.board,drawing.board):
+                changes["locks"]=diff
+        if changes:
+            holds[name]=changes
+    return dict(schema="haslam.review.portfolio-context/1",solver_version=__version__,
+                case_sha256=digest(dict(portfolio=spec,sources=charge_request)),
+                anchor="blank" if independent else spec["baseline"],
+                anchor_sha256=source.saved.board_sha256,board_sha256=hashes,
+                status="held" if holds else "context_only",holds=holds,
+                same_context=sorted(set(hashes)-set(holds)),native="unchecked",
+                scope="Drawing identity and protected geometry only. Verify loads, routes, "
+                      "electrical and mechanical checks, native DRC and physics separately.",
+                step=("Keep every file. Confirm the changed parts, rules and locks. "
+                      "Compare matching drawings separately under unchanged inputs."
+                      if holds else "Run the requested checks and field comparisons."))
+
+
+def evaluate(spec, *, manifest=None, refine=False, session=None, observed=None, charge_request=None,
+             preflight=False):
     """One portfolio implementation for local manifests and direct comparisons."""
     from pathlib import Path
     from .__main__ import inspect
@@ -249,6 +306,13 @@ def evaluate(spec, *, manifest=None, refine=False, session=None, observed=None, 
             "boards", "axes", "loads", "checks", "pitch_mm", "attempts", "film", "baseline", "prefer",
             "intent", "routes", "refill_records", "observe_nets", "blank", "priorities", "independent", "proposals"}:
         raise ValueError("expected boards, axes, baseline or blank, loads, checks, pitch_mm, attempts, film, prefer, intent, observe_nets, refill_records or routes")
+    if preflight:
+        if not ("blank" in spec or "baseline" in spec):
+            raise ValueError("portfolio preflight needs a blank or baseline")
+        if "independent" in spec:
+            raise ValueError("independent receipt checks require the full assessment")
+        if refine or observed is not None:
+            raise ValueError("preflight reads geometry without numerical refinement")
     if "independent" in spec and "priorities" not in spec:
         raise ValueError("an independent receipt requires priorities")
     if "independent" in spec and manifest is None:
@@ -339,6 +403,9 @@ def evaluate(spec, *, manifest=None, refine=False, session=None, observed=None, 
             if (board.tracks or board.vias or board.copper or source.fills
                     or any(z.locked for z in board.zones)):
                 raise ValueError("blank contains copper, fills or locked pours. Compare edits with baseline")
+        if preflight:
+            return _context(spec,open_board,source if independent else None,fixed,charge_request)
+        if independent:
             design, stamp = _design(board), preserved(source,fixed)
             geometry = {}
         prior = None
@@ -367,6 +434,8 @@ def evaluate(spec, *, manifest=None, refine=False, session=None, observed=None, 
                         records[key]["issues"].append("electrical design, pads, rules or outline differ from blank")
                     if report["preserved_sha256"]!=stamp:
                         records[key]["issues"].append("protected geometry differs from blank")
+                        if diff:=_lock_changes(board,b):
+                            records[key]["placement_locks"]=diff
                 else:
                     records[key]["thermal_relief"] = changes(current,prior,limit=0)
                     if key==baseline:

@@ -12,7 +12,7 @@ from collections import Counter
 from pathlib import Path
 
 from compare14 import (SMALL,LARGE,SEEDS,PRIMARY,paired,support,eligible,reference,
-                       envelope,direction,required_models,planned,validated,write,check_circuit)
+                       envelope,direction,required_models,planned,validated,write,check_circuit,common_volumes)
 
 ARMS=[name for pair in PRIMARY.values() for name in pair]+["human"]
 AXES={"dc_W","concentration_A_mm2","loop_H","max_drop_V","copper_mutual_H",
@@ -37,7 +37,8 @@ def rank(records,group,key):
     if len(aliases)<2:
         result["status"]="unopposed" if aliases else "no layout"
         return result
-    if (None in grids or len(grids)!=1 or any(not method<=set(v) for v in measures.values())
+    if (None in grids or len(grids)!=1 or not common_volumes(records,group,key)
+            or any(not method<=set(v) for v in measures.values())
             or len({tuple(sorted(v)) for v in measures.values()})!=1):
         return result
     for m in next(iter(measures.values())):

@@ -341,7 +341,7 @@ def _screen(live, widths, items, protected):
         view.board.vias.append(via)
 
 
-def _source_edits(text, widths, remove=None):
+def _source_edits(text, widths, remove=None, replace_zone=None):
     """Locate direct children by token spans, preserving strings and artwork.
 
     Strip every saved fill output. A width or zone edit can invalidate copper
@@ -364,6 +364,14 @@ def _source_edits(text, widths, remove=None):
                 end = token.start()
             elif stack[-1][1] == "zone" and head in ("filled_polygon", "fill_segments"):
                 edits.append((start, token.end(), ""))
+            elif len(stack)==1 and head=="zone" and replace_zone:
+                node=sexpr.parse(text[start:token.end()])
+                if sexpr.value(node,"uuid")==replace_zone:
+                    if sexpr.flag(node,"locked") or replace_zone in deleted:
+                        raise ValueError("ambiguous or locked supply sheet")
+                    deleted.add(replace_zone)
+                    edits[:]=[e for e in edits if e[0]<start]
+                    edits.append((start,token.end(),""))
             elif len(stack) == 1 and head == "version":
                 versions.append(W.stamp(text[start:token.end()]))
             elif len(stack) == 2 and stack[-1][1] == "zone" and head == "priority":
@@ -388,7 +396,7 @@ def _source_edits(text, widths, remove=None):
             raise ValueError("invalid board structure")
         elif stack[-1][1] is None:
             stack[-1][1] = atom
-    if deleted != set(remove):
+    if deleted != set(remove) | ({replace_zone} if replace_zone else set()):
         raise ValueError("unresolved branch removal")
     if end is None or seen != widths.keys() or versions != [W.stamp(text)]:
         raise ValueError("unresolved board or width edit")
@@ -468,6 +476,16 @@ def stage(snapshot, report, key, destination):
     if handoff["trial"].get("kind")=="contact-layers" or handoff["trial"].get("source")=="contact-layers":
         from . import copper_layers
         copper_layers.replay(live,report,handoff)
+    if handoff["trial"].get("kind")=="local-copper" or handoff["trial"].get("source")=="local-copper":
+        from . import copper_local
+        copper_local.replay(live,report,handoff)
+    release=None
+    if handoff["trial"].get("kind")=="inner-supply":
+        from . import copper_layers
+        release=handoff["trial"].get("replace_zone")
+        if not any(t["request"]==request and t["replace_zone"]==release
+                   for t in copper_layers.inner(live,report,handoff["policy"])):
+            raise ValueError("Unmatched supply plane trial.")
     screening,remove = live,{}
     if handoff["trial"].get("kind")=="branch-path":
         from . import branch_path
@@ -490,14 +508,26 @@ def stage(snapshot, report, key, destination):
         available = available | {node}
         compact = compact - {node}
     widths = _widths(live.board,request,available)
-    edits, end, priority = _source_edits(text, widths, remove)
+    edits, end, priority = _source_edits(text, widths, remove, release)
     counts = Counter(resize=len(widths))
+    if release:
+        counts["reassigned_sheet"]=1
     if remove:
         counts["removed"] = len(remove)
     additions = []
     items = defaultdict(list)
     with W.seeded_uuids(W.uuid_seed(handoff["board_sha256"], key)):
         for kind, block, data in _geometry(request.get("geometry", {}), live, editable, compact, priority):
+            if release and kind=="pours":
+                zone,=[z for z in live.board.zones if z.uuid==release]
+                shape,=request["geometry"]["pours"]
+                rings=[_polygon(shape["ring"])]+[_polygon([list(p) for p in list(r.coords)[:-1]])
+                                                for r in zone.outline.simplify(0).interiors]
+                if not sh.Polygon(rings[0],rings[1:]).equals(zone.outline):
+                    raise ValueError("Could not preserve the original plane and cutouts.")
+                block=W.zone_sexpr(shape["net"],shape["layer"],rings,"",priority=zone.priority,
+                                   clearance=_pour_clearance(live.board,shape),min_thickness=_ZONE_WEB,
+                                   connect="solid")
             additions.append(block)
             items[kind].append(data)
             counts[kind] += 1

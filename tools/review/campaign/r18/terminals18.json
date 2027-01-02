@@ -1,0 +1,259 @@
+{
+  "e84dafa5": {
+    "name": "lamps",
+    "test": "Paired indicators. Probe one LED current transient and the adjacent indicator branch.",
+    "fixed": [],
+    "paths": [
+      [
+        0.004,
+        "J1.5",
+        "R1.1",
+        "R1.2",
+        "D1.2",
+        "D1.1",
+        "J1.6"
+      ],
+      [
+        0.003,
+        "J1.5",
+        "R2.1",
+        "R2.2",
+        "D2.2",
+        "D2.1",
+        "J1.6"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "D1.1",
+        "J1.6"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "J1.5",
+          "R1.1",
+          "R1.2",
+          "D1.2",
+          "D1.1",
+          "J1.6"
+        ],
+        "receiver": [
+          "J1.5",
+          "R2.1",
+          "R2.2",
+          "D2.2",
+          "D2.1",
+          "J1.6"
+        ],
+        "current_A": 0.004,
+        "di_dt_A_per_s": 200000
+      }
+    },
+    "watts": {
+      "R1": 0.0053,
+      "R2": 0.003,
+      "D1": 0.008,
+      "D2": 0.006
+    },
+    "sensitive": [
+      "Net-(D2-A)"
+    ],
+    "compact": [],
+    "seeds": [
+      25117,
+      62057
+    ]
+  },
+  "e52c6db3": {
+    "name": "digit",
+    "test": "Seven segment indicator. Measure one segment with an active return transistor and transient pickup on the base drive.",
+    "fixed": [
+      "DL1"
+    ],
+    "paths": [
+      [
+        0.006,
+        "J1.1",
+        "R1.1",
+        "R1.2",
+        "DL1.7",
+        "DL1.3",
+        "Q1.1",
+        "Q1.3",
+        "J1.10"
+      ],
+      [
+        0.002,
+        "J1.9",
+        "R9.1",
+        "R9.2",
+        "Q1.2",
+        "Q1.3",
+        "J1.10"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "Q1.3",
+        "J1.10"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "J1.1",
+          "R1.1",
+          "R1.2",
+          "DL1.7",
+          "DL1.3",
+          "Q1.1",
+          "Q1.3",
+          "J1.10"
+        ],
+        "receiver": [
+          "J1.9",
+          "R9.1",
+          "R9.2",
+          "Q1.2",
+          "Q1.3",
+          "J1.10"
+        ],
+        "current_A": 0.008,
+        "di_dt_A_per_s": 200000
+      }
+    },
+    "watts": {
+      "Q1": 0.002,
+      "DL1": 0.01,
+      "R1": 0.014
+    },
+    "sensitive": [
+      "Net-(Q1-B)"
+    ],
+    "compact": [],
+    "seeds": [
+      25117,
+      62057
+    ]
+  },
+  "d41500bd": {
+    "name": "preamp",
+    "test": "Audio preamplifier. Assess the supply filter and output-stage return, and pickup on the high impedance input.",
+    "fixed": [
+      "RV1",
+      "RV2",
+      "RV3"
+    ],
+    "paths": [
+      [
+        0.003,
+        "J1.1",
+        "R4.1",
+        "R4.2",
+        "Q4.3",
+        "Q4.1",
+        "R16.1",
+        "R16.2",
+        "J1.4"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "R16.2",
+        "J1.4"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "C3.1",
+          "Q4.3",
+          "Q4.1",
+          "R16.1",
+          "R16.2",
+          "C3.2"
+        ],
+        "receiver": [
+          "J1.3",
+          "R1.2",
+          "R1.1",
+          "J1.4"
+        ],
+        "current_A": 0.005,
+        "di_dt_A_per_s": 2400
+      }
+    },
+    "watts": {
+      "Q4": 0.016,
+      "R4": 0.0005,
+      "R16": 0.009
+    },
+    "sensitive": [
+      "in"
+    ],
+    "compact": [],
+    "seeds": [
+      25117,
+      62057
+    ]
+  },
+  "f5104ace": {
+    "name": "codec",
+    "test": "Audio interface. Exercise the headphone supply and monitor pickup on the left differential microphone pair.",
+    "fixed": [],
+    "paths": [
+      [
+        0.025,
+        "J1.11",
+        "U1.18",
+        "U1.21",
+        "J1.9"
+      ],
+      [
+        0.004,
+        "J1.12",
+        "U2.1",
+        "U2.2",
+        "J1.10"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U1.17",
+        "J2.10"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "J1.11",
+          "U1.18",
+          "U1.21",
+          "J1.9"
+        ],
+        "receiver": [
+          "J2.16",
+          "U1.10",
+          "U1.11",
+          "J2.15"
+        ],
+        "current_A": 0.055,
+        "di_dt_A_per_s": 2000000
+      }
+    },
+    "watts": {
+      "U1": 0.055,
+      "U2": 0.006
+    },
+    "sensitive": [
+      "/ML1LP"
+    ],
+    "compact": [],
+    "seeds": [
+      25117,
+      62057
+    ]
+  }
+}

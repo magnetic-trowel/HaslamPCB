@@ -175,6 +175,28 @@ def smoke(root, cli):
     shared=run("--portfolio",spec,"--tradeoffs","--charge",sources)
     assert shared["measurements"]==observed["measurements"] and shared["recommended"] is None
     assert shared["charge"]["sources"]["VIN"]["axes"]["victim_pF/GND"][1][0]>0
+    menu = save("menu.json",shared)
+    second = shared["order"][1]
+    guide = run("--report",menu,"--handoff")
+    assert guide["retained"] == shared["retained"] and guide["recommended"] is None
+    assert guide["build"] and not guide["heat_coverage"]["board"]
+    detail = run("--report",menu,"--variant",second)
+    assert "net_loss_uW/GND" in detail["measurements"]
+    assert detail["order"]==shared["order"][:2]
+    # Exercise the archive launcher as well as the imported Python modules.
+    # A dependency check in the launcher must not block the saved-file reader.
+    archive = Path(sys.path[0])
+    if archive.suffix==".pyz":
+        import runpy
+        from unittest.mock import patch
+        for args,expected in [(["--handoff"],guide),(["--variant",second],detail)]:
+            answer=StringIO()
+            with (patch.object(sys,"argv",[str(archive),"--report",str(menu),*args]),
+                  patch("importlib.metadata.version",side_effect=AssertionError("unexpected package lookup")),
+                  redirect_stdout(answer)):
+                launcher=runpy.run_path(str(archive),run_name="saved_reader")
+                assert launcher["launch"]()==0
+            assert json.loads(answer.getvalue())==expected
     charges = run(comparison,"--before",board,"--charge",sources,"--refine")
     response = charges["tests"]["VIN"]
     assert len(response["levels"]) == 3 and not charges["holds"]

@@ -46,6 +46,8 @@ def heat_notice(row):
     out = dict(peak_board_C=[float(f"{r['peak_board_C']:.6g}") for r in readings],
                hotspot_mm=last["xy_mm"],layer=last["layer"],injected_W=last["board_W"],
                scope="Only declared heat and loaded copper. This is a steady board estimate, not a junction limit.")
+    if all("linear_solver" in r for r in readings):
+        out["linear_solver"] = [r["linear_solver"] for r in readings]
     if all("thermal_grid" in r for r in readings):
         out["thermal_step_mm"] = [r["thermal_grid"]["step_mm"] for r in readings]
         if reason := row["thermal_grid"].get("adjustment"):

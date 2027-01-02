@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Advisory copper-pad distances to the saved board outline and its cutouts."""
+from .anchors import mounting
 import math
 
 import shapely as sh
@@ -48,7 +49,7 @@ def inspect(board, *, fixed=None):
         summary["below_minimum"] = 0
     nearest = None
     for f in board.footprints:
-        held = f.locked or bool(f.edge_cuts) or (fixed is not None and f.ref in fixed)
+        held = mounting(f) or f.locked or bool(f.edge_cuts) or (fixed is not None and f.ref in fixed)
         if fixed is not None and not held:
             continue
         for index,p in enumerate(f.pads):
@@ -103,7 +104,7 @@ def inspect(board, *, fixed=None):
 def annotate_fixed(board,report,fixed,protected=()):
     """Compact placement witness, with all affected pads in the full report."""
     held = set(fixed)
-    held.update(f.ref for f in board.footprints if f.locked or f.edge_cuts or
+    held.update(f.ref for f in board.footprints if mounting(f) or f.locked or f.edge_cuts or
                 any(p.net in protected for p in f.pads))
     if not held:
         return report

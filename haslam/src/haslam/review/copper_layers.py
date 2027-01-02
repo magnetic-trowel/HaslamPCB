@@ -38,7 +38,7 @@ def _authority(s,report,policy):
     permissions = evidence.get("permissions") if isinstance(evidence,dict) else None
     row = permissions.get("request") if isinstance(permissions,dict) else None
     if (not isinstance(row,dict) or digest(row)!=policy.get("layer_trials_sha256")
-            or row.keys()-{"through_stack","allow_through","yield_planes","mirror_to"}):
+            or row.keys()-{"through_stack","allow_through","yield_planes","mirror_to","local_rails","inner_rails","replace_inner"}):
         raise ValueError("Missing, altered or unsupported layer trial permission.")
     if (len(s.z)<3 or row.get("through_stack")!=list(s.z) or (list(s.z)[0],list(s.z)[-1])!=_FACES
             or any(z is None or not math.isfinite(z) for z in s.z.values())
@@ -285,6 +285,114 @@ def propose(s,report,loads,policy,pitch,*,variants,drive_rows=None):
     copper_hybrid._price(s,after,trial,report,cases,switch,pitch)
     trial["estimated_reflow"],_ = copper_reflow.predict(after,report)
     return trial
+
+
+def _landings(s,report,n,protected):
+    """Pick two stack contacts near opposite injections, retaining existing vias."""
+    from .stage import _screen
+    from haslam.board.model import Via
+    from haslam.route.arcs import track_coords
+    b=s.board
+    size,drill=T._style(s,n)
+    existing={(v.x,v.y) for v in b.vias if v.net==n and list(v.layers)==list(s.z)}
+    pins={name:g for name,g,_ in s.pads[n]}
+    existing.update((g.centroid.x,g.centroid.y) for _,g,ll in s.pads[n]
+                    if len(ll)==len(s.z) and any(g.intersects(h) for h in s._holes))
+    candidates=set(existing)
+    for t in b.tracks:
+        if t.net!=n or t.layer not in _FACES:
+            continue
+        curve=sh.LineString(track_coords(t))
+        count=max(1,math.ceil(curve.length/(size/2)))
+        for i in range(count+1):
+            pt=curve.interpolate(i/count,normalized=True)
+            candidates.add((round(pt.x,6),round(pt.y,6)))
+    accepted=[]
+    used=[]
+    amps=report["results"][n]["injection_A"]
+    for sign in (1,-1):
+        ends=[k for k,i in amps.items() if sign*i>0]
+        if not ends:
+            break
+        def distance(xy):
+            return (sum(abs(amps[k])*pins[k].distance(sh.Point(xy)) for k in ends),xy)
+        for xy in sorted(candidates,key=distance):
+            if any(math.dist(xy,prior)<size for prior in used):
+                continue
+            if xy not in existing:
+                via=Via("",n,*xy,size,drill,list(s.z))
+                try:
+                    _screen(s,{},dict(vias=accepted+[via],tracks=[]),protected)
+                except ValueError:
+                    continue
+                accepted.append(via)
+            used.append(xy)
+            break
+    vias=[dict(net=n,at=[v.x,v.y],size=size,drill=drill,layers=list(_FACES)) for v in accepted]
+    return used,vias
+
+
+def inner(s,report,policy):
+    """Offer a new supply sheet only on permitted empty internal layers.
+
+    Pick access points on existing tracks, near loaded pins of opposite
+    polarity. Keep all outer routing. Never assume the refill succeeded.
+    """
+    rails,_,_=_authority(s,report,policy)
+    row=report["checks"]["layer_trials"]["permissions"]["request"]
+    allowed=_names(row["inner_rails"],rails,"inner supply rails")
+    b=s.board
+    replace=row.get("replace_inner",{})
+    if not isinstance(replace,dict) or not set(replace)<=set(list(s.z)[1:-1]):
+        raise ValueError("Name the internal layer and existing net to replace.")
+    layers={}
+    for l in list(s.z)[1:-1]:
+        if any(t.layer==l for t in b.tracks):
+            continue
+        zones=[z for z in b.zones if l in z.layers]
+        if not zones and l not in replace:
+            layers[l]=None
+        elif l in replace and len(zones)==1:
+            z=zones[0]
+            # Only a declared, editable duplicate. Require an actual saved
+            # alternate sheet. Keepouts are re-applied by native refill.
+            if (z.net!=replace[l] or z.net not in policy["editable_nets"] or
+                    z.net in policy["compact_nets"] or z.net in policy["preserve_nets"]
+                    or z.locked or z.footprint or z.teardrop or z.layers!=[l] or not z.uuid
+                    or not s.fills.get(z.net,{}).get(l)):
+                continue
+            if any(q.net==z.net and not q.footprint and not q.teardrop and
+                   any(m!=l and s.fills.get(q.net,{}).get(m) for m in q.layers) and
+                   # Compare usable extents at the board's arc tessellation error.
+                   # Never buffer the generated metal or loosen a DRC rule.
+                   q.outline.buffer(b.rules.max_error).covers(
+                       z.outline.intersection(sh.union_all(b.outline).buffer(-b.rules.edge_clearance)))
+                   for q in b.zones):
+                layers[l]=z
+    if not layers:
+        raise ValueError("No available internal layer. Verify plane permissions and duplicate coverage.")
+    outline=sh.union_all(b.outline)
+    if outline.geom_type!="Polygon" or outline.interiors:
+        raise ValueError("Check separated outlines or board cutouts before assigning a sheet.")
+    # Zone boundaries are clipped to the board below.
+    protected=set(policy["preserve_nets"])|{m.net for items in (b.tracks,b.vias,b.zones)
+                                         for m in items if m.locked}
+    for n in sorted(allowed,key=lambda x:(-report["results"][x]["loss_W"],x)):
+        used,vias=_landings(s,report,n,protected)
+        if len(used)!=2:
+            continue
+        for layer,old in layers.items():
+            if old and old.net==n:
+                continue
+            boundary=old.outline if old else outline
+            if boundary.geom_type!="Polygon" or boundary.is_empty:
+                continue
+            shape=dict(net=n,layer=layer,ring=[list(p) for p in list(boundary.simplify(0).exterior.coords)[:-1]],
+                       board_clearance=True)
+            yield dict(kind="inner-supply",nets=[n],layer=layer,replace_zone=old.uuid if old else None,landings=[list(p) for p in used],
+                       request=dict(geometry=dict(pours=[shape],vias=vias,pending=[
+                           "Verify both landings on the refilled sheet and review every displaced return.",
+                           _RISK])))
 
 
 def replay(live,report,handoff):

@@ -21,6 +21,35 @@ For example, the following is an illustrative sensitivity test.
 }
 ```
 
+## When a multilayer board exceeds the direct mesh budget
+
+For a large multilayer design try `--pitch auto --refine` and add
+`"solver":"layered"` inside `heat`. Use the same solver, requested grid,
+loads and cooling on every layout. This is opt-in. Leave out the key
+for the usual direct factorization. If one estimate is held, retain
+the layout and the reason. A failed dense power plane still needs a
+supported electrical solve.
+
+The layered method keeps the same triangles, copper outlines, holes,
+plating and laminate coupling. It factors individual planar blocks and
+a common-temperature correction to accelerate conjugate gradients.
+Those subproblems help solve the complete matrix. They never replace
+it. The package checks residuals on the original equations, total heat
+and passivity. See `linear_solver` for the iterations, relative residual
+and sparse factor bytes per solve. The same checks apply to the heat
+source hypotheses. When testing solid leads, the additional conductance
+is included in the actual matrix.
+
+The direct path admits up to 160,000 temperatures. The layered option
+permits up to 80,000 vertices per sheet and 294,912 temperatures overall.
+It limits retained planar factors to 512 MiB. These are allocation
+guards. Actual peak memory also includes mesh construction, factorization
+workspace, board geometry, electrical fields and libraries. Allow extra
+memory for dense designs and run one at a time. No extra dependencies
+or KiCad installation are needed to run the reviewer.
+
+## Inspect the numerical evidence
+
 Inspect `thermal_grid` at each level alongside the electrical pitch.
 When the regular grid reaches its memory limit, the coarser heat sample
 requests twice the supported fine spacing. For a single-cell pair the
@@ -38,6 +67,21 @@ requested electrical pitches. The entries give the refused spacing and
 reason. Use the reported accepted grid steps, mesh hashes, peak spread,
 energy balance and residual when interpreting the result. If a second
 denser mesh is unavailable, leave the thermal comparison unresolved.
+
+A portfolio confirmation may request a third electrical pitch. When
+the corresponding thermal mesh exceeds the allocation budget, try an
+intermediate background spacing between the refused request and the
+last accepted grid. Every contour stays, as do the earlier measured
+temperatures. A recovery requires a distinct mesh with more triangles.
+Read `confirmation[layout].thermal.thermal_grid` for the actual spacing
+and refused requests. A recovered spacing is not proof of convergence.
+A physical support or energy failure cannot be cured by this retry.
+
+The layered solver checks the residual on the original matrix. If the
+recursive residual looks converged but the explicit residual is too
+large, one restart uses the explicit residual and the remaining
+iterations. The iteration limit, energy check and final tolerance stay
+fixed. A repeated discrepancy blocks the result.
 
 Use a single film coefficient for identical external faces or give both.
 A zero coefficient models an insulated face. Some heat must escape. List

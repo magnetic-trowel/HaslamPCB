@@ -37,6 +37,25 @@ def test_single_escape_is_a_replayable_recommendation_without_writing(tmp_path):
     assert not propose(s,exclude_nets=["V"],opens=["V"])["reservations"]
 
 
+def test_staged_trial_paths_bind_exact_endpoints_and_preserve_shape(tmp_path):
+    from haslam.review.reservations import plan
+    s=sample(tmp_path)
+    path=dict(net="V",pins=["A.1","B.1"],face="F.Cu",width_mm=.2,xy_mm=[[-4,0],[0,1],[4,0]])
+    def lanes(*rows):
+        return plan(s,dict(trial_paths=list(rows)),checks={},intent=None)
+    report=lanes(path,path,dict(path,pins=["A.1"]))
+    row,=report["reservations"]
+    assert row["points_mm"]==path["xy_mm"]
+    assert report["skipped"]==dict(already_linked=1,escape_or_repeated_pin=1)
+    assert not lanes(dict(path,xy_mm=[[-3,0],[4,0]]))["reservations"]
+    assert not lanes(dict(path,face="B.Cu"))["reservations"]
+    assert not lanes(dict(path,width_mm=.1))["reservations"]
+    assert not lanes()["reservations"]
+    with pytest.raises(ValueError):
+        lanes(dict(path,width_mm=float("nan")))
+    assert not propose(s,trial_paths=[path],exclude_nets=["V"])["reservations"]
+
+
 def test_feedback_prioritizes_a_clear_gap_even_if_the_pair_is_not_local(tmp_path):
     s = sample(tmp_path,pad("C",0,2,net="OTHER"))
     assert propose(s)["skipped"]=={"not_neighbors":1}

@@ -1,0 +1,232 @@
+{
+  "ce2cc5c7": {
+    "name": "memory",
+    "test": "Pmod SPI memory. Impose a decoupling recharge pulse at C1 and sense the chip-select indicator return. The duplicated storage footprint pads do not identify a unique silicon contact.",
+    "fixed": [],
+    "paths": [
+      [
+        0.025,
+        "J1.6",
+        "C1.1",
+        "C1.2",
+        "J1.5"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "C1.2",
+        "J1.5"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "J1.6",
+          "C1.1",
+          "C1.2",
+          "J1.5"
+        ],
+        "receiver": [
+          "J1.1",
+          "R1.2",
+          "R1.1",
+          "D1.1",
+          "D1.2",
+          "J1.6"
+        ],
+        "current_A": 0.05,
+        "di_dt_A_per_s": 2000000
+      }
+    },
+    "watts": {
+      "U1": 0.05,
+      "R1": 0.001
+    },
+    "sensitive": [
+      "~{CS}"
+    ],
+    "compact": [],
+    "seeds": [
+      17431,
+      49367
+    ]
+  },
+  "5c3297d3": {
+    "name": "arrays",
+    "test": "Connector resistor array. Supply loads at two output headers, with driven and neighboring data lines terminated through their resistor packs.",
+    "fixed": [],
+    "paths": [
+      [
+        0.06,
+        "J1.6",
+        "J2.6",
+        "J2.5",
+        "J1.5"
+      ],
+      [
+        0.04,
+        "J3.6",
+        "J4.6",
+        "J4.5",
+        "J3.5"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "J4.5",
+        "J1.5"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "J1.1",
+          "RN1.1",
+          "RN1.8",
+          "J2.1",
+          "J2.5",
+          "J1.5"
+        ],
+        "receiver": [
+          "J1.7",
+          "RN1.2",
+          "RN1.7",
+          "J2.7",
+          "J2.11",
+          "J1.11"
+        ],
+        "current_A": 0.01,
+        "di_dt_A_per_s": 1000000
+      }
+    },
+    "watts": {
+      "RN1": 0.02,
+      "RN2": 0.02,
+      "RN3": 0.02,
+      "RN4": 0.02
+    },
+    "sensitive": [
+      "Net-(RN1-Pad2)"
+    ],
+    "compact": [],
+    "seeds": [
+      17431,
+      49367
+    ]
+  },
+  "5c320379": {
+    "name": "clock",
+    "test": "AVR board with a linear regulator. Impose MCU and power indicator loads, and test supply pickup on the crystal input.",
+    "fixed": [],
+    "paths": [
+      [
+        0.03,
+        "U2.3",
+        "U1.20",
+        "U1.10",
+        "U2.2"
+      ],
+      [
+        0.01,
+        "U2.3",
+        "R1.1",
+        "R1.2",
+        "D2.2",
+        "D2.1",
+        "U2.2"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "C1.2",
+        "U2.2"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "C5.1",
+          "U1.20",
+          "U1.10",
+          "C5.2"
+        ],
+        "receiver": [
+          "U1.4",
+          "C1.1",
+          "C1.2",
+          "U1.10"
+        ],
+        "current_A": 0.025,
+        "di_dt_A_per_s": 1500000
+      }
+    },
+    "watts": {
+      "U1": 0.11,
+      "U2": 0.2,
+      "R1": 0.016
+    },
+    "sensitive": [
+      "XTAL1"
+    ],
+    "compact": [],
+    "seeds": [
+      17431,
+      49367
+    ]
+  },
+  "a70f124e": {
+    "name": "tester",
+    "test": "Ten-channel cable tester. Keep the debug interface and battery contacts accessible. Apply an MCU supply load and test the decoupling loop beside the debug line.",
+    "fixed": [
+      "CH3",
+      "BT1"
+    ],
+    "paths": [
+      [
+        0.01,
+        "BT1.1",
+        "SW1.2",
+        "SW1.1",
+        "U1.9",
+        "U1.7",
+        "BT1.2"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "CH3.3",
+        "U1.7"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "C2.1",
+          "U1.9",
+          "U1.7",
+          "C2.2"
+        ],
+        "receiver": [
+          "CH3.2",
+          "U1.18",
+          "U1.7",
+          "CH3.3"
+        ],
+        "current_A": 0.025,
+        "di_dt_A_per_s": 1000000
+      }
+    },
+    "watts": {
+      "U1": 0.025,
+      "Q1": 0.001
+    },
+    "sensitive": [
+      "/SWDIO"
+    ],
+    "compact": [],
+    "seeds": [
+      17431,
+      49367
+    ]
+  }
+}

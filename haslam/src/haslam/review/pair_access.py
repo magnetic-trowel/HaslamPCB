@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Read-only witnesses for current-terminal access at the saved poses."""
+from .anchors import mounting
 from collections import Counter, defaultdict
 from functools import lru_cache
 from itertools import zip_longest
@@ -77,7 +78,7 @@ def assess(snapshot, *, loads=None, drive=(), fixed=(), preserve_nets=(), limit=
         f = parts[name]
         hold = [reason for condition,reason in (
             (counts[name]!=1, "ambiguous"), (f.locked, "locked"),
-            (name in fixed, "fixed"), (f.edge_cuts, "edge cuts"),
+            (name in fixed or mounting(f), "fixed"), (f.edge_cuts, "edge cuts"),
             ("haslam_pose_unknown" in f.attrs, "unknown pose"),
             (any(p.net in held for p in f.pads), "preserved net"),
             (any(p.net in locked for p in f.pads), "net with locked copper"))

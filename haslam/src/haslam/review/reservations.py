@@ -16,8 +16,10 @@ def _edit(rows):
 
 
 def plan(snapshot, spec, *, checks, intent):
-    if not isinstance(spec,dict) or spec.keys()-{"opens","exclude_nets","route_sensitive"}:
-        raise ValueError("--reserve accepts optional opens, exclude_nets and route_sensitive")
+    if not isinstance(spec,dict) or spec.keys()-{"opens","exclude_nets","route_sensitive","trial_paths"}:
+        raise ValueError("--reserve accepts optional opens, exclude_nets, route_sensitive and trial_paths")
+    if "trial_paths" in spec and not isinstance(spec["trial_paths"],list):
+        raise ValueError("trial_paths must be a list")
     blocked = spec.get("exclude_nets", [])
     if not isinstance(blocked,list) or not all(isinstance(n,str) for n in blocked):
         raise ValueError("exclude_nets must list net names")
@@ -32,7 +34,7 @@ def plan(snapshot, spec, *, checks, intent):
     if not set(invited)<=set(opens)&keep or set(invited).intersection(blocked):
         raise ValueError("route_sensitive must name observed open sensitive nets without exclusions")
     access_guard.require(snapshot,intent)
-    info = layout_links.propose(snapshot,opens=opens,
+    info = layout_links.propose(snapshot,opens=opens,trial_paths=spec.get("trial_paths"),
                                 exclude_nets=set(blocked)|(keep-set(invited)),intent=intent)
     if invited:
         info["pending"].append("Check the newly routed sensitive signals, impedance and coupling in the host.")

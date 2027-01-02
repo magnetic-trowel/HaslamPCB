@@ -116,20 +116,29 @@ def review(board,before,loads,*,checks=None,film=None,intent=None,pitch=None,ref
     if (session.snapshot(before) is not parent or
             session.snapshot(board,previous=previous) is not current):
         raise ValueError("board or project rules changed during paired review")
+    if receipt is not None and receipt.get("schema")=="haslam.review.staged/1":
+        from . import copper_followup
+        copper_followup.measured(parent, receipt, docs)
     docs["status"]="held" if holds else "screen_only"
     return docs
 
 
-def _common_electric(copies,sources,refine):
+def _common_electric(drawings,sources,refine):
     """Every apparent minimum uses the same two grids and every eligible peer."""
     from math import isfinite
     from shapely.errors import GEOSException
+    # Charge can solve a drawing which failed a different field test. Bind
+    # the results at the source, before any ranking exclusions are applied.
+    names=tuple(drawings)
+    copies=[drawings[k] for k in names]
     result,missing={},{}
     objectives=[]
     for test in sources:
         net=test["net"]
         try:
             depth,er,panels=charge.columns(copies,test,refine)
+            if any(len(group)!=len(names) for _,_,group in panels):
+                raise ValueError("unmatched drawing in charge mesh")
             bad={label for _,_,variants in panels for r in variants for label in r["invalid_sign"]}
             axes={}
             current=dict(pitch_mm=[h for h,_,_ in panels],origin_mm=[c for _,c,_ in panels],
@@ -164,9 +173,9 @@ def _common_electric(copies,sources,refine):
                 # Name the implicated copies without disclosing invalid values
                 # or dropping a peer in order to obtain a favorable range.
                 current["unresolved"]=[
-                    dict(copy_index=i,level=j,axes=sorted(set(r["invalid_sign"])))
+                    dict(id=name,level=j,axes=sorted(set(r["invalid_sign"])))
                     for j,(_,_,group) in enumerate(panels)
-                    for i,r in enumerate(group) if r["invalid_sign"]]
+                    for name,r in zip(names,group,strict=True) if r["invalid_sign"]]
         except (ValueError,GEOSException) as err:
             missing[net]=[str(err)]
     return result,missing,objectives
@@ -225,7 +234,24 @@ def _offers(comparison, active, kept, risks, holds):
 def alternatives(path,request,*,refine=False):
     """Screen the union of independently proposed copies without choosing for the designer."""
     from .summary import read_json
-    manifest=read_json(path)
+    return screen_manifest(path,request,read_json(path),refine)
+
+
+def screen_manifest(path,request,manifest,refine):
+    if isinstance(manifest,dict) and "verify_axes" in manifest:
+        from .selective import verify
+        if not refine:
+            raise ValueError("verify_axes requires --refine")
+        spec=dict(manifest)
+        axes=spec.pop("verify_axes")
+        view=_alternatives(path,request,spec,False)
+        verify(view,spec,axes,lambda subset:_alternatives(path,request,subset,True))
+        view["case_sha256"]=digest(dict(portfolio=manifest,sources=request))
+        return view
+    return _alternatives(path,request,manifest,refine)
+
+
+def _alternatives(path,request,manifest,refine):
     if (not isinstance(manifest,dict) or not ("blank" in manifest or "baseline" in manifest)
             or len(manifest.get("boards",{}))<2 or "independent" in manifest):
         raise ValueError("use two or more saved boards with baseline or blank. Verify the final choice separately")
@@ -253,10 +279,7 @@ def alternatives(path,request,*,refine=False):
     if len(electric_keys)<2:
         holds["charge"]="need two comparable layouts"
     else:
-        grids,miss,risks=_common_electric([saved[k] for k in electric_keys],tests,refine)
-        for source in grids.values():
-            for issue in source.get("unresolved",[]):
-                issue["id"]=active[issue.pop("copy_index")]
+        grids,miss,risks=_common_electric({k:saved[k] for k in electric_keys},tests,refine)
         if miss:
             holds["charge"]=miss
     if any(rows[k].get("fill_precision") for k in keys):

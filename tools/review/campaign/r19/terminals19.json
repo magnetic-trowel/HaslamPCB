@@ -1,0 +1,238 @@
+{
+  "c360666c": {
+    "name": "pfet",
+    "test": "P-channel load switch. Stress the source to load path. Measure the gate relative to its source.",
+    "fixed": [],
+    "paths": [
+      [
+        0.8,
+        "J1.1",
+        "Q1.2",
+        "Q1.3",
+        "J1.3"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "J1.1",
+        "Q1.2"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "J1.1",
+          "Q1.2",
+          "Q1.3",
+          "J1.3"
+        ],
+        "receiver": [
+          "J1.2",
+          "Q1.1",
+          "Q1.2",
+          "J1.1"
+        ],
+        "current_A": 0.8,
+        "di_dt_A_per_s": 10000000
+      }
+    },
+    "watts": {
+      "Q1": 0.036
+    },
+    "sensitive": [
+      "Net-(J1-Pin_2)"
+    ],
+    "compact": [],
+    "seeds": [
+      29021,
+      65413
+    ]
+  },
+  "bde8389c": {
+    "name": "sensors",
+    "test": "Sensor header. Drive two independent switched loads sharing a supply and assess adjacent bus pickup.",
+    "fixed": [],
+    "paths": [
+      [
+        0.008,
+        "J1.5",
+        "J2.5",
+        "J2.4",
+        "J1.2"
+      ],
+      [
+        0.013,
+        "J1.5",
+        "J3.6",
+        "J3.5",
+        "J1.6"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "J3.5",
+        "J1.6"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "J1.5",
+          "J2.5",
+          "J2.4",
+          "J1.2"
+        ],
+        "receiver": [
+          "J1.1",
+          "J3.3",
+          "J3.5",
+          "J1.6"
+        ],
+        "current_A": 0.018,
+        "di_dt_A_per_s": 180000
+      }
+    },
+    "watts": {
+      "R1": 0.002,
+      "R2": 0.002
+    },
+    "sensitive": [
+      "Net-(J1-Pin_1)"
+    ],
+    "compact": [],
+    "seeds": [
+      29021,
+      65413
+    ]
+  },
+  "fe02eaa5": {
+    "name": "dimmer",
+    "test": "LED load switch. Compare the switched output and timer supply. Probe the timing capacitor relative to timer ground.",
+    "fixed": [
+      "R3"
+    ],
+    "paths": [
+      [
+        1.15,
+        "J1.1",
+        "J2.1",
+        "J2.2",
+        "Q1.3",
+        "Q1.2",
+        "J1.2"
+      ],
+      [
+        0.008,
+        "J1.1",
+        "U1.8",
+        "U1.1",
+        "J1.2"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U1.1",
+        "J1.2"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "C3.1",
+          "J2.1",
+          "J2.2",
+          "Q1.3",
+          "Q1.2",
+          "C3.2"
+        ],
+        "receiver": [
+          "U1.2",
+          "C1.1",
+          "C1.2",
+          "U1.1"
+        ],
+        "current_A": 1.15,
+        "di_dt_A_per_s": 8000000
+      }
+    },
+    "watts": {
+      "Q1": 0.045,
+      "U1": 0.09
+    },
+    "sensitive": [
+      "TIMING"
+    ],
+    "compact": [],
+    "seeds": [
+      29021,
+      65413
+    ]
+  },
+  "52597c1f": {
+    "name": "bridge",
+    "test": "Bridge audio output. Impose a peak left speaker current and right channel supply. Probe left input pickup referenced to local signal return.",
+    "fixed": [
+      "RV1"
+    ],
+    "paths": [
+      [
+        0.37,
+        "J3.1",
+        "U1.2",
+        "U1.1",
+        "J1.1",
+        "J1.2",
+        "U1.3",
+        "U1.4",
+        "J3.2"
+      ],
+      [
+        0.06,
+        "J3.1",
+        "U2.2",
+        "U2.4",
+        "J3.2"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U1.6",
+        "J4.1"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "C10.1",
+          "U1.2",
+          "U1.1",
+          "J1.1",
+          "J1.2",
+          "U1.3",
+          "U1.4",
+          "C10.2"
+        ],
+        "receiver": [
+          "U1.7",
+          "R1.1",
+          "R1.2",
+          "U1.6"
+        ],
+        "current_A": 0.37,
+        "di_dt_A_per_s": 30000
+      }
+    },
+    "watts": {
+      "U1": 0.44,
+      "U2": 0.15
+    },
+    "sensitive": [
+      "LIN"
+    ],
+    "compact": [],
+    "seeds": [
+      29021,
+      65413
+    ]
+  }
+}

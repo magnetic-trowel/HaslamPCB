@@ -6,6 +6,7 @@ Resolve simultaneous requests by projecting onto sets of relative position
 constraints. Rectangles generate candidates. Polygon tests veto candidates.
 Only the host's routed, refilled measurements can establish improvement.
 """
+from .anchors import mounting
 from collections import Counter, defaultdict
 from functools import lru_cache
 from itertools import count
@@ -231,7 +232,7 @@ def _pack(poses, bounds, blocks, budget=96, active=None):
     return None if best is None else best[1]
 
 
-def _shape(f, angle, board):
+def _shape(f, angle, board, *, islands=False):
     """Local side envelopes, pad/hole shapes and keepouts at a given orientation."""
     faces = _extent(f,angle,holes=True)
     envelopes = [(s, False, _bound(g)) for s,g in faces.items()]
@@ -256,6 +257,16 @@ def _shape(f, angle, board):
         extra = [_bound(g,max(c,board.rules.clearance)/2+_SNAP)
                  for layer,_,_,g,c in lands if layer in ("*",s+".Cu")]
         envelopes[i] = (s,False,_bounds([box,*extra]))
+    # During recovery keep disjoint land rows separate. Their enclosing
+    # box would reserve empty space on the opposite face. Do not apply
+    # a copper spacing margin to inert artwork. Actual land clearances
+    # still go through the exact pair checks in _Scene.check.
+    if islands:
+        for side,geom in faces.items():
+            pieces=sh.get_parts(geom)
+            if len(pieces)>1:
+                envelopes=[wall for wall in envelopes if wall[0]!=side]
+                envelopes.extend((side,False,_bound(g,_SNAP)) for g in pieces)
     for k in board.keepouts:
         if not f.uuid or k.footprint != f.uuid:
             continue
@@ -269,12 +280,12 @@ def _shape(f, angle, board):
 
 
 class _Scene:
-    def __init__(self, board, names, fixed, preserve, *, specified_plugs=()):
+    def __init__(self, board, names, fixed, preserve, *, specified_plugs=(), islands=False):
         self.board = board
         self.names = names
         self.parts = {f.ref:f for f in board.footprints if f.ref in names}
         self.origin = {n:(f.x,f.y,f.rot%360) for n,f in self.parts.items()}
-        self.shape = lru_cache(None)(lambda n,a:_shape(self.parts[n],a,board))
+        self.shape = lru_cache(None)(lambda n,a:_shape(self.parts[n],a,board,islands=islands))
         outline = sh.union_all(board.outline)
         self.bounds = outline.bounds
         self.rectangular = outline.equals(sh.box(*self.bounds))
@@ -288,12 +299,12 @@ class _Scene:
         for f in board.footprints:
             if f.ref in names:
                 continue
-            boxes,_,lands = _shape(f,f.rot,board)
+            boxes,_,lands = _shape(f,f.rot,board,islands=islands)
             self.blocks.extend((s,k,_box(f.x,f.y,g)) for s,k,g in boxes)
             self.static.extend((layer,net,pin,translate(g,f.x,f.y),c)
                                for layer,net,pin,g,c in lands)
             # Explicit insertion geometry supersedes a guessed nearest edge.
-            if (f.locked or f.ref in fixed) and f.ref not in specified_plugs:
+            if (mounting(f) or f.locked or f.ref in fixed) and f.ref not in specified_plugs:
                 body = _extent(f,f.rot).get(f.side)
                 area = approach(f,translate(body,f.x,f.y) if body is not None else None,self.bounds)
                 if area is not None:
@@ -765,7 +776,7 @@ def propose(snapshot, requested, *, fixed=(), loads=None, drive=(), preserve_net
     for f in b.footprints:
         if counts[f.ref]!=1 or not f.pads:
             excluded[f.ref] = "ambiguous or padless reference"
-        elif f.locked or f.ref in fixed or f.edge_cuts:
+        elif mounting(f) or f.locked or f.ref in fixed or f.edge_cuts:
             excluded[f.ref] = "fixed component"
         elif "haslam_pose_unknown" in f.attrs:
             excluded[f.ref] = "unknown component pose"

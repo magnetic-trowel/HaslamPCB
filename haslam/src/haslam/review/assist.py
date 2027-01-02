@@ -164,7 +164,11 @@ def build(snapshot, report, loads, policy, *, pitch, edit=None, automatic=True, 
     from .distribute import reuse_unions
     from haslam.route.land_balance import reuse_entries
     with reuse_unions(), reuse_entries():
-        return _build(snapshot,report,loads,policy,pitch=pitch,edit=edit,automatic=automatic,loops=loops,charge=charge)
+        response = _build(snapshot,report,loads,policy,pitch=pitch,edit=edit,automatic=automatic,loops=loops,charge=charge)
+        if automatic:
+            from . import copper_followup
+            response["followup"] = copper_followup.plan(snapshot, report, response, pitch)
+        return response
 
 
 def _build(snapshot,report,loads,policy,*,pitch,edit,automatic,loops,charge=None):
@@ -439,6 +443,53 @@ def _build(snapshot,report,loads,policy,*,pitch,edit,automatic,loops,charge=None
                     add(**trial)
             except (ValueError, ArithmeticError, sh.errors.GEOSException) as exc:
                 response["skipped"]["exposure-width"] = str(exc)
+        if menu:
+            import shapely as sh
+            from . import copper_optimize
+            proposal = None
+            try:
+                proposal = copper_optimize.propose(snapshot, report, loads, policy, pitch,
+                                                   tuple(menu), _probes(report, response), drive_rows)
+            except (ValueError, ArithmeticError, sh.errors.GEOSException) as exc:
+                response["skipped"]["balanced-copper"] = str(exc)
+            if charge is not None:
+                from . import copper_guarded
+                try:
+                    controls = tuple(menu)
+                    if proposal:
+                        controls += (dict(kind=proposal["kind"], edit=proposal["request"]),)
+                    guarded = copper_guarded.propose(snapshot, report, loads, policy, pitch,
+                                                     controls, probes, drive_rows)
+                    if guarded:
+                        add(**guarded)
+                except (ValueError, ArithmeticError, sh.errors.GEOSException) as exc:
+                    response["skipped"]["guarded-copper"] = str(exc)
+            if proposal:
+                try:
+                    add(**proposal)
+                except (ValueError, ArithmeticError, sh.errors.GEOSException) as exc:
+                    response["skipped"]["balanced-copper"] = str(exc)
+        if "layer_trials_sha256" in policy:
+            from . import copper_layers
+            row=report.get("checks",{}).get("layer_trials",{}).get("permissions",{}).get("request")
+            if isinstance(row,dict) and "inner_rails" in row:
+                try:
+                    count=len(menu)
+                    for proposal in copper_layers.inner(snapshot,report,policy):
+                        add(**proposal)
+                    if count==len(menu):
+                        response["skipped"].setdefault("inner-supply","No two eligible plane landings.")
+                except (ValueError, ArithmeticError, sh.errors.GEOSException) as exc:
+                    response["skipped"]["inner-supply"]=str(exc)
+            if isinstance(row,dict) and "local_rails" in row:
+                from . import copper_local
+                try:
+                    count = len(menu)
+                    add(**copper_local.propose(snapshot,report,policy))
+                    if len(menu)==count:
+                        response["skipped"].setdefault("local-copper","Duplicates an earlier proposal.")
+                except (ValueError, ArithmeticError, sh.errors.GEOSException) as exc:
+                    response["skipped"]["local-copper"] = str(exc)
     return response
 
 
@@ -601,7 +652,7 @@ def options(report):
                     "source","parent_edit_sha256","contact_screen_W","designer_edit","added_corridors",
                     "estimated_copper_rise_K","estimated_reflow","reflow_targets",
                     "switch_trade","switch_forecast","reference_forecast","layer_forecast","taper_forecast",
-                    "return_forecast","coupling_forecast"):
+                    "return_forecast","coupling_forecast","allocation_forecast","guard_forecast","local_forecast"):
             if key in item:
                 row[key] = item[key]
         if "edit_exposure" in item:
@@ -652,7 +703,17 @@ def options(report):
         row.update(_estimate(report,item))
         rows.append(row)
     choices = _choices(rows)
+    allocated = next((r for r in rows if "allocation_forecast" in r), None)
+    if allocated:
+        choices["balanced"] = dict(available=True, id=allocated["id"], slot=allocated["slot"],
+                                   **allocated["allocation_forecast"])
     if "charge_sha256" in data["policy"]:
+        guarded = next((r for r in rows if "guard_forecast" in r), None)
+        if guarded:
+            choices["guarded"] = dict(available=True, id=guarded["id"], slot=guarded["slot"],
+                                      **guarded["guard_forecast"])
+        elif "guarded-copper" in data.get("skipped", {}):
+            choices["guarded"] = dict(available=False, reason=data["skipped"]["guarded-copper"])
         extra = [r for r in rows if r["kind"] == "exposure-width"]
         handle = choices["coupling"] = dict(available=bool(extra))
         if extra:
@@ -702,10 +763,17 @@ def options(report):
         else:
             skipped = data["skipped"]
             handle["reason"] = skipped.get("contact-layers",skipped.get("all","Run automatic assistance for this option."))
+        local = next((r for r in rows if r.get("kind")=="local-copper"),None)
+        if local:
+            choices["local"] = dict(experimental=True,available=True,id=local["id"],slot=local["slot"],
+                                    **local["local_forecast"])
+        elif "local-copper" in data["skipped"]:
+            choices["local"] = dict(experimental=True,available=False,reason=data["skipped"]["local-copper"])
     from .trial_order import independent_offers, order
     notice=request_status(data)
     return dict(schema="haslam.review.options/1",board_sha256=report["board_sha256"],trials=rows,
                 **({"requested_edit":notice} if notice else {}),
+                **({"followup":data["followup"]} if "followup" in data else {}),
                 independent_offers=independent_offers(rows),
                 planned_tests=order(rows,edits={v['id']:v['edit'] for _,v in variants}),
                 copper_choices=choices,

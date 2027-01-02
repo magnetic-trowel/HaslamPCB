@@ -86,7 +86,78 @@ def _option(space,net,layer,width,points):
     return True
 
 
-def propose(snapshot, *, opens=(), exclude_nets=(), intent=None):
+def _carry(snapshot, paths, contacts, space, exclude, opens, result):
+    """Rebind trial paths on the true placed board. Never trust forecast clearance."""
+    board = snapshot.board
+    if not isinstance(paths, list):
+        raise ValueError("trial_paths must be a list")
+    def number(x):
+        return type(x) in (int, float) and math.isfinite(x)
+
+    work = []
+    skipped = Counter()
+    for row in paths:
+        if not isinstance(row, dict) or row.keys() != {"pins", "net", "face", "width_mm", "xy_mm"}:
+            raise ValueError("expected trial_paths from one layout alternative")
+        n, face, pins = row["net"], row["face"], row["pins"]
+        width, points = row["width_mm"], row["xy_mm"]
+        if (not isinstance(n, str) or not n or n not in board.nets
+                or face not in ("F.Cu", "B.Cu") or not isinstance(pins, list) or len(pins) not in (1,2)
+                or not all(isinstance(k, str) and k for k in pins)
+                or not number(width) or width<=0 or not isinstance(points, list) or len(points)<2
+                or not all(isinstance(p, list) and len(p)==2 and all(map(number,p)) for p in points)):
+            raise ValueError("invalid trial path, width or terminals")
+        if len(set(pins))!=2:
+            skipped["escape_or_repeated_pin"] += 1
+            continue
+        if n in exclude:
+            skipped["zone_or_exclusion"] += 1
+            continue
+        nc = board.rules.netclasses.get(board.nets[n].netclass)
+        if (not nc or not nc.track_width or width < max(board.rules.track_min, nc.track_width)
+                or round(width,6)!=width or _clearance(board,n)<=0):
+            skipped["unresolved_rules"] += 1
+            continue
+        xy = [tuple(round(z,6) for z in p) for p in points]
+        if len(set(xy))!=len(xy) or not sh.LineString(xy).is_simple:
+            skipped["degenerate"] += 1
+            continue
+        # An ambiguous, stale or changed contact must not turn into a dangling stub.
+        lands = snapshot.pads.get(n, ())
+        if any(sum(k==key for k,_,_ in lands)!=1 or not any(
+                key==k and face in layers and g.contains(sh.Point(point)) for k,g,layers in lands)
+                for key,point in zip(pins,(xy[0],xy[-1]))):
+            skipped["contact_mismatch"] += 1
+            continue
+        if n not in opens and not _neighbors(_nm(xy[0]), _nm(xy[-1]),
+                                              (p for other,p in contacts[face] if other!=n)):
+            skipped["nonlocal"] += 1
+            continue
+        work.append((n not in opens, sh.LineString(xy).length, n, pins, face, width, xy))
+    # Keep a forest per net. This pre-route should leave nonlocal topology to the
+    # host and must not turn a repeated proposal into overlapping fixed copper.
+    parent = {}
+    def root(k):
+        while k in parent:
+            k = parent[k]
+        return k
+    for _,_,n,pins,face,width,xy in sorted(work):
+        a,b = (root((n,k)) for k in pins)
+        if a==b:
+            skipped["already_linked"] += 1
+            continue
+        if not _option(space,n,face,width,xy):
+            skipped["clearance"] += 1
+            continue
+        parent[a] = b
+        space.added[face].append((n,sh.LineString(xy),width/2))
+        result["reservations"].append(dict(net=n,terminals=pins,layer=face,
+                                            width_mm=width,points_mm=[list(p) for p in xy]))
+    result["skipped"] = dict(skipped)
+    return result
+
+
+def propose(snapshot, *, opens=(), exclude_nets=(), intent=None, trial_paths=None):
     """Screen a mutually compatible set on the exact staged board.
 
     'opens' carries prior routing feedback, not permission to remove copper.
@@ -129,7 +200,7 @@ def propose(snapshot, *, opens=(), exclude_nets=(), intent=None):
                 for layer in contacts:
                     if layer in layers:
                         contacts[layer].append((net,_nm(_point(g))))
-        if len(lands)!=2 or net not in board.nets:
+        if trial_paths is not None or len(lands)!=2 or net not in board.nets:
             continue
         if net in planes or net in exclude:
             skipped["zone_or_exclusion"] += 1
@@ -158,6 +229,8 @@ def propose(snapshot, *, opens=(), exclude_nets=(), intent=None):
             continue
         work.append((net not in opens,math.dist(a,b),net,[u,v],a,b,faces,width))
 
+    if trial_paths is not None:
+        return _carry(snapshot,trial_paths,contacts,space,exclude|planes,opens,result)
     # An explicitly reported open gets first use of a shared lane. Otherwise
     # a short local connection should not have to detour around a longer one.
     for nearby,_,net,pins,a,b,faces,width in sorted(work):

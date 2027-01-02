@@ -13,7 +13,7 @@ from pathlib import Path
 import shutil
 
 from corpus.identity9 import fingerprint, physical
-from corpus.start9 import sidecars
+from corpus.start9 import free_parts, sidecars
 from experiment9 import files,read,save,sha
 from haslam.board.kicad_file import load
 from haslam.stage import mechanics
@@ -139,14 +139,14 @@ def prepare(key, spec, panel, out):
                               fixed_overlaps=spec.get("fixed_overlaps",()))
     mechanics.reference_plane(start)
     reset=load(start)
-    free=[f for f in reset.footprints if f.pads and f.ref not in anchors]
+    free=free_parts(reset,anchors)
     if not free or len({(f.x,f.y) for f in free})!=1 or any(f.locked or f.rot for f in free):
         raise ValueError("non-neutral start")
     if reset.tracks or reset.vias or reset.copper or set(mechanics.anchor_parts(reset))!=set(anchors):
         raise ValueError("unreset copper or interfaces")
-    a={f.ref:(f.x,f.y,f.side,f.rot) for f in b.footprints}
-    for f in reset.footprints:
-        if f.ref in anchors and a[f.ref]!=(f.x,f.y,f.side,f.rot):
+    a={key:(f.x,f.y,f.side,f.rot) for key,f in mechanics._parts(b).items()}
+    for key,f in mechanics._parts(reset).items():
+        if key in anchors and a[key]!=(f.x,f.y,f.side,f.rot):
             raise ValueError("lost interface "+f.ref)
     if fingerprint(physical(start))!=fingerprint(physical(human)):
         raise ValueError("circuit changed at reset")

@@ -7,6 +7,7 @@ Only the native host can route, refill, verify and measure any alternative.
 """
 from __future__ import annotations
 
+from .anchors import mounting
 from collections import Counter
 import math
 import random
@@ -27,8 +28,8 @@ from .summary import digest
 def _validate(board, request, checks):
     if not isinstance(checks,dict):
         raise ValueError("expected checks object")
-    if not isinstance(request,dict) or request.keys()-{"fixed","requested","drive","seed","limit","escape","fixed_overlaps","exit_capacity","route_trials"}:
-        raise ValueError("layout accepts fixed, fixed_overlaps, requested, drive, seed, limit, exit_capacity, route_trials and escape")
+    if not isinstance(request,dict) or request.keys()-{"fixed","requested","drive","seed","limit","escape","fixed_overlaps","exit_capacity","route_trials","author_first","evolve"}:
+        raise ValueError("layout accepts fixed, fixed_overlaps, requested, drive, seed, limit, exit_capacity, route_trials, author_first, evolve and escape")
     if type(request.get("route_trials",False)) is not bool:
         raise ValueError("route_trials must be boolean")
     if type(request.get("exit_capacity",False)) is not bool:
@@ -312,7 +313,7 @@ class Search:
         return self.align(state)
 
 
-def propose(snapshot, request, *, loads=None, checks=None, intent=None, competition=False, service=None, tried=()):
+def propose(snapshot, request, *, loads=None, checks=None, intent=None, competition=False, service=None, tried=(), _islands=False):
     """All free footprints may move. Never alter the saved board or change side."""
     loads = {} if loads is None else loads
     checks = {} if checks is None else checks
@@ -322,8 +323,18 @@ def propose(snapshot, request, *, loads=None, checks=None, intent=None, competit
     seed,limit = request.get("seed",0),request.get("limit",3)
     trials = request.get("route_trials",False)
     capacity = request.get("exit_capacity",False) or trials
+    local = "evolve" in request
+    author = request.get("author_first",False)
+    if type(author) is not bool:
+        raise ValueError("author_first must be boolean")
+    if author or local:
+        if not trials or competition or service is not None or "escape" in request:
+            raise ValueError("author_first and evolve require single-sketch route_trials")
+        if local:
+            from .evolution import validate
+            validate(request["evolve"],loads,limit)
     counts = Counter(f.ref for f in board.footprints)
-    held = {f.ref for f in board.footprints if counts[f.ref]!=1 or f.locked or not f.pads
+    held = {f.ref for f in board.footprints if counts[f.ref]!=1 or mounting(f) or f.locked or not f.pads
             or f.edge_cuts or "haslam_pose_unknown" in f.attrs} | set(fixed)
     names = sorted(counts.keys()-held)
     duties = None
@@ -394,7 +405,7 @@ def propose(snapshot, request, *, loads=None, checks=None, intent=None, competit
         if controls.check:
             roles = controls
             result["coverage"]["checked"].append("declared orientation and planar access")
-    scene = _Scene(board,names,set(fixed),set(),specified_plugs=roles.plugs if roles else ())
+    scene = _Scene(board,names,set(fixed),set(),specified_plugs=roles.plugs if roles else (),islands=_islands)
     if snapshot.saved.artwork:
         from .exit_capacity import reserve_artwork
         if not reserve_artwork(scene,snapshot.saved.artwork):
@@ -412,12 +423,14 @@ def propose(snapshot, request, *, loads=None, checks=None, intent=None, competit
     model = Geometry(score,compact,sensitive,closed)
     if trials:
         from . import trial_place
+        from .plane_paths import attach
+        attach(model)
         objectives = trial_place.Objectives(model,checks)
         result["request"]["route_trials"] = True
         result["estimates_only"] += (
             " Temporary paths sample outer-face access. Drive fan uses unsigned triangles, "
             "feed moment uses relative squared currents and victim exposure uses projected "
-            "distance to declared pads. No plane currents or fields are solved here.")
+            "distance to declared pads. Provisional sheets and heat are placement screens only.")
     result["drive_closed"] = score.closed
     result["baseline"].update(score.score(target,True),**model.measures(target))
     if loads:
@@ -430,6 +443,13 @@ def propose(snapshot, request, *, loads=None, checks=None, intent=None, competit
     def legal(state):
         return state is not None and not scene.check(snapshot,state) and not (roles and roles.issues(state))
 
+    if author:
+        result["request"]["author_first"] = True
+    if local:
+        result["request"]["evolve"] = request["evolve"]
+        if result["conflicts"]:
+            result["reason"] = "Cannot evolve an illegal parent. Supply the exact routed poses on the blank."
+            return _with_corrections(result,board)
     prior = target
     if result["conflicts"]:
         prior = None
@@ -477,10 +497,33 @@ def propose(snapshot, request, *, loads=None, checks=None, intent=None, competit
                    place=moves,estimates=metrics,routing=hints)
         if trials:
             metrics.update({k:float(v[0]) for k,v in objectives.values(model.boxes(state)[None]).items()})
+            field, ports = objectives.fields.evaluate(model.boxes(state)[None],explain=True)
+            metrics.update({k:float(v[0]) for k,v in field.items()})
+            if ports:
+                hints["receiver_paths"] = ports
+            if objectives.fields.held:
+                hints["receiver_holds"] = objectives.fields.held
             trial_place.inspect(model,state,loads,intent,row)
+            if hasattr(model,"inner"):
+                model.inner.explain(model,state,row)
+            objectives.preview.evaluate(state,row,objectives.fields)
         candidates.append(row)
         seen[key] = candidates[-1]
 
+    if author and prior and prior!=target:
+        # Undo incidental packer moves while retaining exact legality.
+        for n in sorted(names,key=lambda k:-math.dist(prior[k][:2],target[k][:2])):
+            if prior[n]!=target[n] and legal(restored:={**prior,n:target[n]}):
+                prior = restored
+    search = Search(model,seed,roles)
+    if local:
+        from .evolution import explore
+        add("exact",target)
+        result["evolution"] = explore(search,target,request["evolve"],candidates,add,limit,objectives,intent)
+        return _finish(result,candidates,capacity,board)
+    if author and prior:
+        add("exact" if prior==target else "joint",prior)
+        return _finish(result,candidates,capacity,board)
     # Projection is the defensible default for an existing design. A shorter
     # straight-line path can route around a pad or pour and lose on copper.
     if requested and prior:
@@ -492,7 +535,6 @@ def propose(snapshot, request, *, loads=None, checks=None, intent=None, competit
             aligned = guide.align(prior)
             add("guided",guide.refine(aligned,aligned=True))
             add("aligned",aligned)
-    search = Search(model,seed,roles)
     independent = search.construct() if len(candidates)<limit or (capacity and limit>1) else None
     if independent:
         add("automatic",search.refine(independent))
@@ -539,6 +581,12 @@ def propose(snapshot, request, *, loads=None, checks=None, intent=None, competit
             else:
                 result["service"]["id"] = staged["id"]
         limit = len(candidates)
+    if not candidates and not _islands and any(len(f.pads)>1 for f in board.footprints):
+        recovered=propose(snapshot,request,loads=loads,checks=checks,intent=intent,
+                          competition=competition,service=service,tried=tried,_islands=True)
+        if recovered.get("alternatives"):
+            recovered["coverage"]["checked"].append("disjoint face envelopes after rectangular search exhausted")
+            return recovered
     if not candidates:
         result["reason"] = "no checked placement found. Keep the original and inspect conflicts."
         return _with_corrections(result,board)
@@ -562,12 +610,18 @@ def propose(snapshot, request, *, loads=None, checks=None, intent=None, competit
             add("joint",solved)
         candidates = [seen[tuple(solved[n] for n in names)]]
         candidates[0]["routing"]["escape"] = info
-    rows = result["alternatives"] = candidates[:limit]
+    return _finish(result,candidates[:limit],capacity,board)
+
+
+def _finish(result,rows,capacity,board):
+    result["alternatives"] = rows
     if capacity:
         from .exit_capacity import plan
         result["exit_plan"] = plan(rows)
+        if "evolution" in result and len(rows)>1:
+            result["exit_plan"]["evolved"] = rows[1]["id"]
     axes = [k for k in rows[0]["estimates"] if k!="corridors" and
-            all(r["estimates"][k] is not None for r in rows)]
+            all(r["estimates"].get(k) is not None for r in rows)]
     result["frontier_axes"] = axes
     vectors = {i:tuple(r["estimates"][k] for k in axes) for i,r in enumerate(rows)}
     result["frontier"] = [rows[i] for i,_ in _front(vectors)]

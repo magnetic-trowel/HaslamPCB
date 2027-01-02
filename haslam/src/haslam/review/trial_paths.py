@@ -80,7 +80,7 @@ def _eligible(paths, objects, outline, edge, blockers):
     return [p for p,clear in zip(paths,ok) if clear]
 
 
-def _assign(paths, important, blockers):
+def _assign(paths, important, blockers, uncovered=None):
     """Find a feasible independent set by scarce choices then local exchanges."""
     if not paths:
         return []
@@ -96,7 +96,7 @@ def _assign(paths, important, blockers):
             conflicts[j].add(i)
     lengths = sh.length(lines)
     def rank(i):
-        return len(conflicts[i]),lengths[i],len(paths[i].points),i
+        return len(conflicts[i]),uncovered(paths[i]) if uncovered else 0.,lengths[i],len(paths[i].points),i
     for group in choices.values():
         group.sort(key=rank)
     ordered = sorted(choices, key=lambda k:(len(choices[k]),paths[choices[k][0]].net not in important,
@@ -166,10 +166,19 @@ def _inventory(scene, state, intent):
     return objects, lands
 
 
-def route(scene, state, loads, sensitive, planes, intent=None):
+def route(scene, state, loads, sensitive, planes, intent=None, inner=None):
     """Try actual centerlines on the exposed faces. Return the evidence separately."""
     board = scene.board
     objects, lands = _inventory(scene,state,intent)
+    from .plane_paths import gap as plane_gap,detours
+    domains={}
+    def exposed(path):
+        if path.net not in inner.reference or len(path.request)<2:
+            return 0.
+        key=path.face,path.net
+        if key not in domains:
+            domains[key]=inner.projected(*key,objects)
+        return plane_gap(sh.LineString(path.points),domains[key])
     pins = sorted(lands)
     xy = np.asarray([p[2] for p in pins])
     outline = sh.union_all(board.outline)
@@ -199,12 +208,17 @@ def route(scene, state, loads, sensitive, planes, intent=None):
             required[i,j] = dist(a[2],b[2])
             for face in _FACES:
                 if face in lands[a] and face in lands[b]:
-                    for points in dict.fromkeys(_paths(a[2],b[2])):
+                    options=dict.fromkeys(_paths(a[2],b[2]))
+                    if inner and net in inner.reference:
+                        if (face,net) not in domains:
+                            domains[face,net]=inner.projected(face,net,objects)
+                        options.update(dict.fromkeys(detours(a[2],b[2],width,domains[face,net])))
+                    for points in options:
                         paths.append(Stroke((i,j),net,face,width,gap,points))
     blockers = defaultdict(Counter)
     def trial(paths):
         viable = _eligible(paths,objects,outline,scene.edge,blockers)
-        return _assign(viable,important,blockers)
+        return _assign(viable,important,blockers,exposed if inner else None)
     wires = trial(paths)
     done = {p.request for p in wires}
     unresolved = required.keys()-done
@@ -241,4 +255,9 @@ def route(scene, state, loads, sensitive, planes, intent=None):
     summary = dict(pads=len(active),escape_only=len(spokes),unescaped=len(trapped),
                    branches=len(required),joined=len(wires),missing_width=sorted(missing),
                    plane_nets=sorted(set(rules)&set(planes)),blockers=[blocked(k) for k in order[:3]])
+    if inner and inner.reference:
+        paired=[p for p in wires if p.net in inner.reference]
+        summary["reference_trials"]=len(paired)
+        if paired:
+            metrics["trial_return_gap_mm"]=fsum(exposed(p) for p in paired)
     return metrics,summary,wires+spokes,pins

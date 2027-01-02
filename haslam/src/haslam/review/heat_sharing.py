@@ -34,7 +34,7 @@ def temperatures(theta, sources):
 
 
 def study(s, mesh, spec, sources, support, copper):
-    """Share the LU for two source vectors. Keep through-pin scenarios intact."""
+    """Share the factors for two source vectors. Keep through-pin scenarios intact."""
     from .heat import contacts
     from .heat_contacts import solve
 
@@ -50,7 +50,7 @@ def study(s, mesh, spec, sources, support, copper):
     try:
         fractions = equal_fractions(spec, support)
         if fractions and not plated:
-            factor = splu(mesh.matrix)
+            factor = mesh.layered if mesh.layered is not None else splu(mesh.matrix)
     except (ValueError, RuntimeError) as exc:
         fractions = None
         info["reason"] = str(exc)

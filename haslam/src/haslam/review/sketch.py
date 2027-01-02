@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Compact blank-layout interchange. No pose hints for movable parts."""
+from .anchors import mounting, require_mount_positions
 from collections import Counter
 
 
@@ -45,6 +46,7 @@ def brief(snapshot, fixed=()):
     from .placement import _extent
     from .probe import _clearance
     b = snapshot.board
+    require_mount_positions(b.footprints)
     refs = Counter(f.ref for f in b.footprints)
     if isinstance(fixed, str) or set(fixed) - set(refs):
         raise ValueError("fixed must list known references")
@@ -57,7 +59,7 @@ def brief(snapshot, fixed=()):
     labels = {f.uuid:name for name,f in obstacle_labels(b)}
     parts = {}
     for f in sorted(b.footprints, key=lambda x: x.ref):
-        anchor = f.locked or f.ref in fixed or not f.pads or bool(f.edge_cuts)
+        anchor = mounting(f) or f.locked or f.ref in fixed or not f.pads or bool(f.edge_cuts)
         if anchor and "haslam_pose_unknown" in f.attrs:
             raise ValueError("fixed part has no pose: " + f.ref)
         parts[labels[f.uuid]] = dict(
@@ -187,6 +189,41 @@ def _selected(report, key):
     return choices[0]
 
 
+def trial_comparison(plan):
+    """Distinguish a different routing experiment from a projected gain."""
+    exit_plan=plan.get("exit_plan",{})
+    guide=exit_plan.get("advice")
+    if not guide:
+        return None
+    sequence=exit_plan["route_order"]
+    a,b=guide["relative_to"],guide["alternative"]
+    estimates={p["id"]:p["estimates"] for p in plan["alternatives"]}
+    if sequence[:2]!=[a,b] or len(set(sequence))!=len(sequence) or set(sequence)-set(estimates):
+        raise ValueError("unmatched route trial advice")
+    axes=guide["estimate_changes"]
+
+    def change(key):
+        return {m:round(estimates[key][m]-estimates[a][m],5)
+                for m in axes if m in estimates[key] and m in estimates[a]}
+
+    if change(b)!=axes:
+        raise ValueError("stale trial estimates")
+    helps=sorted(k for k,v in axes.items() if v<0)
+    costs=sorted(k for k,v in axes.items() if v>0)
+    view=dict(relative_to=a,alternative=b,lower_estimates=helps,higher_estimates=costs)
+    if helps:
+        view["purpose"]="estimated tradeoff" if costs else "test lower estimates"
+    else:
+        view.update(purpose="exploration only",
+                    caution="No displayed estimate improves. Keep the control.")
+        for key in sequence[2:]:
+            other=change(key)
+            if other.keys()==axes.keys() and any(v<0 for v in other.values()):
+                view["also_inspect"]=dict(id=key,estimate_changes=other)
+                break
+    return view
+
+
 def compact(report, key=None):
     """Present poses only on request. Never present a pre-route score as measured."""
     from .dc_paths import notice
@@ -202,6 +239,8 @@ def compact(report, key=None):
                count=len(plan["alternatives"]))
     if "exit_plan" in plan:
         out["exit_plan"] = plan["exit_plan"]
+        if key is None and (comparison:=trial_comparison(plan)):
+            out["trial_comparison"]=comparison
     if report.get("warnings"):
         out["warnings"] = report["warnings"]
     if plan.get("padless"):
@@ -302,7 +341,7 @@ def _project(live, placement, selected, text):
     poses = {}
     for ref, pose in selected["place"].items():
         f = refs[ref]
-        if f.locked or ref in placement["held"]:
+        if mounting(f) or f.locked or ref in placement["held"]:
             raise ValueError("fixed footprint in placement")
         poses[f.uuid] = (*pose,f.side)
     edits,_,_ = _source_edits(text,{})

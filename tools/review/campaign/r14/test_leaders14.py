@@ -6,7 +6,7 @@ from leaders14 import rank, required_models
 def entry(arm,pcb,a,b,same=True,axis="dc_W"):
     series={m:dict(low=a,median=(a+b)/2,high=b,count=2) for m in required_models("axes",axis)}
     data=dict(probe_mm=[.3,.2],complete=same,axes={axis:series})
-    return dict(arm=arm,artifact_sha=pcb,measurements={"paired":data})
+    return dict(arm=arm,artifact_sha=pcb,measurements={"paired":data},fv_mm=[.12,.19])
 
 
 class LeaderTest(unittest.TestCase):

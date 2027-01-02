@@ -62,9 +62,11 @@ def audit(members, pair):
     """Count only extra, strictly valid geometry on matched primary support."""
     valid=[t for t in members.values() if flag(t["strict"])]
     stable=len({x["support_mm"] for x in valid})==1
-    adequate=stable and all(x["front"] in ("survives","dominated") and
+    adequate=stable and all((x["front"] in ("survives","dominated") or
+                             (a=="human" and x["front"]=="reference")) and
                             flag(x["primary_complete"]) and
-                            len(set(x["support_mm"].split()))>=2 for x in valid)
+                            len(set(x["support_mm"].split()))>=2
+                            for a,x in members.items() if flag(x["strict"]))
     first,second=(members[a] for a in pair)
     new=(flag(second["strict"]) and (not flag(first["strict"]) or
                                    second["artifact_sha"]!=first["artifact_sha"]))

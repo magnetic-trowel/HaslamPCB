@@ -13,7 +13,9 @@ def launch():
     # Report readers and help use only the standard library. The CLI
     # still validates all combinations, including the explicit file paths.
     flags={v.split("=",1)[0] for v in sys.argv[1:]}
-    if ({"--report","--handoff"}<=flags or flags & {"--drc-report","--router-report","--help","-h"}):
+    saved_choice = {v for v in flags if v.startswith("-")} == {"--report","--variant"}
+    if (saved_choice or {"--report","--handoff"}<=flags or
+            flags & {"--drc-report","--router-report","--help","-h"}):
         from haslam_review.review.__main__ import main
         return main()
     required = []

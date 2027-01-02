@@ -20,8 +20,10 @@ def number(x):
 def validate(spec):
     required = {"ambient_C","h_W_m2K","part_W"}
     if not isinstance(spec,dict) or not required<=spec.keys() or spec.keys()-required-{
-            "source","assumptions","contacts","through_contacts","pin_sharing"}:
-        raise ValueError("heat expects ambient_C, h_W_m2K, part_W and optional contacts, pin_sharing, through_contacts, source, assumptions")
+            "source","assumptions","contacts","through_contacts","pin_sharing","solver"}:
+        raise ValueError("heat expects ambient_C, h_W_m2K, part_W and optional contacts, pin_sharing, through_contacts, solver, source, assumptions")
+    if "solver" in spec and spec["solver"]!="layered":
+        raise ValueError("omit solver for direct heat solves or request layered")
     if "pin_sharing" in spec and spec["pin_sharing"]!="area_and_equal":
         raise ValueError("pin_sharing must be area_and_equal")
     if "through_contacts" in spec and spec["through_contacts"] not in ("lands","lands_and_pin"):
@@ -204,7 +206,8 @@ def sample(s, spec, films, surface, results, signals, pitch, *, fine, grid=None)
         grid = fem.grid(*surface[:2],pitch)
 
     def run(shift):
-        mesh = fem.Mesh(s,*surface,grid["step_mm"],films,shift=shift)
+        mesh = fem.Mesh(s,*surface,grid["step_mm"],films,shift=shift,
+                        layered=spec.get("solver")=="layered")
         data = _distribute(s,spec,mesh,results,signals,pitch,fine=fine)
         data["thermal_grid"] = grid
         return data
@@ -235,7 +238,7 @@ def _distribute(s,spec,mesh,results,signals,pitch,*,fine):
             raise ValueError("resolve loaded field on "+net)
         field = s.solve(net,row["injection_A"],pitch=pitch,field=True)
         if "error" in field:
-            raise ValueError("unresolved copper heat on "+net)
+            raise ValueError(f"unresolved copper heat on {net} at {pitch:g} mm — {field['error']}")
         transport(mesh,[field],field["loss_W"])
         mean += field["loss_W"]
     pulse,induced = switching(s,mesh,signals,pitch,fine=fine)
@@ -335,6 +338,10 @@ def analyze(s, spec, results, signals, pitch, refine):
                 "Driver and charging dissipation require explicit part_W.",
         model="Steady sheet conduction with laminate, plated walls and two exterior films. "
               "No convection through holes, edge sinks, chassis contact or package spreading.")
+    if "solver" in spec:
+        row["assumptions"]["solver"] = (
+            "Conjugate gradients on the original matrix with planar factors as a "
+            "preconditioner. Original energy, residual and passivity checks apply.")
     if "pin_sharing" in spec:
         row["assumptions"]["pin_sharing"] = (
             "Compare area weighting with equal power per numbered pin on the mounted face. "
@@ -374,17 +381,53 @@ def record(row,axes,issues,missing):
         axes[key].append(value)
 
 
+def _confirm_sample(s, spec, films, surface, results, signals, pitch, previous):
+    """Find an additional denser grid after a background allocation failure.
+
+    A contour-heavy board may have used the capacity retry for the
+    first two levels. A quarter-pitch request can then hit exactly
+    the same allocation limit. Bisect in log space
+    between the failed step and the second accepted step. Only a
+    budget failure allows another request. Never select by temperature.
+    """
+    grid = fem.grid(*surface[:2],pitch)
+    prior = previous.get("thermal_grid")
+    trials = []
+    while True:
+        try:
+            data = sample(s,spec,films,surface,results,signals,pitch,fine=False,grid=grid)
+        except fem.GridBudget as exc:
+            if not prior or grid["step_mm"]>=prior["step_mm"]:
+                raise
+            trials.append(dict(step_mm=grid["step_mm"],reason=str(exc)))
+            step = math.sqrt(grid["step_mm"]*prior["step_mm"])
+            candidate = fem.grid(*surface[:2],step)
+            if (not grid["step_mm"]<candidate["step_mm"]<prior["step_mm"] or
+                    candidate["divisions"] in (grid["divisions"],prior["divisions"])):
+                raise
+            candidate["capacity_retries"] = trials.copy()
+            grid = candidate
+            continue
+        if trials and (data["triangles"]<=previous["triangles"] or
+                       data["mesh_sha256"]==previous["mesh_sha256"]):
+            raise fem.GridBudget("thermal capacity retry did not add a denser mesh")
+        return data
+
+
 def confirm(s,report,ranked,spec,signals,pitch):
     previous = report["checks"]["heat"]["board"]["refinement"]
     try:
-        b = sample(s,spec,validate(spec),fem.geometry(s),report["results"],signals,pitch,fine=False)
+        b = _confirm_sample(s,spec,validate(spec),fem.geometry(s),report["results"],signals,pitch,previous)
     except _ERRORS as exc:
         ranked["issues"].append("finer heat solve failed: "+str(exc))
         return
     if b["triangles"]<=previous["triangles"] or b["mesh_sha256"]==previous["mesh_sha256"]:
         ranked["confirmation"]["thermal"] = "No denser board heat mesh. Retained first two samples."
         return
-    ranked["confirmation"]["thermal"] = dict(triangles=b["triangles"],peak_board_C=b["peak_board_C"])
+    record = dict(triangles=b["triangles"],peak_board_C=b["peak_board_C"])
+    if b["thermal_grid"].get("capacity_retries"):
+        record.update(thermal_grid=b["thermal_grid"],electrical_pitch_mm=pitch)
+    ranked["confirmation"]["thermal"] = record
     if "pin_sharing" in spec:
         from .heat_sharing import enclose
         enclose([b],ranked.setdefault("grid_samples",{}),ranked["issues"])

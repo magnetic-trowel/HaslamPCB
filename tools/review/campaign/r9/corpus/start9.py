@@ -28,6 +28,11 @@ def sidecars(src, dst):
             shutil.copyfile(src.with_suffix(ext), dst.with_suffix(ext))
 
 
+def free_parts(board, anchors):
+    """Match mechanical anchor identities, including isolated UUID-keyed hardware."""
+    return [f for key, f in mechanics._parts(board).items() if key not in anchors]
+
+
 def reset(source, data):
     """Generate the common mechanical job, including the original project's rules."""
     data.mkdir(parents=True, exist_ok=True)
@@ -39,7 +44,7 @@ def reset(source, data):
     sidecars(source, data/"reference.kicad_pcb")
     anchors = mechanics.prepare(human, start)
     board = load(start)
-    free = [p for p in board.footprints if p.pads and p.ref not in anchors]
+    free = free_parts(board, anchors)
     if len({(f.x, f.y) for f in free}) != 1 or any(f.locked or abs(f.rot)>1e-6 for f in free):
         raise ValueError("movable component not reset to neutral orientation at the common center")
     if set(anchors) != set(mechanics.anchor_parts(board)):

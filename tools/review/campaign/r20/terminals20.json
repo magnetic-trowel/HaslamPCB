@@ -1,0 +1,282 @@
+{
+  "c65bf633": {
+    "name": "atten",
+    "test": "Attenuator local decoupling discharge. Compare the second decoupling loop and electrostatic coupling to the latch line. External headers are DNP, no RF performance inferred.",
+    "fixed": [],
+    "paths": [
+      [
+        0.003,
+        "C1.1",
+        "U1.6",
+        "U1.7",
+        "C1.2"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U1.7",
+        "C2.2"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "C1.1",
+          "U1.6",
+          "U1.7",
+          "C1.2"
+        ],
+        "receiver": [
+          "C2.1",
+          "U1.9",
+          "U1.8",
+          "C2.2"
+        ],
+        "current_A": 0.012,
+        "di_dt_A_per_s": 2000000
+      }
+    },
+    "watts": {
+      "U1": 0.009
+    },
+    "sensitive": [
+      "LE"
+    ],
+    "compact": [],
+    "seeds": [
+      37217,
+      81533
+    ]
+  },
+  "ac6070f0": {
+    "name": "radio",
+    "test": "Radio supply test with digital clock pickup only. Excludes carrier and antenna response.",
+    "fixed": [],
+    "paths": [
+      [
+        0.015,
+        "J2.11",
+        "U1.4",
+        "U1.16",
+        "J2.9"
+      ],
+      [
+        0.016,
+        "J2.12",
+        "U1.15",
+        "U1.19",
+        "J2.10"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U1.16",
+        "J2.9"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "J2.12",
+          "U1.15",
+          "U1.19",
+          "J2.10"
+        ],
+        "receiver": [
+          "J2.5",
+          "U1.1",
+          "U1.16",
+          "J2.9"
+        ],
+        "current_A": 0.03,
+        "di_dt_A_per_s": 4000000
+      }
+    },
+    "watts": {
+      "U1": 0.072
+    },
+    "sensitive": [
+      "SPI_CLK"
+    ],
+    "compact": [],
+    "seeds": [
+      37217,
+      81533
+    ]
+  },
+  "c5236816": {
+    "name": "indicators",
+    "test": "Drive the line buffer and one indicator. Observe pickup on a separate logic input.",
+    "fixed": [],
+    "paths": [
+      [
+        0.009,
+        "J1.2",
+        "U1.20",
+        "U1.10",
+        "J1.1"
+      ],
+      [
+        0.0012,
+        "J1.2",
+        "U1.20",
+        "U1.13",
+        "R3.1",
+        "R3.2",
+        "D3.2",
+        "D3.1",
+        "J1.9"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U1.10",
+        "J1.1"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "C2.1",
+          "U1.20",
+          "U1.10",
+          "C2.2"
+        ],
+        "receiver": [
+          "J1.4",
+          "U1.2",
+          "U1.19",
+          "J1.9"
+        ],
+        "current_A": 0.045,
+        "di_dt_A_per_s": 10000000
+      }
+    },
+    "watts": {
+      "U1": 0.022,
+      "D3": 0.002
+    },
+    "sensitive": [
+      "/GPIO5"
+    ],
+    "compact": [],
+    "seeds": [
+      37217,
+      81533
+    ]
+  },
+  "d3cf8137": {
+    "name": "modem",
+    "test": "Supply the radio module through the linear regulator. Observe serial input pickup. Exclude carrier and antenna response.",
+    "fixed": [],
+    "paths": [
+      [
+        0.085,
+        "J1.2",
+        "U1.3",
+        "U1.2",
+        "U2.13",
+        "U2.1",
+        "J1.6"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U2.1",
+        "J1.6"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "C3.1",
+          "U2.13",
+          "U2.1",
+          "C3.2"
+        ],
+        "receiver": [
+          "J1.23",
+          "U2.4",
+          "U2.10",
+          "J1.25"
+        ],
+        "current_A": 0.1,
+        "di_dt_A_per_s": 3000000
+      }
+    },
+    "watts": {
+      "U1": 0.145,
+      "U2": 0.18
+    },
+    "sensitive": [
+      "/SCLK"
+    ],
+    "compact": [],
+    "seeds": [
+      37217,
+      81533
+    ]
+  },
+  "d4a07c3a": {
+    "name": "balancer",
+    "test": "Impose a cell equalization leg and an independent charger input stress. Observe pickup at the current setting network. Separate probes, no battery operation inferred.",
+    "fixed": [],
+    "paths": [
+      [
+        0.35,
+        "J4.2",
+        "U3.2",
+        "U3.3",
+        "L1.1",
+        "L1.2",
+        "J4.3"
+      ],
+      [
+        0.18,
+        "J3.1",
+        "U1.1",
+        "U1.7",
+        "J3.2"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U3.2",
+        "J4.2"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "U3.3",
+          "L1.1",
+          "L1.2",
+          "C6.2",
+          "C6.1",
+          "U3.4"
+        ],
+        "receiver": [
+          "C4.1",
+          "U3.7",
+          "U3.4",
+          "C4.2"
+        ],
+        "current_A": 0.65,
+        "di_dt_A_per_s": 40000000
+      }
+    },
+    "watts": {
+      "U3": 0.09,
+      "L1": 0.032,
+      "U1": 0.18
+    },
+    "sensitive": [
+      "Net-(U3-ISET)"
+    ],
+    "compact": [],
+    "seeds": [
+      37217,
+      81533
+    ]
+  }
+}

@@ -134,6 +134,13 @@ def main(argv=None, *, session=None):
     except RuleInputError as exc:
         print(json.dumps(exc.report(), allow_nan=False))
         return 1
+    except MemoryError:
+        # The normal CLI emits one object per request. Preserve that contract
+        # if an allocator refuses a mesh or a sparse factorization.
+        print('{"schema":"haslam.review.blocked/1","section":"resources","file_type":"review",'
+              '"reason":"Memory allocation failed. No comparison is available.",'
+              '"step":"Keep inputs. Check available memory and mesh settings. Retry the entire request."}')
+        return 1
 
 
 def pitch_request(value):
@@ -149,7 +156,7 @@ def _main(argv=None, *, session=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     if session is None:
         parser.add_argument("--batch", type=Path, help="ordered JSON array of argument arrays, one report per line")
-        parser.add_argument("--stage", type=Path, help="write only one variant into a new, empty directory")
+        parser.add_argument("--stage", type=Path, help="write one variant or a routed --assist shortlist into a new, empty directory")
         parser.add_argument("--frontier", type=Path, help="compare named full reports on explicit physical axes")
     parser.add_argument("--drc-report",type=Path,help="summarize native KiCad DRC JSON, opens and conflict anchors")
     parser.add_argument("--router-report",type=Path,help="inspect a HaslamPCB routing log, optionally with --drc-report")
@@ -171,7 +178,7 @@ def _main(argv=None, *, session=None):
     parser.add_argument("--before-simulation", type=Path, help="matching simulation result for --before")
     parser.add_argument("--report", type=Path, help="read a previous full JSON report without solving again")
     views = parser.add_mutually_exclusive_group()
-    views.add_argument("--preflight", action="store_true", help="check an --edit or compare saved terminals with --before, without solving")
+    views.add_argument("--preflight", action="store_true", help="check an --edit, saved terminals with --before, or --portfolio identity without solving")
     views.add_argument("--actions", action="store_true", help="compact measurements and screened editor actions")
     parser.add_argument("--priorities", help="comma-separated ordered goals for --handoff on a saved --assist report")
     views.add_argument("--spread", choices=("fin","via"), help="screen a thermal pour or via trial on BOARD from a matching --report")
@@ -204,7 +211,51 @@ def _main(argv=None, *, session=None):
     parser.add_argument("--copper-limit", type=int, help="maximum additions to measure with --copper")
     if session is None:
         parser.add_argument("--portfolio", type=Path, help="remeasure matched layouts with mesh replay")
+    parser.add_argument("--families",type=Path,help="stage matched parent edits or read parent-to-edit groups in a charged handoff")
+    parser.add_argument("--copper-preview",action="store_true",help="quick matched DC screen of all saved parent and child routes")
+    parser.add_argument("--open-bridge",type=Path,help="read-only short connection proposal from a matching native DRC report")
+    parser.add_argument("--release-wire",action="store_true",help="also consider removing one geometrically redundant unlocked track")
+    parser.add_argument("--detour-wire",action="append",metavar="NET",help="permit rerouting one unlocked segment of this net as part of a bridge")
+    parser.add_argument("--coach",action="store_true",help="compact author revision brief from native DRC and optional measured report")
     args = parser.parse_args(argv)
+    if args.coach:
+        allowed = {"board","coach","drc_report","loads","checks","report"}
+        if not (args.board and args.drc_report and args.loads and args.checks) or any(
+                k not in allowed and v != parser.get_default(k) for k,v in vars(args).items()):
+            parser.error("use BOARD --coach --drc-report FILE --loads FILE --checks FILE [--report FILE]")
+        from .coach import feedback
+        try:
+            result = feedback(args.board,read_json(args.checks),read_json(args.loads),
+                              read_json(args.drc_report),read_json(args.report) if args.report else None)
+            print(json.dumps(result,allow_nan=False))
+        except (ValueError,TypeError,KeyError,AttributeError,OSError) as exc:
+            parser.error(str(exc))
+        return 0
+    if args.open_bridge or args.release_wire or args.detour_wire:
+        if not args.board or not args.open_bridge or any(
+                k not in {"board","open_bridge","release_wire","detour_wire"} and value!=parser.get_default(k)
+                for k,value in vars(args).items()):
+            parser.error("use BOARD --open-bridge DRC.json [--release-wire] [--detour-wire NET] alone")
+        from .open_bridge import propose as propose_bridge
+        try:
+            output=propose_bridge(args.board,read_json(args.open_bridge),release=args.release_wire,
+                                  detour=args.detour_wire or ())
+        except (ValueError,TypeError,KeyError,AttributeError,OSError) as exc:
+            parser.error(str(exc))
+        print(json.dumps(output,allow_nan=False))
+        return int(output["proposal"] is None)
+    if args.copper_preview:
+        if not (getattr(args,"portfolio",None) and args.families) or any(
+                k not in {"portfolio","families","copper_preview"} and v!=parser.get_default(k)
+                for k,v in vars(args).items()):
+            parser.error("use --portfolio FILE --families FILE --copper-preview")
+        from .families import preview
+        try:
+            output=preview(args.portfolio,read_json(args.portfolio),read_json(args.families))
+        except (OSError,KeyError,TypeError,ValueError) as exc:
+            parser.error(str(exc))
+        print(json.dumps(output,allow_nan=False))
+        return int(bool(output["holds"]))
     if args.priorities is not None and not (args.handoff and args.report):
         parser.error("--priorities requires --report and --handoff")
     if args.handoff and (not (args.report or args.sketch) or args.limit is not None):
@@ -214,6 +265,23 @@ def _main(argv=None, *, session=None):
     limit = 5 if args.limit is None else args.limit
     if limit < 0:
         parser.error("--limit must be nonnegative")
+    if args.preflight and getattr(args,"portfolio",None):
+        if any(k not in {"portfolio","preflight","charge"} and v!=parser.get_default(k)
+               for k,v in vars(args).items()):
+            parser.error("--portfolio --preflight accepts optional --charge only")
+        from .portfolio import evaluate
+        try:
+            sources=None
+            if args.charge:
+                from .charge import validate
+                sources=read_json(args.charge)
+                validate(sources)
+            output=evaluate(read_json(args.portfolio),manifest=args.portfolio,
+                            session=session,preflight=True,charge_request=sources)
+        except (OSError,ValueError,KeyError,TypeError) as exc:
+            parser.error(str(exc))
+        print(json.dumps(output,allow_nan=False))
+        return int(bool(output["holds"]))
     if args.preflight:
         allowed = {"board","limit","preflight"}
         if args.before:
@@ -231,6 +299,32 @@ def _main(argv=None, *, session=None):
         except (OSError, ValueError) as exc:
             parser.error(f"{path}: {exc}")
 
+    family_run=bool(args.families and getattr(args,"portfolio",None) and args.charge and args.tradeoffs and args.refine)
+    if args.families and not family_run:
+        if args.assist and args.loads and getattr(args,"stage",None):
+            common=("loads","checks","charge","intent","film","pitch","refine")
+            if any(k not in {"families","assist","stage",*common} and v!=parser.get_default(k)
+                   for k,v in vars(args).items()):
+                parser.error("use --families FILE --assist --loads FILE --stage EMPTY_DIRECTORY with shared inputs")
+            from .families import stage as stage_families
+            options=[]
+            for k in common:
+                value=getattr(args,k)
+                if value!=parser.get_default(k):
+                    options.append("--"+k)
+                    if value is not True:
+                        options.append(str(value))
+            try:
+                result=stage_families(args.families,read(args.families),args.stage,options,main)
+            except (OSError,ValueError) as exc:
+                parser.error(str(exc))
+            print(json.dumps(result,allow_nan=False))
+            return int(any(r["status"]=="held" for r in result["parents"].values()))
+        if not (args.handoff and args.report) or any(
+                k not in {"families","report","handoff"} and v!=parser.get_default(k)
+                for k,v in vars(args).items()):
+            parser.error("use --families with staged assist or a saved portfolio handoff")
+
     if args.drc_report or args.router_report:
         if any(k not in {"drc_report","router_report","limit"} and v!=parser.get_default(k)
                for k,v in vars(args).items()):
@@ -242,6 +336,22 @@ def _main(argv=None, *, session=None):
             parser.error(str(exc))
         print(json.dumps(observation,allow_nan=False))
         return int(bool(observation["holds"]))
+
+    if args.tradeoffs and args.report and args.board:
+        allowed={"tradeoffs","report","board","loads","checks","intent","film","charge","refine"}
+        if not args.loads or any(k not in allowed and v!=parser.get_default(k) for k,v in vars(args).items()):
+            parser.error("use ROUTED --report DIR/batch.json --tradeoffs --loads FILE and original inputs")
+        from .copper_followup import review_all
+        try:
+            inputs={name:read(path) for name,path in (
+                ("checks",args.checks),("intent",args.intent),("film",args.film),("sources",args.charge)) if path}
+            result=review_all(args.board,args.report,read(args.loads),refine=args.refine,**inputs)
+        except RuleInputError:
+            raise
+        except (OSError,KeyError,TypeError,ValueError) as exc:
+            parser.error(str(exc))
+        print(json.dumps(result,allow_nan=False))
+        return int(bool(result["holds"]))
 
     if args.tradeoffs and args.before:
         allowed={"tradeoffs","board","before","refill_record","charge","refine","pitch","receipt",
@@ -271,13 +381,22 @@ def _main(argv=None, *, session=None):
         return int(bool(output["holds"]))
 
     if args.charge and getattr(args,"portfolio",None):
-        allowed={"charge","portfolio","tradeoffs","refine"}
+        allowed={"charge","portfolio","tradeoffs","refine","families"}
         if not args.tradeoffs or any(k not in allowed and v!=parser.get_default(k)
                                      for k,v in vars(args).items()):
             parser.error("use --portfolio FILE --tradeoffs --charge FILE with optional --refine")
         from .pair import alternatives
         try:
-            output=alternatives(args.portfolio,read(args.charge),refine=args.refine)
+            sources=read(args.charge)
+            output=alternatives(args.portfolio,sources,refine=args.refine)
+            if family_run:
+                from .families import isolate,dc_recheck
+                from .pair import screen_manifest
+                manifest=read(args.portfolio)
+                output["family_review"]=isolate(output,read(args.families),manifest,sources,
+                    lambda subset:screen_manifest(args.portfolio,sources,subset,True))
+                if output["holds"]:
+                    output["dc_recheck"]=dc_recheck(args.portfolio,output,manifest,read(args.families))
         except RuleInputError:
             raise
         except (OSError,KeyError,TypeError,ValueError) as exc:
@@ -288,7 +407,7 @@ def _main(argv=None, *, session=None):
     proposal_charge = None
     if args.charge and args.assist:
         allowed = {"board","charge","assist","loads","checks","intent","edit","film","pitch",
-                   "refine","refill_record","receipt","limit","lands","guide","summary","tracks","field"}
+                   "refine","refill_record","receipt","limit","lands","guide","summary","tracks","field","stage"}
         if (not args.board or not args.loads or not args.checks or
                 any(k not in allowed and v!=parser.get_default(k) for k,v in vars(args).items())):
             parser.error("use BOARD --assist --charge SOURCES --loads FILE --checks FILE for joint proposals")
@@ -406,6 +525,27 @@ def _main(argv=None, *, session=None):
         try:
             goals = [g.strip() for g in args.priorities.split(",")] if args.priorities is not None else []
             view,blocked = handoff(report,priorities=goals)
+            if args.families:
+                from .families import feedback
+                if report.get("schema")!="haslam.review.alternatives/1":
+                    raise ValueError("families require a charged comparison")
+                view["routed_feedback"]=feedback(report,read(args.families))
+                if "dc_recheck" in report:
+                    view["dc_recheck"]=report["dc_recheck"]
+                scoped=report.get("family_review",{})
+                if "recheck" in scoped:
+                    if scoped["original"]!=view["routed_feedback"] or not report["holds"]:
+                        raise ValueError("changed family review")
+                    subset=scoped["recheck"]
+                    if (set(subset["order"])!=set(report["order"])-set(scoped["excluded"]) or
+                            any(report["board_sha256"][n]!=v for n,v in subset["board_sha256"].items())):
+                        raise ValueError("unmatched family subset")
+                    from .summary import digest as family_digest
+                    if (family_digest(subset)!=scoped["recheck_digest"] or
+                            feedback(subset,scoped["subgroups"])!=scoped["feedback"]):
+                        raise ValueError("changed family recheck")
+                    view["separate_check"]=dict(status=subset["status"],scope=scoped["scope"],
+                        excluded=scoped["excluded"],feedback=scoped["feedback"])
             print(json.dumps(view,allow_nan=False))
             return int(blocked)
         except (KeyError,TypeError,ValueError,AttributeError,IndexError) as exc:
@@ -445,6 +585,16 @@ def _main(argv=None, *, session=None):
                 print(json.dumps({k:report[k] for k in ("schema","section","file_type","reason","step")
                                   if isinstance(report.get(k),str)},allow_nan=False))
                 return 1
+            if isinstance(report,dict) and report.get("schema")=="haslam.review.alternatives/1":
+                if args.variant is None and not args.summary:
+                    parser.error("use --handoff or --variant ID for a saved charged comparison")
+                from .alternatives_brief import brief
+                try:
+                    view,held=brief(report,args.variant)
+                except (TypeError,KeyError,AttributeError,IndexError) as exc:
+                    parser.error(f"invalid saved menu: {exc}")
+                print(json.dumps(view,allow_nan=False))
+                return int(held)
             if isinstance(report,dict) and report.get("schema")=="haslam.review.choices/1":
                 if not (args.summary or args.tradeoffs or args.actions or args.next or args.variant=="all"):
                     parser.error("use --next for the choice, --variant all for ranges, --summary, --tradeoffs or --actions for details")
@@ -556,7 +706,13 @@ def _main(argv=None, *, session=None):
     if args.variant is not None and not args.report:
         parser.error("--variant requires a saved --report")
     destination = getattr(args,"stage",None)
-    if destination:
+    if destination and args.assist:
+        allowed={"board","assist","stage","loads","checks","charge","intent","film","pitch","refine",
+                 "refill_record","receipt"}
+        if not (args.board and args.loads) or any(
+                k not in allowed and v!=parser.get_default(k) for k,v in vars(args).items()):
+            parser.error("use ROUTED --assist --loads FILE --stage EMPTY_DIRECTORY and optional review inputs")
+    elif destination:
         if not (args.board and args.report and args.variant) or any(
                 k not in {"stage","board","report","variant"} and v!=parser.get_default(k)
                 for k,v in vars(args).items()):
@@ -574,6 +730,11 @@ def _main(argv=None, *, session=None):
             elif isinstance(report,dict) and report.get("schema")=="haslam.review.lanes/1":
                 from .reservations import write
                 result=write(Snapshot(args.board),report,args.variant,destination)
+            elif args.variant=="all":
+                from .copper_followup import stage_all
+                result=stage_all(Snapshot(args.board),report,destination)
+                print(json.dumps(result,allow_nan=False))
+                return int(bool(result["holds"]))
             else:
                 result=stage(Snapshot(args.board),report,args.variant,destination)
         except RuleInputError:
@@ -811,6 +972,16 @@ def _main(argv=None, *, session=None):
                 if row["fills"] or prev["fills"]:
                     change["conditional"] = "verify pours with an editor refill"
             delta["results"][net] = change
+    if destination and args.assist:
+        from .copper_followup import stage_all
+        try:
+            result=stage_all(board,report,destination)
+        except RuleInputError:
+            raise
+        except (OSError,KeyError,TypeError,ValueError) as exc:
+            parser.error(str(exc))
+        print(json.dumps(result,allow_nan=False))
+        return int(bool(result["holds"]))
     return output(report)
 
 

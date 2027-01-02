@@ -11,6 +11,69 @@ coupling, routing, fill and assembly on the real copy. The package
 requires no account, network, benchmark corpus, editor or model server.
 Use a native host for the final connectivity and DRC checks.
 
+Version 0.16.0 adds joint placement and copper growth screening,
+current-density and receiver-driven mutations, matched directional
+diagnostics and a family-based inspection queue for saved choices.
+See [R18](campaign/r18/README.md) for the experiments and limits.
+
+Version 0.15.0 preserves a single author sketch with `author_first`,
+accepts per-net routed loss feedback via `evolve`, and offers a
+density-weighted copper alternative. Magnetic comparisons distinguish
+drive self, partial transfer and closed transfer. See the skill's
+first-placement guide for the staged workflow.
+
+Version 0.14.1 retries missing provisional trace escapes with finer
+local routing pitches. Field comparison pitches remain matched. A
+successful detour does not verify connectivity or class clearances.
+
+Version 0.14.0 solves provisional return sheets and spreading before
+routing. Keep an author revision and an independent alternative,
+[stage copper experiments and refine shortlisted copies](../../plugins/haslam/skills/review-pcb/references/first.md).
+The planning model cannot certify magnetic or thermal performance.
+
+Version 0.13.0 searches for alternate placements using ordered drive
+and receiver legs. See [early physics](../../plugins/haslam/skills/review-pcb/references/first.md).
+Verify the resulting alternatives on actual routed copper.
+
+Version 0.12.8 applies the [thermal mesh check](../../plugins/haslam/skills/review-pcb/references/heat.md)
+to the third comparison grid as well. If an allocation fails, the
+reviewer can fit an intermediate spacing while preserving contours,
+heat loads and the requested electrical pitch. Check the actual grids
+and any remaining holds before using a predicted board temperature.
+
+Version 0.12.7 includes measured costs for every retained layout in a saved
+handoff, even when it has no unique minimum. Use `also_retained` for
+these alternatives and `polarity_changed` for sign reversals. Names
+match the displayed measurements. Regenerate reports that predate
+the explicit diagnostic flag before comparing designs.
+
+Version 0.12.6 adds a [compact comparison](../../plugins/haslam/skills/review-pcb/references/pair.md)
+for saved charged portfolios. Use `--report menu.json --handoff` to see
+per-axis minima and costs. Use `--report menu.json --variant ID` for a
+single contrast. The current comparison exposes individual rail loss
+and drop, build assumptions and thermal coverage. It keeps unsuccessful
+comparisons on hold. Placement advice now distinguishes exploration
+from lower estimates. A caught memory allocation failure produces a
+structured hold with exit code 1. A process killed by the operating
+system cannot issue that hold.
+
+Version 0.12.5 adds `--portfolio FILE --preflight` for checking design and
+lock identity before solving. It distinguishes moved parts from lost
+locks when importing an independent layout. Every hold remains in force.
+See the [paired experiment](campaign/r14/README.md) and
+[offline test instructions](campaign/r14/RELEASE.md).
+
+Version 0.12.4 keeps charge diagnostics attached to the correct drawing
+even if another field calculation rejects part of a portfolio. A hold
+retains all the submitted alternatives for review.
+
+Version 0.12.3 adds the optional [layered thermal solver](../../plugins/haslam/skills/review-pcb/references/heat.md).
+On dense multilayer boards, pair `--pitch auto --refine` with
+`"solver":"layered"` in the heat declaration. The full thermal matrix
+retains its original copper and plating. Independent planar factors
+reduce the memory required by the linear solve. Inspect convergence and
+the actual grid spacing before comparing temperatures.
+
 Version 0.12.2 refines clipped charge panels near receivers and guard
 openings on the common mesh. [Compare all saved copies together](../../plugins/haslam/skills/review-pcb/references/charge.md).
 Large magnetic calculations reuse reciprocal terms and apply direct
@@ -223,7 +286,7 @@ rule vocabularies and CLI in a Python zipapp. No HaslamPCB installation,
 KiCad, network access or environment change is needed for local review.
 
 ```sh
-python tools/review/pack_review.py --skill dist/haslam_review-0.12.2-py3-none-any.whl review-pcb.zip
+python tools/review/pack_review.py --skill dist/haslam_review-0.19.2-py3-none-any.whl review-pcb.zip
 python -m zipfile -e review-pcb.zip skills
 python -I skills/review-pcb/scripts/haslam-review.pyz --help
 ```

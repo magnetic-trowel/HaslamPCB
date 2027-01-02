@@ -55,6 +55,19 @@ across placements. `preserve_nets` locks geometry and is appropriate for
 protecting existing routes when editing. Use `baseline` instead of
 `blank` to name an unchanged routed parent for an edit trial.
 
+**Before a field solve** run `haslam-review --portfolio portfolio.json --preflight`
+when importing layouts from another tool or a different revision. Include
+`--charge sources.json` if the route receipts depend on those sources.
+This checks drawing identity and protected geometry. It cannot qualify
+routing or performance. `removed` means a lock disappeared, `moved`
+means position, rotation or side changed. One part can have both issues.
+Check the original requirements. Keep every drawing. If two or more
+`same_context` copies remain, compare those separately on the same blank,
+loads, checks and source definitions. In that copy of the manifest
+keep matching entries in `boards`, `routes`, `refill_records` and
+`proposals`. Omit empty optional dictionaries. Preserve the baseline.
+Never reuse an independent receipt after changing the set of drawings.
+
 ```sh
 haslam-review --portfolio portfolio.json > options.json
 haslam-review --report options.json --next

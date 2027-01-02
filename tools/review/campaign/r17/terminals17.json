@@ -1,0 +1,243 @@
+{
+  "1e201955": {
+    "name": "light",
+    "test": "Optical receiver. Apply a low-voltage supply current and monitor pickup across the photodiode pair.",
+    "fixed": [],
+    "paths": [
+      [
+        0.006,
+        "J1.4",
+        "U1.C3",
+        "U1.B2",
+        "J1.1"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U1.B3",
+        "J1.1"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "C1.1",
+          "U1.C3",
+          "U1.B2",
+          "C1.2"
+        ],
+        "receiver": [
+          "U1.A2",
+          "D1.2",
+          "D1.1",
+          "U1.A3"
+        ],
+        "current_A": 0.012,
+        "di_dt_A_per_s": 1000000
+      }
+    },
+    "watts": {
+      "U1": 0.018
+    },
+    "sensitive": [
+      "Net-(D1-A)"
+    ],
+    "compact": [],
+    "seeds": [
+      19531,
+      47221
+    ]
+  },
+  "d51027ae": {
+    "name": "logic",
+    "test": "NAND indicator. Probe the LED drive path and pickup on the adjacent logic input.",
+    "fixed": [],
+    "paths": [
+      [
+        0.004,
+        "J1.1",
+        "U1.14",
+        "U1.8",
+        "R1.1",
+        "R1.2",
+        "D1.2",
+        "D1.1",
+        "J1.2"
+      ],
+      [
+        0.001,
+        "J1.1",
+        "U2.14",
+        "U2.7",
+        "J1.2"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U1.7",
+        "J1.2"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "J1.1",
+          "U1.14",
+          "U1.7",
+          "J1.2"
+        ],
+        "receiver": [
+          "J1.5",
+          "U2.5",
+          "U2.7",
+          "J1.2"
+        ],
+        "current_A": 0.012,
+        "di_dt_A_per_s": 1000000
+      }
+    },
+    "watts": {
+      "U1": 0.006,
+      "U2": 0.003,
+      "D1": 0.008
+    },
+    "sensitive": [
+      "Net-(J1-Pin_5)"
+    ],
+    "compact": [],
+    "seeds": [
+      19531,
+      47221
+    ]
+  },
+  "cb017d4b": {
+    "name": "valve",
+    "test": "Motor distribution. Impose a closed motor-current path and a coil current. Probe pickup on the gate control circuit.",
+    "fixed": [
+      "M1",
+      "M2",
+      "M3",
+      "M4"
+    ],
+    "paths": [
+      [
+        0.23,
+        "J1.1",
+        "Q7.3",
+        "Q7.2",
+        "M1.1",
+        "M1.2",
+        "K1.4",
+        "K1.3",
+        "Q4.2",
+        "Q4.3",
+        "J1.10"
+      ],
+      [
+        0.01,
+        "J1.3",
+        "R12.1",
+        "R12.2",
+        "K1.1",
+        "K1.2",
+        "J1.10"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "K1.2",
+        "J1.10"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "J1.1",
+          "Q7.3",
+          "Q7.2",
+          "M1.1",
+          "M1.2",
+          "K1.4",
+          "K1.3",
+          "Q4.2",
+          "Q4.3",
+          "J1.10"
+        ],
+        "receiver": [
+          "J1.6",
+          "R17.2",
+          "R17.1",
+          "Q2.1",
+          "Q2.3",
+          "J1.10"
+        ],
+        "current_A": 0.23,
+        "di_dt_A_per_s": 2300000
+      }
+    },
+    "watts": {
+      "K1": 0.09,
+      "Q7": 0.025,
+      "Q4": 0.015,
+      "R12": 0.017
+    },
+    "sensitive": [
+      "Net-(Q2-G)"
+    ],
+    "compact": [],
+    "seeds": [
+      19531,
+      47221
+    ]
+  },
+  "abfb9009": {
+    "name": "buffer",
+    "test": "Analog buffer. Feed the local reservoir rail and monitor pickup on the high impedance input.",
+    "fixed": [],
+    "paths": [
+      [
+        0.006,
+        "C10.1",
+        "U2.8",
+        "U2.4",
+        "C10.2"
+      ]
+    ],
+    "sense": {
+      "reference": [
+        "U2.4",
+        "C10.2"
+      ]
+    },
+    "loops": {
+      "transient": {
+        "drive": [
+          "C10.1",
+          "U2.8",
+          "U2.4",
+          "C10.2"
+        ],
+        "receiver": [
+          "U2.3",
+          "C3.1",
+          "C3.2",
+          "U2.4"
+        ],
+        "current_A": 0.012,
+        "di_dt_A_per_s": 1000000
+      }
+    },
+    "watts": {
+      "U2": 0.03,
+      "U1": 0.024
+    },
+    "sensitive": [
+      "Net-(U2A-+)"
+    ],
+    "compact": [],
+    "seeds": [
+      19531,
+      47221
+    ]
+  }
+}

@@ -8,6 +8,11 @@ import pytest
 def test_strict_or_unresolved():
     a = record((1., 2.))
     b = record((3., 4.), "b")
+    from compare14 import required_models
+    for v in (a,b):
+        v["fv_mm"]=[.15,.18]
+        methods=v["measurements"]["paired"]["axes"]["dc_W"]
+        methods.update({m:dict(methods["peec"]) for m in required_models("axes","dc_W")})
     def judged():
         return {k:v for _, k, v in observe(a, b, {"opens":0}, {"opens":1})}
     assert judged()["opens"] == "lower"

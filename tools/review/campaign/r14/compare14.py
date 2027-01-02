@@ -109,6 +109,14 @@ def required_models(section,axis):
     return {"peec"}
 
 
+def common_volumes(records,group,key):
+    """Paired PEEC pitches alone do not imply matched electrode grids."""
+    if "wall" not in required_models(group,key):
+        return True
+    meshes={tuple(sorted(v.get("fv_mm") or [])) for v in records}
+    return len(meshes)==1 and support(dict(probe_mm=next(iter(meshes)))) is not None
+
+
 def contrasts(records, groups, comparisons, case, fields, enforce=False):
     for left,right in comparisons:
         x=[records[k] for k in groups[left] if eligible(records[k])]
@@ -123,7 +131,8 @@ def contrasts(records, groups, comparisons, case, fields, enforce=False):
         for group,key in fields:
             a,b=[envelope(r,group,key) if comparable else {} for r in (x,y)]
             vote=direction(a,b)
-            if enforce and (not required_models(group,key)<=set(a) or not required_models(group,key)<=set(b)):
+            if enforce and (not required_models(group,key)<=set(a) or not required_models(group,key)<=set(b)
+                            or not common_volumes(x+y,group,key)):
                 vote="missing"
             if not x or not y:
                 vote="no pair"
@@ -196,7 +205,9 @@ def collect(root,board,phase,totals):
             eligible_front=v.get("strict") and q.get("complete")
             artifact=v.get("artifact_sha")
             p="held"
-            if eligible_front:
+            if a==HUMAN:
+                p="reference"
+            elif eligible_front:
                 if artifact in front["surviving"]:
                     p="survives"
                 elif artifact in front["dominated"]:

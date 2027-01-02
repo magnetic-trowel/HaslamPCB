@@ -120,7 +120,7 @@ def plan(domain,metal,pitch):
     return pair
 
 
-def tessellate(domain,metal,pitch,*,shift=False):
+def tessellate(domain,metal,pitch,*,shift=False,layered=False):
     """Node the union of boundaries once. Classification is exact per triangle."""
     a,b,c,d = domain.bounds
     nx,ny = grid(domain,metal,pitch)["divisions"]
@@ -147,11 +147,17 @@ def tessellate(domain,metal,pitch,*,shift=False):
     cells = cells[sh.contains(domain,sh.point_on_surface(cells))]
     faces = sh.get_parts(sh.constrained_delaunay_triangles(cells))
     tri = sh.get_coordinates(faces).reshape(-1,4,2)[:,:3].round(7)
-    if not len(tri) or len(tri)*len(metal)>2*MAX_UNKNOWNS:
+    limit = MAX_UNKNOWNS
+    if layered:
+        from .heat_layered import NODE_LIMIT
+        # Keep one planar factor no larger than a stock two-layer case.
+        # No increase in the linework or regular grid allocation above.
+        limit = min(NODE_LIMIT,MAX_UNKNOWNS*len(metal)//2)
+    if not len(tri) or len(tri)*len(metal)>2*limit:
         raise GridBudget("unsupported thermal mesh size")
     pts, index = index_vertices(tri.reshape(-1,2), dtype=np.intp)
     ix = index.reshape(-1,3)
-    if len(pts)*len(metal)>MAX_UNKNOWNS:
+    if len(pts)*len(metal)>limit:
         raise GridBudget("thermal node budget exceeded")
     edge = np.roll(tri,1,axis=1)-np.roll(tri,-1,axis=1)
     area = abs(edge[:,0,0]*edge[:,1,1]-edge[:,0,1]*edge[:,1,0])/2
@@ -168,8 +174,8 @@ def tessellate(domain,metal,pitch,*,shift=False):
 
 
 class Mesh:
-    def __init__(self,s,domain,metal,barrels,pitch,films,*,shift=False):
-        pts,ix,edge,area,mask,faces = tessellate(domain,metal,pitch,shift=shift)
+    def __init__(self,s,domain,metal,barrels,pitch,films,*,shift=False,layered=False):
+        pts,ix,edge,area,mask,faces = tessellate(domain,metal,pitch,shift=shift,layered=layered)
         self.pts,self.ix,self.area,self.faces = pts,ix,area,faces
         self.copper = mask
         self.n = n = len(pts)
@@ -234,6 +240,12 @@ class Mesh:
         matrix = coo_matrix((np.concatenate(values),(np.concatenate(rows),np.concatenate(cols))),
                             shape=(self.power.size,)*2)
         self.matrix = matrix.tocsc()+diags(diagonal.ravel(),format="csc")
+        self.layered = None
+        if layered:
+            # Release assembly arrays before allocating the planar factors.
+            del matrix,rows,cols,values,row,col,block,edge
+            from .heat_layered import Layered
+            self.layered = Layered(self)
 
     def lump(self,weights):
         return np.bincount(self.ix.ravel(),weights=np.repeat(self.area*weights/3.,3),minlength=self.n)
@@ -302,6 +314,10 @@ class Mesh:
         self.power[j:j+2,ids] += watts/2*share
 
     def solve(self, *, factor=None):
+        if self.layered is not None:
+            if factor is not None and factor is not self.layered:
+                raise ValueError("incompatible thermal factors")
+            factor = self.layered
         total = float(self.power.sum())
         if not (math.isfinite(total) and total>0 and (self.power>=0).all()):
             raise ValueError("provide positive finite board heat sources")
@@ -325,4 +341,6 @@ class Mesh:
                     sheet_nodes=self.n,nodes=self.power.size,mesh_sha256=self.hash,
                     board_mm2=float(self.area.sum()), plated_mm2=self.wall_mm2,
                     plated_holes=len(self.barrels), triangles=len(self.ix))
+        if self.layered is not None:
+            data["linear_solver"] = self.layered.info
         return theta.reshape(self.power.shape),data

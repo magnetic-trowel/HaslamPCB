@@ -10,7 +10,7 @@ from math import isfinite
 from pathlib import Path
 
 from compare14 import (SMALL, LARGE, SEEDS, check_circuit, definitions, paired,
-                       direction, envelope, eligible, support, validated)
+                       direction, envelope, eligible, support, validated, required_models, planned, common_volumes)
 from edits14 import write
 from options14 import read, stamp
 from registered14 import submitted
@@ -69,7 +69,7 @@ def read_plan(root, original, arm):
     return choice, receipt
 
 
-def observe(a, b, ra, rb):
+def observe(a, b, ra, rb, *, fields=None):
     # a is the challenger, b the original. Opens can be nonzero.
     submitted_pair = a is not None and b is not None
     yield "opens", "opens", sign(ra.get("opens"), rb.get("opens")) if submitted_pair else "no pair"
@@ -81,11 +81,15 @@ def observe(a, b, ra, rb):
         section = "electric" if axis == "victim_F" else "axes"
         probes = {k for r in (a, b) for k in paired(r or {}).get(section, {})
                   if k.partition("/")[0] == axis}
+        if fields:
+            probes.update(k for g,k in fields if g==section and k.partition("/")[0]==axis)
         for key in sorted(probes or {axis}):
             vote = "missing" if matched else "no pair"
             if matched and grids[0] and grids[0] == grids[1]:
                 left, right = (envelope([r], section, key) for r in (a, b))
-                vote = direction(left, right)
+                need=required_models(section,key)
+                if need<=left.keys() and need<=right.keys() and common_volumes((a,b),section,key):
+                    vote = direction(left, right)
                 if a["artifact_sha"] == b["artifact_sha"] and vote != "missing":
                     if left != right:
                         raise ValueError("duplicate copper with different results")
@@ -111,7 +115,7 @@ def study(grade, board, phase):
                 if submitted(p) and stamp(p / "board.kicad_pcb") != r["sha256"]:
                     raise ValueError("different board from receipt")
             new, old = data.get((seed, arm)), data.get((seed, "capacity"))
-            for metric, key, observed in observe(new, old, ra, rb):
+            for metric, key, observed in observe(new, old, ra, rb, fields=planned(board)):
                 for estimator in MAP[metric]:
                     x, y = (c.get("estimates", {}).get(estimator) for c in (a, b))
                     predicted = sign(x, y)

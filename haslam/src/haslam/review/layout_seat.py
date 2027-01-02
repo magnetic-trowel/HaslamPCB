@@ -7,6 +7,7 @@ pad and drill spacing, outline, access and courtyard checks are unchanged.
 """
 from __future__ import annotations
 
+from .anchors import mounting
 from collections import Counter, defaultdict
 import math
 import random
@@ -470,7 +471,7 @@ def seat(snapshot, requested, fixed, groups, *, loads, checks, seed=0, intent=No
     req = dict(fixed=list(fixed), requested=requested, seed=seed)
     fixed, poses, sensitive, compact = _validate(board, req, checks)
     count = Counter(f.ref for f in board.footprints)
-    held = {f.ref for f in board.footprints if count[f.ref] != 1 or f.locked or not f.pads
+    held = {f.ref for f in board.footprints if count[f.ref] != 1 or mounting(f) or f.locked or not f.pads
             or f.edge_cuts or "haslam_pose_unknown" in f.attrs} | set(fixed)
     names = sorted(count.keys()-held)
     messages = []

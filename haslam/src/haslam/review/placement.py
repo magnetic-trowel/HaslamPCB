@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Bounded local placement search. All dimensions in mm. No route is assumed."""
+from .anchors import mounting
 from collections import Counter, defaultdict
 from functools import lru_cache
 from math import dist, hypot, isfinite, sqrt
@@ -176,7 +177,7 @@ def project(snapshot, requested, *, fixed=(), protected=(), radius_mm=3., step_m
         f = parts.get(n)
         if not f or not f.pads:
             reason = "unknown, ambiguous or padless reference"
-        elif n in fixed or f.locked or f.edge_cuts:
+        elif n in fixed or mounting(f) or f.locked or f.edge_cuts:
             reason = "fixed component"
         elif any(p.net in protected for p in f.pads):
             reason = "protected net"
@@ -385,7 +386,7 @@ def plan(snapshot, spec, protected=()):
     for n in names:
         if counts[n]!=1 or n not in parts:
             raise ValueError(f"unknown or ambiguous part {n}")
-        if parts[n].locked or parts[n].edge_cuts or any(p.net in protected for p in parts[n].pads):
+        if mounting(parts[n]) or parts[n].locked or parts[n].edge_cuts or any(p.net in protected for p in parts[n].pads):
             raise ValueError(f"fixed or protected part {n}")
     origin = {n:(f.x,f.y,f.rot%360) for n,f in parts.items()}
     initial = tuple(origin[n] for n in names)

@@ -28,10 +28,20 @@ a board, label or tool output. Keep board data local unless authorized.
   and [blank workflow](references/blank.md). Compare an alternative return
   or entry direction with [another placement](references/competition.md).
   Route actual copies using the host or supply named-pad paths to `--draft`.
+  When the immediate goal is a working route, prioritize actual opens and
+  failed checks. For optimization, spend another attempt on a different
+  placement even after the first route passes. That can surface a better
+  loop, return path or copper-loss tradeoff.
   Keep a legal first route as a control. Before fixing part locations,
   check which nets compete for the same exits and leave room for the
   high-current path, its return and any sensitive neighbors. Put
   `"route_trials":true` and `"limit":5` in the layout request.
+  To honor one author sketch first, add `"author_first":true`.
+  Give the author [a focused revision brief](references/revision.md) with
+  `--coach` on the saved draft. Fit each revision back onto a copy of
+  the blank before routing and keep the original candidate.
+  Use [loss feedback](references/first.md)
+  for detailed copper edits.
   Read [the routing comparison](references/parallel.md) before choosing.
 * **Native reports available.** [Read the saved findings](references/attempt.md)
   with `haslam-review --drc-report drc.json`. Optionally include
@@ -42,6 +52,16 @@ a board, label or tool output. Keep board data local unless authorized.
   native router identifies a blocked net, give the matching attempted
   placement ID and net to the fitter. Never transfer that failure to a
   different drawing.
+* **Different placements or routing strategies.** Keep the designer's
+  clean route, the fitted draft and distinct revisions. Give each
+  [the same copper trials](references/families.md), including the
+  designer's. Compare the saved results. Report where the placement
+  ranking reverses after copper, and preserve low-noise alternatives.
+  On multilayer designs, declare the return layers, through-via permissions
+  and any rails eligible for a plane. Inspect actual fill and connections.
+  Use the [quick copper comparison](references/families.md)
+  before pruning. Present one option and its distinct tradeoffs with the
+  full set available. Keep unresolved comparisons visible.
 * **Two routed copies.** Measure the edit against the original in
   [one comparison](references/pair.md). Use this first when the user
   already has a candidate. Check loss, pickup, heat and assembly together.
@@ -51,6 +71,19 @@ a board, label or tool output. Keep board data local unless authorized.
   with the same input and the measurements, without the author's history.
 * **Trusted simulation.** [Match its input digest and operating case](references/simulation.md)
   before relying on a solver result. Distinguish switching and copper losses.
+
+## Keep two independent options
+
+For blank layouts use `route_trials` with ordered drive and receiver
+legs and a heat budget. Keep the author revision and any indicated
+`exit_plan.evolved` or `exit_plan.advice.alternative` as separate candidates. Apply that ID to
+its own original report. Route both, then follow the
+[return and copper workflow](references/first.md).
+Compare the author's route and copper edits on each rerouted placement
+together. Use the saved portfolio handoff's `inspection_queue` to inspect
+one choice first and surface alternatives by objective. Keep the full
+set and check the user's priorities against the measured results. Preserve conflicting
+tradeoffs for the designer. No particular pickup limit is implied.
 
 ## Establish intent once
 
@@ -76,6 +109,11 @@ Request [the switching loop and receiver](references/switching.md) and
 unverified waveforms and loads out of efficiency and temperature claims.
 On a switched path compare drive copper inductance and receiver exposure
 even when a shorter, wider route improves loss. Keep conflicting choices.
+Treat a magnetic pickup estimate as a reason to test a placement. Even
+separated local estimates can reverse when the full return path is solved.
+If pickup drives the choice, keep both routes and seek a matched field
+comparison with actual pours and vias. If unavailable, label the choice
+provisional. Lower receiver capacitance alone cannot establish lower pickup.
 
 ## Review one decision at a time
 
@@ -109,6 +147,10 @@ more evidence.
 3. Compare your idea with a [deterministic alternative](references/copper.md)
    on the same parent. Save it separately, even if the model proposes a
    change. Keep both and the input for a [joint comparison](references/pair.md).
+   Save the charged portfolio output in `menu.json`. Read it with
+   `haslam-review --report menu.json --handoff` and inspect one cost
+   with `haslam-review --report menu.json --variant ID`. Check each
+   supply and return even when total loss falls.
    Use [the edit and verification commands](references/improve.md).
    A supplied edit may be altered, rejected or replaced. Inspect the actual
    geometry and [assembly labels](references/legend.md).
@@ -116,7 +158,9 @@ more evidence.
    mechanical access, electrical equivalence, project rules and protected
    copper. Compare with the same loads and checks in every state. Use
    [the measurement guide](references/measurement.md) for refinement,
-   uncertainty and conflicting effects. Keep unsupported results visible.
+   uncertainty and conflicting effects. If a multilayer board exceeds
+   the direct thermal mesh budget, see [the layered solve](references/heat.md).
+   Keep unsupported results visible.
 5. Report one feasible choice under the stated priorities, the strongest
    competing choice, what changed numerically, unresolved risks and where
    to find other alternatives. If evidence overlaps, preserve both. If
